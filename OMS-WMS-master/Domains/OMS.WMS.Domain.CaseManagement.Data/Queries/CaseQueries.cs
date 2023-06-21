@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OMS.WMS.Domain.CaseManagement.Data.Queries;
+
+/// <summary>
+/// Contains all the Queries going down to the UI-Module when initialised
+/// NB! Cases from CRM are in fact defined within WMS as Job-Cards
+///     overview:
+///         1.  List of Retailers appearing on Cases or Available for Case work
+///         2.  List CRM Cases Grouped by Status/Type
+///         3.  List of Users Handling or Approving Case work
+///         4.  List of Warehouses comprised within the WMS
+///         5.  Intermittently supply Lists of Selected Case Details, by Selection in the UI
+///         6.  
+/// </summary>
+public class Queries
+{
+}

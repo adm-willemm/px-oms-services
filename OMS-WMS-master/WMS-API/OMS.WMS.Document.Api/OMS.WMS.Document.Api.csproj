@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>a3c2eb2d-8199-4da0-9b8d-9351620daab6</UserSecretsId>
+    <DockerDefaultTargetOS>Windows</DockerDefaultTargetOS>
+    <DockerfileContext>..\..</DockerfileContext>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.StaticFiles" Version="2.2.0" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.17.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\OMS.WMS.Models\OMS.WMS.Models.csproj" />
+  </ItemGroup>
+
+	<Target Name="SwaggerPostBuildTarget" AfterTargets="Build">
+		<Exec Command="dotnet tool restore"></Exec>
+		<Exec Command="dotnet tool run swagger tofile --output swagger.json $(OutDir)$(AssemblyName).dll v1"></Exec>
+	</Target>
+
+</Project>

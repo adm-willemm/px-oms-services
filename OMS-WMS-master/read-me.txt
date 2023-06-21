@@ -1,0 +1,50 @@
+
+oms-wms-clients - setup
+(nb!	todo:
+	--	enforce https only, require client certificates
+	--	setup )
+
+		
+1.	angular & nativescript must be installed globally
+
+		npm install -g nativescript @angular/cli
+	
+2.	create angular workspace, client & shared library for web
+
+		ng new oms-wms-web --no-create-application
+		cd oms-wms-web
+		ng g application oms-wms-client
+		ng generate library oms-wms-shared
+
+2.	create nativescript angular mobile application (nb! supports both android & ios)
+	(nb! outside oms-wms-web workspace but references shared web components)
+	
+		tns create oms-wms-mob --ng
+		
+		(nb!
+			--	created outside oms-wms-web workspace but references published shared components
+			--	run/debug on multiple platforms
+			$ ns run/debug ios/android
+			--	check environment setup status
+			$ ns doctor android/ios
+			--	documentation
+			$ ns --help)
+
+3.	build angular client/libs for production with npm publishing
+
+		ng build oms-wms-shared --configuration production
+		cd dist\oms-wms-shared
+		--	create tarball output (*.tgz)
+		npm pack --pack-destination ..\..\..\_dist
+		
+
+
++-- @angular/cli@14.2.10
++-- @nativescript/angular@14.2.8
++-- @nrwl/cli@15.4.2
++-- @nrwl/schematics@8.12.11
++-- @nrwl/workspace@15.4.2
++-- create-nx-workspace@15.4.2
++-- nativescript@8.4.0
++-- nx@15.4.2
+

@@ -1,0 +1,29 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace OMS.WMS.Models.Entities;
+
+public partial class Workflow
+{
+    public Guid Id { get; set; }
+
+    public int WorkflowTypeId { get; set; }
+
+    public int WorkflowStatusId { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual StockTicketWorkflow? StockTicketWorkflow { get; set; }
+
+    public virtual WorkflowStatus WorkflowStatus { get; set; } = null!;
+
+    public virtual WorkflowType WorkflowType { get; set; } = null!;
+}
