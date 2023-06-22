@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OMS.WMS.Models;
+
+public abstract class BaseORMType<TDto, TEntity>
+                            where TDto : class, new()
+                            where TEntity : class, new()
+{
+    public bool IsActive { get; set; }
+    public DateTimeOffset Created { get; set; }
+    public Guid CreatedBy { get; set; }
+    public DateTimeOffset? Modified { get; set; }
+    public Guid? ModifiedBy { get; set; }
+}
