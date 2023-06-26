@@ -9,7 +9,14 @@ namespace OMS.WMS.Document.Controllers
     {
         private readonly FileExtensionContentTypeProvider _contentTypeProvider;
         private readonly string _tempFolderPath;
-        
+        private readonly Dictionary<string, string> _contentTypeToExtensionMap = new Dictionary<string, string>
+        {
+            { "image/jpeg", ".jpeg" },
+            { "image/jpg", ".jpg" },
+            { "application/pdf", ".pdf" }
+            // Add more mappings for other content types as needed
+        };
+
         public UploadController()
         {
             _contentTypeProvider = new FileExtensionContentTypeProvider();
@@ -73,9 +80,12 @@ namespace OMS.WMS.Document.Controllers
         //}
         private string GetFileExtensionFromMimeType(IFormFile file)
         {
-            if (_contentTypeProvider.TryGetContentType(file.Name, out var contentType))
+            if (_contentTypeProvider.TryGetContentType(file.FileName, out var contentType))
             {
-                return contentType;
+                if (_contentTypeToExtensionMap.TryGetValue(contentType, out var extension))
+                {
+                    return extension;
+                }
             }
 
             return ".bin";
