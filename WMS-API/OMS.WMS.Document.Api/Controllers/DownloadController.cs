@@ -3,6 +3,7 @@ using System.IO.Compression;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.StaticFiles;
+using OMS.WMS.Models.Constants;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -28,38 +29,62 @@ namespace OMS.WMS.Document.Controllers
             Models.DocumentDto model = new Models.DocumentDto();
 
             //  pull file instance from graveyard storage directory... nb! _tempFolderPath wlil be configured storage directory!
-            var localPath = Path.Combine(_tempFolderPath, fileId, Path.GetExtension(model.FileName));
-            
-            // Get the file's mime type
-            var mimeType = GetMimeTypeFromFilePath(localPath);
+            var localPath = Path.Combine(_tempFolderPath, fileId);
 
-            //// Return the file as a response
-            //return File(System.IO.File.ReadAllBytes(filePath), mimeType, Path.GetFileName(filePath));
-            
+            var matchingFiles = Directory.GetFiles(_tempFolderPath, $"{fileId}.*");
+            //, Path.GetExtension(model.FileName)
+            // Get the file's mime type
+
+            string filePath = string.Empty;
+
+            // Check if any files were found 
+            if (matchingFiles.Length > 0)
+            {
+                // Get the first matching file
+                filePath = matchingFiles[0];
+            }
+            else
+            {
+                return NotFound(fileId);
+            }
+
+            var contentType = GetContentType(filePath);
+
             // Compress the content stream
             var compressedStream = new MemoryStream();
             using (var gzip = new GZipStream(compressedStream, CompressionLevel.Optimal))
             {
-                using (var fileStream = new FileStream(localPath, FileMode.Open))
+                using (var fileStream = new FileStream(filePath, FileMode.Open))
                 {
                     fileStream.CopyTo(gzip);
                 }
-
-                compressedStream.Position = 0;
-                return new FileStreamResult(compressedStream, "application/octet-stream")
-                {
-                    FileDownloadName = Path.GetFileName(localPath)
-                };
             }
+
+            var resultStream = new MemoryStream(compressedStream.ToArray());
+
+            // Rewind the memory stream to the beginning
+            resultStream.Seek(0, SeekOrigin.Begin);
+
+            //return File(resultStream, "application/octet-stream", Path.GetFileName(filePath));
+            //return new FileStreamResult(resultStream, contentType)
+            //{
+            //    FileDownloadName = Path.GetFileName(filePath)
+            //};
+
+            //// Return the file as a response
+            return File(System.IO.File.ReadAllBytes(filePath), contentType, Path.GetFileName(filePath));
+
+
         }
-        private string GetMimeTypeFromFilePath(string filePath)
+
+        private string GetContentType(string filePath) 
         {
             if (_contentTypeProvider.TryGetContentType(filePath, out var contentType))
             {
                 return contentType;
             }
 
-            return ".bin";
+            return "application/octet-stream";
         }
     }
 }
