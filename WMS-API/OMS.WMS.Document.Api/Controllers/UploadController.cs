@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.StaticFiles;
+using OMS.WMS.Models.Constants;
 
 namespace OMS.WMS.Document.Controllers
 {
@@ -9,13 +10,6 @@ namespace OMS.WMS.Document.Controllers
     {
         private readonly FileExtensionContentTypeProvider _contentTypeProvider;
         private readonly string _tempFolderPath;
-        private readonly Dictionary<string, string> _contentTypeToExtensionMap = new Dictionary<string, string>
-        {
-            { "image/jpeg", ".jpeg" },
-            { "image/jpg", ".jpg" },
-            { "application/pdf", ".pdf" }
-            // Add more mappings for other content types as needed
-        };
 
         public UploadController()
         {
@@ -82,7 +76,7 @@ namespace OMS.WMS.Document.Controllers
         {
             if (_contentTypeProvider.TryGetContentType(file.FileName, out var contentType))
             {
-                if (_contentTypeToExtensionMap.TryGetValue(contentType, out var extension))
+                if (ContentTypeToExtensionMap._contentTypeToExtensionMap.TryGetValue(contentType, out var extension))
                 {
                     return extension;
                 }
