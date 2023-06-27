@@ -20,12 +20,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Services\OMS.WMS.Services.Warehouse\OMS.WMS.Services.Warehouse.csproj" />
     <ProjectReference Include="..\..\Services\OMS.WMS.Services.Workflow\OMS.WMS.Services.Workflow.csproj" />
     <ProjectReference Include="..\..\Shared\OMS.WMS.Data\OMS.WMS.Data.csproj" />
     <ProjectReference Include="..\..\Shared\OMS.WMS.Framework\OMS.WMS.Framework.csproj" />
     <ProjectReference Include="..\..\Shared\OMS.WMS.Models\OMS.WMS.Models.csproj" />
-    <ProjectReference Include="..\..\Shared\OMS.WMS.Utilities\OMS.WMS.Utilities.csproj" />
   </ItemGroup>
 
 	<Target Name="SwaggerPostBuildTarget" AfterTargets="Build">

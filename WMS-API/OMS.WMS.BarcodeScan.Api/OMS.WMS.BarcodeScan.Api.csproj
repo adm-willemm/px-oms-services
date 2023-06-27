@@ -14,10 +14,6 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\..\Shared\OMS.WMS.Utilities\OMS.WMS.Utilities.csproj" />
-  </ItemGroup>
-
 	<Target Name="SwaggerPostBuildTarget" AfterTargets="Build">
 		<Exec Command="dotnet tool restore"></Exec>
 		<Exec Command="dotnet tool run swagger tofile --output swagger.json $(OutDir)$(AssemblyName).dll v1"></Exec>

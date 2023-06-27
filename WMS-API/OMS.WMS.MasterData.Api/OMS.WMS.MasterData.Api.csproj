@@ -27,9 +27,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Shared\OMS.WMS.Data\OMS.WMS.Data.csproj" />
     <ProjectReference Include="..\..\Shared\OMS.WMS.Framework\OMS.WMS.Framework.csproj" />
-    <ProjectReference Include="..\..\Shared\OMS.WMS.Utilities\OMS.WMS.Utilities.csproj" />
   </ItemGroup>
 	
 	<Target Name="SwaggerPostBuildTarget" AfterTargets="Build">

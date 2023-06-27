@@ -4,8 +4,6 @@
 
 namespace OMS.WMS.Workflow.Api.Controllers
 {
-    using OMS.WMS.Utilities;
-
     [Route("api/[controller]")]
     [ApiController]
     public class StockTicketProcessingController : ControllerBase

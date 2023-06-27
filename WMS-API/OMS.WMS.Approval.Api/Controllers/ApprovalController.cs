@@ -13,12 +13,12 @@ namespace OMS.WMS.Approval.Api.Controllers
         {
             try
             {
-                return await Utilities.ResponseHandler.Success<bool>(true);
+                return await ResponseHandler.Success<bool>(true);
                 //return await ResponseHandler.NoContent();
             }
             catch (Exception ex)
             {
-                return await Utilities.ResponseHandler.Error(ex);
+                return await ResponseHandler.Error(ex);
             }
         }
 

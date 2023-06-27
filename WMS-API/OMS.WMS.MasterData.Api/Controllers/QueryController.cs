@@ -50,7 +50,7 @@ namespace OMS.WMS.MasterData.Api.Controllers
 
                 if(type is null)
                 {
-                    return await Utilities.ResponseHandler.BadRequest(new InvalidDataException($"Unsupported type: `{typename}`"));
+                    return await ResponseHandler.BadRequest(new InvalidDataException($"Unsupported type: `{typename}`"));
                 }
 
                 if (cache.TryGetValue(type, out IActionResult? data))
@@ -71,12 +71,12 @@ namespace OMS.WMS.MasterData.Api.Controllers
                     
                     var methodResult = result?.GetType()?.GetProperty("Result")?.GetValue(result);
 
-                    return await Utilities.ResponseHandler.Success(methodResult);
+                    return await ResponseHandler.Success(methodResult);
                 }
             }
             catch (Exception ex)
             {
-                return await Utilities.ResponseHandler.BadRequest(ex);
+                return await ResponseHandler.BadRequest(ex);
             }
         }
         
@@ -92,11 +92,11 @@ namespace OMS.WMS.MasterData.Api.Controllers
             {
                 var data = await this.context.GetAllAsync<Models.Entities.Country>(m => m.IsActive, token);
 
-                return await Utilities.ResponseHandler.Success(data.Adapt<Models.WarehouseTypeDto>());
+                return await ResponseHandler.Success(data.Adapt<Models.WarehouseTypeDto>());
             }
             catch (Exception ex)
             {
-                return await Utilities.ResponseHandler.BadRequest(ex);
+                return await ResponseHandler.BadRequest(ex);
             }
         }
     }

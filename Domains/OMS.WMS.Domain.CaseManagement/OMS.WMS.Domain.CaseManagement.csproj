@@ -26,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Shared\OMS.WMS.Utilities\OMS.WMS.Utilities.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
     <ProjectReference Include="..\OMS.WMS.Domain.CaseManagement.Data\OMS.WMS.Domain.CaseManagement.Data.csproj" />
   </ItemGroup>
 

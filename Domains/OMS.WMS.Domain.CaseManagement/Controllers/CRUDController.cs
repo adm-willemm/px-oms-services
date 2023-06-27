@@ -33,11 +33,11 @@ public class CRUDController : ControllerBase
             var result = await createCaseCommandHandler.HandleAsync(model);
             var instance = await caseManagementRepository.GetAsync(result);
 
-            return await Utilities.ResponseHandler.Success(new { newId = result, model = instance });
+            return await ResponseHandler.Success(new { newId = result, model = instance });
         }
         catch (Exception ex)
         {
-            return await Utilities.ResponseHandler.BadRequest(ex);
+            return await ResponseHandler.BadRequest(ex);
         }
     }
     [HttpPost("DeleteCase")]
@@ -47,11 +47,11 @@ public class CRUDController : ControllerBase
         {
             var result = await deleteCaseCommandHandler.HandleAsync(model);
 
-            return await Utilities.ResponseHandler.Success(result);
+            return await ResponseHandler.Success(result);
         }
         catch (Exception ex)
         {
-            return await Utilities.ResponseHandler.BadRequest(ex);
+            return await ResponseHandler.BadRequest(ex);
         }
     }
     [HttpPost("UpdateCase")]
@@ -61,11 +61,11 @@ public class CRUDController : ControllerBase
         {
             var result = await updateCaseCommandHandler.HandleAsync(model);
 
-            return await Utilities.ResponseHandler.Success(result);
+            return await ResponseHandler.Success(result);
         }
         catch (Exception ex)
         {
-            return await Utilities.ResponseHandler.BadRequest(ex);
+            return await ResponseHandler.BadRequest(ex);
         }
     }
 

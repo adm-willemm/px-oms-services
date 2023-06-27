@@ -16,7 +16,7 @@ public class TransformationController : ControllerBase
     public async Task<IActionResult> GeneratePickSlip([FromQuery] Guid forTicket)
     {
         //  use inbound ticket-id to generate a corresponding pick-slip
-        return await Utilities.ResponseHandler.Success<Models.StockTicketDto>(
+        return await ResponseHandler.Success<Models.StockTicketDto>(
                             new Models.StockTicketDto
                             {
                                 Id = Guid.NewGuid()
@@ -30,7 +30,7 @@ public class TransformationController : ControllerBase
     public async Task<IActionResult> GenerateGRN([FromQuery] Guid forTicket)
     {
         //  use inbound ticket-id to generate a corresponding grn
-        return await Utilities.ResponseHandler.Success<Models.StockTicketDto>(
+        return await ResponseHandler.Success<Models.StockTicketDto>(
                             new Models.StockTicketDto
                             {
                                 Id = Guid.NewGuid(),
@@ -45,7 +45,7 @@ public class TransformationController : ControllerBase
     public async Task<IActionResult> GenerateGIN([FromQuery] Guid forTicket)
     {
         //  use inbound ticket-id to generate a corresponding gin
-        return await Utilities.ResponseHandler.Success<Models.StockTicketDto>(
+        return await ResponseHandler.Success<Models.StockTicketDto>(
                             new Models.StockTicketDto
                             {
                                 Id = Guid.NewGuid(),

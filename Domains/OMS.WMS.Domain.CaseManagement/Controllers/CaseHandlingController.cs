@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Domain.CaseManagement.Data.Repositories;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -23,11 +22,11 @@ public class CaseHandlingController : ControllerBase
         {
             var result = await actionCaseCommandHandler.HandleAsync(model);
 
-            return await Utilities.ResponseHandler.Success(result);
+            return await ResponseHandler.Success(result);
         }
         catch (Exception ex)
         {
-            return await Utilities.ResponseHandler.BadRequest(ex);
+            return await ResponseHandler.BadRequest(ex);
         }
     }
 }

@@ -1,0 +1,52 @@
+﻿using Newtonsoft.Json;
+
+namespace BuildingBlocks.Infrastructure.ExtensionsManager;
+
+public static class GenericTypeExtensions
+{
+    public static string GetGenericTypeName(this Type type)
+    {
+        var typeName = string.Empty;
+
+        if (type.IsGenericType)
+        {
+            var genericTypes = string.Join(",", type.GetGenericArguments().Select(t => t.Name).ToArray());
+            typeName = $"{type.Name.Remove(type.Name.IndexOf('`'))}<{genericTypes}>";
+        }
+        else
+        {
+            typeName = type.Name;
+        }
+
+        return typeName;
+    }
+
+    public static string GetGenericTypeName(this object @object)
+    {
+        return @object.GetType().GetGenericTypeName();
+    }
+
+    public static T? DeserializeJson<T>(this string json)
+    {
+        if (json.IsNullOrEmpty())
+        {
+            return default;
+        }
+        return JsonConvert.DeserializeObject<T>(json);
+    }
+
+    public static string? SerializeJson<T>(this T json)
+    {
+        if (json is null)
+        {
+            return default;
+        }
+        return JsonConvert.SerializeObject(json, Formatting.None,
+            new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+    }
+    public static string SerializeValueJson<T>(this T json)
+    {
+        return JsonConvert.SerializeObject(json, Formatting.None,
+            new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+    }
+}

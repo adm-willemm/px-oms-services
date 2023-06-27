@@ -24,11 +24,11 @@ namespace OMS.WMS.Domain.CaseManagement.Controllers
             {
                 var data = await caseManagementRepository.GetCRMCaseStatuses();
 
-                return await Utilities.ResponseHandler.Success(data);
+                return await ResponseHandler.Success(data);
             }
             catch (Exception ex)
             {
-                return await Utilities.ResponseHandler.BadRequest(ex);
+                return await ResponseHandler.BadRequest(ex);
             }
         }
         [HttpGet("GetCRMCases")]
@@ -38,11 +38,11 @@ namespace OMS.WMS.Domain.CaseManagement.Controllers
             {
                 var data = await caseManagementRepository.GetAllAsync();
 
-                return await Utilities.ResponseHandler.Success(data);
+                return await ResponseHandler.Success(data);
             }
             catch (Exception ex)
             {
-                return await Utilities.ResponseHandler.BadRequest(ex);
+                return await ResponseHandler.BadRequest(ex);
             }
         }
         [HttpGet("GetCRMCase({id})")]
@@ -52,11 +52,11 @@ namespace OMS.WMS.Domain.CaseManagement.Controllers
             {
                 var data = await caseManagementRepository.GetAsync(Guid.Parse(id));
 
-                return await Utilities.ResponseHandler.Success(data);
+                return await ResponseHandler.Success(data);
             }
             catch (Exception ex)
             {
-                return await Utilities.ResponseHandler.BadRequest(ex);
+                return await ResponseHandler.BadRequest(ex);
             }
         }
     }

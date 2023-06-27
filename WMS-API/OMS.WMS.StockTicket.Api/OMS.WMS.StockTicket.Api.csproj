@@ -20,9 +20,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Services\OMS.WMS.Services.StockTicket\OMS.WMS.Services.StockTicket.csproj" />
     <ProjectReference Include="..\..\Shared\OMS.WMS.Data\OMS.WMS.Data.csproj" />
-    <ProjectReference Include="..\..\Shared\OMS.WMS.Utilities\OMS.WMS.Utilities.csproj" />
   </ItemGroup>
 
   <ItemGroup>

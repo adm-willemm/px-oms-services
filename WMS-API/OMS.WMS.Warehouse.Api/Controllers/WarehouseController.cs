@@ -4,8 +4,6 @@
 
 namespace OMS.WMS.Warehouse.Api.Controllers
 {
-    using OMS.WMS.Utilities;
-
     [Route("api/[controller]")]
     [ApiController]
     public class WarehouseController : ControllerBase

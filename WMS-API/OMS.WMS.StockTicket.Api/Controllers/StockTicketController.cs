@@ -25,11 +25,11 @@ public class StockTicketController : ControllerBase
         try
         {
             var data = await this.repository.GetAllAsync(token);
-            return await Utilities.ResponseHandler.Success(autoMapper.Map<List<Models.StockTicketDto>>(data));
+            return await ResponseHandler.Success(autoMapper.Map<List<Models.StockTicketDto>>(data));
         }
         catch (Exception ex)
         {
-            return await Utilities.ResponseHandler.BadRequest(ex);
+            return await ResponseHandler.BadRequest(ex);
         }
     }
     [HttpGet("{id}")]
@@ -38,11 +38,11 @@ public class StockTicketController : ControllerBase
         try
         {
             var data = await this.repository.GetAsync(id, token);
-            return await Utilities.ResponseHandler.Success(autoMapper.Map<Models.StockTicketDto>(data));
+            return await ResponseHandler.Success(autoMapper.Map<Models.StockTicketDto>(data));
         }
         catch (Exception ex)
         {
-            return await Utilities.ResponseHandler.BadRequest(ex);
+            return await ResponseHandler.BadRequest(ex);
         }
     }
     [HttpPost]
@@ -54,14 +54,14 @@ public class StockTicketController : ControllerBase
             if (!newId.Equals(Guid.Empty))
             {
                 var data = await this.repository.GetAsync(newId);
-                return await Utilities.ResponseHandler.Accepted($"/Get/{newId}", data);
+                return await ResponseHandler.Accepted($"/Get/{newId}", data);
             }
 
-            return await Utilities.ResponseHandler.UnprocessableEntity(new Exception("The system was unable to process this entity!"));
+            return await ResponseHandler.UnprocessableEntity(new Exception("The system was unable to process this entity!"));
         }
         catch (Exception ex)
         {
-            return await Utilities.ResponseHandler.BadRequest(ex);
+            return await ResponseHandler.BadRequest(ex);
         }
     }
     [HttpPut("{id}")]
@@ -73,14 +73,14 @@ public class StockTicketController : ControllerBase
             if (await this.repository.UpdateAsync(autoMapper.Map<Models.Entities.StockTicket>(model)))
             {
                 var data = await this.repository.GetAsync(model.Id);
-                return await Utilities.ResponseHandler.Accepted($"/Get/{model.Id}", data);
+                return await ResponseHandler.Accepted($"/Get/{model.Id}", data);
             }
 
-            return await Utilities.ResponseHandler.BadRequest();
+            return await ResponseHandler.BadRequest();
         }
         catch (Exception ex)
         {
-            return await Utilities.ResponseHandler.BadRequest(ex);
+            return await ResponseHandler.BadRequest(ex);
         }
     }
     [HttpDelete("{id}")]
@@ -90,14 +90,14 @@ public class StockTicketController : ControllerBase
         {
             if (await this.repository.DeleteAsync(id))
             {
-                return await Utilities.ResponseHandler.Accepted(string.Empty, id);
+                return await ResponseHandler.Accepted(string.Empty, id);
             }
 
-            return await Utilities.ResponseHandler.NoContent();
+            return await ResponseHandler.NoContent();
         }
         catch (Exception ex)
         {
-            return await Utilities.ResponseHandler.BadRequest(ex);
+            return await ResponseHandler.BadRequest(ex);
         }
     }
 }
