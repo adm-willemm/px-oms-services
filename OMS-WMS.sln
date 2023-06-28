@@ -3,15 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.4.33213.308
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Warehouse.Api", "WMS-API\OMS.WMS.Warehouse.Api\OMS.WMS.Warehouse.Api.csproj", "{A5BF39E1-62D6-423D-BB39-C465CC116B88}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Warehouse.Api", "WMS\Services\WareHouse\OMS.WMS.Warehouse.Api\OMS.WMS.Warehouse.Api.csproj", "{A5BF39E1-62D6-423D-BB39-C465CC116B88}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Retailer.Api", "WMS-API\OMS.WMS.Retailer.Api\OMS.WMS.Retailer.Api.csproj", "{04FF7EB1-9B79-466E-8CF1-19DEA926BDA9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Retailer.Api", "WMS\Services\Retailer\OMS.WMS.Retailer.Api\OMS.WMS.Retailer.Api.csproj", "{04FF7EB1-9B79-466E-8CF1-19DEA926BDA9}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Inventory.Api", "WMS-API\OMS.WMS.Inventory.Api\OMS.WMS.Inventory.Api.csproj", "{FABEB770-1399-40A1-B8E1-5149FA9FB97C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Inventory.Api", "WMS\Services\Inventory\OMS.WMS.Inventory.Api\OMS.WMS.Inventory.Api.csproj", "{FABEB770-1399-40A1-B8E1-5149FA9FB97C}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.StockTicket.Api", "WMS-API\OMS.WMS.StockTicket.Api\OMS.WMS.StockTicket.Api.csproj", "{458B299F-FA86-40AF-86A9-715A92D8FE81}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.StockTicket.Api", "WMS\Services\StockTicket\OMS.WMS.StockTicket.Api\OMS.WMS.StockTicket.Api.csproj", "{458B299F-FA86-40AF-86A9-715A92D8FE81}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Approval.Api", "WMS-API\OMS.WMS.Approval.Api\OMS.WMS.Approval.Api.csproj", "{EE8916DF-9112-4F30-9F82-022C93C744DB}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Approval.Api", "WMS\Services\Approval\OMS.WMS.Approval.Api\OMS.WMS.Approval.Api.csproj", "{EE8916DF-9112-4F30-9F82-022C93C744DB}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{04A311BE-4CD8-433C-AA93-7FF1843617BD}"
 	ProjectSection(SolutionItems) = preProject
@@ -21,7 +21,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.IDSUser.Api", "WMS-API\OMS.WMS.IDSUser.Api\OMS.WMS.IDSUser.Api.csproj", "{676B622A-999C-466B-815F-FC93FECB945D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.IDSUser.Api", "WMS\Services\IDSUser\OMS.WMS.IDSUser.Api\OMS.WMS.IDSUser.Api.csproj", "{676B622A-999C-466B-815F-FC93FECB945D}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_proxy-gen", "_proxy-gen", "{E9D640EC-5A65-4124-BAEB-F49529820B39}"
 EndProject
@@ -43,9 +43,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.CRM.Integration.CaseLog
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WMS", "WMS", "{DF2A0142-36A4-4108-BC8F-5E6E34F4DBA6}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Services.Warehouse", "Services\OMS.WMS.Services.Warehouse\OMS.WMS.Services.Warehouse.csproj", "{0C25D088-DE25-4548-8047-9296E6E09DE0}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Services.Warehouse", "WMS\Services\Warehouse\OMS.WMS.Services.Warehouse\OMS.WMS.Services.Warehouse.csproj", "{0C25D088-DE25-4548-8047-9296E6E09DE0}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Services.StockTicket", "Services\OMS.WMS.Services.StockTicket\OMS.WMS.Services.StockTicket.csproj", "{17655CD1-282B-4E31-B7E4-D56FF05A5517}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Services.StockTicket", "WMS\Services\StockTicket\OMS.WMS.Services.StockTicket\OMS.WMS.Services.StockTicket.csproj", "{17655CD1-282B-4E31-B7E4-D56FF05A5517}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BuildingBlocks", "BuildingBlocks", "{0E207D69-0CF6-4033-B917-3137037388A9}"
 EndProject
@@ -55,7 +55,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BuildingBlocks.Infrastructu
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BuildingBlocks.Test", "BuildingBlocks\BuildingBlocks.Test\BuildingBlocks.Test.csproj", "{FC2F3EC8-8D31-4B40-834A-45AEA149313D}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.CaseManagement.Api", "WMS-API\OMS.WMS.CaseManagement.Api\OMS.WMS.CaseManagement.Api.csproj", "{1519FD28-19A0-4457-86DD-D487F47D80F4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.CaseManagement.Api", "WMS\Services\Case\OMS.WMS.CaseManagement.Api\OMS.WMS.CaseManagement.Api.csproj", "{1519FD28-19A0-4457-86DD-D487F47D80F4}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "StockTicket", "StockTicket", "{075BC3B3-5B3B-4607-8609-3E694A9A1AAB}"
 EndProject
@@ -73,7 +73,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Approval", "Approval", "{F4
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Utilities", "Utilities", "{70D5AF25-8C98-42CF-8F5A-FA22F25644FC}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Utilities.Api", "Services\Utilities\OMS.WMS.Utilities.Api\OMS.WMS.Utilities.Api.csproj", "{D9081C32-B976-4CDF-971F-8114E98F1FE5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Utilities.Api", "WMS\Services\Utilities\OMS.WMS.Utilities.Api\OMS.WMS.Utilities.Api.csproj", "{D9081C32-B976-4CDF-971F-8114E98F1FE5}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{182A3962-3E15-4EF8-9E35-6E90E5FB9B54}"
 EndProject

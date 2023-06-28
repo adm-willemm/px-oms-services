@@ -1,0 +1,109 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="wwwroot\oms-wms-web\fonts\flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatar-default.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatar.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-1.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-10.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-11.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-12.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-13.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-14.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-15.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-2.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-3.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-4.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-5.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-6.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-7.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-8.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\avatars\avatar-9.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\favicon.ico" />
+    <Content Remove="wwwroot\oms-wms-web\images\matero.png" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\1.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\10.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\11.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\12.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\13.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\14.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\15.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\16.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\17.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\18.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\19.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\2.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\20.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\3.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\4.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\5.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\6.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\7.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\8.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\images\pixabay\9.jpg" />
+    <Content Remove="wwwroot\oms-wms-web\styles\Material_Icons.css" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\oms-wms-web\scripts\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\oms-wms-web\fonts\flUhRq6tzZclQEJ-Vdg-IuiaDsNcIhQ8tQ.woff2" />
+    <None Include="wwwroot\oms-wms-web\images\avatar-default.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatar.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-1.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-10.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-11.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-12.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-13.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-14.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-15.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-2.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-3.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-4.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-5.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-6.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-7.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-8.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\avatars\avatar-9.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\favicon.ico" />
+    <None Include="wwwroot\oms-wms-web\images\matero.png" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\1.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\10.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\11.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\12.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\13.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\14.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\15.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\16.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\17.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\18.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\19.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\2.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\20.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\3.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\4.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\5.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\6.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\7.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\8.jpg" />
+    <None Include="wwwroot\oms-wms-web\images\pixabay\9.jpg" />
+    <None Include="wwwroot\oms-wms-web\styles\Material_Icons.css" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
+	</ItemGroup>
+
+</Project>
