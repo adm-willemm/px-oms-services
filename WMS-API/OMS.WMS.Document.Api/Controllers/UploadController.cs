@@ -1,6 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Constants;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.StaticFiles;
-using OMS.WMS.Models.Constants;
 
 namespace OMS.WMS.Document.Controllers
 {
@@ -76,7 +76,7 @@ namespace OMS.WMS.Document.Controllers
         {
             if (_contentTypeProvider.TryGetContentType(file.FileName, out var contentType))
             {
-                if (ContentTypeToExtensionMap._contentTypeToExtensionMap.TryGetValue(contentType, out var extension))
+                if (ContentTypeConstants._contentTypeToExtensionMap.TryGetValue(contentType, out var extension))
                 {
                     return extension;
                 }

@@ -1,5 +1,8 @@
 
 using AutoMapper;
+using BuildingBlocks.Domain.Entities.StockTicketEntities;
+using BuildingBlocks.Domain.Models.Request.ApprovalRequests;
+using BuildingBlocks.Domain.Models.Request.StockTicketRequests;
 
 namespace OMS.WMS.StockTicket.Api;
 
@@ -7,12 +10,12 @@ public class MappingProfile : Profile
 {
 	public MappingProfile()
 	{
-        CreateMap<Models.Entities.StockTicket, Models.StockTicketDto>();
-        CreateMap<Models.Entities.StockTicketApproval, Models.StockTicketApprovalDto>();
-        CreateMap<Models.Entities.StockTicketItem, Models.StockTicketItemDto>();
-        CreateMap<Models.Entities.StockTicketStatus, Models.StockTicketStatusDto>();
-        CreateMap<Models.Entities.StockTicketStatusChange, Models.StockTicketStatusChangeDto>();
-        CreateMap<Models.Entities.StockTicketType, Models.StockTicketTypeDto>();
-        CreateMap<Models.Entities.StockTicketWorkflow, Models.StockTicketWorkflowDto>();
+        CreateMap<BuildingBlocks.Domain.Entities.StockTicketEntities.StockTicket, StockTicketDto>();
+        CreateMap<StockTicketApproval, StockTicketApprovalDto>();
+        CreateMap<StockTicketItem, StockTicketItemDto>();
+        CreateMap<StockTicketStatus, StockTicketStatusDto>();
+        CreateMap<StockTicketStatusChange, StockTicketStatusChangeDto>();
+        CreateMap<StockTicketType, StockTicketTypeDto>();
+        CreateMap<StockTicketWorkflow, StockTicketWorkflowDto>();
     }
 }

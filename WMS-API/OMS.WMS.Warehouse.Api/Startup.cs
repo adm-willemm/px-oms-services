@@ -1,5 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Framework.Dto;
+using OMS.WMS.Data;
 
 namespace OMS.WMS.Warehouse.Api
 {
@@ -23,13 +23,13 @@ namespace OMS.WMS.Warehouse.Api
             services.AddEndpointsApiExplorer();
             services.AddSwaggerGen();
 
-            services.AddDbContext<Data.OMSWMSDbContext>(
+            services.AddDbContext<OMSWMSDbContext>(
                                 options => options
                                                 .UseSqlServer(
                                                     Environment.GetEnvironmentVariable(Configuration.GetConnectionString("oms-wms-conn"), EnvironmentVariableTarget.Machine)?.Replace("{0}", AppDomain.CurrentDomain.FriendlyName).Replace("\\\\", "\\"))
                                                 .EnableDetailedErrors());
 
-            services.AddScoped<Services.Workflow.IWorkflowService, Services.Workflow.WorkflowService>();
+            //services.AddScoped<IWorkflowService, WorkflowService>();
         }
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {

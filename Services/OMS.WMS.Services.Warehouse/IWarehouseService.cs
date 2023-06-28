@@ -1,7 +1,7 @@
-﻿using System.Linq.Expressions;
+﻿using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Contracts;
 
 namespace OMS.WMS.Services.Warehouse;
 
-public interface IWarehouseService : Data.Interfaces.IBaseService<Models.Entities.Warehouse>
+public interface IWarehouseService : IBaseService<WareHouse>
 {
 }

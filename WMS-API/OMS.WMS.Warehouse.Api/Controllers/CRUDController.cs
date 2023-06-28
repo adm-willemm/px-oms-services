@@ -1,10 +1,11 @@
-﻿using Newtonsoft.Json.Linq;
-using System.Globalization;
-using System.Linq;
-
+﻿using BuildingBlocks.Domain;
+using BuildingBlocks.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
-
+using OMS.WMS.Services.Warehouse;
+using BuildingBlocks.Domain.Entities.WareHouseEntities;
+using OMS.WMS.Warehouse.Api.Validators;
 using FluentValidation;
+using Mapster;
 
 namespace OMS.WMS.Warehouse.Api.Controllers
 {
@@ -13,11 +14,11 @@ namespace OMS.WMS.Warehouse.Api.Controllers
     public class CRUDController : ControllerBase
     {
         private readonly AutoMapper.IMapper autoMapper;
-        private readonly Services.Warehouse.IWarehouseService repository;
+        private readonly IWarehouseService repository;
 
         public CRUDController(
                         AutoMapper.IMapper mpr,
-                        Services.Warehouse.IWarehouseService iwhsvc)
+                        IWarehouseService iwhsvc)
         {
             autoMapper = mpr;
             this.repository = iwhsvc;
@@ -28,8 +29,8 @@ namespace OMS.WMS.Warehouse.Api.Controllers
         {
             try
             {
-                var data = await this.repository.GetAllAsync(token);
-                return await ResponseHandler.Success(autoMapper.Map<List<Models.WarehouseDto>>(data));
+                var data = await this.repository.GetAllAsync(token); 
+                return await ResponseHandler.Success(data.Adapt<List<WarehouseDto>>());
             }
             catch (Exception ex)
             {
@@ -42,7 +43,7 @@ namespace OMS.WMS.Warehouse.Api.Controllers
             try
             {
                 var data = await this.repository.GetAsync(id, token);
-                return await ResponseHandler.Success(autoMapper.Map<Models.WarehouseDto>(data));
+                return await ResponseHandler.Success(data.Adapt<WarehouseDto>());
             }
             catch (Exception ex)
             {
@@ -50,12 +51,12 @@ namespace OMS.WMS.Warehouse.Api.Controllers
             }
         }
         [HttpPost]
-        public async Task<IActionResult> Post([FromBody] Models.WarehouseDto model, CancellationToken token = default)
+        public async Task<IActionResult> Post([FromBody] WarehouseDto model, CancellationToken token = default)
         {
             try
             {
-                await new Data.Validators.WarehouseValidator().ValidateAndThrowAsync(model);
-                var newId = await this.repository.InsertAsync(autoMapper.Map<Models.Entities.Warehouse>(model), token);
+                await new WarehouseValidator().ValidateAndThrowAsync(model);
+                var newId = await this.repository.InsertAsync(model.Adapt<WareHouse>(), token);
                 if (!newId.Equals(Guid.Empty))
                 {
                     var data = await this.repository.GetAsync(newId);
@@ -70,12 +71,12 @@ namespace OMS.WMS.Warehouse.Api.Controllers
             }
         }
         [HttpPut("{id}")]
-        public async Task<IActionResult> Put(int id, [FromBody] Models.WarehouseDto model)
+        public async Task<IActionResult> Put(int id, [FromBody] WarehouseDto model)
         {
             try
             {
-                await new Data.Validators.WarehouseValidator().ValidateAndThrowAsync(model);
-                if (await this.repository.UpdateAsync(autoMapper.Map<Models.Entities.Warehouse>(model)))
+                await new WarehouseValidator().ValidateAndThrowAsync(model);
+                if (await this.repository.UpdateAsync(model.Adapt<WareHouse>()))
                 {
                     var data = await this.repository.GetAsync(model.Id);
                     return await ResponseHandler.Accepted($"/Get/{model.Id}", data);

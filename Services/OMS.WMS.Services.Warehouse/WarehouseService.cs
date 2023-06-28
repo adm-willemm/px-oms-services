@@ -1,34 +1,32 @@
 ﻿
-using Microsoft.EntityFrameworkCore;
 using FluentValidation;
+using Mapster;
+using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 
 namespace OMS.WMS.Services.Warehouse;
 
 public class WarehouseService : IWarehouseService
 {
-    private readonly AutoMapper.IMapper autoMapper;
     private readonly OMSWMSDbContext context;
 
     public WarehouseService(
-                        AutoMapper.IMapper mpr,
                         Data.OMSWMSDbContext ctxt)
     {
         this.context = ctxt;
-        this.autoMapper = mpr;
     }
 
-    public async Task<List<Models.Entities.Warehouse>> GetAllAsync(CancellationToken token = default)
+    public async Task<List<WareHouse>> GetAllAsync(CancellationToken token = default)
     {
         return await this.context.Warehouses
                                         .Where(m => m.IsActive)
                                         .ToListAsync(token);
     }
-    public async Task<Models.Entities.Warehouse?> GetAsync(Guid id, CancellationToken token = default)
+    public async Task<WareHouse?> GetAsync(Guid id, CancellationToken token = default)
     {
         return await this.context.Warehouses.SingleOrDefaultAsync(m => m.Id == id);
     }
-    public async Task<Guid> InsertAsync(Models.Entities.Warehouse model, CancellationToken token = default)
+    public async Task<Guid> InsertAsync(WareHouse model, CancellationToken token = default)
     {
         var instance = await this.context.Warehouses.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance == null)
@@ -41,12 +39,12 @@ public class WarehouseService : IWarehouseService
 
         throw new InvalidDataException("An existing record match was found, insert failed!");
     }
-    public async Task<bool> UpdateAsync(Models.Entities.Warehouse model, CancellationToken token = default)
+    public async Task<bool> UpdateAsync(WareHouse model, CancellationToken token = default)
     {
         var instance = await this.context.Warehouses.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance != null)
         {
-            autoMapper.Map(model, instance);
+            model.Adapt(instance);
             return await this.context.SaveChangesAsync() > 0;
         }
 

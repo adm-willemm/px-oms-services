@@ -17,7 +17,7 @@ public class HttpClientServiceTest
     private readonly Mock<IHttpClientFactory> _httpClientFactoryMock;
     private readonly HttpClient _httpClientMock;
 
-    private readonly HttpClientService _httpClientService;
+    private readonly ApiService _httpClientService;
     private Mock<HttpMessageHandler> _mockHttpMessageHandler;
 
     public HttpClientServiceTest()
@@ -28,7 +28,7 @@ public class HttpClientServiceTest
 
         _httpClientMock = new HttpClient(_mockHttpMessageHandler.Object);
 
-        _httpClientService = new HttpClientService(_httpClientFactoryMock.Object);
+        _httpClientService = new ApiService(_httpClientFactoryMock.Object);
 
         _httpClientFactoryMock.Setup(_ => _.CreateClient(It.IsAny<string>())).Returns(_httpClientMock);
 

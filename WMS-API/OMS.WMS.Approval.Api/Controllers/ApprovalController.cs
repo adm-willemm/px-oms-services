@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Entities.StockTicketEntities;
+using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -9,7 +10,7 @@ namespace OMS.WMS.Approval.Api.Controllers
     public class ApprovalController : ControllerBase
     {
         [HttpPost("SubmitForApproval")]
-        public async Task<IActionResult> SubmitForApproval([FromBody] Models.Entities.StockTicket model)
+        public async Task<IActionResult> SubmitForApproval([FromBody] StockTicket model)
         {
             try
             {

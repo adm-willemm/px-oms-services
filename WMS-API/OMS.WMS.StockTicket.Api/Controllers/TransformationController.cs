@@ -1,4 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain;
+using BuildingBlocks.Domain.Models.Request.StockTicketRequests;
+using BuildingBlocks.Infrastructure;
+using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -16,8 +19,8 @@ public class TransformationController : ControllerBase
     public async Task<IActionResult> GeneratePickSlip([FromQuery] Guid forTicket)
     {
         //  use inbound ticket-id to generate a corresponding pick-slip
-        return await ResponseHandler.Success<Models.StockTicketDto>(
-                            new Models.StockTicketDto
+        return await ResponseHandler.Success<StockTicketDto>(
+                            new StockTicketDto
                             {
                                 Id = Guid.NewGuid()
                             });
@@ -30,8 +33,8 @@ public class TransformationController : ControllerBase
     public async Task<IActionResult> GenerateGRN([FromQuery] Guid forTicket)
     {
         //  use inbound ticket-id to generate a corresponding grn
-        return await ResponseHandler.Success<Models.StockTicketDto>(
-                            new Models.StockTicketDto
+        return await ResponseHandler.Success<StockTicketDto>(
+                            new StockTicketDto
                             {
                                 Id = Guid.NewGuid(),
                                 
@@ -45,8 +48,8 @@ public class TransformationController : ControllerBase
     public async Task<IActionResult> GenerateGIN([FromQuery] Guid forTicket)
     {
         //  use inbound ticket-id to generate a corresponding gin
-        return await ResponseHandler.Success<Models.StockTicketDto>(
-                            new Models.StockTicketDto
+        return await ResponseHandler.Success<StockTicketDto>(
+                            new StockTicketDto
                             {
                                 Id = Guid.NewGuid(),
 

@@ -1,5 +1,6 @@
-﻿
-using FluentValidation;
+﻿using BuildingBlocks.Domain.Models.Request.StockTicketRequests;
+using BuildingBlocks.Infrastructure;
+using Mapster;
 using Microsoft.AspNetCore.Mvc;
 
 namespace OMS.WMS.StockTicket.Api.Controllers;
@@ -25,7 +26,7 @@ public class StockTicketController : ControllerBase
         try
         {
             var data = await this.repository.GetAllAsync(token);
-            return await ResponseHandler.Success(autoMapper.Map<List<Models.StockTicketDto>>(data));
+            return await ResponseHandler.Success(data.Adapt<List<StockTicketDto>>());
         }
         catch (Exception ex)
         {
@@ -38,7 +39,7 @@ public class StockTicketController : ControllerBase
         try
         {
             var data = await this.repository.GetAsync(id, token);
-            return await ResponseHandler.Success(autoMapper.Map<Models.StockTicketDto>(data));
+            return await ResponseHandler.Success(data.Adapt<StockTicketDto>());
         }
         catch (Exception ex)
         {
@@ -46,11 +47,11 @@ public class StockTicketController : ControllerBase
         }
     }
     [HttpPost]
-    public async Task<IActionResult> Post([FromBody] Models.StockTicketDto model, CancellationToken token = default)
+    public async Task<IActionResult> Post([FromBody] StockTicketDto model, CancellationToken token = default)
     {
         try
         {
-            var newId = await this.repository.InsertAsync(autoMapper.Map<Models.Entities.StockTicket>(model), token);
+            var newId = await this.repository.InsertAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicketEntities.StockTicket>(), token);
             if (!newId.Equals(Guid.Empty))
             {
                 var data = await this.repository.GetAsync(newId);
@@ -65,12 +66,12 @@ public class StockTicketController : ControllerBase
         }
     }
     [HttpPut("{id}")]
-    public async Task<IActionResult> Put(int id, [FromBody] Models.StockTicketDto model)
+    public async Task<IActionResult> Put(int id, [FromBody] StockTicketDto model)
     {
         try
         {
             //await new Data.Validators.StockTicketValidator().ValidateAndThrowAsync(model);
-            if (await this.repository.UpdateAsync(autoMapper.Map<Models.Entities.StockTicket>(model)))
+            if (await this.repository.UpdateAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicketEntities.StockTicket>()))
             {
                 var data = await this.repository.GetAsync(model.Id);
                 return await ResponseHandler.Accepted($"/Get/{model.Id}", data);

@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using Microsoft.Extensions.Configuration;
+using Newtonsoft.Json;
 
 namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
@@ -48,5 +49,10 @@ public static class GenericTypeExtensions
     {
         return JsonConvert.SerializeObject(json, Formatting.None,
             new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+    }
+
+    public static T BindConfigSection<T>(this IConfiguration configuration) where T : new()
+    {
+        return configuration.GetSection(typeof(T).Name).BindConfigSection<T>();
     }
 }

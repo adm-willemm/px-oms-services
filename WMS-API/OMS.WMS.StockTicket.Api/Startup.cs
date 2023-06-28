@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Data.Services;
 
 namespace OMS.WMS.StockTicket.Api
 {

@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Entities.StockTicketEntities;
+using BuildingBlocks.Infrastructure;
+using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -9,7 +11,7 @@ namespace OMS.WMS.Warehouse.Api.Controllers
     public class WarehouseController : ControllerBase
     {
         [HttpPost("SubmitStockTicket")]
-        public async Task<IActionResult> SubmitStockTicket([FromBody] Models.Entities.StockTicket model)
+        public async Task<IActionResult> SubmitStockTicket([FromBody] StockTicket model)
         {
             try
             {

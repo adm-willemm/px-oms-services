@@ -15,17 +15,11 @@
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.17.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
     <PackageReference Include="System.IO.FileSystem.Primitives" Version="4.3.0" />
-    <PackageReference Include="AutoMapper" Version="12.0.1" />
     <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Services\OMS.WMS.Services.Warehouse\OMS.WMS.Services.Warehouse.csproj" />
-    <ProjectReference Include="..\..\Services\OMS.WMS.Services.Workflow\OMS.WMS.Services.Workflow.csproj" />
-    <ProjectReference Include="..\..\Shared\OMS.WMS.Data\OMS.WMS.Data.csproj" />
-    <ProjectReference Include="..\..\Shared\OMS.WMS.Framework\OMS.WMS.Framework.csproj" />
-    <ProjectReference Include="..\..\Shared\OMS.WMS.Models\OMS.WMS.Models.csproj" />
   </ItemGroup>
 
 	<Target Name="SwaggerPostBuildTarget" AfterTargets="Build">

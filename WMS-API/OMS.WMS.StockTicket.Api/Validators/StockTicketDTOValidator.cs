@@ -1,8 +1,10 @@
-﻿using FluentValidation;
+﻿using BuildingBlocks.Domain;
+using BuildingBlocks.Domain.Models.Request.StockTicketRequests;
+using FluentValidation;
 
 namespace OMS.WMS.StockTicket.Api.Validators
 {
-    public class StockTicketDtoValidator: AbstractValidator<Models.StockTicketDto>
+    public class StockTicketDtoValidator: AbstractValidator<StockTicketDto>
     {
         public StockTicketDtoValidator() {
             RuleFor(m => m.FromWarehouseId).NotNull().NotEqual(Guid.Empty);

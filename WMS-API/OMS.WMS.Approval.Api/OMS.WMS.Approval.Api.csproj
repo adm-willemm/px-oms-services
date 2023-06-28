@@ -20,7 +20,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
-    <ProjectReference Include="..\..\Shared\OMS.WMS.Models\OMS.WMS.Models.csproj" />
   </ItemGroup>
 
 	<Target Name="SwaggerPostBuildTarget" AfterTargets="Build">
