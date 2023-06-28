@@ -274,7 +274,7 @@ public class CRMRequestTypeDto : BaseDtoReferenceType<CRMRequestTypeDto, Entitie
     public IList<CRMCaseDto> CRMCases { get; } = new List<CRMCaseDto>();
     public IList<CRMTypeRequestCategoryItemMapDto> CRMTypeRequestCategoryItemMaps { get; } = new List<CRMTypeRequestCategoryItemMapDto>();
 }
-public class CRMServiceCaseItemDto : BaseDtoType<CRMServiceCaseItemDto, Entities.CRMServiceCaseItem>
+public class CRMServiceCaseItemDto : BaseDtoType<CRMServiceCaseItemDto, CRMServiceCaseItem>
 {
     public string Code { get; set; } = null!;
     public string Description { get; set; } = null!;
@@ -283,7 +283,7 @@ public class CRMServiceCaseItemDto : BaseDtoType<CRMServiceCaseItemDto, Entities
     public IList<CRMCaseDto> CRMCases { get; } = new List<CRMCaseDto>();
     public IList<CRMTypeRequestCategoryItemMapDto> CRMTypeRequestCategoryItemMaps { get; } = new List<CRMTypeRequestCategoryItemMapDto>();
 }
-public class CRMServiceCaseTypeDto : BaseDtoReferenceType<CRMServiceCaseTypeDto, Entities.CRMServiceCaseType>
+public class CRMServiceCaseTypeDto : BaseDtoReferenceType<CRMServiceCaseTypeDto, CRMServiceCaseType>
 {
 }
 public class CRMServiceTypeDto : BaseDtoReferenceType<CRMServiceTypeDto, Entities.CRMServiceType>
@@ -1008,7 +1008,7 @@ public class StockAdjustmentReasonDto : BaseDtoReferenceType<StockAdjustmentReas
 {
     public List<StockAdjustmentHeaderDto> StockAdjustmentHeaders { get; } = new List<StockAdjustmentHeaderDto>();
 }
-public class StockTakeDto : BaseDtoType<StockTakeDto, Entities.StockTake>
+public class StockTakeDto : BaseDtoType<StockTakeDto, StockTake>
 {
     public Guid AccountingPeriodId { get; set; }
     public Guid WarehouseId { get; set; }
@@ -1036,7 +1036,7 @@ public class StockTakeApprovalHeaderDto : BaseDtoType<StockTakeApprovalHeaderDto
     public Guid ApprovalHeaderId { get; set; }
     public int StockTicketTypeId { get; set; }
 }
-public class StockTakeItemDto : BaseDtoType<StockTakeItemDto, Entities.StockTakeItem>
+public class StockTakeItemDto : BaseDtoType<StockTakeItemDto, StockTakeItem>
 {
     public Guid StockTakeId { get; set; }
     public Guid InventoryId { get; set; }
@@ -1049,17 +1049,17 @@ public class StockTakeItemDto : BaseDtoType<StockTakeItemDto, Entities.StockTake
     public StockTakeDto StockTake { get; set; } = null!;
     public StockTakeItemStatusDto StockTakeItemStatus { get; set; } = null!;
 }
-public class StockTakeItemStatusDto : BaseDtoReferenceType<StockTakeItemStatusDto, Entities.StockTakeItemStatus>
+public class StockTakeItemStatusDto : BaseDtoReferenceType<StockTakeItemStatusDto, StockTakeItemStatus>
 {
     public List<StockTakeItemDto> StockTakeItems { get; } = new List<StockTakeItemDto>();
 }
-public class StockTakeStatusDto : BaseDtoReferenceType<StockTakeStatusDto, Entities.StockTakeStatus>
+public class StockTakeStatusDto : BaseDtoReferenceType<StockTakeStatusDto, StockTakeStatus>
 {
     public List<StockTakeDto> StockTakes { get; } = new List<StockTakeDto>();
 }
 
 
-public class StockTransactionDto : BaseDtoType<StockTransactionDto, Entities.StockTransaction>
+public class StockTransactionDto : BaseDtoType<StockTransactionDto, StockTransaction>
 {
     public Guid StockTicketId { get; set; }
     public Guid WareHouseId { get; set; }

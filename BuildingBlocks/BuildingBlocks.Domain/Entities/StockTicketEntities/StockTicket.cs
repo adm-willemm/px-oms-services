@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Entities.WareHouseEntities;
+﻿using BuildingBlocks.Domain.Entities.InventoryEntities;
+using BuildingBlocks.Domain.Entities.WareHouseEntities;
 
 namespace BuildingBlocks.Domain.Entities.StockTicketEntities;
 

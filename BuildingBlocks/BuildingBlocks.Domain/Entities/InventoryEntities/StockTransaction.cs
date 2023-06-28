@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain.Entities.StockTicketEntities;
 using BuildingBlocks.Domain.Entities.WareHouseEntities;
 
-namespace BuildingBlocks.Domain.Entities;
+namespace BuildingBlocks.Domain.Entities.InventoryEntities;
 
 public partial class StockTransaction
 {
@@ -28,6 +28,6 @@ public partial class StockTransaction
     public Guid? ModifiedBy { get; set; }
 
     public virtual StockTicket StockTicket { get; set; } = null!;
-     
+
     public virtual WareHouse WareHouse { get; set; } = null!;
 }

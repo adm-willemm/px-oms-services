@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace BuildingBlocks.Domain.Entities;
+namespace BuildingBlocks.Domain.Entities.CaseEntities;
 
 public partial class CRMServiceCaseType
 {

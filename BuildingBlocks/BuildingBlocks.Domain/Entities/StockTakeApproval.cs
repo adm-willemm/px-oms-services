@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Entities.ApprovalEntities;
+using BuildingBlocks.Domain.Entities.InventoryEntities;
 
 namespace BuildingBlocks.Domain.Entities;
 

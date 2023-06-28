@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿namespace BuildingBlocks.Domain.Entities.CaseEntities;
 
-namespace BuildingBlocks.Domain.Entities;
-
-public partial class StockTakeItemStatus
+public partial class CRMServiceCaseItem
 {
     public int Id { get; set; }
 
@@ -23,5 +20,7 @@ public partial class StockTakeItemStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<StockTakeItem> StockTakeItems { get; } = new List<StockTakeItem>();
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+
+    public virtual ICollection<CRMTypeRequestCategoryItemMap> CRMTypeRequestCategoryItemMaps { get; } = new List<CRMTypeRequestCategoryItemMap>();
 }
