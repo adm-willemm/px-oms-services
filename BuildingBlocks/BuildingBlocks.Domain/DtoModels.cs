@@ -9,6 +9,8 @@ using BuildingBlocks.Domain.Entities.WareHouseEntities;
 using BuildingBlocks.Domain.Models.Request.ApprovalRequests;
 using BuildingBlocks.Domain.Models.Request.StockTicketRequests;
 using BuildingBlocks.Domain.Models.Request.UtilitiesRequests.Barcode;
+using Microsoft.AspNetCore.Http;
+using System.ComponentModel.DataAnnotations;
 
 namespace BuildingBlocks.Domain;
 
@@ -42,7 +44,13 @@ public class AddressTypeDto : BaseDtoReferenceType<AddressTypeDto, Entities.Addr
     public List<CompanyAddressDto> CompanyAddresses { get; } = new List<CompanyAddressDto>();
 }
 
+public class DocumentUploadDto 
+{
+    public string Name { get; set; }
 
+    [Required(ErrorMessage ="Please provide a document.")]
+    public IFormFile File { get; set; }
+}
 public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 {
     public Guid? ParentCompanyId { get; set; }

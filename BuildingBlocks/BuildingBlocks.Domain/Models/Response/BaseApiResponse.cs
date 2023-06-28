@@ -1,9 +1,10 @@
-﻿using System.Net;
+﻿using BuildingBlocks.Domain.Constants;
+using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 
 namespace BuildingBlocks.Domain.Models.Response;
 
-public class BaseApiResponse<T>
+public class BaseApiResponse<T> 
 {
     public bool Success { get; set; }
     public T Data { get; set; }
@@ -49,5 +50,5 @@ public class BaseApiResponse<T>
         };
     }
 }
-
+ 
 

@@ -5,6 +5,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Microsoft.AspNetCore.StaticFiles;
 
 namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 

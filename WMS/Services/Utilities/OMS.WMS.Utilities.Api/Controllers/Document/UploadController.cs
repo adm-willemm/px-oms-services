@@ -1,6 +1,6 @@
-﻿using BuildingBlocks.Domain.Constants;
+﻿using BuildingBlocks.Domain;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.StaticFiles;
 
 namespace OMS.WMS.Utilities.Api.Controllers.Document
 {
@@ -8,16 +8,14 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
     [ApiController]
     public class UploadController : ControllerBase
     {
-        private readonly FileExtensionContentTypeProvider _contentTypeProvider;
         private readonly string _tempFolderPath;
 
         public UploadController()
         {
-            _contentTypeProvider = new FileExtensionContentTypeProvider();
             _tempFolderPath = Path.GetTempPath();
         }
         [HttpPost]
-        public IActionResult Upload([FromForm] Document document)
+        public IActionResult Upload([FromForm] DocumentUploadDto document)
         {
             if (document.File.Length > 0)
             {
@@ -25,7 +23,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
                 var referenceToken = Guid.NewGuid();
 
                 // Get the file extension from the inbound file's mime type
-                var fileExtension = GetFileExtensionFromMimeType(document.File);
+                var fileExtension = document.File.GetFileExtensionFromMimeType();
 
                 // Construct the file path using the reference token and file extension
                 var filePath = Path.Combine(_tempFolderPath, referenceToken + fileExtension);
@@ -44,6 +42,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
                 return BadRequest();
             }
         }
+
         //[HttpPost]
         //public IActionResult Upload([FromForm] Document document)
         //{
@@ -72,23 +71,6 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
         //        return BadRequest();
         //    }
         //}
-        private string GetFileExtensionFromMimeType(IFormFile file)
-        {
-            if (_contentTypeProvider.TryGetContentType(file.FileName, out var contentType))
-            {
-                if (ContentTypeConstants._contentTypeToExtensionMap.TryGetValue(contentType, out var extension))
-                {
-                    return extension;
-                }
-            }
-
-            return ".bin";
-        }
-        public class Document
-        {
-            public string Name { get; set; }
-            public IFormFile File { get; set; }
-        }
 
     }
 }

@@ -71,7 +71,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Utilities", "Utilities", "{
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Utilities.Api", "WMS\Services\Utilities\OMS.WMS.Utilities.Api\OMS.WMS.Utilities.Api.csproj", "{D9081C32-B976-4CDF-971F-8114E98F1FE5}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{182A3962-3E15-4EF8-9E35-6E90E5FB9B54}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{182A3962-3E15-4EF8-9E35-6E90E5FB9B54}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.StockTicket.Test", "WMS\Services\StockTicket\Test\OMS.WMS.StockTicket.Test\OMS.WMS.StockTicket.Test.csproj", "{4FE56E36-623C-4BA5-9CF1-E30D2C7C8BFE}"
 EndProject

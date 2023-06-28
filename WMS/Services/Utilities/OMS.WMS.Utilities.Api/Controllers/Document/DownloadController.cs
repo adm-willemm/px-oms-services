@@ -1,23 +1,20 @@
 ﻿
 using BuildingBlocks.Domain;
+using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.StaticFiles;
 using System.IO.Compression;
-
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace OMS.WMS.Utilities.Api.Controllers.Document
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class DownloadController : ControllerBase
+    public class DownloadController : CustomController
     {
-        private readonly FileExtensionContentTypeProvider _contentTypeProvider;
         private readonly string _tempFolderPath;
 
         public DownloadController()
         {
-            _contentTypeProvider = new FileExtensionContentTypeProvider();
             _tempFolderPath = Path.GetTempPath();
         }
 
@@ -44,10 +41,10 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
             }
             else
             {
-                return NotFound(fileId);
+                return CustomResponse(ApiStatusConstants.NotFound);
             }
 
-            var contentType = GetContentType(filePath);
+            var contentType = filePath.GetContentTypeFromFilePath();
 
             // Compress the content stream
             var compressedStream = new MemoryStream();
@@ -72,18 +69,6 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
 
             //// Return the file as a response
             return File(System.IO.File.ReadAllBytes(filePath), contentType, Path.GetFileName(filePath));
-
-
-        }
-
-        private string GetContentType(string filePath)
-        {
-            if (_contentTypeProvider.TryGetContentType(filePath, out var contentType))
-            {
-                return contentType;
-            }
-
-            return "application/octet-stream";
         }
     }
 }
