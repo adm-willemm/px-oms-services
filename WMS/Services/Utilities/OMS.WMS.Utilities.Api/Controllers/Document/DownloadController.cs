@@ -1,6 +1,4 @@
-﻿
-using BuildingBlocks.Domain;
-using BuildingBlocks.Domain.Constants;
+﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
 using System.IO.Compression;
@@ -9,25 +7,21 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class DownloadController : CustomController
+    public class DownloadController : ControllerBase 
     {
         private readonly string _tempFolderPath;
+        private readonly IFileProvider _fileProvider; 
 
-        public DownloadController()
+        public DownloadController(IFileProvider fileProvider)
         {
+            _fileProvider = fileProvider; 
             _tempFolderPath = Path.GetTempPath();
         }
 
         [HttpGet("{fileId}")]
         public IActionResult Get(string fileId)
         {
-            //  get document record from file id
-            DocumentDto model = new DocumentDto();
-
-            //  pull file instance from graveyard storage directory... nb! _tempFolderPath wlil be configured storage directory!
-            var localPath = Path.Combine(_tempFolderPath, fileId);
-
-            var matchingFiles = Directory.GetFiles(_tempFolderPath, $"{fileId}.*");
+            var matchingFiles = _fileProvider.GetFiles(_tempFolderPath, $"{fileId}.*");
             //, Path.GetExtension(model.FileName)
             // Get the file's mime type
 
@@ -41,7 +35,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
             }
             else
             {
-                return CustomResponse(ApiStatusConstants.NotFound);
+                return NotFound(fileId);
             }
 
             var contentType = filePath.GetContentTypeFromFilePath();
@@ -69,6 +63,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
 
             //// Return the file as a response
             return File(System.IO.File.ReadAllBytes(filePath), contentType, Path.GetFileName(filePath));
+
         }
     }
 }

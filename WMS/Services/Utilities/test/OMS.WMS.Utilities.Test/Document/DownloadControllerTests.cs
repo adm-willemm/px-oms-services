@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Hosting;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Utilities.Api;
 using OMS.WMS.Utilities.Api.Controllers.Document;
 using System.IO.Abstractions;
 
@@ -8,42 +9,54 @@ namespace OMS.WMS.Utilities.Test.Document;
 public class DownloadControllerTests
 {
     private readonly DownloadController _controller;
-    private readonly Mock<IWebHostEnvironment> _webHostEnvironmentMock;
+    private Mock<IFileSystem> _fileSystemMock;
+
+    // Create a mock of the Directory class
+    private Mock<IFileProvider> _directoryMock;
+    private Mock<IPath> _pathMock; 
 
     public DownloadControllerTests()
     {
-        // Create mock for IWebHostEnvironment
-        _webHostEnvironmentMock = new Mock<IWebHostEnvironment>();
+        // Mock the necessary dependencies
+        _fileSystemMock = new Mock<IFileSystem>();
+        _directoryMock = new Mock<IFileProvider>();
+        _pathMock = new Mock<IPath>();
 
-        // Set up temporary folder path
-        _webHostEnvironmentMock.Setup(m => m.WebRootPath).Returns("C:\\Temp");
+        //var mock = TypeMock.MockManager.Mock(typeof(Directory));
 
-        // Initialize controller with the mocked dependencies
-        _controller = new DownloadController();
+        _controller = new DownloadController(_directoryMock.Object);
     }
 
     [Fact]
-    public void Get_ExistingFile_ReturnsFile()
+    public void Get_Returns_File_When_FileExists()
     {
         // Arrange
-        string fileId = "exampleFileId";
-        string filePath = "C:\\Temp\\exampleFileId.txt";
+        var fileId = "exampleFileId";
+        var tempFolderPath = Path.GetTempPath(); // Replace with actual temp folder path
 
-        // Mock the existence of the file
-        MockFile.Exists(filePath, true);
+        var matchingFiles = new[] { $"{fileId}.*" };
+        var filePath = $"{tempFolderPath}{matchingFiles[0]}";
+        var fileContents = new byte[] { 1, 2, 3 }; // Replace with actual file contents
 
-        // Mock the file content
-        byte[] fileContent = new byte[] { 0x41, 0x42, 0x43 }; // Example content
-        MockFile.ReadAllBytes(filePath, fileContent);
+        // Arrange
+
+        _pathMock.Setup(m => m.GetTempPath()).Returns(tempFolderPath);
+
+        _directoryMock.Setup(m => m.GetFiles(It.IsAny<string>(), It.IsAny<string>())).Returns(matchingFiles);
+
+        var contentType = filePath.GetContentTypeFromFilePath(); // Replace with expected content type
 
         // Act
-        var result = _controller.Get(fileId) as FileContentResult;
+        var result = _controller.Get(fileId);
 
         // Assert
         Assert.NotNull(result);
-        Assert.Equal("text/plain", result.ContentType);
-        Assert.Equal(fileContent, result.FileContents);
-        Assert.Equal("exampleFileId.txt", result.FileDownloadName);
+        Assert.IsType<FileContentResult>(result);
+
+        var fileResult = (FileContentResult)result;
+        Assert.Equal(fileContents, fileResult.FileContents);
+        Assert.Equal(contentType, fileResult.ContentType);
+        Assert.Equal($"{fileId}.txt", fileResult.FileDownloadName);
     }
 
     [Fact]
@@ -51,10 +64,6 @@ public class DownloadControllerTests
     {
         // Arrange
         string fileId = "nonExistingFileId";
-        string filePath = "C:\\Temp\\nonExistingFileId.txt";
-
-        // Mock the non-existence of the file
-        MockFile.Exists(filePath, false);
 
         // Act
         var result = _controller.Get(fileId) as ObjectResult;
@@ -62,31 +71,35 @@ public class DownloadControllerTests
         // Assert
         Assert.NotNull(result);
         Assert.Equal(404, result.StatusCode);
-        Assert.Equal("Not Found", result.Value);
     }
 
-    public static class MockFile
-    {
-        private static Mock<IFileSystem> _fileSystemMock;
+    //public static class MockFile
+    //{
+    //    private static Mock<IFileSystem> _fileSystemMock;
 
-        static MockFile()
-        {
-            _fileSystemMock = new Mock<IFileSystem>();
-        }
+    //    static MockFile()
+    //    {
+    //        _fileSystemMock = new Mock<IFileSystem>();
+    //    }
 
-        public static void Exists(string filePath, bool exists)
-        {
-            _fileSystemMock.Setup(m => m.File.Exists(filePath)).Returns(exists);
-        }
+    //    public static void Exists(string filePath, bool exists)
+    //    {
+    //        _fileSystemMock.Setup(m => m.File.Exists(filePath)).Returns(exists);
+    //    }
 
-        public static void ReadAllBytes(string filePath, byte[] content)
-        {
-            _fileSystemMock.Setup(m => m.File.ReadAllBytes(filePath)).Returns(content);
-        }
+    //    public static void ReadAllBytes(string filePath, byte[] content)
+    //    {
+    //        _fileSystemMock.Setup(m => m.File.ReadAllBytes(filePath)).Returns(content);
+    //    }
+    //    public static void GetFiles(string path, string searchPattern, string[] files)
+    //    {
+    //        _fileSystemMock.Setup(m => m.Path.GetTempPath()).Returns(path);
+    //        _fileSystemMock.Setup(m => m.Directory.GetFiles(path, searchPattern)).Returns(files);
+    //    }
 
-        public static IFileSystem GetMockInstance()
-        {
-            return _fileSystemMock.Object;
-        }
-    }
+    //    public static IFileSystem GetMockInstance()
+    //    {
+    //        return _fileSystemMock.Object;
+    //    }
+    //}
 }
