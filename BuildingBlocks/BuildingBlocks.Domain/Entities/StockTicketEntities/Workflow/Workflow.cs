@@ -1,4 +1,6 @@
-﻿namespace BuildingBlocks.Domain.Entities.StockTicketEntities.Workflow
+﻿using BuildingBlocks.Domain.Entities.CaseEntities;
+
+namespace BuildingBlocks.Domain.Entities.StockTicketEntities.Workflow
 {
     public partial class Workflow
     {
@@ -19,6 +21,7 @@
         public DateTimeOffset? Modified { get; set; }
 
         public bool IsDeleted { get; set; }
+        public virtual CRMCaseWorkflow? CRMCaseWorkflow { get; set; }
 
         public virtual StockTicketWorkflow? StockTicketWorkflow { get; set; }
 

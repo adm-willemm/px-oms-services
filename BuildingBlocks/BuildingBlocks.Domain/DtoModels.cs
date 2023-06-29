@@ -4,6 +4,7 @@ using BuildingBlocks.Domain.Entities.CaseEntities;
 using BuildingBlocks.Domain.Entities.IDSUserEntities;
 using BuildingBlocks.Domain.Entities.InventoryEntities;
 using BuildingBlocks.Domain.Entities.RetailerEntities;
+using BuildingBlocks.Domain.Entities.StockTicketEntities.Workflow;
 using BuildingBlocks.Domain.Entities.UtilitiesEntities.DocumentEntities;
 using BuildingBlocks.Domain.Entities.WareHouseEntities;
 using BuildingBlocks.Domain.Models.Request.ApprovalRequests;
@@ -75,6 +76,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public string? EvoClientId { get; set; }
     public string? EvoIntegrated { get; set; }
     public bool IsExported { get; set; }
+    public IList<CRMCaseWorkflowDto> CRMCaseWorkflows { get; } = new List<CRMCaseWorkflowDto>();
 
     public IList<CRMCaseDto> CRMCases { get; } = new List<CRMCaseDto>();
     public IList<CompanyAddressDto> CompanyAddresses { get; } = new List<CompanyAddressDto>();
@@ -253,6 +255,8 @@ public class CRMCaseNoteDto : BaseDtoType<CRMCaseNoteDto, CRMCaseNote>
 public class CRMCaseStatusDto : BaseDtoReferenceType<CRMCaseStatusDto, CRMCaseStatus>
 {
     public List<CRMCaseStatusChangeDto> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChangeDto>();
+    public IList<CRMCaseWorkflowDto> CRMCaseWorkflowFromStatuses { get; } = new List<CRMCaseWorkflowDto>();
+    public IList<CRMCaseWorkflowDto> CRMCaseWorkflowToStatuses { get; } = new List<CRMCaseWorkflowDto>();
     public List<CRMCaseDto> CRMCases { get; } = new List<CRMCaseDto>();
 }
 public class CRMCaseStatusChangeDto : BaseDtoType<CRMCaseStatusChangeDto, CRMCaseStatusChange>
@@ -269,11 +273,32 @@ public class CRMCaseStatusChangeDto : BaseDtoType<CRMCaseStatusChangeDto, CRMCas
 
     public CRMCaseStatusDto CRMCaseStatus { get; set; } = null!;
 }
+
+public partial class CRMCaseWorkflowDto : BaseDtoType<CRMCaseWorkflowDto, CRMCaseWorkflow>
+{
+    public Guid WorkflowId { get; set; }
+    public int CRMRequestTypeId { get; set; }
+    public Guid? CompanyId { get; set; }
+    public string StepName { get; set; } = null!;
+    public int FromStatusId { get; set; }
+    public string Action { get; set; } = null!;
+    public int ToStatusId { get; set; }
+    public bool RequireApproval { get; set; }
+
+    public CRMRequestTypeDto CRMRequestType { get; set; } = null!;
+    public CompanyDto? Company { get; set; }
+    public CRMCaseStatusDto FromStatus { get; set; } = null!;
+    public CRMCaseStatusDto ToStatus { get; set; } = null!;
+    public WorkflowDto Workflow { get; set; } = null!;
+}
+
 public class CRMRequestTypeDto : BaseDtoReferenceType<CRMRequestTypeDto, Entities.CRMRequestType>
 {
+    public IList<CRMCaseWorkflowDto> CRMCaseWorkflows { get; } = new List<CRMCaseWorkflowDto>();
     public IList<CRMCaseDto> CRMCases { get; } = new List<CRMCaseDto>();
     public IList<CRMTypeRequestCategoryItemMapDto> CRMTypeRequestCategoryItemMaps { get; } = new List<CRMTypeRequestCategoryItemMapDto>();
 }
+
 public class CRMServiceCaseItemDto : BaseDtoType<CRMServiceCaseItemDto, CRMServiceCaseItem>
 {
     public string Code { get; set; } = null!;
@@ -283,6 +308,7 @@ public class CRMServiceCaseItemDto : BaseDtoType<CRMServiceCaseItemDto, CRMServi
     public IList<CRMCaseDto> CRMCases { get; } = new List<CRMCaseDto>();
     public IList<CRMTypeRequestCategoryItemMapDto> CRMTypeRequestCategoryItemMaps { get; } = new List<CRMTypeRequestCategoryItemMapDto>();
 }
+
 public class CRMServiceCaseTypeDto : BaseDtoReferenceType<CRMServiceCaseTypeDto, CRMServiceCaseType>
 {
 }
@@ -298,7 +324,7 @@ public class CRMTeamDto : BaseDtoType<CRMTeamDto, Entities.CRMTeam>
     public List<CRMCaseDto> AssignedCases { get; } = new List<CRMCaseDto>();
     public List<UserDto> TeamMembers { get; } = new List<UserDto>();
 }
-public class CRMTypeRequestCategoryItemMapDto : BaseDtoReferenceType<CRMTypeRequestCategoryItemMapDto, Entities.CRMTypeRequestCategoryItemMap>
+public class CRMTypeRequestCategoryItemMapDto : BaseDtoReferenceType<CRMTypeRequestCategoryItemMapDto, CRMTypeRequestCategoryItemMap>
 {
     public int? CRMServiceTypeId { get; set; }
     public int? CRMRequestTypeId { get; set; }
@@ -323,7 +349,7 @@ public class CURR_ACTIVE_USERDto : BaseDtoType<CURR_ACTIVE_USERDto, Entities.CUR
     public string? user_WarehouseCode { get; set; }
     public string? Count { get; set; }
 }
-public class CURR_PROFILE_MATRIXDto : BaseDtoType<CURR_PROFILE_MATRIXDto, Entities.CURR_PROFILE_MATRIX>
+public class CURR_PROFILE_MATRIXDto : BaseDtoType<CURR_PROFILE_MATRIXDto, CURR_PROFILE_MATRIX>
 {
     public string Profiles { get; set; } = null!;
     public string Application_Form { get; set; } = null!;
@@ -1209,3 +1235,24 @@ public class WarehouseTypeDto : BaseDtoReferenceType<WarehouseTypeDto, Warehouse
     public List<WarehouseDto> Warehouses { get; } = new List<WarehouseDto>();
 }
 
+public class WorkflowDto : BaseDtoType<WorkflowDto, Workflow>
+{
+    public int WorkflowTypeId { get; set; }
+    public int WorkflowStatusId { get; set; }
+
+    public CRMCaseWorkflowDto? CRMCaseWorkflow { get; set; }
+    public StockTicketWorkflowDto? StockTicketWorkflow { get; set; }
+    public WorkflowStatusDto WorkflowStatus { get; set; } = null!;
+    public WorkflowTypeDto WorkflowType { get; set; } = null!;
+}
+public class WorkflowStatusDto : BaseDtoReferenceType<WorkflowStatusDto, WorkflowStatus>
+{
+    public int WorkflowTypeId { get; set; }
+    public WorkflowTypeDto WorkflowType { get; set; } = null!;
+    public List<WorkflowDto> Workflows { get; } = new List<WorkflowDto>();
+}
+public class WorkflowTypeDto : BaseDtoReferenceType<WorkflowTypeDto, WorkflowType>
+{
+    public List<WorkflowStatusDto> WorkflowStatuses { get; } = new List<WorkflowStatusDto>();
+    public List<WorkflowDto> Workflows { get; } = new List<WorkflowDto>();
+}

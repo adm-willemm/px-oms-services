@@ -59,6 +59,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<CRMCaseStatus> CRMCaseStatuses { get; set; }
 
     public virtual DbSet<CRMCaseStatusChange> CRMCaseStatusChanges { get; set; }
+    public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
     public virtual DbSet<CRMRequestType> CRMRequestTypes { get; set; }
 
@@ -343,7 +344,7 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<ApprovalEvidence>(entity =>
         {
-            entity.ToTable("ApprovalEvidence", "wms");
+            entity.ToTable("ApprovalEvidence", "wrkflw");
 
             entity.HasIndex(e => e.ApprovalEvidenceStatusId, "IX_ApprovalEvidence_ApprovalEvidenceStatusId");
 
@@ -360,7 +361,7 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<ApprovalEvidenceStatus>(entity =>
         {
-            entity.ToTable("ApprovalEvidenceStatus", "wms");
+            entity.ToTable("ApprovalEvidenceStatus", "wrkflw");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
@@ -371,7 +372,7 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.HasKey(e => e.Id).HasName("PK_ApprovalEvidenceStatusChange_1");
 
-            entity.ToTable("ApprovalEvidenceStatusChange", "wms");
+            entity.ToTable("ApprovalEvidenceStatusChange", "wrkflw");
 
             entity.HasIndex(e => e.ApprovalEvidenceId, "IX_ApprovalEvidenceStatusChange_ApprovalEvidenceId");
 
@@ -400,7 +401,7 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<ApprovalHeader>(entity =>
         {
-            entity.ToTable("ApprovalHeader", "wms");
+            entity.ToTable("ApprovalHeader", "wrkflw");
 
             entity.HasIndex(e => e.ApprovalTypeId, "IX_ApprovalHeader_ApprovalTypeId");
 
@@ -422,7 +423,7 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<ApprovalRequiredAuth>(entity =>
         {
-            entity.ToTable("ApprovalRequiredAuth", "wms");
+            entity.ToTable("ApprovalRequiredAuth", "wrkflw");
 
             entity.HasIndex(e => e.ApprovalHeaderId, "IX_ApprovalRequiredAuth_ApprovalHeaderId");
 
@@ -442,7 +443,7 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<ApprovalType>(entity =>
         {
-            entity.ToTable("ApprovalType", "wms");
+            entity.ToTable("ApprovalType", "wrkflw");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
@@ -655,6 +656,35 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CRMCaseStatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCaseStatusChange_CRMCaseStatus");
+        });
+
+        modelBuilder.Entity<CRMCaseWorkflow>(entity =>
+        {
+            entity.HasKey(e => e.WorkflowId);
+            entity.ToTable("CRMCaseWorkflow", "crm");
+            entity.Property(e => e.WorkflowId).ValueGeneratedNever();
+            entity.Property(e => e.Action).HasMaxLength(50);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.StepName).HasMaxLength(50);
+            entity.HasOne(d => d.CRMRequestType).WithMany(p => p.CRMCaseWorkflows)
+                .HasForeignKey(d => d.CRMRequestTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseWorkflow_CRMRequestType");
+            entity.HasOne(d => d.Company).WithMany(p => p.CRMCaseWorkflows)
+                .HasForeignKey(d => d.CompanyId)
+                .HasConstraintName("FK_CRMCaseWorkflow_Company2");
+            entity.HasOne(d => d.FromStatus).WithMany(p => p.CRMCaseWorkflowFromStatuses)
+                .HasForeignKey(d => d.FromStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseWorkflow_CRMCaseStatus");
+            entity.HasOne(d => d.ToStatus).WithMany(p => p.CRMCaseWorkflowToStatuses)
+                .HasForeignKey(d => d.ToStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseWorkflow_CRMCaseStatus2");
+            entity.HasOne(d => d.Workflow).WithOne(p => p.CRMCaseWorkflow)
+                .HasForeignKey<CRMCaseWorkflow>(d => d.WorkflowId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseWorkflow_Workflow");
         });
 
         modelBuilder.Entity<CRMRequestType>(entity =>
@@ -2872,7 +2902,7 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<Workflow>(entity =>
         {
-            entity.ToTable("Workflow", "wms");
+            entity.ToTable("Workflow", "wrkflw");
 
             entity.HasIndex(e => e.WorkflowTypeId, "IX_Workflow_WorkflowTypeId");
 
@@ -2892,7 +2922,7 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<WorkflowStatus>(entity =>
         {
-            entity.ToTable("WorkflowStatus", "wms");
+            entity.ToTable("WorkflowStatus", "wrkflw");
 
             entity.HasIndex(e => e.WorkflowTypeId, "IX_WorkflowStatus_WorkflowTypeId");
 
@@ -2908,7 +2938,7 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<WorkflowType>(entity =>
         {
-            entity.ToTable("WorkflowType", "wms");
+            entity.ToTable("WorkflowType", "wrkflw");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
