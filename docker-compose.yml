@@ -1,8 +1,14 @@
 version: '3.4'
 
 services:
+  oms_db:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+
+  portainer:
+    image: portainer/portainer-ce
+
   oms.wms.utilities.api:
     image: ${DOCKER_REGISTRY-}omswmsutilitiesapi
     build:
       context: .
-      dockerfile: WMS\Services\Utilities\OMS.WMS.Utilities.Api\Dockerfile
+      dockerfile:  WMS/Services/Utilities/OMS.WMS.Utilities.Api/Dockerfile
