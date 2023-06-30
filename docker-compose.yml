@@ -1,0 +1,8 @@
+version: '3.4'
+
+services:
+  oms.wms.utilities.api:
+    image: ${DOCKER_REGISTRY-}omswmsutilitiesapi
+    build:
+      context: .
+      dockerfile: WMS\Services\Utilities\OMS.WMS.Utilities.Api\Dockerfile

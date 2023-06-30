@@ -4,8 +4,8 @@ using BuildingBlocks.Infrastructure.HttpClientManager;
 using Moq.Protected;
 using System.Net;
 
-namespace BuildingBlocks.Test.InfrastructureTests;
-public class HttpClientServiceTest
+namespace BuildingBlocks.Test.InfrastructureTests.ApiManager;
+public class ApiServiceTests
 {
     private string _baseUrl;
     private string _endPoint;
@@ -20,7 +20,7 @@ public class HttpClientServiceTest
     private readonly ApiService _httpClientService;
     private Mock<HttpMessageHandler> _mockHttpMessageHandler;
 
-    public HttpClientServiceTest()
+    public ApiServiceTests()
     {
         _httpClientFactoryMock = new Mock<IHttpClientFactory>();
 

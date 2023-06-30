@@ -103,6 +103,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{A9B1D4A0-D
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.WareHouse.Test", "WMS\Services\WareHouse\test\OMS.WMS.WareHouse.Test\OMS.WMS.WareHouse.Test.csproj", "{5192E6BE-607B-4ABC-AABC-C99E057D8E3B}"
 EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -193,6 +195,10 @@ Global
 		{5192E6BE-607B-4ABC-AABC-C99E057D8E3B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5192E6BE-607B-4ABC-AABC-C99E057D8E3B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5192E6BE-607B-4ABC-AABC-C99E057D8E3B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
