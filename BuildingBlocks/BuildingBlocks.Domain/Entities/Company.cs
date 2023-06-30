@@ -63,6 +63,7 @@ public partial class Company
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+    public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflows { get; } = new List<CRMCaseWorkflow>();
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
