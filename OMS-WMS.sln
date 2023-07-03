@@ -103,7 +103,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{A9B1D4A0-D
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.WareHouse.Test", "WMS\Services\WareHouse\test\OMS.WMS.WareHouse.Test\OMS.WMS.WareHouse.Test.csproj", "{5192E6BE-607B-4ABC-AABC-C99E057D8E3B}"
 EndProject
-Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Retailer.Service", "WMS\Services\Retailer\OMS.WMS.Retailer.Service\OMS.WMS.Retailer.Service.csproj", "{C97F462D-23E6-4BFE-949D-008E9B6ACA48}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -195,10 +195,10 @@ Global
 		{5192E6BE-607B-4ABC-AABC-C99E057D8E3B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5192E6BE-607B-4ABC-AABC-C99E057D8E3B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5192E6BE-607B-4ABC-AABC-C99E057D8E3B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C97F462D-23E6-4BFE-949D-008E9B6ACA48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C97F462D-23E6-4BFE-949D-008E9B6ACA48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C97F462D-23E6-4BFE-949D-008E9B6ACA48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C97F462D-23E6-4BFE-949D-008E9B6ACA48}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -244,6 +244,7 @@ Global
 		{834325C8-DA6E-45EB-BF3B-FE54E0EB9BD9} = {F5AB426A-6944-4ED8-9E83-74B7B746723C}
 		{A9B1D4A0-D948-4AA5-B992-B31056808FD3} = {FCE9F618-556D-43DA-9079-18F7B6E209D5}
 		{5192E6BE-607B-4ABC-AABC-C99E057D8E3B} = {A9B1D4A0-D948-4AA5-B992-B31056808FD3}
+		{C97F462D-23E6-4BFE-949D-008E9B6ACA48} = {CC1E292B-99B4-4778-9B9E-EA25B31C6124}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DB973B00-228F-40A0-B60F-A252F5F9FBF7}
