@@ -1,4 +1,5 @@
-﻿using System.IO.Compression;
+﻿using BuildingBlocks.Domain;
+using System.IO.Compression;
 
 namespace BuildingBlocks.Infrastructure.Helpers
 {
@@ -20,6 +21,15 @@ namespace BuildingBlocks.Infrastructure.Helpers
 
             // Rewind the memory stream to the beginning
             resultStream.Seek(0, SeekOrigin.Begin);
+        }
+
+        public static void SaveToStream(DocumentUploadDto document, string filePath)
+        {
+            // Save the file to the specified path
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                document.File.CopyTo(stream);
+            }
         }
     }
 }
