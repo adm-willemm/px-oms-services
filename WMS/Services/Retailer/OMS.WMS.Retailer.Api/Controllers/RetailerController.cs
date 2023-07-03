@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Infrastructure;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Service.Query;
 
