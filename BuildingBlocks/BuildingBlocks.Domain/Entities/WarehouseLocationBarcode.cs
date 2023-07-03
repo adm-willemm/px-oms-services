@@ -1,0 +1,12 @@
+﻿namespace BuildingBlocks.Domain.Entities;
+
+public partial class WarehouseLocationBarcode
+{
+    public Guid WarehouseLocationId { get; set; }
+
+    public Guid BarcodeId { get; set; }
+
+    public virtual Barcode Barcode { get; set; } = null!;
+
+    public virtual WarehouseLocation WarehouseLocation { get; set; } = null!;
+}

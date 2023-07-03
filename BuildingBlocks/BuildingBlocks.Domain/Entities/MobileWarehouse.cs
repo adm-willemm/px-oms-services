@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.WareHouseEntities;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace BuildingBlocks.Domain.Entities;

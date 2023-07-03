@@ -1,7 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.ApprovalEntities;
-using BuildingBlocks.Domain.Entities.InventoryEntities;
-
-namespace BuildingBlocks.Domain.Entities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockTakeApproval
 {

@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using BuildingBlocks.Domain.Entities;
+using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 
@@ -14,17 +15,17 @@ public class StockTicketService : IStockTicketService
         this.context = ctxt;
     }
 
-    public async Task<List<BuildingBlocks.Domain.Entities.StockTicketEntities.StockTicket>> GetAllAsync(CancellationToken token = default)
+    public async Task<List<StockTicket>> GetAllAsync(CancellationToken token = default)
     {
         return await this.context.StockTickets
                                         .Where(m => m.IsActive)
                                         .ToListAsync(token);
     }
-    public async Task<BuildingBlocks.Domain.Entities.StockTicketEntities.StockTicket?> GetAsync(Guid id, CancellationToken token = default)
+    public async Task<StockTicket?> GetAsync(Guid id, CancellationToken token = default)
     {
         return await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == id);
     }
-    public async Task<Guid> InsertAsync(BuildingBlocks.Domain.Entities.StockTicketEntities.StockTicket model, CancellationToken token = default)
+    public async Task<Guid> InsertAsync(StockTicket model, CancellationToken token = default)
     {
         var instance = await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance == null)
@@ -37,7 +38,7 @@ public class StockTicketService : IStockTicketService
 
         throw new InvalidDataException("An existing record match was found, insert failed!");
     }
-    public async Task<bool> UpdateAsync(BuildingBlocks.Domain.Entities.StockTicketEntities.StockTicket model, CancellationToken token = default)
+    public async Task<bool> UpdateAsync(StockTicket model, CancellationToken token = default)
     {
         var instance = await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance != null)

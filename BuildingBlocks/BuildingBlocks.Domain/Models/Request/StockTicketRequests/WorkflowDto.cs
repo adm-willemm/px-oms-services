@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.StockTicketEntities.Workflow;
+﻿using BuildingBlocks.Domain.Entities;
 
 namespace BuildingBlocks.Domain.Models.Request.StockTicketRequests
 {

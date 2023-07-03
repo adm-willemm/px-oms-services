@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.CaseEntities;
+﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Contracts;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;

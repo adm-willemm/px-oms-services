@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Entities.CaseEntities;
-using BuildingBlocks.Domain.Entities.StockTicketEntities;
 
 namespace BuildingBlocks.Domain.Entities;
 

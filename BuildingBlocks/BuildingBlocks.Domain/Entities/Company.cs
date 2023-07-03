@@ -1,6 +1,4 @@
 ﻿using BuildingBlocks.Domain.Entities.CaseEntities;
-using BuildingBlocks.Domain.Entities.RetailerEntities;
-using BuildingBlocks.Domain.Entities.WareHouseEntities;
 
 namespace BuildingBlocks.Domain.Entities;
 

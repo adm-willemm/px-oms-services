@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.StockTicketEntities.Workflow;
+﻿using BuildingBlocks.Domain.Entities;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;

@@ -1,12 +1,6 @@
 ﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Entities.ApprovalEntities;
 using BuildingBlocks.Domain.Entities.CaseEntities;
-using BuildingBlocks.Domain.Entities.IDSUserEntities;
-using BuildingBlocks.Domain.Entities.InventoryEntities;
-using BuildingBlocks.Domain.Entities.RetailerEntities;
-using BuildingBlocks.Domain.Entities.StockTicketEntities.Workflow;
 using BuildingBlocks.Domain.Entities.UtilitiesEntities.DocumentEntities;
-using BuildingBlocks.Domain.Entities.WareHouseEntities;
 using BuildingBlocks.Domain.Models.Request.ApprovalRequests;
 using BuildingBlocks.Domain.Models.Request.StockTicketRequests;
 using BuildingBlocks.Domain.Models.Request.UtilitiesRequests.Barcode;

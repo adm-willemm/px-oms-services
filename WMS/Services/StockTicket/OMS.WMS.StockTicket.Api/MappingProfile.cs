@@ -1,6 +1,6 @@
 
 using AutoMapper;
-using BuildingBlocks.Domain.Entities.StockTicketEntities;
+using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models.Request.ApprovalRequests;
 using BuildingBlocks.Domain.Models.Request.StockTicketRequests;
 
@@ -10,7 +10,7 @@ public class MappingProfile : Profile
 {
 	public MappingProfile()
 	{
-        CreateMap<BuildingBlocks.Domain.Entities.StockTicketEntities.StockTicket, StockTicketDto>();
+        CreateMap<BuildingBlocks.Domain.Entities.StockTicket, StockTicketDto>();
         CreateMap<StockTicketApproval, StockTicketApprovalDto>();
         CreateMap<StockTicketItem, StockTicketItemDto>();
         CreateMap<StockTicketStatus, StockTicketStatusDto>();

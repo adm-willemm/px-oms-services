@@ -1,6 +1,5 @@
 ﻿using BuildingBlocks.Domain;
-using BuildingBlocks.Domain.Entities.ApprovalEntities;
-using BuildingBlocks.Domain.Entities.WareHouseEntities;
+using BuildingBlocks.Domain.Entities;
 
 namespace BuildingBlocks.Domain.Models.Request.ApprovalRequests
 {

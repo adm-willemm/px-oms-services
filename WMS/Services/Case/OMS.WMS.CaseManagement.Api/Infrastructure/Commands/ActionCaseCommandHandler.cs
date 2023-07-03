@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Enums;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Enums;
 using Mapster;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 

@@ -1,4 +1,5 @@
 ﻿
+using BuildingBlocks.Domain.Entities;
 using FluentValidation;
 using Mapster;
 using Microsoft.EntityFrameworkCore;

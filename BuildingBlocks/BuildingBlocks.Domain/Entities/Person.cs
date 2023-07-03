@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.ApprovalEntities;
-using BuildingBlocks.Domain.Entities.CaseEntities;
-using BuildingBlocks.Domain.Entities.IDSUserEntities;
+﻿using BuildingBlocks.Domain.Entities.CaseEntities;
 
 namespace BuildingBlocks.Domain.Entities;
 

@@ -2,7 +2,6 @@
 using AutoMapper;
 using BuildingBlocks.Domain;
 using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Entities.WareHouseEntities;
 using BuildingBlocks.Domain.Models.Request.UtilitiesRequests.Barcode;
 
 namespace OMS.WMS.Warehouse.Api;
