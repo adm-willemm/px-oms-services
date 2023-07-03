@@ -3,7 +3,7 @@ using OMS.WMS.Retailer.Service.Query;
 
 namespace OMS.WMS.Retailer.Service.Handler;
 
-public class GetRetailerByRetailerIdHandler : IRequestHandler<GetRetailerByRetailerIdQuery, BaseApiResponse<GetRetailerResponse>>
+public class GetRetailerByRetailerIdHandler : IRequestHandler<GetRetailerByRetailerIdQuery, BaseApiResponse<RetailerProfileResponse>>
 {
     private readonly IRetailerService _retailerService;
     public GetRetailerByRetailerIdHandler(IRetailerService retailerService)
@@ -11,11 +11,11 @@ public class GetRetailerByRetailerIdHandler : IRequestHandler<GetRetailerByRetai
         _retailerService = retailerService;   
     }
 
-    public async Task<BaseApiResponse<GetRetailerResponse>> Handle(GetRetailerByRetailerIdQuery request, CancellationToken cancellationToken)
+    public async Task<BaseApiResponse<RetailerProfileResponse>> Handle(GetRetailerByRetailerIdQuery request, CancellationToken cancellationToken)
     {
         var result = await _retailerService.GetRetailerByRetailerId(request.RetailerId);
-        if (result is null) return BaseApiResponse<GetRetailerResponse>.ErrorResponse(RetailerServiceCustomMessages.RetailerNotFound);
+        if (result is null) return BaseApiResponse<RetailerProfileResponse>.ErrorResponse(RetailerServiceCustomMessages.RetailerNotFound);
 
-        return new BaseApiResponse<GetRetailerResponse>();
+        return new BaseApiResponse<RetailerProfileResponse>();
     }
 }

@@ -1,4 +1,4 @@
-﻿global using BuildingBlocks.Domain.Entities.RetailerEntities;
+﻿global using BuildingBlocks.Domain.Entities;
 global using BuildingBlocks.Domain.Models.Response.RetailerResponses;
 global using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 global using MediatR;
