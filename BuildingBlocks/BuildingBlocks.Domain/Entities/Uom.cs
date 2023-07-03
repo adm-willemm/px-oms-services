@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.InventoryEntities;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace BuildingBlocks.Domain.Entities;

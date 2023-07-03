@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using BuildingBlocks.Domain.Entities;
+using Mapster;
 using Microsoft.EntityFrameworkCore;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;

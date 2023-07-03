@@ -2,10 +2,10 @@
 using BuildingBlocks.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Services.Warehouse;
-using BuildingBlocks.Domain.Entities.WareHouseEntities;
 using OMS.WMS.Warehouse.Api.Validators;
 using FluentValidation;
 using Mapster;
+using BuildingBlocks.Domain.Entities;
 
 namespace OMS.WMS.Warehouse.Api.Controllers
 {

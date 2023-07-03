@@ -1,8 +1,8 @@
-﻿using BuildingBlocks.Domain.Entities.UtilitiesEntities.BarcodeEntities;
+﻿using BuildingBlocks.Domain.Entities;
 
 namespace BuildingBlocks.Domain.Models.Request.UtilitiesRequests.Barcode
 {
-    public class BarcodeDto : BaseDtoType<BarcodeDto, Entities.UtilitiesEntities.BarcodeEntities.Barcode>
+    public class BarcodeDto : BaseDtoType<BarcodeDto, Entities.Barcode>
     {
         public int BarcodeTypeId { get; set; }
         public string Value { get; set; } = null!;

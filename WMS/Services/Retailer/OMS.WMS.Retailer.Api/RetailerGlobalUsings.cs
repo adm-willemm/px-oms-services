@@ -1,1 +1,1 @@
-﻿global using BuildingBlocks.Domain.Entities.RetailerEntities;
+﻿global using BuildingBlocks.Domain.Entities;

@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.WareHouseEntities;
+﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using System.Linq.Expressions;
 

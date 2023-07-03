@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.StockTicketEntities;
+﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 

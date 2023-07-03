@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.ApprovalEntities;
-using BuildingBlocks.Domain.Entities.StockTicketEntities;
+﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models.Request.StockTicketRequests;
 
 namespace BuildingBlocks.Domain.Models.Request.ApprovalRequests

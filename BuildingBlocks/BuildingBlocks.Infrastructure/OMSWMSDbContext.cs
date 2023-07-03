@@ -1,14 +1,6 @@
 ﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Entities.ApprovalEntities;
 using BuildingBlocks.Domain.Entities.CaseEntities;
-using BuildingBlocks.Domain.Entities.IDSUserEntities;
-using BuildingBlocks.Domain.Entities.InventoryEntities;
-using BuildingBlocks.Domain.Entities.RetailerEntities;
-using BuildingBlocks.Domain.Entities.StockTicketEntities;
-using BuildingBlocks.Domain.Entities.StockTicketEntities.Workflow;
-using BuildingBlocks.Domain.Entities.UtilitiesEntities.BarcodeEntities;
 using BuildingBlocks.Domain.Entities.UtilitiesEntities.DocumentEntities;
-using BuildingBlocks.Domain.Entities.WareHouseEntities;
 using Microsoft.EntityFrameworkCore;
 
 namespace OMS.WMS.Data;

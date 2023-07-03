@@ -51,7 +51,7 @@ public class StockTicketController : ControllerBase
     {
         try
         {
-            var newId = await this.repository.InsertAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicketEntities.StockTicket>(), token);
+            var newId = await this.repository.InsertAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicket>(), token);
             if (!newId.Equals(Guid.Empty))
             {
                 var data = await this.repository.GetAsync(newId);
@@ -71,7 +71,7 @@ public class StockTicketController : ControllerBase
         try
         {
             //await new Data.Validators.StockTicketValidator().ValidateAndThrowAsync(model);
-            if (await this.repository.UpdateAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicketEntities.StockTicket>()))
+            if (await this.repository.UpdateAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicket>()))
             {
                 var data = await this.repository.GetAsync(model.Id);
                 return await ResponseHandler.Accepted($"/Get/{model.Id}", data);

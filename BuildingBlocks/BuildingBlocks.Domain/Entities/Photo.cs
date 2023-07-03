@@ -1,8 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.InventoryEntities;
-using BuildingBlocks.Domain.Entities.StockTicketEntities;
-using BuildingBlocks.Domain.Entities.UtilitiesEntities.BarcodeEntities;
-
-namespace BuildingBlocks.Domain.Entities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
 public partial class Photo
 {

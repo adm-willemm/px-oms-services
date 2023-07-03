@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.InventoryEntities;
-
-namespace BuildingBlocks.Domain.Entities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
 public partial class Manufacturer
 {

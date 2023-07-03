@@ -55,7 +55,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         {
             try { 
                 await new WorkflowValidator().ValidateAndThrowAsync(model);
-                var newId = await repository.InsertAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicketEntities.Workflow.Workflow>(), token);
+                var newId = await repository.InsertAsync(model.Adapt<BuildingBlocks.Domain.Entities.Workflow>(), token);
                 if (!newId.Equals(Guid.Empty))
                 {
                     var data = await repository.GetAsync(newId);
@@ -75,7 +75,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
             try
             {
                 await new WorkflowValidator().ValidateAndThrowAsync(model);
-                if (await repository.UpdateAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicketEntities.Workflow.Workflow>()))
+                if (await repository.UpdateAsync(model.Adapt<BuildingBlocks.Domain.Entities.Workflow>()))
                 {
                     var data = await repository.GetAsync(model.Id);
                     return await ResponseHandler.Accepted($"/Get/{model.Id}", data);

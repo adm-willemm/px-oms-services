@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using BuildingBlocks.Domain.Entities.InventoryEntities;
 
 namespace BuildingBlocks.Domain.Entities;
 

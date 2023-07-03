@@ -1,7 +1,6 @@
 ﻿using BuildingBlocks.Domain;
 using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Entities.WareHouseEntities;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
