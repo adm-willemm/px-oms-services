@@ -1,7 +1,6 @@
-﻿using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Microsoft.AspNetCore.Mvc;
-using System.IO.Compression;
 
 namespace OMS.WMS.Utilities.Api.Controllers.Document
 {
@@ -22,8 +21,6 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
         public IActionResult Get(string fileId)
         {
             var matchingFiles = _fileProvider.GetFiles(_tempFolderPath, $"{fileId}.*");
-            //, Path.GetExtension(model.FileName)
-            // Get the file's mime type
 
             string filePath = string.Empty;
 
@@ -40,28 +37,8 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
 
             var contentType = filePath.GetContentTypeFromFilePath();
 
-            // Compress the content stream
-            var compressedStream = new MemoryStream();
-            using (var gzip = new GZipStream(compressedStream, CompressionLevel.Optimal))
-            {
-                using (var fileStream = new FileStream(filePath, FileMode.Open))
-                {
-                    fileStream.CopyTo(gzip);
-                }
-            }
+            FileHelper.SetFileStream(filePath);
 
-            var resultStream = new MemoryStream(compressedStream.ToArray());
-
-            // Rewind the memory stream to the beginning
-            resultStream.Seek(0, SeekOrigin.Begin);
-
-            //return File(resultStream, "application/octet-stream", Path.GetFileName(filePath));
-            //return new FileStreamResult(resultStream, contentType)
-            //{
-            //    FileDownloadName = Path.GetFileName(filePath)
-            //};
-
-            //// Return the file as a response
             return File(System.IO.File.ReadAllBytes(filePath), contentType, Path.GetFileName(filePath));
 
         }

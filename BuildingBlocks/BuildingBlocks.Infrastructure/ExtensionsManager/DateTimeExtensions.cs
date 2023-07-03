@@ -82,7 +82,7 @@ public static class DateTimeExtensions
     {
         if (target.IsValid())
         {
-            return target.ToString(DateTimeFormatInfo.CurrentInfo + " @ hh:mm:ss tt");
+            return target.ToString(DateTimeFormatInfo.CurrentInfo.LongDatePattern) + " @ " + target.ToString(DateTimeFormatInfo.CurrentInfo.LongTimePattern);
         }
         return string.Empty;
     }
@@ -91,7 +91,7 @@ public static class DateTimeExtensions
     {
         if (target.IsValid())
         {
-            return target.ToString(DateTimeFormatInfo.CurrentInfo + " hh:mm tt");
+            return target.ToString(DateTimeFormatInfo.CurrentInfo.FullDateTimePattern);
         }
         return string.Empty;
     }
@@ -100,7 +100,7 @@ public static class DateTimeExtensions
     {
         if (target.IsValid())
         {
-            return target.ToString(DateTimeFormatInfo.CurrentInfo + "  hh:mm tt");
+            return target.ToString(DateTimeFormatInfo.CurrentInfo.FullDateTimePattern);
         }
         return string.Empty;
     }
@@ -157,7 +157,7 @@ public static class DateTimeExtensions
     {
         if (dateTime.IsValid())
         {
-            return dateTime.ToString(DateTimeFormatInfo.CurrentInfo);
+            return dateTime.ToString(DateTimeFormatInfo.CurrentInfo.ShortDatePattern);
         }
         return string.Empty;
     }
@@ -239,7 +239,7 @@ public static class DateTimeExtensions
     {
         if (target.IsValid())
         {
-            return target.ToString(DateTimeFormatInfo.CurrentInfo + " hh:mm:ss");
+            return target.ToString(DateTimeFormatInfo.CurrentInfo.LongDatePattern) + " " + target.ToString(DateTimeFormatInfo.CurrentInfo.LongTimePattern);
         }
         return string.Empty;
     }
@@ -258,7 +258,7 @@ public static class DateTimeExtensions
     {
         if (target.IsValid())
         {
-            return target.ToString("hh:mm tt");
+            return target.ToString("hh:mm tt").ToUpper();
         }
 
         return string.Empty;

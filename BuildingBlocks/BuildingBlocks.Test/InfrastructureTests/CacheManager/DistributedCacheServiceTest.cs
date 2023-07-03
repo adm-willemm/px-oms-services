@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.CacheManager;
 using Microsoft.Extensions.Caching.Distributed;
 
-namespace BuildingBlocks.Test.InfrastructureTests;
+namespace BuildingBlocks.Test.InfrastructureTests.CacheManager;
 
 public class DistributedCacheServiceTests
 {
@@ -48,10 +48,10 @@ public class DistributedCacheServiceTests
         var key = "testKey";
 
         // Act
-        var result = await _cacheService.GetInCacheAsync<string>(key, () => Task.FromResult("NewItem"), TimeSpan.FromSeconds(10));
+        var result = await _cacheService.GetInCacheAsync(key, () => Task.FromResult("NewItem"), TimeSpan.FromSeconds(10));
 
         // Assert
-        Assert.Equal(default(string), result);
+        Assert.Equal(default, result);
     }
 
     [Fact]
