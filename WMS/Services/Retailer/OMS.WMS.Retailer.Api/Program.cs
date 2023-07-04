@@ -4,6 +4,8 @@ using OMS.WMS.Retailer.Service.DependencyInjectionManager;
 using OMS.WMS.Retailer.Service.MediatR;
 using OMS.WMS.Retailer.Service;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using FluentValidation.AspNetCore;
+using FluentValidation;
 
 internal class Program
 {
@@ -27,6 +29,10 @@ internal class Program
         builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
         builder.Services.AddControllers();
+        builder.Services.AddFluentValidationAutoValidation();
+        builder.Services.AddFluentValidationClientsideAdapters();
+        builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+      
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();

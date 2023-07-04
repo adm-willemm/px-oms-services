@@ -1,5 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Retailer.Data.Requests;
+using OMS.WMS.Retailer.Service.Command;
 using OMS.WMS.Retailer.Service.Query;
 
 namespace OMS.WMS.Retailer.Api.Controllers
@@ -23,6 +25,21 @@ namespace OMS.WMS.Retailer.Api.Controllers
                 return await ResponseHandler.BadRequest(response);
 
             return await ResponseHandler.Success(response);
+        }
+
+        [Produces("application/json")]
+        [HttpPost, Route("CreateRetailer")]
+        public async Task<IActionResult> CreateRetailer(CreateRetailerProfileRequest createRetailerProfileRequest)
+        {
+           if(!ModelState.IsValid)
+                return await ResponseHandler.BadRequest(ModelState);
+
+            var response = await _mediator.Send(new CreateRetailerCommand(createRetailerProfileRequest));
+
+            if (!response)
+                return await ResponseHandler.BadRequest(response);
+
+            return await ResponseHandler.Created(response);
         }
     }
 }

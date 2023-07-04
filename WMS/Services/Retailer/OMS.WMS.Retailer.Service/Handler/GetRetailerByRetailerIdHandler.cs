@@ -1,7 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using OMS.WMS.Retailer.Service.Query;
-
-namespace OMS.WMS.Retailer.Service.Handler;
+﻿namespace OMS.WMS.Retailer.Service.Handler;
 
 public class GetRetailerByRetailerIdHandler : IRequestHandler<GetRetailerByRetailerIdQuery, BaseApiResponse<RetailerProfileResponse>>
 {
