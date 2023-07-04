@@ -1,9 +1,9 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
-using BuildingBlocks.Infrastructure.DependencyInjectionManager;
+using OMS.WMS.Retailer.Service.DependencyInjectionManager;
 using OMS.WMS.Retailer.Service.MediatR;
-
-namespace OMS.WMS.Retailer.Api;
+using OMS.WMS.Retailer.Service;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 
 internal class Program
 {
@@ -22,7 +22,9 @@ internal class Program
                builder.RegisterModule(new AutofacContainerModule());
            });
 
+        builder.Services.RegisterDatabaseService(builder.Configuration);
         builder.Services.AddMediatR(typeof(MediatREntrypoint).Assembly);
+        builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
         builder.Services.AddControllers();
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

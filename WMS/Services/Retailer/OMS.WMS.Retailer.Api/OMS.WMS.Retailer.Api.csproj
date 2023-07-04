@@ -23,8 +23,7 @@
 	</ItemGroup>
 
 	<Target Name="SwaggerPostBuildTarget" AfterTargets="Build">
-		<Exec Command="dotnet tool restore"></Exec>
-		<Exec Command="dotnet tool run swagger tofile --output swagger.json $(OutDir)$(AssemblyName).dll v1"></Exec>
+		<Exec Command="dotnet tool restore"></Exec>		
 	</Target>
 
 </Project>

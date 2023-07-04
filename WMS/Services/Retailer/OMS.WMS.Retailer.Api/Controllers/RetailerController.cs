@@ -18,9 +18,9 @@ namespace OMS.WMS.Retailer.Api.Controllers
         [HttpGet, Route("GetRetailerByRetailerId/{retailerId}")]
         public async Task<IActionResult> GetRetailerByRetailerId(string retailerId)
         {
-            var response = _mediator.Send(new GetRetailerByRetailerIdQuery(retailerId));
-            if(response is null)
-                return await ResponseHandler.NoContent();
+            var response = await _mediator.Send(new GetRetailerByRetailerIdQuery(retailerId));
+            if(!response.Success)
+                return await ResponseHandler.BadRequest(response);
 
             return await ResponseHandler.Success(response);
         }
