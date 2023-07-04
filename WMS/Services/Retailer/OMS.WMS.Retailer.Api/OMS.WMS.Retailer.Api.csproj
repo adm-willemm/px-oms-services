@@ -10,18 +10,20 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MediatR" Version="12.0.1" />
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="MediatR" Version="11.1.0" />
+    <PackageReference Include="MediatR.Extensions.Microsoft.DependencyInjection" Version="11.1.0" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.17.0" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
   </ItemGroup>
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
+		<ProjectReference Include="..\OMS.WMS.Retailer.Service\OMS.WMS.Retailer.Service.csproj" />
 	</ItemGroup>
 
 	<Target Name="SwaggerPostBuildTarget" AfterTargets="Build">
-		<Exec Command="dotnet tool restore"></Exec>
-		<Exec Command="dotnet tool run swagger tofile --output swagger.json $(OutDir)$(AssemblyName).dll v1"></Exec>
+		<Exec Command="dotnet tool restore"></Exec>		
 	</Target>
 
 </Project>

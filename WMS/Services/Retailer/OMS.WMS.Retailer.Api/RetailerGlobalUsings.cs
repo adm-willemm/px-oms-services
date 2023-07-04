@@ -1,1 +1,1 @@
-﻿global using BuildingBlocks.Domain.Entities;
+﻿global using MediatR;

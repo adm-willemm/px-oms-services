@@ -1,35 +1,52 @@
-namespace OMS.WMS.Retailer.Api
+using Autofac;
+using Autofac.Extensions.DependencyInjection;
+using BuildingBlocks.Infrastructure;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using OMS.WMS.Retailer.Service.DependencyInjectionManager;
+using OMS.WMS.Retailer.Service.MediatR;
+
+internal class Program
 {
-    public class Program
+    public static void Main(string[] args)
     {
-        public static void Main(string[] args)
-        {
-            var builder = WebApplication.CreateBuilder(args);
-
-            // Add services to the container.
-
-            builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
-
-            var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
+        var builder = WebApplication.CreateBuilder(new WebApplicationOptions
             {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
+                ApplicationName = typeof(Program).Assembly.FullName,
+                ContentRootPath = Directory.GetCurrentDirectory(),
+            });
 
-            app.UseHttpsRedirection();
+        // Add services to the container.
+        builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
+           .ConfigureContainer<ContainerBuilder>(builder =>
+           {
+               builder.RegisterModule(new AutofacContainerModule());
+           });
 
-            app.UseAuthorization();
+        builder.Services.RegisterDatabaseService(builder.Configuration);
+        builder.Services.AddMediatR(typeof(MediatREntrypoint).Assembly);
+        builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
+        builder.Services.AddControllers();
+        // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+        builder.Services.AddEndpointsApiExplorer();
+        builder.Services.AddSwaggerGen();
 
-            app.MapControllers();
+        var app = builder.Build();
 
-            app.Run();
+        // Configure the HTTP request pipeline.
+        if (app.Environment.IsDevelopment())
+        {
+            app.UseSwagger();
+            app.UseSwaggerUI();
         }
+
+        app.UseHttpsRedirection();
+
+        app.UseAuthorization();
+
+
+        app.MapControllers();
+
+        app.Run();
     }
 }

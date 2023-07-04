@@ -28,6 +28,11 @@ namespace BuildingBlocks.Infrastructure
         {
             return await Task.FromResult(new BadRequestResult());
         }
+
+        public async static Task<IActionResult> BadRequest<T>(T data)
+        {
+            return await Task.FromResult(new BadRequestObjectResult(data));
+        }
         public async static Task<IActionResult> BadRequest(Exception ex)
         {
             return await Task.FromResult(new BadRequestObjectResult(ex));
