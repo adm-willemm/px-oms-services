@@ -1,10 +1,9 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
-using OMS.WMS.Retailer.Service.DependencyInjectionManager;
-using OMS.WMS.Retailer.Service.MediatR;
-using OMS.WMS.Retailer.Service;
 using BuildingBlocks.Infrastructure;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using OMS.WMS.Retailer.Service.DependencyInjectionManager;
+using OMS.WMS.Retailer.Service.MediatR;
 
 internal class Program
 {
