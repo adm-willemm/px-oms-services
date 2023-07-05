@@ -1,5 +1,7 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
+using BuildingBlocks.Infrastructure;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using OMS.WMS.Retailer.Service.DependencyInjectionManager;
 using OMS.WMS.Retailer.Service.MediatR;
 using OMS.WMS.Retailer.Service;
@@ -36,9 +38,6 @@ internal class Program
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
-
-
-
 
         var app = builder.Build();
 

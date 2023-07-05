@@ -3,7 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using OMS.WMS.Data;
 
-namespace OMS.WMS.Retailer.Service;
+namespace BuildingBlocks.Infrastructure;
 
 public static class DatabaseExtension
 {
