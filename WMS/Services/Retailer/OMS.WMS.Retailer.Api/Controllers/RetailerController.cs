@@ -36,7 +36,7 @@ namespace OMS.WMS.Retailer.Api.Controllers
 
             var response = await _mediator.Send(new CreateRetailerCommand(createRetailerProfileRequest));
 
-            if (!response)
+            if (!response.Success)
                 return await ResponseHandler.BadRequest(response);
 
             return await ResponseHandler.Created(response);

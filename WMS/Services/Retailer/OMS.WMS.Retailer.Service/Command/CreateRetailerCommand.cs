@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Retailer.Service.Command;
 
-public record CreateRetailerCommand(CreateRetailerProfileRequest CreateRetailerProfileRequest) : IRequest<bool> { }
+public record CreateRetailerCommand(CreateRetailerProfileRequest CreateRetailerProfileRequest) : IRequest<BaseApiResponse<CreateRetailerProfileResponse>> { }

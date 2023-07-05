@@ -1,16 +1,24 @@
-﻿using OMS.WMS.Retailer.Service.Command;
+﻿using BuildingBlocks.Domain;
+using Mapster;
+using OMS.WMS.Retailer.Data;
+using OMS.WMS.Retailer.Service.Command;
 
 namespace OMS.WMS.Retailer.Service.Handler;
 
-public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, bool>
+public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, BaseApiResponse<CreateRetailerProfileResponse>>
 {
-    public CreateRetailerHandler()
+    private readonly IRetailerService _retailerService;
+    public CreateRetailerHandler(IRetailerService retailerService)
     {
-            
+        _retailerService = retailerService;
     }
 
-    public Task<bool> Handle(CreateRetailerCommand request, CancellationToken cancellationToken)
+    public async Task<BaseApiResponse<CreateRetailerProfileResponse>> Handle(CreateRetailerCommand request, CancellationToken cancellationToken)
     {
-        throw new NotImplementedException();
+        var response = await _retailerService.CreateRetailerProfile(request.CreateRetailerProfileRequest);
+        if (response is null)
+            return BaseApiResponse<CreateRetailerProfileResponse>.ErrorResponse(RetailerServiceCustomMessages.RetailerNotCreated);
+
+        return BaseApiResponse<CreateRetailerProfileResponse>.SuccessResponse(response.Adapt<RetailerProfileDto>().ToCreateRetailerResponse());
     }
 }
