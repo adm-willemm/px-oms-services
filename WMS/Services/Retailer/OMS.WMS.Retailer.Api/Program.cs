@@ -2,12 +2,10 @@ using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using BuildingBlocks.Infrastructure;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using FluentValidation;
+using FluentValidation.AspNetCore;
 using OMS.WMS.Retailer.Service.DependencyInjectionManager;
 using OMS.WMS.Retailer.Service.MediatR;
-using OMS.WMS.Retailer.Service;
-using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
-using FluentValidation.AspNetCore;
-using FluentValidation;
 
 internal class Program
 {
