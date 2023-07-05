@@ -10,8 +10,6 @@ public class CreateRetailerProfileRequestValidator : AbstractValidator<CreateRet
         RuleFor(x => x.RetailerName).NotEmpty();
         RuleFor(x => x.CompanyId).NotNull().NotEqual(Guid.Empty);
         RuleFor(x => x.TradingName).NotEmpty();
-        RuleFor(x => x.Country).NotEmpty();
-        RuleFor(x => x.Region).NotEmpty();
         RuleFor(x => x.BusinessType).NotEmpty();
         RuleFor(x => x.Category).NotEmpty();
         RuleFor(x => x.TradingName).NotEmpty();
