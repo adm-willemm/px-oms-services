@@ -1,4 +1,4 @@
-﻿using OMS.WMS.Retailer.Data.Requests;
+﻿using BuildingBlocks.Domain;
 
 namespace OMS.WMS.Retailer.Service.Core.Interfaces;
 
@@ -6,5 +6,5 @@ public interface IRetailerService : IAutoDependencyCore
 {
     Task<RetailerProfile> GetRetailerById(Guid id);
     Task<RetailerProfile> GetRetailerByRetailerId(string retailerId);
-    Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest);
+    Task<RetailerProfile> CreateRetailerProfile(RetailerProfileDto createRetailerProfileRequest);
 }
