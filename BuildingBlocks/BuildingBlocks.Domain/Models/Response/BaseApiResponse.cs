@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace BuildingBlocks.Domain.Models.Response;
 
-public class BaseApiResponse<T> 
+public class BaseApiResponse<T>
 {
     public bool Success { get; set; }
     public object? Data { get; set; }
@@ -58,7 +58,7 @@ public class BaseApiResponse<T>
         return BaseApiResponse<T>.ErrorResponse(string.IsNullOrWhiteSpace(message) ? "Operation Failed" : message);
     }
 
-    public static BaseApiResponse<T> CustomExistsResponse(T? data = default) 
+    public static BaseApiResponse<T> CustomExistsResponse(object? data = default) 
     {
         bool hasData = data != null;
         int statusCode = hasData ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
@@ -70,7 +70,7 @@ public class BaseApiResponse<T>
         };
     }
 
-    public static BaseApiResponse<T> CustomExistsResponse(bool hasRecords, T? data = default)
+    public static BaseApiResponse<T> CustomExistsResponse(bool hasRecords, object? data = null)
     {
         int statusCode = hasRecords ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
 
