@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Service.Command;
@@ -16,7 +17,7 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, Base
     public async Task<BaseApiResponse<CreateRetailerProfileResponse>> Handle(CreateRetailerCommand request, CancellationToken cancellationToken)
     {
         var response = await _retailerService.CreateRetailerProfile(request.CreateRetailerProfileRequest);
-        if (response is null)
+        if (response.IsNull())
             return BaseApiResponse<CreateRetailerProfileResponse>.ErrorResponse(RetailerServiceCustomMessages.RetailerNotCreated);
 
         return BaseApiResponse<CreateRetailerProfileResponse>.SuccessResponse(response.Adapt<RetailerProfileDto>().ToCreateRetailerResponse());

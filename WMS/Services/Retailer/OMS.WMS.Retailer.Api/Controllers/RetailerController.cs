@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain;
-using BuildingBlocks.Infrastructure;
+﻿using BuildingBlocks.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests;
 using OMS.WMS.Retailer.Service.Command;
@@ -30,7 +29,7 @@ namespace OMS.WMS.Retailer.Api.Controllers
 
         [Produces("application/json")]
         [HttpPost, Route("CreateRetailer")]
-        public async Task<IActionResult> CreateRetailer(RetailerProfileDto createRetailerProfileRequest)
+        public async Task<IActionResult> CreateRetailer(CreateRetailerProfileRequest createRetailerProfileRequest)
         {
            if(!ModelState.IsValid)
                 return await ResponseHandler.BadRequest(ModelState);

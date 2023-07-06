@@ -11,6 +11,5 @@ public class CreateTerminalRequestValidator : AbstractValidator<RetailerTerminal
         RuleFor(x => x.TemplateName).NotEmpty();
         RuleFor(x => x.FinancialClass).NotEmpty();
         RuleFor(x => x.TerminalNumber).NotEmpty();
-        RuleFor(x => x.TerminalTypeId).NotEmpty();
     }
 }
