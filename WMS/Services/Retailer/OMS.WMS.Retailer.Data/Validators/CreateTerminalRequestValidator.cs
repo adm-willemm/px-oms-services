@@ -1,14 +1,16 @@
-﻿using FluentValidation;
-using OMS.WMS.Retailer.Data.Requests;
+﻿using BuildingBlocks.Domain;
+using FluentValidation;
 
 namespace OMS.WMS.Retailer.Data.Validators;
 
-public class CreateTerminalRequestValidator : AbstractValidator<CreateTerminalRequest>
+public class CreateTerminalRequestValidator : AbstractValidator<RetailerTerminalDto>
 {
     public CreateTerminalRequestValidator()
     {
-        RuleFor(x => x.Make).NotEmpty();
-        RuleFor(x => x.Model).NotEmpty();
-        RuleFor(x => x.SerialNumber).NotEmpty();
+        RuleFor(x => x.CommisionClass).NotEmpty();
+        RuleFor(x => x.TemplateName).NotEmpty();
+        RuleFor(x => x.FinancialClass).NotEmpty();
+        RuleFor(x => x.TerminalNumber).NotEmpty();
+        RuleFor(x => x.TerminalTypeId).NotEmpty();
     }
 }
