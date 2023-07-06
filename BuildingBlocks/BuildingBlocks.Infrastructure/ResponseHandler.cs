@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Constants;
+using Microsoft.AspNetCore.Mvc;
 using System.Net;
 
 namespace BuildingBlocks.Infrastructure
@@ -24,9 +25,19 @@ namespace BuildingBlocks.Infrastructure
         {
             return await Task.FromResult(new NoContentResult());
         }
+
+        public async static Task<IActionResult> NotFound() 
+        {
+            return await Task.FromResult(new NotFoundResult());
+        }
         public async static Task<IActionResult> BadRequest()
         {
             return await Task.FromResult(new BadRequestResult());
+        }
+
+        public async static Task<IActionResult> Forbid() 
+        {
+            return await Task.FromResult(new ForbidResult());
         }
 
         public async static Task<IActionResult> BadRequest<T>(T data)
@@ -59,6 +70,25 @@ namespace BuildingBlocks.Infrastructure
                                                 StatusCode = code
                                             }
                                         }));
+        }
+
+        public static async Task<IActionResult> StatusResponse<T>(int code, T data)
+        {
+            switch (code)
+            {
+                case ApiStatusConstants.OK: 
+                    return await Success(data);
+                case ApiStatusConstants.NotFound:
+                    return await NotFound();
+                case ApiStatusConstants.BadRequest:
+                    return await BadRequest(data);
+                case ApiStatusConstants.Unauthorized:
+                    return await Unauthorized();
+                case ApiStatusConstants.Forbidden:
+                    return await Forbid();
+                default:
+                    return new UnprocessableEntityObjectResult(data);
+            }
         }
     }
 }

@@ -2,7 +2,6 @@
 using BuildingBlocks.Domain.Models.Response;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Controllers;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 using OMS.WMS.CaseManagement.Api.Interface;
 using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
 using OMS.WMS.CaseManagement.Api.Responses;
@@ -27,7 +26,12 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             // Arrange
             var request = new CaseFilterRequest();
             var data = new List<CRMCase>();
-            var pagedData = new PagedList<CRMCase>(data, data.Count, 1, 10);
+            var pagedData = new BaseApiResponse<PagedList<CRMCase>>
+            {
+                Data = new PagedList<CRMCase>(data, data.Count, 1, 10),
+                Success = true
+            };
+
             _caseManagementServiceMock.Setup(mock => mock.GetCasesByFilterAsync(It.IsAny<CaseFilterRequest>()))
                 .ReturnsAsync(pagedData);
 
@@ -36,9 +40,9 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
-            var response = Assert.IsAssignableFrom<PagedList<CRMCase>>(successResult.Value);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
+            var response = Assert.IsAssignableFrom<BaseApiResponse<PagedList<CRMCase>>>(successResult.Value);
             // Add appropriate assertions based on your test case
         }
 
@@ -55,8 +59,8 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<BadRequestObjectResult>(result);
-            var badRequestResult = Assert.IsType<BadRequestObjectResult>(result);
+            Assert.IsType<ObjectResult>(result);
+            var badRequestResult = Assert.IsType<ObjectResult>(result);
             var error = Assert.IsType<Exception>(badRequestResult.Value);
             Assert.Equal("Simulated exception", error.Message);
         }
@@ -66,9 +70,12 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         {
             // Arrange
             var id = Guid.NewGuid().ToString();
-            var data = new CRMCase();
+            var data = new CrmCaseOutputModel
+            {
+                Id = Guid.NewGuid()
+            };
             _caseManagementServiceMock.Setup(mock => mock.GetCaseByIdAsync(It.IsAny<string>()))
-                .ReturnsAsync(data);
+                .ReturnsAsync(BaseApiResponse<CrmCaseOutputModel>.CustomExistsResponse(data));
 
             // Act
             var result = await _controller.GetCRMCaseById(id);

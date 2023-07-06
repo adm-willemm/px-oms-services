@@ -1,9 +1,11 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
-using MediatR;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 using OMS.WMS.CaseManagement.Api.Interface;
 using OMS.WMS.CaseManagement.Api.Request;
 using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
+using OMS.WMS.CaseManagement.Api.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Implementation;
 
@@ -16,34 +18,39 @@ public sealed class CaseManagementService : ICaseManagementService
         _mediator = mediator;
     }
 
-    public async Task<Guid> CreateCaseAsync(CreateCaseInputModel model) 
+    public async Task<BaseApiResponse<Guid>> CreateCaseAsync(CreateCaseInputModel model) 
     {
         var command = new CreateCaseCommand(model);  
-        return await _mediator.Send(command);
+        var data = await _mediator.Send(command);
+        return BaseApiResponse<Guid>.CustomResponse(data.IsNotEmpty(), data);
     }
-    public async Task<PagedList<CRMCase>> GetCasesByFilterAsync(CaseFilterRequest model)
+    public async Task<BaseApiResponse<PagedList<CRMCase>>> GetCasesByFilterAsync(CaseFilterRequest model)
     { 
         var command = new GetCasesFilterCommand(model); 
-        return await _mediator.Send(command); 
+        var data = await _mediator.Send(command);
+        return BaseApiResponse<PagedList<CRMCase>>.CustomExistsResponse(data.IsNotNullOrEmpty(), data);
     }
-    public async Task<CRMCase> GetCaseByIdAsync(string caseId)   
+    public async Task<BaseApiResponse<CrmCaseOutputModel>> GetCaseByIdAsync(string caseId)   
     {
         var command = new GetCaseByIdCommand(caseId);
-        return await _mediator.Send(command);
+        var crmCase = await _mediator.Send(command);
+        var data = crmCase?.Adapt<CrmCaseOutputModel>();
+        return BaseApiResponse<CrmCaseOutputModel>.CustomExistsResponse(data.IsNotNull(), data);
     }
-    public async Task<bool> UpdateCaseAsync(UpdateCaseInputModel model)
+    public async Task<BaseApiResponse<bool>> UpdateCaseAsync(UpdateCaseInputModel model)
     {
         var command = new UpdateCaseCommand(model);
-        return await _mediator.Send(command); 
+        return BaseApiResponse<bool>.CustomResponse(await _mediator.Send(command));
     }
-    public async Task<bool> DeleteCaseAsync(DeleteCaseInputModel model)
+    public async Task<BaseApiResponse<bool>> DeleteCaseAsync(DeleteCaseInputModel model)
     {
         var command = new DeleteCaseCommand(model);
-        return await _mediator.Send(command);
+        return BaseApiResponse<bool>.CustomResponse(await _mediator.Send(command));
     }
-    public async Task<bool> ActionCaseStatusAsync(ActionCaseStatusInputModel model)
+    public async Task<BaseApiResponse<bool>> ActionCaseStatusAsync(ActionCaseStatusInputModel model)
     {
         var command = new ActionCaseStatusCommand(model);
-        return await _mediator.Send(command);
+        return BaseApiResponse<bool>.CustomResponse(await _mediator.Send(command));
     }
+
 }

@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Models.Response;
+﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Domain.Models.Response;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Interface;
@@ -25,11 +26,11 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             {
                 var data = await _caseManagementService.GetCasesByFilterAsync(request);
 
-                return await ResponseHandler.Success(data);
+                return StatusCode(data.StatusCode, data);
             }
             catch (Exception ex)
             {
-                return await ResponseHandler.BadRequest(ex);
+                return StatusCode(ApiStatusConstants.InternalServerError, ex);
             }
         }
 
