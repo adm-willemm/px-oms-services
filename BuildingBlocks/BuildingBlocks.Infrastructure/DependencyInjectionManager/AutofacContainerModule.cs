@@ -1,6 +1,6 @@
 ﻿using Autofac;
 
-namespace OMS.WMS.Retailer.Service.DependencyInjectionManager;
+namespace BuildingBlocks.Infrastructure.DependencyInjectionManager;
 
 public class AutofacContainerModule : Module
 {

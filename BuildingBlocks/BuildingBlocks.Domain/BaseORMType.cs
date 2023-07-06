@@ -11,8 +11,8 @@ public abstract class BaseORMType<TDto, TEntity>
                             where TEntity : class, new()
 {
     public bool IsActive { get; set; }
-    public DateTimeOffset Created { get; set; }
+    public DateTimeOffset Created { get; set; } = DateTimeOffset.Now;
     public Guid CreatedBy { get; set; }
-    public DateTimeOffset? Modified { get; set; }
+    public DateTimeOffset? Modified { get; set; } = DateTimeOffset.Now;
     public Guid? ModifiedBy { get; set; }
 }

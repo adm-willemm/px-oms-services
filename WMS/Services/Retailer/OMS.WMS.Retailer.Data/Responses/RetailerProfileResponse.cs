@@ -1,4 +1,4 @@
-﻿namespace BuildingBlocks.Domain.Models.Response.RetailerResponses;
+﻿namespace OMS.WMS.Retailer.Data.Responses;
 
 public class RetailerProfileResponse
 {
