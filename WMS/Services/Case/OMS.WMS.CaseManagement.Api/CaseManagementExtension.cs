@@ -1,21 +1,28 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi.Models;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 
 namespace OMS.WMS.CaseManagement.Api
 {
-    public class Startup
+    public static class CaseManagementExtension
     {
-        public Startup(IConfiguration config)
-        {
-            Configuration = config;
-        }
-
-        public IConfiguration Configuration { get; set; }
-
-        public void ConfigureServices(IServiceCollection services)
+        public static void ConfigureServices(this IServiceCollection services, IConfiguration Configuration)
         {
             services.AddHttpContextAccessor();
+
+            //services.AddDbContext<Data.OMSWMSDbContext>(
+            //        options => options
+            //                        .UseSqlServer(
+            //                            Environment.GetEnvironmentVariable(Configuration.GetConnectionString("oms-wms-conn"), EnvironmentVariableTarget.Machine)?.Replace("{0}", AppDomain.CurrentDomain.FriendlyName).Replace("\\\\", "\\"))
+            //                        .EnableDetailedErrors());
+
+            services.RegisterDatabaseService(Configuration);
+
+            services.AddScoped<ICaseManagementRepository, CaseManagementRepository>();
+
+            services.AddControllers().AddNewtonsoftJson();
 
             services.AddControllers();
 
@@ -44,22 +51,14 @@ namespace OMS.WMS.CaseManagement.Api
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
-            services.AddSwaggerGen();
-
-            services.AddDbContext<WMS.Data.OMSWMSDbContext>(
-                                options => options
-                                                .UseSqlServer(
-                                                    Environment.GetEnvironmentVariable(Configuration.GetConnectionString("oms-wms-conn"), EnvironmentVariableTarget.Machine)?.Replace("{0}", AppDomain.CurrentDomain.FriendlyName).Replace("\\\\", "\\"))
-                                                .EnableDetailedErrors());
-
-            services.AddScoped<ICaseManagementRepository, CaseManagementRepository>();
-            services.AddScoped<IActionCaseCommandHandler, ActionCaseCommandHandler>();
-            services.AddScoped<ICreateCaseCommandHandler, InsertCaseCommandHandler>();
-            services.AddScoped<IUpdateCaseCommandHandler, UpdateCaseCommandHandler>();
-            services.AddScoped<IDeleteCaseCommandHandler, DeleteCaseCommandHandler>();
+            services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Case Management API", Version = "v1" });
+            });
         }
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
+            // Configure the HTTP request pipeline.
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
@@ -67,17 +66,12 @@ namespace OMS.WMS.CaseManagement.Api
                 app.UseSwaggerUI();
             }
 
-            app.UseRouting();
-
             app.UseCors();
 
             app.UseHttpsRedirection();
-            app.UseAuthorization();
 
-            app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapControllers().RequireCors(Configuration.GetValue<string>("cors-policy"));
-            });
+            app.UseAuthentication();
+            app.UseAuthorization();
         }
     }
 }
