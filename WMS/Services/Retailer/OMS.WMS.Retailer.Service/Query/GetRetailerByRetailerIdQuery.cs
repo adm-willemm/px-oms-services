@@ -1,3 +1,5 @@
-﻿namespace OMS.WMS.Retailer.Service.Query;
+﻿using BuildingBlocks.Domain;
 
-public record GetRetailerByRetailerIdQuery(string RetailerId) : IRequest<BaseApiResponse<RetailerProfileResponse>> { }
+namespace OMS.WMS.Retailer.Service.Query;
+
+public record GetRetailerByRetailerIdQuery(string RetailerId) : IRequest<BaseApiResponse<RetailerProfileDto>> { }
