@@ -36,9 +36,6 @@
         // CRM CASE DOCUMENT SELECTION
         public List<CRMCaseDocumentModel>? CRMCaseDocuments { get; set; }
 
-        // CRM CASE DOCUMENT STATUS SELECTION
-        public CRMCaseDocumentStatusModel? CRMCaseDocumentStatus { get; set; }
-
         // CRM CASE NOTE SELECTION
         public List<CRMCaseNoteModel>? CRMCaseNotes { get; set; }
 
@@ -102,6 +99,7 @@
 
     public class CRMCaseStatusModel
     {
+        public int CaseStatusId { get; set; } 
         public string? CaseStatusDescription { get; set; }
         public string? CaseStatusCode { get; set; }
         public int CaseStatusSortId { get; set; }
@@ -109,6 +107,7 @@
 
     public class CRMCaseStatusChangeModel
     {
+        public Guid CRMCaseId { get; set; }
         public int CRMCaseStatusId { get; set; }
         public Guid AssignedToUserId { get; set; }
         public string? Comment { get; set; }

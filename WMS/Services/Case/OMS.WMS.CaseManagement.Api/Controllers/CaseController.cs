@@ -31,7 +31,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         public async Task<IActionResult> GetCRMCaseById([FromQuery] string Id)
         {
             var data = await _caseManagementService.GetCaseByIdAsync(Id);
-            return StatusCode(data.StatusCode, data);
+            return Ok(data);
         }
     }
 }

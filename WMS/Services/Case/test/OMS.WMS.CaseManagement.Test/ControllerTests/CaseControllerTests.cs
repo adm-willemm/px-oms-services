@@ -25,7 +25,13 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         {
             // Arrange
             var request = new CaseFilterRequest();
-            var data = new List<CrmCaseOutputModel>();
+            var data = new List<CrmCaseOutputModel>
+            {
+                new CrmCaseOutputModel
+                {
+                    Id = Guid.NewGuid(),
+                }
+            };
             var pagedData = new PagedList<CrmCaseOutputModel>(data, data.Count, 1, 10);
 
             _caseManagementServiceMock.Setup(mock => mock.GetCasesByFilterAsync(It.IsAny<CaseFilterRequest>()))
@@ -47,47 +53,23 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         {
             // Arrange
             var id = Guid.NewGuid().ToString();
-            var data = new BaseApiResponse<CrmCaseOutputModel>
+            var data = new CrmCaseOutputModel
             {
-                Data = new CrmCaseOutputModel
-                {
-                    Id = Guid.NewGuid()
-                },
+                Id = Guid.NewGuid()
             };
+
             _caseManagementServiceMock.Setup(mock => mock.GetCaseByIdAsync(It.IsAny<string>()))
-                .ReturnsAsync(BaseApiResponse<CrmCaseOutputModel>.CustomExistsResponse(true, data));
+                .ReturnsAsync(data);
 
             // Act
             var result = await _controller.GetCRMCaseById(id);
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<ObjectResult>(result);
-            var successResult = Assert.IsType<ObjectResult>(result);
-            var response = Assert.IsAssignableFrom<BaseApiResponse<CrmCaseOutputModel>>(successResult.Value);
+            Assert.IsType<OkObjectResult>(result);
+            var successResult = Assert.IsType<OkObjectResult>(result);
+            var response = Assert.IsAssignableFrom<CrmCaseOutputModel>(successResult.Value);
             // Add appropriate assertions based on your test case
-        }
-
-        [Fact] 
-        public async Task GetCRMCaseById_NonExistingId_Returns404NotFoundResult()
-        {
-            // Arrange
-            var id = Guid.NewGuid().ToString();
-            _caseManagementServiceMock.Setup(mock => mock.GetCaseByIdAsync(It.IsAny<string>()))
-                .ReturnsAsync((string id) => new BaseApiResponse<CrmCaseOutputModel>
-                {
-                    Data = null,
-                    StatusCode = ApiStatusConstants.NotFound
-                });
-
-            // Act
-            var result = await _controller.GetCRMCaseById(id);
-
-            // Assert
-            Assert.NotNull(result);
-            Assert.IsType<ObjectResult>(result);
-            var successResult = Assert.IsType<ObjectResult>(result);
-            Assert.Equal(successResult.StatusCode, ApiStatusConstants.NotFound);
         }
     }
 }

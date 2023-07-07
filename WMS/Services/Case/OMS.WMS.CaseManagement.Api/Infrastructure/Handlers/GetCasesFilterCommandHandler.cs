@@ -1,8 +1,7 @@
-﻿using BuildingBlocks.Domain.Models.Response;
+﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 using OMS.WMS.CaseManagement.Api.Responses;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 using System.Data;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
@@ -17,28 +16,9 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
         _getQuery = getQuery;
     }
 
-    //public async Task<PagedList<CRMCase>> Handle(GetCasesFilterCommand command, CancellationToken cancellationToken)
-    //{
-    //    return await _repository.GetCRMCaseByFiltersAsync(command.CaseFilterRequest);
-    //}
-     
-    //public async Task<List<CrmCaseOutputModel>> Handle(GetCasesFilterCommand command, CancellationToken cancellationToken)
-    //{
-    //    var caseModel = await _getQuery.GetAllAsync<CrmCaseOutputModel>("GetCrmCaseData", new
-    //    {
-    //        command.CaseFilterRequest.PageNumber,
-    //        command.CaseFilterRequest.PageSize,
-    //        command.CaseFilterRequest.CrmCaseStatusIds,  
-    //        command.CaseFilterRequest.CrmCaseCategoryIds,
-    //        command.CaseFilterRequest.CrmRequestTypeIds
-    //    });
-
-    //    return caseModel.ToList();
-    //}    
-    
     public async Task<List<CrmCaseOutputModel>> Handle(GetCasesFilterCommand command, CancellationToken cancellationToken)
     {
-         var multi = await _getQuery.GetMultipleAsync("GetCrmCaseData", new
+         var multi = await _getQuery.GetMultipleAsync(StoredProcedureConstants.SP_GetCrmCaseByFilters, new
         {
             command.CaseFilterRequest.PageNumber,
             command.CaseFilterRequest.PageSize,
@@ -52,7 +32,6 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
             crmCaseAssignedToTeams,
             crmCaseAssignedToUsers,
             crmCaseDocuments,
-            crmCaseDocumentStatuses,
             crmCaseNotes,
             crmCaseStatuses,
             crmCaseStatusChanges) =
@@ -61,7 +40,6 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
                     multi.Read<CRMCaseAssignedToTeamModel>().ToList(),
                     multi.Read<CRMCaseAssignedToUserModel>().ToList(),
                     multi.Read<CRMCaseDocumentModel>().ToList(),
-                    multi.Read<CRMCaseDocumentStatusModel>().ToList(),
                     multi.Read<CRMCaseNoteModel>().ToList(),
                     multi.Read<CRMCaseStatusModel>().ToList(),
                     multi.Read<CRMCaseStatusChangeModel>().ToList()
@@ -72,10 +50,9 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
             crmCase.CRMCaseAssignedToTeam = crmCaseAssignedToTeams.FirstOrDefault(t => t.CRMCaseId == crmCase.Id);
             crmCase.CRMCaseAssignedToUser = crmCaseAssignedToUsers.FirstOrDefault(u => u.CRMCaseId == crmCase.Id);
             crmCase.CRMCaseDocuments = crmCaseDocuments.Where(d => d.CRMCaseId == crmCase.Id).ToList();
-            //crmCase.CRMCaseDocumentStatus = crmCaseDocumentStatuses.SingleOrDefault(ds => ds. == crmCase.CRMCaseDocuments.);
             crmCase.CRMCaseNotes = crmCaseNotes.Where(n => n.CRMCaseId == crmCase.Id).ToList();
-            //crmCase.CRMCaseStatus = crmCaseStatuses.SingleOrDefault(s => s.CaseStatusDescription == crmCase.Id);
-            crmCase.CRMCaseStatusChanges = crmCaseStatusChanges.Where(sc => sc.CRMCaseStatusId == crmCase.CRMCaseStatusId).ToList();
+            crmCase.CRMCaseStatus = crmCaseStatuses.SingleOrDefault(s => s.CaseStatusId == crmCase.CRMCaseStatusId);
+            crmCase.CRMCaseStatusChanges = crmCaseStatusChanges.Where(sc => sc.CRMCaseId == crmCase.Id).ToList();
         }
 
         return crmCases.ToList();
