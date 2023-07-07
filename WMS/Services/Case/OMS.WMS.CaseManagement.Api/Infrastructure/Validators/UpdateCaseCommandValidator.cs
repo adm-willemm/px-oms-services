@@ -1,19 +1,14 @@
 ﻿using FluentValidation;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Validators
 {
-    public class CRUDCaseCommandValidator : AbstractValidator<CRUDCaseCommand>
+    public class UpdateCaseCommandValidator : AbstractValidator<UpdateCaseCommand>
     {
-        public CRUDCaseCommandValidator()
+        public UpdateCaseCommandValidator()
         {
             RuleFor(model => model).NotNull();
-            RuleFor(model => model.CRMCase)
+            RuleFor(model => model.UpdateCaseInputModel.CRMCase)
                 .ChildRules(child =>
                 {
                     child.RuleFor(c => c.Company).NotNull();

@@ -1,6 +1,8 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models.Response;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
+using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 
@@ -16,7 +18,15 @@ public class CaseManagementRepository : ICaseManagementRepository
 
     public async Task<List<CRMCaseStatus>> GetCRMCaseStatuses(CancellationToken token = default)
     {
-        return await context.GetAllAsync<CRMCaseStatus>(m => m.IsActive, token);
+        try
+        {
+            return await context.GetAllAsync<CRMCaseStatus>(m => m.IsActive, token);
+        }
+        catch (Exception ex)
+        {
+
+            throw ex;
+        }
     }
 
     public async Task<List<CRMCase>> GetAllAsync(CancellationToken token = default)
@@ -25,6 +35,15 @@ public class CaseManagementRepository : ICaseManagementRepository
                                         .Where(m => m.IsActive)
                                         .ToListAsync(token);
     }
+     
+    public async Task<PagedList<CRMCase>> GetCRMCaseByFiltersAsync(CaseFilterRequest filterRequest) 
+    {
+        var cases = context.CRMCases.OrderBy(u => u.Id).AsQueryable();  
+
+        return await PagedList<CRMCase>.CreateAsync(cases,
+            filterRequest.PageNumber, filterRequest.PageSize);
+    }
+
     public async Task<CRMCase?> GetAsync(Guid id, CancellationToken token = default)
     {
         return await context.CRMCases.SingleOrDefaultAsync(m => m.Id == id);

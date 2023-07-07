@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models.Configuration;
-using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using Dapper;
-using Microsoft.Extensions.Options;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System.Data;
 using System.Reflection;
 
@@ -9,12 +9,13 @@ namespace BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 
 public class BaseQuery : ICreateUpdateQuery, IGetQuery
 {
-    private readonly DatabaseConfiguration _settings;
+    private readonly string _conn;
     private readonly IDbConnection _db;
 
-    public BaseQuery(IOptions<DatabaseConfiguration> settings)
+    public BaseQuery(IConfiguration configuration)
     {
-        _settings = settings.Value;
+        _conn = configuration.GetConnectionString("oms-wms-conn");
+        _db = new SqlConnection(_conn);
     }
 
     public T? Get<T>(string query, T? obj, CommandType? commandType)

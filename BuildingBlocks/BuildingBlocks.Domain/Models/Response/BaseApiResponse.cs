@@ -1,15 +1,14 @@
 ﻿using BuildingBlocks.Domain.Constants;
-using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 
 namespace BuildingBlocks.Domain.Models.Response;
 
-public class BaseApiResponse<T> 
+public class BaseApiResponse<T>
 {
     public bool Success { get; set; }
-    public T Data { get; set; }
+    public object? Data { get; set; }
     public int StatusCode { get; set; }
-    public List<string> Errors { get; set; }
+    public List<string>? Errors { get; set; }
 
     public override string ToString() => JsonSerializer.Serialize(this);
 
@@ -49,6 +48,40 @@ public class BaseApiResponse<T>
             Errors = { errorMessage ?? ApiResponseMessages.DefaultMessages[code] }
         };
     }
+     
+    public static BaseApiResponse<T> CustomResponse(bool isSuccess, T? data = default, string? message = "")  
+    {
+        if (isSuccess)
+        {
+            return BaseApiResponse<T>.SuccessResponse(data);
+        }
+        return BaseApiResponse<T>.ErrorResponse(string.IsNullOrWhiteSpace(message) ? "Operation Failed" : message);
+    }
+
+    public static BaseApiResponse<T> CustomExistsResponse(object? data = default) 
+    {
+        bool hasData = data != null;
+        int statusCode = hasData ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
+
+        return new BaseApiResponse<T> 
+        {
+            Success = hasData,
+            StatusCode = statusCode
+        };
+    }
+
+    public static BaseApiResponse<T> CustomExistsResponse(bool hasRecords, object? data = null)
+    {
+        int statusCode = hasRecords ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
+
+        return new BaseApiResponse<T>
+        {
+            Success = hasRecords,
+            StatusCode = statusCode,
+            Data = data
+        };
+    }
+
 }
- 
+
 
