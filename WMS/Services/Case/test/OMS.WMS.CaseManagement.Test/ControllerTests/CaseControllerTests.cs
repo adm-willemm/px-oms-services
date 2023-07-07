@@ -1,7 +1,10 @@
 ﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Entities.CaseEntities;
 using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using OMS.WMS.CaseManagement.Api.Controllers;
 using OMS.WMS.CaseManagement.Api.Interface;
 using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
@@ -32,6 +35,22 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
                     Id = Guid.NewGuid(),
                 }
             };
+
+            // Create a mock HttpResponse
+            var mockResponse = new Mock<HttpResponse>();
+
+            // Set up the response headers
+            mockResponse.Setup(r => r.Headers.Add("Pagination", It.IsAny<string>()));
+            mockResponse.Setup(r => r.Headers.Add("Access-Control-Expose-Headers", "Pagination"));
+
+            // Call the AddPaginationHeader method with the mock response
+            int currentPage = 1;
+            int itemsPerPage = 10;
+            int totalItems = 100;
+            int totalPages = 10;
+
+            mockResponse.Object.AddPaginationHeader(currentPage, itemsPerPage, totalItems, totalPages);
+
             var pagedData = new PagedList<CrmCaseOutputModel>(data, data.Count, 1, 10);
 
             _caseManagementServiceMock.Setup(mock => mock.GetCasesByFilterAsync(It.IsAny<CaseFilterRequest>()))
