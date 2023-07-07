@@ -29,6 +29,17 @@ namespace OMS.WMS.Retailer.Api.Controllers
         }
 
         [Produces("application/json")]
+        [HttpGet, Route("GetRetailerById/{id}")]
+        public async Task<IActionResult> GetRetailerById(Guid id)
+        {
+            var response = await _mediator.Send(new GetRetailerByIdQuery(id));
+            if (!response.Success)
+                return await ResponseHandler.BadRequest(response);
+
+            return await ResponseHandler.Success(response);
+        }
+
+        [Produces("application/json")]
         [HttpPost, Route("CreateRetailer")]
         public async Task<IActionResult> CreateRetailer(CreateRetailerProfileRequest createRetailerProfileRequest)
         {

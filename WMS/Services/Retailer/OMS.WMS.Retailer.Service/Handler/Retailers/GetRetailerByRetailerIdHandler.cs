@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using OMS.WMS.Retailer.Service.Query.Retailer;
 
@@ -14,9 +15,9 @@ public class GetRetailerByRetailerIdHandler : IRequestHandler<GetRetailerByRetai
 
     public async Task<BaseApiResponse<RetailerProfileDto>> Handle(GetRetailerByRetailerIdQuery request, CancellationToken cancellationToken)
     {
-        var result = await _retailerService.GetRetailerByRetailerId(request.RetailerId);
-        if (result is null) return BaseApiResponse<RetailerProfileDto>.ErrorResponse(RetailerServiceCustomMessages.RetailerNotFound);
+        var response = await _retailerService.GetRetailerByRetailerId(request.RetailerId);
+        if (response.IsNull()) return BaseApiResponse<RetailerProfileDto>.ErrorResponse(RetailerServiceCustomMessages.RetailerNotFound);
 
-        return BaseApiResponse<RetailerProfileDto>.SuccessResponse(result.Adapt<RetailerProfileDto>());
+        return BaseApiResponse<RetailerProfileDto>.SuccessResponse(response.Adapt<RetailerProfileDto>());
     }
 }
