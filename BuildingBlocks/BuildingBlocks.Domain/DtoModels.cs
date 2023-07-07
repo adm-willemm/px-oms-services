@@ -963,10 +963,10 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Retail
 
     public CompanyDto Company { get; set; } = null!;
     public FinancialClassDto? FinancialClass { get; set; }
-    public IList<RetailerNoteDto> RetailerNotes { get; } = new List<RetailerNoteDto>();
+    public IList<RetailerNoteDto> RetailerNotes { get; set; } = new List<RetailerNoteDto>();
     public RetailerStatusDto RetailerStatus { get; set; } = null!;
-    public IList<RetailerTellerDto> RetailerTellers { get; } = new List<RetailerTellerDto>();
-    public IList<RetailerTerminalDto> RetailerTerminals { get; } = new List<RetailerTerminalDto>();
+    public IList<RetailerTellerDto> RetailerTellers { get; set; } = new List<RetailerTellerDto>();
+    public IList<RetailerTerminalDto> RetailerTerminals { get; set; } = new List<RetailerTerminalDto>();
     public RetailerTypeDto RetailerType { get; set; } = null!;
     public StoreTypeDto? StoreTypeNavigation { get; set; }
 }

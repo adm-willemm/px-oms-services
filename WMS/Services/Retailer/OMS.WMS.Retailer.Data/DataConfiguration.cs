@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Domain;
 using OMS.WMS.Retailer.Data.Requests;
 using OMS.WMS.Retailer.Data.Responses;
+using OMS.WMS.Retailer.Data.Validators;
 
 namespace OMS.WMS.Retailer.Data;
 
@@ -53,7 +54,10 @@ public static class DataConfiguration
         StoreType = request.StoreType,
         StoreTypeId = request.StoreTypeId,
         TelescopicFlags = request.TelescopicFlags,
-        WallMount = request.WallMount
+        WallMount = request.WallMount,
+         RetailerTellers = request.RetailerTellers.ToRetailerTellerDto(),
+          RetailerTerminals = request.RetailerTerminals.ToRetailerTerminalDto(),
+           RetailerNotes = request.RetailerNotes.ToRetailerNoteDto(),
     };
 
     public static CreateRetailerProfileResponse ToCreateRetailerResponse(this RetailerProfileDto retailerProfile)
@@ -61,4 +65,47 @@ public static class DataConfiguration
     {
            RetailerId = retailerProfile.RetailerId,
     };
+
+
+    public static List<RetailerTellerDto> ToRetailerTellerDto(this List<CreateTellerRequest> request)
+    {
+        var response = new List<RetailerTellerDto>();
+        response.AddRange(request.Select(tellerResponse => new RetailerTellerDto()
+        {
+              DefaultLangCode = tellerResponse.DefaultLangCode,
+               FinancialClass = tellerResponse.FinancialClass,
+               TellerType = tellerResponse.TellerType,
+               TellerNumber = tellerResponse.TellerNumber,
+               TemplateName = tellerResponse.TemplateName
+        }));
+
+        return response;
+    }
+
+    public static List<RetailerTerminalDto> ToRetailerTerminalDto(this List<CreateTerminalRequest> request)
+    {
+        var response = new List<RetailerTerminalDto>();
+        response.AddRange(request.Select(tellerResponse => new RetailerTerminalDto()
+        {
+            TemplateName = tellerResponse.TemplateName,
+            TerminalNumber = tellerResponse.TerminalNumber,
+            FinancialClass = tellerResponse.FinancialClass,
+            CommisionClass = tellerResponse.CommisionClass,
+            ActivationDate = tellerResponse.ActivationDate,
+            TerminalTypeId = tellerResponse.TerminalTypeId
+        }));
+
+        return response;
+    }
+
+    public static List<RetailerNoteDto> ToRetailerNoteDto(this List<CreateRetailerNotesRequest> request)
+    {
+        var response = new List<RetailerNoteDto>();
+        response.AddRange(request.Select(tellerResponse => new RetailerNoteDto()
+        {
+                Description = tellerResponse.Description
+        }));
+
+        return response;
+    }
 }
