@@ -20,26 +20,36 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, Crm
     {
         var multi = await _getQuery.GetMultipleAsync(
             StoredProcedureConstants.SP_GetCrmCaseById, 
-            command.CaseId, 
-            commandType: CommandType.StoredProcedure);
+            new
+            {
+                command.CaseId
+            },
+            commandType: CommandType.StoredProcedure);;
 
         // Load main result set
         var (crmCase,
-            crmCaseAssignedToTeams,
-            crmCaseAssignedToUsers,
+            crmCasecrmCaseAssignedToTeam,
+            crmCaseAssignedToUser,
             crmCaseDocuments,
             crmCaseNotes,
-            crmCaseStatuses,
+            crmCaseStatus,
             crmCaseStatusChanges) =
                 (
                     multi.Read<CrmCaseOutputModel>().FirstOrDefault(),
-                    multi.Read<CRMCaseAssignedToTeamModel>().ToList(),
-                    multi.Read<CRMCaseAssignedToUserModel>().ToList(),
+                    multi.Read<CRMCaseAssignedToTeamModel>().FirstOrDefault(),
+                    multi.Read<CRMCaseAssignedToUserModel>().FirstOrDefault(),
                     multi.Read<CRMCaseDocumentModel>().ToList(),
                     multi.Read<CRMCaseNoteModel>().ToList(),
-                    multi.Read<CRMCaseStatusModel>().ToList(),
+                    multi.Read<CRMCaseStatusModel>().FirstOrDefault(),
                     multi.Read<CRMCaseStatusChangeModel>().ToList()
                 );
+
+        crmCase.CRMCaseAssignedToTeam = crmCasecrmCaseAssignedToTeam;
+        crmCase.CRMCaseAssignedToUser = crmCaseAssignedToUser;
+        crmCase.CRMCaseDocuments = crmCaseDocuments;
+        crmCase.CRMCaseNotes = crmCaseNotes;
+        crmCase.CRMCaseStatus = crmCaseStatus;
+        crmCase.CRMCaseStatusChanges = crmCaseStatusChanges;
 
         return crmCase;
     }
