@@ -990,7 +990,7 @@ public class RetailerTerminalDto : BaseDtoType<RetailerTerminalDto, RetailerTerm
 {
     public Guid RetailerId { get; set; }
     public Guid InventoryId { get; set; }
-    public int TerminalTypeId { get; set; }
+    public int TerminalTypeId { get; set; } = 1;
     public Guid? RetailerTellerId { get; set; }
     public string TerminalNumber { get; set; } = null!;
     public string TemplateName { get; set; } = null!;

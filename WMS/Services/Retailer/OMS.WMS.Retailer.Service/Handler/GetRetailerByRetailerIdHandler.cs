@@ -1,9 +1,9 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using OMS.WMS.Retailer.Service.Query;
+﻿using BuildingBlocks.Domain;
+using Mapster;
 
 namespace OMS.WMS.Retailer.Service.Handler;
 
-public class GetRetailerByRetailerIdHandler : IRequestHandler<GetRetailerByRetailerIdQuery, BaseApiResponse<RetailerProfileResponse>>
+public class GetRetailerByRetailerIdHandler : IRequestHandler<GetRetailerByRetailerIdQuery, BaseApiResponse<RetailerProfileDto>>
 {
     private readonly IRetailerService _retailerService;
     public GetRetailerByRetailerIdHandler(IRetailerService retailerService)
@@ -11,11 +11,11 @@ public class GetRetailerByRetailerIdHandler : IRequestHandler<GetRetailerByRetai
         _retailerService = retailerService;   
     }
 
-    public async Task<BaseApiResponse<RetailerProfileResponse>> Handle(GetRetailerByRetailerIdQuery request, CancellationToken cancellationToken)
+    public async Task<BaseApiResponse<RetailerProfileDto>> Handle(GetRetailerByRetailerIdQuery request, CancellationToken cancellationToken)
     {
         var result = await _retailerService.GetRetailerByRetailerId(request.RetailerId);
-        if (result is null) return BaseApiResponse<RetailerProfileResponse>.ErrorResponse(RetailerServiceCustomMessages.RetailerNotFound);
+        if (result is null) return BaseApiResponse<RetailerProfileDto>.ErrorResponse(RetailerServiceCustomMessages.RetailerNotFound);
 
-        return new BaseApiResponse<RetailerProfileResponse>();
+        return BaseApiResponse<RetailerProfileDto>.SuccessResponse(result.Adapt<RetailerProfileDto>());
     }
 }
