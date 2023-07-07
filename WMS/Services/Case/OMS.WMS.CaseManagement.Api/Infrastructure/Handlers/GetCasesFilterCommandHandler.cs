@@ -84,8 +84,9 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
                     });
         }
         
-
-        return crmCase;
+        return command.CaseFilterRequest.SortBy == "Recent" 
+            ? crmCase.OrderByDescending(a => a.Created).ToList()
+            : crmCase.OrderBy(a => a.Created).ToList();
     }
 }
 
