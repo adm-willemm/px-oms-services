@@ -1,8 +1,9 @@
 ﻿using BuildingBlocks.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Retailer.Data.Requests;
+using OMS.WMS.Retailer.Data.Requests.Retailer;
 using OMS.WMS.Retailer.Service.Command;
 using OMS.WMS.Retailer.Service.Query;
+using OMS.WMS.Retailer.Service.Query.Retailer;
 
 namespace OMS.WMS.Retailer.Api.Controllers
 {

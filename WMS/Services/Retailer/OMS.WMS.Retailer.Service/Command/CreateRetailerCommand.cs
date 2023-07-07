@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Retailer.Data.Requests;
+﻿using OMS.WMS.Retailer.Data.Requests.Retailer;
+using OMS.WMS.Retailer.Data.Responses.Retailers;
 
 namespace OMS.WMS.Retailer.Service.Command;
 

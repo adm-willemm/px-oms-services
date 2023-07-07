@@ -1,6 +1,6 @@
 ﻿using OMS.WMS.Retailer.Data.Validators;
 
-namespace OMS.WMS.Retailer.Data.Requests;
+namespace OMS.WMS.Retailer.Data.Requests.Retailer;
 
 public class CreateRetailerProfileRequest
 {

@@ -5,7 +5,6 @@ using BuildingBlocks.Infrastructure.DependencyInjectionManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using FluentValidation;
 using FluentValidation.AspNetCore;
-using OMS.WMS.Retailer.Service.MediatR;
 
 internal class Program
 {
@@ -24,8 +23,8 @@ internal class Program
                builder.RegisterModule(new AutofacContainerModule());
            });
 
+        builder.Services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
         builder.Services.RegisterDatabaseService(builder.Configuration);
-        builder.Services.AddMediatR(typeof(MediatREntrypoint).Assembly);
         builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
         builder.Services.AddControllers();

@@ -11,8 +11,4 @@
     <ProjectReference Include="..\OMS.WMS.Retailer.Data\OMS.WMS.Retailer.Data.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="MediatR" Version="11.1.0" />
-  </ItemGroup>
-
 </Project>

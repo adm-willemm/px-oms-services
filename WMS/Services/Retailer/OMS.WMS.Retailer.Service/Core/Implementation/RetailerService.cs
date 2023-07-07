@@ -1,6 +1,6 @@
 ﻿using Mapster;
 using OMS.WMS.Retailer.Data;
-using OMS.WMS.Retailer.Data.Requests;
+using OMS.WMS.Retailer.Data.Requests.Retailer;
 
 namespace OMS.WMS.Retailer.Service.Core.Implementation;
 

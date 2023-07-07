@@ -1,6 +1,6 @@
 ﻿using BuildingBlocks.Domain;
-using OMS.WMS.Retailer.Data.Requests;
-using OMS.WMS.Retailer.Data.Responses;
+using OMS.WMS.Retailer.Data.Requests.Retailer;
+using OMS.WMS.Retailer.Data.Responses.Retailers;
 using OMS.WMS.Retailer.Data.Validators;
 
 namespace OMS.WMS.Retailer.Data;
