@@ -24,11 +24,11 @@ public sealed class CaseManagementService : ICaseManagementService
         var data = await _mediator.Send(command);
         return BaseApiResponse<Guid>.CustomResponse(data.IsNotEmpty(), data);
     }
-    public async Task<BaseApiResponse<PagedList<CRMCase>>> GetCasesByFilterAsync(CaseFilterRequest model)
+    public async Task<PagedList<CrmCaseOutputModel>> GetCasesByFilterAsync(CaseFilterRequest model)
     { 
         var command = new GetCasesFilterCommand(model); 
         var data = await _mediator.Send(command);
-        return BaseApiResponse<PagedList<CRMCase>>.CustomExistsResponse(data.IsNotNullOrEmpty(), data);
+        return PagedList<CrmCaseOutputModel>.Create(data, model.PageNumber, model.PageSize);
     }
     public async Task<BaseApiResponse<CrmCaseOutputModel>> GetCaseByIdAsync(string caseId)   
     {

@@ -4,7 +4,7 @@ namespace OMS.WMS.CaseManagement.Api.Responses
 {
     public record CrmCaseStatusOutputModel  
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
 
         public string Code { get; set; } = null!;
 

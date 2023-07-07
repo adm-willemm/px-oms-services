@@ -77,7 +77,8 @@ public class BaseApiResponse<T>
         return new BaseApiResponse<T>
         {
             Success = hasRecords,
-            StatusCode = statusCode
+            StatusCode = statusCode,
+            Data = data
         };
     }
 

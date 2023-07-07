@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
@@ -20,6 +22,7 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.RegisterDatabaseService(Configuration);
 
+            services.AddScoped<IGetQuery, BaseQuery>();
             services.AddScoped<ICaseManagementRepository, CaseManagementRepository>();
 
             services.AddControllers().AddNewtonsoftJson();

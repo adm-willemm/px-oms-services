@@ -1,6 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Entities;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Interface;
 using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using OMS.WMS.CaseManagement.Api.Responses;
+using Mapster;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
@@ -19,7 +23,8 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] CaseFilterRequest request) 
         {
             var data = await _caseManagementService.GetCasesByFilterAsync(request);
-            return StatusCode(data.StatusCode, data);
+            Response.AddPaginationHeader(data.CurrentPage, data.PageSize, data.TotalCount, data.TotalPages);
+            return Ok(data); 
         }
 
         [HttpGet("GetCRMCaseById")]

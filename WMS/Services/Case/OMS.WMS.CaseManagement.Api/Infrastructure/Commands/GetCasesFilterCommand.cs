@@ -1,9 +1,10 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
 using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
+using OMS.WMS.CaseManagement.Api.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 
-public class GetCasesFilterCommand : IRequest<PagedList<CRMCase>> 
+public class GetCasesFilterCommand : IRequest<List<CrmCaseOutputModel>> 
 {
     public CaseFilterRequest CaseFilterRequest { get; }
      

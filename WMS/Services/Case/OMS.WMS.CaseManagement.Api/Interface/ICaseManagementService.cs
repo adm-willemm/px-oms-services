@@ -11,6 +11,6 @@ public interface ICaseManagementService
     Task<BaseApiResponse<bool>> UpdateCaseAsync(UpdateCaseInputModel model);
     Task<BaseApiResponse<bool>> ActionCaseStatusAsync(ActionCaseStatusInputModel model);     
     Task<BaseApiResponse<bool>> DeleteCaseAsync(DeleteCaseInputModel model);
-    Task<BaseApiResponse<PagedList<CRMCase>>> GetCasesByFilterAsync(CaseFilterRequest model);
+    Task<PagedList<CrmCaseOutputModel>> GetCasesByFilterAsync(CaseFilterRequest model);
     Task<BaseApiResponse<CrmCaseOutputModel>> GetCaseByIdAsync(string caseId);
 }

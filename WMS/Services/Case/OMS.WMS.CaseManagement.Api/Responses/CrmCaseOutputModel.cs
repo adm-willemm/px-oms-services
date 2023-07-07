@@ -1,73 +1,117 @@
-﻿using BuildingBlocks.Domain.Entities;
-
-namespace OMS.WMS.CaseManagement.Api.Responses
+﻿namespace OMS.WMS.CaseManagement.Api.Responses
 {
-    public record CrmCaseOutputModel  
+    public class CrmCaseOutputModel
     {
         public Guid Id { get; set; }
-
         public int CRMServiceTypeId { get; set; }
-
         public int CRMRequestTypeId { get; set; }
-
-        public int? CRMCaseCategoryId { get; set; }
-
-        public int? CRMServiceCaseItemId { get; set; }
-
+        public int CRMCaseCategoryId { get; set; }
+        public int CRMServiceCaseItemId { get; set; }
         public int CRMCaseStatusId { get; set; }
-
         public Guid? CompanyId { get; set; }
-
-        public string ReferenceNo { get; set; } = null!;
-
-        public string Description { get; set; } = null!;
-
+        public string? ReferenceNo { get; set; }
+        public string? Description { get; set; }
         public Guid? ReferenceCRMCaseId { get; set; }
-
-        public int CurrentStatusId { get; set; }
-
-        public double MTTRES { get; set; }
-
-        public double MTTRSLV { get; set; }
-
-        public double MTTCLS { get; set; }
-
-        public double MTTVRFY { get; set; }
-
+        public int? CurrentStatusId { get; set; }
+        public double? MTTRES { get; set; }
+        public double? MTTRSLV { get; set; }
+        public double? MTTCLS { get; set; }
+        public double? MTTVRFY { get; set; }
         public bool IsDeleted { get; set; }
-
         public bool IsActive { get; set; }
-
         public DateTimeOffset Created { get; set; }
-
-        public Guid CreatedBy { get; set; }
-
+        public Guid? CreatedBy { get; set; }
         public DateTimeOffset? Modified { get; set; }
-
         public Guid? ModifiedBy { get; set; }
 
-        public CRMCaseAssignedToTeam? CRMCaseAssignedToTeam { get; set; }
+        // CRM CASE CATEGORY
+        public CRMCaseCategoryModel? CRMCaseCategory { get; set; }
 
-        public CRMCaseAssignedToUser? CRMCaseAssignedToUser { get; set; }
+        // CRM ASSIGNED TEAM SELECTION
+        public CRMCaseAssignedToTeamModel? CRMCaseAssignedToTeam { get; set; }
 
-        public CRMCaseCategory? CRMCaseCategory { get; set; }
+        // CRM ASSIGNED USER SELECTION
+        public CRMCaseAssignedToUserModel? CRMCaseAssignedToUser { get; set; }
 
-        public ICollection<CRMCaseDocument> CRMCaseDocuments { get; } = new List<CRMCaseDocument>();
+        // CRM CASE DOCUMENT SELECTION
+        public List<CRMCaseDocumentModel>? CRMCaseDocuments { get; set; }
 
-        public ICollection<CRMCaseNote> CRMCaseNotes { get; } = new List<CRMCaseNote>();
+        // CRM CASE DOCUMENT STATUS SELECTION
+        public CRMCaseDocumentStatusModel? CRMCaseDocumentStatus { get; set; }
 
-        public CRMCaseStatus CRMCaseStatus { get; set; } = null!;
+        // CRM CASE NOTE SELECTION
+        public List<CRMCaseNoteModel>? CRMCaseNotes { get; set; }
 
-        public ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChange>();
+        // CRM CASE STATUS SELECTION
+        public CRMCaseStatusModel? CRMCaseStatus { get; set; }
 
-        public CRMRequestType CRMRequestType { get; set; } = null!;
+        // CRM CASE STATUS CHANGE SELECTION
+        public List<CRMCaseStatusChangeModel>? CRMCaseStatusChanges { get; set; }
+    }
 
-        public CRMServiceCaseItem? CRMServiceCaseItem { get; set; }
+    public class CRMCaseCategoryModel
+    {
+        public Guid CRMTeamId { get; set; }
+        public string? Description { get; set; }
+    }
 
-        public CRMServiceType CRMServiceType { get; set; } = null!;
+    public class CRMCaseAssignedToTeamModel
+    {
+        public Guid CRMCaseId { get; set; } 
+        public Guid CRMTeamId { get; set; }
+        public string? Description { get; set; }
+    }
 
-        public Company? Company { get; set; }
+    public class CRMCaseAssignedToUserModel
+    {
+        public Guid CRMCaseId { get; set; } 
+        public Guid PersonId { get; set; }
+        public int TitleId { get; set; }
+        public int GenderId { get; set; }
+        public int DesignationId { get; set; }
+        public string? FirstName { get; set; }
+        public string? Surname { get; set; }
+        public string? OtherName { get; set; }
+        public DateTime? DOB { get; set; }
+        public string? IDNumber { get; set; }
+        public string? PassportNumber { get; set; }
+        public string? EmployeeNumber { get; set; }
+        public string? Department { get; set; }
+    }
 
-        public ICollection<JobCard> JobCards { get; } = new List<JobCard>();
+    public class CRMCaseDocumentModel
+    {
+        public Guid CRMCaseId { get; set; }
+        public Guid DocumentId { get; set; }
+        public int CRMCaseDocumentStatusId { get; set; }
+        public Guid? ReferenceNo { get; set; }
+    }
+
+    public class CRMCaseDocumentStatusModel
+    {
+        public string? DocumentStatusCode { get; set; }  
+        public string? DocumentStatusDescription { get; set; }
+        public int DocumentStatusSortId { get; set; } 
+    }
+
+    public class CRMCaseNoteModel
+    {
+        public Guid CRMCaseId { get; set; } 
+        public string? CaseNoteDescription { get; set; }
+    }
+
+    public class CRMCaseStatusModel
+    {
+        public string? CaseStatusDescription { get; set; }
+        public string? CaseStatusCode { get; set; }
+        public int CaseStatusSortId { get; set; }
+    }
+
+    public class CRMCaseStatusChangeModel
+    {
+        public int CRMCaseStatusId { get; set; }
+        public Guid AssignedToUserId { get; set; }
+        public string? Comment { get; set; }
+        public int CaseStatusChangeSortId { get; set; }
     }
 }

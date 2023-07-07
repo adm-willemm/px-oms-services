@@ -6,7 +6,6 @@ using OMS.WMS.CaseManagement.Api.Controllers;
 using OMS.WMS.CaseManagement.Api.Interface;
 using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
 using OMS.WMS.CaseManagement.Api.Responses;
-using System.Runtime.Intrinsics.Arm;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
@@ -26,12 +25,8 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         {
             // Arrange
             var request = new CaseFilterRequest();
-            var data = new List<CRMCase>();
-            var pagedData = new BaseApiResponse<PagedList<CRMCase>>
-            {
-                Data = new PagedList<CRMCase>(data, data.Count, 1, 10),
-                Success = true
-            };
+            var data = new List<CrmCaseOutputModel>();
+            var pagedData = new PagedList<CrmCaseOutputModel>(data, data.Count, 1, 10);
 
             _caseManagementServiceMock.Setup(mock => mock.GetCasesByFilterAsync(It.IsAny<CaseFilterRequest>()))
                 .ReturnsAsync(pagedData);
@@ -41,9 +36,9 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<ObjectResult>(result);
-            var successResult = Assert.IsType<ObjectResult>(result);
-            var response = Assert.IsAssignableFrom<BaseApiResponse<PagedList<CRMCase>>>(successResult.Value);
+            Assert.IsType<OkObjectResult>(result);
+            var successResult = Assert.IsType<OkObjectResult>(result);
+            var response = Assert.IsAssignableFrom<PagedList<CRMCase>>(successResult.Value);
             // Add appropriate assertions based on your test case
         }
 
