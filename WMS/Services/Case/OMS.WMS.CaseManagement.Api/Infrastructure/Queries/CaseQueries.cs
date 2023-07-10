@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OMS.WMS.CaseManagement.Api.Infrastructure.Queries;
+﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Queries;
 
 /// <summary>
 /// Contains all the Queries going down to the UI-Module when initialised

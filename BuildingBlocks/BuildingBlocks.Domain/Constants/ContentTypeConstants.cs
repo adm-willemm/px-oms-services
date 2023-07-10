@@ -1,8 +1,8 @@
 ﻿namespace BuildingBlocks.Domain.Constants
 {
-    public static class ContentTypeConstants 
+    public static class ContentTypeConstants
     {
-        public static readonly Dictionary<string, string> _contentTypeToExtensionMap = new Dictionary<string, string>
+        public static readonly Dictionary<string, string> _contentTypeToExtensionMap = new()
         {
             { "image/jpeg", ".jpeg" },
             { "image/jpg", ".jpg" },

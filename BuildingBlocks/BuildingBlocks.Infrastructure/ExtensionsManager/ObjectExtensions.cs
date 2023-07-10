@@ -277,6 +277,5 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
             return null;
         }
 
-
     }
 }

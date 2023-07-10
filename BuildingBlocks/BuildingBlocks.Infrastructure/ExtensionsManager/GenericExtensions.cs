@@ -56,13 +56,13 @@ public static class GenericTypeExtensions
         return configuration.GetSection(typeof(T).Name).BindConfigSection<T>();
     }
 
-    public static bool IsNull<T>(this T target)  
+    public static bool IsNull<T>(this T target)
     {
-        return target == null;  
+        return target == null;
     }
-    
-    public static bool IsNotNull<T>(this T target)  
-    { 
-        return target != null;   
+
+    public static bool IsNotNull<T>(this T target)
+    {
+        return target != null;
     }
 }

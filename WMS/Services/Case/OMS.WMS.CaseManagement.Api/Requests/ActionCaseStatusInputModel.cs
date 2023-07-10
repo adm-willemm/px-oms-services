@@ -3,7 +3,7 @@ using BuildingBlocks.Domain.Enums;
 
 namespace OMS.WMS.CaseManagement.Api.Request
 {
-    public class ActionCaseStatusInputModel 
+    public class ActionCaseStatusInputModel
     {
         public CaseManagementActionEnum Action { get; set; } = 0;
         public CRMCaseStatusDto NewStatus { get; set; } = new CRMCaseStatusDto();

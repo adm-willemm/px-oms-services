@@ -26,7 +26,7 @@ namespace BuildingBlocks.Infrastructure
             return await Task.FromResult(new NoContentResult());
         }
 
-        public async static Task<IActionResult> NotFound() 
+        public async static Task<IActionResult> NotFound()
         {
             return await Task.FromResult(new NotFoundResult());
         }
@@ -35,7 +35,7 @@ namespace BuildingBlocks.Infrastructure
             return await Task.FromResult(new BadRequestResult());
         }
 
-        public async static Task<IActionResult> Forbid() 
+        public async static Task<IActionResult> Forbid()
         {
             return await Task.FromResult(new ForbidResult());
         }
@@ -76,7 +76,7 @@ namespace BuildingBlocks.Infrastructure
         {
             switch (code)
             {
-                case ApiStatusConstants.OK: 
+                case ApiStatusConstants.OK:
                     return await Success(data);
                 case ApiStatusConstants.NotFound:
                     return await NotFound();

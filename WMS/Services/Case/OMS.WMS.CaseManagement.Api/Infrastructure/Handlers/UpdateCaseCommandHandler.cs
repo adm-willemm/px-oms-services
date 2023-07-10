@@ -1,5 +1,4 @@
 ﻿using Mapster;
-using MediatR;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 
@@ -12,7 +11,7 @@ public class UpdateCaseCommandHandler : IRequestHandler<UpdateCaseCommand, bool>
     public UpdateCaseCommandHandler(
                         ICaseManagementRepository repository)
     {
-        _repository = repository;  
+        _repository = repository;
     }
 
     public async Task<bool> Handle(UpdateCaseCommand command, CancellationToken cancellationToken)

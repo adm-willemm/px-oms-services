@@ -90,26 +90,6 @@ public static class EnumerableExtensions
 
     #endregion
 
-    #region ToHashSet
-
-    /// <summary>
-    /// Converts the IEnumerable to a HashSet.
-    /// </summary>
-    /// <typeparam name="T">The type of elements in the IEnumerable.</typeparam>
-    /// <param name="list">The IEnumerable to convert.</param>
-    /// <returns>A HashSet containing the elements of the IEnumerable.</returns>
-    public static HashSet<T> ToHashSet<T>(this IEnumerable<T> list)
-    {
-        var set = new HashSet<T>();
-        foreach (var item in list)
-        {
-            set.Add(item);
-        }
-        return set;
-    }
-
-    #endregion
-
     #region IsNotNullOrEmpty
 
     /// <summary>
@@ -357,6 +337,15 @@ public static class EnumerableExtensions
         {
             yield return source.GetRange(numBatches * batchSize, leftOver);
         }
+    }
+
+    public static T? GetOne<T>(this IEnumerable<T> target) 
+    {
+        if (target.IsNotNullOrEmpty())
+        {
+            return target.FirstOrDefault();
+        }
+        return default;
     }
 
     #endregion

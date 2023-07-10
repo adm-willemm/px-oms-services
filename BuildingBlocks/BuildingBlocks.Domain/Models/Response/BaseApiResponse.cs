@@ -48,8 +48,8 @@ public class BaseApiResponse<T>
             Errors = { errorMessage ?? ApiResponseMessages.DefaultMessages[code] }
         };
     }
-     
-    public static BaseApiResponse<T> CustomResponse(bool isSuccess, T? data = default, string? message = "")  
+
+    public static BaseApiResponse<T> CustomResponse(bool isSuccess, T? data = default, string? message = "")
     {
         if (isSuccess)
         {
@@ -58,12 +58,12 @@ public class BaseApiResponse<T>
         return BaseApiResponse<T>.ErrorResponse(string.IsNullOrWhiteSpace(message) ? "Operation Failed" : message);
     }
 
-    public static BaseApiResponse<T> CustomExistsResponse(object? data = default) 
+    public static BaseApiResponse<T> CustomExistsResponse(object? data = default)
     {
         bool hasData = data != null;
         int statusCode = hasData ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
 
-        return new BaseApiResponse<T> 
+        return new BaseApiResponse<T>
         {
             Success = hasData,
             StatusCode = statusCode

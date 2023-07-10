@@ -1,6 +1,6 @@
 ﻿namespace BuildingBlocks.Domain.Models.Response
 {
-    public class PageDetails 
+    public class PageDetails
     {
         public int CurrentPage { get; set; }
         public int TotalPages { get; set; }

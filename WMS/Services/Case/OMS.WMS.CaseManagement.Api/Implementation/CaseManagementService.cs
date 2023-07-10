@@ -1,6 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
-using Mapster;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 using OMS.WMS.CaseManagement.Api.Interface;
 using OMS.WMS.CaseManagement.Api.Request;
@@ -18,19 +17,19 @@ public sealed class CaseManagementService : ICaseManagementService
         _mediator = mediator;
     }
 
-    public async Task<BaseApiResponse<Guid>> CreateCaseAsync(CreateCaseInputModel model) 
+    public async Task<BaseApiResponse<Guid>> CreateCaseAsync(CreateCaseInputModel model)
     {
-        var command = new CreateCaseCommand(model);  
+        var command = new CreateCaseCommand(model);
         var data = await _mediator.Send(command);
         return BaseApiResponse<Guid>.CustomResponse(data.IsNotEmpty(), data);
     }
     public async Task<PagedList<CrmCaseOutputModel>> GetCasesByFilterAsync(CaseFilterRequest model)
-    { 
-        var command = new GetCasesFilterCommand(model); 
+    {
+        var command = new GetCasesFilterCommand(model);
         var data = await _mediator.Send(command);
         return PagedList<CrmCaseOutputModel>.Create(data, model.PageNumber, model.PageSize);
     }
-    public async Task<CrmCaseOutputModel> GetCaseByIdAsync(string caseId)   
+    public async Task<CrmCaseOutputModel> GetCaseByIdAsync(string caseId)
     {
         var command = new GetCaseByIdCommand(caseId);
         var crmCase = await _mediator.Send(command);

@@ -35,10 +35,10 @@ public class CaseManagementRepository : ICaseManagementRepository
                                         .Where(m => m.IsActive)
                                         .ToListAsync(token);
     }
-     
-    public async Task<PagedList<CRMCase>> GetCRMCaseByFiltersAsync(CaseFilterRequest filterRequest) 
+
+    public async Task<PagedList<CRMCase>> GetCRMCaseByFiltersAsync(CaseFilterRequest filterRequest)
     {
-        var cases = context.CRMCases.OrderBy(u => u.Id).AsQueryable();  
+        var cases = context.CRMCases.OrderBy(u => u.Id).AsQueryable();
 
         return await PagedList<CRMCase>.CreateAsync(cases,
             filterRequest.PageNumber, filterRequest.PageSize);

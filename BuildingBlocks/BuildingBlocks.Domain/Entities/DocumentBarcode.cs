@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace BuildingBlocks.Domain.Entities.UtilitiesEntities.DocumentEntities;
+﻿namespace BuildingBlocks.Domain.Entities.UtilitiesEntities.DocumentEntities;
 
 public partial class DocumentBarcode
 {

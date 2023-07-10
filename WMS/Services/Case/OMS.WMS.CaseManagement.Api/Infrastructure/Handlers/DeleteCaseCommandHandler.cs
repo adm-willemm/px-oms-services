@@ -1,5 +1,4 @@
-﻿using MediatR;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
+﻿using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
@@ -10,7 +9,7 @@ public class DeleteCaseCommandHandler : IRequestHandler<DeleteCaseCommand, bool>
 
     public DeleteCaseCommandHandler(ICaseManagementRepository repository)
     {
-        _repository = repository; 
+        _repository = repository;
     }
 
     public async Task<bool> Handle(DeleteCaseCommand command, CancellationToken cancellationToken)

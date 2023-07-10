@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace BuildingBlocks.Domain.Entities.CaseEntities;
+﻿namespace BuildingBlocks.Domain.Entities.CaseEntities;
 
 public partial class CRMCaseAssignedToUser
 {

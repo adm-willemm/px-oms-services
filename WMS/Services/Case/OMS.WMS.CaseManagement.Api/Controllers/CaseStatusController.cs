@@ -11,7 +11,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
     {
         private readonly ICaseManagementRepository caseManagementRepository;
 
-        public CaseStatusController(ICaseManagementRepository repository) 
+        public CaseStatusController(ICaseManagementRepository repository)
         {
             caseManagementRepository = repository;
         }

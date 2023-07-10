@@ -8,7 +8,7 @@ namespace OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 public interface ICaseManagementRepository : IBaseService<CRMCase>
 {
     Task<List<CRMCaseStatus>> GetCRMCaseStatuses(CancellationToken token = default);
-    Task<PagedList<CRMCase>> GetCRMCaseByFiltersAsync(CaseFilterRequest filterRequest); 
+    Task<PagedList<CRMCase>> GetCRMCaseByFiltersAsync(CaseFilterRequest filterRequest);
 
     Task<bool> Action(Guid id, CRMCaseStatus newStatus);
 }

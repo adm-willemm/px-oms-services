@@ -4,7 +4,7 @@ using System.IO.Compression;
 namespace BuildingBlocks.Infrastructure.Helpers
 {
     public static class FileHelper
-    { 
+    {
         public static void SetFileStream(string filePath)
         {
             // Compress the content stream

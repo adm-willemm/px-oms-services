@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-
-namespace BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Contracts
+﻿namespace BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Contracts
 {
     //public interface IBaseService<TModel>
     //where TModel : class

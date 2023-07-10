@@ -2,7 +2,7 @@
 
 namespace OMS.WMS.CaseManagement.Api.Responses
 {
-    public record CrmCaseStatusOutputModel  
+    public record CrmCaseStatusOutputModel
     {
         public Guid Id { get; set; }
 

@@ -1,10 +1,10 @@
 ﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
-using Microsoft.EntityFrameworkCore;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.OpenApi.Models;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
+using OMS.WMS.CaseManagement.Api.Implementation;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
+using OMS.WMS.CaseManagement.Api.Interface;
 
 namespace OMS.WMS.CaseManagement.Api
 {
@@ -22,8 +22,17 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.RegisterDatabaseService(Configuration);
 
-            services.AddScoped<IGetQuery, BaseQuery>();
+            services.AddSingleton<ICreateUpdateQuery, BaseQuery>();
+            services.AddSingleton<IGetQuery, BaseQuery>();
+
+
+            services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
+
+
+            services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
+
             services.AddScoped<ICaseManagementRepository, CaseManagementRepository>();
+            services.AddScoped<ICaseManagementService, CaseManagementService>();
 
             services.AddControllers().AddNewtonsoftJson();
 

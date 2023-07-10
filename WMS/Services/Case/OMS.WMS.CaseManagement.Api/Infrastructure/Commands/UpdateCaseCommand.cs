@@ -6,7 +6,7 @@ public class UpdateCaseCommand : IRequest<bool>
 {
     public UpdateCaseInputModel UpdateCaseInputModel { get; }
 
-    public UpdateCaseCommand(UpdateCaseInputModel model) 
+    public UpdateCaseCommand(UpdateCaseInputModel model)
     {
         UpdateCaseInputModel = model;
     }

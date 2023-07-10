@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Contracts
+﻿namespace BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Contracts
 {
     public interface IUpdateCommandHandler<TReturn, TCommand> : ICommandHandler<TReturn, TCommand>
     where TCommand : ICommand

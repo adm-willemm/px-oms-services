@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace BuildingBlocks.Infrastructure.MiddlewareManager
 {
-    public static class ExceptionMiddlewareManager 
+    public static class ExceptionMiddlewareManager
     {
         public static void ConfigureExceptionHandler(this IApplicationBuilder app)
         {

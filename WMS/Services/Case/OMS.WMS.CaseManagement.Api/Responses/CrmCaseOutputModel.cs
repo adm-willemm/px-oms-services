@@ -4,6 +4,10 @@
     {
         public Guid Id { get; set; }
         public int CRMServiceTypeId { get; set; }
+        public Guid PersonId { get; set; }
+        public Guid CRMTeamId { get; set; }
+        public Guid DocumentId { get; set; }
+        public int CaseStatusId { get; set; }
         public int CRMRequestTypeId { get; set; }
         public int CRMCaseCategoryId { get; set; }
         public int CRMServiceCaseItemId { get; set; }
@@ -54,14 +58,12 @@
 
     public class CRMCaseAssignedToTeamModel
     {
-        public Guid CRMCaseId { get; set; } 
         public Guid CRMTeamId { get; set; }
         public string? Description { get; set; }
     }
 
     public class CRMCaseAssignedToUserModel
     {
-        public Guid CRMCaseId { get; set; } 
         public Guid PersonId { get; set; }
         public int TitleId { get; set; }
         public int GenderId { get; set; }
@@ -78,7 +80,6 @@
 
     public class CRMCaseDocumentModel
     {
-        public Guid CRMCaseId { get; set; }
         public Guid DocumentId { get; set; }
         public int CRMCaseDocumentStatusId { get; set; }
         public Guid? ReferenceNo { get; set; }
@@ -86,20 +87,20 @@
 
     public class CRMCaseDocumentStatusModel
     {
-        public string? DocumentStatusCode { get; set; }  
+        public string? DocumentStatusCode { get; set; }
         public string? DocumentStatusDescription { get; set; }
-        public int DocumentStatusSortId { get; set; } 
+        public int DocumentStatusSortId { get; set; }
     }
 
     public class CRMCaseNoteModel
     {
-        public Guid CRMCaseId { get; set; } 
+        public Guid CRMCaseId { get; set; }
         public string? CaseNoteDescription { get; set; }
     }
 
     public class CRMCaseStatusModel
     {
-        public int CaseStatusId { get; set; } 
+        public int CaseStatusId { get; set; }
         public string? CaseStatusDescription { get; set; }
         public string? CaseStatusCode { get; set; }
         public int CaseStatusSortId { get; set; }
@@ -107,7 +108,6 @@
 
     public class CRMCaseStatusChangeModel
     {
-        public Guid CRMCaseId { get; set; }
         public int CRMCaseStatusId { get; set; }
         public Guid AssignedToUserId { get; set; }
         public string? Comment { get; set; }

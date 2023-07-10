@@ -1,6 +1,4 @@
 ﻿using BuildingBlocks.Domain.Entities.CaseEntities;
-using System;
-using System.Collections.Generic;
 
 namespace BuildingBlocks.Domain.Entities;
 

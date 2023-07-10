@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain;
-using BuildingBlocks.Domain.Entities;
+﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models.Request.UtilitiesRequests.Barcode;
 
 namespace BuildingBlocks.Domain.Models.Request.WareHouseRequests

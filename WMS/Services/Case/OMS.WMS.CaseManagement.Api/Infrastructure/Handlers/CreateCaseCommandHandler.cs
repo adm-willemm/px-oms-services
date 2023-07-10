@@ -1,6 +1,4 @@
-﻿using FluentValidation;
-using Mapster;
-using MediatR;
+﻿using Mapster;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 
@@ -13,7 +11,7 @@ public class CreateCaseCommandHandler : IRequestHandler<CreateCaseCommand, Guid>
     public CreateCaseCommandHandler(
                         ICaseManagementRepository repository)
     {
-        _repository = repository; 
+        _repository = repository;
     }
 
     public async Task<Guid> Handle(CreateCaseCommand command, CancellationToken cancellationToken)

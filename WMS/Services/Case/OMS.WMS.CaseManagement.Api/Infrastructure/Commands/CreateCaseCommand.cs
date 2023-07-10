@@ -6,7 +6,7 @@ public class CreateCaseCommand : IRequest<Guid>
 {
     public CreateCaseInputModel CreateCaseInputModel { get; }
 
-    public CreateCaseCommand(CreateCaseInputModel model) 
+    public CreateCaseCommand(CreateCaseInputModel model)
     {
         CreateCaseInputModel = model;
     }

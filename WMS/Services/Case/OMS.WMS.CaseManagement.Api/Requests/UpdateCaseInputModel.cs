@@ -2,7 +2,7 @@
 
 namespace OMS.WMS.CaseManagement.Api.Request
 {
-    public class UpdateCaseInputModel 
+    public class UpdateCaseInputModel
     {
         public CRMCaseDto CRMCase { get; set; }
         public Guid AssignToUserId { get; set; }

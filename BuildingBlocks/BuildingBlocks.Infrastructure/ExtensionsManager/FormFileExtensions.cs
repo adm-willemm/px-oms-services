@@ -23,7 +23,7 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
             return string.Empty;
         }
 
-        public static string GetContentTypeFromFilePath(this string filePath) 
+        public static string GetContentTypeFromFilePath(this string filePath)
         {
             if (filePath.IsNotNull())
             {

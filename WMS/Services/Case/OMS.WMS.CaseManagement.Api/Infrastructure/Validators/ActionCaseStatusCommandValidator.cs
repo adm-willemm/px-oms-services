@@ -2,10 +2,10 @@
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Validators
-{ 
+{
     public class ActionCaseStatusCommandValidator : AbstractValidator<ActionCaseStatusCommand>
     {
-        public ActionCaseStatusCommandValidator() 
+        public ActionCaseStatusCommandValidator()
         {
             RuleFor(model => model).NotNull();
             RuleFor(model => model.ActionCaseStatusInputModel.CRMCaseId).NotEqual(Guid.Empty);
