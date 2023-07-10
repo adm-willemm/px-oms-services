@@ -23,7 +23,7 @@ internal class Program
                builder.RegisterModule(new AutofacContainerModule());
            });
 
-        builder.Services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
+        builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(Program).Assembly));
         builder.Services.RegisterDatabaseService(builder.Configuration);
         builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
