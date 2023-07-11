@@ -1,6 +1,6 @@
 ﻿namespace OMS.WMS.Retailer.Service.Core.Interfaces;
 
-public interface ICompanyService : IAutoDependencyCore
+public interface ICompanyService
 {
     Task<Company> GetCompanyById(Guid id);
 
