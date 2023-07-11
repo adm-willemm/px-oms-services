@@ -1,7 +1,9 @@
 ﻿using BuildingBlocks.Domain;
+using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
+using OMS.WMS.Retailer.Data.Responses.Companies;
 using OMS.WMS.Retailer.Data.Responses.Retailers;
-using OMS.WMS.Retailer.Data.Validators;
+using OMS.WMS.Retailer.Data.Validators.Retailers;
 
 namespace OMS.WMS.Retailer.Data;
 
@@ -66,6 +68,33 @@ public static class DataConfiguration
            RetailerId = retailerProfile.RetailerId,
     };
 
+    public static CreateCompanyResponse ToCreateCompanyResponse(this CompanyDto company)
+    => new()
+    {
+        BBBEEAffidavit = company.BBBEEAffidavit,
+        BBBEECertificate = company.BBBEECertificate,
+        BillToParentCompanyId = company.BillToParentCompanyId,
+        BusinessCategory = company.BusinessCategory,
+        CKRegNo = company.CKRegNo,
+        Code = company.Code,
+        CompanyTypeId = company.CompanyTypeId,
+        EvoClientId = company.EvoClientId,
+        EvoIntegrated = company.EvoIntegrated,
+        HeadOfficeCompId = company.HeadOfficeCompId,
+        IsExported = company.IsExported,
+        IsVatRegistered = company.IsVatRegistered,
+        LibraryDir = company.LibraryDir,
+        MerchantId = company.MerchantId,
+        ParentCompanyId = company.ParentCompanyId,
+        RefCompanyId = company.RefCompanyId,
+        RegionId = company.RegionId,
+        RetailerName = company.RetailerName,
+        SequenceNumber = company.SequenceNumber,
+        TaxName = company.TaxName,
+        TradingAs = company.TradingAs,
+        VatRegNumber = company.VatRegNumber
+    };
+
 
     public static List<RetailerTellerDto> ToRetailerTellerDto(this List<CreateTellerRequest> request)
     {
@@ -108,4 +137,31 @@ public static class DataConfiguration
 
         return response;
     }
+
+    public static CompanyDto ToCompanyDto(this CreateCompanyRequest request)
+    => new()
+    {
+        BBBEEAffidavit = request.BBBEEAffidavit,
+        BBBEECertificate = request.BBBEECertificate,
+        BillToParentCompanyId = request.BillToParentCompanyId,
+        BusinessCategory = request.BusinessCategory,
+        CKRegNo = request.CKRegNo,
+        Code = request.Code,
+        CompanyTypeId = request.CompanyTypeId,
+        EvoClientId = request.EvoClientId,
+        EvoIntegrated = request.EvoIntegrated,
+        HeadOfficeCompId = request.HeadOfficeCompId,
+        IsExported = request.IsExported,
+        IsVatRegistered = request.IsVatRegistered,
+        LibraryDir = request.LibraryDir,
+        MerchantId = request.MerchantId,
+        ParentCompanyId = request.ParentCompanyId,
+        RefCompanyId = request.RefCompanyId,
+        RegionId = request.RegionId,
+        RetailerName = request.RetailerName,
+        SequenceNumber = request.SequenceNumber,
+        TaxName = request.TaxName,
+        TradingAs = request.TradingAs,
+        VatRegNumber = request.VatRegNumber
+    };
 }

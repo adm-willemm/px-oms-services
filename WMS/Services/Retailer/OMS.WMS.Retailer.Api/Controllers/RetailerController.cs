@@ -1,8 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
-using OMS.WMS.Retailer.Service.Command;
-using OMS.WMS.Retailer.Service.Query;
+using OMS.WMS.Retailer.Service.Command.Retailer;
 using OMS.WMS.Retailer.Service.Query.Retailer;
 
 namespace OMS.WMS.Retailer.Api.Controllers
@@ -23,7 +22,7 @@ namespace OMS.WMS.Retailer.Api.Controllers
         {
             var response = await _mediator.Send(new GetRetailerByRetailerIdQuery(retailerId));
             if(!response.Success)
-                return await ResponseHandler.BadRequest(response);
+                return await ResponseHandler.NotFound(response);
 
             return await ResponseHandler.Success(response);
         }
@@ -34,7 +33,7 @@ namespace OMS.WMS.Retailer.Api.Controllers
         {
             var response = await _mediator.Send(new GetRetailerByIdQuery(id));
             if (!response.Success)
-                return await ResponseHandler.BadRequest(response);
+                return await ResponseHandler.NotFound(response);
 
             return await ResponseHandler.Success(response);
         }

@@ -3,7 +3,7 @@ using System.Net;
 
 namespace BuildingBlocks.Infrastructure
 {
-    public class ResponseHandler
+    public static class ResponseHandler
     {
         public static async Task<IActionResult> Success<T>(T data)
         {
@@ -24,6 +24,12 @@ namespace BuildingBlocks.Infrastructure
         {
             return await Task.FromResult(new NoContentResult());
         }
+
+        public async static Task<IActionResult> NotFound<T>(T data)
+        {
+            return await Task.FromResult(new NotFoundObjectResult(data));
+        }
+
         public async static Task<IActionResult> BadRequest()
         {
             return await Task.FromResult(new BadRequestResult());

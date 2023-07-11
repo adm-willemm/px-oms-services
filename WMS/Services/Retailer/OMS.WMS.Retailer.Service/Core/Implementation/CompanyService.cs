@@ -1,4 +1,8 @@
-﻿namespace OMS.WMS.Retailer.Service.Core.Implementation;
+﻿using OMS.WMS.Retailer.Data.Requests.Companies;
+using OMS.WMS.Retailer.Data;
+using Mapster;
+
+namespace OMS.WMS.Retailer.Service.Core.Implementation;
 
 public class CompanyService : ICompanyService
 {
@@ -7,6 +11,12 @@ public class CompanyService : ICompanyService
     {
         _repository = repository;    
     }
+
+    public async Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest)
+    => await _repository.InsertAsync(createCompanyRequest.ToCompanyDto().Adapt<Company>());
+
+    public async Task<IEnumerable<Company>> GetAllCompanies()
+    => await _repository.GetAllAsync();
 
     public async Task<Company> GetCompanyById(Guid id)
     => await _repository.GetAsync(x => x.Id == id);

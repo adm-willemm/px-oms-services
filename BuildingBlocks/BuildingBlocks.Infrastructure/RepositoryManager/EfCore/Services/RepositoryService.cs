@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using System.Xml.Linq;
-
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
+using System.Linq.Expressions;
 
 namespace BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 
@@ -19,6 +12,13 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
     public RepositoryService(OMSWMSDbContext context)
     {
         _context = context ?? throw new ArgumentNullException(nameof(context));
+    }
+
+    public async Task<List<TEntity>> GetAllAsync(CancellationToken token = default)
+    {
+        IQueryable<TEntity> query = _context.Set<TEntity>();
+
+        return await query.ToListAsync(token);
     }
 
     public async Task<List<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>>? filter, CancellationToken token = default)
@@ -72,7 +72,7 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         }
 
         throw new InvalidDataException("No data to delete!");
-    }
+    }       
 
     //#region child entity searches
     //public async Task<T> GetAsync(Expression<Func<T, bool>> filter, CancellationToken token = default, params Expression<Func<T, object>>[] includes)

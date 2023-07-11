@@ -1,5 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Retailer.Data.Requests.Companies;
+using OMS.WMS.Retailer.Service.Command.Company;
 using OMS.WMS.Retailer.Service.Query.Company;
 
 namespace OMS.WMS.Retailer.Api.Controllers;
@@ -13,6 +15,17 @@ public class CompanyController : ControllerBase
     {
         _mediator = mediator;
     }
+    
+    [Produces("application/json")]
+    [HttpGet, Route("GetCompanies")]
+    public async Task<IActionResult> GetCompanies()
+    {
+        var response = await _mediator.Send(new GetAllCompaniesQuery());
+        if (!response.Success)
+            return await ResponseHandler.NotFound(response);
+
+        return await ResponseHandler.Success(response);
+    }
 
     [Produces("application/json")]
     [HttpGet, Route("GetCompanyByRegistrationId/{registrationId}")]
@@ -20,7 +33,7 @@ public class CompanyController : ControllerBase
     {
         var response = await _mediator.Send(new GetCompanyByRegistrationIdQuery(registrationId));
         if (!response.Success)
-            return await ResponseHandler.BadRequest(response);
+            return await ResponseHandler.NotFound(response);
 
         return await ResponseHandler.Success(response);
     }
@@ -31,8 +44,23 @@ public class CompanyController : ControllerBase
     {
         var response = await _mediator.Send(new GetCompanyByIdQuery(id));
         if (!response.Success)
-            return await ResponseHandler.BadRequest(response);
+            return await ResponseHandler.NotFound(response);
 
         return await ResponseHandler.Success(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCompany")]
+    public async Task<IActionResult> CreateCompany(CreateCompanyRequest createCompanyRequest)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new CreateCompanyCommand(createCompanyRequest));
+
+        if (!response.Success)
+            return await ResponseHandler.BadRequest(response);
+
+        return await ResponseHandler.Created(response);
     }
 }

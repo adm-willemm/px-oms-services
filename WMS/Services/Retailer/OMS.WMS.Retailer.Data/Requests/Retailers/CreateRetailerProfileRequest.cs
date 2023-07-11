@@ -1,4 +1,4 @@
-﻿using OMS.WMS.Retailer.Data.Validators;
+﻿using OMS.WMS.Retailer.Data.Validators.Retailers;
 
 namespace OMS.WMS.Retailer.Data.Requests.Retailer;
 

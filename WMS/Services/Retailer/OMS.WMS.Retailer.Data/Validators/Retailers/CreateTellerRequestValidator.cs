@@ -1,7 +1,7 @@
 ﻿using FluentValidation;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
 
-namespace OMS.WMS.Retailer.Data.Validators;
+namespace OMS.WMS.Retailer.Data.Validators.Retailers;
 
 public class CreateTellerRequestValidator : AbstractValidator<CreateTellerRequest>
 {

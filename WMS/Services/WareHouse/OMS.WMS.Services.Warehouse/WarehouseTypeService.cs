@@ -20,6 +20,11 @@ namespace OMS.WMS.Services.Warehouse
             throw new NotImplementedException();
         }
 
+        public Task<List<WarehouseType>> GetAllAsync(CancellationToken token = default)
+        {
+            throw new NotImplementedException();
+        }
+
         public Task<WarehouseType?> GetAsync(Expression<Func<WarehouseType, bool>> filter, CancellationToken token = default)
         {
             throw new NotImplementedException();

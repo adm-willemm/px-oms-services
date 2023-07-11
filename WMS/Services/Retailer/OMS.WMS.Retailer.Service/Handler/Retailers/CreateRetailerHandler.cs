@@ -3,7 +3,7 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Responses.Retailers;
-using OMS.WMS.Retailer.Service.Command;
+using OMS.WMS.Retailer.Service.Command.Retailer;
 
 namespace OMS.WMS.Retailer.Service.Handler.Retailers;
 

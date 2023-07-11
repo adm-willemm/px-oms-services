@@ -6,7 +6,7 @@ using OMS.WMS.Retailer.Service.Core.Implementation;
 using OMS.WMS.Retailer.Service.Core.Interfaces;
 using OMS.WMS.Retailer.Service.Handler.Retailers;
 
-internal class Program
+public class Program
 {
     public static void Main(string[] args)
     {

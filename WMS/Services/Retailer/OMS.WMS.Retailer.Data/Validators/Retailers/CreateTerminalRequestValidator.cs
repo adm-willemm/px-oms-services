@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain;
 using FluentValidation;
 
-namespace OMS.WMS.Retailer.Data.Validators;
+namespace OMS.WMS.Retailer.Data.Validators.Retailers;
 
 public class CreateTerminalRequestValidator : AbstractValidator<RetailerTerminalDto>
 {

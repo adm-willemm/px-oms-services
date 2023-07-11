@@ -19,8 +19,5 @@ public class RetailerService : IRetailerService
     => await _repository.GetAsync(x => x.CompanyId == id);
 
     public async Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest)
-    {
-        var mappedRequest = createRetailerProfileRequest.ToRetailerDto();
-        return await _repository.InsertAsync(mappedRequest.Adapt<RetailerProfile>());
-    }
+    => await _repository.InsertAsync(createRetailerProfileRequest.ToRetailerDto().Adapt<RetailerProfile>());
 }
