@@ -1,13 +1,12 @@
-﻿using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
-using OMS.WMS.CaseManagement.Api.Responses;
+﻿using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 
 public class GetCasesFilterCommand : IRequest<List<CrmCaseOutputModel>>
 {
-    public CaseFilterRequest CaseFilterRequest { get; }
+    public GetCaseByFiltersInputModel CaseFilterRequest { get; }
 
-    public GetCasesFilterCommand(CaseFilterRequest model)
+    public GetCasesFilterCommand(GetCaseByFiltersInputModel model)
     {
         CaseFilterRequest = model;
     }

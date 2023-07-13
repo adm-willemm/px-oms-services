@@ -1,10 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
-using OMS.WMS.CaseManagement.Api.Interface;
-using OMS.WMS.CaseManagement.Api.Request;
-using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
-using OMS.WMS.CaseManagement.Api.Responses;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
 namespace OMS.WMS.CaseManagement.Api.Implementation;
 
@@ -23,7 +19,7 @@ public sealed class CaseManagementService : ICaseManagementService
         var data = await _mediator.Send(command);
         return BaseApiResponse<Guid>.CustomResponse(data.IsNotEmpty(), data);
     }
-    public async Task<PagedList<CrmCaseOutputModel>> GetCasesByFilterAsync(CaseFilterRequest model)
+    public async Task<PagedList<CrmCaseOutputModel>> GetCasesByFilterAsync(GetCaseByFiltersInputModel model)
     {
         var command = new GetCasesFilterCommand(model);
         var data = await _mediator.Send(command);

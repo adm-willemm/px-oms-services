@@ -4,9 +4,8 @@ using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.OpenApi.Models;
 using OMS.WMS.CaseManagement.Api.Implementation;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
-using OMS.WMS.CaseManagement.Api.Interface;
 
-namespace OMS.WMS.CaseManagement.Api
+namespace OMS.WMS.CaseManagement.Api.Infrastructure.Config
 {
     public static class CaseManagementExtension
     {

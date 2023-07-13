@@ -1,9 +1,7 @@
-﻿using OMS.WMS.CaseManagement.Api.Responses;
+﻿namespace OMS.WMS.CaseManagement.Api.Interface;
 
-namespace OMS.WMS.CaseManagement.Api.Interface;
-
-public interface ICrmAddOnsService  
+public interface ICrmAddOnsService
 {
-    Task<List<CrmServiceTypesOutputModel>> GetAllServiceTypesAsync(); 
+    Task<List<CrmServiceTypesOutputModel>> GetAllServiceTypesAsync();
+    Task<List<CrmRequestTypesOutputModel>> GetAllRequestTypesAsync();
 }
- 

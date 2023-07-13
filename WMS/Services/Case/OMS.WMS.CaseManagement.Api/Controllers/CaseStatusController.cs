@@ -1,7 +1,6 @@
 ﻿using Mapster;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
-using OMS.WMS.CaseManagement.Api.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {

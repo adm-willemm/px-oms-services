@@ -1,8 +1,5 @@
-﻿using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
-using OMS.WMS.CaseManagement.Api.Responses;
 using System.Data;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
@@ -19,7 +16,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
 
     public async Task<List<CrmCaseOutputModel>> Handle(GetCasesFilterCommand command, CancellationToken cancellationToken)
     {
-        var multi = await _getQuery.GetMultipleAsync(StoredProcedureConstants.GetCrmCaseByFilters, new
+        var multi = await _getQuery.GetMultipleAsync(CaseQueries.GetCrmCaseByFilters, new
         {
             command.CaseFilterRequest.PageNumber,
             command.CaseFilterRequest.PageSize,
@@ -30,14 +27,14 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
         }, commandType: CommandType.StoredProcedure);
 
         // Load main result set
-        var (caseMetadata, 
+        var (caseMetadata,
             crmCases,
             crmCaseAssignedToTeams,
             crmCaseAssignedToUsers,
             crmCaseDocuments,
             crmCaseNotes,
             crmCaseStatuses,
-            crmCaseStatusChanges ) =
+            crmCaseStatusChanges) =
                 (
                     multi.Read<CaseMetaData>().FirstOrDefault(),
                     multi.Read<CrmCaseOutputModel>().ToList(),
@@ -104,6 +101,6 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
         }
         return null;
     }
-        
+
 }
 

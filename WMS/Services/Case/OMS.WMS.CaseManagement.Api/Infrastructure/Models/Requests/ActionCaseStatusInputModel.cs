@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain;
 using BuildingBlocks.Domain.Enums;
 
-namespace OMS.WMS.CaseManagement.Api.Request
+namespace OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests
 {
     public class ActionCaseStatusInputModel
     {

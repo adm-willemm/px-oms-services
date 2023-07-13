@@ -11,6 +11,11 @@
 ///         5.  Intermittently supply Lists of Selected Case Details, by Selection in the UI
 ///         6.  
 /// </summary>
-public class Queries
+public static class CaseQueries
 {
+    public const string GetAllCrmServiceTypes = "[crm].[CRMServiceType_GetAll]";
+    public const string GetAllCrmRequestTypes = "[crm].[CRMRequestType_GetAll]";
+
+    public const string GetCrmCaseByFilters = "[crm.CRMCase_GetByFilters]";
+    public const string GetCrmCaseById = "[crm.CRMCase_GetById]";
 }
