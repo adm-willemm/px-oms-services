@@ -20,7 +20,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, Crm
     public async Task<CrmCaseOutputModel> Handle(GetCaseByIdCommand command, CancellationToken cancellationToken)
     {
         var multi = await _getQuery.GetMultipleAsync(
-            StoredProcedureConstants.SP_GetCrmCaseById,
+            StoredProcedureConstants.GetCrmCaseById,
             new
             {
                 command.CaseId

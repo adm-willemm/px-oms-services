@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
@@ -19,24 +20,27 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
 
     public async Task<List<CrmCaseOutputModel>> Handle(GetCasesFilterCommand command, CancellationToken cancellationToken)
     {
-        var multi = await _getQuery.GetMultipleAsync(StoredProcedureConstants.SP_GetCrmCaseByFilters, new
+        var multi = await _getQuery.GetMultipleAsync(StoredProcedureConstants.GetCrmCaseByFilters, new
         {
             command.CaseFilterRequest.PageNumber,
             command.CaseFilterRequest.PageSize,
             command.CaseFilterRequest.CrmCaseStatusIds,
             command.CaseFilterRequest.CrmCaseCategoryIds,
-            command.CaseFilterRequest.CrmRequestTypeIds
+            command.CaseFilterRequest.CrmRequestTypeIds,
+            command.CaseFilterRequest.Search
         }, commandType: CommandType.StoredProcedure);
 
         // Load main result set
-        var (crmCases,
+        var (caseMetadata, 
+            crmCases,
             crmCaseAssignedToTeams,
             crmCaseAssignedToUsers,
             crmCaseDocuments,
             crmCaseNotes,
             crmCaseStatuses,
-            crmCaseStatusChanges) =
+            crmCaseStatusChanges ) =
                 (
+                    multi.Read<CaseMetaData>().FirstOrDefault(),
                     multi.Read<CrmCaseOutputModel>().ToList(),
                     multi.Read<CRMCaseAssignedToTeamModel>().ToList(),
                     multi.Read<CRMCaseAssignedToUserModel>().ToList(),
@@ -46,50 +50,59 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
                     multi.Read<CRMCaseStatusChangeModel>().ToList()
                 );
 
-        var caseIds = crmCases.Select(c => c.Id).ToHashSet();
+        var caseIds = crmCases.Where(c => c.Id.HasValue).Select(c => c.Id.Value).ToHashSet();
 
         var crmCase = new List<CrmCaseOutputModel>();
 
-        foreach (var Id in caseIds)
+        if (caseIds.IsNotNullOrEmpty())
         {
-            var newCases = crmCases.Where(a => a.Id == Id).ToList();
+            foreach (var Id in caseIds)
+            {
+                var newCases = crmCases.Where(a => a.Id == Id).ToList();
 
-            crmCase.Add(
+                var singleCase = newCases.GetOne();
 
-                    new CrmCaseOutputModel
-                    {
-                        Id = Id,
-                        IsActive = newCases.Select(a => a.IsActive).GetOne(),
-                        CompanyId = newCases.Select(a => a.CompanyId).GetOne(),
-                        Created = newCases.Select(a => a.Created).GetOne(),
-                        CreatedBy = newCases.Select(a => a.CreatedBy).GetOne(),
-                        CRMCaseStatusId = newCases.Select(a => a.CRMCaseStatusId).GetOne(),
-                        CRMRequestTypeId = newCases.Select(a => a.CRMRequestTypeId).GetOne(),
-                        CRMServiceCaseItemId = newCases.Select(a => a.CRMServiceCaseItemId).GetOne(),
-                        CurrentStatusId = newCases.Select(a => a.CurrentStatusId).GetOne(),
-                        Description = newCases.Select(a => a.Description).GetOne(),
-                        CRMServiceTypeId = newCases.Select(a => a.CRMServiceTypeId).GetOne(),
-                        CRMCaseCategoryId = newCases.Select(a => a.CRMCaseCategoryId).GetOne(),
-                        MTTCLS = newCases.Select(a => a.MTTCLS).GetOne(),
-                        MTTRES = newCases.Select(a => a.MTTRES).GetOne(),
-                        MTTRSLV = newCases.Select(a => a.MTTRSLV).GetOne(),
-                        MTTVRFY = newCases.Select(a => a.MTTVRFY).GetOne(),
-                        ReferenceCRMCaseId = newCases.Select(a => a.ReferenceCRMCaseId).GetOne(),
-                        ReferenceNo = newCases.Select(a => a.ReferenceNo).GetOne(),
+                crmCase.Add(
 
-                        CRMCaseStatus = crmCaseStatuses.FirstOrDefault(s => s.CaseStatusId == newCases.Select(a => a.CRMCaseStatusId).GetOne()),
-                        CRMCaseAssignedToTeam = crmCaseAssignedToTeams.Where(u => u.CRMTeamId == newCases.GetOne()?.CRMTeamId && (!u.CRMTeamId.IsEmpty())).GetOne(), 
-                        CRMCaseAssignedToUser = crmCaseAssignedToUsers.Where(u => u.PersonId == newCases.GetOne()?.PersonId && (!u.PersonId.IsEmpty())).GetOne(), 
+                        new CrmCaseOutputModel
+                        {
+                            CaseMetaData = caseMetadata,
 
-                        CRMCaseDocuments = crmCaseDocuments.Where(d => d.DocumentId == newCases.GetOne()?.DocumentId && (!d.DocumentId.IsEmpty())).ToList(),
-                        CRMCaseNotes = crmCaseNotes.Where(n => n.CRMCaseId == newCases.GetOne()?.Id && (!n.CRMCaseId.IsEmpty())).ToList(),
-                        CRMCaseStatusChanges = crmCaseStatusChanges.Where(sc => sc.CRMCaseStatusId == newCases.Select(a => a.CRMCaseStatusId).GetOne()).ToList()
-                    });
+                            Id = Id,
+                            IsActive = singleCase.IsActive,
+                            CompanyId = singleCase.CompanyId,
+                            Created = singleCase.Created,
+                            CreatedBy = singleCase.CreatedBy,
+                            CRMCaseStatusId = singleCase.CRMCaseStatusId,
+                            CRMRequestTypeId = singleCase.CRMRequestTypeId,
+                            CRMServiceCaseItemId = singleCase.CRMServiceCaseItemId,
+                            CurrentStatusId = singleCase.CurrentStatusId,
+                            Description = singleCase.Description,
+                            CRMServiceTypeId = singleCase.CRMServiceTypeId,
+                            CRMCaseCategoryId = singleCase.CRMCaseCategoryId,
+                            MTTCLS = singleCase.MTTCLS,
+                            MTTRES = singleCase.MTTRES,
+                            MTTRSLV = singleCase.MTTRSLV,
+                            MTTVRFY = singleCase.MTTVRFY,
+                            ReferenceCRMCaseId = singleCase.ReferenceCRMCaseId,
+                            ReferenceNo = singleCase.ReferenceNo,
+
+                            CRMCaseStatus = crmCaseStatuses.FirstOrDefault(s => s.CaseStatusId == newCases.Select(a => a.CRMCaseStatusId).GetOne()),
+                            CRMCaseAssignedToTeam = crmCaseAssignedToTeams.Where(u => u.CRMTeamId == newCases.GetOne()?.CRMTeamId && (!u.CRMTeamId.IsEmpty())).GetOne(),
+                            CRMCaseAssignedToUser = crmCaseAssignedToUsers.Where(u => u.PersonId == newCases.GetOne()?.PersonId && (!u.PersonId.IsEmpty())).GetOne(),
+
+                            CRMCaseDocuments = crmCaseDocuments.Where(d => d.DocumentId == newCases.GetOne()?.DocumentId && (!d.DocumentId.IsEmpty())).ToList(),
+                            CRMCaseNotes = crmCaseNotes.Where(n => n.CRMCaseId == newCases.GetOne()?.Id && (!n.CRMCaseId.IsEmpty())).ToList(),
+                            CRMCaseStatusChanges = crmCaseStatusChanges.Where(sc => sc.CRMCaseStatusId == newCases.Select(a => a.CRMCaseStatusId).GetOne()).ToList()
+                        });
+            }
+
+            return command.CaseFilterRequest.SortBy == "Recent"
+                ? crmCase.OrderByDescending(a => a.Created).ToList()
+                : crmCase.OrderBy(a => a.Created).ToList();
         }
-
-        return command.CaseFilterRequest.SortBy == "Recent"
-            ? crmCase.OrderByDescending(a => a.Created).ToList()
-            : crmCase.OrderBy(a => a.Created).ToList();
+        return null;
     }
+        
 }
 
