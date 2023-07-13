@@ -42,5 +42,35 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             var successResult = Assert.IsType<OkObjectResult>(result);
             var response = Assert.IsAssignableFrom<List<CrmTeamOutputModel>>(successResult.Value);
         }
+
+
+        [Fact]
+        public async Task GetAllCrmTeamMembersByTeamId_WhenValidTeamId_ReturnsTeamMember()  
+        {
+            // Arrange 
+            Guid teamId = Guid.NewGuid();
+            Guid personId = Guid.NewGuid();
+             
+            var data = new List<CrmTeamMembersOutputModel>
+            {
+                new CrmTeamMembersOutputModel
+                {
+                    CrmTeamId = teamId,
+                    UserId = personId
+                }
+            };
+
+            _crmTeamMock.Setup(mock => mock.GetAllCrmTeamMembersByTeamIdAsync(It.IsAny<Guid>()))
+                .ReturnsAsync(data);
+
+            // Act 
+            var result = await _controller.GetAllCrmTeamMembersByTeamId(teamId);
+
+            // Assert 
+            Assert.NotNull(result);
+            Assert.IsType<OkObjectResult>(result);
+            var successResult = Assert.IsType<OkObjectResult>(result);
+            var response = Assert.IsAssignableFrom<List<CrmTeamMembersOutputModel>>(successResult.Value);
+        }
     }
 }

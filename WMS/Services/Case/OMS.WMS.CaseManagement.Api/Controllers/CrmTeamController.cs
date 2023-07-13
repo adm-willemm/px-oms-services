@@ -26,5 +26,12 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var data = await _crmTeamService.GetAllCrmTeamAsync(); 
             return await ResponseHandler.Success(data);
         }
+        
+        [HttpGet("GetAllCrmTeamMembersByTeamId")]  
+        public async Task<IActionResult> GetAllCrmTeamMembersByTeamId(Guid TeamId)
+        {
+            var data = await _crmTeamService.GetAllCrmTeamMembersByTeamIdAsync(TeamId); 
+            return await ResponseHandler.Success(data);
+        }
     }
 }
