@@ -6,6 +6,7 @@
         public Guid? Id { get; set; }
         public int? CRMServiceTypeId { get; set; }
         public Guid? PersonId { get; set; }
+        public string? Location { get; set; }  
         public Guid? CRMTeamId { get; set; }
         public Guid? DocumentId { get; set; }
         public int? CaseStatusId { get; set; }

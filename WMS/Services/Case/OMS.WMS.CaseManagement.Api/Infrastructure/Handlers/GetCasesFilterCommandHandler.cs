@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
@@ -73,6 +72,8 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
                             CompanyId = singleCase.CompanyId,
                             Created = singleCase.Created,
                             CreatedBy = singleCase.CreatedBy,
+                            PersonId = singleCase.PersonId,
+                            Location = singleCase.Location,
                             CRMCaseStatusId = singleCase.CRMCaseStatusId,
                             CRMRequestTypeId = singleCase.CRMRequestTypeId,
                             CRMServiceCaseItemId = singleCase.CRMServiceCaseItemId,
