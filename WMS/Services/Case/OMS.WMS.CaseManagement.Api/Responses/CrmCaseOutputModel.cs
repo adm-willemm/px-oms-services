@@ -2,16 +2,18 @@
 {
     public class CrmCaseOutputModel
     {
-        public Guid Id { get; set; }
-        public int CRMServiceTypeId { get; set; }
-        public Guid PersonId { get; set; }
-        public Guid CRMTeamId { get; set; }
-        public Guid DocumentId { get; set; }
-        public int CaseStatusId { get; set; }
-        public int CRMRequestTypeId { get; set; }
-        public int CRMCaseCategoryId { get; set; }
-        public int CRMServiceCaseItemId { get; set; }
-        public int CRMCaseStatusId { get; set; }
+        public CaseMetaData? CaseMetaData { get; set; }
+        public Guid? Id { get; set; }
+        public int? CRMServiceTypeId { get; set; }
+        public Guid? PersonId { get; set; }
+        public string? Location { get; set; }  
+        public Guid? CRMTeamId { get; set; }
+        public Guid? DocumentId { get; set; }
+        public int? CaseStatusId { get; set; }
+        public int? CRMRequestTypeId { get; set; }
+        public int? CRMCaseCategoryId { get; set; }
+        public int? CRMServiceCaseItemId { get; set; }
+        public int? CRMCaseStatusId { get; set; }
         public Guid? CompanyId { get; set; }
         public string? ReferenceNo { get; set; }
         public string? Description { get; set; }
@@ -22,8 +24,8 @@
         public double? MTTCLS { get; set; }
         public double? MTTVRFY { get; set; }
         public bool IsDeleted { get; set; }
-        public bool IsActive { get; set; }
-        public DateTimeOffset Created { get; set; }
+        public bool? IsActive { get; set; }
+        public DateTimeOffset? Created { get; set; }
         public Guid? CreatedBy { get; set; }
         public DateTimeOffset? Modified { get; set; }
         public Guid? ModifiedBy { get; set; }
@@ -112,5 +114,10 @@
         public Guid AssignedToUserId { get; set; }
         public string? Comment { get; set; }
         public int CaseStatusChangeSortId { get; set; }
+    }
+
+    public class CaseMetaData 
+    {
+        public int TotalCases { get; set; } = 0;
     }
 }

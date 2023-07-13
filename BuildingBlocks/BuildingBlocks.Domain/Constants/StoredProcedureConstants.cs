@@ -2,7 +2,7 @@
 
 public static class StoredProcedureConstants
 {
-    public const string SP_GetCrmCaseByFilters = "GetCrmCaseData";
-    public const string SP_GetCrmCaseById = "GetCrmCaseDataById";
     public const string GetAllCrmServiceTypes = "[crm].[CRMServiceType_GetAll]"; 
+    public const string GetCrmCaseByFilters = "[crm.CRMCase_GetByFilters]";
+    public const string GetCrmCaseById = "[crm.CRMCase_GetById]"; 
 }
