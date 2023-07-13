@@ -5,20 +5,20 @@ using OMS.WMS.CaseManagement.Api.Interface;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
-    public class AddOnsControllerTests 
+    public class AddOnsControllerTests
     {
         private readonly AddOnsController _controller;
-        private readonly Mock<ICrmAddOnsService> _addOnsMock; 
+        private readonly Mock<ICrmAddOnsService> _addOnsMock;
 
         public AddOnsControllerTests()
         {
             _addOnsMock = new Mock<ICrmAddOnsService>();
-            _controller = new AddOnsController(_addOnsMock.Object); 
-        } 
+            _controller = new AddOnsController(_addOnsMock.Object);
+        }
 
         [Fact]
         public async Task GetAllServiceTypes_ReturnsSuccessResultWithResponseData()
-        { 
+        {
             // Arrange
             var data = new List<CrmServiceTypesOutputModel>
             {
@@ -42,7 +42,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
-        public async Task GetAllRequestTypes_ReturnsSuccessResultWithResponseData() 
+        public async Task GetAllRequestTypes_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
             var data = new List<CrmRequestTypesOutputModel>

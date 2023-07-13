@@ -1,15 +1,7 @@
-﻿using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Domain.Entities.CaseEntities;
-using BuildingBlocks.Domain.Models.Response;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Options;
-using Microsoft.Extensions.Primitives;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Controllers;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
 using OMS.WMS.CaseManagement.Api.Interface;
-using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
