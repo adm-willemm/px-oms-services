@@ -36,15 +36,14 @@ public sealed class CaseManagementService : ICaseManagementService
         var command = new UpdateCaseCommand(model);
         return BaseApiResponse<bool>.CustomResponse(await _mediator.Send(command));
     }
-    public async Task<BaseApiResponse<bool>> DeleteCaseAsync(DeleteCaseInputModel model)
+
+    public Task<BaseApiResponse<bool>> ActionCaseStatusAsync(ActionCaseStatusInputModel model)
     {
-        var command = new DeleteCaseCommand(model);
-        return BaseApiResponse<bool>.CustomResponse(await _mediator.Send(command));
-    }
-    public async Task<BaseApiResponse<bool>> ActionCaseStatusAsync(ActionCaseStatusInputModel model)
-    {
-        var command = new ActionCaseStatusCommand(model);
-        return BaseApiResponse<bool>.CustomResponse(await _mediator.Send(command));
+        throw new NotImplementedException();
     }
 
+    public Task<BaseApiResponse<bool>> DeleteCaseAsync(DeleteCaseInputModel model)
+    {
+        throw new NotImplementedException();
+    }
 }
