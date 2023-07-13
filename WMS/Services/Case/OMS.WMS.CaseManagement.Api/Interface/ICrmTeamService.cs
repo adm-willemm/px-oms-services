@@ -3,5 +3,6 @@
 public interface ICrmTeamService  
 {
     Task<List<CrmTeamOutputModel>?> GetCrmTeamByRegionIdAsync(Guid regionId);
-    Task<List<CrmTeamOutputModel>> GetAllCrmTeamAsync(); 
+    Task<List<CrmTeamOutputModel>> GetAllCrmTeamAsync();
+    Task<List<CrmTeamMembersOutputModel>> GetAllCrmTeamMembersByTeamIdAsync(Guid teamId);
 } 

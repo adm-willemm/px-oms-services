@@ -16,10 +16,17 @@ public sealed class CrmTeamService : ICrmTeamService
         return crmTeam;  
     }
 
-    public async Task<List<CrmTeamOutputModel>> GetAllCrmTeamAsync()
+    public async Task<List<CrmTeamOutputModel>> GetAllCrmTeamAsync() 
     { 
         var command = new GetAllCrmTeamCommand();
         var crmTeam = await _mediator.Send(command);
         return crmTeam;
-    } 
+    }
+     
+    public async Task<List<CrmTeamMembersOutputModel>> GetAllCrmTeamMembersByTeamIdAsync(Guid teamId) 
+    {
+        var command = new GetAllCrmTeamMembersCommand(teamId);
+        var crmTeam = await _mediator.Send(command);
+        return crmTeam;
+    }
 }
