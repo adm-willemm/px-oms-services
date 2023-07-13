@@ -1,14 +1,22 @@
 ﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses
 {
-    public class CrmCaseOutputModel
+    public record CrmOutputPaginatedData 
     {
-        public CaseMetaData? CaseMetaData { get; set; }
+        public int TotalCases { get; set; } = 0;
+        public int CurrentPage { get; set; } = 1;
+        public int TotalPages { get; set; } = 1;
+        public int PageSize { get; set; } = 0;
+        public int TotalCount { get; set; } = 0;
+        public List<CrmCaseOutputModel>? CrmCaseData { get; set; }    
+    }
+
+    public record CrmCaseOutputModel
+    {
         public Guid? Id { get; set; }
         public int? CRMServiceTypeId { get; set; }
         public Guid? PersonId { get; set; }
         public string? Location { get; set; }
         public Guid? CRMTeamId { get; set; }
-        public Guid? DocumentId { get; set; }
         public int? CaseStatusId { get; set; }
         public int? CRMRequestTypeId { get; set; }
         public int? CRMCaseCategoryId { get; set; }
@@ -82,6 +90,7 @@
 
     public class CRMCaseDocumentModel
     {
+        public Guid CaseId { get; set; } 
         public Guid DocumentId { get; set; }
         public int CRMCaseDocumentStatusId { get; set; }
         public Guid? ReferenceNo { get; set; }
@@ -116,8 +125,4 @@
         public int CaseStatusChangeSortId { get; set; }
     }
 
-    public class CaseMetaData
-    {
-        public int TotalCases { get; set; } = 0;
-    }
 }
