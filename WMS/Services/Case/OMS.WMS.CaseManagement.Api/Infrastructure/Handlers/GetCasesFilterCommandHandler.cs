@@ -1,10 +1,12 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+using Mapster;
 using System.Data;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 
-public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterCommand, List<CrmCaseOutputModel>>
+public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterCommand, CrmOutputPaginatedData?>
 {
     private readonly IGetQuery _getQuery;
 
@@ -14,7 +16,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
         _getQuery = getQuery;
     }
 
-    public async Task<List<CrmCaseOutputModel>> Handle(GetCasesFilterCommand command, CancellationToken cancellationToken)
+    public async Task<CrmOutputPaginatedData?> Handle(GetCasesFilterCommand command, CancellationToken cancellationToken)
     {
         var multi = await _getQuery.GetMultipleAsync(CaseQueries.GetCrmCaseByFilters, new
         {
@@ -27,7 +29,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
         }, commandType: CommandType.StoredProcedure);
 
         // Load main result set
-        var (caseMetadata,
+        var (totalCases, 
             crmCases,
             crmCaseAssignedToTeams,
             crmCaseAssignedToUsers,
@@ -36,7 +38,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
             crmCaseStatuses,
             crmCaseStatusChanges) =
                 (
-                    multi.Read<CaseMetaData>().FirstOrDefault(),
+                    multi.Read<int>().FirstOrDefault(),
                     multi.Read<CrmCaseOutputModel>().ToList(),
                     multi.Read<CRMCaseAssignedToTeamModel>().ToList(),
                     multi.Read<CRMCaseAssignedToUserModel>().ToList(),
@@ -48,7 +50,10 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
 
         var caseIds = crmCases.Where(c => c.Id.HasValue).Select(c => c.Id.Value).ToHashSet();
 
-        var crmCase = new List<CrmCaseOutputModel>();
+        CrmOutputPaginatedData pagedData = new()
+        {
+            CrmCaseData = new List<CrmCaseOutputModel>()
+        };
 
         if (caseIds.IsNotNullOrEmpty())
         {
@@ -58,12 +63,10 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
 
                 var singleCase = newCases.GetOne();
 
-                crmCase.Add(
+                pagedData.CrmCaseData.Add(
 
                         new CrmCaseOutputModel
                         {
-                            CaseMetaData = caseMetadata,
-
                             Id = Id,
                             IsActive = singleCase.IsActive,
                             CompanyId = singleCase.CompanyId,
@@ -89,15 +92,23 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
                             CRMCaseAssignedToTeam = crmCaseAssignedToTeams.Where(u => u.CRMTeamId == newCases.GetOne()?.CRMTeamId && (!u.CRMTeamId.IsEmpty())).GetOne(),
                             CRMCaseAssignedToUser = crmCaseAssignedToUsers.Where(u => u.PersonId == newCases.GetOne()?.PersonId && (!u.PersonId.IsEmpty())).GetOne(),
 
-                            CRMCaseDocuments = crmCaseDocuments.Where(d => d.DocumentId == newCases.GetOne()?.DocumentId && (!d.DocumentId.IsEmpty())).ToList(),
+                            CRMCaseDocuments = crmCaseDocuments.Where(d => d.CaseId == newCases.GetOne()?.Id && (!d.DocumentId.IsEmpty())).ToList(),
                             CRMCaseNotes = crmCaseNotes.Where(n => n.CRMCaseId == newCases.GetOne()?.Id && (!n.CRMCaseId.IsEmpty())).ToList(),
                             CRMCaseStatusChanges = crmCaseStatusChanges.Where(sc => sc.CRMCaseStatusId == newCases.Select(a => a.CRMCaseStatusId).GetOne()).ToList()
                         });
             }
 
-            return command.CaseFilterRequest.SortBy == "Recent"
-                ? crmCase.OrderByDescending(a => a.Created).ToList()
-                : crmCase.OrderBy(a => a.Created).ToList();
+            var details = PagedList<CrmCaseOutputModel>.Create(pagedData.CrmCaseData,
+                command.CaseFilterRequest.PageNumber, command.CaseFilterRequest.PageSize);
+
+            pagedData.TotalCases = totalCases;
+            pagedData.TotalPages = details.TotalPages;
+            pagedData.TotalCount = details.TotalCount;
+            pagedData.CurrentPage = details.CurrentPage;
+
+            pagedData.CrmCaseData.SortByProperty(c => c.Created, descending: command.CaseFilterRequest.SortBy.ToLower() == "recent");
+            
+            return pagedData;
         }
         return null;
     }

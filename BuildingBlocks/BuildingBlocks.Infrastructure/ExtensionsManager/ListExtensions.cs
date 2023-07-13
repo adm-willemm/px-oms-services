@@ -46,5 +46,17 @@ public static class ListExtensions
             .ToList();
     }
 
+    public static List<T> SortByProperty<T, TKey>(this List<T> items, Func<T, TKey> keySelector, bool descending = false)
+    {
+        if (descending)
+        {
+            return items.OrderByDescending(keySelector).ToList();
+        }
+        else
+        {
+            return items.OrderBy(keySelector).ToList();
+        }
+    }
+
     #endregion
 }

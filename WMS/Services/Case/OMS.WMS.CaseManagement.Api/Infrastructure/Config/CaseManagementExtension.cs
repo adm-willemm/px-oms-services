@@ -33,6 +33,7 @@ namespace OMS.WMS.CaseManagement.Api.Infrastructure.Config
             services.AddScoped<ICaseManagementRepository, CaseManagementRepository>();
             services.AddScoped<ICaseManagementService, CaseManagementService>();
             services.AddScoped<ICrmAddOnsService, CrmAddOnsService>();
+            services.AddScoped<ICrmTeamService, CrmTeamService>();
 
             services.AddControllers().AddNewtonsoftJson();
 

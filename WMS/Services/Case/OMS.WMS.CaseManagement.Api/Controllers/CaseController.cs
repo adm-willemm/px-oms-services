@@ -25,7 +25,6 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
         {
             var data = await _caseManagementService.GetCasesByFilterAsync(request);
-            Response.AddPaginationHeader(data.CurrentPage, data.PageSize, data.TotalCount, data.TotalPages);
             return Ok(data);
         }
 
