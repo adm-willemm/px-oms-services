@@ -2,7 +2,7 @@
 using BuildingBlocks.Domain.Models.Response;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
-using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 
@@ -36,7 +36,7 @@ public class CaseManagementRepository : ICaseManagementRepository
                                         .ToListAsync(token);
     }
 
-    public async Task<PagedList<CRMCase>> GetCRMCaseByFiltersAsync(CaseFilterRequest filterRequest)
+    public async Task<PagedList<CRMCase>> GetCRMCaseByFiltersAsync(GetCaseByFiltersInputModel filterRequest)
     {
         var cases = context.CRMCases.OrderBy(u => u.Id).AsQueryable();
 

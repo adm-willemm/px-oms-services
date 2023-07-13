@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Validators
 {

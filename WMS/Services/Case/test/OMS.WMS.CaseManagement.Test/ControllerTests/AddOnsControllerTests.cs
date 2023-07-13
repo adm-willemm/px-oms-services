@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Controllers;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
 using OMS.WMS.CaseManagement.Api.Interface;
-using OMS.WMS.CaseManagement.Api.Responses;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
@@ -39,6 +39,31 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.IsType<OkObjectResult>(result);
             var successResult = Assert.IsType<OkObjectResult>(result);
             var response = Assert.IsAssignableFrom<List<CrmServiceTypesOutputModel>>(successResult.Value);
+        }
+
+        [Fact]
+        public async Task GetAllRequestTypes_ReturnsSuccessResultWithResponseData() 
+        {
+            // Arrange
+            var data = new List<CrmRequestTypesOutputModel>
+            {
+                new CrmRequestTypesOutputModel
+                {
+                    Id = 1
+                }
+            };
+
+            _addOnsMock.Setup(mock => mock.GetAllRequestTypesAsync())
+                .ReturnsAsync(data);
+
+            // Act
+            var result = await _controller.GetAllCrmRequestTypes();
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<OkObjectResult>(result);
+            var successResult = Assert.IsType<OkObjectResult>(result);
+            var response = Assert.IsAssignableFrom<List<CrmRequestTypesOutputModel>>(successResult.Value);
         }
     }
 }

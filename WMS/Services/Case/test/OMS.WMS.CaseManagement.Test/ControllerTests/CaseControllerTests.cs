@@ -7,9 +7,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Primitives;
 using OMS.WMS.CaseManagement.Api.Controllers;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
 using OMS.WMS.CaseManagement.Api.Interface;
 using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
-using OMS.WMS.CaseManagement.Api.Responses;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {

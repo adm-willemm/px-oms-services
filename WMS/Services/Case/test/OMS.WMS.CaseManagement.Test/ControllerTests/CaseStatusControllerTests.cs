@@ -1,8 +1,8 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Controllers;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
-using OMS.WMS.CaseManagement.Api.Responses;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {

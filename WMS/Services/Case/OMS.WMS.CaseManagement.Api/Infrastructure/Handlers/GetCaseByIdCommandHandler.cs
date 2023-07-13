@@ -1,8 +1,5 @@
-﻿using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
-using OMS.WMS.CaseManagement.Api.Responses;
 using System.Data;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
@@ -20,7 +17,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, Crm
     public async Task<CrmCaseOutputModel> Handle(GetCaseByIdCommand command, CancellationToken cancellationToken)
     {
         var multi = await _getQuery.GetMultipleAsync(
-            StoredProcedureConstants.GetCrmCaseById,
+            CaseQueries.GetCrmCaseById,
             new
             {
                 command.CaseId

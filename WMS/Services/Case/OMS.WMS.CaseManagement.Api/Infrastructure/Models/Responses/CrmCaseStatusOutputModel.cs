@@ -1,6 +1,6 @@
 ﻿using BuildingBlocks.Domain.Entities;
 
-namespace OMS.WMS.CaseManagement.Api.Responses
+namespace OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses
 {
     public record CrmCaseStatusOutputModel
     {

@@ -1,7 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
-using OMS.WMS.CaseManagement.Api.Request;
-using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
-using OMS.WMS.CaseManagement.Api.Responses;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
 namespace OMS.WMS.CaseManagement.Api.Interface;
 
@@ -11,6 +9,6 @@ public interface ICaseManagementService
     Task<BaseApiResponse<bool>> UpdateCaseAsync(UpdateCaseInputModel model);
     Task<BaseApiResponse<bool>> ActionCaseStatusAsync(ActionCaseStatusInputModel model);
     Task<BaseApiResponse<bool>> DeleteCaseAsync(DeleteCaseInputModel model);
-    Task<PagedList<CrmCaseOutputModel>> GetCasesByFilterAsync(CaseFilterRequest model);
+    Task<PagedList<CrmCaseOutputModel>> GetCasesByFilterAsync(GetCaseByFiltersInputModel model);
     Task<CrmCaseOutputModel> GetCaseByIdAsync(string caseId);
 }

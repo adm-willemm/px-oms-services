@@ -1,4 +1,4 @@
-﻿namespace OMS.WMS.CaseManagement.Api.Responses
+﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses
 {
     public class CrmCaseOutputModel
     {
@@ -6,7 +6,7 @@
         public Guid? Id { get; set; }
         public int? CRMServiceTypeId { get; set; }
         public Guid? PersonId { get; set; }
-        public string? Location { get; set; }  
+        public string? Location { get; set; }
         public Guid? CRMTeamId { get; set; }
         public Guid? DocumentId { get; set; }
         public int? CaseStatusId { get; set; }
@@ -116,7 +116,7 @@
         public int CaseStatusChangeSortId { get; set; }
     }
 
-    public class CaseMetaData 
+    public class CaseMetaData
     {
         public int TotalCases { get; set; } = 0;
     }

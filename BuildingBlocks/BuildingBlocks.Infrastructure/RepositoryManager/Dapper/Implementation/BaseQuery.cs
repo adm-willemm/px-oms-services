@@ -39,6 +39,10 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
     {
         return _db.QueryAsync<T?>(query, obj, commandType: commandType);
     }
+    public async Task<T> GetGenericTypeAsync<T>(string query, object? obj, CommandType? commandType)
+    { 
+        return (T)await _db.QueryAsync<T>(query, obj, commandType: commandType);
+    }
     public Task<SqlMapper.GridReader> GetMultipleAsync(string query, object? obj, CommandType? commandType)
     {
         return _db.QueryMultipleAsync(query, obj, commandType: commandType);

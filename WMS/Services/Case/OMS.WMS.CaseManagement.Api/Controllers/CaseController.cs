@@ -1,8 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Api.Interface;
-using OMS.WMS.CaseManagement.Api.Requests.FilterRequests;
-using OMS.WMS.CaseManagement.Api.Responses;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
@@ -24,7 +22,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <returns>The paginated CRM cases.</returns>
         [HttpGet("GetCRMCasesByFilters")]
         [ProducesResponseType(typeof(CrmCaseOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] CaseFilterRequest request)
+        public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
         {
             var data = await _caseManagementService.GetCasesByFilterAsync(request);
             Response.AddPaginationHeader(data.CurrentPage, data.PageSize, data.TotalCount, data.TotalPages);
