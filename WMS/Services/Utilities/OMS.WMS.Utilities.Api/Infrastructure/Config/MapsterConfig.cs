@@ -20,6 +20,8 @@ namespace OMS.WMS.Utilities.Api.Infrastructure.Config
                 .Map(dest => dest.HashSignature, src => string.Empty)
                 .Map(dest => dest.EncryptionSalt, src => Guid.NewGuid())
                 .Map(dest => dest.SourcedFrom, src => string.Empty)
+
+                //ActionBy to be replaced by actual UserId
                 .Map(dest => dest.ActionBy, src => Guid.NewGuid());
 
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

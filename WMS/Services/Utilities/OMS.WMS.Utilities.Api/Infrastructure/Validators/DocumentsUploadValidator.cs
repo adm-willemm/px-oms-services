@@ -1,24 +1,25 @@
-﻿using FluentValidation;
+﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using FluentValidation;
 using OMS.WMS.Utilities.Api.DTO.Request.Document;
 
 namespace OMS.WMS.Utilities.Api.Infrastructure.Validators
 {
     public class DocumentsUploadValidator : AbstractValidator<DocumentsUploadDto>
     {
+        private List<string> _validFiles = ContentTypeConstants._contentTypeToExtensionMap.Values.ToList();
         public DocumentsUploadValidator()
         {
-            RuleFor(x => x.Files).Must(HaveValidFileExtensions).WithMessage("Only .SVG, .PNG, .JPG, .JPEG, .GIF, .PDF files are allowed.");
+            RuleFor(x => x.Files).Must(HaveValidFileExtensions).WithMessage($"Only {_validFiles.ToCommaSeparatedList()} files are allowed.");
             RuleFor(x => x.Files).Must(HaveValidFileSize).WithMessage("document size should be less than 5MB.");
         }
-
+         
         private bool HaveValidFileExtensions(IFormFileCollection supportingDocuments)
         {
             foreach (var file in supportingDocuments)
             {
                 var fileExtension = Path.GetExtension(file.FileName)?.ToLowerInvariant();
-                if (fileExtension != ".svg" && fileExtension != ".png" && fileExtension != ".jpg" 
-                    && fileExtension != ".jpeg" && fileExtension != ".gif" 
-                    && fileExtension != ".pdf" && fileExtension != ".csv")
+                if (!_validFiles.Contains(fileExtension))
                 {
                     return false;
                 }
