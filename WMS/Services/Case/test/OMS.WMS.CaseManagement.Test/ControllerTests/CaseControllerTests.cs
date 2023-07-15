@@ -1,5 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Models.Response;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Controllers;
+using OMS.WMS.CaseManagement.Api.DTO;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
 using OMS.WMS.CaseManagement.Api.Interface;
@@ -70,6 +73,37 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             var successResult = Assert.IsType<OkObjectResult>(result);
             var response = Assert.IsAssignableFrom<CrmCaseOutputModel>(successResult.Value);
             // Add appropriate assertions based on your test case
+        }
+
+        [Fact]
+        public async Task CreateCaseDetails_ValidRequest_ReturnsOk()
+        {
+            // Arrange
+            var request = new CreateCaseDetailsDto { /* Initialize with valid request data */ };
+
+            // Mock the behavior of CreateCaseDetailsAsync
+            var expectedResult = new CaseDetailsCreationOutputModel 
+            {
+                CaseId = Guid.NewGuid().ToString(),
+                Response = new SpResponse
+                {
+                    Success = true,
+                    Code = 200,
+                    Message = "success"
+                }
+            };
+
+            _caseManagementServiceMock.Setup(service => service.CreateCaseDetailsAsync(It.IsAny<CreateCaseDetailsInputModel>()))
+                .ReturnsAsync(expectedResult);
+
+            // Act
+            var result = await _controller.CreateCaseDetails(request);
+
+            // Assert
+            Assert.IsType<ObjectResult>(result);
+            var objectResult = (ObjectResult)result;
+            Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
+            Assert.Same(expectedResult, objectResult.Value);
         }
     }
 }

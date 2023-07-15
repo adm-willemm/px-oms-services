@@ -2,12 +2,29 @@
 using BuildingBlocks.Domain.Constants;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Utilities.Api.Contract;
 using OMS.WMS.Utilities.Api.Controllers.Document;
+using OMS.WMS.Utilities.Api.Infrastructure.Models.Requests;
 
 namespace OMS.WMS.Utilities.Test.Document;
 
 public class UploadControllerTests
 {
+    private Mock<IDocumentManagementService> _docMock;
+    private UploadController _controller;
+
+    public UploadControllerTests()
+    {
+        _docMock = new Mock<IDocumentManagementService>(MockBehavior.Strict);
+        _controller = new UploadController(_docMock.Object)
+        {
+            ControllerContext = new ControllerContext
+            {
+                HttpContext = new DefaultHttpContext()
+            }
+        };    
+    }
+
     [Fact]
     public void Upload_ValidFile_ReturnsOkResultWithReferenceToken()
     {
@@ -21,16 +38,14 @@ public class UploadControllerTests
         var filePath = Path.Combine(tempFolderPath, tempFolderPath + "test.txt");
         var referenceToken = Guid.NewGuid();
 
-        var controller = new UploadController()
+        _docMock.Setup(d => d.CreateDocumentAsync(It.IsAny<CreateDocumentInputModel>())).ReturnsAsync(
+            new BuildingBlocks.Domain.Models.Response.SpResponse
         {
-            ControllerContext = new ControllerContext
-            {
-                HttpContext = new DefaultHttpContext()
-            }
-        };
+            Success = true, 
+        });
 
         // Act
-        var result = controller.Upload(document);
+        var result = _controller.Upload(document);
 
         // Assert
         var okResult = Assert.IsType<OkObjectResult>(result);
@@ -52,10 +67,8 @@ public class UploadControllerTests
 
         var tempFolderPath = Path.GetTempPath();
 
-        var controller = new UploadController();
-
         // Act
-        var result = controller.Upload(document);
+        var result = _controller.Upload(document);
 
         // Assert
         Assert.IsType<BadRequestResult>(result);

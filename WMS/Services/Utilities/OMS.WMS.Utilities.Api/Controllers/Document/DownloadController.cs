@@ -1,25 +1,32 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Domain.Enums;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Utilities.Api.Contract;
 
 namespace OMS.WMS.Utilities.Api.Controllers.Document
 {
-    [Route("api/[controller]")]
+    [Route("api/document/[controller]")]
     [ApiController]
-    public class DownloadController : ControllerBase 
+    public class DownloadController : ControllerBase
     {
-        private readonly string _tempFolderPath;
-        private readonly IFileProvider _fileProvider; 
+        private string _tempFolderPath;
+        private readonly IFileProvider _fileProvider;
 
         public DownloadController(IFileProvider fileProvider)
         {
-            _fileProvider = fileProvider; 
+            _fileProvider = fileProvider;
             _tempFolderPath = Path.GetTempPath();
         }
 
         [HttpGet("{fileId}")]
-        public IActionResult Get(string fileId)
+        public IActionResult Get(string fileId, FoldersEnum? folder = null)
         {
+            if (folder.IsNotNull())
+            {
+                _tempFolderPath += FolderNameConstants._folderName.GetValueOrDefault(folder);
+            }
             var matchingFiles = _fileProvider.GetFiles(_tempFolderPath, $"{fileId}.*");
 
             string filePath = string.Empty;

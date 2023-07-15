@@ -17,6 +17,7 @@ public static class CaseQueries
     public const string GetAllCrmRequestTypes = "[crm].[CRMRequestType_GetAll]";
 
     #region CrmCase SP
+    public const string CreateCRMCaseDetails = "[crm].[CRMCase_CreateDetails]"; 
     public const string GetCrmCaseByFilters = "[crm.CRMCase_GetByFilters]";
     public const string GetCrmCaseById = "[crm.CRMCase_GetById]"; 
     #endregion

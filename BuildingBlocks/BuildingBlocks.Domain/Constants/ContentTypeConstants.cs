@@ -2,6 +2,8 @@
 {
     public static class ContentTypeConstants
     {
+        public const string ZIP = "application/zip";
+
         public static readonly Dictionary<string, string> _contentTypeToExtensionMap = new()
         {
             { "image/jpeg", ".jpeg" },
@@ -16,7 +18,7 @@
             { "text/plain", ".txt" },
             { "application/json", ".json" },
             { "application/xml", ".xml" },
-            { "application/zip", ".zip" },
+            { ZIP, ".zip" },
             { "application/x-rar-compressed", ".rar" },
             { "image/png", ".png" },
             { "image/gif", ".gif" },

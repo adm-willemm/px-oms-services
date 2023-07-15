@@ -1,2 +1,2 @@
 ﻿global using BuildingBlocks.Infrastructure;
-global using BuildingBlocks.Domain.Entities.UtilitiesEntities;
+global using MediatR;

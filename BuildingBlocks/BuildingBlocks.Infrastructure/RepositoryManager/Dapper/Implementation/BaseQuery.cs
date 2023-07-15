@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+﻿using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using Dapper;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
@@ -11,7 +12,7 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
 {
     private readonly IDbConnection _db;
 
-    public IDbConnection CreateConnection(IConfiguration configuration)
+    public static IDbConnection CreateConnection(IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("oms-wms-conn");
         return new SqlConnection(connectionString);
@@ -87,13 +88,11 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
 
     }
 
-    public async Task<(int, string?, bool?)> CreateAsyncWithResult<T>(string query, T? obj, IDbTransaction? dbTransaction = null, int? timeout = null, CommandType? commandType = CommandType.StoredProcedure)
+    public async Task<SpResponse> CreateAsyncWithResult<T>(string query, T? obj, IDbTransaction? dbTransaction = null, int? timeout = null, CommandType? commandType = CommandType.StoredProcedure)
     {
         try
         {
-            int queryResult = 0;
-            string? message = "";
-            bool? stat = false;
+            var response = new SpResponse();
             var param = new DynamicParameters();
 
             if (obj is not null)
@@ -102,17 +101,20 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
                 {
                     param.Add("@" + p.Name, p.GetValue(obj));
                 }
-                param.Add("@val", queryResult, null, ParameterDirection.InputOutput);
-                param.Add("@message", message, null, ParameterDirection.InputOutput, 500);
-                param.Add("@stat", stat, null, ParameterDirection.InputOutput);
+                param.Add("@code", response.Code, null, ParameterDirection.InputOutput);
+                param.Add("@message", response.Message, null, ParameterDirection.InputOutput, 500);
+                param.Add("@success", response.Success, null, ParameterDirection.InputOutput); 
+                param.Add("@data", response.Data, null, ParameterDirection.InputOutput, 500);  
             }
 
             int exec = await _db.ExecuteAsync(query, param, dbTransaction, timeout, commandType);
 
-            queryResult = param.Get<int>("@val");
-            message = param.Get<string?>("@message");
-            stat = param.Get<bool?>("@stat");
-            return (queryResult, message, stat);
+            response.Code = param.Get<int>("@code"); 
+            response.Message = param.Get<string>("@message");
+            response.Success = param.Get<bool>("@success");
+            response.Data = param.Get<object>("@data");  
+
+            return response;
         }
         catch (Exception)
         {
@@ -138,7 +140,7 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
                 param.Add("@message", messageResult, null, ParameterDirection.InputOutput);
             }
 
-            commandType = commandType ?? CommandType.StoredProcedure;
+            commandType ??= CommandType.StoredProcedure;
             int exec = await _db.ExecuteAsync(query, param, dbTransaction, timeout, commandType);
 
             queryResult = param.Get<int>("@val");

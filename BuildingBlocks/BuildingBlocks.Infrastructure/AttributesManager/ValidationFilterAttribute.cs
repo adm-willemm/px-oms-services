@@ -1,12 +1,21 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.ValidationManager;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using System.Collections;
 
 namespace BuildingBlocks.Infrastructure.AttributesManager
 {
     public class ValidationFilterAttribute : IActionFilter
     {
-        public ValidationFilterAttribute()
+        private readonly IValidationServiceFactory _validationServiceFactory;
+        private readonly IValidationExceptionHandler _validationExceptionHandler;
+        public ValidationFilterAttribute(
+            IValidationServiceFactory validationServiceFactory, 
+            IValidationExceptionHandler validationExceptionHandler)
         {
+            _validationServiceFactory = validationServiceFactory;
+            _validationExceptionHandler = validationExceptionHandler;
         }
 
         public void OnActionExecuting(ActionExecutingContext context)
@@ -14,18 +23,51 @@ namespace BuildingBlocks.Infrastructure.AttributesManager
             var action = context.RouteData.Values["action"];
             var controller = context.RouteData.Values["controller"];
 
-            var param = context.ActionArguments
-                .SingleOrDefault(x => x.Value.ToString()
-                .Contains("Dto")).Value;
+            var contextArgs = context.ActionArguments;
 
-            if (param is null)
+            if (contextArgs.IsNullOrEmpty())
             {
                 context.Result = new BadRequestObjectResult($"Object is null. Controller: {controller}, action: {action}");
                 return;
             }
-            if (!context.ModelState.IsValid)
+            var param = contextArgs
+                .SingleOrDefault(x =>
+                {
+                    #pragma warning disable CS8602 // Dereference of a possibly null reference.
+                    return x.Value.ToString().ToLower()
+                                    .Contains("dto");
+                }).Value;
+
+            if (param.IsNull())
             {
-                context.Result = new UnprocessableEntityObjectResult(context.ModelState);
+                context.Result = new BadRequestObjectResult($"Object is null. Controller: {controller}, action: {action}");
+                return;
+            }
+
+            #pragma warning disable CS8602 // Dereference of a possibly null reference.
+            var paramType = param.GetType();
+            
+            #pragma warning restore CS8602 // Dereference of a possibly null reference.
+            object? validationServiceType = typeof(IValidationServiceFactory)?
+                .GetMethod("GetValidationService")?
+                .MakeGenericMethod(paramType)
+                .Invoke(_validationServiceFactory, null);
+
+            dynamic? validationService = validationServiceType;
+
+            // Find the Validate method of the ValidationService dynamically
+            var validateMethod = validationService?.GetType().GetMethod("Validate");
+
+            // Invoke the Validate method dynamically with the param object
+            var validationErrors = (IEnumerable)validateMethod.Invoke(validationService, new object[] { param });
+
+            // Cast the validationErrors to List<string>
+            var errorList = validationErrors.Cast<string>().ToList();
+
+            if (errorList.Any()) 
+            {
+                context.Result = _validationExceptionHandler.HandleValidationErrors(errorList);
+                return;
             }
         }
 

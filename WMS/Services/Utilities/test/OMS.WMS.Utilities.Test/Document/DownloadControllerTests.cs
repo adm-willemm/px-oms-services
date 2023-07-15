@@ -1,6 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Utilities.Api;
+using OMS.WMS.Utilities.Api.Contract;
 using OMS.WMS.Utilities.Api.Controllers.Document;
 using System.IO.Abstractions;
 
