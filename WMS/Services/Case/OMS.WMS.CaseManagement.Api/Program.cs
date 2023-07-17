@@ -6,7 +6,7 @@ namespace OMS.WMS.CaseManagement.Api;
 
 public class Program
 {
-    public static void Main(string[] args)
+    public static void Main(string[] args) 
     {
         Log.Logger = new LoggerConfiguration()
             .WriteTo.Console()
@@ -28,11 +28,11 @@ public class Program
                 ContentRootPath = Directory.GetCurrentDirectory(),
             });
 
+     
+            builder.Services.ConfigureSwagger();         
             builder.Services.ConfigureServices(builder.Configuration);
 
             var app = builder.Build();
-
-            app.ConfigureExceptionHandler();
 
             // Configure the HTTP request pipeline.
             app.ConfigureAppBuilder(builder.Environment);

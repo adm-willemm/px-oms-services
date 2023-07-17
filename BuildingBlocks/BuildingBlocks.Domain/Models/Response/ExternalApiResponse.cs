@@ -2,22 +2,22 @@
 
 namespace BuildingBlocks.Domain.Models.Response;
 
-public class ExternalApiResponse : BaseApiResponse<string>
+public class ExternalApiResponse : OMSResponse
 {
 
     public static ExternalApiResponse FromBaseResponse(HttpResponseMessage httpResponse) => new()
     {
-        Success = httpResponse.IsSuccessStatusCode,
-        StatusCode = (int)httpResponse.StatusCode,
-        Data = GetStringResponse(httpResponse).Result
+        Status = httpResponse.IsSuccessStatusCode,
+        ResponseCode = (int)httpResponse.StatusCode,
+        ResponseData = GetStringResponse(httpResponse).Result
     };
 
     public static ExternalApiResponse GetExceptionResponse(Exception httpException) => new()
     {
-        Success = false,
-        Errors = { httpException.Message },
-        StatusCode = ApiStatusConstants.InternalServerError,
-        Data = default
+        Status = false,
+        ResponseMessage = httpException.Message,
+        ResponseCode = ApiStatusConstants.InternalServerError,
+        ResponseData = default
     };
 
 

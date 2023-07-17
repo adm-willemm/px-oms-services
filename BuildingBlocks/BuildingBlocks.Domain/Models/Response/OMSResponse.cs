@@ -32,13 +32,13 @@ public class OMSResponse
         };
     }
 
-    public static OMSResponse ExceptionResponse(int code = 500, string? errorMessage = "")
+    public static OMSResponse ExceptionResponse(string? errorMessage = "")
     {
         return new OMSResponse
         {
             Status = false,
-            ResponseCode = code,
-            ResponseMessage = errorMessage ?? ApiResponseMessages.DefaultMessages[code]
+            ResponseCode = ApiStatusConstants.InternalServerError,
+            ResponseMessage = errorMessage ?? ApiResponseMessages.DefaultMessages[ApiStatusConstants.InternalServerError]
         };
     }
 
