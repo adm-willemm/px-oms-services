@@ -1,6 +1,6 @@
 ﻿using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
-namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
+namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 
 public class GetCasesFilterCommand : IRequest<CrmOutputPaginatedData>
 {

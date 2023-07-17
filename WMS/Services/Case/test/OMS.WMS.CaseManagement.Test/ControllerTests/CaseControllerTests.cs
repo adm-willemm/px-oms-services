@@ -56,13 +56,17 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         {
             // Arrange
             var id = Guid.NewGuid().ToString();
-            var data = new CrmCaseOutputModel
+
+            var response = new OMSResponse
             {
-                Id = Guid.NewGuid()
+                ResponseData = new CrmCaseOutputModel
+                {
+                    Id = Guid.NewGuid()
+                }
             };
 
             _caseManagementServiceMock.Setup(mock => mock.GetCaseByIdAsync(It.IsAny<string>()))
-                .ReturnsAsync(data);
+                .ReturnsAsync(response);
 
             // Act
             var result = await _controller.GetCRMCaseById(id);
@@ -71,8 +75,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.NotNull(result);
             Assert.IsType<OkObjectResult>(result);
             var successResult = Assert.IsType<OkObjectResult>(result);
-            var response = Assert.IsAssignableFrom<CrmCaseOutputModel>(successResult.Value);
-            // Add appropriate assertions based on your test case
+            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
 
         [Fact]

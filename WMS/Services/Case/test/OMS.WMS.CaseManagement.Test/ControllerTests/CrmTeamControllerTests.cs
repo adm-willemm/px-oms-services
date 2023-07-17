@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Models.Response;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Controllers;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
 using OMS.WMS.CaseManagement.Api.Interface;
@@ -22,16 +23,20 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             // Arrange
             Guid regionId = Guid.NewGuid();
 
-            var data = new List<CrmTeamOutputModel>
+            var response = new OMSResponse
             {
-                new CrmTeamOutputModel
+                ResponseCode = 200,
+                ResponseData = new List<CrmTeamOutputModel>
                 {
-                    Id = regionId,
+                    new CrmTeamOutputModel
+                    {
+                        Id = regionId,
+                    }
                 }
             };
 
             _crmTeamMock.Setup(mock => mock.GetCrmTeamByRegionIdAsync(It.IsAny<Guid>()))
-                .ReturnsAsync(data);
+                .ReturnsAsync(response);
 
             // Act 
             var result = await _controller.GetCrmTeamByRegionId(regionId);
@@ -40,7 +45,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.NotNull(result);
             Assert.IsType<OkObjectResult>(result);
             var successResult = Assert.IsType<OkObjectResult>(result);
-            var response = Assert.IsAssignableFrom<List<CrmTeamOutputModel>>(successResult.Value);
+            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
 
 
@@ -50,18 +55,21 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             // Arrange 
             Guid teamId = Guid.NewGuid();
             Guid personId = Guid.NewGuid();
-             
-            var data = new List<CrmTeamMembersOutputModel>
+
+            var response = new OMSResponse
             {
-                new CrmTeamMembersOutputModel
+                ResponseData = new List<CrmTeamMembersOutputModel>
                 {
-                    CrmTeamId = teamId,
-                    UserId = personId
+                    new CrmTeamMembersOutputModel
+                    {
+                        CrmTeamId = teamId,
+                        UserId = personId
+                    }
                 }
             };
 
             _crmTeamMock.Setup(mock => mock.GetAllCrmTeamMembersByTeamIdAsync(It.IsAny<Guid>()))
-                .ReturnsAsync(data);
+                .ReturnsAsync(response);
 
             // Act 
             var result = await _controller.GetAllCrmTeamMembersByTeamId(teamId);
@@ -70,7 +78,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.NotNull(result);
             Assert.IsType<OkObjectResult>(result);
             var successResult = Assert.IsType<OkObjectResult>(result);
-            var response = Assert.IsAssignableFrom<List<CrmTeamMembersOutputModel>>(successResult.Value);
+            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
     }
 }

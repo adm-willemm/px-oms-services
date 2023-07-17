@@ -4,7 +4,7 @@ using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmAddOns;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 
-public class GetCrmCaseStatusesCommandHandler : IRequestHandler<GetAllCrmCaseStatusesCommand, List<CrmCaseStatusesOutputModel?>>
+public class GetCrmCaseStatusesCommandHandler : IRequestHandler<GetAllCrmCaseStatusesCommand, OMSResponse>
 {
     private readonly IGetQuery _getQuery;
 
@@ -14,10 +14,10 @@ public class GetCrmCaseStatusesCommandHandler : IRequestHandler<GetAllCrmCaseSta
         _getQuery = getQuery;  
     }
 
-    public async Task<List<CrmCaseStatusesOutputModel?>> Handle(GetAllCrmCaseStatusesCommand command, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetAllCrmCaseStatusesCommand command, CancellationToken cancellationToken)
     {
-        return (await _getQuery.GetAllAsync 
-            <CrmCaseStatusesOutputModel?>(CaseQueries.GetAllCrmCaseStatuses)).ToList();
+        return OMSResponse.CustomExistsResponse((await _getQuery.GetAllAsync 
+            <CrmCaseStatusesOutputModel?>(CaseQueries.GetAllCrmCaseStatuses)).ToList());
 
 
     }

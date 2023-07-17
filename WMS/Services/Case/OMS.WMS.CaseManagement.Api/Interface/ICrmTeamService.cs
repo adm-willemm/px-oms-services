@@ -1,8 +1,10 @@
-﻿namespace OMS.WMS.CaseManagement.Api.Interface;
+﻿using BuildingBlocks.Domain.Models.Response;
+
+namespace OMS.WMS.CaseManagement.Api.Interface;
 
 public interface ICrmTeamService  
 {
-    Task<List<CrmTeamOutputModel>?> GetCrmTeamByRegionIdAsync(Guid regionId);
-    Task<List<CrmTeamOutputModel>> GetAllCrmTeamAsync();
-    Task<List<CrmTeamMembersOutputModel>> GetAllCrmTeamMembersByTeamIdAsync(Guid teamId);
+    Task<OMSResponse> GetCrmTeamByRegionIdAsync(Guid regionId);
+    Task<OMSResponse> GetAllCrmTeamAsync();
+    Task<OMSResponse> GetAllCrmTeamMembersByTeamIdAsync(Guid teamId);
 } 

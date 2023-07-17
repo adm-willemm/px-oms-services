@@ -1,6 +1,6 @@
 ﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 
-public class GetCaseByIdCommand : IRequest<CrmCaseOutputModel>
+public class GetCaseByIdCommand : IRequest<OMSResponse>
 {
     public string CaseId { get; }
 

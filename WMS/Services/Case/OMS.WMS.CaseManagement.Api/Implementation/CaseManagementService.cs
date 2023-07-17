@@ -32,7 +32,7 @@ public sealed class CaseManagementService : ICaseManagementService
         var data = await _mediator.Send(command);
         return data;
     }
-    public async Task<CrmCaseOutputModel> GetCaseByIdAsync(string caseId)
+    public async Task<OMSResponse> GetCaseByIdAsync(string caseId)
     {
         var command = new GetCaseByIdCommand(caseId);
         var crmCase = await _mediator.Send(command);

@@ -7,3 +7,4 @@ global using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
 global using OMS.WMS.CaseManagement.Api.Infrastructure.Queries;
 global using OMS.WMS.CaseManagement.Api.Interface;
 global using Mapster;
+global using BuildingBlocks.Domain.Models.Response;

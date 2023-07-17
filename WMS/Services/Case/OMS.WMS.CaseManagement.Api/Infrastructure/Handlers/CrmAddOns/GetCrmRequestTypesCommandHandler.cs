@@ -4,7 +4,7 @@ using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmAddOns;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 
-public class GetCrmRequestTypesCommandHandler : IRequestHandler<GetAllCrmRequestTypesCommand, List<CrmRequestTypesOutputModel?>>
+public class GetCrmRequestTypesCommandHandler : IRequestHandler<GetAllCrmRequestTypesCommand, OMSResponse>
 {
     private readonly IGetQuery _getQuery;
 
@@ -14,10 +14,10 @@ public class GetCrmRequestTypesCommandHandler : IRequestHandler<GetAllCrmRequest
         _getQuery = getQuery;
     }
 
-    public async Task<List<CrmRequestTypesOutputModel?>> Handle(GetAllCrmRequestTypesCommand command, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetAllCrmRequestTypesCommand command, CancellationToken cancellationToken)
     {
-        return (await _getQuery.GetAllAsync
-            <CrmRequestTypesOutputModel?>(CaseQueries.GetAllCrmRequestTypes)).ToList();
+        return OMSResponse.CustomExistsResponse((await _getQuery.GetAllAsync
+            <CrmRequestTypesOutputModel?>(CaseQueries.GetAllCrmRequestTypes)).ToList());
 
 
     }

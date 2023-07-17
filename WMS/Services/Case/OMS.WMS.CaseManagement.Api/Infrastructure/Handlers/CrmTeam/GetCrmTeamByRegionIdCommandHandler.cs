@@ -1,8 +1,9 @@
-﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+﻿using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 
-public class GetCrmTeamByRegionIdCommandHandler : IRequestHandler<GetCrmTeamByRegionIdCommand, List<CrmTeamOutputModel>?>
+public class GetCrmTeamByRegionIdCommandHandler : IRequestHandler<GetCrmTeamByRegionIdCommand, OMSResponse>
 {
     private readonly IGetQuery _getQuery;
      
@@ -12,7 +13,7 @@ public class GetCrmTeamByRegionIdCommandHandler : IRequestHandler<GetCrmTeamByRe
         _getQuery = getQuery;
     }
 
-    public async Task<List<CrmTeamOutputModel>?> Handle(GetCrmTeamByRegionIdCommand command, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetCrmTeamByRegionIdCommand command, CancellationToken cancellationToken)
     {
         var crmTeam = await _getQuery.GetAllAsync<CrmTeamOutputModel>(
             CaseQueries.GetCrmTeamByRegionId ,
@@ -20,7 +21,7 @@ public class GetCrmTeamByRegionIdCommandHandler : IRequestHandler<GetCrmTeamByRe
             {
                 command.RegionId 
             });
-        return crmTeam.ToList();
+        return OMSResponse.CustomExistsResponse(crmTeam.ToList());
     }
 }
 

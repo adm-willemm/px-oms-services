@@ -20,7 +20,7 @@ public static class CaseQueries
 
     #region CrmCase SP
     public const string CreateCRMCaseDetails = "[crm].[CRMCase_CreateDetails]"; 
-    public const string GetCrmCaseByFilters = "[crm].[CRMCase_GetByFilters]   ";
+    public const string GetCrmCaseByFilters = "[crm].[CRMCase_GetByFilters]";
     public const string GetCrmCaseById = "[crm].[CRMCase_GetById]"; 
     #endregion
 

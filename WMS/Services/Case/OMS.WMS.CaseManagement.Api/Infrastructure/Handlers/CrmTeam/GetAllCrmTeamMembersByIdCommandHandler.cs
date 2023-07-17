@@ -1,8 +1,9 @@
-﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+﻿using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 
-public class GetAllCrmTeamMembersByIdCommandHandler : IRequestHandler<GetAllCrmTeamMembersCommand, List<CrmTeamMembersOutputModel>>
+public class GetAllCrmTeamMembersByIdCommandHandler : IRequestHandler<GetAllCrmTeamMembersCommand, OMSResponse>
 {
     private readonly IGetQuery _getQuery;
        
@@ -12,14 +13,14 @@ public class GetAllCrmTeamMembersByIdCommandHandler : IRequestHandler<GetAllCrmT
         _getQuery = getQuery;
     }  
 
-    public async Task<List<CrmTeamMembersOutputModel>> Handle(GetAllCrmTeamMembersCommand command, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetAllCrmTeamMembersCommand command, CancellationToken cancellationToken)
     {
         var crmTeam = await _getQuery.GetAllAsync<CrmTeamMembersOutputModel>(
             CaseQueries.GetAllCrmTeamMembersByTeamId, new
             {
                 command.TeamId
             }); ;
-        return crmTeam.ToList();
+        return OMSResponse.CustomExistsResponse(crmTeam.ToList());
     } 
 }
 

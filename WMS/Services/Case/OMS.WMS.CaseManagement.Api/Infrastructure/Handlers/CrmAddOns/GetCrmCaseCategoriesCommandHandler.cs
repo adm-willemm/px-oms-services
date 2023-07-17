@@ -1,10 +1,11 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmAddOns;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 
-public class GetCrmCaseCategoriesCommandHandler : IRequestHandler<GetAllCrmCaseCategoriesCommand, List<CrmCaseCategoriesOutputModel?>>
+public class GetCrmCaseCategoriesCommandHandler : IRequestHandler<GetAllCrmCaseCategoriesCommand, OMSResponse>
 {
     private readonly IGetQuery _getQuery;
 
@@ -14,12 +15,11 @@ public class GetCrmCaseCategoriesCommandHandler : IRequestHandler<GetAllCrmCaseC
         _getQuery = getQuery; 
     }
 
-    public async Task<List<CrmCaseCategoriesOutputModel?>> Handle(GetAllCrmCaseCategoriesCommand command, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetAllCrmCaseCategoriesCommand command, CancellationToken cancellationToken)
     {
-        return (await _getQuery.GetAllAsync
-            <CrmCaseCategoriesOutputModel?>(CaseQueries.GetAllCrmRequestTypes)).ToList();
-
-
+        return OMSResponse.CustomExistsResponse(
+            (await _getQuery.GetAllAsync
+            <CrmCaseCategoriesOutputModel?>(CaseQueries.GetAllCrmRequestTypes)).ToList());
     }
 }
 
