@@ -1,9 +1,9 @@
 ﻿using BuildingBlocks.Domain;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.Retailer.Service.Command.Company;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Responses.Companies;
+using OMS.WMS.Retailer.Service.Command.Company;
 
 namespace OMS.WMS.Retailer.Service.Handler.Companies;
 
