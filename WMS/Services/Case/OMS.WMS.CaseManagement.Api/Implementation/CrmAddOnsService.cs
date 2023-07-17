@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.CaseManagement.Api.Implementation;
+﻿using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmAddOns;
+
+namespace OMS.WMS.CaseManagement.Api.Implementation;
 
 public sealed class CrmAddOnsService : ICrmAddOnsService
 {
@@ -18,6 +20,18 @@ public sealed class CrmAddOnsService : ICrmAddOnsService
     public async Task<List<CrmRequestTypesOutputModel>> GetAllRequestTypesAsync()
     {
         var command = new GetAllCrmRequestTypesCommand();
+        return await _mediator.Send(command);
+    }
+
+    public async Task<List<CrmCaseCategoriesOutputModel>> GetAllCaseCategoriesAsync() 
+    {
+        var command = new GetAllCrmCaseCategoriesCommand(); 
+        return await _mediator.Send(command);
+    }
+
+    public async Task<List<CrmCaseStatusesOutputModel>> GetAllCaseStatusesAsync()
+    {
+        var command = new GetAllCrmCaseStatusesCommand(); 
         return await _mediator.Send(command);
     }
 }

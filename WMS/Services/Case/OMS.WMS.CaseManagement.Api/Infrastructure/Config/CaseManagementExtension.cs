@@ -6,7 +6,7 @@ using BuildingBlocks.Infrastructure.ValidationManager;
 using BuildingBlocks.Infrastructure.ValidationManager.Interface;
 using BuildingBlocks.Infrastructure.ValidationManager.Manager;
 using Microsoft.OpenApi.Models;
-using OMS.WMS.CaseManagement.Api.DTO;
+using OMS.WMS.CaseManagement.Api.DTO.Request;
 using OMS.WMS.CaseManagement.Api.Implementation;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Validators;

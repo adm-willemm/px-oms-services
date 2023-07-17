@@ -2,6 +2,7 @@
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using Mapster;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 using System.Data;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;

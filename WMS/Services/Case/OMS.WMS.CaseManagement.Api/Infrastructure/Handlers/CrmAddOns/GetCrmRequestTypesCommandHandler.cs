@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmAddOns;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 

@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Controllers;
-using OMS.WMS.CaseManagement.Api.DTO;
+using OMS.WMS.CaseManagement.Api.DTO.Request;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
 using OMS.WMS.CaseManagement.Api.Interface;

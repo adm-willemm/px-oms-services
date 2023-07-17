@@ -65,5 +65,55 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             var successResult = Assert.IsType<OkObjectResult>(result);
             var response = Assert.IsAssignableFrom<List<CrmRequestTypesOutputModel>>(successResult.Value);
         }
+
+        [Fact]
+        public async Task GetAllCaseCategories_ReturnsSuccessResultWithResponseData()
+        {
+            // Arrange
+            var data = new List<CrmCaseCategoriesOutputModel> 
+            {
+                new CrmCaseCategoriesOutputModel
+                {
+                    Id = 1
+                } 
+            };
+
+            _addOnsMock.Setup(mock => mock.GetAllCaseCategoriesAsync())
+                .ReturnsAsync(data);
+
+            // Act
+            var result = await _controller.GetAllCaseCategories();
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<OkObjectResult>(result);
+            var successResult = Assert.IsType<OkObjectResult>(result);
+            var response = Assert.IsAssignableFrom<List<CrmRequestTypesOutputModel>>(successResult.Value);
+        }
+
+        [Fact]
+        public async Task GetAllCaseStatuses_ReturnsSuccessResultWithResponseData() 
+        {
+            // Arrange
+            var data = new List<CrmCaseStatusesOutputModel>
+            {
+                new CrmCaseStatusesOutputModel
+                {
+                    Id = 1 
+                }
+            };
+
+            _addOnsMock.Setup(mock => mock.GetAllCaseStatusesAsync())
+                .ReturnsAsync(data);
+
+            // Act
+            var result = await _controller.GetAllCaseStatuses();
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<OkObjectResult>(result);
+            var successResult = Assert.IsType<OkObjectResult>(result);
+            var response = Assert.IsAssignableFrom<List<CrmCaseStatusesOutputModel>>(successResult.Value);
+        }
     }
 }

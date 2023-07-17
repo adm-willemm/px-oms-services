@@ -1,8 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.AttributesManager;
-using BuildingBlocks.Infrastructure.ValidationManager;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Api.DTO;
+using OMS.WMS.CaseManagement.Api.DTO.Request;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
