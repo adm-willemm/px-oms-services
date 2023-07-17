@@ -1,11 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-
-using Microsoft.EntityFrameworkCore;
 
 namespace OMS.WMS.Data;
 
@@ -69,10 +63,10 @@ public partial class OMSWMSDbContext
         {
             query = query.Where(filter);
         }
-        
+
         return await query.ToListAsync(token);
     }
-    
+
     //public async Task<List<T>> GetAllAsync<T>(Expression<Func<T, bool>> filter, CancellationToken token = default, params Expression<Func<T, object>>[] includes) where T : class
     //{
     //    var query = this.Set<T>().AsQueryable();

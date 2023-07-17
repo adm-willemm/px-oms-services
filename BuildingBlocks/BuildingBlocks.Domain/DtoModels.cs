@@ -39,11 +39,11 @@ public class AddressTypeDto : BaseDtoReferenceType<AddressTypeDto, Entities.Addr
     public List<CompanyAddressDto> CompanyAddresses { get; } = new List<CompanyAddressDto>();
 }
 
-public class DocumentUploadDto 
+public class DocumentUploadDto
 {
     public string Name { get; set; }
 
-    [Required(ErrorMessage ="Please provide a document.")]
+    [Required(ErrorMessage = "Please provide a document.")]
     public IFormFile File { get; set; }
 }
 public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>

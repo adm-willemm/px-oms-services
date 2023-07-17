@@ -1,8 +1,9 @@
-version: '3.4'
+version: '3.8'
 
 services:
-  oms_db:
-    image: mcr.microsoft.com/mssql/server:2019-latest
+  mssql-server:
+    image: mcr.microsoft.com/mssql/server
+    user: root
 
   portainer:
     image: portainer/portainer-ce
@@ -11,4 +12,14 @@ services:
     image: ${DOCKER_REGISTRY-}omswmsutilitiesapi
     build:
       context: .
-      dockerfile:  WMS/Services/Utilities/OMS.WMS.Utilities.Api/Dockerfile
+      dockerfile:  WMS/Services/Utilities/OMS.WMS.Utilities.Api/Dockerfile  
+      
+  oms.wms.casemanagement.api:
+    image: ${DOCKER_REGISTRY-}omswmscasemanagementapi
+    build:
+      context: .
+      dockerfile:  WMS/Services/Case/OMS.WMS.CaseManagement.Api/Dockerfile
+
+volumes:
+  sqlserver_data:
+  portainer_data:

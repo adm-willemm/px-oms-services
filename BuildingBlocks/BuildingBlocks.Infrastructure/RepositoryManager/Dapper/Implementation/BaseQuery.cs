@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models.Configuration;
-using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using Dapper;
-using Microsoft.Extensions.Options;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System.Data;
 using System.Reflection;
 
@@ -9,12 +9,16 @@ namespace BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 
 public class BaseQuery : ICreateUpdateQuery, IGetQuery
 {
-    private readonly DatabaseConfiguration _settings;
     private readonly IDbConnection _db;
 
-    public BaseQuery(IOptions<DatabaseConfiguration> settings)
+    public IDbConnection CreateConnection(IConfiguration configuration)
     {
-        _settings = settings.Value;
+        var connectionString = configuration.GetConnectionString("oms-wms-conn");
+        return new SqlConnection(connectionString);
+    }
+    public BaseQuery(IConfiguration configuration) 
+    {
+        _db = CreateConnection(configuration);
     }
 
     public T? Get<T>(string query, T? obj, CommandType? commandType)
@@ -33,12 +37,14 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
 
     public Task<IEnumerable<T?>> GetAllAsync<T>(string query, object? obj, CommandType? commandType)
     {
-        commandType = commandType ?? CommandType.StoredProcedure;
         return _db.QueryAsync<T?>(query, obj, commandType: commandType);
+    }
+    public async Task<T> GetGenericTypeAsync<T>(string query, object? obj, CommandType? commandType)
+    { 
+        return (T)await _db.QueryAsync<T>(query, obj, commandType: commandType);
     }
     public Task<SqlMapper.GridReader> GetMultipleAsync(string query, object? obj, CommandType? commandType)
     {
-        commandType = commandType ?? CommandType.StoredProcedure;
         return _db.QueryMultipleAsync(query, obj, commandType: commandType);
     }
 
@@ -51,7 +57,6 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
     }
     public int Create<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
     {
-        commandType = commandType ?? CommandType.StoredProcedure;
         return _db.Execute(query, obj, dbTransaction, timeout, commandType);
     }
     public async Task<int> CreateAsync<T>(string query, T? obj, int queryResult, IDbTransaction? dbTransaction = null, int? timeout = null, CommandType? commandType = CommandType.StoredProcedure)
@@ -114,7 +119,6 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
 
             throw;
         }
-
     }
 
     public async Task<(int, string)> ValidateAsync<T>(string query, T? obj, CommandType? commandType, IDbTransaction? dbTransaction = null, int? timeout = null)
@@ -149,27 +153,22 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
 
     }
 
-
     public Task<int> CreateAsync<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
     {
-        commandType = commandType ?? CommandType.StoredProcedure;
         return _db.ExecuteAsync(query, obj, dbTransaction, timeout, commandType);
     }
     public T GetSingle<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
     {
-        commandType = commandType ?? CommandType.StoredProcedure;
         return _db.QuerySingle(query, obj, dbTransaction, timeout, commandType);
     }
 
     public int Update<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
     {
-        commandType = commandType ?? CommandType.StoredProcedure;
         return _db.Execute(query, obj, dbTransaction, timeout, commandType);
     }
 
     public Task<int> UpdateAsync<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
     {
-        commandType = commandType ?? CommandType.StoredProcedure;
         return _db.ExecuteAsync(query, obj, dbTransaction, timeout, commandType);
     }
 }

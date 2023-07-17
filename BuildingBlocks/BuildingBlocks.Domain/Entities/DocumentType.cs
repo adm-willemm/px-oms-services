@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using BuildingBlocks.Domain.Entities.UtilitiesEntities.DocumentEntities;
+﻿using BuildingBlocks.Domain.Entities.UtilitiesEntities.DocumentEntities;
 
 namespace BuildingBlocks.Domain.Entities;
 

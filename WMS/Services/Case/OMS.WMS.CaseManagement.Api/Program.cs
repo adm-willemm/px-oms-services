@@ -1,61 +1,53 @@
+using BuildingBlocks.Infrastructure.MiddlewareManager;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Config;
+using Serilog;
 
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
+namespace OMS.WMS.CaseManagement.Api;
 
-namespace OMS.WMS.CaseManagement.Api
+public class Program
 {
-    public static class Program
+    public static void Main(string[] args)
     {
-        public static async Task Main(string[] args)
+        Log.Logger = new LoggerConfiguration()
+            .WriteTo.Console()
+            .CreateBootstrapLogger();
+
+        Log.Information("Starting up");
+
+        Log.Logger = new LoggerConfiguration()
+            .WriteTo.Console()
+            .CreateBootstrapLogger();
+
+        Log.Information("Starting up");
+
+        try
         {
-            await CreateHostBuilder(args).Build().RunAsync();
+            var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+            {
+                ApplicationName = typeof(Program).Assembly.FullName,
+                ContentRootPath = Directory.GetCurrentDirectory(),
+            });
+
+            builder.Services.ConfigureServices(builder.Configuration);
+
+            var app = builder.Build();
+
+            app.ConfigureExceptionHandler();
+
+            // Configure the HTTP request pipeline.
+            app.ConfigureAppBuilder(builder.Environment);
+
+            app.MapControllers().RequireCors(builder.Configuration.GetValue<string>("cors-policy"));
+
+            app.Run();
         }
-
-        public static IHostBuilder CreateHostBuilder(string[] args) =>
-            Host.CreateDefaultBuilder(args)
-                .ConfigureWebHostDefaults(webBuilder =>
-                {
-                    webBuilder.UseStartup<Startup>();
-                });
-
-        //public static void Main(string[] args)
-        //{
-        //    var builder = WebApplication.CreateBuilder(args);
-
-        //    // Add services to the container.
-
-        //    builder.Services.AddControllers();
-        //    // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-        //    builder.Services.AddEndpointsApiExplorer();
-        //    builder.Services.AddSwaggerGen();
-
-        //    builder.Services.AddDbContext<WMS.Data.OMSWMSDbContext>(
-        //                        options => options
-        //                        .UseSqlServer(
-        //                                            Environment.GetEnvironmentVariable(Configuration.GetConnectionString("oms-wms-conn"), EnvironmentVariableTarget.Machine)?.Replace("{0}", AppDomain.CurrentDomain.FriendlyName).Replace("\\\\", "\\"))
-        //                                        .EnableDetailedErrors());
-
-        //    builder.Services.AddScoped<Data.Repositories.ICaseManagementRepository, Data.Repositories.CaseManagementRepository>();
-        //    builder.Services.AddScoped<Data.Commands.IActionCaseCommandHandler, Data.Commands.ActionCaseCommandHandler>();
-        //    builder.Services.AddScoped<Data.Commands.ICreateCaseCommandHandler, Data.Commands.InsertCaseCommandHandler>();
-        //    builder.Services.AddScoped<Data.Commands.IUpdateCaseCommandHandler, Data.Commands.UpdateCaseCommandHandler>();
-        //    builder.Services.AddScoped<Data.Commands.IDeleteCaseCommandHandler, Data.Commands.DeleteCaseCommandHandler>();
-
-        //    var app = builder.Build();
-
-        //    // Configure the HTTP request pipeline.
-        //    if (app.Environment.IsDevelopment())
-        //    {
-        //        app.UseSwagger();
-        //        app.UseSwaggerUI();
-        //    }
-
-        //    app.UseHttpsRedirection();
-        //    app.UseAuthorization();
-        //    app.MapControllers();
-
-        //    app.Run();
-        //}
-
+        catch (Exception ex) when (ex.GetType().Name == "StopTheHostException")
+        {
+        }
+        finally
+        {
+            Log.Information("Shut down complete");
+            Log.CloseAndFlush();
+        }
     }
 }

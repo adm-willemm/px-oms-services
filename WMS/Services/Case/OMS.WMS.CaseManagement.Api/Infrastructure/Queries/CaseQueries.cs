@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OMS.WMS.CaseManagement.Api.Infrastructure.Queries;
+﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Queries;
 
 /// <summary>
 /// Contains all the Queries going down to the UI-Module when initialised
@@ -17,6 +11,19 @@ namespace OMS.WMS.CaseManagement.Api.Infrastructure.Queries;
 ///         5.  Intermittently supply Lists of Selected Case Details, by Selection in the UI
 ///         6.  
 /// </summary>
-public class Queries
+public static class CaseQueries
 {
+    public const string GetAllCrmServiceTypes = "[crm].[CRMServiceType_GetAll]";
+    public const string GetAllCrmRequestTypes = "[crm].[CRMRequestType_GetAll]";
+
+    #region CrmCase SP
+    public const string GetCrmCaseByFilters = "[crm.CRMCase_GetByFilters]";
+    public const string GetCrmCaseById = "[crm.CRMCase_GetById]"; 
+    #endregion
+
+    #region CrmTeam SP
+    public const string GetAllCrmTeam = "[crm].[CRMTeam_GetAll]";
+    public const string GetAllCrmTeamMembersByTeamId = "[crm].[CRMTeamMember_GetByCrmTeamId]"; 
+    public const string GetCrmTeamByRegionId = "[crm].[CRMTeam_GetByRegionId]";  
+    #endregion
 }

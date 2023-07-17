@@ -1,11 +1,10 @@
-﻿using System.Diagnostics;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using Microsoft.AspNetCore.StaticFiles;
 
 namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
