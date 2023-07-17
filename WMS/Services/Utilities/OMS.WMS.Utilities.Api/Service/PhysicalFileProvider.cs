@@ -1,10 +1,7 @@
-﻿namespace OMS.WMS.Utilities.Api
-{
-    public interface IFileProvider
-    {
-        string[] GetFiles(string path, string file);
-    }
+﻿using OMS.WMS.Utilities.Api.Contract;
 
+namespace OMS.WMS.Utilities.Api.Service
+{
     public class PhysicalFileProvider : IFileProvider
     {
         public string[] GetFiles(string path, string file)

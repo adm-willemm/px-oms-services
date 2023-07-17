@@ -1,23 +1,27 @@
-﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+﻿using BuildingBlocks.Infrastructure.AttributesManager;
+using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using BuildingBlocks.Infrastructure.ValidationManager;
+using BuildingBlocks.Infrastructure.ValidationManager.Interface;
+using BuildingBlocks.Infrastructure.ValidationManager.Manager;
 using Microsoft.OpenApi.Models;
+using OMS.WMS.CaseManagement.Api.DTO;
 using OMS.WMS.CaseManagement.Api.Implementation;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Validators;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Config
 {
     public static class CaseManagementExtension
     {
+        public static void AddValidationExceptionHandler(this IServiceCollection services)
+        {
+            services.AddScoped<IValidationExceptionHandler, ValidationExceptionHandler>();
+        }
         public static void ConfigureServices(this IServiceCollection services, IConfiguration Configuration)
         {
             services.AddHttpContextAccessor();
-
-            //services.AddDbContext<Data.OMSWMSDbContext>(
-            //        options => options
-            //                        .UseSqlServer(
-            //                            Environment.GetEnvironmentVariable(Configuration.GetConnectionString("oms-wms-conn"), EnvironmentVariableTarget.Machine)?.Replace("{0}", AppDomain.CurrentDomain.FriendlyName).Replace("\\\\", "\\"))
-            //                        .EnableDetailedErrors());
 
             services.RegisterDatabaseService(Configuration);
 
@@ -27,9 +31,16 @@ namespace OMS.WMS.CaseManagement.Api.Infrastructure.Config
 
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
 
+            services.AddScoped<ValidationFilterAttribute>();
+
+            services.AddValidationService<CreateCaseDetailsDto, CreateCaseDetailsValidator>();
+            services.AddValidationServiceFactory();
+            services.AddValidationExceptionHandler();
+
 
             services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
+            services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
             services.AddScoped<ICaseManagementRepository, CaseManagementRepository>();
             services.AddScoped<ICaseManagementService, CaseManagementService>();
             services.AddScoped<ICrmAddOnsService, CrmAddOnsService>();

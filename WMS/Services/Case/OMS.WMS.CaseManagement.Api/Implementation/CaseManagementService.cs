@@ -12,7 +12,13 @@ public sealed class CaseManagementService : ICaseManagementService
     {
         _mediator = mediator;
     }
-
+     
+    public async Task<CaseDetailsCreationOutputModel> CreateCaseDetailsAsync(CreateCaseDetailsInputModel model)
+    {
+        var command = new CreateCaseDetailsCommand(model);  
+        return await _mediator.Send(command);
+    }
+    
     public async Task<BaseApiResponse<Guid>> CreateCaseAsync(CreateCaseInputModel model)
     {
         var command = new CreateCaseCommand(model);

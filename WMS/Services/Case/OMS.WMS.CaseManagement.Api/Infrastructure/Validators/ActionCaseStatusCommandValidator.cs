@@ -1,6 +1,4 @@
-﻿using FluentValidation;
-
-namespace OMS.WMS.CaseManagement.Api.Infrastructure.Validators
+﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Validators
 {
     public class ActionCaseStatusCommandValidator : AbstractValidator<ActionCaseStatusCommand>
     {

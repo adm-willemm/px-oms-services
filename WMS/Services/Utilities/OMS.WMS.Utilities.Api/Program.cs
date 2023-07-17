@@ -1,29 +1,53 @@
-using OMS.WMS.Utilities.Api;
+using BuildingBlocks.Infrastructure.MiddlewareManager;
+using OMS.WMS.Utilities.Api.Infrastructure.Config;
+using Serilog;
 
-var builder = WebApplication.CreateBuilder(args);
+namespace OMS.WMS.Utilities.Api;
 
-// Add services to the container.
-
-builder.Services.AddScoped<IFileProvider, PhysicalFileProvider>();
-
-builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+public class Program
 {
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    public static void Main(string[] args)
+    {
+        Log.Logger = new LoggerConfiguration()
+            .WriteTo.Console()
+            .CreateBootstrapLogger();
+
+        Log.Information("Starting up");
+
+        Log.Logger = new LoggerConfiguration()
+            .WriteTo.Console()
+            .CreateBootstrapLogger();
+
+        Log.Information("Starting up");
+
+        try
+        {
+            var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+            {
+                ApplicationName = typeof(Program).Assembly.FullName,
+                ContentRootPath = Directory.GetCurrentDirectory(),
+            });
+
+            builder.Services.ConfigureServices(builder.Configuration);
+
+            var app = builder.Build();
+
+            app.ConfigureExceptionHandler();
+
+            // Configure the HTTP request pipeline.
+            app.ConfigureAppBuilder(builder.Environment);
+
+            app.MapControllers().RequireCors(builder.Configuration.GetValue<string>("cors-policy"));
+
+            app.Run();
+        }
+        catch (Exception ex) when (ex.GetType().Name == "StopTheHostException")
+        {
+        }
+        finally
+        {
+            Log.Information("Shut down complete");
+            Log.CloseAndFlush();
+        }
+    }
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();

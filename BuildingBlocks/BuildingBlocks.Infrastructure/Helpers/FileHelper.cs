@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain;
+using Microsoft.AspNetCore.Http;
 using System.IO.Compression;
 
 namespace BuildingBlocks.Infrastructure.Helpers
@@ -30,6 +31,45 @@ namespace BuildingBlocks.Infrastructure.Helpers
             {
                 document.File.CopyTo(stream);
             }
+        }
+
+        public static async Task<List<string>> SaveFiles(Guid ownerId, IFormFileCollection files, string storagePath)  
+        {
+            var savedFileUrls = new List<string>();
+
+            foreach (var file in files)
+            {
+                var uniqueFileName = $"{ownerId}_{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
+                var filePath = Path.Combine(storagePath, uniqueFileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await file.CopyToAsync(stream);
+                }
+
+                savedFileUrls.Add(filePath);
+            }
+
+            return savedFileUrls;
+        }
+
+        public static async Task<byte[]> CreateZipArchive(List<string> fileUrls)
+        {
+            using var memoryStream = new MemoryStream();
+            using (var archive = new ZipArchive(memoryStream, ZipArchiveMode.Create, true))
+            {
+                foreach (var fileUrl in fileUrls)
+                {
+                    var entryName = Path.GetFileName(fileUrl);
+                    var entry = archive.CreateEntry(entryName);
+
+                    using var entryStream = entry.Open();
+                    using var fileStream = new FileStream(fileUrl, FileMode.Open);
+                    await fileStream.CopyToAsync(entryStream);
+                }
+            }
+
+            return memoryStream.ToArray();
         }
     }
 }

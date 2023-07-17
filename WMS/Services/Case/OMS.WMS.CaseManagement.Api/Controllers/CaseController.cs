@@ -1,5 +1,8 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.AttributesManager;
+using BuildingBlocks.Infrastructure.ValidationManager;
+using Mapster;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.CaseManagement.Api.DTO;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
@@ -14,6 +17,25 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         {
             _caseManagementService = caseManagementService;
         }
+
+        /// <summary>
+        /// Creates case details.
+        /// </summary>
+        /// <param name="request">The request body containing case details.</param>
+        /// <returns>The result of case details creation.</returns>
+        [HttpPost("CreateCaseDetails")]
+        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ProducesResponseType(typeof(CaseDetailsCreationOutputModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(CaseDetailsCreationOutputModel), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(CaseDetailsCreationOutputModel), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(CaseDetailsCreationOutputModel), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> CreateCaseDetails([FromBody] CreateCaseDetailsDto request)
+        {
+            var caseDetailsInput = request.Adapt<CreateCaseDetailsInputModel>();
+            var data = await _caseManagementService.CreateCaseDetailsAsync(caseDetailsInput);
+            return StatusCode(data.Response.Code, data);
+        }
+
 
         /// <summary>
         /// Get CRM cases by filters.
