@@ -1,4 +1,4 @@
-﻿namespace OMS.WMS.Retailer.Data.Responses;
+﻿namespace OMS.WMS.Retailer.Data.Responses.Retailers;
 
 public class CreateRetailerProfileResponse
 {

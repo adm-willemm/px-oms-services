@@ -1,15 +1,19 @@
 ﻿using Mapster;
 using OMS.WMS.Retailer.Data;
-using OMS.WMS.Retailer.Data.Requests;
+using OMS.WMS.Retailer.Data.Requests.Retailer;
 
 namespace OMS.WMS.Retailer.Service.Core.Implementation;
 
 public class RetailerService : IRetailerService
 {
     private readonly IRepositoryService<RetailerProfile> _repository;
-    public RetailerService(IRepositoryService<RetailerProfile> repository)
+    private readonly IRepositoryService<RetailerTeller> _repositoryTeller;
+    private readonly IRepositoryService<RetailerTerminal> _repositoryTerminal;
+    public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal)
     {
         _repository = repository;
+        _repositoryTeller = repositoryTeller;
+        _repositoryTerminal = repositoryTerminal;
     }
 
     public async Task<RetailerProfile> GetRetailerByRetailerId(string retailerId)
@@ -19,8 +23,11 @@ public class RetailerService : IRetailerService
     => await _repository.GetAsync(x => x.CompanyId == id);
 
     public async Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest)
-    {
-        var mappedRequest = createRetailerProfileRequest.ToRetailerDto();
-        return await _repository.InsertAsync(mappedRequest.Adapt<RetailerProfile>());
-    }
+    => await _repository.InsertAsync(createRetailerProfileRequest.ToRetailerDto().Adapt<RetailerProfile>());
+
+    public async Task<bool> CreateTeller(List<CreateTellerRequest> createTellerRequest, Guid retailerId)
+    => await _repositoryTeller.InsertBulkAsync(createTellerRequest.ToRetailerTellerDto(retailerId).Adapt<List<RetailerTeller>>());
+
+    public async Task<bool> CreateTerminal(List<CreateTerminalRequest> createTerminalRequest, Guid retailerId)
+    => await _repositoryTerminal.InsertBulkAsync(createTerminalRequest.ToRetailerTerminalDto(retailerId).Adapt<List<RetailerTerminal>>());
 }

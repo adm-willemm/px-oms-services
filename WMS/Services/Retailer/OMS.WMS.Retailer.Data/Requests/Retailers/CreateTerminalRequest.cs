@@ -1,8 +1,7 @@
-﻿namespace OMS.WMS.Retailer.Data.Requests;
+﻿namespace OMS.WMS.Retailer.Data.Requests.Retailer;
 
 public class CreateTerminalRequest
 {
-    public Guid RetailerId { get; set; }
     public Guid InventoryId { get; set; }
     public int TerminalTypeId { get; set; }
     public Guid? RetailerTellerId { get; set; }

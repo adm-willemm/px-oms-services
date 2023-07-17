@@ -1,4 +1,4 @@
-﻿namespace OMS.WMS.Retailer.Data.Validators;
+﻿namespace OMS.WMS.Retailer.Data.Validators.Retailers;
 
 public class CreateRetailerNotesRequest
 {

@@ -1,13 +1,12 @@
-using Autofac;
-using Autofac.Extensions.DependencyInjection;
 using BuildingBlocks.Infrastructure;
-using BuildingBlocks.Infrastructure.DependencyInjectionManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using FluentValidation;
 using FluentValidation.AspNetCore;
-using OMS.WMS.Retailer.Service.MediatR;
+using OMS.WMS.Retailer.Service.Core.Implementation;
+using OMS.WMS.Retailer.Service.Core.Interfaces;
+using OMS.WMS.Retailer.Service.Handler.Retailers;
 
-internal class Program
+public class Program
 {
     public static void Main(string[] args)
     {
@@ -18,15 +17,12 @@ internal class Program
             });
 
         // Add services to the container.
-        builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
-           .ConfigureContainer<ContainerBuilder>(builder =>
-           {
-               builder.RegisterModule(new AutofacContainerModule());
-           });
 
+        builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetRetailerByIdHandler>());
         builder.Services.RegisterDatabaseService(builder.Configuration);
-        builder.Services.AddMediatR(typeof(MediatREntrypoint).Assembly);
         builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
+        builder.Services.AddTransient<IRetailerService, RetailerService>();
+        builder.Services.AddTransient<ICompanyService, CompanyService>();
 
         builder.Services.AddControllers();
         builder.Services.AddFluentValidationAutoValidation();

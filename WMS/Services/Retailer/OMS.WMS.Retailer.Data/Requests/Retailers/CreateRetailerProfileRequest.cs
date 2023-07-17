@@ -1,6 +1,6 @@
-﻿using OMS.WMS.Retailer.Data.Validators;
+﻿using OMS.WMS.Retailer.Data.Validators.Retailers;
 
-namespace OMS.WMS.Retailer.Data.Requests;
+namespace OMS.WMS.Retailer.Data.Requests.Retailer;
 
 public class CreateRetailerProfileRequest
 {
@@ -49,7 +49,4 @@ public class CreateRetailerProfileRequest
     public int GidaniJackpotSign { get; set; }
     public int GidaniWallmountSign { get; set; }
     public int AgeComplianceSticker { get; set; }
-    public List<CreateTerminalRequest> RetailerTerminals { get; set; }
-    public List<CreateTellerRequest> RetailerTellers { get; set; }
-    public List<CreateRetailerNotesRequest> RetailerNotes { get; set; }
 }
