@@ -49,6 +49,16 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         return model;
     }
 
+    public async Task<bool> InsertBulkAsync(List<TEntity> model, CancellationToken token = default)
+    {
+        if (model?.Count < 1)
+            throw new ArgumentNullException(nameof(model));
+        
+        await _context.Set<List<TEntity>>().AddRangeAsync(model);
+        
+        return await _context.SaveChangesAsync(token) > 0;
+    }
+
     public async Task<bool> UpdateAsync(TEntity model, CancellationToken token = default)
     {
         if (model == null)

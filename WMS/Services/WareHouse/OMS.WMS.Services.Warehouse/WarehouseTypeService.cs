@@ -35,6 +35,11 @@ namespace OMS.WMS.Services.Warehouse
             throw new NotImplementedException();
         }
 
+        public Task<bool> InsertBulkAsync(List<WarehouseType> model, CancellationToken token = default)
+        {
+            throw new NotImplementedException();
+        }
+
         public Task<bool> UpdateAsync(WarehouseType model, CancellationToken token = default)
         {
             throw new NotImplementedException();

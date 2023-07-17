@@ -9,6 +9,7 @@ public interface IRepositoryService<TEntity>
     Task<List<TEntity>> GetAllAsync(CancellationToken token = default);
     Task<TEntity?> GetAsync(Expression<Func<TEntity, bool>> filter, CancellationToken token = default);
     Task<TEntity?> InsertAsync(TEntity model, CancellationToken token = default);
+    Task<bool> InsertBulkAsync(List<TEntity> model, CancellationToken token = default);
     Task<bool> UpdateAsync(TEntity model, CancellationToken token = default);
     Task<bool> DeleteAsync(Expression<Func<TEntity, bool>>? filter, CancellationToken token = default);
 }

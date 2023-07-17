@@ -4,6 +4,10 @@ public static class RetailerServiceCustomMessages
 {
     public static readonly string RetailerNotFound = "Retailer Not Found";
     public static readonly string RetailerNotCreated = "We Could Not Create The Retailer Profile At This Time. Please Try Again Later.";
+
+    public static readonly string TellerNotCreated = "We Could Not Create The Tellers for the Retailer Profile At This Time. Please Try Again Later.";
+
+    public static readonly string TerminalNotCreated = "We Could Not Create The Terminals for the Retailer Profile At This Time. Please Try Again Later.";
 }
 
 public static class CompanyServiceCustomMessages

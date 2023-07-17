@@ -7,4 +7,6 @@ public interface IRetailerService
     Task<RetailerProfile> GetRetailerById(Guid id);
     Task<RetailerProfile> GetRetailerByRetailerId(string retailerId);
     Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest);
+    Task<bool> CreateTeller(List<CreateTellerRequest> createTellerRequest, Guid retailerId);
+    Task<bool> CreateTerminal(List<CreateTerminalRequest> createTerminalRequest, Guid retailerId);
 }

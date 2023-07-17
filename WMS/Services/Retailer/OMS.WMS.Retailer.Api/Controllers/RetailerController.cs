@@ -52,4 +52,34 @@ public class RetailerController : ControllerBase
 
         return await ResponseHandler.Created(response);
     }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateTeller/{retailerId}")]
+    public async Task<IActionResult> CreateTeller(List<CreateTellerRequest> createTellerRequest, Guid retailerId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new CreateTellerCommand(createTellerRequest, retailerId));
+
+        if (!response.Success)
+            return await ResponseHandler.BadRequest(response);
+
+        return await ResponseHandler.Created(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateTerminal/{retailerId}")]
+    public async Task<IActionResult> CreateTerminal(List<CreateTerminalRequest> createTerminalRequest, Guid retailerId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new CreateTerminalCommand(createTerminalRequest, retailerId));
+
+        if (!response.Success)
+            return await ResponseHandler.BadRequest(response);
+
+        return await ResponseHandler.Created(response);
+    }
 }

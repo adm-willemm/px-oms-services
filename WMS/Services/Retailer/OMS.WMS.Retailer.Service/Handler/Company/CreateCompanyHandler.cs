@@ -7,10 +7,10 @@ using OMS.WMS.Retailer.Data.Responses.Companies;
 
 namespace OMS.WMS.Retailer.Service.Handler.Companies;
 
-public class CreateCompanyCommandHandler : IRequestHandler<CreateCompanyCommand, BaseApiResponse<CreateCompanyResponse>>
+public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, BaseApiResponse<CreateCompanyResponse>>
 {
     private readonly ICompanyService _companyService;
-    public CreateCompanyCommandHandler(ICompanyService companyService)
+    public CreateCompanyHandler(ICompanyService companyService)
     {
         _companyService = companyService;
     }

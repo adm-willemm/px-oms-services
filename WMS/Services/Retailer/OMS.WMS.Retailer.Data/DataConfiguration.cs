@@ -56,10 +56,7 @@ public static class DataConfiguration
         StoreType = request.StoreType,
         StoreTypeId = request.StoreTypeId,
         TelescopicFlags = request.TelescopicFlags,
-        WallMount = request.WallMount,
-         RetailerTellers = request.RetailerTellers.ToRetailerTellerDto(),
-          RetailerTerminals = request.RetailerTerminals.ToRetailerTerminalDto(),
-           RetailerNotes = request.RetailerNotes.ToRetailerNoteDto(),
+        WallMount = request.WallMount
     };
 
     public static CreateRetailerProfileResponse ToCreateRetailerResponse(this RetailerProfileDto retailerProfile)
@@ -96,22 +93,24 @@ public static class DataConfiguration
     };
 
 
-    public static List<RetailerTellerDto> ToRetailerTellerDto(this List<CreateTellerRequest> request)
+    public static List<RetailerTellerDto> ToRetailerTellerDto(this List<CreateTellerRequest> request, Guid retailerProfileId)
     {
         var response = new List<RetailerTellerDto>();
         response.AddRange(request.Select(tellerResponse => new RetailerTellerDto()
         {
               DefaultLangCode = tellerResponse.DefaultLangCode,
-               FinancialClass = tellerResponse.FinancialClass,
-               TellerType = tellerResponse.TellerType,
-               TellerNumber = tellerResponse.TellerNumber,
-               TemplateName = tellerResponse.TemplateName
+              FinancialClass = tellerResponse.FinancialClass,
+              TellerType = tellerResponse.TellerType,
+              TellerNumber = tellerResponse.TellerNumber,
+              TemplateName = tellerResponse.TemplateName,
+              RetailerId = retailerProfileId,
+              IsSST = tellerResponse.IsSST
         }));
 
         return response;
     }
 
-    public static List<RetailerTerminalDto> ToRetailerTerminalDto(this List<CreateTerminalRequest> request)
+    public static List<RetailerTerminalDto> ToRetailerTerminalDto(this List<CreateTerminalRequest> request, Guid retailerProfileId)
     {
         var response = new List<RetailerTerminalDto>();
         response.AddRange(request.Select(tellerResponse => new RetailerTerminalDto()
@@ -121,7 +120,10 @@ public static class DataConfiguration
             FinancialClass = tellerResponse.FinancialClass,
             CommisionClass = tellerResponse.CommisionClass,
             ActivationDate = tellerResponse.ActivationDate,
-            TerminalTypeId = tellerResponse.TerminalTypeId
+            TerminalTypeId = tellerResponse.TerminalTypeId,
+            InventoryId = tellerResponse.InventoryId,
+            RetailerId = retailerProfileId,
+            RetailerTellerId = tellerResponse.RetailerTellerId   
         }));
 
         return response;
