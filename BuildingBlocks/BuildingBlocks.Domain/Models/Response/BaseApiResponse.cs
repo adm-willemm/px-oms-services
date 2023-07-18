@@ -3,6 +3,7 @@ using System.Text.Json;
 
 namespace BuildingBlocks.Domain.Models.Response;
 
+[Obsolete]
 public class BaseApiResponse<T>
 {
     public bool Success { get; set; }
