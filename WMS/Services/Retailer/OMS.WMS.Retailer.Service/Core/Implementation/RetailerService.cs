@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
 
@@ -30,4 +31,16 @@ public class RetailerService : IRetailerService
 
     public async Task<bool> CreateTerminal(List<CreateTerminalRequest> createTerminalRequest, Guid retailerId)
     => await _repositoryTerminal.InsertBulkAsync(createTerminalRequest.ToRetailerTerminalDto(retailerId).Adapt<List<RetailerTerminal>>());
+
+    public async Task<bool> UpdateRetailerProfileStatus(int retailerStatusId, Guid retailerId)
+    {
+        var result = await _repository.GetAsync(x => x.CompanyId == retailerId);
+        if (result.IsNull())
+            return false;
+
+        result.RetailerStatusId = retailerStatusId;
+        if(!await _repository.UpdateAsync(result))
+            return false;
+        return true;
+    }
 }
