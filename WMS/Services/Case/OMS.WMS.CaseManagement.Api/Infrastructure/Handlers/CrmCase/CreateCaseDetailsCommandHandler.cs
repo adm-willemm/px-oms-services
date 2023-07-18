@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 

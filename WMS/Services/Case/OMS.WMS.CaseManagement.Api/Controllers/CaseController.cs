@@ -1,8 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.AttributesManager;
-using BuildingBlocks.Infrastructure.ValidationManager;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Api.DTO;
+using OMS.WMS.CaseManagement.Api.DTO.Request;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
@@ -56,7 +55,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="Id">The ID of the CRM case.</param>
         /// <returns>The CRM case.</returns>
         [HttpGet("GetCRMCaseById")]
-        [ProducesResponseType(typeof(CrmCaseOutputModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetCRMCaseById([FromQuery] string Id)
         {
             var data = await _caseManagementService.GetCaseByIdAsync(Id);

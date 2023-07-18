@@ -22,7 +22,7 @@ namespace BuildingBlocks.Infrastructure.MiddlewareManager
                         if (contextFeature != null)
                         {
                             await context.Response.WriteAsync(
-                                BaseApiResponse<object>.ExceptionResponse().ToString());
+                                OMSResponse.ExceptionResponse("Unable to process your request at this time").ToString());
                         }
                     });
                 });

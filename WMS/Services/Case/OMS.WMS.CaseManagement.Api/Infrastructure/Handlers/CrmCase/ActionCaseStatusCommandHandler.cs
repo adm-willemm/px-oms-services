@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Enums;
 using Mapster;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Validators;
 

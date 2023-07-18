@@ -13,12 +13,10 @@ public class CreateDocumentCommandHandler : IRequestHandler<CreateDocumentComman
     {
         _createUpdateQuery = createUpdateQuery;
     }
-
+     
     public async Task<SpResponse> Handle(CreateDocumentCommand command, CancellationToken cancellationToken)
     {
-        var operation = await _createUpdateQuery.CreateAsyncWithResult(UtilitiesQueries.CreateDocument, command.CreateDocumentInputModel
-            );
-        return operation;
+        return await _createUpdateQuery.CreateAsyncWithResult(UtilitiesQueries.CreateDocument, command.CreateDocumentInputModel );
     }
 }
 

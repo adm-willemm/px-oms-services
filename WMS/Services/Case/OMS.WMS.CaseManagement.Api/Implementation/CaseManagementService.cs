@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
 namespace OMS.WMS.CaseManagement.Api.Implementation;
@@ -31,7 +32,7 @@ public sealed class CaseManagementService : ICaseManagementService
         var data = await _mediator.Send(command);
         return data;
     }
-    public async Task<CrmCaseOutputModel> GetCaseByIdAsync(string caseId)
+    public async Task<OMSResponse> GetCaseByIdAsync(string caseId)
     {
         var command = new GetCaseByIdCommand(caseId);
         var crmCase = await _mediator.Send(command);

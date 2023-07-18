@@ -3,6 +3,7 @@ using System.Text.Json;
 
 namespace BuildingBlocks.Domain.Models.Response;
 
+[Obsolete]
 public class BaseApiResponse<T>
 {
     public bool Success { get; set; }
@@ -58,27 +59,17 @@ public class BaseApiResponse<T>
         return BaseApiResponse<T>.ErrorResponse(string.IsNullOrWhiteSpace(message) ? "Operation Failed" : message);
     }
 
-    public static BaseApiResponse<T> CustomExistsResponse(object? data = default)
+    public static BaseApiResponse<T> CustomExistsResponse(object? data = null)
     {
-        bool hasData = data != null;
-        int statusCode = hasData ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
+        bool isSuccess = data != null;  
+        int statusCode = isSuccess ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
 
         return new BaseApiResponse<T>
         {
-            Success = hasData,
-            StatusCode = statusCode
-        };
-    }
-
-    public static BaseApiResponse<T> CustomExistsResponse(bool hasRecords, object? data = null)
-    {
-        int statusCode = hasRecords ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
-
-        return new BaseApiResponse<T>
-        {
-            Success = hasRecords,
+            Success = isSuccess,
             StatusCode = statusCode,
-            Data = data
+            Data = data,
+            Errors = new List<string> { "No record(s) found" }
         };
     }
 

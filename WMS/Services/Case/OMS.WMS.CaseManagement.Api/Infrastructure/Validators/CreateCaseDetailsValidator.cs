@@ -1,4 +1,4 @@
-﻿using OMS.WMS.CaseManagement.Api.DTO;
+﻿using OMS.WMS.CaseManagement.Api.DTO.Request;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Validators
 {

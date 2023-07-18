@@ -1,0 +1,85 @@
+﻿using BuildingBlocks.Domain.Constants;
+using System.Collections;
+using System.Text.Json;
+
+namespace BuildingBlocks.Domain.Models.Response;
+
+public class OMSResponse 
+{
+
+    public bool Status { get; set; }
+    public int ResponseCode { get; set; } 
+    public string? ResponseMessage { get; set; }
+    public object? ResponseData { get; set; } 
+
+    public override string ToString() => JsonSerializer.Serialize(this);
+
+    public static OMSResponse SuccessResponse(object data)
+    {
+        return new OMSResponse
+        {
+            Status = true,
+            ResponseData = data
+        };
+    }
+
+    public static OMSResponse ErrorResponse(string errorMessage)
+    {
+        return new OMSResponse
+        {
+            Status = false,
+            ResponseMessage = errorMessage
+        };
+    }
+
+    public static OMSResponse ExceptionResponse(string? errorMessage = "")
+    {
+        return new OMSResponse
+        {
+            Status = false,
+            ResponseCode = ApiStatusConstants.InternalServerError,
+            ResponseMessage = errorMessage ?? ApiResponseMessages.DefaultMessages[ApiStatusConstants.InternalServerError]
+        };
+    }
+
+    public static OMSResponse CustomResponse(bool isSuccess, object? data = default, string? message = "")
+    {
+        if (isSuccess)
+        {
+            return OMSResponse.SuccessResponse(data);
+        }
+        return OMSResponse.ErrorResponse(string.IsNullOrWhiteSpace(message) ? "Operation Failed" : message);
+    }
+
+    public static OMSResponse CustomExistsResponse(ICollection? data = null)
+    {
+
+        bool isSuccess = data?.Count > 0;
+        int statusCode = isSuccess ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
+
+        return new OMSResponse
+        {
+            Status = isSuccess,
+            ResponseCode = statusCode,
+            ResponseMessage = isSuccess ? "Record(s) Found" : "No record(s) found",
+            ResponseData = data,
+        };
+    }
+
+    public static OMSResponse CustomExistsResponse(object? data = null)
+    {
+
+        bool isSuccess = data is not null;
+        int statusCode = isSuccess ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
+
+        return new OMSResponse
+        {
+            Status = isSuccess,
+            ResponseCode = statusCode,
+            ResponseMessage = isSuccess ? "Record(s) Found" : "No record(s) found",
+            ResponseData = data,
+        };
+    }
+}
+
+

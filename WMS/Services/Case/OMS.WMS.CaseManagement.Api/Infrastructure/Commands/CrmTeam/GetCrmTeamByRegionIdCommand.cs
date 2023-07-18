@@ -1,11 +1,13 @@
-﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
+﻿using BuildingBlocks.Domain.Models.Response;
 
-public class GetCrmTeamByRegionIdCommand : IRequest<List<CrmTeamOutputModel>>
+namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
+
+public class GetCrmTeamByRegionIdCommand : IRequest<OMSResponse>
 {
     public Guid RegionId { get; } 
 
-    public GetCrmTeamByRegionIdCommand(Guid caseId)
-    {
-        RegionId = caseId;
+    public GetCrmTeamByRegionIdCommand(Guid regionId)
+    { 
+        RegionId = regionId;
     }
 }

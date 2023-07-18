@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Infrastructure.AttributesManager;
+using BuildingBlocks.Infrastructure.MiddlewareManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
@@ -6,7 +7,7 @@ using BuildingBlocks.Infrastructure.ValidationManager;
 using BuildingBlocks.Infrastructure.ValidationManager.Interface;
 using BuildingBlocks.Infrastructure.ValidationManager.Manager;
 using Microsoft.OpenApi.Models;
-using OMS.WMS.CaseManagement.Api.DTO;
+using OMS.WMS.CaseManagement.Api.DTO.Request;
 using OMS.WMS.CaseManagement.Api.Implementation;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Repositories;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Validators;
@@ -19,15 +20,58 @@ namespace OMS.WMS.CaseManagement.Api.Infrastructure.Config
         {
             services.AddScoped<IValidationExceptionHandler, ValidationExceptionHandler>();
         }
+
+        public static void ConfigureSwagger(this IServiceCollection services)
+        {
+            services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new OpenApiInfo
+                {
+                    Title = "Case Management API",
+                    Version = "v1",
+                    Description = "OMS Case Management API Services.",
+                    Contact = new OpenApiContact
+                    {
+                        Name = "iThuba."
+                    },
+                });
+                c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
+                c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+                {
+                    Name = "Authorization",
+                    Type = SecuritySchemeType.ApiKey,
+                    Scheme = "Bearer",
+                    BearerFormat = "JWT",
+                    In = ParameterLocation.Header,
+                    Description = "JWT Authorization header using the Bearer scheme."
+                });
+
+                c.AddSecurityRequirement(new OpenApiSecurityRequirement
+                {
+                    {
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        },
+                        Array.Empty<string>()
+                    }
+                });
+            });
+        }
+
         public static void ConfigureServices(this IServiceCollection services, IConfiguration Configuration)
         {
             services.AddHttpContextAccessor();
 
+            //To be removed
             services.RegisterDatabaseService(Configuration);
 
             services.AddSingleton<ICreateUpdateQuery, BaseQuery>();
             services.AddSingleton<IGetQuery, BaseQuery>();
-
 
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
 
@@ -75,20 +119,18 @@ namespace OMS.WMS.CaseManagement.Api.Infrastructure.Config
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
-            services.AddSwaggerGen(c =>
-            {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Case Management API", Version = "v1" });
-            });
+            services.AddSwaggerGen();
         }
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
             // Configure the HTTP request pipeline.
             if (env.IsDevelopment())
             {
-                app.UseDeveloperExceptionPage();
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+
+            app.ConfigureExceptionHandler();
 
             app.UseCors();
 

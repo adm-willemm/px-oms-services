@@ -15,11 +15,13 @@ public static class CaseQueries
 {
     public const string GetAllCrmServiceTypes = "[crm].[CRMServiceType_GetAll]";
     public const string GetAllCrmRequestTypes = "[crm].[CRMRequestType_GetAll]";
+    public const string GetAllCrmCaseCategories = "[crm].[CRMCaseCategory_GetAll]";
+    public const string GetAllCrmCaseStatuses = "[crm].[CRMCaseStatus_GetAll]";
 
     #region CrmCase SP
     public const string CreateCRMCaseDetails = "[crm].[CRMCase_CreateDetails]"; 
-    public const string GetCrmCaseByFilters = "[crm.CRMCase_GetByFilters]";
-    public const string GetCrmCaseById = "[crm.CRMCase_GetById]"; 
+    public const string GetCrmCaseByFilters = "[crm].[CRMCase_GetByFilters]";
+    public const string GetCrmCaseById = "[crm].[CRMCase_GetById]"; 
     #endregion
 
     #region CrmTeam SP

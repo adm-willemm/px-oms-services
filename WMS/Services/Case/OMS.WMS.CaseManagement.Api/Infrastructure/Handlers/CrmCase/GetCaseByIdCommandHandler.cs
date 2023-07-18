@@ -1,10 +1,11 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 using System.Data;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 
-public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, CrmCaseOutputModel>
+public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, OMSResponse>
 {
     private readonly IGetQuery _getQuery;
 
@@ -14,7 +15,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, Crm
         _getQuery = getQuery;
     }
 
-    public async Task<CrmCaseOutputModel> Handle(GetCaseByIdCommand command, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetCaseByIdCommand command, CancellationToken cancellationToken)
     {
         var multi = await _getQuery.GetMultipleAsync(
             CaseQueries.GetCrmCaseById,
@@ -52,7 +53,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, Crm
             crmCase.CRMCaseStatusChanges = crmCaseStatusChanges;
         }
 
-        return crmCase;
+        return OMSResponse.CustomExistsResponse(crmCase);
     }
 }
 

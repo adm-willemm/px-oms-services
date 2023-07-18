@@ -1,6 +1,8 @@
-﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
+﻿using BuildingBlocks.Domain.Models.Response;
 
-public class GetAllCrmTeamMembersCommand : IRequest<List<CrmTeamMembersOutputModel>> 
+namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
+
+public class GetAllCrmTeamMembersCommand : IRequest<OMSResponse> 
 {
     public Guid TeamId { get; set; }
     public GetAllCrmTeamMembersCommand(Guid teamId)

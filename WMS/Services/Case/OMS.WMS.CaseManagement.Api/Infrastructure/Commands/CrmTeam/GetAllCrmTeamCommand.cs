@@ -1,6 +1,7 @@
-﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
+﻿
+namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands;
 
-public class GetAllCrmTeamCommand : IRequest<List<CrmTeamOutputModel>>
+public class GetAllCrmTeamCommand : IRequest<OMSResponse>
 {
 }
  
