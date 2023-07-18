@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Http;
 using System.IO.Compression;
 
@@ -27,7 +28,8 @@ namespace BuildingBlocks.Infrastructure.Helpers
         public static void SaveToStream(DocumentUploadDto document, string filePath)
         {
             // Save the file to the specified path
-            using (var stream = new FileStream(filePath, FileMode.Create))
+            using var stream = new FileStream(filePath, FileMode.Create);
+            if (document.IsNotNull() && document.File.IsNotNull())
             {
                 document.File.CopyTo(stream);
             }

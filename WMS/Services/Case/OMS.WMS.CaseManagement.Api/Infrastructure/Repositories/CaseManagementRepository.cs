@@ -18,15 +18,7 @@ public class CaseManagementRepository : ICaseManagementRepository
 
     public async Task<List<CRMCaseStatus>> GetCRMCaseStatuses(CancellationToken token = default)
     {
-        try
-        {
-            return await context.GetAllAsync<CRMCaseStatus>(m => m.IsActive, token);
-        }
-        catch (Exception ex)
-        {
-
-            throw ex;
-        }
+        return await context.GetAllAsync<CRMCaseStatus>(m => m.IsActive, token);
     }
 
     public async Task<List<CRMCase>> GetAllAsync(CancellationToken token = default)

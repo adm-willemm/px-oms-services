@@ -39,7 +39,7 @@ public class StockTicketController : ControllerBase
         try
         {
             var data = await this.repository.GetAsync(id, token);
-            return await ResponseHandler.Success(data.Adapt<StockTicketDto>());
+            return await ResponseHandler.Success(data?.Adapt<StockTicketDto>());
         }
         catch (Exception ex)
         {

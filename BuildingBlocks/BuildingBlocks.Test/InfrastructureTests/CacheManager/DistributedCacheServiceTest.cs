@@ -24,7 +24,7 @@ public class DistributedCacheServiceTests
         var result = _cacheService.GetFromCacheAsync<string>(key).Result;
 
         // Assert
-        Assert.Equal(result, null);
+        Assert.Null(result);
     }
 
     [Fact]

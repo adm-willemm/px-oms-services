@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO.Compression;
 using System.Security.Cryptography;
@@ -892,7 +893,7 @@ public static class StringExtensions
     /// <param name="target">The target string.</param>
     /// <returns>True if the string is not null or empty; otherwise, false.</returns>
     [DebuggerStepThrough]
-    public static bool IsNotNullOrEmpty(this string target)
+    public static bool IsNotNullOrEmpty([NotNullWhen(true)] this string target)
     {
         return !string.IsNullOrWhiteSpace(target);
     }
@@ -950,7 +951,7 @@ public static class StringExtensions
     [DebuggerStepThrough]
     public static string PartOfString(this string original, int startIndex, int length)
     {
-        if (original != null && original.Length > length)
+        if (original.IsNotNullOrEmpty() && original.Length > length)
         {
             return original.Substring(startIndex, length);
         }
@@ -1030,13 +1031,12 @@ public static class StringExtensions
     /// <param name="target">The target string.</param>
     /// <returns>The string with replaced unsupported characters.</returns>
     [DebuggerStepThrough]
-    public static string ReplaceUnsupportedCharacters(this string target)
+    public static string? ReplaceUnsupportedCharacters(this string target)
     {
-        if (target == null)
+        if (target.IsNull())
         {
-            return null;
+            return target;
         }
-
         return UnsupportedCharacterReplacements1.Aggregate(target, (str, replacement) => str.Replace(replacement.Key, replacement.Value));
     }
 
@@ -1048,7 +1048,7 @@ public static class StringExtensions
     [DebuggerStepThrough]
     public static string ReplaceUnsupportedPathCharacters(this string target)
     {
-        return target == null ? null : UnsupportedPathCharacters1.Aggregate(target, (str, character) => str.Replace(character, '_'));
+        return target.IsNull() ? target : UnsupportedPathCharacters1.Aggregate(target, (str, character) => str.Replace(character, '_'));
     }
 
     /// <summary>
@@ -1308,8 +1308,7 @@ public static class StringExtensions
     [DebuggerStepThrough]
     public static bool IsValidIp(this string target)
     {
-        System.Net.IPAddress ipAddress = null;
-        if (System.Net.IPAddress.TryParse(target, out ipAddress))
+        if (System.Net.IPAddress.TryParse(target, out _))
         {
             return true;
         }

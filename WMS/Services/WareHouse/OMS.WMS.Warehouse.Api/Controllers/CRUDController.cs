@@ -43,7 +43,7 @@ namespace OMS.WMS.Warehouse.Api.Controllers
             try
             {
                 var data = await this.repository.GetAsync(id, token);
-                return await ResponseHandler.Success(data.Adapt<WarehouseDto>());
+                return await ResponseHandler.Success(data?.Adapt<WarehouseDto>());
             }
             catch (Exception ex)
             {

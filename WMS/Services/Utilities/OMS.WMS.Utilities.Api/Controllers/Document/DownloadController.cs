@@ -29,7 +29,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
             }
             var matchingFiles = _fileProvider.GetFiles(_tempFolderPath, $"{fileId}.*");
 
-            string filePath = string.Empty;
+            string filePath;
 
             // Check if any files were found 
             if (matchingFiles.Length > 0)

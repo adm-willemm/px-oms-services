@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using System.Linq.Expressions;
 
@@ -51,7 +52,7 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
 
     public async Task<bool> InsertBulkAsync(List<TEntity> model, CancellationToken token = default)
     {
-        if (model?.Count < 1)
+        if (model.IsNullOrEmpty())
             throw new ArgumentNullException(nameof(model));
         
         await _context.Set<List<TEntity>>().AddRangeAsync(model);

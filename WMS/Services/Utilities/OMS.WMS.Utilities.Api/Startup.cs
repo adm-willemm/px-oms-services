@@ -189,15 +189,13 @@ namespace OMS.WMS.Utilities.Api
 
             static bool TryGetLocalFilePath(HttpContext context, out string fullPath, out string contentType)
             {
-                var hasFile = false;
-
-                var client = context.Request?.RouteValues["client"]?.ToString();
-                var restype = context.Request?.RouteValues["restype"]?.ToString();
-                var filename = context.Request?.RouteValues["filename"]?.ToString();
+                string? client = context.Request?.RouteValues["client"]?.ToString() ?? string.Empty;
+                string? restype = context.Request?.RouteValues["restype"]?.ToString() ?? string.Empty;
+                string? filename = context.Request?.RouteValues["filename"]?.ToString() ?? string.Empty;
 
                 fullPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", client, restype, filename);
 
-                if (!new FileExtensionContentTypeProvider().TryGetContentType(fullPath, out string ctype))
+                if (!new FileExtensionContentTypeProvider().TryGetContentType(fullPath, out string? ctype))
                 {
                     ctype = "application/octet-stream";
                 }

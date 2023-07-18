@@ -19,30 +19,31 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
             return value.ChangeTypeTo(conversionType);
         }
 
-        public static object ChangeTypeTo(this object value, Type conversionType)
+        public static object? ChangeTypeTo(this object? value, Type conversionType)
         {
-            if (conversionType == null)
-                throw new ArgumentNullException("conversionType");
+            if (conversionType is null)
+                throw new ArgumentNullException(nameof(conversionType));
 
             if (conversionType.IsGenericType && conversionType.GetGenericTypeDefinition().Equals(typeof(Nullable<>)))
             {
-                if (value == null)
+                if (value.IsNull())
                     return null;
 
-                NullableConverter nullableConverter = new NullableConverter(conversionType);
+                NullableConverter nullableConverter = new(conversionType);
                 conversionType = nullableConverter.UnderlyingType;
             }
             else if (conversionType == typeof(Guid))
             {
-                return new Guid(value.ToString());
+                return new Guid(value?.ToString());
             }
-            else if (conversionType == typeof(long) && value.GetType() == typeof(int))
+            else if (conversionType == typeof(long) && value?.GetType() == typeof(int))
             {
                 throw new InvalidOperationException("Can't convert an Int64 (long) to Int32(int). If you're using SQLite - this is probably due to your PK being an INTEGER, which is 64bit. You'll need to set your key to long.");
             }
 
             return Convert.ChangeType(value, conversionType);
         }
+
 
         /// <summary>
         /// Uses a reflection to get the value of a property from an object. Only use this if it object is an anonymous type.
@@ -51,14 +52,14 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
         /// <param name="obj">The object that contains the property</param>
         /// <param name="propertyName">The name of the property</param>
         /// <returns>Returns the property from the object or T's default if it cannot be found</returns>
-        public static T GetProperty<T>(this object obj, string propertyName)
+        public static T? GetProperty<T>(this object obj, string propertyName)
         {
-            if (obj != null)
+            if (obj.IsNotNull())
             {
                 try
                 {
                     PropertyInfo info = obj.GetType().GetProperty(propertyName);
-                    if (info != null)
+                    if (info.IsNotNull())
                     {
                         var value = info.GetValue(obj, null);
                         if (value is T)
@@ -99,7 +100,7 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
                 if (info != null)
                 {
                     MethodInfo method = info.GetAccessors().First();
-                    Func<T, K> propertyDelegate = (Func<T, K>)Delegate.CreateDelegate(typeof(Func<T, K>), method);
+                    Func<T?, K> propertyDelegate = (Func<T?, K>)Delegate.CreateDelegate(typeof(Func<T?, K>), method);
 
                     var value = propertyDelegate(obj);
                     if (value is K)
@@ -135,12 +136,12 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
             PropertyInfo[] cachedProps = iType.GetProperties();
 
             PropertyInfo currentProp;
-            FieldInfo currentField = null;
+            FieldInfo? currentField = null;
 
             for (int i = 0; i < reader.FieldCount; i++)
             {
                 string pName = reader.GetName(i);
-                currentProp = cachedProps.SingleOrDefault(x => x.Name.Equals(pName, StringComparison.InvariantCultureIgnoreCase));
+                currentProp = cachedProps.SingleOrDefault(x => x.Name.Equals(pName, StringComparison.OrdinalIgnoreCase));
 
                 if (currentProp == null)
                     currentField = cachedFields.SingleOrDefault(x => x.Name.Equals(pName, StringComparison.InvariantCultureIgnoreCase));
@@ -239,15 +240,14 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
             return attributes.ToString();
         }
 
-        public static T CreateDelegate<T>(this MethodInfo method) where T : class
+        public static T? CreateDelegate<T>(this MethodInfo method) where T : class
         {
             return Delegate.CreateDelegate(typeof(T), method) as T;
         }
 
-        public static PropertyInfo GetPropertyInfo<S, T>(this Expression<Func<S, T>> propertySelector)
+        public static PropertyInfo? GetPropertyInfo<S, T>(this Expression<Func<S, T>> propertySelector)
         {
-            var body = propertySelector.Body as MemberExpression;
-            if (body == null)
+            if (propertySelector.Body is not MemberExpression body)
             {
                 throw new MissingMemberException("Member does not exist.");
             }
@@ -268,9 +268,9 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
             return src.GetType().GetProperty(propName)?.GetValue(src, null);
         }
 
-        public static byte[] SerializeEncoding<T>(this T message)
+        public static byte[]? SerializeEncoding<T>(this T message)
         {
-            if (message != null)
+            if (message.IsNotNull())
             {
                 return Encoding.UTF8.GetBytes(JsonSerializer.Serialize(message));
             }

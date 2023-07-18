@@ -25,7 +25,7 @@ public class SecurityHeadersAttributeTests
             ViewName = "TestView"
         };
 
-        var context = new ResultExecutingContext(actionContext, new[] { Mock.Of<IFilterMetadata>() }, result, null);
+        ResultExecutingContext context = new ResultExecutingContext(actionContext, new[] { Mock.Of<IFilterMetadata>() }, result, null);
 
         var headersMock = new Mock<IHeaderDictionary>();
         var responseMock = new Mock<HttpResponse>();

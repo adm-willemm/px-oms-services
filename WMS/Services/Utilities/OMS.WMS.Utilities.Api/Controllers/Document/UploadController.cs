@@ -28,7 +28,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
         [HttpPost]
         public IActionResult Upload([FromForm] DocumentUploadDto document)
         {
-            if (document.File.Length > 0)
+            if (document?.File?.Length > 0)
             {
                 // Generate a unique reference token
                 var referenceToken = Guid.NewGuid();

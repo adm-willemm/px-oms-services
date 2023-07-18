@@ -1,5 +1,5 @@
-﻿using BuildingBlocks.Infrastructure.AttributesManager;
-using Mapster;
+﻿using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.AttributesManager;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.DTO.Request;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;

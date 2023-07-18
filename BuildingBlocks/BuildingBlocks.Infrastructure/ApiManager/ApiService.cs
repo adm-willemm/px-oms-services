@@ -88,7 +88,7 @@ public class ApiService : IApiService
     }
 
 
-    private void ConfigureClient(HttpClient httpClient, string BaseUrl, IDictionary<string, string>? Headers = default)
+    private static void ConfigureClient(HttpClient httpClient, string BaseUrl, IDictionary<string, string>? Headers = default)
     {
         if (Headers?.Count > 0)
         {
@@ -103,7 +103,7 @@ public class ApiService : IApiService
 
     private static async Task<ByteArrayContent> FormatContent<T>(T content)
     {
-        var json = content.SerializeJson();
+        string? json = content.SerializeJson();
 
         var buffer = Encoding.UTF8.GetBytes(json);
         var byteContent = new ByteArrayContent(buffer);

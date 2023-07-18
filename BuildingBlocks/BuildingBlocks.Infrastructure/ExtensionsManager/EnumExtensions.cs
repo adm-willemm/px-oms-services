@@ -7,9 +7,9 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
 public static class EnumExtensions
 {
-    private static readonly Dictionary<Enum, CategoryAttribute> EnumCategories;
-    private static readonly Dictionary<Type, Dictionary<Enum, long>> EnumValues;
-    private static readonly Dictionary<Type, Dictionary<string, List<Enum>>> DescriptionToEnumMap;
+    private static readonly Dictionary<Enum, CategoryAttribute>? EnumCategories;
+    private static readonly Dictionary<Type, Dictionary<Enum, long>>? EnumValues;
+    private static readonly Dictionary<Type, Dictionary<string, List<Enum>>>? DescriptionToEnumMap;
 
 
 

@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Newtonsoft.Json;
+using System.Diagnostics.CodeAnalysis;
 
 namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
@@ -56,12 +57,12 @@ public static class GenericTypeExtensions
         return configuration.GetSection(typeof(T).Name).BindConfigSection<T>();
     }
 
-    public static bool IsNull<T>(this T target)
+    public static bool IsNull<T>([NotNullWhen(false)] this T target)
     {
         return target == null;
     }
 
-    public static bool IsNotNull<T>(this T target)
+    public static bool IsNotNull<T>([NotNullWhen(true)] this T target)
     {
         return target != null;
     }

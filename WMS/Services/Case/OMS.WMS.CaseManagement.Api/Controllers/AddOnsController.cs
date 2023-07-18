@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Models.Response;
+using Microsoft.AspNetCore.Mvc;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {

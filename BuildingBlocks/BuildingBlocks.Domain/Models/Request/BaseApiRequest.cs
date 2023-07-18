@@ -2,7 +2,7 @@
 
 public class BaseApiRequest<T>
 {
-    public T Data { get; set; }
+    public T? Data { get; set; }
 
     public static BaseApiRequest<T> Create(T data)
     {

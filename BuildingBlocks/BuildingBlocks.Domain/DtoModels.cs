@@ -41,10 +41,10 @@ public class AddressTypeDto : BaseDtoReferenceType<AddressTypeDto, Entities.Addr
 
 public class DocumentUploadDto
 {
-    public string Name { get; set; }
+    public string? Name { get; set; }
 
     [Required(ErrorMessage = "Please provide a document.")]
-    public IFormFile File { get; set; }
+    public IFormFile? File { get; set; }
 }
 
 public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>

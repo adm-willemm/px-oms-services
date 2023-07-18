@@ -14,7 +14,7 @@ public class OMSResponse
 
     public override string ToString() => JsonSerializer.Serialize(this);
 
-    public static OMSResponse SuccessResponse(object data)
+    public static OMSResponse SuccessResponse(object? data)
     {
         return new OMSResponse
         {
@@ -42,7 +42,7 @@ public class OMSResponse
         };
     }
 
-    public static OMSResponse CustomResponse(bool isSuccess, object? data = default, string? message = "")
+    public static OMSResponse CustomResponse(bool isSuccess, object? data = null, string? message = "")
     {
         if (isSuccess)
         {

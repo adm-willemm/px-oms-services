@@ -37,7 +37,7 @@ public static class DictionaryExtensions
     /// <returns>The value associated with the key, or the default value if the key is not found.</returns>
     public static T GetOrDefault<T>(this IDictionary<string, T> instance, string key, T defaultValue)
     {
-        if (instance.TryGetValue(key, out T value))
+        if (instance.TryGetValue(key, out T? value))
         {
             return value;
         }
@@ -52,9 +52,9 @@ public static class DictionaryExtensions
     /// <param name="instance">The dictionary instance.</param>
     /// <param name="key">The key.</param>
     /// <returns>The value associated with the key, or the default value for the value type if the key is not found.</returns>
-    public static V GetOrDefault<K, V>(this IDictionary<K, V> instance, K key)
+    public static V? GetOrDefault<K, V>(this IDictionary<K, V> instance, K key)
     {
-        if (instance.TryGetValue(key, out V value))
+        if (instance.TryGetValue(key, out V? value))
         {
             return value;
         }
@@ -68,9 +68,9 @@ public static class DictionaryExtensions
     /// <param name="key">The key.</param>
     /// <param name="defaultValue">The default value to return if the key is not found.</param>
     /// <returns>The value associated with the key, or the default value if the key is not found.</returns>
-    public static string GetAndRemoveOrDefault(this IDictionary<string, object> instance, string key, string defaultValue)
+    public static string? GetAndRemoveOrDefault(this IDictionary<string, object> instance, string key, string defaultValue)
     {
-        if (instance.TryGetValue(key, out object? value) && value != null)
+        if (instance.TryGetValue(key, out object? value) && value.IsNotNull())
         {
             instance.Remove(key);
             return value.ToString();
@@ -128,7 +128,7 @@ public static class DictionaryExtensions
     /// <returns>True if the dictionary is not null or empty; otherwise, false.</returns>
     public static bool IsNotNullOrEmpty<K, V>(this Dictionary<K, V> dictionary)
     {
-        return dictionary != null && dictionary.Count > 0;
+        return dictionary.IsNotNull() && dictionary.Count > 0;
     }
 
     /// <summary>
@@ -141,11 +141,11 @@ public static class DictionaryExtensions
     /// <param name="second">The second dictionary.</param>
     public static void Merge<TKey, TValue>(this IDictionary<TKey, TValue> first, IDictionary<TKey, TValue> second)
     {
-        if (second == null)
+        if (second.IsNull())
         {
             return;
         }
-        if (first == null)
+        if (first.IsNull())
         {
             first = new Dictionary<TKey, TValue>();
         }

@@ -20,11 +20,11 @@ public sealed class CaseManagementService : ICaseManagementService
         return await _mediator.Send(command);
     }
     
-    public async Task<BaseApiResponse<Guid>> CreateCaseAsync(CreateCaseInputModel model)
+    public async Task<OMSResponse> CreateCaseAsync(CreateCaseInputModel model)
     {
         var command = new CreateCaseCommand(model);
         var data = await _mediator.Send(command);
-        return BaseApiResponse<Guid>.CustomResponse(data.IsNotEmpty(), data);
+        return OMSResponse.CustomResponse(data.IsNotEmpty(), data);
     }
     public async Task<CrmOutputPaginatedData> GetCasesByFilterAsync(GetCaseByFiltersInputModel model)
     {
@@ -35,21 +35,20 @@ public sealed class CaseManagementService : ICaseManagementService
     public async Task<OMSResponse> GetCaseByIdAsync(string caseId)
     {
         var command = new GetCaseByIdCommand(caseId);
-        var crmCase = await _mediator.Send(command);
-        return crmCase;
+       return await _mediator.Send(command);
     }
-    public async Task<BaseApiResponse<bool>> UpdateCaseAsync(UpdateCaseInputModel model)
+    public async Task<OMSResponse> UpdateCaseAsync(UpdateCaseInputModel model)
     {
         var command = new UpdateCaseCommand(model);
-        return BaseApiResponse<bool>.CustomResponse(await _mediator.Send(command));
+        return OMSResponse.CustomResponse(await _mediator.Send(command));
     }
 
-    public Task<BaseApiResponse<bool>> ActionCaseStatusAsync(ActionCaseStatusInputModel model)
+    public Task<OMSResponse> ActionCaseStatusAsync(ActionCaseStatusInputModel model)
     {
         throw new NotImplementedException();
     }
 
-    public Task<BaseApiResponse<bool>> DeleteCaseAsync(DeleteCaseInputModel model)
+    public Task<OMSResponse> DeleteCaseAsync(DeleteCaseInputModel model)
     {
         throw new NotImplementedException();
     }

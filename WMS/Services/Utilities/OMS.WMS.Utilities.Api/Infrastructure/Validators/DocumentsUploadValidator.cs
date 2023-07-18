@@ -18,8 +18,8 @@ namespace OMS.WMS.Utilities.Api.Infrastructure.Validators
         {
             foreach (var file in supportingDocuments)
             {
-                var fileExtension = Path.GetExtension(file.FileName)?.ToLowerInvariant();
-                if (!_validFiles.Contains(fileExtension))
+                string? fileExtension = Path.GetExtension(file.FileName)?.ToLowerInvariant();
+                if (fileExtension.IsNull() || !_validFiles.Contains(fileExtension))
                 {
                     return false;
                 }

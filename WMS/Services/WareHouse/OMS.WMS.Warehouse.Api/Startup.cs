@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BuildingBlocks.Infrastructure;
+using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 
 namespace OMS.WMS.Warehouse.Api
@@ -12,7 +13,7 @@ namespace OMS.WMS.Warehouse.Api
 
         public IConfiguration Configuration { get; set; }
 
-        public void ConfigureServices(IServiceCollection services)
+        public void ConfigureServices(IServiceCollection services, IConfiguration configuration)
         {
             services.AddHttpContextAccessor();
 
@@ -23,11 +24,7 @@ namespace OMS.WMS.Warehouse.Api
             services.AddEndpointsApiExplorer();
             services.AddSwaggerGen();
 
-            services.AddDbContext<OMSWMSDbContext>(
-                                options => options
-                                                .UseSqlServer(
-                                                    Environment.GetEnvironmentVariable(Configuration.GetConnectionString("oms-wms-conn"), EnvironmentVariableTarget.Machine)?.Replace("{0}", AppDomain.CurrentDomain.FriendlyName).Replace("\\\\", "\\"))
-                                                .EnableDetailedErrors());
+            services.RegisterDatabaseService(configuration);
 
             //services.AddScoped<IWorkflowService, WorkflowService>();
         }

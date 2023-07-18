@@ -9,8 +9,8 @@ public class ApiServiceTests
 {
     private string _baseUrl;
     private string _endPoint;
-    private object _jsonContent;
-    private Dictionary<string, string> _headers;
+    private object? _jsonContent;
+    private Dictionary<string, string>? _headers;
 
     private HttpResponseMessage _httpResponse;
 
@@ -31,16 +31,10 @@ public class ApiServiceTests
         _httpClientService = new ApiService(_httpClientFactoryMock.Object);
 
         _httpClientFactoryMock.Setup(_ => _.CreateClient(It.IsAny<string>())).Returns(_httpClientMock);
+        _endPoint = "/api/endpoint";
 
-        OneTimeSetup();
-    }
-
-    void OneTimeSetup()
-    {
-        // Arrange
 
         _baseUrl = "https://example.com";
-        _endPoint = "/api/endpoint";
         _jsonContent = new { Name = "John", Age = 30 };
         _headers = new();
 
@@ -49,8 +43,8 @@ public class ApiServiceTests
             StatusCode = HttpStatusCode.OK,
             Content = new StringContent(_jsonContent.SerializeValueJson()),
         };
-
     }
+
 
     [Fact]
     public async Task CreateRequestAsync_Returns_SuccessfulResponse()
@@ -65,9 +59,9 @@ public class ApiServiceTests
         var result = await _httpClientService.CreateRequestAsync(_baseUrl, _endPoint, _jsonContent, _headers);
 
         // Assert
-        Assert.True(result.Success);
-        Assert.Equal(ApiStatusConstants.OK, result.StatusCode);
-        Assert.Equal(_jsonContent.SerializeJson(), result.Data);
+        Assert.True(result.Status);
+        Assert.Equal(ApiStatusConstants.OK, result.ResponseCode);
+        Assert.Equal(_jsonContent.SerializeJson(), result.ResponseData);
 
         _httpClientFactoryMock.Verify(f => f.CreateClient(It.IsAny<string>()), Times.Once);
     }
@@ -84,9 +78,9 @@ public class ApiServiceTests
         var result = await _httpClientService.UpdateRequestAsync(_baseUrl, _endPoint, _jsonContent, _headers);
 
         // Assert
-        Assert.True(result.Success);
-        Assert.Equal(ApiStatusConstants.OK, result.StatusCode);
-        Assert.Equal(_jsonContent.SerializeJson(), result.Data);
+        Assert.True(result.Status);
+        Assert.Equal(ApiStatusConstants.OK, result.ResponseCode);
+        Assert.Equal(_jsonContent.SerializeJson(), result.ResponseData);
 
         _httpClientFactoryMock.Verify(f => f.CreateClient(It.IsAny<string>()), Times.Once);
     }
@@ -105,8 +99,8 @@ public class ApiServiceTests
         var result = await _httpClientService.DeleteRequestAsync(_baseUrl, _endPoint, _headers);
 
         // Assert
-        Assert.True(result.Success);
-        Assert.Equal(ApiStatusConstants.OK, result.StatusCode);
+        Assert.True(result.Status);
+        Assert.Equal(ApiStatusConstants.OK, result.ResponseCode);
 
         _httpClientFactoryMock.Verify(f => f.CreateClient(It.IsAny<string>()), Times.Once);
     }
@@ -125,9 +119,9 @@ public class ApiServiceTests
         var result = await _httpClientService.GetRequestAsync(_baseUrl, _endPoint, _headers);
 
         // Assert
-        Assert.True(result.Success);
-        Assert.Equal(ApiStatusConstants.OK, result.StatusCode);
-        Assert.Equal(_jsonContent.SerializeJson(), result.Data);
+        Assert.True(result.Status);
+        Assert.Equal(ApiStatusConstants.OK, result.ResponseCode);
+        Assert.Equal(_jsonContent.SerializeJson(), result.ResponseData);
 
         _httpClientFactoryMock.Verify(f => f.CreateClient(It.IsAny<string>()), Times.Once);
     }

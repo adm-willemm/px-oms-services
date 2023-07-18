@@ -2,8 +2,8 @@
 
 public class CustomRequest<T> : BaseApiRequest<T>
 {
-    public string RequestId { get; set; }
-    public string ClientId { get; set; }
+    public string? RequestId { get; set; }
+    public string? ClientId { get; set; }
 
     public static CustomRequest<T> FromBaseRequest(BaseApiRequest<T> baseRequest, string requestId, string clientId)
     {
