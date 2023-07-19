@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 
 namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
@@ -123,7 +124,7 @@ public static class EnumerableExtensions
     /// <param name="enumerable">The IEnumerable to check.</param>
     /// <returns>True if the IEnumerable is not null or empty; otherwise, false.</returns>
     [DebuggerStepThrough]
-    public static bool IsNotNullOrEmpty<T>(this IEnumerable<T> enumerable)
+    public static bool IsNotNullOrEmpty<T>([NotNullWhen(true)] this IEnumerable<T> enumerable)
     {
         return enumerable != null && enumerable.Any();
     }
@@ -135,7 +136,7 @@ public static class EnumerableExtensions
     /// <param name="enumerable">The IEnumerable to check.</param>
     /// <returns>True if the IEnumerable is null or empty; otherwise, false.</returns>
     [DebuggerStepThrough]
-    public static bool IsNullOrEmpty<T>(this IEnumerable<T> enumerable)
+    public static bool IsNullOrEmpty<T>([NotNullWhen(false)] this IEnumerable<T> enumerable)
     {
         return enumerable == null || !enumerable.Any();
     }

@@ -105,7 +105,7 @@ public class ApiService : IApiService
     {
         string? json = content.SerializeJson();
 
-        var buffer = Encoding.UTF8.GetBytes(json);
+        var buffer = Encoding.UTF8.GetBytes(json!);
         var byteContent = new ByteArrayContent(buffer);
 
         byteContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue("application/json");

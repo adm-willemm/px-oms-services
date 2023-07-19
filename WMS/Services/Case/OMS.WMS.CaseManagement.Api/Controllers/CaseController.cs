@@ -32,7 +32,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         {
             var caseDetailsInput = request.Adapt<CreateCaseDetailsInputModel>();
             var data = await _caseManagementService.CreateCaseDetailsAsync(caseDetailsInput);
-            return StatusCode(data.Response.Code, data);
+            return StatusCode(data.Response!.Code, data);
         }
 
 

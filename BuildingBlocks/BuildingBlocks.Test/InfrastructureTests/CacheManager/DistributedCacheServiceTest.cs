@@ -35,11 +35,12 @@ public class DistributedCacheServiceTests
         var newItem = "NewItem";
 
         // Act
-        var result = await _cacheService.GetOrSetAsync(key, () => Task.FromResult(newItem), TimeSpan.FromSeconds(10));
+        string? result = await _cacheService.GetOrSetAsync(key, () => Task.FromResult(newItem)!, TimeSpan.FromSeconds(10));
 
         // Assert
-        Assert.Equal(newItem, result);
+        Assert.Equal(newItem, result!);
     }
+
 
     [Fact]
     public async Task GetInCacheAsync_WithMissingItemInCache_ReturnsDefault()

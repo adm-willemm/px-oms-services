@@ -59,7 +59,7 @@ namespace BuildingBlocks.Infrastructure.AttributesManager
             var validateMethod = validationService?.GetType().GetMethod("Validate");
 
             // Invoke the Validate method dynamically with the param object
-            IEnumerable? validationErrors = (IEnumerable)validateMethod.Invoke(validationService, new object[] { param });
+            IEnumerable? validationErrors = (IEnumerable)validateMethod!.Invoke(validationService, new object[] { param });
 
             // Cast the validationErrors to List<string>
             var errorList = validationErrors.Cast<string>().ToList();

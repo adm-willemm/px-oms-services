@@ -13,7 +13,7 @@ namespace BuildingBlocks.Infrastructure.ValidationManager.Manager
 
         public IValidationService<T> GetValidationService<T>()
         {
-            return (IValidationService<T>)_serviceProvider.GetService(typeof(IValidationService<T>));
+            return (IValidationService<T>)_serviceProvider.GetService(typeof(IValidationService<T>))!;
         }
     }
 

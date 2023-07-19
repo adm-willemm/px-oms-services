@@ -13,15 +13,15 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
 
     public static class ObjectExtensions
     {
-        public static object ChangeTypeTo<T>(this object value)
+        public static T ChangeTypeTo<T>(this object? value)
         {
             Type conversionType = typeof(T);
-            return value.ChangeTypeTo(conversionType);
+            return (T)(value?.ChangeTypeTo(conversionType) ?? default(T)!);
         }
 
         public static object? ChangeTypeTo(this object? value, Type conversionType)
         {
-            if (conversionType is null)
+            if (conversionType.IsNull())
                 throw new ArgumentNullException(nameof(conversionType));
 
             if (conversionType.IsGenericType && conversionType.GetGenericTypeDefinition().Equals(typeof(Nullable<>)))
@@ -34,7 +34,7 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
             }
             else if (conversionType == typeof(Guid))
             {
-                return new Guid(value?.ToString());
+                return new Guid(value?.ToString()!);
             }
             else if (conversionType == typeof(long) && value?.GetType() == typeof(int))
             {
@@ -58,7 +58,7 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
             {
                 try
                 {
-                    PropertyInfo info = obj.GetType().GetProperty(propertyName);
+                    PropertyInfo info = obj.GetType().GetProperty(propertyName)!;
                     if (info.IsNotNull())
                     {
                         var value = info.GetValue(obj, null);
@@ -92,12 +92,12 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
         /// <param name="obj">The object that contains the property</param>
         /// <param name="propertyName">The name of the property</param>
         /// <returns>Returns the property from the object or K's default if it cannot be found</returns>
-        public static K GetProperty<T, K>(this T obj, string propertyName) where T : class, new()
+        public static K GetProperty<T, K>(this T? obj, string propertyName) where T : class, new()
         {
             try
             {
-                PropertyInfo info = obj.GetType().GetProperty(propertyName);
-                if (info != null)
+                PropertyInfo? info = obj?.GetType().GetProperty(propertyName);
+                if (info is not null)
                 {
                     MethodInfo method = info.GetAccessors().First();
                     Func<T?, K> propertyDelegate = (Func<T?, K>)Delegate.CreateDelegate(typeof(Func<T?, K>), method);
@@ -105,119 +105,114 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
                     var value = propertyDelegate(obj);
                     if (value is K)
                     {
-                        return (K)Convert.ChangeType(value, typeof(K));
+                        return (K)Convert.ChangeType(value, typeof(K))!;
                     }
-                    else
-                    {
-                        return default;
-                    }
-                }
-                else
-                {
-                    return default;
                 }
             }
             catch (InvalidCastException)
             {
-                return default;
             }
+
+            return default!;
         }
 
-        public static string ToSafeString(this object value)
+        public static string ToSafeString(this object? value)
         {
-            return (value ?? string.Empty).ToString();
+            return (value ?? string.Empty).ToString() ?? string.Empty;
         }
 
-        public static T Load<T>(this DbDataReader reader, T item)
+
+        public static T Load<T>(this DbDataReader? reader, T item)
         {
-            Type iType = typeof(T);
-
-            FieldInfo[] cachedFields = iType.GetFields();
-            PropertyInfo[] cachedProps = iType.GetProperties();
-
-            PropertyInfo currentProp;
-            FieldInfo? currentField = null;
-
-            for (int i = 0; i < reader.FieldCount; i++)
+            if (reader is not null)
             {
-                string pName = reader.GetName(i);
-                currentProp = cachedProps.SingleOrDefault(x => x.Name.Equals(pName, StringComparison.OrdinalIgnoreCase));
+                Type iType = typeof(T);
 
-                if (currentProp == null)
-                    currentField = cachedFields.SingleOrDefault(x => x.Name.Equals(pName, StringComparison.InvariantCultureIgnoreCase));
-                if (currentProp == null && currentField == null)
-                    continue;
-                var val = reader.GetValue(i);
-                if (currentProp != null && !DBNull.Value.Equals(val))
+                FieldInfo[] cachedFields = iType.GetFields();
+                PropertyInfo[] cachedProps = iType.GetProperties();
+
+                PropertyInfo? currentProp;
+                FieldInfo? currentField = null;
+
+                for (int i = 0; i < reader.FieldCount; i++)
                 {
-                    Type valueType = val.GetType();
-                    if (valueType == typeof(bool))
+                    string pName = reader.GetName(i);
+                    currentProp = cachedProps.SingleOrDefault(x => x.Name.Equals(pName, StringComparison.OrdinalIgnoreCase));
+
+                    if (currentProp == null)
+                        currentField = cachedFields.SingleOrDefault(x => x.Name.Equals(pName, StringComparison.InvariantCultureIgnoreCase));
+                    if (currentProp == null && currentField == null)
+                        continue;
+                    var val = reader.GetValue(i);
+                    if (currentProp != null && !DBNull.Value.Equals(val))
                     {
-                        string value = val.ToString();
-                        currentProp.SetValue(item, value == "1" || value == "True", null);
-                    }
-                    else if (currentProp.PropertyType == typeof(Guid))
-                    {
-                        currentProp.SetValue(item, reader.GetGuid(i), null);
-                    }
-                    else if (IsNullableEnum(currentProp.PropertyType))
-                    {
-                        var nullEnumObjectValue = Enum.ToObject(Nullable.GetUnderlyingType(currentProp.PropertyType), val);
-                        currentProp.SetValue(item, nullEnumObjectValue, null);
-                    }
-                    else if (currentProp.PropertyType.IsEnum)
-                    {
-                        var enumValue = Enum.ToObject(currentProp.PropertyType, val);
-                        currentProp.SetValue(item, enumValue, null);
-                    }
-                    else
-                    {
-                        //var val = reader.GetValue(i);
-                        // var valType = val.GetType();
-                        if (currentProp.PropertyType.IsAssignableFrom(valueType))
+                        Type valueType = val.GetType();
+                        if (valueType == typeof(bool))
                         {
-                            currentProp.SetValue(item, val, null);
+                            string value = val.ToString()!;
+                            currentProp.SetValue(item, value == "1" || value == "True", null);
+                        }
+                        else if (currentProp.PropertyType == typeof(Guid))
+                        {
+                            currentProp.SetValue(item, reader.GetGuid(i), null);
+                        }
+                        else if (IsNullableEnum(currentProp.PropertyType))
+                        {
+                            object nullEnumObjectValue = Enum.ToObject(Nullable.GetUnderlyingType(currentProp.PropertyType)!, val);
+                            currentProp.SetValue(item, nullEnumObjectValue, null);
+                        }
+                        else if (currentProp.PropertyType.IsEnum)
+                        {
+                            var enumValue = Enum.ToObject(currentProp.PropertyType, val);
+                            currentProp.SetValue(item, enumValue, null);
                         }
                         else
                         {
-                            currentProp.SetValue(item, val.ChangeTypeTo(currentProp.PropertyType), null);
+                            if (currentProp.PropertyType.IsAssignableFrom(valueType))
+                            {
+                                currentProp.SetValue(item, val, null);
+                            }
+                            else
+                            {
+                                currentProp.SetValue(item, val.ChangeTypeTo(currentProp.PropertyType), null);
+                            }
                         }
                     }
-                }
-                else if (currentField != null && !DBNull.Value.Equals(val))
-                {
-                    Type valueType = val.GetType();
-                    if (valueType == typeof(bool))
+                    else if (currentField != null && !DBNull.Value.Equals(val))
                     {
-                        string value = val.ToString();
-                        currentField.SetValue(item, value == "1" || value == "True");
-                    }
-                    else if (currentField.FieldType == typeof(Guid))
-                    {
-                        currentField.SetValue(item, reader.GetGuid(i));
-                    }
-                    else if (IsNullableEnum(currentField.FieldType))
-                    {
-                        var nullEnumObjectValue = Enum.ToObject(Nullable.GetUnderlyingType(currentField.FieldType), val);
-                        currentField.SetValue(item, nullEnumObjectValue);
-                    }
-                    else
-                    {
-                        // var val = reader.GetValue(i);
-                        // var valType = val.GetType();
-                        if (currentField.FieldType.IsAssignableFrom(valueType))
+                        Type valueType = val.GetType();
+                        if (valueType == typeof(bool))
                         {
-                            currentField.SetValue(item, val);
+                            string? value = val?.ToString();
+                            currentField?.SetValue(item, value == "1" || value == "True");
+                        }
+
+                        else if (currentField.FieldType == typeof(Guid))
+                        {
+                            currentField.SetValue(item, reader.GetGuid(i));
+                        }
+                        else if (IsNullableEnum(currentField.FieldType))
+                        {
+                            var nullEnumObjectValue = Enum.ToObject(Nullable.GetUnderlyingType(currentField.FieldType)!, val);
+                            currentField?.SetValue(item, nullEnumObjectValue);
                         }
                         else
                         {
-                            currentField.SetValue(item, val.ChangeTypeTo(currentField.FieldType));
+                            if (currentField.FieldType.IsAssignableFrom(valueType))
+                            {
+                                currentField.SetValue(item, val);
+                            }
+                            else
+                            {
+                                currentField.SetValue(item, val.ChangeTypeTo(currentField.FieldType));
+                            }
                         }
                     }
                 }
             }
             return item;
         }
+
 
         internal static bool IsNullableEnum(Type type)
         {
@@ -263,9 +258,9 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
             return obj.GetType().GetProperty(propertyName) != null;
         }
 
-        public static object GetPropValue(this object src, string propName)
+        public static object? GetPropValue(this object? src, string propName)
         {
-            return src.GetType().GetProperty(propName)?.GetValue(src, null);
+            return src?.GetType().GetProperty(propName)?.GetValue(src, null);
         }
 
         public static byte[]? SerializeEncoding<T>(this T message)

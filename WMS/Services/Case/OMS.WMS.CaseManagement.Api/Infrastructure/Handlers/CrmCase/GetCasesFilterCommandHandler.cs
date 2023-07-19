@@ -48,7 +48,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
                     multi.Read<CRMCaseStatusChangeModel>().ToList()
                 );
 
-        HashSet<Guid> caseIds = crmCases.Where(c => c.Id.HasValue).Select(c => c.Id.Value).ToHashSet();
+        HashSet<Guid> caseIds = crmCases.Where(c => c.Id.HasValue).Select(c => c.Id!.Value).ToHashSet();
 
         CrmOutputPaginatedData pagedData = new()
         {
@@ -61,7 +61,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
             {
                 var newCases = crmCases.Where(a => a.Id == Id).ToList();
 
-                var singleCase = newCases.GetOne();
+                var singleCase = newCases.GetOne()!;
 
                 pagedData.CrmCaseData.Add(
 

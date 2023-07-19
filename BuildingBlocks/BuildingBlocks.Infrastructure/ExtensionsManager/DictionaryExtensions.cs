@@ -1,4 +1,6 @@
-﻿namespace BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using System.Diagnostics.CodeAnalysis;
+
+namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
 public static class DictionaryExtensions
 {
@@ -21,7 +23,7 @@ public static class DictionaryExtensions
         {
             if (instance.TryGetValue(key, out object? temp))
             {
-                value = temp.ToString().ToEnum<TEnum>(default);
+                value = temp.ToString()!.ToEnum<TEnum>(default);
             }
         }
         return value;
@@ -126,7 +128,7 @@ public static class DictionaryExtensions
     /// <typeparam name="V">The type of the value.</typeparam>
     /// <param name="dictionary">The dictionary instance.</param>
     /// <returns>True if the dictionary is not null or empty; otherwise, false.</returns>
-    public static bool IsNotNullOrEmpty<K, V>(this Dictionary<K, V> dictionary)
+    public static bool IsNotNullOrEmpty<K, V>([NotNullWhen(true)] this Dictionary<K, V>? dictionary)
     {
         return dictionary.IsNotNull() && dictionary.Count > 0;
     }
@@ -157,18 +159,6 @@ public static class DictionaryExtensions
                 first.Add(item.Key, item.Value);
             }
         }
-    }
-
-    /// <summary>
-    /// Creates a new dictionary with the same key-value pairs as the original dictionary.
-    /// </summary>
-    /// <typeparam name="TKey">The type of the key.</typeparam>
-    /// <typeparam name="TValue">The type of the value.</typeparam>
-    /// <param name="dictionary">The dictionary to clone.</param>
-    /// <returns>A new dictionary with the same key-value pairs as the original dictionary.</returns>
-    public static IDictionary<TKey, TValue> Clone<TKey, TValue>(this IDictionary<TKey, TValue> dictionary)
-    {
-        return dictionary == null ? new Dictionary<TKey, TValue>() : new Dictionary<TKey, TValue>(dictionary);
     }
 
     /// <summary>
@@ -232,9 +222,9 @@ public static class DictionaryExtensions
                 if (!key.ToLower().Contains("visit") && !key.ToLower().Contains("physician"))
                 {
                     var value = fromObject.GetOrDefault(key);
-                    if (value != null && value.GetType().IsArray)
+                    if (value is Array)
                     {
-                        toObject[key] = new string[0];
+                        toObject[key] = Array.Empty<string>();
                     }
                     else
                     {
@@ -246,10 +236,11 @@ public static class DictionaryExtensions
 
             if (toObject.Any(toProperty => key == toProperty.Key))
             {
-                toObject[key] = fromObject.GetOrDefault(key);
+                toObject[key] = fromObject.GetOrDefault(key)!;
             }
         }
     }
+
 }
 
 

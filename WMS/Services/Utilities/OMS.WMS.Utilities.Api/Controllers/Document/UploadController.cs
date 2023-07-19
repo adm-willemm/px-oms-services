@@ -54,7 +54,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
         [ServiceFilter(typeof(ValidationFilterAttribute))]
         public async Task<IActionResult> UploadFiles([FromForm] DocumentsUploadDto documents)
         {
-            var savedFileUrls = await FileHelper.SaveFiles(Guid.NewGuid(), documents.Files, _tempFolderPath);
+            var savedFileUrls = await FileHelper.SaveFiles(Guid.NewGuid(), documents.Files!, _tempFolderPath);
 
             // Create a zip archive of the saved files
             byte[] zipArchiveBytes = await FileHelper.CreateZipArchive(savedFileUrls);

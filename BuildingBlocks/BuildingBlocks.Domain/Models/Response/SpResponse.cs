@@ -2,7 +2,7 @@
 
 namespace BuildingBlocks.Domain.Models.Response;
 
-public record SpResponse 
+public class SpResponse 
 { 
     public bool Success { get; set; }
     public int Code { get; set; } = ApiStatusConstants.BadRequest;

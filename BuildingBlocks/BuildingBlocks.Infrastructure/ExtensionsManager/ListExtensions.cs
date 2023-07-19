@@ -20,15 +20,21 @@ public static class ListExtensions
     /// <typeparam name="T">The type of the elements in the array.</typeparam>
     /// <param name="array">The array to copy.</param>
     /// <returns>A new array of type T containing the same elements as the input array.</returns>
-    public static T[] CopyAs<T>(this Array array)
+    public static T[] CopyAs<T>(this Array? array)
     {
-        T[] copy = new T[array.Length];
-        for (int i = 0; i < array.Length; i++)
+        if (array.IsNotNull())
         {
-            copy[i] = (T)array.GetValue(i);
+            T[] copy = new T[array.Length];
+            for (int i = 0; i < array.Length; i++)
+            {
+                copy[i] = (T)array.GetValue(i)!;
+            }
+            return copy;
         }
-        return copy;
+
+        return Array.Empty<T>();
     }
+
 
     /// <summary>
     /// Divides a list into chunks of a specified size.

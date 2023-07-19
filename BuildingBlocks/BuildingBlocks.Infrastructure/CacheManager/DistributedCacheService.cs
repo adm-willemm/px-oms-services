@@ -43,11 +43,14 @@ public class DistributedCacheService : IDistributedCacheService
 
     public async Task SetInCacheAsync<T>(string key, T item, TimeSpan cacheDuration)
     {
-        var serializedItem = item.SerializeJson();
-        await _distributedCache.SetStringAsync(key, serializedItem, new DistributedCacheEntryOptions
+        string? serializedItem = item.SerializeJson();
+        if (serializedItem.IsNotNull())
         {
-            AbsoluteExpirationRelativeToNow = cacheDuration
-        });
+            await _distributedCache.SetStringAsync(key, serializedItem, new DistributedCacheEntryOptions
+            {
+                AbsoluteExpirationRelativeToNow = cacheDuration
+            });
+        }
     }
 
     public async Task<T?> GetInCacheAsync<T>(string key, Func<Task<T>> getItemCallback, TimeSpan cacheDuration)

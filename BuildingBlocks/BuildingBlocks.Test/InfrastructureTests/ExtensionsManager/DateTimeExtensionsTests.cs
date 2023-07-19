@@ -5,11 +5,8 @@ using Xunit;
 
 public class DateTimeExtensionsTests
 {
-    private DateTime _mockDateTime;
-
     public DateTimeExtensionsTests()
     {
-        _mockDateTime = new DateTime();
     }
 
     [Fact]

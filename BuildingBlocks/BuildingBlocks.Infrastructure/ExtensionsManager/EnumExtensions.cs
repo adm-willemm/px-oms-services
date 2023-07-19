@@ -11,9 +11,6 @@ public static class EnumExtensions
     private static readonly Dictionary<Type, Dictionary<Enum, long>>? EnumValues;
     private static readonly Dictionary<Type, Dictionary<string, List<Enum>>>? DescriptionToEnumMap;
 
-
-
-
     [DebuggerStepThrough]
     public static List<TEnum> GetValues<TEnum>() where TEnum : IComparable, IFormattable, IConvertible
     {
@@ -21,13 +18,16 @@ public static class EnumExtensions
     }
 
     [DebuggerStepThrough]
-    public static Dictionary<Enum, long> GetEnumValueMap<TEnum>() where TEnum : IComparable, IFormattable, IConvertible
+    public static Dictionary<Enum, long>? GetEnumValueMap<TEnum>() where TEnum : IComparable, IFormattable, IConvertible
     {
-        return EnumValues[typeof(TEnum)];
+        return EnumValues.IsNotNullOrEmpty() ? EnumValues[typeof(TEnum)] : default;
     }
 
 
-    public static Enum GetEnumForDescription(Type enumType, string description) => DescriptionToEnumMap[enumType][description].Single();
+    public static Enum? GetEnumForDescription(Type enumType, string description)
+    {
+        return DescriptionToEnumMap.IsNotNullOrEmpty() ? DescriptionToEnumMap[enumType][description].Single() : default;
+    }
 
     [DebuggerStepThrough]
     public static IEnumerable<int> GetIntValues<TEnum>() where TEnum : IComparable, IFormattable, IConvertible
@@ -36,9 +36,9 @@ public static class EnumExtensions
     }
 
     [DebuggerStepThrough]
-    public static string ToName<TEnum>(this int target, TEnum defaultValue) where TEnum : IComparable, IFormattable, IConvertible
+    public static string ToName<TEnum>(this int target, TEnum defaultValue) where TEnum : struct, Enum
     {
-        return target.ToEnum(defaultValue).ToString();
+        return target.ToEnum(defaultValue).ToString() ?? string.Empty;
     }
 
     [DebuggerStepThrough]
@@ -54,9 +54,9 @@ public static class EnumExtensions
     }
 
     [DebuggerStepThrough]
-    public static TEnum ToEnum<TEnum>(this object target, TEnum defaultValue) where TEnum : IComparable, IFormattable, IConvertible
+    public static TEnum ToEnum<TEnum>(this object? target, TEnum defaultValue) where TEnum : struct, Enum
     {
-        return target.ToString().ToEnum(defaultValue);
+        return target?.ToString()!.ToEnum(defaultValue) ?? defaultValue;
     }
 
     [DebuggerStepThrough]
@@ -70,7 +70,7 @@ public static class EnumExtensions
             {
                 convertedValue = (TEnum)Enum.Parse(typeof(TEnum), target.Trim(), true);
             }
-            catch (ArgumentException e)
+            catch (ArgumentException)
             {
                 //Logger.Warning(e.Message);
             }
@@ -86,48 +86,52 @@ public static class EnumExtensions
 
 
     [DebuggerStepThrough]
-    public static string GetDescription<TEnum>(this TEnum value) where TEnum : IComparable, IFormattable, IConvertible
+    public static string GetDescription<TEnum>(this TEnum? value) where TEnum : struct, Enum
     {
         if (value is Enum)
         {
-            return (value as Enum).GetDescription();
+            return value.GetDescription();
         }
         else
         {
-            return value.ToString();
+            return value?.ToString() ?? string.Empty;
         }
     }
 
-    public static string GetCategory(this Enum value)
+
+    public static string GetCategory(this Enum? value)
     {
-        CategoryAttribute categoryAttribute;
-        if (EnumCategories.TryGetValue(value, out categoryAttribute))
+        if (EnumCategories.IsNotNullOrEmpty())  
         {
-            return categoryAttribute.Category;
+            return value is not null && EnumCategories.TryGetValue(value, out CategoryAttribute? categoryAttribute)
+                ? categoryAttribute.Category
+                : value?.ToString() ?? string.Empty;
         }
-
-        return value.ToString();
+        return string.Empty;    
     }
+
 
     [DebuggerStepThrough]
-    public static string GetShortDescription<TEnum>(this TEnum value) where TEnum : IComparable, IFormattable, IConvertible
+    public static string GetShortDescription<TEnum>(this TEnum? value) where TEnum : struct, Enum
     {
-        if (value is Enum)
+        if (value.IsNotNull() && value is Enum)
         {
-            return (value as Enum).GetShortDescription();
+            return value.GetShortDescription();
         }
-        else
-        {
-            return value.ToString();
-        }
+        return value?.ToString() ?? string.Empty;
     }
 
 
 
-    private static TAttribute GetAttribute<TAttribute>(this Enum value) where TAttribute : Attribute
+
+    private static TAttribute? GetAttribute<TAttribute>(this Enum? value) where TAttribute : Attribute
     {
-        FieldInfo fieldInfo = value.GetType().GetField(value.ToString());
-        return fieldInfo.GetCustomAttribute<TAttribute>();
+        if (value.IsNotNull())
+        {
+            FieldInfo? fieldInfo = value.GetType().GetField(value.ToString());
+            return fieldInfo?.GetCustomAttribute<TAttribute>();
+        }
+        return null;
     }
 
     [DebuggerStepThrough]
@@ -214,20 +218,21 @@ public static class EnumExtensions
         return Expression.Lambda<Func<TFrom, TTo>>(convert, parameter).Compile();
     }
 
-    public static string GetEnumDescription(this Enum value)
+    public static string GetEnumDescription(this Enum? value)
     {
-        FieldInfo fi = value.GetType().GetField(value.ToString());
+        if (value.IsNotNull())
+        {
+            FieldInfo? fi = value.GetType().GetField(value.ToString());
 
-        DescriptionAttribute[] attributes =
-            (DescriptionAttribute[])fi.GetCustomAttributes(
-            typeof(DescriptionAttribute),
-            false);
+            DescriptionAttribute[]? attributes =
+                fi?.GetCustomAttributes(typeof(DescriptionAttribute), false) as DescriptionAttribute[];
 
-        if (attributes != null &&
-            attributes.Length > 0)
-            return attributes[0].Description;
-        else
-            return value.ToString();
+            if (attributes != null && attributes.Length > 0)
+                return attributes[0].Description;
+        }
+
+        return value?.ToString() ?? string.Empty;
     }
+
 }
 
