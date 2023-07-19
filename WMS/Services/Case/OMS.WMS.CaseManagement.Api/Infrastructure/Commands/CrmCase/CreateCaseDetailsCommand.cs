@@ -2,12 +2,12 @@
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 
-public class CreateCaseDetailsCommand : IRequest<CaseDetailsCreationOutputModel>
+public class CreateCaseDetailsCommand : IRequest<OMSResponse>
 {
-    public CreateCaseDetailsInputModel CreateCaseInputModel { get; }
+    public CreateCaseDetailsInputModel CreateCaseDetailsInputModel { get; }
 
     public CreateCaseDetailsCommand(CreateCaseDetailsInputModel model)
     {
-        CreateCaseInputModel = model;
+        CreateCaseDetailsInputModel = model;
     }
 }

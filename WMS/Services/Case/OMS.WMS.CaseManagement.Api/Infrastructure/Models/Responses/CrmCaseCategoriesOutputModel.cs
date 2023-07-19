@@ -1,6 +1,6 @@
 ﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses
 {
-    public record CrmCaseCategoriesOutputModel 
+    public record CrmCaseCategoriesOutputModel
     {
         public int Id { get; set; }
         public string? Code { get; set; }

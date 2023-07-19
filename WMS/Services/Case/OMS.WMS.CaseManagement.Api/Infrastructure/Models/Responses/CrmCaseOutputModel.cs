@@ -1,13 +1,13 @@
 ﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses
 {
-    public record CrmOutputPaginatedData 
+    public record CrmOutputPaginatedData
     {
         public int TotalCases { get; set; } = 0;
         public int CurrentPage { get; set; } = 1;
         public int TotalPages { get; set; } = 1;
         public int PageSize { get; set; } = 0;
         public int TotalCount { get; set; } = 0;
-        public List<CrmCaseOutputModel>? CrmCaseData { get; set; }    
+        public List<CrmCaseOutputModel>? CrmCaseData { get; set; }
     }
 
     public record CrmCaseOutputModel
@@ -37,6 +37,9 @@
         public Guid? CreatedBy { get; set; }
         public DateTimeOffset? Modified { get; set; }
         public Guid? ModifiedBy { get; set; }
+
+        // CRM CASE RETAILER SELECTION
+        public RetaiilerDetails? RetaiilerDetails { get; set; }
 
         // CRM CASE CATEGORY
         public CRMCaseCategoryModel? CRMCaseCategory { get; set; }
@@ -90,7 +93,7 @@
 
     public class CRMCaseDocumentModel
     {
-        public Guid CaseId { get; set; } 
+        public Guid CaseId { get; set; }
         public Guid DocumentId { get; set; }
         public int CRMCaseDocumentStatusId { get; set; }
         public Guid? ReferenceNo { get; set; }
@@ -123,6 +126,12 @@
         public Guid AssignedToUserId { get; set; }
         public string? Comment { get; set; }
         public int CaseStatusChangeSortId { get; set; }
+    }
+
+    public class RetaiilerDetails
+    {
+        public string? RetailerName { get;}
+        public string? RetailerLocation { get;} 
     }
 
 }

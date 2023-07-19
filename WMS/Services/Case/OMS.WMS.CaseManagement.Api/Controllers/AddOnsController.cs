@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
@@ -40,7 +39,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
 
         [HttpGet("GetAllCaseStatuses")]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCaseStatuses() 
+        public async Task<IActionResult> GetAllCaseStatuses()
         {
             var data = await _crmAddOnsService.GetAllCaseStatusesAsync();
             return await ResponseHandler.Success(data);

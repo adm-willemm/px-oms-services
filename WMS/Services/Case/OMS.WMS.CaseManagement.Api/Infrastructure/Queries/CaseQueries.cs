@@ -19,14 +19,15 @@ public static class CaseQueries
     public const string GetAllCrmCaseStatuses = "[crm].[CRMCaseStatus_GetAll]";
 
     #region CrmCase SP
-    public const string CreateCRMCaseDetails = "[crm].[CRMCase_CreateDetails]"; 
+    public const string CreateCRMCaseDetails = "[crm].[CRMCase_CreateDetails]";
+    public const string UpdateCRMCaseDetails = "[crm].[CRMCase_UpdateDetails]";
     public const string GetCrmCaseByFilters = "[crm].[CRMCase_GetByFilters]";
-    public const string GetCrmCaseById = "[crm].[CRMCase_GetById]"; 
+    public const string GetCrmCaseById = "[crm].[CRMCase_GetById]";
     #endregion
 
     #region CrmTeam SP
     public const string GetAllCrmTeam = "[crm].[CRMTeam_GetAll]";
-    public const string GetAllCrmTeamMembersByTeamId = "[crm].[CRMTeamMember_GetByCrmTeamId]"; 
-    public const string GetCrmTeamByRegionId = "[crm].[CRMTeam_GetByRegionId]";  
+    public const string GetAllCrmTeamMembersByTeamId = "[crm].[CRMTeamMember_GetByCrmTeamId]";
+    public const string GetCrmTeamByRegionId = "[crm].[CRMTeam_GetByRegionId]";
     #endregion
 }

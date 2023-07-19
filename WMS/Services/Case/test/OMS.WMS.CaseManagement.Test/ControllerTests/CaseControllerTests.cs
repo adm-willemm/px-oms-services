@@ -85,15 +85,10 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             var request = new CreateCaseDetailsDto { /* Initialize with valid request data */ };
 
             // Mock the behavior of CreateCaseDetailsAsync
-            var expectedResult = new CaseDetailsCreationOutputModel 
+            var expectedResult = new OMSResponse 
             {
-                CaseId = Guid.NewGuid().ToString(),
-                Response = new SpResponse
-                {
-                    Success = true,
-                    Code = 200,
-                    Message = "success"
-                }
+                ResponseCode = 200,
+                ResponseData = Guid.NewGuid().ToString()
             };
 
             _caseManagementServiceMock.Setup(service => service.CreateCaseDetailsAsync(It.IsAny<CreateCaseDetailsInputModel>()))

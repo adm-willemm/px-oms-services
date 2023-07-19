@@ -1,10 +1,9 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
 
-public class CreateCaseDetailsCommandHandler : IRequestHandler<CreateCaseDetailsCommand, CaseDetailsCreationOutputModel> 
+public class CreateCaseDetailsCommandHandler : IRequestHandler<CreateCaseDetailsCommand, OMSResponse>
 {
     private readonly ICreateUpdateQuery _createUpdateQuery;
 
@@ -13,18 +12,12 @@ public class CreateCaseDetailsCommandHandler : IRequestHandler<CreateCaseDetails
         _createUpdateQuery = createUpdateQuery;
     }
 
-    public async Task<CaseDetailsCreationOutputModel> Handle(CreateCaseDetailsCommand  command, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateCaseDetailsCommand command, CancellationToken cancellationToken)
     {
-        var operation = await _createUpdateQuery.CreateAsyncWithResult(CaseQueries.CreateCRMCaseDetails, 
-            command.CreateCaseInputModel );
+        var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueries.CreateCRMCaseDetails,
+            command.CreateCaseDetailsInputModel);
 
-        var model = new CaseDetailsCreationOutputModel
-        {
-            CaseId = operation.Data?.ToString(),
-            Response = operation.Adapt<SpResponse>(),
-        };
-
-        return model;
+        return OMSResponse.CreateResponse(operation);
     }
 }
 

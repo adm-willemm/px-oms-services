@@ -1,8 +1,6 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-
-namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmAddOns;
+﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmAddOns;
 
 // Request object for retrieving all data
-public class GetAllCrmCaseStatusesCommand : IRequest<OMSResponse> 
-{ 
-} 
+public class GetAllCrmCaseStatusesCommand : IRequest<OMSResponse>
+{
+}

@@ -1,7 +1,5 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-using Mapster;
 using System.Data;
 
 namespace OMS.WMS.CaseManagement.Api.Infrastructure.Handlers;
@@ -29,7 +27,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
         }, commandType: CommandType.StoredProcedure);
 
         // Load main result set
-        var (totalCases, 
+        var (totalCases,
             crmCases,
             crmCaseAssignedToTeams,
             crmCaseAssignedToUsers,
@@ -107,7 +105,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
             pagedData.CurrentPage = details.CurrentPage;
 
             pagedData.CrmCaseData.SortByProperty(c => c.Created, descending: command.CaseFilterRequest.SortBy.ToLower() == "recent");
-            
+
             return pagedData;
         }
         return null;

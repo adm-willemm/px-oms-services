@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 using System.Data;

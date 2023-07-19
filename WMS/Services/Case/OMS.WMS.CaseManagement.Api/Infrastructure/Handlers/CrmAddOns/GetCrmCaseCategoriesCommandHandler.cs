@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmAddOns;
 
@@ -12,7 +11,7 @@ public class GetCrmCaseCategoriesCommandHandler : IRequestHandler<GetAllCrmCaseC
     public GetCrmCaseCategoriesCommandHandler(
                         IGetQuery getQuery)
     {
-        _getQuery = getQuery; 
+        _getQuery = getQuery;
     }
 
     public async Task<OMSResponse> Handle(GetAllCrmCaseCategoriesCommand command, CancellationToken cancellationToken)

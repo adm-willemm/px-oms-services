@@ -23,15 +23,15 @@ public sealed class CrmAddOnsService : ICrmAddOnsService
         return await _mediator.Send(command);
     }
 
-    public async Task<OMSResponse> GetAllCaseCategoriesAsync() 
+    public async Task<OMSResponse> GetAllCaseCategoriesAsync()
     {
-        var command = new GetAllCrmCaseCategoriesCommand(); 
+        var command = new GetAllCrmCaseCategoriesCommand();
         return await _mediator.Send(command);
     }
 
     public async Task<OMSResponse> GetAllCaseStatusesAsync()
     {
-        var command = new GetAllCrmCaseStatusesCommand(); 
+        var command = new GetAllCrmCaseStatusesCommand();
         return await _mediator.Send(command);
     }
 }

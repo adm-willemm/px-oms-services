@@ -78,6 +78,8 @@ namespace OMS.WMS.CaseManagement.Api.Infrastructure.Config
             services.AddScoped<ValidationFilterAttribute>();
 
             services.AddValidationService<CreateCaseDetailsDto, CreateCaseDetailsValidator>();
+            services.AddValidationService<UpdateCaseDetailsDto, UpdateCaseDetailsValidator>();
+
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();
 

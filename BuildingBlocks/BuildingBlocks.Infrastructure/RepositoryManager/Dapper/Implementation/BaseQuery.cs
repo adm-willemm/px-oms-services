@@ -55,44 +55,17 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
         commandType: commandType,
         param: obj,
         splitOn: splitter);
-    }
-    public int Create<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
+    } 
+    public int CreateOrUpdate<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
     {
         return _db.Execute(query, obj, dbTransaction, timeout, commandType);
     }
-    public async Task<int> CreateAsync<T>(string query, T? obj, int queryResult, IDbTransaction? dbTransaction = null, int? timeout = null, CommandType? commandType = CommandType.StoredProcedure)
+
+    public async Task<SpResponse> CreateOrUpdateAsyncWithResult<T>(string query, T? obj, IDbTransaction? dbTransaction = null, int? timeout = null, CommandType? commandType = CommandType.StoredProcedure)
     {
         try
         {
-            var param = new DynamicParameters();
-
-            if (obj is not null)
-            {
-                foreach (PropertyInfo p in obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-                {
-                    param.Add("@" + p.Name, p.GetValue(obj));
-                }
-                param.Add("@val", queryResult, null, ParameterDirection.InputOutput);
-            }
-
-            int exec = await _db.ExecuteAsync(query, param, dbTransaction, timeout, commandType);
-
-            queryResult = param.Get<int>("@val");
-            return queryResult;
-        }
-        catch (Exception)
-        {
-
-            throw;
-        }
-
-    }
-
-    public async Task<SpResponse> CreateAsyncWithResult<T>(string query, T? obj, IDbTransaction? dbTransaction = null, int? timeout = null, CommandType? commandType = CommandType.StoredProcedure)
-    {
-        try
-        {
-            var response = new SpResponse();
+            var response = new SpResponse(); 
             var param = new DynamicParameters();
 
             if (obj is not null)
@@ -123,39 +96,7 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
         }
     }
 
-    public async Task<(int, string)> ValidateAsync<T>(string query, T? obj, CommandType? commandType, IDbTransaction? dbTransaction = null, int? timeout = null)
-    {
-        try
-        {
-            int queryResult = 0; string messageResult = "";
-            var param = new DynamicParameters();
-
-            if (obj is not null)
-            {
-                foreach (PropertyInfo p in obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-                {
-                    param.Add("@" + p.Name, p.GetValue(obj));
-                }
-                param.Add("@val", queryResult, null, ParameterDirection.InputOutput);
-                param.Add("@message", messageResult, null, ParameterDirection.InputOutput);
-            }
-
-            commandType ??= CommandType.StoredProcedure;
-            int exec = await _db.ExecuteAsync(query, param, dbTransaction, timeout, commandType);
-
-            queryResult = param.Get<int>("@val");
-            messageResult = param.Get<string>("@message");
-            return (queryResult, messageResult);
-        }
-        catch (Exception)
-        {
-
-            throw;
-        }
-
-    }
-
-    public Task<int> CreateAsync<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
+    public Task<int> CreateOrUpdateAsync<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
     {
         return _db.ExecuteAsync(query, obj, dbTransaction, timeout, commandType);
     }
@@ -164,13 +105,4 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
         return _db.QuerySingle(query, obj, dbTransaction, timeout, commandType);
     }
 
-    public int Update<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
-    {
-        return _db.Execute(query, obj, dbTransaction, timeout, commandType);
-    }
-
-    public Task<int> UpdateAsync<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
-    {
-        return _db.ExecuteAsync(query, obj, dbTransaction, timeout, commandType);
-    }
 }

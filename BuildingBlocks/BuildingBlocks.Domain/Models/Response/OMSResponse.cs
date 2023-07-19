@@ -80,6 +80,33 @@ public class OMSResponse
             ResponseData = data,
         };
     }
+
+    public static OMSResponse CreateResponse(SpResponse spResponse) 
+    {
+
+        int statusCode = spResponse.Success ? ApiStatusConstants.Created : ApiStatusConstants.UnprocessableEntity;
+
+        return new OMSResponse
+        {
+            Status = spResponse.Success,
+            ResponseCode = statusCode,
+            ResponseMessage = spResponse.Message,
+            ResponseData = spResponse.Data,
+        };
+    }
+
+    public static OMSResponse UpdateResponse(SpResponse spResponse) 
+    {
+        int statusCode = spResponse.Success ? ApiStatusConstants.OK : ApiStatusConstants.UnprocessableEntity;
+
+        return new OMSResponse
+        {
+            Status = spResponse.Success,
+            ResponseCode = statusCode,
+            ResponseMessage = spResponse.Message,
+            ResponseData = spResponse.Data,
+        };
+    }
 }
 
 

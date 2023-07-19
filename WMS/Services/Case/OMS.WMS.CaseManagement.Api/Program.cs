@@ -1,4 +1,3 @@
-using BuildingBlocks.Infrastructure.MiddlewareManager;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Config;
 using Serilog;
 
@@ -6,7 +5,7 @@ namespace OMS.WMS.CaseManagement.Api;
 
 public class Program
 {
-    public static void Main(string[] args) 
+    public static void Main(string[] args)
     {
         Log.Logger = new LoggerConfiguration()
             .WriteTo.Console()
@@ -28,8 +27,8 @@ public class Program
                 ContentRootPath = Directory.GetCurrentDirectory(),
             });
 
-     
-            builder.Services.ConfigureSwagger();         
+
+            builder.Services.ConfigureSwagger();
             builder.Services.ConfigureServices(builder.Configuration);
 
             var app = builder.Build();
