@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Retailer.Service.Command.Retailer;
 
-public record UpdateRetailerProfileStatusCommand(UpdateRetailerStatusRequest UpdateRetailerStatusRequest, Guid RetailerId) : IRequest<BaseApiResponse<bool>> { }
+public record UpdateRetailerProfileStatusCommand(UpdateRetailerStatusRequest UpdateRetailerStatusRequest, Guid RetailerId) : IRequest<OMSResponse>;

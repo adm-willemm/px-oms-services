@@ -10,4 +10,5 @@ public interface IRetailerService
     Task<bool> CreateTeller(List<CreateTellerRequest> createTellerRequest, Guid retailerId);
     Task<bool> CreateTerminal(List<CreateTerminalRequest> createTerminalRequest, Guid retailerId);
     Task<bool> UpdateRetailerProfileStatus(int retailerStatusId, Guid retailerId);
+    Task<bool> UpdateRetailerProfile(RetailerProfile retailerProfile);
 }

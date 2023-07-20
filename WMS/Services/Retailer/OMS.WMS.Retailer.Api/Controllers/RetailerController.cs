@@ -47,11 +47,7 @@ public class RetailerController : ControllerBase
             return await ResponseHandler.BadRequest(ModelState);
 
         var response = await _mediator.Send(new CreateRetailerCommand(createRetailerProfileRequest));
-
-        if (!response.Success)
-            return await ResponseHandler.BadRequest(response);
-
-        return await ResponseHandler.Created(response);
+        return Ok(response);
     }
 
     [Produces("application/json")]
@@ -93,9 +89,18 @@ public class RetailerController : ControllerBase
 
         var response = await _mediator.Send(new UpdateRetailerProfileStatusCommand(updateRetailerStatusRequest, retailerId));
 
-        if (!response.Success)
-            return await ResponseHandler.BadRequest(response);
+        return Ok(response);
+    }
 
-        return await ResponseHandler.Created(response);
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateRetailerProfileCommand/{retailerId}")]
+    public async Task<IActionResult> UpdateRetailerProfile(UpdateRetailerProfileRequest updateRetailerProfileRequest, Guid retailerId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new UpdateRetailerProfileCommand(updateRetailerProfileRequest, retailerId));
+
+        return Ok(response);
     }
 }

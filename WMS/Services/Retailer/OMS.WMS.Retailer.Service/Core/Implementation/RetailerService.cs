@@ -1,7 +1,9 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
+using OMS.WMS.Retailer.Data.Requests.Retailers;
 
 namespace OMS.WMS.Retailer.Service.Core.Implementation;
 
@@ -39,8 +41,9 @@ public class RetailerService : IRetailerService
             return false;
 
         result.RetailerStatusId = retailerStatusId;
-        if(!await _repository.UpdateAsync(result))
-            return false;
-        return true;
+        return await _repository.UpdateAsync(result);
     }
+
+    public async Task<bool> UpdateRetailerProfile(RetailerProfile retailerProfile)
+    => await _repository.UpdateAsync(retailerProfile);
 }
