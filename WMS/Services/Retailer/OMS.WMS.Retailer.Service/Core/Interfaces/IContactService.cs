@@ -1,0 +1,12 @@
+﻿using OMS.WMS.Retailer.Data.Requests.Address;
+using OMS.WMS.Retailer.Data.Requests.Contact;
+
+namespace OMS.WMS.Retailer.Service.Core.Interfaces;
+
+public interface IContactService
+{
+    Task<Address> CreateAddress(CreateAddressRequest createAddressRequest);
+    Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId);
+    Task<Person> GetPersonByIdNumber(string idNumber);
+    Task<Address> GetAddressByLinkId(string linkId);
+}

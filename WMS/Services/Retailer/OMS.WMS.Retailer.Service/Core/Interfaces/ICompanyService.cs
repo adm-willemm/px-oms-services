@@ -9,4 +9,8 @@ public interface ICompanyService
     Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest);
     Task<IEnumerable<Company>> GetAllCompanies();
     Task<bool> DisableCompany(Company company);
+    Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId);
+    Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId);
+    Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId);
+    Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId);
 }

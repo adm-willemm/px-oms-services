@@ -1,0 +1,29 @@
+﻿using OMS.WMS.Retailer.Data;
+using Mapster;
+using OMS.WMS.Retailer.Data.Requests.Address;
+using OMS.WMS.Retailer.Data.Requests.Contact;
+
+namespace OMS.WMS.Retailer.Service.Core.Implementation;
+
+public class ContactService : IContactService
+{
+    private readonly IRepositoryService<Address> _addressRepository;
+    private readonly IRepositoryService<Person> _personRepository;
+    public ContactService(IRepositoryService<Address> addressRepository, IRepositoryService<Person> personRepository)
+    {
+        _addressRepository = addressRepository;
+        _personRepository = personRepository;
+    }
+
+    public async Task<Address> CreateAddress(CreateAddressRequest createAddressRequest)
+    => await _addressRepository.InsertAsync(createAddressRequest.ToAddressDto().Adapt<Address>());
+
+    public async Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId)
+    => await _personRepository.InsertAsync(createPersonRequest.ToPersonDto(companyId).Adapt<Person>());
+
+    public async Task<Address> GetAddressByLinkId(string linkId)
+    => await _addressRepository.GetAsync(x => x.LinkId == linkId);
+
+    public async Task<Person> GetPersonByIdNumber(string idNumber)
+    => await _personRepository.GetAsync(x => x.IDNumber == idNumber);
+}

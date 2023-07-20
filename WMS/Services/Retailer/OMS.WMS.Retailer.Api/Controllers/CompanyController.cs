@@ -1,10 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Companies;
-using OMS.WMS.Retailer.Data.Requests.Retailers;
 using OMS.WMS.Retailer.Service.Command.Company;
-using OMS.WMS.Retailer.Service.Command.Retailer;
 using OMS.WMS.Retailer.Service.Query.Company;
 
 namespace OMS.WMS.Retailer.Api.Controllers;
@@ -80,5 +77,29 @@ public class CompanyController : ControllerBase
             return await ResponseHandler.BadRequest(response);
 
         return await ResponseHandler.Created(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCompanyAddress/{companyId}")]
+    public async Task<IActionResult> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new CreateCompanyAddressCommand(createCompanyAddressRequest, companyId));
+
+        return Ok(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCompanyContactPerson/{companyId}")]
+    public async Task<IActionResult> CreateCompanyContactPerson(CreateCompanyContactPersonRequest createCompanyContactPersonRequest, Guid companyId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new CreateCompanyContactPersonCommand(createCompanyContactPersonRequest, companyId));
+
+        return Ok(response);
     }
 }
