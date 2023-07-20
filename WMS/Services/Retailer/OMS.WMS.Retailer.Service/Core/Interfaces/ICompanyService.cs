@@ -7,8 +7,9 @@ public interface ICompanyService
     Task<Company> GetCompanyById(Guid id);
     Task<Company> GetCompanyByRegistrationId(string regId);
     Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest);
+    Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest);
     Task<IEnumerable<Company>> GetAllCompanies();
-    Task<bool> DisableCompany(Company company);
+    Task<bool> UpdateCompany(Company company);
     Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId);
     Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId);
     Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId);

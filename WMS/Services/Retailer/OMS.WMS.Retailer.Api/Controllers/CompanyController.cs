@@ -65,6 +65,18 @@ public class CompanyController : ControllerBase
     }
 
     [Produces("application/json")]
+    [HttpPost, Route("CreateCompanyBranch")]
+    public async Task<IActionResult> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new CreateCompanyBranchCommand(createCompanyBranchRequest));
+
+        return Ok(response);
+    }
+
+    [Produces("application/json")]
     [HttpPatch, Route("DisableCompany/{companyId}")]
     public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest, Guid companyId)
     {
@@ -99,6 +111,30 @@ public class CompanyController : ControllerBase
             return await ResponseHandler.BadRequest(ModelState);
 
         var response = await _mediator.Send(new CreateCompanyContactPersonCommand(createCompanyContactPersonRequest, companyId));
+
+        return Ok(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCompany/{companyId}")]
+    public async Task<IActionResult> UpdateCompany(UpdateCompanyRequest updateCompanyRequest, Guid companyId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new UpdateCompanyCommand(updateCompanyRequest, companyId));
+
+        return Ok(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCompanyBranch/{companyId}")]
+    public async Task<IActionResult> UpdateCompanyBranch(UpdateCompanyBranchRequest updateCompanyBranchRequest, Guid companyId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new UpdateCompanyBranchCommand(updateCompanyBranchRequest, companyId));
 
         return Ok(response);
     }

@@ -18,7 +18,7 @@ public class DisableCompanyHandler : IRequestHandler<DisableCompanyCommand, Base
             return BaseApiResponse<bool>.CustomExistsResponse();
 
         result.IsActive = request.DisableCompanyRequest.IsActive;
-        if (!await _companyService.DisableCompany(result))
+        if (!await _companyService.UpdateCompany(result))
             return BaseApiResponse<bool>.ErrorResponse(CompanyServiceCustomMessages.CompanyStatusNotUpdated);
         return BaseApiResponse<bool>.SuccessResponse(true);
     }

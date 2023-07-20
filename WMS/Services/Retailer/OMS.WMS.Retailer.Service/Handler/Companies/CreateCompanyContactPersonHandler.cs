@@ -1,4 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.Retailer.Service.Command.Company;
 
 namespace OMS.WMS.Retailer.Service.Handler.Company;
@@ -23,6 +25,6 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
 
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response);
+        return OMSResponse.SuccessResponse(response.Adapt<CompanyContactPersonDto>());
     }
 }

@@ -9,9 +9,7 @@ public class CreateCompanyRequestValidator : AbstractValidator<CreateCompanyRequ
     {
         RuleFor(x => x.CKRegNo).NotEmpty();
         RuleFor(x => x.BBBEEAffidavit).NotEmpty();
-        RuleFor(x => x.RefCompanyId).NotEmpty();
         RuleFor(x => x.Code).NotEmpty();
-        RuleFor(x => x.HeadOfficeCompId).NotEmpty();
         RuleFor(x => x.SequenceNumber).NotEmpty();
         RuleFor(x => x.TaxName).NotEmpty();
         RuleFor(x => x.BusinessCategory).NotEmpty();
