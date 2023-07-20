@@ -28,6 +28,7 @@ public static class CaseQueries
     #region CrmTeam SP
     public const string GetAllCrmTeam = "[crm].[CRMTeam_GetAll]";
     public const string GetAllCrmTeamMembersByTeamId = "[crm].[CRMTeamMember_GetByCrmTeamId]";
-    public const string GetCrmTeamByRegionId = "[crm].[CRMTeam_GetByRegionId]";
+    public const string GetAllCrmUsersByCompanyId = "[crm].[Person_GetAllByCompanyId]";
+    public const string GetCrmTeamByRegionId = "[crm].[CRMTeam_GetByRegionId]"; 
     #endregion
 }

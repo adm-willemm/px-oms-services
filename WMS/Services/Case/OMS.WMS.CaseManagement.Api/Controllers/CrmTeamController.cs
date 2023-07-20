@@ -14,6 +14,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         }
 
         [HttpGet("GetCrmTeamByRegionId")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetCrmTeamByRegionId(Guid RegionId)
         {
             var data = await _crmTeamService.GetCrmTeamByRegionIdAsync(RegionId);
@@ -21,6 +22,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         }
 
         [HttpGet("GetAllCrmTeam")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAllCrmTeam()
         {
             var data = await _crmTeamService.GetAllCrmTeamAsync();
@@ -28,9 +30,18 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         }
 
         [HttpGet("GetAllCrmTeamMembersByTeamId")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAllCrmTeamMembersByTeamId(Guid TeamId)
         {
             var data = await _crmTeamService.GetAllCrmTeamMembersByTeamIdAsync(TeamId);
+            return await ResponseHandler.Success(data);
+        }
+
+        [HttpGet("GetAllCrmUsersByCompanyId")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetAllCrmUsersByCompanyId(Guid CompanyId) 
+        { 
+            var data = await _crmTeamService.GetAllCrmUsersByCompanyIdAsync(CompanyId);
             return await ResponseHandler.Success(data);
         }
     }

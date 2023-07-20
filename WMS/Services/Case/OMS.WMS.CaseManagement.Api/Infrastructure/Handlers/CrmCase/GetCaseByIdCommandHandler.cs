@@ -27,6 +27,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, OMS
 
         // Load main result set
         var (crmCase,
+            crmDistributorDetails,
             crmCasecrmCaseAssignedToTeam,
             crmCaseAssignedToUser,
             crmCaseDocuments,
@@ -35,6 +36,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, OMS
             crmCaseStatusChanges) =
                 (
                     multi.Read<CrmCaseOutputModel>().GetOne(),
+                    multi.Read<DistributorDetailsModel>().GetOne(),
                     multi.Read<CRMCaseAssignedToTeamModel>().GetOne(),
                     multi.Read<CRMCaseAssignedToUserModel>().GetOne(),
                     multi.Read<CRMCaseDocumentModel>().ToList(),
@@ -45,6 +47,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, OMS
 
         if (crmCase.IsNotNull())
         {
+            crmCase.DistributorDetails = crmDistributorDetails;
             crmCase.CRMCaseAssignedToTeam = crmCasecrmCaseAssignedToTeam;
             crmCase.CRMCaseAssignedToUser = crmCaseAssignedToUser;
             crmCase.CRMCaseDocuments = crmCaseDocuments;

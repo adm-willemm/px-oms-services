@@ -18,7 +18,7 @@ public class GetAllCrmTeamMembersByIdCommandHandler : IRequestHandler<GetAllCrmT
             CaseQueries.GetAllCrmTeamMembersByTeamId, new
             {
                 command.TeamId
-            }); ;
+            });
         return OMSResponse.CustomExistsResponse(crmTeam.ToList());
     }
 }

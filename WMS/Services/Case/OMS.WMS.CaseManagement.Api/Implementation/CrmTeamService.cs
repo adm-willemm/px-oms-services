@@ -23,6 +23,13 @@ public sealed class CrmTeamService : ICrmTeamService
         return crmTeam;
     }
 
+    public async Task<OMSResponse> GetAllCrmUsersByCompanyIdAsync(Guid companyId)   
+    {
+        var command = new GetAllCrmUsersByCompanyIdCommand(companyId); 
+        var crmUsers = await _mediator.Send(command); 
+        return crmUsers;
+    }
+
     public async Task<OMSResponse> GetAllCrmTeamMembersByTeamIdAsync(Guid teamId)
     {
         var command = new GetAllCrmTeamMembersCommand(teamId);
