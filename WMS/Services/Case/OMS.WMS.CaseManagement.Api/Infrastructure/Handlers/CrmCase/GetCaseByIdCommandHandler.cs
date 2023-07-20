@@ -35,13 +35,13 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, OMS
             crmCaseStatus,
             crmCaseStatusChanges) =
                 (
-                    multi.Read<CrmCaseOutputModel>().GetOne(),
-                    multi.Read<DistributorDetailsModel>().GetOne(),
-                    multi.Read<CRMCaseAssignedToTeamModel>().GetOne(),
-                    multi.Read<CRMCaseAssignedToUserModel>().GetOne(),
+                    multi.Read<CrmCaseOutputModel?>().GetOne(),
+                    multi.Read<DistributorDetailsModel?>().GetOne(),
+                    multi.Read<CRMCaseAssignedToTeamModel?>().GetOne(),
+                    multi.Read<CRMCaseAssignedToUserModel?>().GetOne(),
                     multi.Read<CRMCaseDocumentModel>().ToList(),
                     multi.Read<CRMCaseNoteModel>().ToList(),
-                    multi.Read<CRMCaseStatusModel>().GetOne(),
+                    multi.Read<CRMCaseStatusModel?>().GetOne(),
                     multi.Read<CRMCaseStatusChangeModel>().ToList()
                 );
 

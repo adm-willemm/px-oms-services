@@ -93,8 +93,8 @@
     }
 
     public class CRMCaseDocumentModel
-    {
-        public Guid CaseId { get; set; }
+    { 
+        public Guid CRMCaseId { get; set; }
         public Guid DocumentId { get; set; }
         public int CRMCaseDocumentStatusId { get; set; }
         public Guid? ReferenceNo { get; set; }
@@ -109,7 +109,7 @@
 
     public class CRMCaseNoteModel
     {
-        public Guid CRMCaseId { get; set; }
+        public Guid? CRMCaseId { get; set; }
         public string? CaseNoteDescription { get; set; }
     }
 

@@ -95,8 +95,8 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
                             CRMCaseAssignedToTeam = crmCaseAssignedToTeams.Where(u => u.CRMCaseId == newCases.GetOne()?.Id && (u.CRMCaseId.IsNotNullOrEmpty())).GetOne(),
                             CRMCaseAssignedToUser = crmCaseAssignedToUsers.Where(u => u.CRMCaseId == newCases.GetOne()?.Id && (u.CRMCaseId.IsNotNullOrEmpty())).GetOne(),
 
-                            CRMCaseDocuments = crmCaseDocuments.Where(d => d.CaseId == newCases.GetOne()?.Id && (!d.DocumentId.IsEmpty())).ToList(),
-                            CRMCaseNotes = crmCaseNotes.Where(n => n.CRMCaseId == newCases.GetOne()?.Id && (!n.CRMCaseId.IsEmpty())).ToList(),
+                            CRMCaseDocuments = crmCaseDocuments.Where(d => d.CRMCaseId == newCases.GetOne()?.Id && (d.DocumentId.IsNotEmpty())).ToList(),
+                            CRMCaseNotes = crmCaseNotes.Where(n => n.CRMCaseId == newCases.GetOne()?.Id && (n.CRMCaseId.HasValue)).ToList(),
                             CRMCaseStatusChanges = crmCaseStatusChanges.Where(sc => sc.CRMCaseId == singleCase.Id).ToList()
                         });
             }
