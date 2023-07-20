@@ -23,10 +23,13 @@ public class CompanyService : ICompanyService
     public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
     => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.ToCompanyAddressDto(companyId).Adapt<CompanyAddress>());
 
+    public async Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
+    => await _repository.InsertAsync(createCompanyBranchRequest.ToCompanyDto().Adapt<Company>());
+
     public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId)
     => await _companyContactRepository.InsertAsync(companyContactPersonRequest.ToCompanyContactPersonDto(companyId).Adapt<CompanyContactPerson>());
 
-    public async Task<bool> DisableCompany(Company company)
+    public async Task<bool> UpdateCompany(Company company)
     {
         if (!await _repository.UpdateAsync(company))
             return false;

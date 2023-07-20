@@ -154,20 +154,16 @@ public static class DataConfiguration
     {
         BBBEEAffidavit = request.BBBEEAffidavit,
         BBBEECertificate = request.BBBEECertificate,
-        BillToParentCompanyId = request.BillToParentCompanyId,
         BusinessCategory = request.BusinessCategory,
         CKRegNo = request.CKRegNo,
         Code = request.Code,
         CompanyTypeId = request.CompanyTypeId,
         EvoClientId = request.EvoClientId,
         EvoIntegrated = request.EvoIntegrated,
-        HeadOfficeCompId = request.HeadOfficeCompId,
         IsExported = request.IsExported,
         IsVatRegistered = request.IsVatRegistered,
         LibraryDir = request.LibraryDir,
         MerchantId = request.MerchantId,
-        ParentCompanyId = request.ParentCompanyId,
-        RefCompanyId = request.RefCompanyId,
         RegionId = request.RegionId,
         RetailerName = request.RetailerName,
         SequenceNumber = request.SequenceNumber,
@@ -176,8 +172,35 @@ public static class DataConfiguration
         VatRegNumber = request.VatRegNumber
     };
 
-    #endregion    
-    
+    public static CompanyDto ToCompanyDto(this CreateCompanyBranchRequest request)
+    => new()
+    {
+        BBBEEAffidavit = request.BBBEEAffidavit,
+        BBBEECertificate = request.BBBEECertificate,
+        BusinessCategory = request.BusinessCategory,
+        CKRegNo = request.CKRegNo,
+        Code = request.Code,
+        CompanyTypeId = request.CompanyTypeId,
+        EvoClientId = request.EvoClientId,
+        EvoIntegrated = request.EvoIntegrated,
+        IsExported = request.IsExported,
+        IsVatRegistered = request.IsVatRegistered,
+        LibraryDir = request.LibraryDir,
+        MerchantId = request.MerchantId,
+        RegionId = request.RegionId,
+        RetailerName = request.RetailerName,
+        SequenceNumber = request.SequenceNumber,
+        TaxName = request.TaxName,
+        TradingAs = request.TradingAs,
+        VatRegNumber = request.VatRegNumber,
+        BillToParentCompanyId = request.BillToParentCompanyId,
+        ParentCompanyId = request.ParentCompanyId,
+        RefCompanyId = request.RefCompanyId,
+        HeadOfficeCompId = request.HeadOfficeCompId
+    };
+
+    #endregion
+
 
     #region Address
 
