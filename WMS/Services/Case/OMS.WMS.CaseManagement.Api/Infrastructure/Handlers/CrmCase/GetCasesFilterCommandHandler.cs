@@ -29,6 +29,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
         // Load main result set
         var (totalCases,
             crmCases,
+            crmDistributor,
             crmCaseAssignedToTeams,
             crmCaseAssignedToUsers,
             crmCaseDocuments,
@@ -38,6 +39,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
                 (
                     multi.Read<int>().FirstOrDefault(),
                     multi.Read<CrmCaseOutputModel>().ToList(),
+                    multi.Read<DistributorDetailsModel>().ToList(),
                     multi.Read<CRMCaseAssignedToTeamModel>().ToList(),
                     multi.Read<CRMCaseAssignedToUserModel>().ToList(),
                     multi.Read<CRMCaseDocumentModel>().ToList(),
@@ -68,9 +70,9 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
                             Id = Id,
                             IsActive = singleCase.IsActive,
                             CompanyId = singleCase.CompanyId,
+                            RegionId = singleCase.RegionId,
                             Created = singleCase.Created,
                             CreatedBy = singleCase.CreatedBy,
-                            PersonId = singleCase.PersonId,
                             Location = singleCase.Location,
                             CRMCaseStatusId = singleCase.CRMCaseStatusId,
                             CRMRequestTypeId = singleCase.CRMRequestTypeId,
@@ -86,13 +88,16 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterComman
                             ReferenceCRMCaseId = singleCase.ReferenceCRMCaseId,
                             ReferenceNo = singleCase.ReferenceNo,
 
-                            CRMCaseStatus = crmCaseStatuses.FirstOrDefault(s => s.CaseStatusId == newCases.Select(a => a.CRMCaseStatusId).GetOne()),
-                            CRMCaseAssignedToTeam = crmCaseAssignedToTeams.Where(u => u.CRMTeamId == newCases.GetOne()?.CRMTeamId && (!u.CRMTeamId.IsEmpty())).GetOne(),
-                            CRMCaseAssignedToUser = crmCaseAssignedToUsers.Where(u => u.PersonId == newCases.GetOne()?.PersonId && (!u.PersonId.IsEmpty())).GetOne(),
+                            CRMCaseStatus = crmCaseStatuses.FirstOrDefault(s => s.CaseStatusId == newCases.Select(a => a.CaseStatusId).GetOne()), 
+
+                            DistributorDetails = crmDistributor.Where(u => u.RegionId == newCases.GetOne()?.CompanyId && (!u.RegionId.IsNotNullOrEmpty())).GetOne(),
+
+                            CRMCaseAssignedToTeam = crmCaseAssignedToTeams.Where(u => u.CRMCaseId == newCases.GetOne()?.Id && (u.CRMCaseId.IsNotNullOrEmpty())).GetOne(),
+                            CRMCaseAssignedToUser = crmCaseAssignedToUsers.Where(u => u.CRMCaseId == newCases.GetOne()?.Id && (u.CRMCaseId.IsNotNullOrEmpty())).GetOne(),
 
                             CRMCaseDocuments = crmCaseDocuments.Where(d => d.CaseId == newCases.GetOne()?.Id && (!d.DocumentId.IsEmpty())).ToList(),
                             CRMCaseNotes = crmCaseNotes.Where(n => n.CRMCaseId == newCases.GetOne()?.Id && (!n.CRMCaseId.IsEmpty())).ToList(),
-                            CRMCaseStatusChanges = crmCaseStatusChanges.Where(sc => sc.CRMCaseStatusId == newCases.Select(a => a.CRMCaseStatusId).GetOne()).ToList()
+                            CRMCaseStatusChanges = crmCaseStatusChanges.Where(sc => sc.CRMCaseId == singleCase.Id).ToList()
                         });
             }
 

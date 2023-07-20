@@ -14,9 +14,8 @@
     {
         public Guid? Id { get; set; }
         public int? CRMServiceTypeId { get; set; }
-        public Guid? PersonId { get; set; }
+        public Guid? RegionId { get; set; } 
         public string? Location { get; set; }
-        public Guid? CRMTeamId { get; set; }
         public int? CaseStatusId { get; set; }
         public int? CRMRequestTypeId { get; set; }
         public int? CRMCaseCategoryId { get; set; }
@@ -39,7 +38,7 @@
         public Guid? ModifiedBy { get; set; }
 
         // CRM CASE RETAILER SELECTION
-        public RetaiilerDetails? RetaiilerDetails { get; set; }
+        public DistributorDetailsModel? DistributorDetails { get; set; } 
 
         // CRM CASE CATEGORY
         public CRMCaseCategoryModel? CRMCaseCategory { get; set; }
@@ -71,16 +70,18 @@
 
     public class CRMCaseAssignedToTeamModel
     {
-        public Guid CRMTeamId { get; set; }
+        public Guid? CRMCaseId { get; set; } = null;
+        public Guid? CRMTeamId { get; set; }
         public string? Description { get; set; }
     }
 
     public class CRMCaseAssignedToUserModel
     {
-        public Guid PersonId { get; set; }
-        public int TitleId { get; set; }
-        public int GenderId { get; set; }
-        public int DesignationId { get; set; }
+        public Guid? CRMCaseId { get; set; } = null;
+        public Guid? PersonId { get; set; }
+        public int? TitleId { get; set; }
+        public int? GenderId { get; set; }
+        public int? DesignationId { get; set; }
         public string? FirstName { get; set; }
         public string? Surname { get; set; }
         public string? OtherName { get; set; }
@@ -114,24 +115,25 @@
 
     public class CRMCaseStatusModel
     {
-        public int CaseStatusId { get; set; }
+        public int? CaseStatusId { get; set; }
         public string? CaseStatusDescription { get; set; }
         public string? CaseStatusCode { get; set; }
-        public int CaseStatusSortId { get; set; }
     }
 
     public class CRMCaseStatusChangeModel
     {
-        public int CRMCaseStatusId { get; set; }
-        public Guid AssignedToUserId { get; set; }
+        public Guid? CRMCaseId { get; set; }
+        public int? CRMCaseStatusId { get; set; }
+        public Guid? AssignedToUserId { get; set; }
         public string? Comment { get; set; }
-        public int CaseStatusChangeSortId { get; set; }
     }
 
-    public class RetaiilerDetails
-    {
-        public string? RetailerName { get;}
-        public string? RetailerLocation { get;} 
+    public class DistributorDetailsModel 
+    { 
+        public Guid? RegionId { get; set; }
+        public string? DistributorName { get;}
+        public string? DistributorType { get;}
+        public string? DistributorLocation { get;} 
     }
 
 }
