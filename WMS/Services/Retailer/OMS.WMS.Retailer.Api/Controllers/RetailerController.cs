@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
+using OMS.WMS.Retailer.Data.Requests.Retailers;
 using OMS.WMS.Retailer.Service.Command.Retailer;
 using OMS.WMS.Retailer.Service.Query.Retailer;
 
@@ -77,6 +77,21 @@ public class RetailerController : ControllerBase
             return await ResponseHandler.BadRequest(ModelState);
 
         var response = await _mediator.Send(new CreateTerminalCommand(createTerminalRequest, retailerId));
+
+        if (!response.Success)
+            return await ResponseHandler.BadRequest(response);
+
+        return await ResponseHandler.Created(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateRetailerStatus/{retailerId}")]
+    public async Task<IActionResult> UpdateRetailerStatus(UpdateRetailerStatusRequest updateRetailerStatusRequest, Guid retailerId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new UpdateRetailerProfileStatusCommand(updateRetailerStatusRequest, retailerId));
 
         if (!response.Success)
             return await ResponseHandler.BadRequest(response);
