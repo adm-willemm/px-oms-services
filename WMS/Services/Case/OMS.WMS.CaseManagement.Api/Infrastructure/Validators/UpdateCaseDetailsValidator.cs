@@ -6,7 +6,12 @@ namespace OMS.WMS.CaseManagement.Api.Infrastructure.Validators
     {
         public UpdateCaseDetailsValidator()
         {
-            RuleFor(x => x.CaseId).NotEmpty();
+            RuleFor(x => x.CaseId)
+                .NotNull()
+                .NotEmpty()
+                .NotEqual(Guid.Empty)
+                .WithMessage("CaseId must not be empty or null.");
         }
     }
+
 }

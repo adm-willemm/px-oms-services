@@ -23,10 +23,11 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <returns>The result of case details creation.</returns>
         [HttpPost("CreateCaseDetails")]
         [ServiceFilter(typeof(ValidationFilterAttribute))]
-        [ProducesResponseType(typeof(CaseDetailsCreationOutputModel), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(CaseDetailsCreationOutputModel), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(CaseDetailsCreationOutputModel), StatusCodes.Status409Conflict)]
-        [ProducesResponseType(typeof(CaseDetailsCreationOutputModel), StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> CreateCaseDetails([FromBody] CreateCaseDetailsDto request)
         {
             var caseDetailsInput = request.Adapt<CreateCaseDetailsInputModel>();
@@ -43,7 +44,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ServiceFilter(typeof(ValidationFilterAttribute))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> UpdateCaseDetails([FromBody] UpdateCaseDetailsDto request)
         {
