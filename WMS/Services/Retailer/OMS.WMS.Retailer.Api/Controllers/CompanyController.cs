@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Infrastructure;
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Service.Command.Company;
@@ -63,5 +62,80 @@ public class CompanyController : ControllerBase
             return await ResponseHandler.BadRequest(response);
 
         return await ResponseHandler.Created(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCompanyBranch")]
+    public async Task<IActionResult> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new CreateCompanyBranchCommand(createCompanyBranchRequest));
+
+        return Ok(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("DisableCompany/{companyId}")]
+    public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest, Guid companyId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new DisableCompanyCommand(disableCompanyRequest, companyId));
+
+        if (!response.Success)
+            return await ResponseHandler.BadRequest(response);
+
+        return await ResponseHandler.Created(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCompanyAddress/{companyId}")]
+    public async Task<IActionResult> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new CreateCompanyAddressCommand(createCompanyAddressRequest, companyId));
+
+        return Ok(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCompanyContactPerson/{companyId}")]
+    public async Task<IActionResult> CreateCompanyContactPerson(CreateCompanyContactPersonRequest createCompanyContactPersonRequest, Guid companyId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new CreateCompanyContactPersonCommand(createCompanyContactPersonRequest, companyId));
+
+        return Ok(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCompany/{companyId}")]
+    public async Task<IActionResult> UpdateCompany(UpdateCompanyRequest updateCompanyRequest, Guid companyId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new UpdateCompanyCommand(updateCompanyRequest, companyId));
+
+        return Ok(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCompanyBranch/{companyId}")]
+    public async Task<IActionResult> UpdateCompanyBranch(UpdateCompanyBranchRequest updateCompanyBranchRequest, Guid companyId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new UpdateCompanyBranchCommand(updateCompanyBranchRequest, companyId));
+
+        return Ok(response);
     }
 }
