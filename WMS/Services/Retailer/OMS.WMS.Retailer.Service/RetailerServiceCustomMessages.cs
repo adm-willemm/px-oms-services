@@ -15,4 +15,5 @@ public static class CompanyServiceCustomMessages
 {
     public static readonly string CompanyNotFound = "Company Not Found";
     public static readonly string CompanyNotCreated = "We Could Not Create The Company Profile At This Time. Please Try Again Later.";
+    public static readonly string CompanyStatusNotUpdated = "We Could Not Update The Company Status At This Time. Please Try Again Later.";
 }
