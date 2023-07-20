@@ -2,7 +2,9 @@
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Companies;
+using OMS.WMS.Retailer.Data.Requests.Retailers;
 using OMS.WMS.Retailer.Service.Command.Company;
+using OMS.WMS.Retailer.Service.Command.Retailer;
 using OMS.WMS.Retailer.Service.Query.Company;
 
 namespace OMS.WMS.Retailer.Api.Controllers;
@@ -58,6 +60,21 @@ public class CompanyController : ControllerBase
             return await ResponseHandler.BadRequest(ModelState);
 
         var response = await _mediator.Send(new CreateCompanyCommand(createCompanyRequest));
+
+        if (!response.Success)
+            return await ResponseHandler.BadRequest(response);
+
+        return await ResponseHandler.Created(response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("DisableCompany/{companyId}")]
+    public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest, Guid companyId)
+    {
+        if (!ModelState.IsValid)
+            return await ResponseHandler.BadRequest(ModelState);
+
+        var response = await _mediator.Send(new DisableCompanyCommand(disableCompanyRequest, companyId));
 
         if (!response.Success)
             return await ResponseHandler.BadRequest(response);

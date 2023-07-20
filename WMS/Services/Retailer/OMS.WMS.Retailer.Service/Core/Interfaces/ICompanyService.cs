@@ -8,4 +8,5 @@ public interface ICompanyService
     Task<Company> GetCompanyByRegistrationId(string regId);
     Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest);
     Task<IEnumerable<Company>> GetAllCompanies();
+    Task<bool> DisableCompany(Company company);
 }
