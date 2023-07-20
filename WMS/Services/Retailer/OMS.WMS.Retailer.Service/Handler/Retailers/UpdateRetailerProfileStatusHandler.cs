@@ -1,8 +1,9 @@
-﻿using OMS.WMS.Retailer.Service.Command.Retailer;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using OMS.WMS.Retailer.Service.Command.Retailer;
 
 namespace OMS.WMS.Retailer.Service.Handler.Retailers;
 
-public class UpdateRetailerProfileStatusHandler : IRequestHandler<UpdateRetailerProfileStatusCommand, BaseApiResponse<bool>>
+public class UpdateRetailerProfileStatusHandler : IRequestHandler<UpdateRetailerProfileStatusCommand, OMSResponse>
 {
     private readonly IRetailerService _retailerService;
     public UpdateRetailerProfileStatusHandler(IRetailerService retailerService)
@@ -10,12 +11,17 @@ public class UpdateRetailerProfileStatusHandler : IRequestHandler<UpdateRetailer
         _retailerService = retailerService; 
     }
 
-    public async Task<BaseApiResponse<bool>> Handle(UpdateRetailerProfileStatusCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(UpdateRetailerProfileStatusCommand request, CancellationToken cancellationToken)
     {
-        var result = await _retailerService.UpdateRetailerProfileStatus(request.UpdateRetailerStatusRequest.RetailerStatusId, request.RetailerId);
-        if(!result)
-            return BaseApiResponse<bool>.ErrorResponse(RetailerServiceCustomMessages.RetailerStatusNotUpdated);
+        var response = await _retailerService.GetRetailerById(request.RetailerId);
+        if (response.IsNull())
+            return OMSResponse.CustomExistsResponse(response);
 
-        return BaseApiResponse<bool>.SuccessResponse(result);
+        response.RetailerStatusId = request.UpdateRetailerStatusRequest.RetailerStatusId;
+        response.IsActive = false;
+        if(!await _retailerService.UpdateRetailerProfile(response))
+            return OMSResponse.CustomResponse(false);
+
+        return OMSResponse.SuccessResponse(response);
     }
 }
