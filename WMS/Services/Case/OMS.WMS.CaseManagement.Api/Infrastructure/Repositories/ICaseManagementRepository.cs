@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Contracts;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 

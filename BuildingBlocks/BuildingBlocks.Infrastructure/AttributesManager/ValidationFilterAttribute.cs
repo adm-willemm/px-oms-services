@@ -35,7 +35,7 @@ namespace BuildingBlocks.Infrastructure.AttributesManager
                 {
                     #pragma warning disable CS8602 // Dereference of a possibly null reference.
                     return x.Value.ToString().ToLower()
-                                    .Contains("dto");
+                                    .ContainsAny(new string[] { "dto", "request" });
                 }).Value;
 
             if (param.IsNull())

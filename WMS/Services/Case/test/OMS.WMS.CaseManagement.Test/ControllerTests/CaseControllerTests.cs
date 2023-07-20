@@ -85,15 +85,10 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             var request = new CreateCaseDetailsDto { /* Initialize with valid request data */ };
 
             // Mock the behavior of CreateCaseDetailsAsync
-            var expectedResult = new CaseDetailsCreationOutputModel 
+            var expectedResult = new OMSResponse 
             {
-                CaseId = Guid.NewGuid().ToString(),
-                Response = new SpResponse
-                {
-                    Success = true,
-                    Code = 200,
-                    Message = "success"
-                }
+                ResponseCode = 200,
+                ResponseData = Guid.NewGuid().ToString()
             };
 
             _caseManagementServiceMock.Setup(service => service.CreateCaseDetailsAsync(It.IsAny<CreateCaseDetailsInputModel>()))
@@ -101,6 +96,31 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
 
             // Act
             var result = await _controller.CreateCaseDetails(request);
+
+            // Assert
+            Assert.IsType<ObjectResult>(result);
+            var objectResult = (ObjectResult)result;
+            Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
+            Assert.Same(expectedResult, objectResult.Value);
+        }
+
+        [Fact]
+        public async Task UpdateCaseDetails_ValidRequest_ReturnsOk()
+        { 
+            // Arrange
+            var request = new UpdateCaseDetailsDto {  };
+
+            // Mock the behavior of CreateCaseDetailsAsync
+            var expectedResult = new OMSResponse
+            {
+                ResponseCode = 200
+            };
+
+            _caseManagementServiceMock.Setup(service => service.UpdateCaseDetailsAsync(It.IsAny<UpdateCaseDetailsInputModel>()))
+                .ReturnsAsync(expectedResult);
+
+            // Act
+            var result = await _controller.UpdateCaseDetails(request); 
 
             // Assert
             Assert.IsType<ObjectResult>(result);

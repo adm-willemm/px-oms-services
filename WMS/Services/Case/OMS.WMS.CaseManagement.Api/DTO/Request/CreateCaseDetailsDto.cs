@@ -3,8 +3,6 @@
 public class CreateCaseDetailsDto
 {
     public Guid CompanyId { get; set; }
-    public Guid ContactPersonId { get; set; }
-    public string? ContactPersonType { get; set; }
     public int ServiceTypeId { get; set; }
     public int RequestTypeId { get; set; }
     public int CaseCategoryId { get; set; }
@@ -19,3 +17,5 @@ public class CreateCaseDetailsDto
     public string? Description { get; set; }
     public Guid? FileReferenceToken { get; set; }
 }
+
+

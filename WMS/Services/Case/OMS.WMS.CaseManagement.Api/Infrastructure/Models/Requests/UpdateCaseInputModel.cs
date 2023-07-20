@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain;
-
-namespace OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests
+﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests
 {
     public class UpdateCaseInputModel
     {

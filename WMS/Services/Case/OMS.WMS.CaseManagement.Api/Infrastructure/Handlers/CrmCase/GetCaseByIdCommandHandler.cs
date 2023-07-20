@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 using System.Data;
@@ -28,6 +27,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, OMS
 
         // Load main result set
         var (crmCase,
+            crmDistributorDetails,
             crmCasecrmCaseAssignedToTeam,
             crmCaseAssignedToUser,
             crmCaseDocuments,
@@ -35,17 +35,19 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdCommand, OMS
             crmCaseStatus,
             crmCaseStatusChanges) =
                 (
-                    multi.Read<CrmCaseOutputModel>().GetOne(),
-                    multi.Read<CRMCaseAssignedToTeamModel>().GetOne(),
-                    multi.Read<CRMCaseAssignedToUserModel>().GetOne(),
+                    multi.Read<CrmCaseOutputModel?>().GetOne(),
+                    multi.Read<DistributorDetailsModel?>().GetOne(),
+                    multi.Read<CRMCaseAssignedToTeamModel?>().GetOne(),
+                    multi.Read<CRMCaseAssignedToUserModel?>().GetOne(),
                     multi.Read<CRMCaseDocumentModel>().ToList(),
                     multi.Read<CRMCaseNoteModel>().ToList(),
-                    multi.Read<CRMCaseStatusModel>().GetOne(),
+                    multi.Read<CRMCaseStatusModel?>().GetOne(),
                     multi.Read<CRMCaseStatusChangeModel>().ToList()
                 );
 
         if (crmCase.IsNotNull())
         {
+            crmCase.DistributorDetails = crmDistributorDetails;
             crmCase.CRMCaseAssignedToTeam = crmCasecrmCaseAssignedToTeam;
             crmCase.CRMCaseAssignedToUser = crmCaseAssignedToUser;
             crmCase.CRMCaseDocuments = crmCaseDocuments;

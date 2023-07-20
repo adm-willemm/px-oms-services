@@ -9,14 +9,14 @@ public class GetCrmCaseStatusesCommandHandler : IRequestHandler<GetAllCrmCaseSta
     private readonly IGetQuery _getQuery;
 
     public GetCrmCaseStatusesCommandHandler(
-                        IGetQuery getQuery) 
+                        IGetQuery getQuery)
     {
-        _getQuery = getQuery;  
+        _getQuery = getQuery;
     }
 
     public async Task<OMSResponse> Handle(GetAllCrmCaseStatusesCommand command, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse((await _getQuery.GetAllAsync 
+        return OMSResponse.CustomExistsResponse((await _getQuery.GetAllAsync
             <CrmCaseStatusesOutputModel?>(CaseQueries.GetAllCrmCaseStatuses)).ToList());
 
 

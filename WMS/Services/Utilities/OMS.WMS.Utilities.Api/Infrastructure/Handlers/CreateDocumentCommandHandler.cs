@@ -16,7 +16,7 @@ public class CreateDocumentCommandHandler : IRequestHandler<CreateDocumentComman
      
     public async Task<SpResponse> Handle(CreateDocumentCommand command, CancellationToken cancellationToken)
     {
-        return await _createUpdateQuery.CreateAsyncWithResult(UtilitiesQueries.CreateDocument, command.CreateDocumentInputModel );
+        return await _createUpdateQuery.CreateOrUpdateAsyncWithResult(UtilitiesQueries.CreateDocument, command.CreateDocumentInputModel );
     }
 }
 

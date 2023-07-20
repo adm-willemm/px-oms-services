@@ -2,6 +2,7 @@
 
 using System;
 using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
 
 public static class GuidExtension
 {
@@ -12,7 +13,7 @@ public static class GuidExtension
     }
 
     [DebuggerStepThrough]
-    public static bool IsNotEmpty(this Guid target)
+    public static bool IsNotEmpty([NotNullWhen(true)] this Guid target)
     {
         return target != Guid.Empty;
     }

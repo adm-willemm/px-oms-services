@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-
-namespace OMS.WMS.CaseManagement.Api.Interface;
+﻿namespace OMS.WMS.CaseManagement.Api.Interface;
 
 public interface ICrmAddOnsService
 {

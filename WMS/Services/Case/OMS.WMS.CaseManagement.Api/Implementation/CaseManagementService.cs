@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 
@@ -13,13 +12,19 @@ public sealed class CaseManagementService : ICaseManagementService
     {
         _mediator = mediator;
     }
-     
-    public async Task<CaseDetailsCreationOutputModel> CreateCaseDetailsAsync(CreateCaseDetailsInputModel model)
+
+    public async Task<OMSResponse> CreateCaseDetailsAsync(CreateCaseDetailsInputModel model)
     {
-        var command = new CreateCaseDetailsCommand(model);  
+        var command = new CreateCaseDetailsCommand(model);
         return await _mediator.Send(command);
     }
-    
+
+    public async Task<OMSResponse> UpdateCaseDetailsAsync(UpdateCaseDetailsInputModel model)
+    {
+        var command = new UpdateCaseDetailsCommand(model);
+        return await _mediator.Send(command);
+    }
+
     public async Task<OMSResponse> CreateCaseAsync(CreateCaseInputModel model)
     {
         var command = new CreateCaseCommand(model);
@@ -35,7 +40,7 @@ public sealed class CaseManagementService : ICaseManagementService
     public async Task<OMSResponse> GetCaseByIdAsync(string caseId)
     {
         var command = new GetCaseByIdCommand(caseId);
-       return await _mediator.Send(command);
+        return await _mediator.Send(command);
     }
     public async Task<OMSResponse> UpdateCaseAsync(UpdateCaseInputModel model)
     {

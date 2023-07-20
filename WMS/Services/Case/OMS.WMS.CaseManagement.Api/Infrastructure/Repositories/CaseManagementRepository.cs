@@ -1,6 +1,4 @@
 ﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Models.Response;
-using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
 

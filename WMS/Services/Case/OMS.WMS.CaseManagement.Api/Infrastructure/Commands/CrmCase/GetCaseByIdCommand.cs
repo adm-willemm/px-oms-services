@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-
-namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
+﻿namespace OMS.WMS.CaseManagement.Api.Infrastructure.Commands.CrmCase;
 
 public class GetCaseByIdCommand : IRequest<OMSResponse>
 {
