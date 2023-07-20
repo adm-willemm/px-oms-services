@@ -22,9 +22,7 @@ public class UpdateCaseCommandHandler : IRequestHandler<UpdateCaseCommand, bool>
         /// 2.  differentiate CRUD action being handled
         /// 3.  build appropriate entity & store to database
         //  create a job-card instance & store
-        command.UpdateCaseInputModel.CRMCase.CreatedBy = command.UpdateCaseInputModel.ModifiedByUserId;
-        command.UpdateCaseInputModel.CRMCase.Created = command.UpdateCaseInputModel.ModifiedDate;
 
-        return await _repository.UpdateAsync(command.UpdateCaseInputModel.CRMCase.Adapt<CRMCase>());
+        return await _repository.UpdateAsync(command.UpdateCaseInputModel.Adapt<CRMCase>());
     }
 }

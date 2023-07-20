@@ -22,8 +22,6 @@ public class CreateCaseCommandHandler : IRequestHandler<CreateCaseCommand, Guid>
         /// 2.  differentiate CRUD action being handled
         /// 3.  build appropriate entity & store to database
         //  create a job-card instance & store
-        command.CreateCaseInputModel.CRMCase.CreatedBy = command.CreateCaseInputModel.ModifiedByUserId;
-        command.CreateCaseInputModel.CRMCase.Created = command.CreateCaseInputModel.ModifiedDate;
         return await _repository.InsertAsync(
             command.CreateCaseInputModel.Adapt<CRMCase>());
     }
