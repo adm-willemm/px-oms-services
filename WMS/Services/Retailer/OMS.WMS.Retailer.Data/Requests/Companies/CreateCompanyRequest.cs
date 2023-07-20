@@ -5,6 +5,7 @@ public class CreateCompanyRequest
     public Guid? ParentCompanyId { get; set; }
     public Guid? BillToParentCompanyId { get; set; }
     public int CompanyTypeId { get; set; } = 100;
+    public bool IsParentCompany { get; set; } = false;
     public string CKRegNo { get; set; } = null!;
     public string Code { get; set; } = null!;
     public string RetailerName { get; set; } = null!;

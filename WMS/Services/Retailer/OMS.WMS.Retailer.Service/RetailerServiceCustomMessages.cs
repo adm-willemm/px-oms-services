@@ -17,3 +17,8 @@ public static class CompanyServiceCustomMessages
     public static readonly string CompanyNotCreated = "We Could Not Create The Company Profile At This Time. Please Try Again Later.";
     public static readonly string CompanyStatusNotUpdated = "We Could Not Update The Company Status At This Time. Please Try Again Later.";
 }
+
+public static class AddressServiceCustomMessages
+{
+    public static readonly string AddressNotCreated = "We Could Not Create The Address At This Time. Please Try Again Later.";
+}

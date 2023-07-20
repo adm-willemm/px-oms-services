@@ -1,0 +1,27 @@
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using OMS.WMS.Retailer.Service.Command.Company;
+
+namespace OMS.WMS.Retailer.Service.Handler.Company;
+
+public class CreateCompanyAddressHandler : IRequestHandler<CreateCompanyAddressCommand, OMSResponse>
+{
+    private readonly ICompanyService _companyService;
+    public CreateCompanyAddressHandler(ICompanyService companyService)
+    {
+        _companyService = companyService;
+    }
+
+    public async Task<OMSResponse> Handle(CreateCompanyAddressCommand request, CancellationToken cancellationToken)
+    {
+        var newCompanyAddressRequest = request.CreateCompanyAddressRequest;
+        var result = await _companyService.GetCompanyAddress(request.CompanyId, newCompanyAddressRequest.AddressId, newCompanyAddressRequest.AddressTypeId);
+        if (result.IsNotNull())
+            return OMSResponse.CustomExistsResponse(result);
+
+        var response = await _companyService.CreateCompanyAddress(newCompanyAddressRequest, request.CompanyId);
+
+        if (response.IsNull())
+            return OMSResponse.CustomResponse(false);
+        return OMSResponse.SuccessResponse(response);
+    }
+}
