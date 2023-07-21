@@ -671,11 +671,12 @@ public static class StringExtensions
     /// <returns>The converted double value after non-digit strip, supporting decimal values.</returns>
     public static double ToDoubleAfterNonDigitStripDecimal(this string target)
     {
+        string numericOnly = Regex.Replace(target, "[^0-9]", "");
         double d = 0;
         decimal dc = 0;
         if (target.IsNotNullOrEmpty())
         {
-            if (decimal.TryParse(target, out dc))
+            if (decimal.TryParse(numericOnly, out dc))
             {
                 d = (double)dc;
             }
@@ -957,6 +958,14 @@ public static class StringExtensions
         }
         return original;
     }
+
+
+
+
+
+
+
+    //To write tests
 
     /// <summary>
     /// Joins the collection of strings using the specified delimiter.
