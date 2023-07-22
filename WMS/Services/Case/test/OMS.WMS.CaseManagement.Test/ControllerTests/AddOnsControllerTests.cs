@@ -1,10 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Api.Controllers;
-using OMS.WMS.CaseManagement.Service.Contract;
-using OMS.WMS.CaseManagement.Service.Models.Responses;
-
-namespace OMS.WMS.CaseManagement.Test.ControllerTests
+﻿namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
     public class AddOnsControllerTests
     {

@@ -1,12 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using MediatR;
-using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
-using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
-using OMS.WMS.CaseManagement.Service.Models.Requests;
-using OMS.WMS.CaseManagement.Service.Models.Responses;
-using OMS.WMS.CaseManagement.Service.Service;
-
-namespace OMS.WMS.CaseManagement.ServiceTests;
+﻿namespace OMS.WMS.CaseManagement.ServiceTests;
 
 public class CaseManagementServiceTests
 {

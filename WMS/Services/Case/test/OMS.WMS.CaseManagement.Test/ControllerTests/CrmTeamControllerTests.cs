@@ -1,10 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Api.Controllers;
-using OMS.WMS.CaseManagement.Service.Contract;
-using OMS.WMS.CaseManagement.Service.Models.Responses;
-
-namespace OMS.WMS.CaseManagement.Test.ControllerTests
+﻿namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
     public class CrmTeamControllerTests
     {
@@ -48,6 +42,40 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
 
+        [Fact]
+        public async Task GetAllCrmTeam_ReturnsAllTeam()  
+        {
+            // Arrange 
+
+            var response = new OMSResponse
+            {
+                ResponseData = new List<CrmTeamOutputModel>
+                {
+                    new CrmTeamOutputModel
+                    {
+                        Id = Guid.NewGuid(),
+                        Description = "Team 1"
+                    },
+                    new CrmTeamOutputModel
+                    {
+                        Id = Guid.NewGuid(),
+                        Description = "Team 2"
+                    }
+                }
+            };
+
+            _crmTeamMock.Setup(mock => mock.GetAllCrmTeamAsync())
+                .ReturnsAsync(response);
+
+            // Act 
+            var result = await _controller.GetAllCrmTeam();
+
+            // Assert 
+            Assert.NotNull(result);
+            Assert.IsType<OkObjectResult>(result);
+            var successResult = Assert.IsType<OkObjectResult>(result);
+            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
+        }
 
         [Fact]
         public async Task GetAllCrmTeamMembersByTeamId_WhenValidTeamId_ReturnsTeamMember()
