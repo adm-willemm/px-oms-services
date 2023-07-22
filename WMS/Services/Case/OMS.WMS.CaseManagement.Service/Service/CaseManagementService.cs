@@ -19,7 +19,7 @@ public sealed class CaseManagementService : ICaseManagementService
         return await _mediator.Send(new UpdateCaseDetailsCommand(model));
     }
 
-    public async Task<CrmOutputPaginatedData> GetCasesByFilterAsync(GetCaseByFiltersInputModel model)
+    public async Task<OMSResponse> GetCasesByFilterAsync(GetCaseByFiltersInputModel model)
     {
         return await _mediator.Send(new GetCasesFilterQuery(model));
     }

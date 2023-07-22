@@ -1,4 +1,6 @@
-﻿namespace BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Enums;
+
+namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
 public static class ListExtensions
 {
@@ -52,16 +54,14 @@ public static class ListExtensions
             .ToList();
     }
 
-    public static List<T> SortByProperty<T, TKey>(this List<T> items, Func<T, TKey> keySelector, bool descending = false)
+    public static List<T> SortByProperty<T, TKey>(this List<T> items, Func<T, TKey> keySelector, SortByEnum sortBy) 
     {
-        if (descending)
+        return sortBy switch
         {
-            return items.OrderByDescending(keySelector).ToList();
-        }
-        else
-        {
-            return items.OrderBy(keySelector).ToList();
-        }
+            SortByEnum.MostRecent => items.OrderByDescending(keySelector).ToList(),
+            SortByEnum.LeastRecent => items.OrderBy(keySelector).ToList(),
+            _ => items,
+        };
     }
 
     #endregion

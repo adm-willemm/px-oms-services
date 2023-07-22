@@ -54,7 +54,7 @@ public class CaseManagementServiceTests
     {
         // Arrange
         var inputModel = new GetCaseByFiltersInputModel();
-        var expectedResponse = new CrmOutputPaginatedData();
+        var expectedResponse = new OMSResponse { ResponseData = new CrmOutputPaginatedData() };
 
         _mediatorMock
             .Setup(m => m.Send(It.IsAny<GetCasesFilterQuery>(), It.IsAny<CancellationToken>()))

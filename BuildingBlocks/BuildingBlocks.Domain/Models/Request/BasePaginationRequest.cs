@@ -1,4 +1,6 @@
-﻿namespace BuildingBlocks.Domain.Models.Request
+﻿using BuildingBlocks.Domain.Enums;
+
+namespace BuildingBlocks.Domain.Models.Request
 {
     public abstract class BasePaginationRequest
     {
@@ -11,6 +13,6 @@
             get { return _pageSize; }
             set { _pageSize = (value > maxPageSize) ? maxPageSize : value; }
         }
-        public string SortBy { get; set; } = "recent";
+        public SortByEnum SortBy { get; set; } = SortByEnum.MostRecent;
     }
 }

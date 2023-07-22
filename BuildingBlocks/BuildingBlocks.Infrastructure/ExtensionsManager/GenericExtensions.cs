@@ -66,4 +66,18 @@ public static class GenericTypeExtensions
     {
         return target != null;
     }
+
+    public static bool IsSameAs<T, TKey>(this T source, T other, Func<T, TKey> propertySelector)   
+    {
+        if (source == null && other == null)
+            return true;
+
+        if (source == null || other == null)
+            return false;
+
+        TKey sourcePropertyValue = propertySelector(source);
+        TKey otherPropertyValue = propertySelector(other);
+
+        return EqualityComparer<TKey>.Default.Equals(sourcePropertyValue, otherPropertyValue);
+    }
 }

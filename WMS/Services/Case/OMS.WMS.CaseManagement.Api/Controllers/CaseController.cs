@@ -60,7 +60,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The case filter request.</param>
         /// <returns>The paginated CRM cases.</returns>
         [HttpGet("GetCRMCasesByFilters")]
-        [ProducesResponseType(typeof(CrmCaseOutputModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
         {
             var data = await _caseManagementService.GetCasesByFilterAsync(request);

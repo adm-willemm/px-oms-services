@@ -25,15 +25,19 @@ namespace BuildingBlocks.Domain.Models.Response
             var items = await source.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToListAsync();
             return new PagedList<T>(items, count, pageNumber, pageSize);
         }
-        public static PagedList<T> Create(IEnumerable<T> source, int pageNumber,
-            int pageSize)
+        public static PagedList<T>? Create(IEnumerable<T> source, int pageNumber,
+            int pageSize, int? totalCount = null)
         {
             int count = 0;
             List<T> items = new();
             if (source?.Count() > 0)
             {
-                count = source.Count();
+                count = totalCount ?? source.Count();
                 items = source.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
+            }
+            if (items.Count < 1)
+            {
+                return null;
             }
             return new PagedList<T>(items, count, pageNumber, pageSize);
         }

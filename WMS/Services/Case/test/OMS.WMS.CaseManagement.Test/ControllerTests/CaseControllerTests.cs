@@ -16,14 +16,17 @@
         {
             // Arrange
             var request = new GetCaseByFiltersInputModel();
-            var data = new CrmOutputPaginatedData
+            var data = new OMSResponse
             {
-                TotalCases = 1,
-                CrmCaseData = new List<CrmCaseOutputModel>
+                ResponseData = new CrmOutputPaginatedData
                 {
-                    new CrmCaseOutputModel
+                    TotalCases = 1,
+                    CrmCaseData = new List<CrmCaseOutputModel>
                     {
-                        Id = Guid.NewGuid()
+                        new CrmCaseOutputModel
+                        {
+                            Id = Guid.NewGuid()
+                        }
                     }
                 }
             };
