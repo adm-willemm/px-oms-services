@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Infrastructure;
+﻿using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Service.Command.Company;
@@ -136,6 +137,15 @@ public class CompanyController : ControllerBase
 
         var response = await _mediator.Send(new UpdateCompanyBranchCommand(updateCompanyBranchRequest, companyId));
 
+        return Ok(response);
+    }
+
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+    [HttpGet, Route("GetAllCompanyAddressesByCompanyId/{companyId}")]
+    public async Task<IActionResult> GetAllCompanyAddressesByCompanyId(Guid companyId)  
+    {
+        var response = await _mediator.Send(new GetAllCompanyAddressesByCompanyIdQuery(companyId));
         return Ok(response);
     }
 }

@@ -12,6 +12,7 @@ public interface ICompanyService
     Task<bool> UpdateCompany(Company company);
     Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId);
     Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId);
+    Task<IEnumerable<CompanyAddress>> GetCompanyAddressesByCompanyId(Guid companyId); 
     Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId);
     Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId);
 }

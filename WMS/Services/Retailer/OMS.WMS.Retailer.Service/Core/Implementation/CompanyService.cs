@@ -37,10 +37,13 @@ public class CompanyService : ICompanyService
     }
 
     public async Task<IEnumerable<Company>> GetAllCompanies()
-    => await _repository.GetAllAsync();
+    => await _repository.GetAllAsync(); 
 
     public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)
     => await _companyAddressRepository.GetAsync(x => x.CompanyId == companyId && x.AddressId == addressId && x.AddressTypeId == addressTypeId);
+
+    public async Task<IEnumerable<CompanyAddress>> GetCompanyAddressesByCompanyId(Guid companyId)
+    => await _companyAddressRepository.GetAllAsync(x => x.CompanyId == companyId);
 
     public async Task<Company> GetCompanyById(Guid id)
     => await _repository.GetAsync(x => x.Id == id);
@@ -50,4 +53,5 @@ public class CompanyService : ICompanyService
 
     public async Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId)
     => await _companyContactRepository.GetAsync(x => x.CompanyId == companyId && x.PersonId == personId && x.ContactTypeId == contactTypeId);
+
 }
