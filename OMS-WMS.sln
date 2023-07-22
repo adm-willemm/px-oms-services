@@ -107,6 +107,8 @@ Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-co
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Retailer.Data", "WMS\Services\Retailer\OMS.WMS.Retailer.Data\OMS.WMS.Retailer.Data.csproj", "{FC0A8715-BB7C-44AB-8B8C-2B43D5E860C7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.CaseManagement.Service", "WMS\Services\Case\OMS.WMS.CaseManagement.Service\OMS.WMS.CaseManagement.Service.csproj", "{1F579FE5-5140-4713-A5F2-31EEBC3DBFAE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -205,6 +207,10 @@ Global
 		{FC0A8715-BB7C-44AB-8B8C-2B43D5E860C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FC0A8715-BB7C-44AB-8B8C-2B43D5E860C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FC0A8715-BB7C-44AB-8B8C-2B43D5E860C7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1F579FE5-5140-4713-A5F2-31EEBC3DBFAE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F579FE5-5140-4713-A5F2-31EEBC3DBFAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F579FE5-5140-4713-A5F2-31EEBC3DBFAE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1F579FE5-5140-4713-A5F2-31EEBC3DBFAE}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -251,6 +257,7 @@ Global
 		{5192E6BE-607B-4ABC-AABC-C99E057D8E3B} = {A9B1D4A0-D948-4AA5-B992-B31056808FD3}
 		{C97F462D-23E6-4BFE-949D-008E9B6ACA48} = {CC1E292B-99B4-4778-9B9E-EA25B31C6124}
 		{FC0A8715-BB7C-44AB-8B8C-2B43D5E860C7} = {CC1E292B-99B4-4778-9B9E-EA25B31C6124}
+		{1F579FE5-5140-4713-A5F2-31EEBC3DBFAE} = {C6D2FFD8-3F7B-4EC5-BD46-11DB378532DE}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DB973B00-228F-40A0-B60F-A252F5F9FBF7}

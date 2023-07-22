@@ -1,0 +1,11 @@
+﻿global using BuildingBlocks.Domain.Constants;
+global using BuildingBlocks.Domain.Models.Response;
+global using FluentValidation;
+global using MediatR;
+global using OMS.WMS.CaseManagement.Service.Contract;
+global using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
+global using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmAddOns;
+global using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
+global using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmTeam;
+global using OMS.WMS.CaseManagement.Service.Models.Requests;
+global using OMS.WMS.CaseManagement.Service.Models.Responses;

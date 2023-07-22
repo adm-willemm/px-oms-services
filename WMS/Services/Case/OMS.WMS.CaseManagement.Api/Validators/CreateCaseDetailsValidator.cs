@@ -1,0 +1,19 @@
+﻿using FluentValidation;
+
+namespace OMS.WMS.CaseManagement.Api.Validators
+{
+    public class CreateCaseDetailsValidator : AbstractValidator<CreateCaseDetailsDto>
+    {
+        public CreateCaseDetailsValidator()
+        {
+            //RuleFor(x => x.DistributorId).NotEmpty(); 
+            RuleFor(x => x.ServiceTypeId).NotEmpty();
+            RuleFor(x => x.RequestTypeId).NotEmpty();
+            RuleFor(x => x.CaseCategoryId).NotEmpty();
+            RuleFor(x => x.StockItemId).NotEmpty();
+            RuleFor(x => x.CrmTeamId).NotEmpty();
+            RuleFor(x => x.CrmTeamId).NotEmpty();
+            RuleFor(x => x.Description).NotEmpty();
+        }
+    }
+}

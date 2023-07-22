@@ -14,11 +14,11 @@
   </ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
+	  <Folder Include="DTO\Response\" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <Folder Include="DTO\Response\" />
+	  <ProjectReference Include="..\OMS.WMS.CaseManagement.Service\OMS.WMS.CaseManagement.Service.csproj" />
 	</ItemGroup>
 
 </Project>

@@ -1,0 +1,34 @@
+﻿namespace BuildingBlocks.Domain.Constants;
+
+/// <summary>
+/// Contains all the Queries going down to the UI-Module when initialised
+/// NB! Cases from CRM are in fact defined within WMS as Job-Cards
+///     overview:
+///         1.  List of Retailers appearing on Cases or Available for Case work
+///         2.  List CRM Cases Grouped by Status/Type
+///         3.  List of Users Handling or Approving Case work
+///         4.  List of Warehouses comprised within the WMS
+///         5.  Intermittently supply Lists of Selected Case Details, by Selection in the UI
+///         6.  
+/// </summary>
+public static class CaseQueryConstants
+{
+    public const string GetAllCrmServiceTypes = "[crm].[CRMServiceType_GetAll]";
+    public const string GetAllCrmRequestTypes = "[crm].[CRMRequestType_GetAll]";
+    public const string GetAllCrmCaseCategories = "[crm].[CRMCaseCategory_GetAll]";
+    public const string GetAllCrmCaseStatuses = "[crm].[CRMCaseStatus_GetAll]";
+
+    #region CrmCase SP
+    public const string CreateCRMCaseDetails = "[crm].[CRMCase_CreateDetails]";
+    public const string UpdateCRMCaseDetails = "[crm].[CRMCase_UpdateDetails]";
+    public const string GetCrmCaseByFilters = "[crm].[CRMCase_GetByFilters]";
+    public const string GetCrmCaseById = "[crm].[CRMCase_GetById]";
+    #endregion
+
+    #region CrmTeam SP
+    public const string GetAllCrmTeam = "[crm].[CRMTeam_GetAll]";
+    public const string GetAllCrmTeamMembersByTeamId = "[crm].[CRMTeamMember_GetByCrmTeamId]";
+    public const string GetAllCrmUsersByCompanyId = "[crm].[Person_GetAllByCompanyId]";
+    public const string GetCrmTeamByRegionId = "[crm].[CRMTeam_GetByRegionId]";
+    #endregion
+}

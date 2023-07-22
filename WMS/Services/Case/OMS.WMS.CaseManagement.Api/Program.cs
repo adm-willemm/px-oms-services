@@ -1,4 +1,3 @@
-using OMS.WMS.CaseManagement.Api.Infrastructure.Config;
 using Serilog;
 
 namespace OMS.WMS.CaseManagement.Api;

@@ -1,8 +1,8 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Controllers;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
-using OMS.WMS.CaseManagement.Api.Interface;
+using OMS.WMS.CaseManagement.Service.Contract;
+using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
@@ -11,14 +11,14 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         private readonly CrmTeamController _controller;
         private readonly Mock<ICrmTeamService> _crmTeamMock;
 
-        public CrmTeamControllerTests()  
+        public CrmTeamControllerTests()
         {
             _crmTeamMock = new Mock<ICrmTeamService>();
             _controller = new CrmTeamController(_crmTeamMock.Object);
         }
 
         [Fact]
-        public async Task GetCrmTeamByRegionId_WhenValidRegionId_ReturnsSuccessResultWithResponseData() 
+        public async Task GetCrmTeamByRegionId_WhenValidRegionId_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
             Guid regionId = Guid.NewGuid();
@@ -50,7 +50,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
 
 
         [Fact]
-        public async Task GetAllCrmTeamMembersByTeamId_WhenValidTeamId_ReturnsTeamMember()  
+        public async Task GetAllCrmTeamMembersByTeamId_WhenValidTeamId_ReturnsTeamMember()
         {
             // Arrange 
             Guid teamId = Guid.NewGuid();
@@ -82,10 +82,10 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
-        public async Task GetAllCrmUsersByCompanyId_WhenValidCompanyIdId_ReturnsUsers() 
+        public async Task GetAllCrmUsersByCompanyId_WhenValidCompanyIdId_ReturnsUsers()
         {
             // Arrange 
-            Guid companyId = Guid.NewGuid(); 
+            Guid companyId = Guid.NewGuid();
             Guid personId = Guid.NewGuid();
 
             var response = new OMSResponse

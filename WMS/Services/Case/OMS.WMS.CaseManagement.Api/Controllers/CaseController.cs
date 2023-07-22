@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.AttributesManager;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Api.DTO.Request;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
+using OMS.WMS.CaseManagement.Service.Models.Requests;
+using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {

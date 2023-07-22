@@ -3,9 +3,9 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Controllers;
 using OMS.WMS.CaseManagement.Api.DTO.Request;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Requests;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
-using OMS.WMS.CaseManagement.Api.Interface;
+using OMS.WMS.CaseManagement.Service.Contract;
+using OMS.WMS.CaseManagement.Service.Models.Requests;
+using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
@@ -85,7 +85,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             var request = new CreateCaseDetailsDto { /* Initialize with valid request data */ };
 
             // Mock the behavior of CreateCaseDetailsAsync
-            var expectedResult = new OMSResponse 
+            var expectedResult = new OMSResponse
             {
                 ResponseCode = 200,
                 ResponseData = Guid.NewGuid().ToString()
@@ -106,9 +106,9 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
 
         [Fact]
         public async Task UpdateCaseDetails_ValidRequest_ReturnsOk()
-        { 
+        {
             // Arrange
-            var request = new UpdateCaseDetailsDto {  };
+            var request = new UpdateCaseDetailsDto { };
 
             // Mock the behavior of CreateCaseDetailsAsync
             var expectedResult = new OMSResponse
@@ -120,7 +120,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
                 .ReturnsAsync(expectedResult);
 
             // Act
-            var result = await _controller.UpdateCaseDetails(request); 
+            var result = await _controller.UpdateCaseDetails(request);
 
             // Assert
             Assert.IsType<ObjectResult>(result);

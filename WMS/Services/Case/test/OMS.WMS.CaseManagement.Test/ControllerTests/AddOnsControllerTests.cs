@@ -1,8 +1,8 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Controllers;
-using OMS.WMS.CaseManagement.Api.Infrastructure.Models.Responses;
-using OMS.WMS.CaseManagement.Api.Interface;
+using OMS.WMS.CaseManagement.Service.Contract;
+using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
@@ -103,7 +103,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
-        public async Task GetAllCaseStatuses_ReturnsSuccessResultWithResponseData() 
+        public async Task GetAllCaseStatuses_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
             var response = new OMSResponse

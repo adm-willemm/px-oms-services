@@ -39,8 +39,8 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
 
         [HttpGet("GetAllCrmUsersByCompanyId")]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCrmUsersByCompanyId(Guid CompanyId) 
-        { 
+        public async Task<IActionResult> GetAllCrmUsersByCompanyId(Guid CompanyId)
+        {
             var data = await _crmTeamService.GetAllCrmUsersByCompanyIdAsync(CompanyId);
             return await ResponseHandler.Success(data);
         }
