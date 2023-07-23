@@ -1,8 +1,7 @@
 ﻿namespace OMS.WMS.CaseManagement.Api.DTO.Request;
 
-public class UpdateCaseDetailsDto
+public abstract record CaseDetailsDto
 {
-    public Guid CaseId { get; set; }
     public Guid CompanyId { get; set; }
     public int ServiceTypeId { get; set; }
     public int RequestTypeId { get; set; }
@@ -19,4 +18,9 @@ public class UpdateCaseDetailsDto
     public Guid? FileReferenceToken { get; set; }
 }
 
+public record CreateCaseDetailsDto : CaseDetailsDto { }
 
+public record UpdateCaseDetailsDto : CaseDetailsDto
+{
+    public Guid CaseId { get; set; }
+}
