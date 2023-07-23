@@ -1,7 +1,6 @@
 ﻿using BuildingBlocks.Domain;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Service.Command.Retailer;
 
 namespace OMS.WMS.Retailer.Service.Handler.Retailers;
@@ -16,13 +15,12 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSR
 
     public async Task<OMSResponse> Handle(CreateRetailerCommand request, CancellationToken cancellationToken)
     {
-        var result = await _retailerService.GetRetailerById(request.CreateRetailerProfileRequest.CompanyId);
+        var result = await _retailerService.GetRetailerById(request.CompanyId);
         if (result.IsNull())
             return OMSResponse.CustomExistsResponse(result);
-        var response = await _retailerService.CreateRetailerProfile(request.CreateRetailerProfileRequest);
+        var response = await _retailerService.CreateRetailerProfile(request.CreateRetailerProfileRequest, request.CompanyId);
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
-
-        return OMSResponse.SuccessResponse(response.Adapt<RetailerProfileDto>().ToCreateRetailerResponse());
+        return OMSResponse.SuccessResponse(response.Adapt<RetailerProfileDto>());
     }
 }

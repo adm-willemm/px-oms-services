@@ -1,8 +1,11 @@
-﻿using OMS.WMS.Retailer.Service.Command.Retailer;
+﻿using BuildingBlocks.Domain;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
+using OMS.WMS.Retailer.Service.Command.Retailer;
 
 namespace OMS.WMS.Retailer.Service.Handler.Retailers;
 
-public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, BaseApiResponse<bool>>
+public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSResponse>
 {
     private readonly IRetailerService _retailerService;
     public CreateTellerHandler(IRetailerService retailerService)
@@ -10,12 +13,16 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, BaseApiR
         _retailerService = retailerService;
     }
 
-    public async Task<BaseApiResponse<bool>> Handle(CreateTellerCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateTellerCommand request, CancellationToken cancellationToken)
     {
+        var result = await _retailerService.GetTellerByTellerNumber(request.CreateTellerRequest.TellerNumber);
+        
+        if(result.IsNotNull())
+            return OMSResponse.CustomObjectExistsResponse(result.Adapt<RetailerTellerDto>());
         var response = await _retailerService.CreateTeller(request.CreateTellerRequest, request.RetailerId);
-        if (!response)
-            return BaseApiResponse<bool>.ErrorResponse(RetailerServiceCustomMessages.TellerNotCreated);
+        if (response.IsNull())
+            return OMSResponse.CustomResponse(false);
 
-        return BaseApiResponse<bool>.SuccessResponse(true);
+        return OMSResponse.SuccessResponse(response.Adapt<RetailerTellerDto>());
     }
 }

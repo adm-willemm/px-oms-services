@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Infrastructure;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Address;
 using OMS.WMS.Retailer.Data.Requests.Contact;
 using OMS.WMS.Retailer.Service.Command.Address;
@@ -22,22 +21,15 @@ public class ContactsController : ControllerBase
     [HttpPost, Route("CreateAddress")]
     public async Task<IActionResult> CreateAddress(CreateAddressRequest createAddressRequest)
     {
-        if (!ModelState.IsValid)
-            return await ResponseHandler.BadRequest(ModelState);
-
         var response = await _mediator.Send(new CreateAddressCommand(createAddressRequest));
-
-        return Ok(response);
+        return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
     [HttpPost, Route("CreatePerson/{companyId}")]
     public async Task<IActionResult> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId)
     {
-        if (!ModelState.IsValid)
-            return await ResponseHandler.BadRequest(ModelState);
-
         var response = await _mediator.Send(new CreatePersonCommand(createPersonRequest, companyId));
-        return Ok(response);
+        return StatusCode(response.ResponseCode, response.ResponseData);
     }
 }

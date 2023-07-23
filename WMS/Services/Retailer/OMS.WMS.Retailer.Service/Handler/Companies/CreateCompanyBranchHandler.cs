@@ -14,7 +14,11 @@ public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCom
     }
     public async Task<OMSResponse> Handle(CreateCompanyBranchCommand request, CancellationToken cancellationToken)
     {
-        var response = await _companyService.CreateCompanyBranch(request.CreateCompanyBranchRequest);
+        var result = await _companyService.GetCompanyByCompanyName(request.CreateCompanyBranchRequest.TradingAs);
+        if (result.IsNotNull())
+            return OMSResponse.CustomObjectExistsResponse(result.Adapt<CompanyDto>());
+
+        var response = await _companyService.CreateCompanyBranch(request.CreateCompanyBranchRequest, request.CompanyId);
 
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);

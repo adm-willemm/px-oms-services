@@ -1,1 +1,16 @@
 global using Xunit;
+global using BuildingBlocks.Domain;
+global using BuildingBlocks.Domain.Models.Response;
+global using Microsoft.AspNetCore.Mvc;
+global using Moq;
+global using OMS.WMS.Retailer.Data.Requests.Companies;
+global using OMS.WMS.Retailer.Service.Command.Company;
+global using MediatR;
+global using OMS.WMS.Retailer.Api.Controllers;
+global using OMS.WMS.Retailer.Service.Query.Company;
+global using OMS.WMS.Retailer.Data.Requests.Address;
+global using OMS.WMS.Retailer.Service.Command.Address;
+global using OMS.WMS.Retailer.Service.Query.Retailer;
+global using OMS.WMS.Retailer.Data.Requests.Retailer;
+global using OMS.WMS.Retailer.Service.Command.Retailer;
+global using OMS.WMS.Retailer.Data.Requests.Retailers;

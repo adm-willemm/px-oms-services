@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Retailer.Service.Command.Retailer;
 
-public record CreateTellerCommand(List<CreateTellerRequest> CreateTellerRequest, Guid RetailerId) : IRequest<BaseApiResponse<bool>> { }
+public record CreateTellerCommand(CreateTellerRequest CreateTellerRequest, Guid RetailerId) : IRequest<OMSResponse> { }

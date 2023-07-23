@@ -6,13 +6,14 @@ public interface ICompanyService
 {
     Task<Company> GetCompanyById(Guid id);
     Task<Company> GetCompanyByRegistrationId(string regId);
+    Task<Company> GetCompanyByCompanyName(string companyName);
     Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest);
-    Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest);
+    Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest, Guid companyId);
     Task<IEnumerable<Company>> GetAllCompanies();
     Task<bool> UpdateCompany(Company company);
     Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId);
     Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId);
-    Task<IEnumerable<CompanyAddress>> GetCompanyAddressesByCompanyId(Guid companyId); 
+    Task<IEnumerable<CompanyAddress>> GetCompanyAddressesByCompanyId(Guid companyId);
     Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId);
     Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId);
 }
