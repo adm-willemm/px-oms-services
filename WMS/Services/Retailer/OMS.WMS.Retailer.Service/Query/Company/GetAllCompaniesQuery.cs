@@ -1,5 +1,3 @@
-﻿using BuildingBlocks.Domain;
+﻿namespace OMS.WMS.Retailer.Service.Query.Company;
 
-namespace OMS.WMS.Retailer.Service.Query.Company;
-
-public class GetAllCompaniesQuery : IRequest<BaseApiResponse<IEnumerable<CompanyDto>>> { }
+public class GetAllCompaniesQuery : IRequest<OMSResponse> { }

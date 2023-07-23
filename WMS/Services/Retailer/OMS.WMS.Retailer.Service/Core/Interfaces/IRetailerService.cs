@@ -6,9 +6,10 @@ public interface IRetailerService
 {
     Task<RetailerProfile> GetRetailerById(Guid id);
     Task<RetailerProfile> GetRetailerByRetailerId(string retailerId);
-    Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest);
-    Task<bool> CreateTeller(List<CreateTellerRequest> createTellerRequest, Guid retailerId);
-    Task<bool> CreateTerminal(List<CreateTerminalRequest> createTerminalRequest, Guid retailerId);
-    Task<bool> UpdateRetailerProfileStatus(int retailerStatusId, Guid retailerId);
+    Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest, Guid companyId);
+    Task<RetailerTeller> CreateTeller(CreateTellerRequest createTellerRequest, Guid retailerId);
+    Task<RetailerTerminal> CreateTerminal(CreateTerminalRequest createTerminalRequest, Guid retailerId);
+    Task<RetailerTeller> GetTellerByTellerNumber(string tellerNumber);
+    Task<RetailerTerminal> GetTerminalByTerminalNumber(string terminalNumber);
     Task<bool> UpdateRetailerProfile(RetailerProfile retailerProfile);
 }

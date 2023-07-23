@@ -1,8 +1,7 @@
 ﻿namespace OMS.WMS.Retailer.Data.Requests.Retailer;
 
 public class CreateRetailerProfileRequest
-{
-    public Guid CompanyId { get; set; }
+{   
     public int RetailerStatusId { get; set; }
     public int RetailerTypeId { get; set; }
     public string RetailerId { get; set; } = null!;

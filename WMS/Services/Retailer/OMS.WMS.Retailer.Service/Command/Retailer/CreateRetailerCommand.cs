@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Retailer.Service.Command.Retailer;
 
-public record CreateRetailerCommand(CreateRetailerProfileRequest CreateRetailerProfileRequest) : IRequest<OMSResponse> { }
+public record CreateRetailerCommand(CreateRetailerProfileRequest CreateRetailerProfileRequest, Guid CompanyId) : IRequest<OMSResponse> { }

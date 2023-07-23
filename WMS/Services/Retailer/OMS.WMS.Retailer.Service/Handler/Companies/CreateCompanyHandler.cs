@@ -1,13 +1,11 @@
 ﻿using BuildingBlocks.Domain;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.Retailer.Data;
-using OMS.WMS.Retailer.Data.Responses.Companies;
 using OMS.WMS.Retailer.Service.Command.Company;
 
 namespace OMS.WMS.Retailer.Service.Handler.Companies;
 
-public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, BaseApiResponse<CreateCompanyResponse>>
+public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, OMSResponse>
 {
     private readonly ICompanyService _companyService;
     public CreateCompanyHandler(ICompanyService companyService)
@@ -15,12 +13,15 @@ public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, BaseAp
         _companyService = companyService;
     }
 
-    public async Task<BaseApiResponse<CreateCompanyResponse>> Handle(CreateCompanyCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateCompanyCommand request, CancellationToken cancellationToken)
     {
+        var result = await _companyService.GetCompanyByCompanyName(request.CreateCompanyRequest.TradingAs);
+        if(result.IsNotNull())
+            return OMSResponse.CustomObjectExistsResponse(result.Adapt<CompanyDto>());
+        
         var response = await _companyService.CreateCompany(request.CreateCompanyRequest);
         if (response.IsNull())
-            return BaseApiResponse<CreateCompanyResponse>.ErrorResponse(CompanyServiceCustomMessages.CompanyNotCreated);
-
-        return BaseApiResponse<CreateCompanyResponse>.SuccessResponse(response.Adapt<CompanyDto>().ToCreateCompanyResponse());
+            return OMSResponse.CustomResponse(false);
+        return OMSResponse.SuccessResponse(response.Adapt<CompanyDto>());
     }
 }

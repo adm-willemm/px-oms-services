@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Retailer.Service.Command.Company;
 
-public record DisableCompanyCommand(DisableCompanyRequest DisableCompanyRequest, Guid CompanyId) : IRequest<BaseApiResponse<bool>>;
+public record DisableCompanyCommand(DisableCompanyRequest DisableCompanyRequest, Guid CompanyId) : IRequest<OMSResponse>;

@@ -18,6 +18,7 @@ public class Program
 
         // Add services to the container.
 
+        builder.Services.AddHttpContextAccessor();
         builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetRetailerByIdHandler>());
         builder.Services.RegisterDatabaseService(builder.Configuration);
         builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
@@ -28,7 +29,7 @@ public class Program
         builder.Services.AddFluentValidationAutoValidation();
         builder.Services.AddFluentValidationClientsideAdapters();
         builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
-      
+
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();

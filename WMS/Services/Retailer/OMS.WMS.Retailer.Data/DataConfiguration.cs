@@ -14,10 +14,10 @@ namespace OMS.WMS.Retailer.Data;
 public static class DataConfiguration
 {
     #region Retailer
-    public static RetailerProfileDto ToRetailerDto(this CreateRetailerProfileRequest request)
+    public static RetailerProfileDto ToRetailerDto(this CreateRetailerProfileRequest request, Guid companyId)
     => new()
     {
-        CompanyId = request.CompanyId,
+        CompanyId = companyId,
         RetailerTypeId = request.RetailerTypeId,
         FinancialClassId = request.FinancialClassId,
         A3Frame = request.A3Frame,
@@ -70,41 +70,31 @@ public static class DataConfiguration
            RetailerId = retailerProfile.RetailerId,
     };
 
-    public static List<RetailerTellerDto> ToRetailerTellerDto(this List<CreateTellerRequest> request, Guid retailerProfileId)
+    public static RetailerTellerDto ToRetailerTellerDto(this CreateTellerRequest request, Guid retailerProfileId)
+    => new()
     {
-        var response = new List<RetailerTellerDto>();
-        response.AddRange(request.Select(tellerResponse => new RetailerTellerDto()
-        {
-            DefaultLangCode = tellerResponse.DefaultLangCode,
-            FinancialClass = tellerResponse.FinancialClass,
-            TellerType = tellerResponse.TellerType,
-            TellerNumber = tellerResponse.TellerNumber,
-            TemplateName = tellerResponse.TemplateName,
-            RetailerId = retailerProfileId,
-            IsSST = tellerResponse.IsSST
-        }));
+        DefaultLangCode = request.DefaultLangCode,
+        FinancialClass = request.FinancialClass,
+        TellerType = request.TellerType,
+        TellerNumber = request.TellerNumber,
+        TemplateName = request.TemplateName,
+        RetailerId = retailerProfileId,
+        IsSST = request.IsSST
+    };
 
-        return response;
-    }
-
-    public static List<RetailerTerminalDto> ToRetailerTerminalDto(this List<CreateTerminalRequest> request, Guid retailerProfileId)
+    public static RetailerTerminalDto ToRetailerTerminalDto(this CreateTerminalRequest request, Guid retailerProfileId)
+    => new()
     {
-        var response = new List<RetailerTerminalDto>();
-        response.AddRange(request.Select(tellerResponse => new RetailerTerminalDto()
-        {
-            TemplateName = tellerResponse.TemplateName,
-            TerminalNumber = tellerResponse.TerminalNumber,
-            FinancialClass = tellerResponse.FinancialClass,
-            CommisionClass = tellerResponse.CommisionClass,
-            ActivationDate = tellerResponse.ActivationDate,
-            TerminalTypeId = tellerResponse.TerminalTypeId,
-            InventoryId = tellerResponse.InventoryId,
-            RetailerId = retailerProfileId,
-            RetailerTellerId = tellerResponse.RetailerTellerId
-        }));
-
-        return response;
-    }
+        TemplateName = request.TemplateName,
+        TerminalNumber = request.TerminalNumber,
+        FinancialClass = request.FinancialClass,
+        CommisionClass = request.CommisionClass,
+        ActivationDate = request.ActivationDate,
+        TerminalTypeId = request.TerminalTypeId,
+        InventoryId = request.InventoryId,
+        RetailerId = retailerProfileId,
+        RetailerTellerId = request.RetailerTellerId
+    };
 
     public static List<RetailerNoteDto> ToRetailerNoteDto(this List<CreateRetailerNotesRequest> request)
     {
@@ -172,7 +162,7 @@ public static class DataConfiguration
         VatRegNumber = request.VatRegNumber
     };
 
-    public static CompanyDto ToCompanyDto(this CreateCompanyBranchRequest request)
+    public static CompanyDto ToCompanyDto(this CreateCompanyBranchRequest request, Guid companyId)
     => new()
     {
         BBBEEAffidavit = request.BBBEEAffidavit,
@@ -194,7 +184,7 @@ public static class DataConfiguration
         TradingAs = request.TradingAs,
         VatRegNumber = request.VatRegNumber,
         BillToParentCompanyId = request.BillToParentCompanyId,
-        ParentCompanyId = request.ParentCompanyId,
+        ParentCompanyId = companyId,
         RefCompanyId = request.RefCompanyId,
         HeadOfficeCompId = request.HeadOfficeCompId
     };

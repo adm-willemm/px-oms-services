@@ -5,7 +5,7 @@ using OMS.WMS.Retailer.Service.Query.Company;
 
 namespace OMS.WMS.Retailer.Service.Handler.Companies;
 
-public class GetCompanyByIdHandler : IRequestHandler<GetCompanyByIdQuery, BaseApiResponse<CompanyDto>>
+public class GetCompanyByIdHandler : IRequestHandler<GetCompanyByIdQuery, OMSResponse>
 {
     private readonly ICompanyService _companyService;
     public GetCompanyByIdHandler(ICompanyService companyService)
@@ -13,12 +13,12 @@ public class GetCompanyByIdHandler : IRequestHandler<GetCompanyByIdQuery, BaseAp
         _companyService = companyService;
     }
 
-    public async Task<BaseApiResponse<CompanyDto>> Handle(GetCompanyByIdQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetCompanyByIdQuery request, CancellationToken cancellationToken)
     {
         var response = await _companyService.GetCompanyById(request.Id);
         if (response.IsNull())
-            return BaseApiResponse<CompanyDto>.ErrorResponse(CompanyServiceCustomMessages.CompanyNotFound);
+            return OMSResponse.CustomExistsResponse(response);
 
-        return BaseApiResponse<CompanyDto>.SuccessResponse(response.Adapt<CompanyDto>());
+        return OMSResponse.SuccessResponse(response.Adapt<CompanyDto>());
     }
 }

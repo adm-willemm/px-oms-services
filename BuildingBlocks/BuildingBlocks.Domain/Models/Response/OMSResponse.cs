@@ -19,7 +19,8 @@ public class OMSResponse
         return new OMSResponse
         {
             Status = true,
-            ResponseData = data
+            ResponseData = data,
+            ResponseCode = ApiStatusConstants.OK
         };
     }
 
@@ -28,7 +29,8 @@ public class OMSResponse
         return new OMSResponse
         {
             Status = false,
-            ResponseMessage = errorMessage
+            ResponseMessage = errorMessage,
+            ResponseCode = ApiStatusConstants.InternalServerError
         };
     }
 
@@ -51,6 +53,17 @@ public class OMSResponse
         return OMSResponse.ErrorResponse(string.IsNullOrWhiteSpace(message) ? "Operation Failed" : message);
     }
 
+    public static OMSResponse CustomObjectExistsResponse(object data)
+    {
+        return new OMSResponse
+        {
+            Status = false,
+            ResponseCode = ApiStatusConstants.Conflict,
+            ResponseMessage = "Information Already Exists",
+            ResponseData = data
+        };
+    }
+
     public static OMSResponse CustomExistsResponse(ICollection? data = null)
     {
 
@@ -68,7 +81,6 @@ public class OMSResponse
 
     public static OMSResponse CustomExistsResponse(object? data = null)
     {
-
         bool isSuccess = data is not null;
         int statusCode = isSuccess ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
 

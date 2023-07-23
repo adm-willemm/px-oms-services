@@ -18,7 +18,7 @@ public class CreateCompanyAddressHandler : IRequestHandler<CreateCompanyAddressC
         var newCompanyAddressRequest = request.CreateCompanyAddressRequest;
         var result = await _companyService.GetCompanyAddress(request.CompanyId, newCompanyAddressRequest.AddressId, newCompanyAddressRequest.AddressTypeId);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result);
+            return OMSResponse.CustomObjectExistsResponse(result);
 
         var response = await _companyService.CreateCompanyAddress(newCompanyAddressRequest, request.CompanyId);
 

@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Retailer.Service.Command.Retailer;
 
-public record CreateTerminalCommand(List<CreateTerminalRequest> CreateTerminalRequest, Guid RetailerId) : IRequest<BaseApiResponse<bool>> { }
+public record CreateTerminalCommand(CreateTerminalRequest CreateTerminalRequest, Guid RetailerId) : IRequest<OMSResponse> { }
