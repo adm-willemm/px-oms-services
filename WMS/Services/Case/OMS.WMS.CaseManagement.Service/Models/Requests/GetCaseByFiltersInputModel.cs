@@ -2,7 +2,7 @@
 
 namespace OMS.WMS.CaseManagement.Service.Models.Requests
 {
-    public class GetCaseByFiltersInputModel : BasePaginationRequest
+    public record GetCaseByFiltersInputModel : BasePaginationRequest
     {
         public string? CrmCaseStatusIds { get; set; }
         public string? CrmCaseCategoryIds { get; set; }

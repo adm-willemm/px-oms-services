@@ -1,7 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.AttributesManager;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Service.Models.Requests;
-using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
@@ -60,7 +59,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The case filter request.</param>
         /// <returns>The paginated CRM cases.</returns>
         [HttpGet("GetCRMCasesByFilters")]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
         {
             var data = await _caseManagementService.GetCasesByFilterAsync(request);

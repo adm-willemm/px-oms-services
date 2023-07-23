@@ -3,7 +3,7 @@ using BuildingBlocks.Domain.Enums;
 
 namespace OMS.WMS.Utilities.Api.Infrastructure.Models.Requests
 {
-    public class CreateDocumentInputModel : BaseInputModel
+    public record CreateDocumentInputModel : BaseInputModel
     {
         public DocumentCategoryEnum DocumentCategoryId { get; set; }
         public int DocumentTypeId { get; set; }

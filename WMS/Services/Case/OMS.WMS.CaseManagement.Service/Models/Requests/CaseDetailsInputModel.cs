@@ -1,11 +1,9 @@
-﻿using BuildingBlocks.Domain;
-
-namespace OMS.WMS.CaseManagement.Service.Models.Requests
+﻿namespace OMS.WMS.CaseManagement.Service.Models.Requests
 {
-    public abstract class CaseDetailsCreateOrUpdate : BaseInputModel
+    public abstract record CaseDetailsInputModel : BaseInputModel
     {
         public Guid CompanyId { get; set; }
-        public int ServiceTypeId { get; set; }
+        public int ServiceTypeId { get; set; } 
         public int RequestTypeId { get; set; }
         public int CaseCategoryId { get; set; }
         public int StockItemId { get; set; }
@@ -19,11 +17,9 @@ namespace OMS.WMS.CaseManagement.Service.Models.Requests
         public string? Description { get; set; }
         public Guid? FileReferenceToken { get; set; }
     }
-    public class CreateCaseDetailsInputModel : CaseDetailsCreateOrUpdate
-    {
-    }
+    public record CreateCaseDetailsInputModel : CaseDetailsInputModel { }
 
-    public class UpdateCaseDetailsInputModel : CaseDetailsCreateOrUpdate
+    public record UpdateCaseDetailsInputModel : CaseDetailsInputModel
     {
         public Guid CaseId { get; set; }
     }
