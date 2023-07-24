@@ -4,10 +4,6 @@ using OMS.WMS.Retailer.Data.Requests.Address;
 using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Data.Requests.Contact;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
-using OMS.WMS.Retailer.Data.Responses.Address;
-using OMS.WMS.Retailer.Data.Responses.Companies;
-using OMS.WMS.Retailer.Data.Responses.Retailers;
-using OMS.WMS.Retailer.Data.Validators.Retailers;
 
 namespace OMS.WMS.Retailer.Data;
 
@@ -62,13 +58,7 @@ public static class DataConfiguration
         StoreTypeId = request.StoreTypeId,
         TelescopicFlags = request.TelescopicFlags,
         WallMount = request.WallMount
-    };
-
-    public static CreateRetailerProfileResponse ToCreateRetailerResponse(this RetailerProfileDto retailerProfile)
-    => new()
-    {
-           RetailerId = retailerProfile.RetailerId,
-    };
+    };    
 
     public static RetailerTellerDto ToRetailerTellerDto(this CreateTellerRequest request, Guid retailerProfileId)
     => new()
@@ -95,50 +85,9 @@ public static class DataConfiguration
         RetailerId = retailerProfileId,
         RetailerTellerId = request.RetailerTellerId
     };
-
-    public static List<RetailerNoteDto> ToRetailerNoteDto(this List<CreateRetailerNotesRequest> request)
-    {
-        var response = new List<RetailerNoteDto>();
-        response.AddRange(request.Select(tellerResponse => new RetailerNoteDto()
-        {
-            Description = tellerResponse.Description
-        }));
-
-        return response;
-    }
-
     #endregion
 
-
     #region Company
-
-    public static CreateCompanyResponse ToCreateCompanyResponse(this CompanyDto company)
-    => new()
-    {
-        BBBEEAffidavit = company.BBBEEAffidavit,
-        BBBEECertificate = company.BBBEECertificate,
-        BillToParentCompanyId = company.BillToParentCompanyId,
-        BusinessCategory = company.BusinessCategory,
-        CKRegNo = company.CKRegNo,
-        Code = company.Code,
-        CompanyTypeId = company.CompanyTypeId,
-        EvoClientId = company.EvoClientId,
-        EvoIntegrated = company.EvoIntegrated,
-        HeadOfficeCompId = company.HeadOfficeCompId,
-        IsExported = company.IsExported,
-        IsVatRegistered = company.IsVatRegistered,
-        LibraryDir = company.LibraryDir,
-        MerchantId = company.MerchantId,
-        ParentCompanyId = company.ParentCompanyId,
-        RefCompanyId = company.RefCompanyId,
-        RegionId = company.RegionId,
-        RetailerName = company.RetailerName,
-        SequenceNumber = company.SequenceNumber,
-        TaxName = company.TaxName,
-        TradingAs = company.TradingAs,
-        VatRegNumber = company.VatRegNumber
-    };
-
     public static CompanyDto ToCompanyDto(this CreateCompanyRequest request)
     => new()
     {
@@ -191,7 +140,6 @@ public static class DataConfiguration
 
     #endregion
 
-
     #region Address
 
     public static CompanyAddressDto ToCompanyAddressDto(this CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
@@ -216,25 +164,8 @@ public static class DataConfiguration
         LinkId = createAddressRequest.LinkId,
         PostalCode = createAddressRequest.PostalCode,
         RegionId = createAddressRequest.RegionId
-    };          
-
-    public static CreateAddressResponse ToCreateAddressResponse(this AddressDto addressDto)
-    => new()
-    {
-        AddressTypeId = addressDto.AddressTypeId,
-        City = addressDto.City,
-        GPSCoOrdinates = addressDto.GPSCoOrdinates,
-        Line1 = addressDto.Line1,
-        Line2 = addressDto.Line2,
-        Line3 = addressDto.Line3,
-        Line4 = addressDto.Line4,
-        LinkId = addressDto.LinkId,
-        PostalCode = addressDto.PostalCode,
-        RegionId = addressDto.RegionId
     };
-
     #endregion
-
 
     #region Person
     public static PersonDto ToPersonDto(this CreatePersonRequest createPersonRequest, Guid companyId)

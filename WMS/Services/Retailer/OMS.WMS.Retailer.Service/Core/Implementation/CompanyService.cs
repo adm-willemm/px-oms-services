@@ -30,11 +30,7 @@ public class CompanyService : ICompanyService
     => await _companyContactRepository.InsertAsync(companyContactPersonRequest.ToCompanyContactPersonDto(companyId).Adapt<CompanyContactPerson>());
 
     public async Task<bool> UpdateCompany(Company company)
-    {
-        if (!await _repository.UpdateAsync(company))
-            return false;
-        return true;
-    }
+    => await _repository.UpdateAsync(company);
 
     public async Task<IEnumerable<Company>> GetAllCompanies()
     => await _repository.GetAllAsync();
