@@ -26,7 +26,6 @@ public class Program
                 ContentRootPath = Directory.GetCurrentDirectory(),
             });
 
-
             builder.Services.ConfigureSwagger();
             builder.Services.ConfigureServices(builder.Configuration);
 
