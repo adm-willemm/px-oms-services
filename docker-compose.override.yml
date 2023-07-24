@@ -41,15 +41,14 @@ services:
     restart: always
     ports:
       - "8001:80"
-
-  #oms.wms.retailer.api:
-  #  container_name: oms.wms.retailer.api
-  #  environment:
-  #    - ASPNETCORE_ENVIRONMENT=Development
-  #    - "ReadConfig:DefaultConnection=Server=HABEEB\\SQLEXPRESS;Database=omswms_db;Integrated Security=true;TrustServerCertificate=true"
-  #    #- "ReadConfig:DefaultConnection=Server=localhost;Database=ithubadb;User ID=sa;Password=admin1234;"
-  #  depends_on:
-  #      - omswms_db
-  #  restart: always
-  #  ports:
-  #    - "8001:80"
+ 
+  oms.wms.retailer.api:
+    container_name: oms.wms.retailer.api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings:oms-wms-conn=Server=mssql-server,1433;Initial Catalog=OMS_WMS;Integrated Security=False;TrustServerCertificate=true;User Id=sa;Password=Passw0rd!
+    depends_on:
+        - mssql-server
+    restart: always
+    ports:
+      - "8002:80"

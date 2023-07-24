@@ -18,7 +18,13 @@ services:
     image: ${DOCKER_REGISTRY-}omswmscasemanagementapi
     build:
       context: .
-      dockerfile:  WMS/Services/Case/OMS.WMS.CaseManagement.Api/Dockerfile
+      dockerfile:  WMS/Services/Retailer/OMS.WMS.Retailer.Api/Dockerfile
+
+  oms.wms.retailer.api:
+     image: ${DOCKER_REGISTRY-}omswmsretailerapi
+     build:
+       context: .
+       dockerfile:  WMS/Services/Retailer/OMS.WMS.Retailer.Api/Dockerfile
 
 volumes:
   sqlserver_data:
