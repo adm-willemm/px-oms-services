@@ -26,6 +26,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\OMS.WMS.Retailer.Api\OMS.WMS.Retailer.Api.csproj" />
+		<ProjectReference Include="..\..\OMS.WMS.Retailer.Data\OMS.WMS.Retailer.Data.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
