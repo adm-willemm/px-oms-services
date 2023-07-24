@@ -24,6 +24,6 @@ public class CreateAddressHandler : IRequestHandler<CreateAddressCommand, OMSRes
         if (result.IsNull())
             return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.SuccessResponse(result.Adapt<AddressDto>().ToCreateAddressResponse());
+        return OMSResponse.SuccessResponse(result.Adapt<AddressDto>());
     }
 }
