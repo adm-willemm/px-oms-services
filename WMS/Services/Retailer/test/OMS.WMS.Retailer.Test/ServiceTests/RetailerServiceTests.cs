@@ -12,7 +12,6 @@ public class RetailerServiceTests
         _repositoryMock = new Mock<IRepositoryService<RetailerProfile>>();
         _repositoryTellerMock = new Mock<IRepositoryService<RetailerTeller>>();
         _repositoryTerminalMock = new Mock<IRepositoryService<RetailerTerminal>>();
-
         _retailerService = new RetailerService(_repositoryMock.Object, _repositoryTellerMock.Object, _repositoryTerminalMock.Object);
     }
 
