@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Enums;
+using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using Microsoft.AspNetCore.Mvc;
@@ -25,7 +26,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
         {
             if (folder.IsNotNull())
             {
-                _tempFolderPath += FolderNameConstants._folderName.GetValueOrDefault(folder);
+                _tempFolderPath += FolderNameConstants._folderName.GetValueOrDefault(folder); 
             }
             var matchingFiles = _fileProvider.GetFiles(_tempFolderPath, $"{fileId}.*");
 
@@ -39,7 +40,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
             }
             else
             {
-                return NotFound(fileId);
+                return NotFound(OMSResponse.CustomExistsResponse(null));
             }
 
             var contentType = filePath.GetContentTypeFromFilePath();
