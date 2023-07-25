@@ -32,7 +32,7 @@ services:
   oms.wms.retailer.api:
     container_name: oms.wms.retailer.api
     environment:
-      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_ENVIRONMENT=Production
     depends_on:
         - mssql_server
     restart: always
