@@ -201,6 +201,74 @@ public partial class CompanyControllerTests
     }
 
     [Fact]
+    public async Task UpdateCompanyAddress_Successful()
+    {
+        // Arrange
+        var companyId = Guid.NewGuid();
+        int addressTypeId = 2;
+        bool isPrimary = true;
+        var addressId = Guid.NewGuid();
+        var createCompanyAddressRequest = new UpdateCompanyAddressRequest
+        {
+            AddressTypeId = addressTypeId,
+            IsPrimary = isPrimary,
+            AddressId = addressId
+        };
+
+        var expectedResult = new CompanyAddressDto
+        {
+            AddressId = addressId,
+            AddressTypeId = addressTypeId,
+            CompanyId = companyId,
+            IsPrimary = isPrimary
+        };
+
+        _mediatorMock.Setup(m => m.Send(It.IsAny<UpdateCompanyAddressCommand>(), default))
+            .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
+
+        // Act
+        var result = await _companyController.UpdateCompanyAddress(createCompanyAddressRequest, companyId) as ObjectResult;
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(200, result.StatusCode);
+        Assert.Same(expectedResult, result.Value);
+
+        _mediatorMock.Verify(m => m.Send(It.IsAny<UpdateCompanyAddressCommand>(), default), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateCompanyAddress_CompanyNotFound()
+    {
+        // Arrange
+        var companyId = Guid.NewGuid();
+        int addressTypeId = 2;
+        bool isPrimary = true;
+        var addressId = Guid.NewGuid();
+        var createCompanyAddressRequest = new UpdateCompanyAddressRequest
+        {
+            AddressTypeId = addressTypeId,
+            IsPrimary = isPrimary,
+            AddressId = addressId
+        };
+
+        CompanyDto expectedResult = null;
+
+        _mediatorMock.Setup(m => m.Send(It.IsAny<UpdateCompanyAddressCommand>(), default))
+            .ReturnsAsync(OMSResponse.CustomExistsResponse(expectedResult));
+
+        // Act
+        var result = await _companyController.UpdateCompanyAddress(createCompanyAddressRequest, companyId) as ObjectResult;
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(404, result.StatusCode);
+        Assert.Same(expectedResult, result.Value);
+
+        _mediatorMock.Verify(m => m.Send(It.IsAny<UpdateCompanyAddressCommand>(), default), Times.Once);
+    }
+
+    [Fact]
     public async Task CreateCompanyContactPerson_Successful()
     {
         // Arrange

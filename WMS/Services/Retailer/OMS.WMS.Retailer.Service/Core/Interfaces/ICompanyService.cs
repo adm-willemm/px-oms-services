@@ -11,6 +11,7 @@ public interface ICompanyService
     Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest, Guid companyId);
     Task<IEnumerable<Company>> GetAllCompanies();
     Task<bool> UpdateCompany(Company company);
+    Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress);
     Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId);
     Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId);
     Task<IEnumerable<CompanyAddress>> GetCompanyAddressesByCompanyId(Guid companyId);
