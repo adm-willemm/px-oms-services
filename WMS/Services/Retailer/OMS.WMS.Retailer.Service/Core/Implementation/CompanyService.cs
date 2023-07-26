@@ -32,6 +32,9 @@ public class CompanyService : ICompanyService
     public async Task<bool> UpdateCompany(Company company)
     => await _repository.UpdateAsync(company);
 
+    public async Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress)
+    => await _companyAddressRepository.UpdateAsync(companyAddress);
+
     public async Task<IEnumerable<Company>> GetAllCompanies()
     => await _repository.GetAllAsync();
 

@@ -73,6 +73,14 @@ public class CompanyController : ControllerBase
     }
 
     [Produces("application/json")]
+    [HttpPatch, Route("UpdateCompanyAddress/{companyId}")]
+    public async Task<IActionResult> UpdateCompanyAddress(UpdateCompanyAddressRequest updateCompanyAddressRequest, Guid companyId)
+    {
+        var response = await _mediator.Send(new UpdateCompanyAddressCommand(updateCompanyAddressRequest, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
     [HttpPost, Route("CreateCompanyContactPerson/{companyId}")]
     public async Task<IActionResult> CreateCompanyContactPerson(CreateCompanyContactPersonRequest createCompanyContactPersonRequest, Guid companyId)
     {
