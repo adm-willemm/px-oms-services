@@ -17,12 +17,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSRe
     public async Task<OMSResponse> Handle(GetCaseByIdQuery command, CancellationToken cancellationToken)
     {
         var multi = await _getQuery.GetMultipleAsync(
-            CaseQueryConstants.GetCrmCaseById,
-            new
-            {
-                command.CaseId
-            },
-            commandType: CommandType.StoredProcedure); ;
+            CaseQueryConstants.GetCrmCaseById, command.CaseId);
 
         // Load main result set
         var (crmCase,
@@ -31,7 +26,6 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSRe
             crmCaseAssignedToUser,
             crmCaseDocuments,
             crmCaseNotes,
-            crmCaseStatus,
             crmCaseStatusChanges) =
                 (
                     multi.Read<CrmCaseOutputModel?>().GetOne(),
@@ -40,7 +34,6 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSRe
                     multi.Read<CRMCaseAssignedToUserModel?>().GetOne(),
                     multi.Read<CRMCaseDocumentModel>().ToList(),
                     multi.Read<CRMCaseNoteModel>().ToList(),
-                    multi.Read<CRMCaseStatusModel?>().GetOne(),
                     multi.Read<CRMCaseStatusChangeModel>().ToList()
                 );
 
@@ -51,7 +44,6 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSRe
             crmCase.CRMCaseAssignedToUser = crmCaseAssignedToUser;
             crmCase.CRMCaseDocuments = crmCaseDocuments;
             crmCase.CRMCaseNotes = crmCaseNotes;
-            crmCase.CRMCaseStatus = crmCaseStatus;
             crmCase.CRMCaseStatusChanges = crmCaseStatusChanges;
         }
 

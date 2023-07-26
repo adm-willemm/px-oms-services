@@ -34,8 +34,8 @@
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
             Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
 
@@ -62,8 +62,8 @@
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
             Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
 
@@ -91,8 +91,8 @@
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
             Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
 
@@ -119,8 +119,8 @@
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
             Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
     }

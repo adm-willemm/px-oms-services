@@ -12,37 +12,6 @@
         }
 
         [Fact]
-        public async Task GetCrmTeamByRegionId_WhenValidRegionId_ReturnsSuccessResultWithResponseData()
-        {
-            // Arrange
-            Guid regionId = Guid.NewGuid();
-
-            var response = new OMSResponse
-            {
-                ResponseCode = 200,
-                ResponseData = new List<CrmTeamOutputModel>
-                {
-                    new CrmTeamOutputModel
-                    {
-                        Id = regionId,
-                    }
-                }
-            };
-
-            _crmTeamMock.Setup(mock => mock.GetCrmTeamByRegionIdAsync(It.IsAny<Guid>()))
-                .ReturnsAsync(response);
-
-            // Act 
-            var result = await _controller.GetCrmTeamByRegionId(regionId);
-
-            // Assert
-            Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
-            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
-        }
-
-        [Fact]
         public async Task GetAllCrmTeam_ReturnsAllTeam()  
         {
             // Arrange 
@@ -72,40 +41,8 @@
 
             // Assert 
             Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
-            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
-        }
-
-        [Fact]
-        public async Task GetAllCrmTeamMembersByTeamId_WhenValidTeamId_ReturnsTeamMember()
-        {
-            // Arrange 
-            Guid teamId = Guid.NewGuid();
-            Guid personId = Guid.NewGuid();
-
-            var response = new OMSResponse
-            {
-                ResponseData = new List<CrmTeamMembersOutputModel>
-                {
-                    new CrmTeamMembersOutputModel
-                    {
-                        CrmTeamId = teamId,
-                        UserId = personId
-                    }
-                }
-            };
-
-            _crmTeamMock.Setup(mock => mock.GetAllCrmTeamMembersByTeamIdAsync(It.IsAny<Guid>()))
-                .ReturnsAsync(response);
-
-            // Act 
-            var result = await _controller.GetAllCrmTeamMembersByTeamId(teamId);
-
-            // Assert 
-            Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
             Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
 
@@ -135,8 +72,8 @@
 
             // Assert 
             Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
             Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
     }

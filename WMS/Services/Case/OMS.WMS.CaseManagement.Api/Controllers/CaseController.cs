@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.AttributesManager;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Service.Models.Requests;
+using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
@@ -27,6 +28,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
         public async Task<IActionResult> CreateCaseDetails([FromBody] CreateCaseDetailsDto request)
         {
             var caseDetailsInput = request.Adapt<CreateCaseDetailsInputModel>();
@@ -60,10 +62,12 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <returns>The paginated CRM cases.</returns>
         [HttpGet("GetCRMCasesByFilters")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmOutputPaginatedData))]
         public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
         {
             var data = await _caseManagementService.GetCasesByFilterAsync(request);
-            return Ok(data);
+            return StatusCode(data.ResponseCode, data);
         }
 
         /// <summary>
@@ -72,11 +76,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="Id">The ID of the CRM case.</param>
         /// <returns>The CRM case.</returns>
         [HttpGet("GetCRMCaseById")]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmCaseOutputModel))]
         public async Task<IActionResult> GetCRMCaseById([FromQuery] string Id)
         {
             var data = await _caseManagementService.GetCaseByIdAsync(Id);
-            return Ok(data);
+            return StatusCode(data.ResponseCode, data);
         }
 
     }
