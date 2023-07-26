@@ -65,7 +65,7 @@ public class RetailerController : ControllerBase
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateRetailerProfileCommand/{retailerId}")]
+    [HttpPatch, Route("UpdateRetailerProfile/{retailerId}")]
     public async Task<IActionResult> UpdateRetailerProfile(UpdateRetailerProfileRequest updateRetailerProfileRequest, Guid retailerId)
     {
         var response = await _mediator.Send(new UpdateRetailerProfileCommand(updateRetailerProfileRequest, retailerId));

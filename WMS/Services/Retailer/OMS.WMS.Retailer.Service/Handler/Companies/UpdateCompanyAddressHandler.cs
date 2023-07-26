@@ -23,19 +23,19 @@ public class UpdateCompanyAddressHandler : IRequestHandler<UpdateCompanyAddressC
 
         var companyAddressResult = await _companyService.GetCompanyAddress(request.CompanyId, companyAddressRequest.AddressId, companyAddressRequest.AddressTypeId);
         if (companyAddressResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyAddressRequest);
+            return OMSResponse.CustomExistsResponse(companyAddressResult);
 
-        companyAddressResult = UpdateCompanyAddress(companyAddressResult, companyAddressRequest, request.CompanyId);
+        companyAddressResult = UpdateCompanyAddress(companyAddressResult, companyAddressRequest);
         if (!await _companyService.UpdateCompanyAddress(companyAddressResult))
             return OMSResponse.CustomResponse(false);
         return OMSResponse.SuccessResponse(companyAddressResult.Adapt<CompanyAddressDto>());
     }
 
-    private static CompanyAddress UpdateCompanyAddress(CompanyAddress company, UpdateCompanyAddressRequest updateCompanyAddressRequest, Guid companyId)
+    private static CompanyAddress UpdateCompanyAddress(CompanyAddress company, UpdateCompanyAddressRequest updateCompanyAddressRequest)
     {
         company.AddressId = updateCompanyAddressRequest.AddressId;
-        company.CompanyId = companyId;
         company.AddressTypeId = updateCompanyAddressRequest.AddressTypeId;
+        company.IsPrimary = updateCompanyAddressRequest.IsPrimary;
         return company;
     }
 }

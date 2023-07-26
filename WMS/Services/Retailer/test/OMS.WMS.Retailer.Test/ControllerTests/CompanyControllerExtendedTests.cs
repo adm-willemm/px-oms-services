@@ -343,6 +343,74 @@ public partial class CompanyControllerTests
     }
 
     [Fact]
+    public async Task UpdateCompanyContactPerson_Successful()
+    {
+        // Arrange
+        var companyId = Guid.NewGuid();
+        int contactTypeId = 2;
+        var personId = Guid.NewGuid();
+        bool isPrimary = true;
+        var updateCompanyContactPersonRequest = new UpdateCompanyContactPersonRequest
+        {
+            ContactTypeId = contactTypeId,
+            IsPrimary = isPrimary,
+            PersonId = personId
+        };
+
+        var expectedResult = new CompanyContactPersonDto
+        {
+            ContactTypeId = contactTypeId,
+            IsPrimary = isPrimary,
+            PersonId = personId,
+            CompanyId = companyId
+        };
+
+        _mediatorMock.Setup(m => m.Send(It.IsAny<UpdateCompanyContactPersonCommand>(), default))
+            .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
+
+        // Act
+        var result = await _companyController.UpdateCompanyContactPerson(updateCompanyContactPersonRequest, companyId) as ObjectResult;
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(200, result.StatusCode);
+        Assert.Same(expectedResult, result.Value);
+
+        _mediatorMock.Verify(m => m.Send(It.IsAny<UpdateCompanyContactPersonCommand>(), default), Times.Once);
+    }
+
+    [Fact]
+    public async Task UpdateCompanyContactPerson_CompanyNotFound()
+    {
+        // Arrange
+        var companyId = Guid.NewGuid();
+        int contactTypeId = 2;
+        var personId = Guid.NewGuid();
+        bool isPrimary = true;
+        var updateCompanyContactPersonRequest = new UpdateCompanyContactPersonRequest
+        {
+            ContactTypeId = contactTypeId,
+            IsPrimary = isPrimary,
+            PersonId = personId
+        };
+
+        CompanyDto expectedResult = null;
+
+        _mediatorMock.Setup(m => m.Send(It.IsAny<UpdateCompanyContactPersonCommand>(), default))
+            .ReturnsAsync(OMSResponse.CustomExistsResponse(expectedResult));
+
+        // Act
+        var result = await _companyController.UpdateCompanyContactPerson(updateCompanyContactPersonRequest, companyId) as ObjectResult;
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(404, result.StatusCode);
+        Assert.Same(expectedResult, result.Value);
+
+        _mediatorMock.Verify(m => m.Send(It.IsAny<UpdateCompanyContactPersonCommand>(), default), Times.Once);
+    }
+
+    [Fact]
     public async Task UpdateCompany_Successful()
     {
         // Arrange
