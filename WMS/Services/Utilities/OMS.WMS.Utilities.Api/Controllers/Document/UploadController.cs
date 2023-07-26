@@ -70,7 +70,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
             var zipFileName = $"{referenceToken}.zip";
 
             var temPath = _tempFolderPath
-                + FolderNameConstants._folderName.GetValueOrDefault(documents.FolderName);
+                + FolderNameConstants._folderName.GetValueOrDefault(documents.FolderId);
 
             if (!Directory.Exists(temPath))
             {

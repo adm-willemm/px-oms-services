@@ -109,7 +109,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Retailer.Data", "WM
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.CaseManagement.Service", "WMS\Services\Case\OMS.WMS.CaseManagement.Service\OMS.WMS.CaseManagement.Service.csproj", "{1F579FE5-5140-4713-A5F2-31EEBC3DBFAE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Retailer.Test", "WMS\Services\Retailer\test\OMS.WMS.Retailer.Test\OMS.WMS.Retailer.Test.csproj", "{D4C2BAB4-0097-4066-8AA9-E4A0B1AF2CDD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Retailer.Test", "WMS\Services\Retailer\test\OMS.WMS.Retailer.Test\OMS.WMS.Retailer.Test.csproj", "{D4C2BAB4-0097-4066-8AA9-E4A0B1AF2CDD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

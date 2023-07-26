@@ -79,7 +79,7 @@ public class OMSResponse
         };
     }
 
-    public static OMSResponse CustomExistsResponse(object? data = null)
+    public static OMSResponse CustomExistsResponse<T>(T? data)
     {
         bool isSuccess = data is not null;
         int statusCode = isSuccess ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
@@ -97,20 +97,17 @@ public class OMSResponse
     {
 
         int statusCode = spResponse.Success ? ApiStatusConstants.Created : ApiStatusConstants.UnprocessableEntity;
-
-        return new OMSResponse
-        {
-            Status = spResponse.Success,
-            ResponseCode = statusCode,
-            ResponseMessage = spResponse.Message,
-            ResponseData = spResponse.Data,
-        };
+        return GetAddUpdateResponse(spResponse, statusCode);
     }
 
-    public static OMSResponse UpdateResponse(SpResponse spResponse) 
+    public static OMSResponse UpdateResponse(SpResponse spResponse)
     {
         int statusCode = spResponse.Success ? ApiStatusConstants.OK : ApiStatusConstants.UnprocessableEntity;
+        return GetAddUpdateResponse(spResponse, statusCode);
+    }
 
+    private static OMSResponse GetAddUpdateResponse(SpResponse spResponse, int statusCode)
+    {
         return new OMSResponse
         {
             Status = spResponse.Success,

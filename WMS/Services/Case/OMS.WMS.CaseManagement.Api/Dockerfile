@@ -8,13 +8,12 @@ EXPOSE 443
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
 WORKDIR /src
 COPY ["WMS/Services/Case/OMS.WMS.CaseManagement.Api/OMS.WMS.CaseManagement.Api.csproj", "WMS/Services/Case/OMS.WMS.CaseManagement.Api/"]
+COPY ["WMS/Services/Case/OMS.WMS.CaseManagement.Service/OMS.WMS.CaseManagement.Service.csproj", "WMS/Services/Case/OMS.WMS.CaseManagement.Service/"]
 COPY ["BuildingBlocks/BuildingBlocks.Infrastructure/BuildingBlocks.Infrastructure.csproj", "BuildingBlocks/BuildingBlocks.Infrastructure/"]
 COPY ["BuildingBlocks/BuildingBlocks.Domain/BuildingBlocks.Domain.csproj", "BuildingBlocks/BuildingBlocks.Domain/"]
-
 RUN dotnet restore "WMS/Services/Case/OMS.WMS.CaseManagement.Api/OMS.WMS.CaseManagement.Api.csproj"
 COPY . .
 WORKDIR "/src/WMS/Services/Case/OMS.WMS.CaseManagement.Api"
-
 RUN dotnet build "OMS.WMS.CaseManagement.Api.csproj" -c Release -o /app/build
 
 FROM build AS publish

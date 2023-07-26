@@ -1,9 +1,9 @@
-version: '3.8'
+version: '3.9'
 
 services:
-  mssql-server:
+  mssql_server:
     image: mcr.microsoft.com/mssql/server
-    user: root
+    #user: root
 
   portainer:
     image: portainer/portainer-ce
@@ -20,6 +20,12 @@ services:
       context: .
       dockerfile:  WMS/Services/Case/OMS.WMS.CaseManagement.Api/Dockerfile
 
+  oms.wms.retailer.api:
+     image: ${DOCKER_REGISTRY-}omswmsretailerapi
+     build:
+       context: .
+       dockerfile:  WMS/Services/Retailer/OMS.WMS.Retailer.Api/Dockerfile
+
 volumes:
-  sqlserver_data:
+  #sqlserver_data:
   portainer_data:
