@@ -17,7 +17,10 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSRe
     public async Task<OMSResponse> Handle(GetCaseByIdQuery command, CancellationToken cancellationToken)
     {
         var multi = await _getQuery.GetMultipleAsync(
-            CaseQueryConstants.GetCrmCaseById, command.CaseId);
+            CaseQueryConstants.GetCrmCaseById, new
+            {
+                command.CaseId
+            });
 
         // Load main result set
         var (crmCase,

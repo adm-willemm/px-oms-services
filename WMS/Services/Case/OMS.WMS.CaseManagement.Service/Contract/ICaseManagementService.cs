@@ -6,4 +6,5 @@ public interface ICaseManagementService
     Task<OMSResponse> GetCasesByFilterAsync(GetCaseByFiltersInputModel model);
     Task<OMSResponse> GetCaseByIdAsync(string caseId);
     Task<OMSResponse> UpdateCaseDetailsAsync(UpdateCaseDetailsInputModel model);
+    Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId); 
 }
