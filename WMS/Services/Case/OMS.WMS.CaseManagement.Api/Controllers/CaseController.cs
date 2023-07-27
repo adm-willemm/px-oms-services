@@ -23,7 +23,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <returns>The result of case details creation.</returns>
         [HttpPost("CreateCaseDetails")]
         [ServiceFilter(typeof(ValidationFilterAttribute))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
@@ -104,6 +104,24 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         }
 
         /// <summary>
+        /// Creates case details.
+        /// </summary>
+        /// <param name="request">The request body containing case note.</param>
+        /// <returns>The result of case note addition.</returns>
+        [HttpPost("AddCaseNote")]
+        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> AddCaseNote([FromBody] AddCaseNoteDto request) 
+        { 
+            var caseDetailsInput = request.Adapt<AddCaseNoteInputModel>();
+            var data = await _caseManagementService.AddCaseNoteAsync(caseDetailsInput);
+            return StatusCode(data.ResponseCode, data); 
+        }
+
         /// Get a CRM case Overview by its ID.
         /// </summary>
         /// <param name="Id">The ID of the CRM case.</param>

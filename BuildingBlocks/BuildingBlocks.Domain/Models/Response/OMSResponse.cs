@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Constants;
 using System.Collections;
+using System.Linq;
 using System.Text.Json;
 
 namespace BuildingBlocks.Domain.Models.Response;
@@ -95,8 +96,11 @@ public class OMSResponse
 
     public static OMSResponse CreateResponse(SpResponse spResponse) 
     {
-
         int statusCode = spResponse.Success ? ApiStatusConstants.Created : ApiStatusConstants.UnprocessableEntity;
+        if (!(new int []{0, 1}.Contains(spResponse.Code)))
+        {
+            statusCode = spResponse.Code;
+        }
         return GetAddUpdateResponse(spResponse, statusCode);
     }
 
