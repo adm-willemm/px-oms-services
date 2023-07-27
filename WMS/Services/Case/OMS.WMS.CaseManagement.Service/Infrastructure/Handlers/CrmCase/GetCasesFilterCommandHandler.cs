@@ -38,7 +38,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
                 (
                     multi.Read<int>().FirstOrDefault(),
                     multi.Read<CrmCaseOutputModel>().ToList(),
-                    multi.Read<DistributorDetailsModel>().ToList(),
+                    multi.Read<CompanyDetailsModel>().ToList(),
                     multi.Read<CRMCaseAssignedToTeamModel>().ToList(),
                     multi.Read<CRMCaseAssignedToUserModel>().ToList(),
                     multi.Read<CRMCaseDocumentModel>().ToList(),
@@ -92,7 +92,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
                     ReferenceNo = singleCase.ReferenceNo,
 
                     // Use the FilterToOne extension method
-                    DistributorDetails = crmDistributor.FilterToOne(u => u.RegionId == newCases.GetOne()?.CompanyId && !u.RegionId.IsNotNullOrEmpty()),
+                    CompanyDetails = crmDistributor.FilterToOne(u => u.RegionId == newCases.GetOne()?.CompanyId && !u.RegionId.IsNotNullOrEmpty()),
 
                     CRMCaseAssignedToTeam = crmCaseAssignedToTeams.FilterToOne(u => u.CaseId == newCases.GetOne()?.Id && u.CaseId.IsNotNullOrEmpty()),
                     CRMCaseAssignedToUser = crmCaseAssignedToUsers.FilterToOne(u => u.CaseId == newCases.GetOne()?.Id && u.CaseId.IsNotNullOrEmpty()),
