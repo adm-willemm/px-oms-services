@@ -85,5 +85,19 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
+        /// <summary>
+        /// Get a CRM case Overview by its ID.
+        /// </summary>
+        /// <param name="Id">The ID of the CRM case.</param>
+        /// <returns>The CRM case Overview.</returns>
+        [HttpGet("GetCaseOverviewByCaseId")] 
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmCaseOverviewOutputModel))]
+        public async Task<IActionResult> GetCaseOverviewById(Guid CaseId)
+        {
+            var data = await _caseManagementService.GetCaseOverviewByIdAsync(CaseId);
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }
