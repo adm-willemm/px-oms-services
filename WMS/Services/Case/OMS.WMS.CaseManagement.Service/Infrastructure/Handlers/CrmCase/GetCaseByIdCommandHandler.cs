@@ -32,7 +32,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSRe
             crmCaseStatusChanges) =
                 (
                     multi.Read<CrmCaseOutputModel?>().GetOne(),
-                    multi.Read<DistributorDetailsModel?>().GetOne(),
+                    multi.Read<CompanyDetailsModel?>().GetOne(),
                     multi.Read<CRMCaseAssignedToTeamModel?>().GetOne(),
                     multi.Read<CRMCaseAssignedToUserModel?>().GetOne(),
                     multi.Read<CRMCaseDocumentModel>().ToList(),
@@ -42,7 +42,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSRe
 
         if (crmCase.IsNotNull())
         {
-            crmCase.DistributorDetails = crmDistributorDetails;
+            crmCase.CompanyDetails = crmDistributorDetails;
             crmCase.CRMCaseAssignedToTeam = crmCasecrmCaseAssignedToTeam;
             crmCase.CRMCaseAssignedToUser = crmCaseAssignedToUser;
             crmCase.CRMCaseDocuments = crmCaseDocuments;

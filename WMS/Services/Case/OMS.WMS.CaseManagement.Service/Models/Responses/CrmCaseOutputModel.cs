@@ -40,7 +40,7 @@
         public Guid? CreatedBy { get; set; }
 
         // CRM CASE RETAILER SELECTION
-        public DistributorDetailsModel? DistributorDetails { get; set; }
+        public CompanyDetailsModel? CompanyDetails { get; set; }
 
         // CRM CASE CATEGORY
         public CRMCaseCategoryModel? CRMCaseCategory { get; set; }
@@ -138,12 +138,12 @@
         public int SortId { get; set; } 
     }
 
-    public class DistributorDetailsModel
+    public class CompanyDetailsModel 
     {
         public Guid? RegionId { get; set; }
-        public string? DistributorName { get; }
-        public string? DistributorType { get; }
-        public string? DistributorLocation { get; }
+        public string? CompanyName { get; }
+        public string? CompanyType { get; }
+        public string? CompanyAddress { get; }
     }
 
 }
