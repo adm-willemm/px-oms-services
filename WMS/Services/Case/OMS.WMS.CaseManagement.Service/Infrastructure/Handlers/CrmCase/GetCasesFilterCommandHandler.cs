@@ -24,7 +24,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
             command.CaseFilterRequest.CrmCaseCategoryIds,
             command.CaseFilterRequest.CrmRequestTypeIds,
             command.CaseFilterRequest.Search
-        }, commandType: CommandType.StoredProcedure);
+        });
 
         // Load main result set
         var (totalCases,
@@ -34,7 +34,6 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
             crmCaseAssignedToUsers,
             crmCaseDocuments,
             crmCaseNotes,
-            crmCaseStatuses,
             crmCaseStatusChanges) =
                 (
                     multi.Read<int>().FirstOrDefault(),
@@ -44,7 +43,6 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
                     multi.Read<CRMCaseAssignedToUserModel>().ToList(),
                     multi.Read<CRMCaseDocumentModel>().ToList(),
                     multi.Read<CRMCaseNoteModel>().ToList(),
-                    multi.Read<CRMCaseStatusModel>().ToList(),
                     multi.Read<CRMCaseStatusChangeModel>().ToList()
                 );
 
@@ -59,26 +57,33 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
         {
             foreach (var Id in caseIds)
             {
-                var newCases = crmCases.Where(a => a.Id == Id).ToList();
+                var newCases = crmCases.FilterToList(a => a.Id == Id);
                 var singleCase = newCases.GetOne()!;
 
                 pagedData.CrmCaseData.Add(new CrmCaseOutputModel
                 {
                     // Assign properties directly from singleCase
                     Id = Id,
-                    IsActive = singleCase.IsActive,
                     CompanyId = singleCase.CompanyId,
+                    CompanyName = singleCase.CompanyName,
                     RegionId = singleCase.RegionId,
                     Created = singleCase.Created,
                     CreatedBy = singleCase.CreatedBy,
                     Location = singleCase.Location,
-                    CRMCaseStatusId = singleCase.CRMCaseStatusId,
-                    CRMRequestTypeId = singleCase.CRMRequestTypeId,
-                    CRMServiceCaseItemId = singleCase.CRMServiceCaseItemId,
+                    CaseStatusId = singleCase.CaseStatusId,
+                    CaseStatus = singleCase.CaseStatus,
+                    CaseStatusCode = singleCase.CaseStatusCode,
+                    CaseStatusDescription = singleCase.CaseStatusDescription,
+                    RequestTypeId = singleCase.RequestTypeId,
+                    RequestType = singleCase.RequestType,
+                    ServiceCaseItemId = singleCase.ServiceCaseItemId,
+                    ServiceCaseItem = singleCase.ServiceCaseItem,
                     CurrentStatusId = singleCase.CurrentStatusId,
                     Description = singleCase.Description,
-                    CRMServiceTypeId = singleCase.CRMServiceTypeId,
-                    CRMCaseCategoryId = singleCase.CRMCaseCategoryId,
+                    ServiceTypeId = singleCase.ServiceTypeId,
+                    ServiceType = singleCase.ServiceType,
+                    CaseCategoryId = singleCase.CaseCategoryId,
+                    CaseCategory = singleCase.CaseCategory,
                     MTTCLS = singleCase.MTTCLS,
                     MTTRES = singleCase.MTTRES,
                     MTTRSLV = singleCase.MTTRSLV,
@@ -87,16 +92,14 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
                     ReferenceNo = singleCase.ReferenceNo,
 
                     // Use the FilterToOne extension method
-                    CRMCaseStatus = crmCaseStatuses.FilterToOne(s => s.CaseStatusId == newCases.Select(a => a.CaseStatusId).GetOne()),
-
                     DistributorDetails = crmDistributor.FilterToOne(u => u.RegionId == newCases.GetOne()?.CompanyId && !u.RegionId.IsNotNullOrEmpty()),
 
-                    CRMCaseAssignedToTeam = crmCaseAssignedToTeams.FilterToOne(u => u.CRMCaseId == newCases.GetOne()?.Id && u.CRMCaseId.IsNotNullOrEmpty()),
-                    CRMCaseAssignedToUser = crmCaseAssignedToUsers.FilterToOne(u => u.CRMCaseId == newCases.GetOne()?.Id && u.CRMCaseId.IsNotNullOrEmpty()),
+                    CRMCaseAssignedToTeam = crmCaseAssignedToTeams.FilterToOne(u => u.CaseId == newCases.GetOne()?.Id && u.CaseId.IsNotNullOrEmpty()),
+                    CRMCaseAssignedToUser = crmCaseAssignedToUsers.FilterToOne(u => u.CaseId == newCases.GetOne()?.Id && u.CaseId.IsNotNullOrEmpty()),
 
-                    CRMCaseDocuments = crmCaseDocuments.FilterToList(d => d.CRMCaseId == newCases.GetOne()?.Id && d.DocumentId.IsNotEmpty()),
-                    CRMCaseNotes = crmCaseNotes.FilterToList(n => n.CRMCaseId == newCases.GetOne()?.Id && n.CRMCaseId.HasValue),
-                    CRMCaseStatusChanges = crmCaseStatusChanges.FilterToList(sc => sc.CRMCaseId == singleCase.Id)
+                    CRMCaseDocuments = crmCaseDocuments.FilterToList(d => d.CaseId == newCases.GetOne()?.Id && d.DocumentId.IsNotEmpty()),
+                    CRMCaseNotes = crmCaseNotes.FilterToList(n => n.CaseId == newCases.GetOne()?.Id && n.CaseId.HasValue),
+                    CRMCaseStatusChanges = crmCaseStatusChanges.FilterToList(sc => sc.CaseId == singleCase.Id)
                 });
             }
 

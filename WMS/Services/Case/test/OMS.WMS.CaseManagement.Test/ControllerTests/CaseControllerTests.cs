@@ -39,9 +39,9 @@
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
-            var response = Assert.IsAssignableFrom<CrmOutputPaginatedData>(successResult.Value);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
+            var response = Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
             // Add appropriate assertions based on your test case
         }
 
@@ -67,8 +67,8 @@
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<OkObjectResult>(result);
-            var successResult = Assert.IsType<OkObjectResult>(result);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
             Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
         }
 
