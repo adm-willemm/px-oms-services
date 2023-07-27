@@ -10,3 +10,4 @@ global using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 global using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmTeam;
 global using OMS.WMS.CaseManagement.Service.Models.Requests;
 global using OMS.WMS.CaseManagement.Service.Models.Responses;
+global using BuildingBlocks.Domain;

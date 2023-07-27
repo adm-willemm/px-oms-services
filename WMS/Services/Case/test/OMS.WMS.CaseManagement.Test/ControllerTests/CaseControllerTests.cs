@@ -142,14 +142,8 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
                 ResponseCode = ApiStatusConstants.OK,
             };
 
-            _caseManagementServiceMock.Setup(service => service.AssignCaseAsync(It.IsAny<AssignCaseInputModel>()))
-                .ReturnsAsync(expectedResult);
+            _caseManagementServiceMock.Setup(service => service.AssignCaseAsync(It.IsAny<AssignCaseInputModel>()));
 
-            // Act
-            var result = await _controller.AssignCase(request);
-                ResponseCode = ApiStatusConstants.Created,
-                ResponseData = Guid.NewGuid().ToString()
-            };
 
             _caseManagementServiceMock.Setup(service => service.AddCaseNoteAsync(It.IsAny<AddCaseNoteInputModel>()))
                 .ReturnsAsync(expectedResult);
@@ -164,7 +158,8 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.Equal(StatusCodes.Status201Created, objectResult.StatusCode);
             Assert.Same(expectedResult, objectResult.Value);
         }
-      
+
+        [Fact]
         public async Task GetCaseOverviewById_WhenValidCaseId_ReturnsSuccessResultWithResponseData() 
         {
             // Arrange
