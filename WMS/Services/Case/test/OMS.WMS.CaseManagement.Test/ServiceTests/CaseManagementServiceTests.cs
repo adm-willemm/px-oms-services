@@ -86,4 +86,24 @@ public class CaseManagementServiceTests
         Assert.Equal(expectedResponse, result);
         _mediatorMock.Verify(m => m.Send(It.IsAny<GetCaseByIdQuery>(), It.IsAny<CancellationToken>()), Times.Once);
     }
+
+    [Fact]
+    public async Task AddCaseNoteAsync_Should_ReturnCreatedResultOMSResponse()  
+    {
+        // Arrange
+        var inputModel = new AddCaseNoteInputModel();
+        var expectedResponse = OMSResponse.CreateResponse(new SpResponse { Success = true });
+
+        _mediatorMock
+            .Setup(m => m.Send(It.IsAny<AddCaseNoteCommand>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(expectedResponse);
+
+        // Act
+        var result = await _caseManagementService.AddCaseNoteAsync(inputModel);
+
+        // Assert
+        Assert.Equal(expectedResponse.Status, result.Status);
+        Assert.Equal(expectedResponse, result);
+        _mediatorMock.Verify(m => m.Send(It.IsAny<AddCaseNoteCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
 }

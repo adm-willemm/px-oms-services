@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.CaseManagement.Test.ControllerTests
+﻿using BuildingBlocks.Domain.Constants;
+
+namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
     public class CaseControllerTests
     {
@@ -73,7 +75,7 @@
         }
 
         [Fact]
-        public async Task CreateCaseDetails_ValidRequest_ReturnsOk()
+        public async Task CreateCaseDetails_ValidRequest_Returns201Created() 
         {
             // Arrange
             var request = new CreateCaseDetailsDto { /* Initialize with valid request data */ };
@@ -81,7 +83,7 @@
             // Mock the behavior of CreateCaseDetailsAsync
             var expectedResult = new OMSResponse
             {
-                ResponseCode = 200,
+                ResponseCode = ApiStatusConstants.Created,
                 ResponseData = Guid.NewGuid().ToString()
             };
 
@@ -94,7 +96,7 @@
             // Assert
             Assert.IsType<ObjectResult>(result);
             var objectResult = (ObjectResult)result;
-            Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
+            Assert.Equal(StatusCodes.Status201Created, objectResult.StatusCode);
             Assert.Same(expectedResult, objectResult.Value);
         }
 
@@ -124,6 +126,31 @@
         }
 
         [Fact]
+        public async Task AddCaseNote_ValidRequest_Returns201Created() 
+        {
+            // Arrange
+            var request = new AddCaseNoteDto { };
+
+            // Mock the behavior of CreateCaseDetailsAsync
+            var expectedResult = new OMSResponse
+            {
+                ResponseCode = ApiStatusConstants.Created,
+                ResponseData = Guid.NewGuid().ToString()
+            };
+
+            _caseManagementServiceMock.Setup(service => service.AddCaseNoteAsync(It.IsAny<AddCaseNoteInputModel>()))
+                .ReturnsAsync(expectedResult);
+
+            // Act
+            var result = await _controller.AddCaseNote(request);
+
+            // Assert
+            Assert.IsType<ObjectResult>(result);
+            var objectResult = (ObjectResult)result;
+            Assert.Equal(StatusCodes.Status201Created, objectResult.StatusCode);
+            Assert.Same(expectedResult, objectResult.Value);
+        }
+      
         public async Task GetCaseOverviewById_WhenValidCaseId_ReturnsSuccessResultWithResponseData() 
         {
             // Arrange
