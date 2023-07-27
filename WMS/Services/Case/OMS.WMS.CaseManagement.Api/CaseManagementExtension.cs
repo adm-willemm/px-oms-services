@@ -75,6 +75,7 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.AddValidationService<CreateCaseDetailsDto, CreateCaseDetailsValidator>();
             services.AddValidationService<UpdateCaseDetailsDto, UpdateCaseDetailsValidator>();
+            services.AddValidationService<AssignCaseDto, AssignCaseValidator>();
 
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();

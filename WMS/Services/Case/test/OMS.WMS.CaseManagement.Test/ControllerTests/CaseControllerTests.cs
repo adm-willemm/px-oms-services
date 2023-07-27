@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.CaseManagement.Test.ControllerTests
+﻿using BuildingBlocks.Domain.Constants;
+
+namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
     public class CaseControllerTests
     {
@@ -115,6 +117,31 @@
 
             // Act
             var result = await _controller.UpdateCaseDetails(request);
+
+            // Assert
+            Assert.IsType<ObjectResult>(result);
+            var objectResult = (ObjectResult)result;
+            Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
+            Assert.Same(expectedResult, objectResult.Value);
+        }
+
+        [Fact]
+        public async Task AssignCase_ValidRequest_Returns200OK() 
+        { 
+            // Arrange
+            var request = new AssignCaseDto { };
+
+            // Mock the behavior of CreateCaseDetailsAsync
+            var expectedResult = new OMSResponse
+            {
+                ResponseCode = ApiStatusConstants.OK,
+            };
+
+            _caseManagementServiceMock.Setup(service => service.AssignCaseAsync(It.IsAny<AssignCaseInputModel>()))
+                .ReturnsAsync(expectedResult);
+
+            // Act
+            var result = await _controller.AssignCase(request);
 
             // Assert
             Assert.IsType<ObjectResult>(result);
