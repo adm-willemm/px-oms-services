@@ -149,5 +149,31 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
             Assert.Same(expectedResult, objectResult.Value);
         }
+      
+        public async Task GetCaseOverviewById_WhenValidCaseId_ReturnsSuccessResultWithResponseData() 
+        {
+            // Arrange
+            var id = Guid.NewGuid(); 
+
+            var response = new OMSResponse
+            {
+                ResponseData = new CrmCaseOverviewOutputModel
+                {
+                }
+            };
+
+            _caseManagementServiceMock.Setup(mock => mock.GetCaseOverviewByIdAsync(It.IsAny<Guid>()))
+                .ReturnsAsync(response);
+
+            // Act
+            var result = await _controller.GetCaseOverviewById(id);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
+            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
+        }
+
     }
 }

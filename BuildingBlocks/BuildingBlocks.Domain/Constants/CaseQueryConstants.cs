@@ -24,6 +24,7 @@ public static class CaseQueryConstants
     public const string GetCrmCaseByFilters = "[crm].[CRMCase_GetByFilters]";
     public const string GetCrmCaseById = "[crm].[CRMCase_GetById]";
     public const string AssignCase = "[crm].[CRMCaseAssignedToUser_Assign]";
+    public const string GetCrmCaseOverviewById = "[crm].[CRMCase_GetOverview]"; 
     #endregion
 
     #region CrmTeam SP
