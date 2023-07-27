@@ -126,6 +126,11 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
+        public async Task AssignCase_ValidRequest_Returns200OK() 
+        { 
+            // Arrange
+            var request = new AssignCaseDto { };
+        }
         public async Task AddCaseNote_ValidRequest_Returns201Created() 
         {
             // Arrange
@@ -134,6 +139,14 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             // Mock the behavior of CreateCaseDetailsAsync
             var expectedResult = new OMSResponse
             {
+                ResponseCode = ApiStatusConstants.OK,
+            };
+
+            _caseManagementServiceMock.Setup(service => service.AssignCaseAsync(It.IsAny<AssignCaseInputModel>()))
+                .ReturnsAsync(expectedResult);
+
+            // Act
+            var result = await _controller.AssignCase(request);
                 ResponseCode = ApiStatusConstants.Created,
                 ResponseData = Guid.NewGuid().ToString()
             };
@@ -147,6 +160,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             // Assert
             Assert.IsType<ObjectResult>(result);
             var objectResult = (ObjectResult)result;
+            Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
             Assert.Equal(StatusCodes.Status201Created, objectResult.StatusCode);
             Assert.Same(expectedResult, objectResult.Value);
         }

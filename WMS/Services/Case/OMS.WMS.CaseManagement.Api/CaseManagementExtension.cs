@@ -75,6 +75,7 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.AddValidationService<CreateCaseDetailsDto, CreateCaseDetailsValidator>();
             services.AddValidationService<UpdateCaseDetailsDto, UpdateCaseDetailsValidator>();
+            services.AddValidationService<AssignCaseDto, AssignCaseValidator>();
             services.AddValidationService<AddCaseNoteDto, AddCaseNoteValidator>();
 
             services.AddValidationServiceFactory();
@@ -116,6 +117,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddEndpointsApiExplorer();
             services.AddSwaggerGen();
         }
+      
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
             // Configure the HTTP request pipeline.

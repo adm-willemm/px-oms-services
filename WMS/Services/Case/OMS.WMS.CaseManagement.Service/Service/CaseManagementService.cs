@@ -28,6 +28,10 @@ public sealed class CaseManagementService : ICaseManagementService
         return await _mediator.Send(new GetCaseByIdQuery(caseId));
     }
 
+    public async Task<OMSResponse> AssignCaseAsync(AssignCaseInputModel model)
+    {
+        return await _mediator.Send(new AssignCaseCommand(model)); 
+    }
     public async Task<OMSResponse> AddCaseNoteAsync(AddCaseNoteInputModel model)
     {
         return await _mediator.Send(new AddCaseNoteCommand(model)); 

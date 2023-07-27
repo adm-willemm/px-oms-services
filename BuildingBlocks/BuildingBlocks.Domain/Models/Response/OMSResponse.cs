@@ -107,6 +107,10 @@ public class OMSResponse
     public static OMSResponse UpdateResponse(SpResponse spResponse)
     {
         int statusCode = spResponse.Success ? ApiStatusConstants.OK : ApiStatusConstants.UnprocessableEntity;
+        if (!(new int[] { 0, 1 }.Contains(spResponse.Code)))
+        {
+            statusCode = spResponse.Code;
+        }
         return GetAddUpdateResponse(spResponse, statusCode);
     }
 
