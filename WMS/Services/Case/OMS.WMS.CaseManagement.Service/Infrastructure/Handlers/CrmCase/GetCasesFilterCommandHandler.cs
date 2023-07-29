@@ -57,50 +57,51 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
         {
             foreach (var Id in caseIds)
             {
-                var newCases = crmCases.FilterToList(a => a.Id == Id);
-                var singleCase = newCases.GetOne()!;
+                var singleCase = crmCases.FilterToOne(a => a.Id == Id);
 
-                pagedData.CrmCaseData.Add(new CrmCaseOutputModel
+                if (singleCase.IsNotNull())
                 {
-                    // Assign properties directly from singleCase
-                    Id = Id,
-                    CompanyId = singleCase.CompanyId,
-                    CompanyName = singleCase.CompanyName,
-                    RegionId = singleCase.RegionId,
-                    Created = singleCase.Created,
-                    CreatedBy = singleCase.CreatedBy,
-                    Location = singleCase.Location,
-                    CaseStatusId = singleCase.CaseStatusId,
-                    CaseStatus = singleCase.CaseStatus,
-                    CaseStatusCode = singleCase.CaseStatusCode,
-                    CaseStatusDescription = singleCase.CaseStatusDescription,
-                    RequestTypeId = singleCase.RequestTypeId,
-                    RequestType = singleCase.RequestType,
-                    ServiceCaseItemId = singleCase.ServiceCaseItemId,
-                    ServiceCaseItem = singleCase.ServiceCaseItem,
-                    CurrentStatusId = singleCase.CurrentStatusId,
-                    Description = singleCase.Description,
-                    ServiceTypeId = singleCase.ServiceTypeId,
-                    ServiceType = singleCase.ServiceType,
-                    CaseCategoryId = singleCase.CaseCategoryId,
-                    CaseCategory = singleCase.CaseCategory,
-                    MTTCLS = singleCase.MTTCLS,
-                    MTTRES = singleCase.MTTRES,
-                    MTTRSLV = singleCase.MTTRSLV,
-                    MTTVRFY = singleCase.MTTVRFY,
-                    ReferenceCRMCaseId = singleCase.ReferenceCRMCaseId,
-                    ReferenceNo = singleCase.ReferenceNo,
+                    pagedData.CrmCaseData.Add(new CrmCaseOutputModel
+                    {
+                        // Assign properties directly from singleCase
+                        Id = Id,
+                        CompanyId = singleCase.CompanyId,
+                        CompanyName = singleCase.CompanyName,
+                        RegionId = singleCase.RegionId,
+                        Created = singleCase.Created,
+                        CreatedBy = singleCase.CreatedBy,
+                        CaseStatusId = singleCase.CaseStatusId,
+                        CaseStatus = singleCase.CaseStatus,
+                        CaseStatusCode = singleCase.CaseStatusCode,
+                        CaseStatusDescription = singleCase.CaseStatusDescription,
+                        RequestTypeId = singleCase.RequestTypeId,
+                        RequestType = singleCase.RequestType,
+                        ServiceCaseItemId = singleCase.ServiceCaseItemId,
+                        ServiceCaseItem = singleCase.ServiceCaseItem,
+                        CurrentStatusId = singleCase.CurrentStatusId,
+                        Description = singleCase.Description,
+                        ServiceTypeId = singleCase.ServiceTypeId,
+                        ServiceType = singleCase.ServiceType,
+                        CaseCategoryId = singleCase.CaseCategoryId,
+                        CaseCategory = singleCase.CaseCategory,
+                        MTTCLS = singleCase.MTTCLS,
+                        MTTRES = singleCase.MTTRES,
+                        MTTRSLV = singleCase.MTTRSLV,
+                        MTTVRFY = singleCase.MTTVRFY,
+                        ReferenceCRMCaseId = singleCase.ReferenceCRMCaseId,
+                        ReferenceNo = singleCase.ReferenceNo,
 
-                    // Use the FilterToOne extension method
-                    CompanyDetails = crmDistributor.FilterToOne(u => u.RegionId == newCases.GetOne()?.CompanyId && !u.RegionId.IsNotNullOrEmpty()),
+                        // Use the FilterToOne extension method
+                        CompanyDetails = crmDistributor.FilterToOne(u => u.RegionId == singleCase.CompanyId),
 
-                    CRMCaseAssignedToTeam = crmCaseAssignedToTeams.FilterToOne(u => u.CaseId == newCases.GetOne()?.Id && u.CaseId.IsNotNullOrEmpty()),
-                    CRMCaseAssignedToUser = crmCaseAssignedToUsers.FilterToOne(u => u.CaseId == newCases.GetOne()?.Id && u.CaseId.IsNotNullOrEmpty()),
+                        CRMCaseAssignedToTeam = crmCaseAssignedToTeams.FilterToOne(u => u.CaseId == singleCase.Id),
+                        CRMCaseAssignedToUser = crmCaseAssignedToUsers.FilterToOne(u => u.CaseId == singleCase.Id),
 
-                    CRMCaseDocuments = crmCaseDocuments.FilterToList(d => d.CaseId == newCases.GetOne()?.Id && d.DocumentId.IsNotEmpty()),
-                    CRMCaseNotes = crmCaseNotes.FilterToList(n => n.CaseId == newCases.GetOne()?.Id && n.CaseId.HasValue),
-                    CRMCaseStatusChanges = crmCaseStatusChanges.FilterToList(sc => sc.CaseId == singleCase.Id)
-                });
+                        CRMCaseDocuments = crmCaseDocuments.FilterToList(d => d.CaseId == singleCase.Id),
+                        CRMCaseNotes = crmCaseNotes.FilterToList(n => n.CaseId == singleCase.Id),
+                        CRMCaseStatusChanges = crmCaseStatusChanges.FilterToList(sc => sc.CaseId == singleCase.Id)
+                    });
+                }
             }
 
             var details = PagedList<CrmCaseOutputModel>.Create(pagedData.CrmCaseData,

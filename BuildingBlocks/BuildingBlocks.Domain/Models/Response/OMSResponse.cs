@@ -79,6 +79,21 @@ public class OMSResponse
             ResponseData = data,
         };
     }
+    public static OMSResponse CustomExistsResponse<T>(ICollection<T>? data)
+    {
+
+        bool isSuccess = data?.Count > 0;
+        int statusCode = isSuccess ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
+
+        return new OMSResponse
+        {
+            Status = isSuccess,
+            ResponseCode = statusCode,
+            ResponseMessage = isSuccess ? "Record(s) Found" : "No record(s) found",
+            ResponseData = data,
+        };
+    }
+
 
     public static OMSResponse CustomExistsResponse<T>(T? data)
     {
@@ -91,6 +106,26 @@ public class OMSResponse
             ResponseCode = statusCode,
             ResponseMessage = isSuccess ? "Record(s) Found" : "No record(s) found",
             ResponseData = data,
+        };
+    }
+
+    public static OMSResponse CustomExistsResponse<T>(IEnumerable<T>? data)
+    {
+        var newData = data?.ToList();
+        bool isSuccess = newData?.ToList().Count > 0;
+        return GetFoundResponse(newData, isSuccess);
+    }
+
+    private static OMSResponse GetFoundResponse<T>(List<T>? newData, bool isSuccess)
+    {
+        int statusCode = isSuccess ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
+
+        return new OMSResponse
+        {
+            Status = isSuccess,
+            ResponseCode = statusCode,
+            ResponseMessage = isSuccess ? "Record(s) Found" : "No record(s) found",
+            ResponseData = newData,
         };
     }
 

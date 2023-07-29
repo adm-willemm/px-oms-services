@@ -19,7 +19,7 @@ public class GetAllCrmUsersByIdCommandHandler : IRequestHandler<GetAllCrmUsersBy
         {
             command.CompanyId
         });
-        return OMSResponse.CustomExistsResponse(crmUsers.ToList());
+        return OMSResponse.CustomExistsResponse(crmUsers);
     }
 }
 
