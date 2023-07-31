@@ -35,8 +35,8 @@ public class CompanyService : ICompanyService
     public async Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress)
     => await _companyAddressRepository.UpdateAsync(companyAddress);
 
-    public async Task<IEnumerable<Company>> GetAllCompanies()
-    => await _repository.GetAllAsync();
+    public async Task<IEnumerable<Company>> GetAllCompanies(int page, int pageSize)
+    => await _repository.GetAllAsync(page:page, pageSize:pageSize, filter:null);
 
     public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)
     => await _companyAddressRepository.GetAsync(x => x.CompanyId == companyId && x.AddressId == addressId && x.AddressTypeId == addressTypeId);

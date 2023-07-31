@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using BuildingBlocks.Domain.Entities;
+using Mapster;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
 
@@ -15,6 +16,10 @@ public class RetailerService : IRetailerService
         _repositoryTeller = repositoryTeller;
         _repositoryTerminal = repositoryTerminal;
     }
+
+
+    public async Task<IEnumerable<RetailerProfile>> GetAllRetailerProfiles(int page, int pageSize)
+    => await _repository.GetAllAsync(page: page, pageSize:pageSize, filter: null);
 
     public async Task<RetailerProfile> GetRetailerByRetailerId(string retailerId)
     => await _repository.GetAsync(x => x.RetailerId == retailerId);

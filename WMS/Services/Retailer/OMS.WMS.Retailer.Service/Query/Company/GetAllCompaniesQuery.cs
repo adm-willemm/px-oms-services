@@ -1,3 +1,3 @@
 ﻿namespace OMS.WMS.Retailer.Service.Query.Company;
 
-public class GetAllCompaniesQuery : IRequest<OMSResponse> { }
+public record GetAllCompaniesQuery(int Page, int PageSize) : IRequest<OMSResponse> { }
