@@ -6,7 +6,6 @@
         public int ServiceTypeId { get; set; } 
         public int RequestTypeId { get; set; }
         public int CaseCategoryId { get; set; }
-        public int StockItemId { get; set; }
         public int? ServiceCaseItemId { get; set; }
 
         //Case assigned Team

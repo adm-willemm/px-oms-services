@@ -26,7 +26,7 @@ public partial class CompanyControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(companies));
 
         // Act
-        var result = await _companyController.GetCompanies();
+        var result = await _companyController.GetCompanies(It.IsAny<int>(), It.IsAny<int>());
 
         // Assert
         Assert.NotNull(result);
@@ -47,7 +47,7 @@ public partial class CompanyControllerTests
             .ReturnsAsync(OMSResponse.CustomExistsResponse(companiesList));
 
         // Act
-        var result = await _companyController.GetCompanies();
+        var result = await _companyController.GetCompanies(It.IsAny<int>(), It.IsAny<int>());
 
         // Assert
         var noContentResult = Assert.IsType<ObjectResult>(result);
@@ -65,7 +65,7 @@ public partial class CompanyControllerTests
                     .ReturnsAsync(OMSResponse.CustomExistsResponse(emptyList));
 
         // Act
-        var result = await _companyController.GetCompanies();
+        var result = await _companyController.GetCompanies(It.IsAny<int>(), It.IsAny<int>());
 
         // Assert
         var okResult = Assert.IsType<ObjectResult>(result);
