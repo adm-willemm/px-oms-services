@@ -11,3 +11,5 @@ global using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmTeam;
 global using OMS.WMS.CaseManagement.Service.Models.Requests;
 global using OMS.WMS.CaseManagement.Service.Models.Responses;
 global using BuildingBlocks.Domain;
+global using BuildingBlocks.Infrastructure.ExtensionsManager;
+global using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;

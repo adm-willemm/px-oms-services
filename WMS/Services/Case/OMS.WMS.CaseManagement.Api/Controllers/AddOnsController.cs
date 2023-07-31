@@ -28,9 +28,9 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(CrmRequestTypesOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCrmRequestTypes()
+        public async Task<IActionResult> GetAllCrmRequestTypes(int? ServiceTypeId = 0)
         {
-            var data = await _crmAddOnsService.GetAllRequestTypesAsync();
+            var data = await _crmAddOnsService.GetAllRequestTypesAsync(ServiceTypeId);
             return StatusCode(data.ResponseCode, data);
         }
 
@@ -38,9 +38,9 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(CrmCaseCategoriesOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCaseCategories()
+        public async Task<IActionResult> GetAllCaseCategories(int? RequestTypeId = 0)
         {
-            var data = await _crmAddOnsService.GetAllCaseCategoriesAsync();
+            var data = await _crmAddOnsService.GetAllCaseCategoriesAsync(RequestTypeId);
             return StatusCode(data.ResponseCode, data);
         }
 
@@ -51,6 +51,26 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         public async Task<IActionResult> GetAllCaseStatuses()
         {
             var data = await _crmAddOnsService.GetAllCaseStatusesAsync();
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetAllServiceCaseTypes")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)] 
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CrmServiceCaseTypesOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetAllServiceCaseTypes()
+        {
+            var data = await _crmAddOnsService.GetAllServiceCaseTypesAsync(); 
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetAllServiceCaseItems")] 
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CrmServiceCaseItemsOutputModel), StatusCodes.Status200OK)] 
+        public async Task<IActionResult> GetAllServiceCaseItems(int? CaseCategoryId = 0)
+        {
+            var data = await _crmAddOnsService.GetAllServiceCaseItemsAsync(CaseCategoryId);
             return StatusCode(data.ResponseCode, data);
         }
     }
