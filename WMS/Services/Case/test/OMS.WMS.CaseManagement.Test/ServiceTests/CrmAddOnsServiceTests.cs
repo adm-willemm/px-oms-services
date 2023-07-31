@@ -42,7 +42,7 @@ public class CrmAddOnsServiceTests
             .ReturnsAsync(expectedResponse);
 
         // Act
-        var result = await _crmAddOnsService.GetAllRequestTypesAsync();
+        var result = await _crmAddOnsService.GetAllRequestTypesAsync(It.IsAny<int?>());
 
         // Assert
         Assert.Equal(expectedResponse, result);
@@ -60,7 +60,7 @@ public class CrmAddOnsServiceTests
             .ReturnsAsync(expectedResponse);
 
         // Act
-        var result = await _crmAddOnsService.GetAllCaseCategoriesAsync();
+        var result = await _crmAddOnsService.GetAllCaseCategoriesAsync(It.IsAny<int?>());
 
         // Assert
         Assert.Equal(expectedResponse, result);
@@ -83,5 +83,41 @@ public class CrmAddOnsServiceTests
         // Assert
         Assert.Equal(expectedResponse, result);
         _mediatorMock.Verify(m => m.Send(It.IsAny<GetAllCrmCaseStatusesQuery>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task GetAllServiceTypesAsync_Should_ReturnAllServiceCaseTypes()
+    {
+        // Arrange
+        var expectedResponse = new OMSResponse();
+
+        _mediatorMock
+            .Setup(m => m.Send(It.IsAny<GetAllCrmServiceCaseTypesQuery>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(expectedResponse);
+
+        // Act 
+        var result = await _crmAddOnsService.GetAllServiceCaseTypesAsync(); 
+
+        // Assert
+        Assert.Equal(expectedResponse, result);
+        _mediatorMock.Verify(m => m.Send(It.IsAny<GetAllCrmServiceCaseTypesQuery>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task GetAllServiceItemsAsync_Should_ReturnAllServiceCaseTypes()
+    {
+        // Arrange
+        var expectedResponse = new OMSResponse();
+
+        _mediatorMock
+            .Setup(m => m.Send(It.IsAny<GetAllCrmServiceCaseItemsQuery>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(expectedResponse);
+
+        // Act 
+        var result = await _crmAddOnsService.GetAllServiceCaseItemsAsync(It.IsAny<int?>());
+         
+        // Assert
+        Assert.Equal(expectedResponse, result);
+        _mediatorMock.Verify(m => m.Send(It.IsAny<GetAllCrmServiceCaseItemsQuery>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 }

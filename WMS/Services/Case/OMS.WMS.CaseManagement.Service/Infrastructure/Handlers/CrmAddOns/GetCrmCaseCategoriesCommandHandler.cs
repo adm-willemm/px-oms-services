@@ -1,7 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmAddOns;
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmAddOns;
 
 public class GetCrmCaseCategoriesCommandHandler : IRequestHandler<GetAllCrmCaseCategoriesQuery, OMSResponse>
 {
@@ -15,9 +12,9 @@ public class GetCrmCaseCategoriesCommandHandler : IRequestHandler<GetAllCrmCaseC
 
     public async Task<OMSResponse> Handle(GetAllCrmCaseCategoriesQuery command, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse(
+        return OMSResponse.CustomExistsResponse( 
             (await _getQuery.GetAllAsync
-            <CrmCaseCategoriesOutputModel?>(CaseQueryConstants.GetAllCrmRequestTypes)).ToList());
+            <CrmCaseCategoriesOutputModel?>(CaseQueryConstants.GetAllCrmCaseCategories, new { command.RequestTypeId })));
     }
 }
 

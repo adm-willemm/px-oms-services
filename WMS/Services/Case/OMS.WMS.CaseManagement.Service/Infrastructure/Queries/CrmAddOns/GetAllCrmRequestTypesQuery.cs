@@ -1,6 +1,11 @@
 ﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmAddOns;
 
-// Request object for retrieving all data
-public class GetAllCrmRequestTypesQuery : IRequest<OMSResponse>
+public record GetAllCrmRequestTypesQuery : IRequest<OMSResponse>
 {
+    public int? ServiceTypeId { get; set; }
+
+    public GetAllCrmRequestTypesQuery(int? serviceTypeId)
+    {
+        ServiceTypeId = serviceTypeId;
+    }
 }

@@ -13,7 +13,9 @@
 /// </summary>
 public static class CaseQueryConstants
 {
-    public const string GetAllCrmServiceTypes = "[crm].[CRMServiceType_GetAll]";
+    public const string GetAllCrmServiceTypes = "[crm].[CRMServiceType_GetAll]"; 
+    public const string GetAllCrmServiceCaseTypes = "[crm].[CRMServiceCaseType_GetAll]";
+    public const string GetAllCrmServiceCaseItems = "[crm].[CRMServiceCaseItem_GetAll]"; 
     public const string GetAllCrmRequestTypes = "[crm].[CRMRequestType_GetAll]";
     public const string GetAllCrmCaseCategories = "[crm].[CRMCaseCategory_GetAll]";
     public const string GetAllCrmCaseStatuses = "[crm].[CRMCaseStatus_GetAll]";
