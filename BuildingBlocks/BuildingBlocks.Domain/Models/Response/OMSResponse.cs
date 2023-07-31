@@ -7,7 +7,6 @@ namespace BuildingBlocks.Domain.Models.Response;
 
 public class OMSResponse 
 {
-
     public bool Status { get; set; }
     public int ResponseCode { get; set; } 
     public string? ResponseMessage { get; set; }

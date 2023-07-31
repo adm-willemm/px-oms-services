@@ -14,7 +14,7 @@ public class GetAllCompaniesHandler : IRequestHandler<GetAllCompaniesQuery, OMSR
 
     public async Task<OMSResponse> Handle(GetAllCompaniesQuery request, CancellationToken cancellationToken)
     {
-        var response = await _companyService.GetAllCompanies();
+        var response = await _companyService.GetAllCompanies(request.Page, request.PageSize);
         if(response?.Count() < 1)
             return OMSResponse.CustomExistsResponse(response);
 

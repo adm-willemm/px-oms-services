@@ -9,7 +9,7 @@ public interface ICompanyService
     Task<Company> GetCompanyByCompanyName(string companyName);
     Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest);
     Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest, Guid companyId);
-    Task<IEnumerable<Company>> GetAllCompanies();
+    Task<IEnumerable<Company>> GetAllCompanies(int page, int pageSize);
     Task<bool> UpdateCompany(Company company);
     Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress);
     Task<bool> UpdateCompanyContact(CompanyContactPerson companyContactPerson);
