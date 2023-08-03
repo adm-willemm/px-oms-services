@@ -1,11 +1,12 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Models.Responses
+﻿using Newtonsoft.Json;
+
+namespace OMS.WMS.CaseManagement.Service.Models.Responses
 {
-    public record CrmOutputPaginatedData
+    public record CrmOutputPaginatedData : PageDetails
     {
         public int TotalCases { get; set; } = 0;
-        public int CurrentPage { get; set; } = 1;
-        public int TotalPages { get; set; } = 1;
-        public int PageSize { get; set; } = 0;
+
+        [JsonProperty(Order = 2)]
         public List<CrmCaseOutputModel>? CrmCaseData { get; set; }
     }
 

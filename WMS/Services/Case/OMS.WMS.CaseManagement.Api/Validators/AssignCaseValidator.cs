@@ -1,5 +1,5 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using FluentValidation;
+using Microsoft.IdentityModel.Tokens;
 
 namespace OMS.WMS.CaseManagement.Api.Validators
 {
@@ -7,15 +7,28 @@ namespace OMS.WMS.CaseManagement.Api.Validators
     {
         public AssignCaseValidator()
         {
-            RuleFor(x => x.CaseId).NotEmpty().Must(v => v.IsNotNull()).WithMessage("Invalid CaseId.");
+            RuleFor(x => x.CaseId)
+                .NotEmpty().WithMessage("Invalid CaseId.")
+                .Must(v => v.IsNotNull()).WithMessage("Invalid CaseId.");
+
+            RuleFor(x => x)
+                .Must(BeValidAssigneeCombination)
+                .WithMessage("Please provide either Team Id or User Id, not both.");
 
             RuleFor(x => x.AssignToTeamId)
                 .NotEmpty().WithMessage("Team Id is required.")
-                .Must(v => v.IsNotNullOrEmpty()).WithMessage("Please provide a valid Crm Team Id.");
+                .When(x => x.AssignToUserId.IsNullOrEmpty()); // Only required if User Id is not provided
 
             RuleFor(x => x.AssignToUserId)
                 .NotEmpty().WithMessage("User Id is required.")
-                .Must(v => v.IsNotNullOrEmpty()).WithMessage("Please provide a valid User Id.");
+                .When(x => x.AssignToTeamId.IsNullOrEmpty()); // Only required if Team Id is not provided
+        }
+
+        private bool BeValidAssigneeCombination(AssignCaseDto assignCaseDto)
+        {
+            return (assignCaseDto.AssignToTeamId.IsNullOrEmpty() || assignCaseDto.AssignToUserId.IsNullOrEmpty()) &&
+                   (!assignCaseDto.AssignToTeamId.IsNullOrEmpty() || !assignCaseDto.AssignToUserId.IsNullOrEmpty());
         }
     }
+
 }

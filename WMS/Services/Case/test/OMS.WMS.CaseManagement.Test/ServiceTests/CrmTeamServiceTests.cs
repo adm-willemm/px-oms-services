@@ -53,27 +53,6 @@ public class CrmTeamServiceTests
     }
 
     [Fact]
-    public async Task GetAllCrmUsersByCompanyIdAsync_Should_ReturnAllCrmUsers()
-    {
-        // Arrange
-        var companyId = Guid.NewGuid();
-        var expectedResponse = new OMSResponse();
-
-        _mediatorMock
-            .Setup(m => m.Send(It.IsAny<GetAllCrmUsersByCompanyIdQuery>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(expectedResponse);
-
-        // Act
-        var result = await _crmTeamService.GetAllCrmUsersByCompanyIdAsync(companyId);
-
-        // Assert
-        Assert.Equal(expectedResponse, result);
-        _mediatorMock.Verify(
-            m => m.Send(It.Is<GetAllCrmUsersByCompanyIdQuery>(c => c.CompanyId == companyId), It.IsAny<CancellationToken>()),
-            Times.Once);
-    }
-
-    [Fact]
     public async Task GetAllCrmTeamMembersByTeamIdAsync_Should_ReturnAllCrmTeamMembers()
     {
         // Arrange

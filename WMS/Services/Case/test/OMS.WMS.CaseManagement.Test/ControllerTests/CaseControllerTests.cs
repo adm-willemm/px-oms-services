@@ -125,12 +125,14 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.Same(expectedResult, objectResult.Value);
         }
 
+        //[Fact]
+        //public async Task AssignCase_ValidRequest_Returns200OK() 
+        //{ 
+        //    // Arrange
+        //    var request = new AssignCaseDto { };
+        //}
+
         [Fact]
-        public async Task AssignCase_ValidRequest_Returns200OK() 
-        { 
-            // Arrange
-            var request = new AssignCaseDto { };
-        }
         public async Task AddCaseNote_ValidRequest_Returns201Created() 
         {
             // Arrange
