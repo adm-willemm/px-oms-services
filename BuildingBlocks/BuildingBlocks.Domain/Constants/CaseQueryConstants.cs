@@ -22,6 +22,7 @@ public static class CaseQueryConstants
 
     #region CrmCase SP
     public const string CreateCRMCaseDetails = "[crm].[CRMCase_CreateDetails]";
+    public const string DeleteCase = "[crm].[CRMCase_Delete]"; 
     public const string UpdateCRMCaseDetails = "[crm].[CRMCase_UpdateDetails]";
     public const string GetCrmCaseByFilters = "[crm].[CRMCase_GetByFilters]";
     public const string GetCrmCaseById = "[crm].[CRMCase_GetById]";
