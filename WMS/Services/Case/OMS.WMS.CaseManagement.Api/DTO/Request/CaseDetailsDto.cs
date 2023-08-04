@@ -6,13 +6,7 @@ public abstract record CaseDetailsDto
     public int ServiceTypeId { get; set; }
     public int RequestTypeId { get; set; }
     public int CaseCategoryId { get; set; }
-    public int? ServiceCaseItemId { get; set; }
-
-    //Case assigned Team
-    public Guid CrmTeamId { get; set; }
-
-    //Case Assigned User
-    public Guid CrmUserId { get; set; }
+    public int ServiceCaseItemId { get; set; }
     public string? Description { get; set; }
     public Guid? FileReferenceToken { get; set; }
 }

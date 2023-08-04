@@ -1,0 +1,56 @@
+﻿using BuildingBlocks.Infrastructure.AttributesManager;
+using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.CaseManagement.Service.Models.Requests;
+
+namespace OMS.WMS.CaseManagement.Api.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class CaseNoteController : ControllerBase
+    {
+        private readonly ICaseManagementService _caseManagementService;
+
+        public CaseNoteController(ICaseManagementService caseManagementService) 
+        {
+            _caseManagementService = caseManagementService;
+        }
+
+        /// <summary>
+        /// Creates case details.
+        /// </summary>
+        /// <param name="request">The request body containing case note.</param>
+        /// <returns>The result of case note addition.</returns>
+        [HttpPost("AddCaseNote")]
+        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> AddCaseNote([FromBody] AddCaseNoteDto request) 
+        { 
+            var caseNoteInput = request.Adapt<AddCaseNoteInputModel>();
+            var data = await _caseManagementService.AddCaseNoteAsync(caseNoteInput); 
+            return StatusCode(data.ResponseCode, data); 
+        }
+
+        /// <summary>
+        /// Creates case details.
+        /// </summary>
+        /// <param name="request">The request body containing case note.</param>
+        /// <returns>The result of case note update.</returns>
+        [HttpPut("EditCaseNote")]
+        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> UpdateCaseNote([FromBody] UpdateCaseNoteDto request) 
+        {
+            var caseNoteInput = request.Adapt<UpdateCaseNoteInputModel>();
+            var data = await _caseManagementService.UpdateCaseNoteAsync(caseNoteInput); 
+            return StatusCode(data.ResponseCode, data);  
+        }
+    }
+}
