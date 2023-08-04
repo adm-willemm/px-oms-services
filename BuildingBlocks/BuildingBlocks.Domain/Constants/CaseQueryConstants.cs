@@ -29,9 +29,10 @@ public static class CaseQueryConstants
     public const string GetCrmCaseOverviewById = "[crm].[CRMCase_GetOverview]";
     #endregion
 
-    #region CrmCase SP
+    #region CrmCaseNote SP
     public const string AddCaseNote = "[crm].[CRMCaseNote_Add]";
     public const string UpdateCaseNote = "[crm].[CRMCaseNote_Update]";
+    public const string DeleteCaseNote = "[crm].[CRMCaseNote_Delete]"; 
     #endregion
 
     #region CrmTeam SP

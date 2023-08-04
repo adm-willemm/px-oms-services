@@ -7,4 +7,6 @@ public abstract record CaseNoteDto
 }
 public record AddCaseNoteDto : CaseNoteDto { }
 
-public record UpdateCaseNoteDto : CaseNoteDto { } 
+public record UpdateCaseNoteDto : CaseNoteDto { }
+
+public record DeleteCaseNoteDto { public Guid NoteId { get; set; } }  

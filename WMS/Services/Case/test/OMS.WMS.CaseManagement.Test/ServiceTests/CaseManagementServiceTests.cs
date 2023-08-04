@@ -146,5 +146,25 @@ public class CaseManagementServiceTests
         Assert.Equal(expectedResponse, result);
         _mediatorMock.Verify(m => m.Send(It.IsAny<UpdateCaseNoteCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }
+
+    [Fact]
+    public async Task DeleteCaseNoteAsync_Should_ReturnSuccessOMSResponse() 
+    {
+        // Arrange
+        var inputModel = new DeleteCaseNoteInputModel();
+        var expectedResponse = OMSResponse.UpdateResponse(new SpResponse { Success = true });
+         
+        _mediatorMock
+            .Setup(m => m.Send(It.IsAny<DeleteCaseNoteCommand>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(expectedResponse);
+
+        // Act
+        var result = await _caseManagementService.DeleteCaseNoteAsync(inputModel);
+
+        // Assert
+        Assert.Equal(expectedResponse.Status, result.Status);
+        Assert.Equal(expectedResponse, result);
+        _mediatorMock.Verify(m => m.Send(It.IsAny<DeleteCaseNoteCommand>(), It.IsAny<CancellationToken>()), Times.Once); 
+    }
 }
  

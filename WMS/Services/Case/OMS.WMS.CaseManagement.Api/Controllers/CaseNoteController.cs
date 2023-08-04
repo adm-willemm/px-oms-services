@@ -41,16 +41,33 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <returns>The result of case note update.</returns>
         [HttpPut("EditCaseNote")]
         [ServiceFilter(typeof(ValidationFilterAttribute))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> UpdateCaseNote([FromBody] UpdateCaseNoteDto request) 
         {
             var caseNoteInput = request.Adapt<UpdateCaseNoteInputModel>();
             var data = await _caseManagementService.UpdateCaseNoteAsync(caseNoteInput); 
             return StatusCode(data.ResponseCode, data);  
+        }
+
+        /// <summary>
+        /// Creates case details.
+        /// </summary>
+        /// <param name="request">The request body containing case note.</param>
+        /// <returns>The result of case note deletion.</returns>
+        [HttpDelete("DeleteCaseNote")] 
+        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> DeleteCaseNote([FromQuery] DeleteCaseNoteDto request)  
+        {
+            var model = request.Adapt<DeleteCaseNoteInputModel>(); 
+            var data = await _caseManagementService.DeleteCaseNoteAsync(model);
+            return StatusCode(data.ResponseCode, data); 
         }
     }
 }
