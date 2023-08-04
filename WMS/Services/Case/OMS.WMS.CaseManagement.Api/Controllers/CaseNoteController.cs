@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.AttributesManager;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Service.Models.Requests;
+using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
@@ -68,6 +69,36 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var model = request.Adapt<DeleteCaseNoteInputModel>(); 
             var data = await _caseManagementService.DeleteCaseNoteAsync(model);
             return StatusCode(data.ResponseCode, data); 
+        }
+
+        /// <summary>
+        /// Get a CRM Case Note by its ID.
+        /// </summary>
+        /// <param name="Id">The ID of the CRM Case Note.</param>
+        /// <returns>The CRM Case Note.</returns>
+        [HttpGet("GetCaseNoteById")] 
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmCaseNoteOutputModel))]
+        public async Task<IActionResult> GetCaseNoteById([FromQuery] Guid Id) 
+        { 
+            var data = await _caseManagementService.GetCaseNoteByIdAsync(Id); 
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        /// <summary>
+        /// Get a CRM Case Note by Crm Case ID. 
+        /// </summary>
+        /// <param name="CaseId">The ID of the CRM Case Note.</param>
+        /// <returns>The CRM Case Notes.</returns>
+        [HttpGet("GetCaseNotesByCaseId")] 
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<CrmCaseNoteOutputModel>))]
+        public async Task<IActionResult> GetCaseNotesByCaseId([FromQuery] Guid CaseId) 
+        {
+            var data = await _caseManagementService.GetCaseNotesByCaseIdAsync(CaseId);  
+            return StatusCode(data.ResponseCode, data);
         }
     }
 }
