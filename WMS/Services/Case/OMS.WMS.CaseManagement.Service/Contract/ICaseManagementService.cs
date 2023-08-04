@@ -2,12 +2,19 @@
 
 public interface ICaseManagementService
 {
+    #region Case
     Task<OMSResponse> CreateCaseDetailsAsync(CreateCaseDetailsInputModel model);
-    Task<OMSResponse> AddCaseNoteAsync(AddCaseNoteInputModel model); 
+    Task<OMSResponse> UpdateCaseDetailsAsync(UpdateCaseDetailsInputModel model);
     Task<OMSResponse> GetCasesByFilterAsync(GetCaseByFiltersInputModel model);
     Task<OMSResponse> GetCaseByIdAsync(string caseId);
-    Task<OMSResponse> UpdateCaseDetailsAsync(UpdateCaseDetailsInputModel model);
+    Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId);
+    #endregion
+
+    #region Case Note
+    Task<OMSResponse> AddCaseNoteAsync(AddCaseNoteInputModel model);
+    Task<OMSResponse> UpdateCaseNoteAsync(UpdateCaseNoteInputModel model); 
+    #endregion
+
     Task<OMSResponse> AssignCaseAsync(AssignCaseInputModel model); 
-    Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId); 
 }
  

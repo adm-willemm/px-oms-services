@@ -2,7 +2,7 @@
 
 public class CaseManagementServiceTests
 {
-    private Mock<IMediator> _mediatorMock;
+    private readonly Mock<IMediator> _mediatorMock;
     private CaseManagementService _caseManagementService;
 
     public CaseManagementServiceTests()
@@ -100,8 +100,14 @@ public class CaseManagementServiceTests
 
         // Act
         var result = await _caseManagementService.AssignCaseAsync(inputModel);
+
+        // Assert
+        Assert.Equal(expectedResponse.Status, result.Status);
+        Assert.Equal(expectedResponse, result); 
+        _mediatorMock.Verify(m => m.Send(It.IsAny<AssignCaseCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }
-  
+
+    [Fact]
     public async Task AddCaseNoteAsync_Should_ReturnCreatedResultOMSResponse()  
     {
         // Arrange
@@ -118,6 +124,27 @@ public class CaseManagementServiceTests
         // Assert
         Assert.Equal(expectedResponse.Status, result.Status);
         Assert.Equal(expectedResponse, result);
-        _mediatorMock.Verify(m => m.Send(It.IsAny<AssignCaseCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+        _mediatorMock.Verify(m => m.Send(It.IsAny<AddCaseNoteCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact] 
+    public async Task UpdateCaseNoteAsync_Should_ReturnOKResultOMSResponse() 
+    {
+        // Arrange
+        var inputModel = new UpdateCaseNoteInputModel();
+        var expectedResponse = OMSResponse.UpdateResponse(new SpResponse { Success = true });
+
+        _mediatorMock
+            .Setup(m => m.Send(It.IsAny<UpdateCaseNoteCommand>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(expectedResponse);
+
+        // Act
+        var result = await _caseManagementService.UpdateCaseNoteAsync(inputModel);  
+
+        // Assert
+        Assert.Equal(expectedResponse.Status, result.Status);
+        Assert.Equal(expectedResponse, result);
+        _mediatorMock.Verify(m => m.Send(It.IsAny<UpdateCaseNoteCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 }
+ 
