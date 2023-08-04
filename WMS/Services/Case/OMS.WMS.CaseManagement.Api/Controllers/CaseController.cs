@@ -111,7 +111,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmCaseOverviewOutputModel))]
-        public async Task<IActionResult> GetCaseOverviewById(Guid CaseId)
+        public async Task<IActionResult> GetCaseOverviewById([FromQuery] Guid CaseId)
         {
             var data = await _caseManagementService.GetCaseOverviewByIdAsync(CaseId);
             return StatusCode(data.ResponseCode, data);

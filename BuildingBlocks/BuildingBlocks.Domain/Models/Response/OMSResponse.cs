@@ -1,6 +1,5 @@
 ﻿using BuildingBlocks.Domain.Constants;
 using System.Collections;
-using System.Linq;
 using System.Text.Json;
 
 namespace BuildingBlocks.Domain.Models.Response;
@@ -135,28 +134,37 @@ public class OMSResponse
         {
             statusCode = spResponse.Code;
         }
-        return GetAddUpdateResponse(spResponse, statusCode);
+        return GetAddUpdateDeleteResponse(spResponse, statusCode);
     }
 
     public static OMSResponse UpdateResponse(SpResponse spResponse)
+    {
+        return GetOperationResponse(spResponse);
+    }
+
+    public static OMSResponse DeleteResponse(SpResponse spResponse) 
+    {
+        return GetOperationResponse(spResponse);
+    }
+
+    private static OMSResponse GetAddUpdateDeleteResponse(SpResponse spResponse, int statusCode)
+    {
+        return new OMSResponse
+        { 
+            Status = spResponse.Success,
+            ResponseCode = statusCode,
+            ResponseMessage = spResponse.Message,
+            ResponseData = spResponse.Data,
+        };
+    }
+    private static OMSResponse GetOperationResponse(SpResponse spResponse)
     {
         int statusCode = spResponse.Success ? ApiStatusConstants.OK : ApiStatusConstants.UnprocessableEntity;
         if (!(new int[] { 0, 1 }.Contains(spResponse.Code)))
         {
             statusCode = spResponse.Code;
         }
-        return GetAddUpdateResponse(spResponse, statusCode);
-    }
-
-    private static OMSResponse GetAddUpdateResponse(SpResponse spResponse, int statusCode)
-    {
-        return new OMSResponse
-        {
-            Status = spResponse.Success,
-            ResponseCode = statusCode,
-            ResponseMessage = spResponse.Message,
-            ResponseData = spResponse.Data,
-        };
+        return GetAddUpdateDeleteResponse(spResponse, statusCode);
     }
 }
 

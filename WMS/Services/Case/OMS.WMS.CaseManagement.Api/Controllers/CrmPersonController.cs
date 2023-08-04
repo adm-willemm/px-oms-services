@@ -18,7 +18,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [HttpGet("GetAllCrmPersonsByFilter")] 
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(CrmPersonsOutputModel), StatusCodes.Status200OK)] 
+        [ProducesResponseType(typeof(CrmPersonsOutputPaginatedData), StatusCodes.Status200OK)] 
         public async Task<IActionResult> GetAllCrmPersonsByFilter([FromQuery] GetCrmPersonsByFiltersInputModel model)
         {
             var data = await _crmPersonService.GetAllCrmPersonsByFilterAsync(model);

@@ -44,6 +44,10 @@ public sealed class CaseManagementService : ICaseManagementService
     {
         return await _mediator.Send(new UpdateCaseNoteCommand(model));
     } 
+    public async Task<OMSResponse> DeleteCaseNoteAsync(DeleteCaseNoteInputModel model)  
+    {
+        return await _mediator.Send(new DeleteCaseNoteCommand(model));
+    } 
     #endregion
 
     public async Task<OMSResponse> AssignCaseAsync(AssignCaseInputModel model)
