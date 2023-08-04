@@ -19,11 +19,6 @@ public sealed class CrmTeamService : ICrmTeamService
         return await _mediator.Send(new GetAllCrmTeamQuery());
     }
 
-    public async Task<OMSResponse> GetAllCrmUsersByCompanyIdAsync(Guid companyId)
-    {
-        return await _mediator.Send(new GetAllCrmUsersByCompanyIdQuery(companyId));
-    }
-
     public async Task<OMSResponse> GetAllCrmTeamMembersByTeamIdAsync(Guid teamId)
     {
         return await _mediator.Send(new GetAllCrmTeamMembersQuery(teamId));

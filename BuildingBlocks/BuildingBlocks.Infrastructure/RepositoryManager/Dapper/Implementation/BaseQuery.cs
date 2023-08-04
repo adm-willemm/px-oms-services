@@ -1,4 +1,6 @@
-﻿using BuildingBlocks.Domain.Models.Response;
+﻿using Azure;
+using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using Dapper;
 using Microsoft.Data.SqlClient;
@@ -33,12 +35,23 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
     }
     public IEnumerable<T> GetAll<T>(string query, T? obj, int? timeout, CommandType? commandType)
     {
-        return _db.Query<T>(query, obj, commandTimeout: timeout, commandType: commandType);
+        var param = new DynamicParameters();
+        LoadProps(obj, param);
+        return _db.Query<T>(query, param, commandTimeout: timeout, commandType: commandType);
     }
 
     public Task<IEnumerable<T?>> GetAllAsync<T>(string query, object? obj, CommandType? commandType)
     {
+        var param = new DynamicParameters(); 
+        LoadProps(obj, param);
         return _db.QueryAsync<T?>(query, obj, commandType: commandType);
+    }
+
+    public Task<IEnumerable<T?>> GetFilterAsync<T>(string query, object? obj, CommandType? commandType, bool includeSortProp = false)
+    {
+        var param = new DynamicParameters(); 
+        LoadProps(obj, param, includeSortProp);
+        return _db.QueryAsync<T?>(query, param, commandType: commandType);
     }
     public async Task<T> GetGenericTypeAsync<T>(string query, object? obj, CommandType? commandType)
     { 
@@ -105,4 +118,34 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
         return _db.QuerySingle(query, obj, dbTransaction, timeout, commandType);
     }
 
+    private static void LoadProps<T>(T? obj, DynamicParameters param, bool includeSort = false)
+    {
+        if (obj.IsNotNull())
+        {
+            PropertyInfo[] properties = obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance);
+
+            // If SortBy is the last property, loop until the second to last property
+            int propertiesCount = properties.Length;
+            for (int i = 0; i < propertiesCount - (includeSort ? 0 : 1); i++)
+            {
+                PropertyInfo p = properties[i];
+                param.Add("@" + p.Name, p.GetValue(obj));
+            }
+
+            // Add SortBy, assuming it's the last property
+            //PropertyInfo sortByProperty = properties[propertiesCount - 1];
+            //param.Add("@" + sortByProperty.Name, sortByProperty.GetValue(obj));
+        }
+    }
+
+    private static void LoadProps<T>(T? obj, DynamicParameters param)
+    {
+        if (obj.IsNotNull())
+        {
+            foreach (PropertyInfo p in obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+            {
+                param.Add("@" + p.Name, p.GetValue(obj));
+            }
+        }
+    }
 }

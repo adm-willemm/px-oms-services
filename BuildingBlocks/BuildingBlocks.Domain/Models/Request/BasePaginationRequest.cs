@@ -13,6 +13,6 @@ namespace BuildingBlocks.Domain.Models.Request
             get { return _pageSize; }
             set { _pageSize = (value > maxPageSize) ? maxPageSize : value; }
         }
-        public SortByEnum SortBy { get; set; } = SortByEnum.MostRecent;
+        public virtual SortByEnum SortBy { get; set; } = SortByEnum.MostRecent;
     }
 }
