@@ -34,6 +34,8 @@ public static class CaseQueryConstants
     public const string AddCaseNote = "[crm].[CRMCaseNote_Add]";
     public const string UpdateCaseNote = "[crm].[CRMCaseNote_Update]";
     public const string DeleteCaseNote = "[crm].[CRMCaseNote_Delete]"; 
+    public const string GetCaseNoteById = "[crm].[CRMCaseNote_GetById]";  
+    public const string GetCaseNotesByCaseId = "[crm].[CRMCaseNote_GetByCaseId]";  
     #endregion
 
     #region CrmTeam SP

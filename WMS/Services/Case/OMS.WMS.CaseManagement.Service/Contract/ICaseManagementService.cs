@@ -14,6 +14,8 @@ public interface ICaseManagementService
     #region Case Note
     Task<OMSResponse> AddCaseNoteAsync(AddCaseNoteInputModel model);
     Task<OMSResponse> UpdateCaseNoteAsync(UpdateCaseNoteInputModel model);
+    Task<OMSResponse> GetCaseNoteByIdAsync(Guid Id);  
+    Task<OMSResponse> GetCaseNotesByCaseIdAsync(Guid caseId);   
     Task<OMSResponse> DeleteCaseNoteAsync(DeleteCaseNoteInputModel model); 
     #endregion
 

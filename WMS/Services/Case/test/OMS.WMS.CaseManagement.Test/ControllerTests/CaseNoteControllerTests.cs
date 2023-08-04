@@ -88,5 +88,59 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.Same(expectedResult, objectResult.Value);
         }
 
+
+        [Fact]
+        public async Task GetCaseNoteById_WhenValidNoteId_ReturnsSuccessResultWithResponseData()
+        {
+            // Arrange 
+            var id = Guid.NewGuid();
+
+            var response = new OMSResponse
+            {
+                ResponseData = new CrmCaseNoteOutputModel
+                {
+                }
+            }; 
+
+            _caseManagementServiceMock.Setup(mock => mock.GetCaseNoteByIdAsync(It.IsAny<Guid>()))
+                .ReturnsAsync(response);
+
+            // Act
+            var result = await _controller.GetCaseNoteById(id);
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
+            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
+        }
+
+        [Fact]
+        public async Task GetCaseNotesByCaseId_WhenValidCaseId_ReturnsSuccessResultWithResponseData()
+        {
+            // Arrange
+            var caseId = Guid.NewGuid(); 
+
+            var response = new OMSResponse
+            {
+                ResponseData = new List<CrmCaseNoteOutputModel> 
+                {
+                    new CrmCaseNoteOutputModel {}
+                }
+            };
+
+            _caseManagementServiceMock.Setup(mock => mock.GetCaseNotesByCaseIdAsync(It.IsAny<Guid>()))
+                .ReturnsAsync(response);
+
+            // Act
+            var result = await _controller.GetCaseNotesByCaseId(caseId); 
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.IsType<ObjectResult>(result);
+            var successResult = Assert.IsType<ObjectResult>(result);
+            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
+        }
+
     }
 }
