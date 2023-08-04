@@ -50,6 +50,26 @@ public class CaseManagementServiceTests
     }
 
     [Fact]
+    public async Task DeleteCaseAsync_Should_ReturnSuccessOMSResponse()
+    {
+        // Arrange
+        var inputModel = new DeleteCaseInputModel();
+        var expectedResponse = OMSResponse.DeleteResponse(new SpResponse { Success = true });
+
+        _mediatorMock
+            .Setup(m => m.Send(It.IsAny<DeleteCaseCommand>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(expectedResponse);
+
+        // Act
+        var result = await _caseManagementService.DeleteCaseAsync(inputModel);
+
+        // Assert
+        Assert.Equal(expectedResponse.Status, result.Status);
+        Assert.Equal(expectedResponse, result);
+        _mediatorMock.Verify(m => m.Send(It.IsAny<DeleteCaseCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
     public async Task GetCasesByFilterAsync_Should_ReturnCrmOutputPaginatedData()
     {
         // Arrange
@@ -152,7 +172,7 @@ public class CaseManagementServiceTests
     {
         // Arrange
         var inputModel = new DeleteCaseNoteInputModel();
-        var expectedResponse = OMSResponse.UpdateResponse(new SpResponse { Success = true });
+        var expectedResponse = OMSResponse.DeleteResponse(new SpResponse { Success = true });
          
         _mediatorMock
             .Setup(m => m.Send(It.IsAny<DeleteCaseNoteCommand>(), It.IsAny<CancellationToken>()))

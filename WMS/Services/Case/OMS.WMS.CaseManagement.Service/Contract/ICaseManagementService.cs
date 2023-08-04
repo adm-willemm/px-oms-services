@@ -5,6 +5,7 @@ public interface ICaseManagementService
     #region Case
     Task<OMSResponse> CreateCaseDetailsAsync(CreateCaseDetailsInputModel model);
     Task<OMSResponse> UpdateCaseDetailsAsync(UpdateCaseDetailsInputModel model);
+    Task<OMSResponse> DeleteCaseAsync(DeleteCaseInputModel model);
     Task<OMSResponse> GetCasesByFilterAsync(GetCaseByFiltersInputModel model);
     Task<OMSResponse> GetCaseByIdAsync(string caseId);
     Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId);

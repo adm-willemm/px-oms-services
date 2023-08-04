@@ -19,7 +19,10 @@ public sealed class CaseManagementService : ICaseManagementService
     {
         return await _mediator.Send(new UpdateCaseDetailsCommand(model));
     }
-
+    public async Task<OMSResponse> DeleteCaseAsync(DeleteCaseInputModel model)
+    {
+        return await _mediator.Send(new DeleteCaseCommand(model));
+    }
     public async Task<OMSResponse> GetCasesByFilterAsync(GetCaseByFiltersInputModel model)
     {
         return await _mediator.Send(new GetCasesFilterQuery(model));

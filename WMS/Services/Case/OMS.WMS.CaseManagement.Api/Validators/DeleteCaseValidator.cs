@@ -1,0 +1,14 @@
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+
+namespace OMS.WMS.CaseManagement.Api.Validators
+{
+    public class DeleteCaseValidator : AbstractValidator<DeleteCaseDto>
+    {
+        public DeleteCaseValidator()
+        {
+            RuleFor(x => x.CaseId)
+                .NotEmpty().WithMessage("Case Id is required.")
+                .Must(v => v.IsNotNullOrEmpty()).WithMessage("Case Id cannot be empty.");
+        }
+    }
+}

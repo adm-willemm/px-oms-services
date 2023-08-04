@@ -7,8 +7,8 @@ namespace OMS.WMS.CaseManagement.Api.Validators
         public DeleteCaseNoteValidator()
         {
             RuleFor(x => x.NoteId)
-                .NotEmpty().WithMessage("CaseNote Id is required.")
-                .Must(v => v.IsNotEmpty()).WithMessage("Note cannot be empty spaces.");
+                .NotEmpty().WithMessage("Case Note Id is required.")
+                .Must(v => v.IsNotEmpty()).WithMessage("Note Id cannot be empty.");
         }
     }
 }

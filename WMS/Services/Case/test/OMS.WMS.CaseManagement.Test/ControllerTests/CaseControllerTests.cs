@@ -125,13 +125,6 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.Same(expectedResult, objectResult.Value);
         }
 
-        //[Fact]
-        //public async Task AssignCase_ValidRequest_Returns200OK() 
-        //{ 
-        //    // Arrange
-        //    var request = new AssignCaseDto { };
-        //}
-
         [Fact]
         public async Task GetCaseOverviewById_WhenValidCaseId_ReturnsSuccessResultWithResponseData() 
         {
@@ -156,6 +149,31 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             Assert.IsType<ObjectResult>(result);
             var successResult = Assert.IsType<ObjectResult>(result);
             Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
+        }
+
+        [Fact]
+        public async Task DeleteCase_ValidRequest_Returns200OK()
+        {
+            // Arrange
+            var request = new DeleteCaseDto { };
+
+            // Mock the behavior of CreateCaseDetailsAsync
+            var expectedResult = new OMSResponse
+            {
+                ResponseCode = ApiStatusConstants.OK,
+            };
+
+            _caseManagementServiceMock.Setup(service => service.DeleteCaseAsync(It.IsAny<DeleteCaseInputModel>()))
+                .ReturnsAsync(expectedResult);
+
+            // Act
+            var result = await _controller.DeleteCase(request);
+
+            // Assert
+            Assert.IsType<ObjectResult>(result);
+            var objectResult = (ObjectResult)result;
+            Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
+            Assert.Same(expectedResult, objectResult.Value);
         }
 
     }

@@ -54,6 +54,23 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
+        /// <summary>
+        /// Assigns Case to team and user
+        /// </summary>
+        /// <param name="request">The request body containing case assign.</param>
+        /// <returns>The result of case deletion.</returns>
+        [HttpDelete("DeleteCase")] 
+        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> DeleteCase([FromQuery] DeleteCaseDto request) 
+        {
+            var model = request.Adapt<DeleteCaseInputModel>();
+            var data = await _caseManagementService.DeleteCaseAsync(model);
+            return StatusCode(data.ResponseCode, data);
+        }
 
         /// <summary>
         /// Get CRM cases by filters.

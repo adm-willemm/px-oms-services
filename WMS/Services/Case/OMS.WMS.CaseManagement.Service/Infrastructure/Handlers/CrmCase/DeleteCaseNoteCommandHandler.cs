@@ -13,7 +13,7 @@ public class DeleteCaseNoteCommandHandler : IRequestHandler<DeleteCaseNoteComman
     {
         var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueryConstants.DeleteCaseNote,
             command.DeleteCaseNoteInput);
-        return OMSResponse.UpdateResponse(operation);  
+        return OMSResponse.DeleteResponse(operation);  
     }
 }
 
