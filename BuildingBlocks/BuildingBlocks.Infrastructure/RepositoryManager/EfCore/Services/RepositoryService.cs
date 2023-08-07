@@ -41,7 +41,7 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
             query = query.Where(filter);
         }
 
-        query.Skip(page * pageSize)
+        query.Skip((page - 1) * pageSize)
              .Take(pageSize);
 
         return await query.ToListAsync(token);
