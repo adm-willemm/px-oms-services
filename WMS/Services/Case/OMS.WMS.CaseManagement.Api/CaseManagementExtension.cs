@@ -64,8 +64,8 @@ namespace OMS.WMS.CaseManagement.Api
         {
             services.AddHttpContextAccessor();
 
-            services.AddSingleton<ICreateUpdateQuery, BaseQuery>();
-            services.AddSingleton<IGetQuery, BaseQuery>();
+            services.AddTransient<ICreateUpdateQuery, BaseQuery>();
+            services.AddTransient<IGetQuery, BaseQuery>();
 
             //services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
 

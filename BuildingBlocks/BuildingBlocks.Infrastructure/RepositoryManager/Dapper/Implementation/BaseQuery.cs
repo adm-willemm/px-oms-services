@@ -14,14 +14,14 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
 {
     private readonly IDbConnection _db;
 
-    public static IDbConnection CreateConnection(IConfiguration configuration)
+    public IDbConnection CreateConnection(IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("oms-wms-conn");
         return new SqlConnection(connectionString);
     }
     public BaseQuery(IConfiguration configuration) 
     {
-        _db = CreateConnection(configuration);
+        _db ??= CreateConnection(configuration);
     }
 
     public T? Get<T>(string query, T? obj, CommandType? commandType)
