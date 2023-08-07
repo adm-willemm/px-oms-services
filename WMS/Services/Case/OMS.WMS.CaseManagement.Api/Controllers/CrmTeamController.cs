@@ -40,15 +40,5 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         //    var data = await _crmTeamService.GetAllCrmTeamMembersByTeamIdAsync(TeamId);
         //    return await ResponseHandler.Success(data);
         //}
-
-        [HttpGet("GetAllCrmUsersByCompanyId")]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(CrmUsersOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCrmUsersByCompanyId(Guid CompanyId)
-        {
-            var data = await _crmTeamService.GetAllCrmUsersByCompanyIdAsync(CompanyId);
-            return StatusCode(data.ResponseCode, data);
-        }
     }
 }

@@ -1,11 +1,12 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Models.Responses
+﻿using Newtonsoft.Json;
+
+namespace OMS.WMS.CaseManagement.Service.Models.Responses
 {
-    public record CrmOutputPaginatedData
+    public record CrmOutputPaginatedData : PageDetails
     {
         public int TotalCases { get; set; } = 0;
-        public int CurrentPage { get; set; } = 1;
-        public int TotalPages { get; set; } = 1;
-        public int PageSize { get; set; } = 0;
+
+        [JsonProperty(Order = 2)]
         public List<CrmCaseOutputModel>? CrmCaseData { get; set; }
     }
 
@@ -28,7 +29,6 @@
         public string? CaseStatus { get; set; } 
         public string? CaseStatusDescription { get; set; }  
         public Guid? RegionId { get; set; }
-        public string? Location { get; set; }
         public string? ReferenceNo { get; set; }
         public string? Description { get; set; }
         public Guid? ReferenceCRMCaseId { get; set; }
@@ -43,7 +43,7 @@
         public CompanyDetailsModel? CompanyDetails { get; set; }
 
         // CRM CASE CATEGORY
-        public CRMCaseCategoryModel? CRMCaseCategory { get; set; }
+        //public CRMCaseCategoryModel? CRMCaseCategory { get; set; }
 
         // CRM ASSIGNED TEAM SELECTION
         public CRMCaseAssignedToTeamModel? CRMCaseAssignedToTeam { get; set; }
@@ -58,7 +58,7 @@
         public List<CRMCaseNoteModel>? CRMCaseNotes { get; set; }
 
         // CRM CASE STATUS SELECTION
-        public CRMCaseStatusModel? CRMCaseStatus { get; set; }
+        //public CRMCaseStatusModel? CRMCaseStatus { get; set; }
 
         // CRM CASE STATUS CHANGE SELECTION
         public List<CRMCaseStatusChangeModel>? CRMCaseStatusChanges { get; set; }
@@ -135,7 +135,7 @@
         public string? CaseStatus { get; set; }
         public Guid? AssignedToUserId { get; set; }
         public string? Comment { get; set; }
-        public int SortId { get; set; } 
+        public int? SortId { get; set; } 
     }
 
     public class CompanyDetailsModel 

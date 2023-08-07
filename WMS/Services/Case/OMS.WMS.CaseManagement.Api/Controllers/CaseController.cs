@@ -54,6 +54,23 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
+        /// <summary>
+        /// Assigns Case to team and user
+        /// </summary>
+        /// <param name="request">The request body containing case assign.</param>
+        /// <returns>The result of case deletion.</returns>
+        [HttpDelete("DeleteCase")] 
+        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> DeleteCase([FromQuery] DeleteCaseDto request) 
+        {
+            var model = request.Adapt<DeleteCaseInputModel>();
+            var data = await _caseManagementService.DeleteCaseAsync(model);
+            return StatusCode(data.ResponseCode, data);
+        }
 
         /// <summary>
         /// Get CRM cases by filters.
@@ -103,25 +120,6 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
-        /// <summary>
-        /// Creates case details.
-        /// </summary>
-        /// <param name="request">The request body containing case note.</param>
-        /// <returns>The result of case note addition.</returns>
-        [HttpPost("AddCaseNote")]
-        [ServiceFilter(typeof(ValidationFilterAttribute))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> AddCaseNote([FromBody] AddCaseNoteDto request) 
-        { 
-            var caseDetailsInput = request.Adapt<AddCaseNoteInputModel>();
-            var data = await _caseManagementService.AddCaseNoteAsync(caseDetailsInput);
-            return StatusCode(data.ResponseCode, data); 
-        }
-
         /// Get a CRM case Overview by its ID.
         /// </summary>
         /// <param name="Id">The ID of the CRM case.</param>
@@ -130,7 +128,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmCaseOverviewOutputModel))]
-        public async Task<IActionResult> GetCaseOverviewById(Guid CaseId)
+        public async Task<IActionResult> GetCaseOverviewById([FromQuery] Guid CaseId)
         {
             var data = await _caseManagementService.GetCaseOverviewByIdAsync(CaseId);
             return StatusCode(data.ResponseCode, data);

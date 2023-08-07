@@ -1,6 +1,6 @@
 ﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 
-public class GetCaseByIdQuery : IRequest<OMSResponse>
+public record GetCaseByIdQuery : IRequest<OMSResponse>
 {
     public string CaseId { get; }
 

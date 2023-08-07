@@ -1,7 +1,7 @@
 ﻿namespace OMS.WMS.CaseManagement.Service.Models.Requests
 {
-    public record DeleteCaseInputModel
+    public record DeleteCaseInputModel : BaseInputModel
     {
-        public Guid Id { get; set; }
+        public Guid CaseId { get; set; }   
     }
 }

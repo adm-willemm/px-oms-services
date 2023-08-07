@@ -77,6 +77,9 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddValidationService<UpdateCaseDetailsDto, UpdateCaseDetailsValidator>();
             services.AddValidationService<AssignCaseDto, AssignCaseValidator>();
             services.AddValidationService<AddCaseNoteDto, AddCaseNoteValidator>();
+            services.AddValidationService<UpdateCaseNoteDto, UpdateCaseNoteValidator>(); 
+            services.AddValidationService<DeleteCaseNoteDto, DeleteCaseNoteValidator>();  
+            services.AddValidationService<DeleteCaseDto, DeleteCaseValidator>();  
 
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();
@@ -85,6 +88,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddScoped<ICaseManagementService, CaseManagementService>();
             services.AddScoped<ICrmAddOnsService, CrmAddOnsService>();
             services.AddScoped<ICrmTeamService, CrmTeamService>();
+            services.AddScoped<ICrmPersonService, CrmPersonService>();
 
             services.AddControllers().AddNewtonsoftJson();
 

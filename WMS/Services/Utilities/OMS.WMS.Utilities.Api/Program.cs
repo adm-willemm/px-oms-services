@@ -1,5 +1,3 @@
-using BuildingBlocks.Infrastructure.MiddlewareManager;
-using OMS.WMS.Utilities.Api.Infrastructure.Config;
 using Serilog;
 
 namespace OMS.WMS.Utilities.Api;
@@ -28,11 +26,10 @@ public class Program
                 ContentRootPath = Directory.GetCurrentDirectory(),
             });
 
+            builder.Services.ConfigureSwagger();
             builder.Services.ConfigureServices(builder.Configuration);
 
             var app = builder.Build();
-
-            app.ConfigureExceptionHandler();
 
             // Configure the HTTP request pipeline.
             app.ConfigureAppBuilder(builder.Environment);
