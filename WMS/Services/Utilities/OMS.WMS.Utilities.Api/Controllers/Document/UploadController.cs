@@ -1,6 +1,5 @@
-﻿using BuildingBlocks.Domain;
-using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Domain.Enums;
+﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.AttributesManager;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;

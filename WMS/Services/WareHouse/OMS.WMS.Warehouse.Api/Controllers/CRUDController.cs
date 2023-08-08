@@ -1,7 +1,4 @@
-﻿using BuildingBlocks.Domain;
-using BuildingBlocks.Infrastructure;
-using FluentValidation;
-using Mapster;
+﻿using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Warehouse.Api.Validators;
 using OMS.WMS.WareHouse.Service.Contract;

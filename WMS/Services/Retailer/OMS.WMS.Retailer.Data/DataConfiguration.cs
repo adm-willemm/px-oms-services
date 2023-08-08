@@ -1,5 +1,5 @@
-﻿using BuildingBlocks.Domain;
-using BuildingBlocks.Domain.Entities;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using OMS.WMS.Retailer.Data.Requests.Address;
 using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Data.Requests.Contact;

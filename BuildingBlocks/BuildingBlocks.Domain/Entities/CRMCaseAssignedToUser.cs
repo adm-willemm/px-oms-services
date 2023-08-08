@@ -1,4 +1,4 @@
-﻿namespace BuildingBlocks.Domain.Entities.CaseEntities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
 public partial class CRMCaseAssignedToUser
 {

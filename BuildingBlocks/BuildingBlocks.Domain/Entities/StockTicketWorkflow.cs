@@ -36,7 +36,7 @@ public partial class StockTicketWorkflow
 
     public virtual StockTicketStatus ToStatus { get; set; } = null!;
 
-    public virtual WareHouse? Warehouse { get; set; }
+    public virtual Warehouse? Warehouse { get; set; }
 
     public virtual Workflow Workflow { get; set; } = null!;
 }

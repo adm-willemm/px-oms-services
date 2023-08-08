@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.CaseEntities;
-
-namespace BuildingBlocks.Domain.Entities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
 public partial class CRMCaseStatus
 {
@@ -23,8 +21,6 @@ public partial class CRMCaseStatus
     public Guid? ModifiedBy { get; set; }
 
     public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChange>();
-    public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflowFromStatuses { get; } = new List<CRMCaseWorkflow>();
-    public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflowToStatuses { get; } = new List<CRMCaseWorkflow>();
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 }

@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Domain;
+﻿using BuildingBlocks.Domain.Models;
 using FluentValidation;
 
 namespace OMS.WMS.Retailer.Data.Validators.Retailers;

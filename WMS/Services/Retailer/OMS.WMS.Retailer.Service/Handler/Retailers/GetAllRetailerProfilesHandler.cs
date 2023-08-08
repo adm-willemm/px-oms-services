@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Domain;
+﻿using BuildingBlocks.Domain.Models;
 using Mapster;
 using OMS.WMS.Retailer.Service.Query.Retailer;
 

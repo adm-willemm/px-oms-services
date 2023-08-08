@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Retailer.Data.Requests.Contact;
+﻿using BuildingBlocks.Domain.Models;
+using OMS.WMS.Retailer.Data.Requests.Contact;
 using OMS.WMS.Retailer.Service.Command.Contacts;
 
 namespace OMS.WMS.Retailer.Test.ControllerTests;

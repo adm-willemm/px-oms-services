@@ -1,4 +1,4 @@
-﻿namespace BuildingBlocks.Domain.Entities.UtilitiesEntities.DocumentEntities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
 public partial class DocumentBarcode
 {

@@ -30,5 +30,5 @@ public partial class StockTake
 
     public virtual StockTakeStatus StockTakeStatus { get; set; } = null!;
 
-    public virtual WareHouse Warehouse { get; set; } = null!;
+    public virtual Warehouse Warehouse { get; set; } = null!;
 }

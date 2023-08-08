@@ -10,5 +10,5 @@ public partial class WarehouseBarcode
 
     public virtual Barcode Barcode { get; set; } = null!;
 
-    public virtual WareHouse Warehouse { get; set; } = null!;
+    public virtual Warehouse Warehouse { get; set; } = null!;
 }
