@@ -33,7 +33,7 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         return await query.ToListAsync(token);
     }
 
-    public async Task<List<TEntity>> GetAllAsync(int page, int pageSize, Expression<Func<TEntity, bool>>? filter, CancellationToken token = default)
+    public async Task<List<TEntity>> GetAllAsync(int page, int pageSize, Expression<Func<TEntity, bool>> filter, CancellationToken token = default)
     {
         IQueryable<TEntity> query = _context.Set<TEntity>();
         if (filter != null)

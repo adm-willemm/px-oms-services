@@ -1,6 +1,13 @@
 ﻿using Mapster;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Companies;
+using static Dapper.SqlMapper;
+using System.Linq.Expressions;
+using OMS.WMS.Data;
+using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json.Linq;
+using System.Linq;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 
 namespace OMS.WMS.Retailer.Service.Core.Implementation;
 
@@ -9,12 +16,14 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<Company> _repository;
     private readonly IRepositoryService<CompanyAddress> _companyAddressRepository;
     private readonly IRepositoryService<CompanyContactPerson> _companyContactRepository;
+    private readonly OMSWMSDbContext _context;
     public CompanyService(IRepositoryService<Company> repository, IRepositoryService<CompanyAddress> companyAddressRepository,
-                           IRepositoryService<CompanyContactPerson> companyContactRepository)
+                           IRepositoryService<CompanyContactPerson> companyContactRepository, OMSWMSDbContext oMSWMSDbContext)
     {
         _repository = repository;
         _companyAddressRepository = companyAddressRepository;
         _companyContactRepository = companyContactRepository;
+        _context = oMSWMSDbContext;
     }
 
     public async Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest)
@@ -35,8 +44,26 @@ public class CompanyService : ICompanyService
     public async Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress)
     => await _companyAddressRepository.UpdateAsync(companyAddress);
 
-    public async Task<IEnumerable<Company>> GetAllCompanies(int page, int pageSize)
-    => await _repository.GetAllAsync(page:page, pageSize:pageSize, filter:null);
+    public async Task<IEnumerable<Company>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter)
+    {
+        var response = _context.Companies.AsQueryable();          
+     
+        if (filter.IsNotNull())
+        {
+            if (!string.IsNullOrEmpty(filter.CompanyName))
+                response.Where(e => e.RetailerName ==  filter.CompanyName);
+
+            if (filter.CompanyType > 1)
+                response.Where(e => e.CompanyTypeId == filter.CompanyType);
+
+            response.Where(e => e.IsActive == filter.Status);
+        }            
+
+        response.Skip((page - 1) * pageSize)
+        .Take(pageSize);
+        
+        return await response.ToArrayAsync();
+    }
 
     public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)
     => await _companyAddressRepository.GetAsync(x => x.CompanyId == companyId && x.AddressId == addressId && x.AddressTypeId == addressTypeId);
