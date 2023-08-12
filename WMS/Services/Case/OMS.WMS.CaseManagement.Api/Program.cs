@@ -34,7 +34,9 @@ public class Program
             // Configure the HTTP request pipeline.
             app.ConfigureAppBuilder(builder.Environment);
 
-            app.MapControllers().RequireCors(builder.Configuration.GetValue<string>("cors-policy"));
+            //app.MapControllers().RequireCors(builder.Configuration.GetValue<string>("cors-policy"));
+
+            app.MapControllers();
 
             app.Run();
         }

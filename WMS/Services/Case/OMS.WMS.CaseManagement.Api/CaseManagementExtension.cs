@@ -96,25 +96,33 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.AddCors(options =>
             {
-                options.AddPolicy(name: Configuration.GetValue<string>("cors-policy"),
-                                  policy =>
-                                  {
-                                      policy.AllowAnyOrigin()
-                                            .AllowAnyHeader()
-                                            .AllowAnyMethod();
-                                      //policy.WithOrigins("https://localhost:4200");
-                                      //policy.SetIsOriginAllowed(host =>
-                                      //{
-                                      //    try
-                                      //    {
-                                      //        return true;
-                                      //    }
-                                      //    catch (Exception ex)
-                                      //    {
-                                      //        throw;
-                                      //    }
-                                      //});
-                                  });
+                //options.AddPolicy(name: Configuration.GetValue<string>("cors-policy"),
+                //                  policy =>
+                //                  {
+                //                      policy.AllowAnyOrigin()
+                //                            .AllowAnyHeader()
+                //                            .AllowAnyMethod();
+                //                      //policy.WithOrigins("https://localhost:4200");
+                //                      //policy.SetIsOriginAllowed(host =>
+                //                      //{
+                //                      //    try
+                //                      //    {
+                //                      //        return true;
+                //                      //    }
+                //                      //    catch (Exception ex)
+                //                      //    {
+                //                      //        throw;
+                //                      //    }
+                //                      //});
+                //                  });
+
+                options.AddPolicy(name: "AllowAllReq",
+                                 policy =>
+                                 {
+                                     policy.AllowAnyOrigin()
+                                           .AllowAnyHeader()
+                                           .AllowAnyMethod();
+                                 });
             });
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
