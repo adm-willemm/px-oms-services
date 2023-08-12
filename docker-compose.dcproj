@@ -17,6 +17,6 @@
     <None Include=".dockerignore" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="prod\" />
+    <None Remove="prod\**" />
   </ItemGroup>
 </Project>
