@@ -75,10 +75,10 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
-        public async Task CreateCaseDetails_ValidRequest_Returns201Created() 
+        public async Task CreateCase_ValidRequest_Returns201Created() 
         {
             // Arrange
-            var request = new CreateCaseDetailsDto { /* Initialize with valid request data */ };
+            var request = new CreateCaseDto { /* Initialize with valid request data */ };
 
             // Mock the behavior of CreateCaseDetailsAsync
             var expectedResult = new OMSResponse
@@ -87,11 +87,11 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
                 ResponseData = Guid.NewGuid().ToString()
             };
 
-            _caseManagementServiceMock.Setup(service => service.CreateCaseDetailsAsync(It.IsAny<CreateCaseDetailsInputModel>()))
+            _caseManagementServiceMock.Setup(service => service.CreateCaseAsync(It.IsAny<CreateCaseInputModel>()))
                 .ReturnsAsync(expectedResult);
 
             // Act
-            var result = await _controller.CreateCaseDetails(request);
+            var result = await _controller.CreateCase(request);
 
             // Assert
             Assert.IsType<ObjectResult>(result);
@@ -101,10 +101,10 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
-        public async Task UpdateCaseDetails_ValidRequest_ReturnsOk()
+        public async Task UpdateCase_ValidRequest_ReturnsOk() 
         {
             // Arrange
-            var request = new UpdateCaseDetailsDto { };
+            var request = new UpdateCaseDto { };
 
             // Mock the behavior of CreateCaseDetailsAsync
             var expectedResult = new OMSResponse
@@ -112,11 +112,11 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
                 ResponseCode = 200
             };
 
-            _caseManagementServiceMock.Setup(service => service.UpdateCaseDetailsAsync(It.IsAny<UpdateCaseDetailsInputModel>()))
+            _caseManagementServiceMock.Setup(service => service.UpdateCaseAsync(It.IsAny<UpdateCaseInputModel>()))
                 .ReturnsAsync(expectedResult);
 
             // Act
-            var result = await _controller.UpdateCaseDetails(request);
+            var result = await _controller.UpdateCase(request);
 
             // Assert
             Assert.IsType<ObjectResult>(result);

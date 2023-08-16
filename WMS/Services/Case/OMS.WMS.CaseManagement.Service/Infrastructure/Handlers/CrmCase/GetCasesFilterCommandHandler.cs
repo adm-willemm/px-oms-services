@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+using Mapster;
 using System.Data;
 
 namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
@@ -20,88 +21,27 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
         {
             command.CaseFilterRequest.PageNumber,
             command.CaseFilterRequest.PageSize,
-            command.CaseFilterRequest.CrmCaseStatusIds,
-            command.CaseFilterRequest.CrmCaseCategoryIds,
-            command.CaseFilterRequest.CrmRequestTypeIds,
+            command.CaseFilterRequest.CaseStatusIds,
+            command.CaseFilterRequest.CaseTypeIds,
             command.CaseFilterRequest.Search
         });
 
         // Load main result set
-        var (totalCases,
-            crmCases,
-            crmDistributor,
-            crmCaseAssignedToTeams,
-            crmCaseAssignedToUsers,
-            crmCaseDocuments,
-            crmCaseNotes,
-            crmCaseStatusChanges) =
-                (
-                    multi.Read<int>().FirstOrDefault(),
-                    multi.Read<CrmCaseOutputModel>().ToList(),
-                    multi.Read<CompanyDetailsModel>().ToList(),
-                    multi.Read<CRMCaseAssignedToTeamModel>().ToList(),
-                    multi.Read<CRMCaseAssignedToUserModel>().ToList(),
-                    multi.Read<CRMCaseDocumentModel>().ToList(),
-                    multi.Read<CRMCaseNoteModel>().ToList(),
-                    multi.Read<CRMCaseStatusChangeModel>().ToList()
-                );
-
-        HashSet<Guid> caseIds = crmCases.Where(c => c.Id.HasValue).Select(c => c.Id!.Value).ToHashSet();
+        var (totalCases, crmCases) = ( multi.Read<int>().FirstOrDefault(),  multi.Read<CrmCaseOutputEvaluatedModel>().ToList() );
 
         CrmOutputPaginatedData pagedData = new()
         {
             CrmCaseData = new List<CrmCaseOutputModel>()
         };
 
-        if (caseIds.IsNotNullOrEmpty())
+        if (crmCases.IsNotNullOrEmpty())
         {
-            foreach (var Id in caseIds)
+            foreach (var serviceCase in crmCases) 
             {
-                var singleCase = crmCases.FilterToOne(a => a.Id == Id);
-
-                if (singleCase.IsNotNull())
-                {
-                    pagedData.CrmCaseData.Add(new CrmCaseOutputModel
-                    {
-                        // Assign properties directly from singleCase
-                        Id = Id,
-                        CompanyId = singleCase.CompanyId,
-                        CompanyName = singleCase.CompanyName,
-                        RegionId = singleCase.RegionId,
-                        Created = singleCase.Created,
-                        CreatedBy = singleCase.CreatedBy,
-                        CaseStatusId = singleCase.CaseStatusId,
-                        CaseStatus = singleCase.CaseStatus,
-                        CaseStatusCode = singleCase.CaseStatusCode,
-                        CaseStatusDescription = singleCase.CaseStatusDescription,
-                        RequestTypeId = singleCase.RequestTypeId,
-                        RequestType = singleCase.RequestType,
-                        ServiceCaseItemId = singleCase.ServiceCaseItemId,
-                        ServiceCaseItem = singleCase.ServiceCaseItem,
-                        CurrentStatusId = singleCase.CurrentStatusId,
-                        Description = singleCase.Description,
-                        ServiceTypeId = singleCase.ServiceTypeId,
-                        ServiceType = singleCase.ServiceType,
-                        CaseCategoryId = singleCase.CaseCategoryId,
-                        CaseCategory = singleCase.CaseCategory,
-                        MTTCLS = singleCase.MTTCLS,
-                        MTTRES = singleCase.MTTRES,
-                        MTTRSLV = singleCase.MTTRSLV,
-                        MTTVRFY = singleCase.MTTVRFY,
-                        ReferenceCRMCaseId = singleCase.ReferenceCRMCaseId,
-                        ReferenceNo = singleCase.ReferenceNo,
-
-                        // Use the FilterToOne extension method
-                        CompanyDetails = crmDistributor.FilterToOne(u => u.RegionId == singleCase.CompanyId),
-
-                        CRMCaseAssignedToTeam = crmCaseAssignedToTeams.FilterToOne(u => u.CaseId == singleCase.Id),
-                        CRMCaseAssignedToUser = crmCaseAssignedToUsers.FilterToOne(u => u.CaseId == singleCase.Id),
-
-                        CRMCaseDocuments = crmCaseDocuments.FilterToList(d => d.CaseId == singleCase.Id),
-                        CRMCaseNotes = crmCaseNotes.FilterToList(n => n.CaseId == singleCase.Id),
-                        CRMCaseStatusChanges = crmCaseStatusChanges.FilterToList(sc => sc.CaseId == singleCase.Id)
-                    });
-                }
+                var data = serviceCase.Adapt<CrmCaseOutputModel>();
+                data.CompanyDetails = serviceCase.Adapt<CompanyDetailsModel>();
+                data.ContactPersonDetails = serviceCase.Adapt<CompanyContactPersonDetailsModel>();
+                pagedData.CrmCaseData.Add(data);
             }
 
             var details = PagedList<CrmCaseOutputModel>.Create(pagedData.CrmCaseData,

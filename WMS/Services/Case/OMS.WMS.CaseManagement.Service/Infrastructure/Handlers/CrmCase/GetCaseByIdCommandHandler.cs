@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-using System.Data;
+﻿using Mapster;
 
 namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
@@ -16,41 +14,19 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSRe
 
     public async Task<OMSResponse> Handle(GetCaseByIdQuery command, CancellationToken cancellationToken)
     {
-        var multi = await _getQuery.GetMultipleAsync(
-            CaseQueryConstants.GetCrmCaseById, new
-            {
-                command.CaseId
-            });
+        var crmCase = await _getQuery.GetAsync<CrmCaseOutputEvaluatedModel>(
+            CaseQueryConstants.GetCrmCaseById, new { command.CaseId });
 
-        // Load main result set
-        var (crmCase,
-            crmDistributorDetails,
-            crmCasecrmCaseAssignedToTeam,
-            crmCaseAssignedToUser,
-            crmCaseDocuments,
-            crmCaseNotes,
-            crmCaseStatusChanges) =
-                (
-                    multi.Read<CrmCaseOutputModel?>().GetOne(),
-                    multi.Read<CompanyDetailsModel?>().GetOne(),
-                    multi.Read<CRMCaseAssignedToTeamModel?>().GetOne(),
-                    multi.Read<CRMCaseAssignedToUserModel?>().GetOne(),
-                    multi.Read<CRMCaseDocumentModel>().ToList(),
-                    multi.Read<CRMCaseNoteModel>().ToList(),
-                    multi.Read<CRMCaseStatusChangeModel>().ToList()
-                );
+        CrmCaseOutputModel? data = new();
 
         if (crmCase.IsNotNull())
         {
-            crmCase.CompanyDetails = crmDistributorDetails;
-            crmCase.CRMCaseAssignedToTeam = crmCasecrmCaseAssignedToTeam;
-            crmCase.CRMCaseAssignedToUser = crmCaseAssignedToUser;
-            crmCase.CRMCaseDocuments = crmCaseDocuments;
-            crmCase.CRMCaseNotes = crmCaseNotes;
-            crmCase.CRMCaseStatusChanges = crmCaseStatusChanges;
+            data = crmCase.Adapt<CrmCaseOutputModel>();
+            data.CompanyDetails = crmCase.Adapt<CompanyDetailsModel>();
+            data.ContactPersonDetails = crmCase.Adapt<CompanyContactPersonDetailsModel>();
         }
 
-        return OMSResponse.CustomExistsResponse(crmCase);
+        return OMSResponse.CustomExistsResponse(data.Id.IsNotNullOrEmpty() ? data : null);
     }
 }
 

@@ -20,8 +20,8 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// Creates case details.
         /// </summary>
         /// <param name="request">The request body containing case details.</param>
-        /// <returns>The result of case details creation.</returns>
-        [HttpPost("CreateCaseDetails")]
+        /// <returns>The result of case creation.</returns>
+        [HttpPost("CreateCase")]
         [ServiceFilter(typeof(ValidationFilterAttribute))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
@@ -29,10 +29,10 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
         [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
-        public async Task<IActionResult> CreateCaseDetails([FromBody] CreateCaseDetailsDto request)
+        public async Task<IActionResult> CreateCase([FromBody] CreateCaseDto request)
         {
-            var caseDetailsInput = request.Adapt<CreateCaseDetailsInputModel>();
-            var data = await _caseManagementService.CreateCaseDetailsAsync(caseDetailsInput);
+            var caseDetailsInput = request.Adapt<CreateCaseInputModel>();
+            var data = await _caseManagementService.CreateCaseAsync(caseDetailsInput);
             return StatusCode(data.ResponseCode, data);
         }
 
@@ -40,17 +40,17 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// Update case details. 
         /// </summary>
         /// <param name="request">The request body containing case details.</param>
-        /// <returns>The result of case details creation.</returns>
-        [HttpPut("UpdateCaseDetails")]
+        /// <returns>The result of case creation.</returns>
+        [HttpPut("UpdateCase")]
         [ServiceFilter(typeof(ValidationFilterAttribute))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> UpdateCaseDetails([FromBody] UpdateCaseDetailsDto request)
+        public async Task<IActionResult> UpdateCase([FromBody] UpdateCaseDto request)
         {
-            var caseDetailsInput = request.Adapt<UpdateCaseDetailsInputModel>();
-            var data = await _caseManagementService.UpdateCaseDetailsAsync(caseDetailsInput);
+            var caseDetailsInput = request.Adapt<UpdateCaseInputModel>();
+            var data = await _caseManagementService.UpdateCaseAsync(caseDetailsInput);
             return StatusCode(data.ResponseCode, data);
         }
 

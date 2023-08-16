@@ -34,5 +34,15 @@ public static class GuidExtension
         return target.IsNotEmpty() ? target.ToString("N").Substring(0, 20) : "";
     }
     public static string ConvertIdToSubmissionFormat(this Guid id) => id.ToString().Replace("-", "");
+
+    public static bool IsValidGuid(this Guid? target)  
+    {
+        if (target.IsNullOrEmpty())
+        {
+            return false;
+        }
+        return Guid.TryParse(target.ToString(), out _);
+    }
+
 }
 

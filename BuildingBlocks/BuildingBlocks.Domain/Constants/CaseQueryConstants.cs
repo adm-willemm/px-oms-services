@@ -13,17 +13,17 @@
 /// </summary>
 public static class CaseQueryConstants
 {
-    public const string GetAllCrmServiceTypes = "[crm].[CRMServiceType_GetAll]"; 
-    public const string GetAllCrmServiceCaseTypes = "[crm].[CRMServiceCaseType_GetAll]";
-    public const string GetAllCrmServiceCaseItems = "[crm].[CRMServiceCaseItem_GetAll]"; 
-    public const string GetAllCrmRequestTypes = "[crm].[CRMRequestType_GetAll]";
-    public const string GetAllCrmCaseCategories = "[crm].[CRMCaseCategory_GetAll]";
-    public const string GetAllCrmCaseStatuses = "[crm].[CRMCaseStatus_GetAll]";
+    public const string GetAllCrmCaseType = "[crm].[CRMCaseType_GetAll]"; 
+    public const string GetAllCrmCaseSource = "[crm].[CRMCaseSource_GetAll]";
+    public const string GetAllCrmCaseSolutionType = "[crm].[CRMCaseSolutionType_GetAll]"; 
+    public const string GetAllCrmCaseProblemType = "[crm].[CRMCaseProblemType_GetAll]";
+    public const string GetAllCrmCaseArea = "[crm].[CRMCaseArea_GetAll]";
+    public const string GetAllCrmCasePriority = "[crm].[CRMCasePriority_GetAll]";
 
     #region CrmCase SP
-    public const string CreateCRMCaseDetails = "[crm].[CRMCase_CreateDetails]";
+    public const string CreateCRMCase = "[crm].[CRMCase_Create]";
     public const string DeleteCase = "[crm].[CRMCase_Delete]"; 
-    public const string UpdateCRMCaseDetails = "[crm].[CRMCase_UpdateDetails]";
+    public const string UpdateCRMCase = "[crm].[CRMCase_Update]"; 
     public const string GetCrmCaseByFilters = "[crm].[CRMCase_GetByFilters]";
     public const string GetCrmCaseById = "[crm].[CRMCase_GetById]";
     public const string AssignCase = "[crm].[CRMCaseAssignedToUser_Assign]";

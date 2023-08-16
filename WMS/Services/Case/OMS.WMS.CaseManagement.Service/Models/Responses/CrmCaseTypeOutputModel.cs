@@ -1,6 +1,6 @@
 ﻿namespace OMS.WMS.CaseManagement.Service.Models.Responses
 {
-    public record CrmServiceCaseTypesOutputModel : BaseOutputModel
+    public record CrmCaseTypeOutputModel : BaseOutputModel
     {
     }
 }
