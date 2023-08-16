@@ -13,56 +13,99 @@ namespace OMS.WMS.CaseManagement.Service.Models.Responses
     public record CrmCaseOutputModel
     {
         public Guid? Id { get; set; }
-        public Guid? CompanyId { get; set; }
-        public string? CompanyName { get; set; }
-        public int? ServiceTypeId { get; set; }
-        public string? ServiceType { get; set; }
-        public int? RequestTypeId { get; set; }
-        public string? RequestType { get; set; }
-        public int? CaseCategoryId { get; set; }
-        public string? CaseCategory { get; set; }
-        public int? ServiceCaseItemId { get; set; }
-        public string? ServiceCaseItem { get; set; }
-        public int? CaseStatusId { get; set; }
-        public int? CurrentStatusId { get; set; } 
-        public string? CaseStatusCode { get; set; } 
-        public string? CaseStatus { get; set; } 
-        public string? CaseStatusDescription { get; set; }  
-        public Guid? RegionId { get; set; }
+        public int CaseTypeId { get; set; }
+        public string? CaseType { get; set; }
+        public int CaseStatusId { get; set; }
+        public string? CaseStatus { get; set; }
+        public int CasePriorityId { get; set; }
+        public string? CasePriority { get; set; }
+        public int CaseAreaId { get; set; }
+        public string? CaseArea { get; set; }
+        public int CaseSourceId { get; set; }
+        public string? CaseSource { get; set; }
+        public int CaseProblemTypeId { get; set; }
+        public string? CaseProblemType { get; set; }
+        public int CaseSolutionTypeId { get; set; }
+        public string? CaseSolutionType { get; set; }
+        public int CaseWorkflowStateId { get; set; }
+        public string? CaseProblemTypeOther { get; set; }
+        public string? CaseSolutionTypeOther { get; set; }
+        public string? PostalCode { get; set; }
+        public string? AssignedTeam { get; set; }
+        public string? AssignedPerson { get; set; }
         public string? ReferenceNo { get; set; }
+        public string? CustReferenceNo { get; set; }
         public string? Description { get; set; }
-        public Guid? ReferenceCRMCaseId { get; set; }
-        public double? MTTRES { get; set; }
-        public double? MTTRSLV { get; set; }
-        public double? MTTCLS { get; set; }
-        public double? MTTVRFY { get; set; }
-        public DateTimeOffset? Created { get; set; }
-        public Guid? CreatedBy { get; set; }
+        public string? ProblemDetail { get; set; }
+        public Guid ReferenceCRMCaseId { get; set; }
+        public int CurrentStatusId { get; set; }
+        public DateTime Created { get; set; }
+        public string? CreatedBy { get; set; }
 
         // CRM CASE RETAILER SELECTION
         public CompanyDetailsModel? CompanyDetails { get; set; }
 
-        // CRM CASE CATEGORY
-        //public CRMCaseCategoryModel? CRMCaseCategory { get; set; }
+        // COMPANY CONTACT PERSON
+        public CompanyContactPersonDetailsModel? ContactPersonDetails { get; set; } 
 
-        // CRM ASSIGNED TEAM SELECTION
-        public CRMCaseAssignedToTeamModel? CRMCaseAssignedToTeam { get; set; }
-
-        // CRM ASSIGNED USER SELECTION
-        public CRMCaseAssignedToUserModel? CRMCaseAssignedToUser { get; set; }
-
-        // CRM CASE DOCUMENT SELECTION
-        public List<CRMCaseDocumentModel>? CRMCaseDocuments { get; set; }
-
-        // CRM CASE NOTE SELECTION
-        public List<CRMCaseNoteModel>? CRMCaseNotes { get; set; }
-
-        // CRM CASE STATUS SELECTION
-        //public CRMCaseStatusModel? CRMCaseStatus { get; set; }
-
-        // CRM CASE STATUS CHANGE SELECTION
-        public List<CRMCaseStatusChangeModel>? CRMCaseStatusChanges { get; set; }
     }
+
+    public record CrmCaseOutputEvaluatedModel 
+    {
+        public Guid Id { get; set; }
+        public int CaseTypeId { get; set; }
+        public string? CaseType { get; set; }
+        public int CaseStatusId { get; set; }
+        public string? CaseStatus { get; set; }
+        public int CasePriorityId { get; set; }
+        public string? CasePriority { get; set; }
+        public int CaseAreaId { get; set; }
+        public string? CaseArea { get; set; }
+        public int CaseSourceId { get; set; }
+        public string? CaseSource { get; set; }
+        public int CaseProblemTypeId { get; set; }
+        public string? CaseProblemType { get; set; }
+        public int CaseSolutionTypeId { get; set; }
+        public string? CaseSolutionType { get; set; }
+        public int CaseWorkflowStateId { get; set; }
+        public string? CaseProblemTypeOther { get; set; }
+        public string? CaseSolutionTypeOther { get; set; }
+        public string? PostalCode { get; set; }
+        public string? AssignedTeam { get; set; }
+        public string? AssignedPerson { get; set; }
+        public string? ReferenceNo { get; set; }
+        public string? CustReferenceNo { get; set; }
+        public string? Description { get; set; }
+        public string? ProblemDetail { get; set; }
+        public Guid ReferenceCRMCaseId { get; set; }
+        public int CurrentStatusId { get; set; }
+        public DateTime Created { get; set; }
+        public string? CreatedBy { get; set; }
+
+        // CRM CASE RETAILER SELECTION
+        public Guid RegionId { get; set; }
+        public Guid CompanyId { get; set; }
+        public string? CompanyName { get; set; }
+        public string? TradingAs { get; set; }
+        public Guid CompanyAddressId { get; set; }
+        public string? Line1 { get; set; }
+        public string? Line2 { get; set; }
+        public string? Line3 { get; set; }
+        public string? Line4 { get; set; }
+        public string? City { get; set; }
+        public string? Region { get; set; }
+        public string? Country { get; set; }
+
+        // COMPANY CONTACT PERSON
+        public Guid CompanyContactPersonId { get; set; }
+        public string? ContactGender { get; set; }
+        public string? ContactTitle { get; set; }
+        public string? ContactFirstName { get; set; }
+        public string? ContactOtherName { get; set; }
+        public string? ContactSurname { get; set; }
+        public string? ContactDesignation { get; set; }
+    }
+
 
     public class CRMCaseCategoryModel
     {
@@ -75,6 +118,16 @@ namespace OMS.WMS.CaseManagement.Service.Models.Responses
         public Guid? CaseId { get; set; } = null;
         public Guid? TeamId { get; set; }
         public string? TeamName { get; set; }
+    }
+    public class CompanyContactPersonDetailsModel 
+    {
+        public Guid CompanyContactPersonId { get; set; }
+        public string? ContactGender { get; set; }
+        public string? ContactTitle { get; set; }
+        public string? ContactFirstName { get; set; }
+        public string? ContactOtherName { get; set; }
+        public string? ContactSurname { get; set; }
+        public string? ContactDesignation { get; set; }
     }
 
     public class CRMCaseAssignedToUserModel
@@ -140,10 +193,18 @@ namespace OMS.WMS.CaseManagement.Service.Models.Responses
 
     public class CompanyDetailsModel 
     {
-        public Guid? RegionId { get; set; }
-        public string? CompanyName { get; }
-        public string? CompanyType { get; }
-        public string? CompanyAddress { get; }
+        public Guid RegionId { get; set; }
+        public Guid CompanyId { get; set; }
+        public string? CompanyName { get; set; }
+        public string? TradingAs { get; set; }
+        public Guid CompanyAddressId { get; set; }
+        public string? Line1 { get; set; }
+        public string? Line2 { get; set; }
+        public string? Line3 { get; set; }
+        public string? Line4 { get; set; }
+        public string? City { get; set; }
+        public string? Region { get; set; }
+        public string? Country { get; set; }
     }
 
 }

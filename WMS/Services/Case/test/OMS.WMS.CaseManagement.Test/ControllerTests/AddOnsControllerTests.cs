@@ -12,25 +12,25 @@
         }
 
         [Fact]
-        public async Task GetAllServiceTypes_ReturnsSuccessResultWithResponseData()
+        public async Task GetAllCaseArea_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
             var response = new OMSResponse
             {
-                ResponseData = new List<CrmServiceTypesOutputModel>
+                ResponseData = new List<CrmCaseAreaOutputModel>
                 {
-                    new CrmServiceTypesOutputModel
+                    new CrmCaseAreaOutputModel
                     {
                         Id = 1
                     }
                 }
             };
 
-            _addOnsMock.Setup(mock => mock.GetAllServiceTypesAsync())
+            _addOnsMock.Setup(mock => mock.GetAllCaseAreaAsync())
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetAllCrmServiceTypes();
+            var result = await _controller.GetAllCaseArea();
 
             // Assert
             Assert.NotNull(result);
@@ -40,25 +40,25 @@
         }
 
         [Fact]
-        public async Task GetAllRequestTypes_ReturnsSuccessResultWithResponseData()
+        public async Task GetAllCaseSource_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
             var response = new OMSResponse
             {
-                ResponseData = new List<CrmRequestTypesOutputModel>
+                ResponseData = new List<CrmCaseSourceOutputModel>
                 {
-                    new CrmRequestTypesOutputModel
+                    new CrmCaseSourceOutputModel
                     {
                         Id = 1
                     }
                 }
             };
 
-            _addOnsMock.Setup(mock => mock.GetAllRequestTypesAsync(It.IsAny<int?>()))
+            _addOnsMock.Setup(mock => mock.GetAllCaseSourceAsync())
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetAllCrmRequestTypes();
+            var result = await _controller.GetAllCaseSource();
 
             // Assert
             Assert.NotNull(result);
@@ -68,26 +68,26 @@
         }
 
         [Fact]
-        public async Task GetAllCaseCategories_ReturnsSuccessResultWithResponseData()
+        public async Task GetAllCasePriority_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
             var response = new OMSResponse
             {
                 ResponseCode = 200,
-                ResponseData = new List<CrmCaseCategoriesOutputModel>
+                ResponseData = new List<CrmCasePriorityOutputModel>
                 {
-                    new CrmCaseCategoriesOutputModel
+                    new CrmCasePriorityOutputModel
                     {
                         Id = 1
                     }
                 }
             };
 
-            _addOnsMock.Setup(mock => mock.GetAllCaseCategoriesAsync(It.IsAny<int?>()))
+            _addOnsMock.Setup(mock => mock.GetAllCasePriorityAsync())
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetAllCaseCategories();
+            var result = await _controller.GetAllCasePriority();
 
             // Assert
             Assert.NotNull(result);
@@ -97,25 +97,25 @@
         }
 
         [Fact]
-        public async Task GetAllCaseStatuses_ReturnsSuccessResultWithResponseData()
+        public async Task GetAllCaseType_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
             var response = new OMSResponse
             {
-                ResponseData = new List<CrmCaseStatusesOutputModel>
+                ResponseData = new List<CrmCaseTypeOutputModel>
                 {
-                    new CrmCaseStatusesOutputModel
+                    new CrmCaseTypeOutputModel
                     {
                         Id = 1
                     }
                 }
             };
 
-            _addOnsMock.Setup(mock => mock.GetAllCaseStatusesAsync())
+            _addOnsMock.Setup(mock => mock.GetAllCaseTypeAsync())
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetAllCaseStatuses();
+            var result = await _controller.GetAllCaseType();
 
             // Assert
             Assert.NotNull(result);
@@ -125,25 +125,25 @@
         }
 
         [Fact]
-        public async Task GetAllServiceCaseTypes_ReturnsSuccessResultWithResponseData()
+        public async Task GetAllCaseProblemType_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
             var response = new OMSResponse
             {
-                ResponseData = new List<CrmServiceCaseTypesOutputModel>
+                ResponseData = new List<CrmCaseProblemTypeOutputModel>
                 {
-                    new CrmServiceCaseTypesOutputModel
+                    new CrmCaseProblemTypeOutputModel
                     {
                         Id = 1
                     }
                 }
             };
 
-            _addOnsMock.Setup(mock => mock.GetAllServiceCaseTypesAsync())
+            _addOnsMock.Setup(mock => mock.GetAllCaseProblemTypeAsync())
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetAllServiceCaseTypes();
+            var result = await _controller.GetAllCaseProblemType();
 
             // Assert
             Assert.NotNull(result);
@@ -153,25 +153,25 @@
         }
 
         [Fact]
-        public async Task GetAllServiceCaseItems_ReturnsSuccessResultWithResponseData() 
+        public async Task GetAllCaseSolutionType_ReturnsSuccessResultWithResponseData() 
         {
             // Arrange
             var response = new OMSResponse
             {
-                ResponseData = new List<CrmServiceCaseItemsOutputModel>
+                ResponseData = new List<CrmCaseSolutionTypeOutputModel>
                 {
-                    new CrmServiceCaseItemsOutputModel
+                    new CrmCaseSolutionTypeOutputModel
                     { 
                         Id = 1
                     }
                 }
             };
 
-            _addOnsMock.Setup(mock => mock.GetAllServiceCaseItemsAsync(It.IsAny<int?>()))
+            _addOnsMock.Setup(mock => mock.GetAllCaseSolutionTypeAsync())
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetAllServiceCaseItems();
+            var result = await _controller.GetAllCaseSolutionType();
              
             // Assert
             Assert.NotNull(result);

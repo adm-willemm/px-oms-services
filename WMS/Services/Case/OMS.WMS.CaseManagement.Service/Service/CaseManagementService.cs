@@ -10,14 +10,14 @@ public sealed class CaseManagementService : ICaseManagementService
     }
 
     #region Case
-    public async Task<OMSResponse> CreateCaseDetailsAsync(CreateCaseDetailsInputModel model)
+    public async Task<OMSResponse> CreateCaseAsync(CreateCaseInputModel model)
     {
-        return await _mediator.Send(new CreateCaseDetailsCommand(model));
-    }
+        return await _mediator.Send(new CreateCaseCommand(model));
+    } 
 
-    public async Task<OMSResponse> UpdateCaseDetailsAsync(UpdateCaseDetailsInputModel model)
+    public async Task<OMSResponse> UpdateCaseAsync(UpdateCaseInputModel model)
     {
-        return await _mediator.Send(new UpdateCaseDetailsCommand(model));
+        return await _mediator.Send(new UpdateCaseCommand(model));
     }
     public async Task<OMSResponse> DeleteCaseAsync(DeleteCaseInputModel model)
     {

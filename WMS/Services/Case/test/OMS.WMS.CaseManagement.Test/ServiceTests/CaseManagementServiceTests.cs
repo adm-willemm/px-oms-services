@@ -12,41 +12,41 @@ public class CaseManagementServiceTests
     }
 
     [Fact]
-    public async Task CreateCaseDetailsAsync_Should_ReturnOMSResponse()
+    public async Task CreateCaseAsync_Should_ReturnOMSResponse()
     {
         // Arrange
-        var inputModel = new CreateCaseDetailsInputModel();
+        var inputModel = new CreateCaseInputModel();
         var expectedResponse = new OMSResponse();
 
         _mediatorMock
-            .Setup(m => m.Send(It.IsAny<CreateCaseDetailsCommand>(), It.IsAny<CancellationToken>()))
+            .Setup(m => m.Send(It.IsAny<CreateCaseCommand>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(expectedResponse);
 
         // Act
-        var result = await _caseManagementService.CreateCaseDetailsAsync(inputModel);
+        var result = await _caseManagementService.CreateCaseAsync(inputModel);
 
         // Assert
         Assert.Equal(expectedResponse, result);
-        _mediatorMock.Verify(m => m.Send(It.IsAny<CreateCaseDetailsCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+        _mediatorMock.Verify(m => m.Send(It.IsAny<CreateCaseCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
-    public async Task UpdateCaseDetailsAsync_Should_ReturnOMSResponse()
+    public async Task UpdateCaseAsync_Should_ReturnOMSResponse()
     {
         // Arrange
-        var inputModel = new UpdateCaseDetailsInputModel();
+        UpdateCaseInputModel inputModel = new();
         var expectedResponse = new OMSResponse();
 
         _mediatorMock
-            .Setup(m => m.Send(It.IsAny<UpdateCaseDetailsCommand>(), It.IsAny<CancellationToken>()))
+            .Setup(m => m.Send(It.IsAny<UpdateCaseCommand>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(expectedResponse);
 
         // Act
-        var result = await _caseManagementService.UpdateCaseDetailsAsync(inputModel);
+        var result = await _caseManagementService.UpdateCaseAsync(inputModel);
 
         // Assert
         Assert.Equal(expectedResponse, result);
-        _mediatorMock.Verify(m => m.Send(It.IsAny<UpdateCaseDetailsCommand>(), It.IsAny<CancellationToken>()), Times.Once);
+        _mediatorMock.Verify(m => m.Send(It.IsAny<UpdateCaseCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]

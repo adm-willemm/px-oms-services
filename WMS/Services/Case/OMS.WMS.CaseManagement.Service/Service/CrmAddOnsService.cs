@@ -9,33 +9,33 @@ public sealed class CrmAddOnsService : ICrmAddOnsService
         _mediator = mediator;
     }
 
-    public async Task<OMSResponse> GetAllServiceTypesAsync()
+    public async Task<OMSResponse> GetAllCaseAreaAsync()
     {
-        return await _mediator.Send(new GetAllCrmServiceTypesQuery());
-    } 
-
-    public async Task<OMSResponse> GetAllRequestTypesAsync(int? serviceTypeId) 
-    {
-        return await _mediator.Send(new GetAllCrmRequestTypesQuery(serviceTypeId));
+        return await _mediator.Send(new GetCrmCaseAreaQuery());
     }
 
-    public async Task<OMSResponse> GetAllCaseCategoriesAsync(int? requestTypeId)
+    public async Task<OMSResponse> GetAllCasePriorityAsync()
     {
-        return await _mediator.Send(new GetAllCrmCaseCategoriesQuery(requestTypeId));
+        return await _mediator.Send(new GetCrmCasePriorityQuery());
     }
 
-    public async Task<OMSResponse> GetAllCaseStatusesAsync()
+    public async Task<OMSResponse> GetAllCaseProblemTypeAsync()
     {
-        return await _mediator.Send(new GetAllCrmCaseStatusesQuery());
+        return await _mediator.Send(new GetCrmCaseProblemTypeQuery());
     }
 
-    public async Task<OMSResponse> GetAllServiceCaseTypesAsync()
+    public async Task<OMSResponse> GetAllCaseSolutionTypeAsync()
     {
-        return await _mediator.Send(new GetAllCrmServiceCaseTypesQuery()); 
+        return await _mediator.Send(new GetCrmCaseSolutionTypeQuery());
     }
 
-    public async Task<OMSResponse> GetAllServiceCaseItemsAsync(int? caseCategoryId)
+    public async Task<OMSResponse> GetAllCaseSourceAsync()
     {
-        return await _mediator.Send(new GetAllCrmServiceCaseItemsQuery(caseCategoryId)); 
+        return await _mediator.Send(new GetCrmCaseSourceQuery());
+    }
+
+    public async Task<OMSResponse> GetAllCaseTypeAsync()
+    {
+        return await _mediator.Send(new GetCrmCaseTypeQuery()); 
     }
 }
