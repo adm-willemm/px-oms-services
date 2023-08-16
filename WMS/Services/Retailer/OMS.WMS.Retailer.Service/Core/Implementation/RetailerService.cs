@@ -1,7 +1,11 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Data;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
+using OMS.WMS.Retailer.Data.Requests.Retailers;
 
 namespace OMS.WMS.Retailer.Service.Core.Implementation;
 
@@ -10,16 +14,40 @@ public class RetailerService : IRetailerService
     private readonly IRepositoryService<RetailerProfile> _repository;
     private readonly IRepositoryService<RetailerTeller> _repositoryTeller;
     private readonly IRepositoryService<RetailerTerminal> _repositoryTerminal;
-    public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal)
+    private readonly OMSWMSDbContext _context;
+    public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal, OMSWMSDbContext context)
     {
+        _context = context;
         _repository = repository;
         _repositoryTeller = repositoryTeller;
         _repositoryTerminal = repositoryTerminal;
     }
 
 
-    public async Task<IEnumerable<RetailerProfile>> GetAllRetailerProfiles(int page, int pageSize)
-    => await _repository.GetAllAsync(page: page, pageSize:pageSize, filter: null);
+    public async Task<IEnumerable<RetailerProfile>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter)
+    {
+        var response = _context.RetailerProfiles.AsQueryable();
+
+        if (getRetailerFilter.IsNotNull())
+        {
+            if (!string.IsNullOrEmpty(getRetailerFilter.RetailerId))
+                response.Where(e => e.RetailerId == getRetailerFilter.RetailerId);
+
+            if(getRetailerFilter.RetailerStatusId > 0)
+                response.Where(e => e.RetailerStatusId == getRetailerFilter.RetailerStatusId);
+
+            if (getRetailerFilter.RetailerTypeId > 0)
+                response.Where(e => e.RetailerTypeId == getRetailerFilter.RetailerTypeId);
+
+
+            response.Where(e => e.IsActive == getRetailerFilter.Status);
+        }
+
+        response.Skip((page - 1) * pageSize)
+        .Take(pageSize);
+
+        return await response.ToArrayAsync();
+    }
 
     public async Task<RetailerProfile> GetRetailerByRetailerId(string retailerId)
     => await _repository.GetAsync(x => x.RetailerId == retailerId);
