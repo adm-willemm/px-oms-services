@@ -7,7 +7,7 @@ using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
 using OMS.WMS.Retailer.Data.Requests.Retailers;
 
-namespace OMS.WMS.Retailer.Service.Core.Implementation;
+namespace OMS.WMS.Retailer.Service;
 
 public class RetailerService : IRetailerService
 {
@@ -33,7 +33,7 @@ public class RetailerService : IRetailerService
             if (!string.IsNullOrEmpty(getRetailerFilter.RetailerId))
                 response.Where(e => e.RetailerId == getRetailerFilter.RetailerId);
 
-            if(getRetailerFilter.RetailerStatusId > 0)
+            if (getRetailerFilter.RetailerStatusId > 0)
                 response.Where(e => e.RetailerStatusId == getRetailerFilter.RetailerStatusId);
 
             if (getRetailerFilter.RetailerTypeId > 0)
