@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.Retailer.Test.ControllerTests;
+﻿using OMS.WMS.Retailer.Api.Controllers;
+
+namespace OMS.WMS.Retailer.Test.ControllerTests;
 
 public partial class RetailerControllerTests
 {
@@ -25,8 +27,8 @@ public partial class RetailerControllerTests
         _mediatorMock.Setup(m => m.Send(It.IsAny<GetAllRetailerProfilesQuery>(), default))
             .ReturnsAsync(OMSResponse.SuccessResponse(retailers));
 
-        // Act
-        var result = await _retailerController.GetAllRetailerProfiles(page:1,pageSize:1);
+        // Act        
+        var result = await _retailerController.GetAllRetailerProfiles(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<GetRetailerFilter>());
 
         // Assert
         Assert.NotNull(result);
@@ -46,7 +48,7 @@ public partial class RetailerControllerTests
                     .ReturnsAsync(OMSResponse.CustomExistsResponse(emptyList));
 
         // Act
-        var result = await _retailerController.GetAllRetailerProfiles(page: 1, pageSize: 1);
+        var result = await _retailerController.GetAllRetailerProfiles(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<GetRetailerFilter>());
 
         // Assert
         var okResult = Assert.IsType<ObjectResult>(result);
