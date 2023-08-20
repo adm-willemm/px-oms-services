@@ -1,3 +1,5 @@
-﻿namespace OMS.WMS.Retailer.Service.Query.Retailer;
+﻿using OMS.WMS.Retailer.Data.Requests.Retailers;
 
-public record GetAllRetailerProfilesQuery(int Page, int PageSize) : IRequest<OMSResponse>;
+namespace OMS.WMS.Retailer.Service.Query.Retailer;
+
+public record GetAllRetailerProfilesQuery(int Page, int PageSize, GetRetailerFilter GetRetailerFilter) : IRequest<OMSResponse>;

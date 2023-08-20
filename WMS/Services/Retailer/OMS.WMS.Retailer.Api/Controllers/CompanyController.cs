@@ -18,7 +18,7 @@ public class CompanyController : ControllerBase
 
     [Produces("application/json")]
     [HttpGet, Route("GetCompanies/{page}/{pageSize}")]
-    public async Task<IActionResult> GetCompanies(int page, int pageSize, [FromBody] GetCompanyFilter filters)
+    public async Task<IActionResult> GetCompanies(int page, int pageSize, [FromQuery] GetCompanyFilter filters)
     {
         var response = await _mediator.Send(new GetAllCompaniesQuery(page, pageSize, filters));
         return StatusCode(response.ResponseCode, response.ResponseData);

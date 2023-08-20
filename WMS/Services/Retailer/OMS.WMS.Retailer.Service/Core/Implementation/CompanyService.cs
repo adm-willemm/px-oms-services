@@ -1,13 +1,9 @@
-﻿using Mapster;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
+using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Data;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Companies;
-using static Dapper.SqlMapper;
-using System.Linq.Expressions;
-using OMS.WMS.Data;
-using Microsoft.EntityFrameworkCore;
-using Newtonsoft.Json.Linq;
-using System.Linq;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
 
 namespace OMS.WMS.Retailer.Service.Core.Implementation;
 

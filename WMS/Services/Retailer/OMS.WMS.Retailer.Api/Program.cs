@@ -7,6 +7,7 @@ using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
 using OMS.WMS.Retailer.Api.Middleware;
+using OMS.WMS.Retailer.Service;
 using OMS.WMS.Retailer.Service.Core.Implementation;
 using OMS.WMS.Retailer.Service.Core.Interfaces;
 using OMS.WMS.Retailer.Service.Handler.Retailers;
