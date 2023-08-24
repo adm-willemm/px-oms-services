@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.Retailer.Test.ControllerTests;
+﻿using BuildingBlocks.Domain.Models;
+
+namespace OMS.WMS.Retailer.Test.ControllerTests;
 
 public partial class CompanyControllerTests
 {

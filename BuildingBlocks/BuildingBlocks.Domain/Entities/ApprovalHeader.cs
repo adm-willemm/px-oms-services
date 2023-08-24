@@ -34,5 +34,5 @@ public partial class ApprovalHeader
 
     public virtual StockTicketApprovalHeader? StockTicketApprovalHeader { get; set; }
 
-    public virtual WareHouse? Warehouse { get; set; }
+    public virtual Warehouse? Warehouse { get; set; }
 }

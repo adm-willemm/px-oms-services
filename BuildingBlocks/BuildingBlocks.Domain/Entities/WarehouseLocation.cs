@@ -30,7 +30,7 @@ public partial class WarehouseLocation
 
     public virtual ICollection<InventoryWarehouseLocation> InventoryWarehouseLocations { get; } = new List<InventoryWarehouseLocation>();
 
-    public virtual WareHouse Warehouse { get; set; } = null!;
+    public virtual Warehouse Warehouse { get; set; } = null!;
 
     public virtual WarehouseLocationBarcode? WarehouseLocationBarcode { get; set; }
 }

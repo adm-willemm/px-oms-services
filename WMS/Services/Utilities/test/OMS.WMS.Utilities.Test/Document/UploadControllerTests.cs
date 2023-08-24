@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain;
 using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Utilities.Api.Contract;

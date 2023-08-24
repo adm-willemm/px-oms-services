@@ -22,5 +22,5 @@ public partial class WarehouseType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<WareHouse> Warehouses { get; } = new List<WareHouse>();
+    public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 }

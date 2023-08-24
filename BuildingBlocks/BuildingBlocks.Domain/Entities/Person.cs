@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.CaseEntities;
-
-namespace BuildingBlocks.Domain.Entities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
 public partial class Person
 {
@@ -47,6 +45,8 @@ public partial class Person
     public virtual ICollection<CRMCaseAssignedToUser> CRMCaseAssignedToUsers { get; } = new List<CRMCaseAssignedToUser>();
 
     public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChange>();
+
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
     public virtual Company Company { get; set; } = null!;
 

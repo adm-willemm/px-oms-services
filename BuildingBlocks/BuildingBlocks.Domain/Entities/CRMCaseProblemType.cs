@@ -1,6 +1,6 @@
-﻿namespace BuildingBlocks.Domain.Entities.CaseEntities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
-public partial class CRMCaseCategory
+public partial class CRMCaseProblemType
 {
     public int Id { get; set; }
 
@@ -21,6 +21,4 @@ public partial class CRMCaseCategory
     public Guid? ModifiedBy { get; set; }
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
-
-    public virtual ICollection<CRMTypeRequestCategoryItemMap> CRMTypeRequestCategoryItemMaps { get; } = new List<CRMTypeRequestCategoryItemMap>();
 }

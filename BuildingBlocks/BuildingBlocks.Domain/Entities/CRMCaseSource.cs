@@ -1,8 +1,6 @@
-﻿using BuildingBlocks.Domain.Entities.CaseEntities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
-namespace BuildingBlocks.Domain.Entities;
-
-public partial class CRMRequestType
+public partial class CRMCaseSource
 {
     public int Id { get; set; }
 
@@ -22,9 +20,5 @@ public partial class CRMRequestType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflows { get; } = new List<CRMCaseWorkflow>();
-
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
-
-    public virtual ICollection<CRMTypeRequestCategoryItemMap> CRMTypeRequestCategoryItemMaps { get; } = new List<CRMTypeRequestCategoryItemMap>();
 }

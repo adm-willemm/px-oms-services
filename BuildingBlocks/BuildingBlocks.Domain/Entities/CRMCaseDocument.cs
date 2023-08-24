@@ -1,7 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.CaseEntities;
-using BuildingBlocks.Domain.Entities.UtilitiesEntities.DocumentEntities;
-
-namespace BuildingBlocks.Domain.Entities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
 public partial class CRMCaseDocument
 {

@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.CaseEntities;
-
-namespace BuildingBlocks.Domain.Entities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
 public partial class Company
 {
@@ -61,7 +59,6 @@ public partial class Company
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
-    public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflows { get; } = new List<CRMCaseWorkflow>();
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
@@ -89,7 +86,7 @@ public partial class Company
 
     public virtual Supplier? Supplier { get; set; }
 
-    public virtual ICollection<WareHouse> Warehouses { get; } = new List<WareHouse>();
+    public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 
     public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
 

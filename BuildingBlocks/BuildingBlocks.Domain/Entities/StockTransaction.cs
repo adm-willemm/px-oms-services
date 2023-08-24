@@ -8,6 +8,8 @@ public partial class StockTransaction
 
     public Guid WareHouseId { get; set; }
 
+    public Guid InventoryId { get; set; }
+
     public int Quantity { get; set; }
 
     public int Movement { get; set; }
@@ -24,7 +26,9 @@ public partial class StockTransaction
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual Inventory Inventory { get; set; } = null!;
+
     public virtual StockTicket StockTicket { get; set; } = null!;
 
-    public virtual WareHouse WareHouse { get; set; } = null!;
+    public virtual Warehouse WareHouse { get; set; } = null!;
 }

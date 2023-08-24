@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain;
-using FluentValidation;
+﻿using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.Warehouse.Api.Validators
 {

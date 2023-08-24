@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Enums;
+using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.CaseManagement.Service.Models.Requests
 {

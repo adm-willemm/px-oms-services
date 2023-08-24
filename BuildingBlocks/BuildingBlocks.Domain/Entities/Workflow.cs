@@ -1,30 +1,30 @@
-﻿namespace BuildingBlocks.Domain.Entities
+﻿namespace BuildingBlocks.Domain.Entities;
+
+public partial class Workflow
 {
-    public partial class Workflow
-    {
-        public Guid Id { get; set; }
+    public Guid Id { get; set; }
 
-        public int WorkflowTypeId { get; set; }
+    public int WorkflowTypeId { get; set; }
 
-        public int WorkflowStatusId { get; set; }
+    public int WorkflowStatusId { get; set; }
 
-        public Guid? ModifiedBy { get; set; }
+    public Guid? ModifiedBy { get; set; }
 
-        public bool IsActive { get; set; }
+    public bool IsActive { get; set; }
 
-        public DateTimeOffset Created { get; set; }
+    public DateTimeOffset Created { get; set; }
 
-        public Guid CreatedBy { get; set; }
+    public Guid CreatedBy { get; set; }
 
-        public DateTimeOffset? Modified { get; set; }
+    public DateTimeOffset? Modified { get; set; }
 
-        public bool IsDeleted { get; set; }
-        public virtual CRMCaseWorkflow? CRMCaseWorkflow { get; set; }
+    public bool IsDeleted { get; set; }
 
-        public virtual StockTicketWorkflow? StockTicketWorkflow { get; set; }
+    public virtual CRMCaseWorkflow? CRMCaseWorkflow { get; set; }
 
-        public virtual WorkflowStatus WorkflowStatus { get; set; } = null!;
+    public virtual StockTicketWorkflow? StockTicketWorkflow { get; set; }
 
-        public virtual WorkflowType WorkflowType { get; set; } = null!;
-    }
+    public virtual WorkflowStatus WorkflowStatus { get; set; } = null!;
+
+    public virtual WorkflowType WorkflowType { get; set; } = null!;
 }

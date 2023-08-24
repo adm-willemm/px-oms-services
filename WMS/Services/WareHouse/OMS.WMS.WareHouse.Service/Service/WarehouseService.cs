@@ -15,17 +15,17 @@ public class WarehouseService : IWarehouseService
         context = ctxt;
     }
 
-    public async Task<List<BuildingBlocks.Domain.Entities.WareHouse>> GetAllAsync(CancellationToken token = default)
+    public async Task<List<BuildingBlocks.Domain.Entities.Warehouse>> GetAllAsync(CancellationToken token = default)
     {
         return await context.Warehouses
                                         .Where(m => m.IsActive)
                                         .ToListAsync(token);
     }
-    public async Task<BuildingBlocks.Domain.Entities.WareHouse?> GetAsync(Guid id, CancellationToken token = default)
+    public async Task<BuildingBlocks.Domain.Entities.Warehouse?> GetAsync(Guid id, CancellationToken token = default)
     {
         return await context.Warehouses.SingleOrDefaultAsync(m => m.Id == id);
     }
-    public async Task<Guid> InsertAsync(BuildingBlocks.Domain.Entities.WareHouse model, CancellationToken token = default)
+    public async Task<Guid> InsertAsync(BuildingBlocks.Domain.Entities.Warehouse model, CancellationToken token = default)
     {
         var instance = await context.Warehouses.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance == null)
@@ -38,7 +38,7 @@ public class WarehouseService : IWarehouseService
 
         throw new InvalidDataException("An existing record match was found, insert failed!");
     }
-    public async Task<bool> UpdateAsync(BuildingBlocks.Domain.Entities.WareHouse model, CancellationToken token = default)
+    public async Task<bool> UpdateAsync(BuildingBlocks.Domain.Entities.Warehouse model, CancellationToken token = default)
     {
         var instance = await context.Warehouses.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance != null)

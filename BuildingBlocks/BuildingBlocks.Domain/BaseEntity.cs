@@ -1,6 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-
-namespace BuildingBlocks.Domain.Entities;
+namespace BuildingBlocks.Domain;
 
 public class BaseEntity
 {

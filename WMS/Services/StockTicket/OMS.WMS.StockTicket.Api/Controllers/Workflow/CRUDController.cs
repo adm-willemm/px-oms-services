@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Request.StockTicketRequests;
+﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure;
 using FluentValidation;
 using Mapster;

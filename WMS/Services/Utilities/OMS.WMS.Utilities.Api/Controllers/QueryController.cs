@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Domain;
+﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Entities;
 using Mapster;
@@ -42,9 +42,9 @@ namespace OMS.WMS.Utilities.Api.Controllers
             try
             {
                 //  use any model type from the target namespace library, to get the 'entities' assembly, resolve the type handling for syntax: 'prefix{-,  }suffix', invalid spelling/namoing returns exceptions
-                var assy = Assembly.GetAssembly(typeof(WareHouse));
+                var assy = Assembly.GetAssembly(typeof(Warehouse));
                 typename = System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(typename).Replace("-", "").Replace(" ", "");
-                var type = assy?.GetType($"{typeof(WareHouse).Namespace}.{typename.Split('.').Last()}");
+                var type = assy?.GetType($"{typeof(Warehouse).Namespace}.{typename.Split('.').Last()}");
 
                 if (type is null)
                 {

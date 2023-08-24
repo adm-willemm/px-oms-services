@@ -72,9 +72,11 @@ public partial class Inventory
 
     public virtual ICollection<StockTicketItem> StockTicketItems { get; } = new List<StockTicketItem>();
 
+    public virtual ICollection<StockTransaction> StockTransactions { get; } = new List<StockTransaction>();
+
     public virtual UOM UOM { get; set; } = null!;
 
-    public virtual WareHouse Warehouse { get; set; } = null!;
+    public virtual Warehouse Warehouse { get; set; } = null!;
 
     public virtual WarehouseLocation WarehouseLocation { get; set; } = null!;
 

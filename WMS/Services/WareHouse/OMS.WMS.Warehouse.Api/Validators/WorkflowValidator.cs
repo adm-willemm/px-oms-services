@@ -1,5 +1,5 @@
-﻿using BuildingBlocks.Domain.Models.Request.StockTicketRequests;
-using FluentValidation;
+﻿
+using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.Warehouse.Api.Validators
 {

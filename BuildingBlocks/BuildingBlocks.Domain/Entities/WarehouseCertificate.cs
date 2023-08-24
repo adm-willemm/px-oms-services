@@ -28,5 +28,5 @@ public partial class WarehouseCertificate
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual WareHouse Warehouse { get; set; } = null!;
+    public virtual Warehouse Warehouse { get; set; } = null!;
 }

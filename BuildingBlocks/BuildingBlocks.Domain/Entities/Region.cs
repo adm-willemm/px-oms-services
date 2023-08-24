@@ -36,7 +36,7 @@ public partial class Region
 
     public virtual Province Province { get; set; } = null!;
 
-    public virtual ICollection<WareHouse> Warehouses { get; } = new List<WareHouse>();
+    public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 
     public virtual ICollection<Suburb> Suburbs { get; } = new List<Suburb>();
 }

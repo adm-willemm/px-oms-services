@@ -36,7 +36,7 @@ public partial class StockTicket
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual WareHouse FromWarehouse { get; set; } = null!;
+    public virtual Warehouse FromWarehouse { get; set; } = null!;
 
     public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; } = new List<StockTicketApproval>();
 
@@ -50,7 +50,7 @@ public partial class StockTicket
 
     public virtual ICollection<StockTransaction> StockTransactions { get; } = new List<StockTransaction>();
 
-    public virtual WareHouse ToWarehouse { get; set; } = null!;
+    public virtual Warehouse ToWarehouse { get; set; } = null!;
 
     public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
 

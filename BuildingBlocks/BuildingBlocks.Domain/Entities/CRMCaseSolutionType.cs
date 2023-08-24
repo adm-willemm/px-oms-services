@@ -1,6 +1,6 @@
 ﻿namespace BuildingBlocks.Domain.Entities;
 
-public partial class CRMServiceCaseType
+public partial class CRMCaseSolutionType
 {
     public int Id { get; set; }
 
@@ -19,4 +19,6 @@ public partial class CRMServiceCaseType
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 }

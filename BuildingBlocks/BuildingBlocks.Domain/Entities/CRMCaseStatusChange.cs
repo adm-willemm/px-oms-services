@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities.CaseEntities;
-
-namespace BuildingBlocks.Domain.Entities;
+﻿namespace BuildingBlocks.Domain.Entities;
 
 public partial class CRMCaseStatusChange
 {

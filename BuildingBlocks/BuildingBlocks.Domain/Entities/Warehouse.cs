@@ -1,6 +1,6 @@
 ﻿namespace BuildingBlocks.Domain.Entities;
 
-public partial class WareHouse
+public partial class Warehouse
 {
     public Guid Id { get; set; }
 
@@ -54,11 +54,11 @@ public partial class WareHouse
 
     public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
 
-    public virtual ICollection<WareHouse> InverseParentWarehouse { get; } = new List<WareHouse>();
+    public virtual ICollection<Warehouse> InverseParentWarehouse { get; } = new List<Warehouse>();
 
     public virtual ICollection<MobileWarehouse> MobileWarehouses { get; } = new List<MobileWarehouse>();
 
-    public virtual WareHouse? ParentWarehouse { get; set; }
+    public virtual Warehouse? ParentWarehouse { get; set; }
 
     public virtual Region Region { get; set; } = null!;
 
