@@ -1,10 +1,11 @@
 ﻿using OMS.WMS.Retailer.Data.Requests.Retailer;
+using OMS.WMS.Retailer.Data.Requests.Retailers;
 
 namespace OMS.WMS.Retailer.Service.Core.Interfaces;
 
 public interface IRetailerService
 {
-    Task<IEnumerable<RetailerProfile>> GetAllRetailerProfiles(int page, int pageSize);
+    Task<IEnumerable<RetailerProfile>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter);
     Task<RetailerProfile> GetRetailerById(Guid id);
     Task<RetailerProfile> GetRetailerByRetailerId(string retailerId);
     Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest, Guid companyId);

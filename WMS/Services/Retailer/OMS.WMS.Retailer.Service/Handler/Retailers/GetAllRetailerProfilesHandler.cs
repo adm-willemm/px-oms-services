@@ -14,7 +14,7 @@ public class GetAllRetailerProfilesHandler : IRequestHandler<GetAllRetailerProfi
 
     public async Task<OMSResponse> Handle(GetAllRetailerProfilesQuery request, CancellationToken cancellationToken)
     {
-        var response = await _retailerService.GetAllRetailerProfiles(request.Page, request.PageSize);
+        var response = await _retailerService.GetAllRetailerProfiles(request.Page, request.PageSize, request.GetRetailerFilter);
         if (response?.Count() < 1)
             return OMSResponse.CustomExistsResponse(response);
 

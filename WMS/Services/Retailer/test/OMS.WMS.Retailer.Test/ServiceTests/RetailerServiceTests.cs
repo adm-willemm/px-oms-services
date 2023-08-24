@@ -1,4 +1,7 @@
-﻿namespace OMS.WMS.Retailer.Test.ServiceTests;
+﻿using OMS.WMS.Data;
+using OMS.WMS.Retailer.Service;
+
+namespace OMS.WMS.Retailer.Test.ServiceTests;
 
 public class RetailerServiceTests
 {
@@ -6,13 +9,15 @@ public class RetailerServiceTests
     private readonly Mock<IRepositoryService<RetailerTeller>> _repositoryTellerMock;
     private readonly Mock<IRepositoryService<RetailerTerminal>> _repositoryTerminalMock;
     private readonly IRetailerService _retailerService;
+    private readonly Mock<OMSWMSDbContext> _contextMock;
 
     public RetailerServiceTests()
     {
         _repositoryMock = new Mock<IRepositoryService<RetailerProfile>>();
         _repositoryTellerMock = new Mock<IRepositoryService<RetailerTeller>>();
         _repositoryTerminalMock = new Mock<IRepositoryService<RetailerTerminal>>();
-        _retailerService = new RetailerService(_repositoryMock.Object, _repositoryTellerMock.Object, _repositoryTerminalMock.Object);
+        _contextMock = new Mock<OMSWMSDbContext>();
+        _retailerService = new RetailerService(_repositoryMock.Object, _repositoryTellerMock.Object, _repositoryTerminalMock.Object, _contextMock.Object);
     }
 
     [Fact]

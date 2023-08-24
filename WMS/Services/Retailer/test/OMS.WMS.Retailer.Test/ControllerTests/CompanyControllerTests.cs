@@ -21,6 +21,7 @@ public partial class CompanyControllerTests
         {
            new CompanyDto { CKRegNo = "12345TY", BBBEEAffidavit = "GenerateTest", BillToParentCompanyId = Guid.NewGuid() }
         };
+       
 
         var expectedResponse = OMSResponse.SuccessResponse(companies);
 
@@ -28,7 +29,7 @@ public partial class CompanyControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(companies));
 
         // Act
-        var result = await _companyController.GetCompanies(It.IsAny<int>(), It.IsAny<int>());
+        var result = await _companyController.GetCompanies(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<GetCompanyFilter>());
 
         // Assert
         Assert.NotNull(result);
@@ -49,7 +50,7 @@ public partial class CompanyControllerTests
             .ReturnsAsync(OMSResponse.CustomExistsResponse(companiesList));
 
         // Act
-        var result = await _companyController.GetCompanies(It.IsAny<int>(), It.IsAny<int>());
+        var result = await _companyController.GetCompanies(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<GetCompanyFilter>());
 
         // Assert
         var noContentResult = Assert.IsType<ObjectResult>(result);
@@ -67,7 +68,7 @@ public partial class CompanyControllerTests
                     .ReturnsAsync(OMSResponse.CustomExistsResponse(emptyList));
 
         // Act
-        var result = await _companyController.GetCompanies(It.IsAny<int>(), It.IsAny<int>());
+        var result = await _companyController.GetCompanies(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<GetCompanyFilter>());
 
         // Assert
         var okResult = Assert.IsType<ObjectResult>(result);
