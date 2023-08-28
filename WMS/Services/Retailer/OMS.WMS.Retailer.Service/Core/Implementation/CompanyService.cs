@@ -81,4 +81,9 @@ public class CompanyService : ICompanyService
 
     public async Task<bool> UpdateCompanyContact(CompanyContactPerson companyContactPerson)
     => await _companyContactRepository.UpdateAsync(companyContactPerson);
+
+    public async Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId)
+    {
+       return await _companyContactRepository.GetAllAsync(x => x.CompanyId == companyId);
+    }
 }

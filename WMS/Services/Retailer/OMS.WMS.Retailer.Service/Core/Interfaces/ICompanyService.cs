@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Retailer.Data.Requests.Companies;
+﻿using BuildingBlocks.Domain.Models;
+using OMS.WMS.Retailer.Data.Requests.Companies;
 
 namespace OMS.WMS.Retailer.Service.Core.Interfaces;
 
@@ -18,4 +19,5 @@ public interface ICompanyService
     Task<IEnumerable<CompanyAddress>> GetCompanyAddressesByCompanyId(Guid companyId);
     Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId);
     Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId);
+    Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId);
 }

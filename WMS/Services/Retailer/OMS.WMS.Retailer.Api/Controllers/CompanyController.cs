@@ -121,4 +121,13 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new GetAllCompanyAddressesByCompanyIdQuery(companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
+        
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+    [HttpGet, Route("GetAllCompanyContacts/{companyId}")]
+    public async Task<IActionResult> GetAllCompanyContacts(Guid companyId)
+    {
+        var response = await _mediator.Send(new GetAllCompanyContactsQuery(companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
 }
