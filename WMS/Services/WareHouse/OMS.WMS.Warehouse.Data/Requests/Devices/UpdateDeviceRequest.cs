@@ -1,0 +1,27 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace OMS.WMS.Warehouse.Data.Requests.Devices;
+
+public class UpdateDeviceRequest
+{
+    [Required]
+    public int DeviceTypeId { get; set; }
+
+    [Required]
+    public string SerialNo { get; set; }
+
+    [Required]
+    public string Make { get; set; }
+
+    [Required]
+    public string Model { get; set; }
+
+    [Required]
+    public string IMEI_1 { get; set; }
+
+    [Required]
+    public string IMEI_2 { get; set; }
+
+    [Required]
+    public string PlatformVersion { get; set; }
+}
