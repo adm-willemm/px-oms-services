@@ -6,7 +6,7 @@ using BuildingBlocks.Infrastructure.ValidationManager;
 using BuildingBlocks.Infrastructure.ValidationManager.Interface;
 using BuildingBlocks.Infrastructure.ValidationManager.Manager;
 using Microsoft.OpenApi.Models;
-using OMS.WMS.WareHouse.Service.Contract;
+using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using System.Reflection;
 
 namespace OMS.WMS.Warehouse.Api

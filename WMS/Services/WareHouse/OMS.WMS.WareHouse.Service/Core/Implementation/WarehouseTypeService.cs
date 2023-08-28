@@ -1,8 +1,8 @@
 ﻿using BuildingBlocks.Domain.Entities;
-using OMS.WMS.WareHouse.Service.Contract;
+using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using System.Linq.Expressions;
 
-namespace OMS.WMS.WareHouse.Service.Service
+namespace OMS.WMS.WareHouse.Service.Core.Implementation
 {
     public class WarehouseTypeService : IWarehouseTypeService
     {

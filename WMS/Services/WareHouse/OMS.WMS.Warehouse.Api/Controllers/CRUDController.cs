@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Warehouse.Api.Validators;
-using OMS.WMS.WareHouse.Service.Contract;
+using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.Warehouse.Api.Controllers
 {

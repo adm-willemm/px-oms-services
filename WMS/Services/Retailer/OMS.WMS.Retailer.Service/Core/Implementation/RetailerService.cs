@@ -7,7 +7,7 @@ using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
 using OMS.WMS.Retailer.Data.Requests.Retailers;
 
-namespace OMS.WMS.Retailer.Service;
+namespace OMS.WMS.Retailer.Service.Core.Implementation;
 
 public class RetailerService : IRetailerService
 {
