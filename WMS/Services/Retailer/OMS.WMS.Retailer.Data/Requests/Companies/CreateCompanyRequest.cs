@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.Retailer.Data.Requests.Companies;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace OMS.WMS.Retailer.Data.Requests.Companies;
 
 public class CreateCompanyRequest
 {
@@ -6,6 +8,8 @@ public class CreateCompanyRequest
     public string CKRegNo { get; set; } = null!;
     public string Code { get; set; } = null!;
     public string RetailerName { get; set; } = null!;
+    [Required]
+    public string RefCompanyId { get; set; }
     public string TradingAs { get; set; } = null!;
     public Guid RegionId { get; set; }      
     public string BusinessCategory { get; set; } = null!;

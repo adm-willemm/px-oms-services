@@ -96,6 +96,7 @@ public static class DataConfiguration
         BusinessCategory = request.BusinessCategory,
         CKRegNo = request.CKRegNo,
         Code = request.Code,
+        RefCompanyId = request.RefCompanyId,
         CompanyTypeId = request.CompanyTypeId,
         EvoClientId = request.EvoClientId,
         EvoIntegrated = request.EvoIntegrated,

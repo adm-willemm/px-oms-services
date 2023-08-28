@@ -4,5 +4,4 @@ public class CreateCompanyBranchRequest : CreateCompanyRequest
 {   
     public Guid? BillToParentCompanyId { get; set; }
     public string HeadOfficeCompId { get; set; }
-    public string RefCompanyId { get; set; }
 }
