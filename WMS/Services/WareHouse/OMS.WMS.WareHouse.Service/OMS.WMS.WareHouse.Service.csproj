@@ -7,15 +7,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Infrastructure\Commands\" />
-    <Folder Include="Infrastructure\Handlers\" />
-    <Folder Include="Infrastructure\Queries\" />
-    <Folder Include="Models\Requests\" />
-    <Folder Include="Models\Responses\" />
+    <Compile Remove="Infrastructure\**" />
+    <Compile Remove="Models\**" />
+    <EmbeddedResource Remove="Infrastructure\**" />
+    <EmbeddedResource Remove="Models\**" />
+    <None Remove="Infrastructure\**" />
+    <None Remove="Models\**" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\OMS.WMS.Warehouse.Data\OMS.WMS.Warehouse.Data.csproj" />
   </ItemGroup>
 
 </Project>

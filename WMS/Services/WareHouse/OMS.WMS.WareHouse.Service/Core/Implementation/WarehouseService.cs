@@ -1,16 +1,16 @@
 ﻿using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
-using OMS.WMS.WareHouse.Service.Contract;
+using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
-namespace OMS.WMS.WareHouse.Service.Service;
+namespace OMS.WMS.WareHouse.Service.Core.Implementation;
 
 public class WarehouseService : IWarehouseService
 {
     private readonly OMSWMSDbContext context;
 
     public WarehouseService(
-                        Data.OMSWMSDbContext ctxt)
+                        OMSWMSDbContext ctxt)
     {
         context = ctxt;
     }
