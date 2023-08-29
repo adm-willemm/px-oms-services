@@ -1,10 +1,11 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Warehouse.Data.Requests.Courier;
-using OMS.WMS.Warehouse.Data.Requests.Devices;
+using OMS.WMS.Warehouse.Data.Requests.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Commands.Courier;
+using OMS.WMS.WareHouse.Service.Commands.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Commands.Couriers;
-using OMS.WMS.WareHouse.Service.Commands.Device;
+using OMS.WMS.WareHouse.Service.Query.CourierDrivers;
 
 namespace OMS.WMS.Warehouse.Api.Controllers;
 
@@ -31,6 +32,22 @@ public class CourierController : ControllerBase
     public async Task<IActionResult> UpdateCourier(UpdateCourierRequest updateCourierRequest, Guid companyId)
     {
         var response = await _mediator.Send(new UpdateCourierCommand(updateCourierRequest, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCourierDriver/{companyId}")]
+    public async Task<IActionResult> CreateCourierDriver(CreateCourierDriverRequest createCourierDriverRequest, Guid companyId)
+    {
+        var response = await _mediator.Send(new CreateCourierDriverCommand(createCourierDriverRequest, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [HttpGet, Route("GetCourierDriversByCompanyId/{companyId}")]
+    public async Task<IActionResult> GetCourierDriversByCompanyId(Guid companyId)
+    {
+        var response = await _mediator.Send(new GetCourierDriverByCompanyIdQuery(companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 }
