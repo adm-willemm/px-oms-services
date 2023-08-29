@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Retailer.Api.Controllers;
+﻿using BuildingBlocks.Domain.Models;
+using OMS.WMS.Retailer.Api.Controllers;
 
 namespace OMS.WMS.Retailer.Test.ControllerTests;
 
