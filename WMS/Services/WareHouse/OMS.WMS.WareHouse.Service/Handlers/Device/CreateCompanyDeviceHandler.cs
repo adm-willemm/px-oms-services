@@ -1,9 +1,9 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.WareHouse.Service.Commands;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
-using OMS.WMS.Warehouse.Data;
+using OMS.WMS.WareHouse.Service.Commands.Device;
+using OMS.WMS.Warehouse.Data.Requests.Devices;
 
 namespace OMS.WMS.WareHouse.Service.Handlers;
 

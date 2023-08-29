@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.WareHouse.Service.Commands;
+using OMS.WMS.WareHouse.Service.Commands.Device;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.WareHouse.Service.Handlers;

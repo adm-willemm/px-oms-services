@@ -1,12 +1,6 @@
 ﻿using BuildingBlocks.Domain.Entities;
-using OMS.WMS.Warehouse.Data.Requests.Devices;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace OMS.WMS.Warehouse.Data;
+namespace OMS.WMS.Warehouse.Data.Requests.Devices;
 
 public static class DeviceExtensions
 {
