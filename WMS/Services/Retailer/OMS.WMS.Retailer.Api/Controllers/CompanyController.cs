@@ -57,7 +57,7 @@ public class CompanyController : ControllerBase
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("DisableCompany/{companyId}")]
+    [HttpPatch, Route("UpdateCompanyStatus/{companyId}")]
     public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest, Guid companyId)
     {
         var response = await _mediator.Send(new DisableCompanyCommand(disableCompanyRequest, companyId));
@@ -119,6 +119,15 @@ public class CompanyController : ControllerBase
     public async Task<IActionResult> GetAllCompanyAddressesByCompanyId(Guid companyId)  
     {
         var response = await _mediator.Send(new GetAllCompanyAddressesByCompanyIdQuery(companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+        
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+    [HttpGet, Route("GetAllCompanyContacts/{companyId}")]
+    public async Task<IActionResult> GetAllCompanyContacts(Guid companyId)
+    {
+        var response = await _mediator.Send(new GetAllCompanyContactsQuery(companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 }
