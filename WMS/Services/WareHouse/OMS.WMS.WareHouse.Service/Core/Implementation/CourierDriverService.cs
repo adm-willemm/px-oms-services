@@ -31,4 +31,7 @@ public class CourierDriverService : ICourierDriverService
         response.Where(x => x.Courier.CompanyId == companyId);
         return await response.ToArrayAsync();
     }
+
+    public async Task<bool> UpdateCourierDriver(CourierDriver courierDriver)
+    => await _repositoryService.UpdateAsync(courierDriver);
 }

@@ -50,4 +50,12 @@ public class CourierController : ControllerBase
         var response = await _mediator.Send(new GetCourierDriverByCompanyIdQuery(companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
+        
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCourierDriverStatus/{companyId}")]
+    public async Task<IActionResult> UpdateCourierDriverStatus(UpdateCourierDriverStatusRequest updateCourierDriverStatusRequest,Guid companyId)
+    {
+        var response = await _mediator.Send(new UpdateCourierDriverStatusCommand(updateCourierDriverStatusRequest, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
 }
