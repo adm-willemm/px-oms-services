@@ -24,6 +24,6 @@ public class CreateCourierHandler : IRequestHandler<CreateCourierCommand, OMSRes
         var response = await _courierService.CreateCourier(courierRequest.ToCourierDb(request.CompanyId));
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.Adapt<DeviceDto>());
+        return OMSResponse.SuccessResponse(response.Adapt<CourierDto>());
     }
 }

@@ -2,5 +2,5 @@
 
 public class CreateCourierRequest
 {
-    public bool HasSLA { get; set; }
+    public bool HasSla { get; set; }
 }

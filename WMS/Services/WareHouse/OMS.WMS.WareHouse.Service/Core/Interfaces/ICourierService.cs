@@ -6,4 +6,5 @@ public interface ICourierService
 {
     Task<Courier> CreateCourier(Courier courier);
     Task<Courier> GetCourierByCompanyId(Guid companyId);
+    Task<bool> UpdateCourier(Courier courier);
 }

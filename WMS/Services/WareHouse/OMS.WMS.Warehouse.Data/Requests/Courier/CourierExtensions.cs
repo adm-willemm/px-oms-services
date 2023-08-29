@@ -8,6 +8,6 @@ public static class CourierExtensions
    => new()
    {
        CompanyId = companyId,
-       HasSLA = request.HasSLA
+       HasSLA = request.HasSla
    };
 }

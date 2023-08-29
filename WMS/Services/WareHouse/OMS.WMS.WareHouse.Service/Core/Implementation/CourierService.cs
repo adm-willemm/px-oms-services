@@ -17,4 +17,7 @@ public class CourierService : ICourierService
 
     public async Task<Courier> GetCourierByCompanyId(Guid companyId)
     => await _repositoryService.GetAsync(x => x.CompanyId == companyId);
+
+    public async Task<bool> UpdateCourier(Courier courier)
+    => await _repositoryService.UpdateAsync(courier);
 }
