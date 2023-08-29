@@ -10,22 +10,22 @@ namespace OMS.WMS.Warehouse.Api.Controllers
     [ApiController]
     public class WarehouseController : ControllerBase
     {
-        [HttpPost("SubmitStockTicket")]
-        public async Task<IActionResult> SubmitStockTicket([FromBody] StockTicket model)
-        {
-            try
-            {
-                //  nb! stock-ticket is beign submitted into the wms
-                //  1.  submit to workflow process
+        //[HttpPost("SubmitStockTicket")]
+        //public async Task<IActionResult> SubmitStockTicket([FromBody] StockTicket model)
+        //{
+        //    try
+        //    {
+        //        //  nb! stock-ticket is beign submitted into the wms
+        //        //  1.  submit to workflow process
 
-                return await ResponseHandler.Success<bool>(true);
-                //return await ResponseHandler.NoContent();
-            }
-            catch (Exception ex)
-            {
-                return await ResponseHandler.Error(ex);
-            }
-        }
+        //        return await ResponseHandler.Success<bool>(true);
+        //        //return await ResponseHandler.NoContent();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return await ResponseHandler.Error(ex);
+        //    }
+        //}
 
         //// GET: api/<WarehouseController>
         //[HttpGet]
