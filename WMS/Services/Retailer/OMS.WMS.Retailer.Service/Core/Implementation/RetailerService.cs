@@ -6,6 +6,7 @@ using OMS.WMS.Data;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
 using OMS.WMS.Retailer.Data.Requests.Retailers;
+using System.Drawing.Printing;
 
 namespace OMS.WMS.Retailer.Service.Core.Implementation;
 
@@ -46,6 +47,13 @@ public class RetailerService : IRetailerService
         response.Skip((page - 1) * pageSize)
         .Take(pageSize);
 
+        return await response.ToArrayAsync();
+    }
+
+    public async Task<IEnumerable<RetailerTeller>> GetRetailerTellersByRetailerId(Guid retailerId)
+    {
+        var response = _context.RetailerTellers.AsQueryable();
+        response.Where(x => x.RetailerId == retailerId);
         return await response.ToArrayAsync();
     }
 

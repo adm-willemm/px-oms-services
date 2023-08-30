@@ -79,4 +79,12 @@ public class RetailerController : ControllerBase
         var response = await _mediator.Send(new UpdateRetailerProfileCommand(updateRetailerProfileRequest, retailerId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
+
+    [Produces("application/json")]
+    [HttpGet, Route("GetRetailerTellersByRetailerId/{retailerId}")]
+    public async Task<IActionResult> GetRetailerTellersByRetailerId(Guid retailerId)
+    {
+        var response = await _mediator.Send(new GetRetailerTellersByRetailerIdQuery(retailerId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
 }
