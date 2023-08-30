@@ -112,7 +112,6 @@ public class CompanyController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-
     [Produces("application/json")]
     [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetAllCompanyAddressesByCompanyId/{companyId}")]
