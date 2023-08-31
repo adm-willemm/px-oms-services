@@ -47,6 +47,7 @@ try
     builder.Services.AddTransient<ICompanyService, CompanyService>();
     builder.Services.AddTransient<IContactService, ContactService>();
     builder.Services.AddTransient<IRetailerUtilityService, RetailerUtilityService>();
+    builder.Services.AddTransient<ICompanyUtilityService, CompanyUtilityService>();
     builder.Services.AddAuthorization();
 
     builder.Services.AddFluentValidationAutoValidation();

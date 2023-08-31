@@ -4,7 +4,7 @@ using OMS.WMS.Retailer.Data.Requests.Address;
 using OMS.WMS.Retailer.Data.Requests.Contact;
 using OMS.WMS.Retailer.Service.Command.Address;
 using OMS.WMS.Retailer.Service.Command.Contacts;
-using OMS.WMS.Retailer.Service.Query.Company;
+using OMS.WMS.Retailer.Service.Query.CompanyUtilities;
 using OMS.WMS.Retailer.Service.Query.Contacts;
 using OMS.WMS.Retailer.Service.Query.General;
 
@@ -52,6 +52,34 @@ public class ContactsController : ControllerBase
     public async Task<IActionResult> GetAddressTypes()
     {
         var response = await _mediator.Send(new GetAddressTypesQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+    [HttpGet, Route("GetDesignation")]
+    public async Task<IActionResult> GetDesignation()
+    {
+        var response = await _mediator.Send(new GetDesignationQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+    [HttpGet, Route("GetGender")]
+    public async Task<IActionResult> GetGender()
+    {
+        var response = await _mediator.Send(new GetGenderQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+    [HttpGet, Route("GetTitle")]
+    public async Task<IActionResult> GetTitle()
+    {
+        var response = await _mediator.Send(new GetTitleQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 }
