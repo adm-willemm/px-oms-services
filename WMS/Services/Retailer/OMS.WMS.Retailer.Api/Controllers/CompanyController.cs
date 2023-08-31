@@ -57,7 +57,7 @@ public class CompanyController : ControllerBase
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("DisableCompany/{companyId}")]
+    [HttpPatch, Route("UpdateCompanyStatus/{companyId}")]
     public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest, Guid companyId)
     {
         var response = await _mediator.Send(new DisableCompanyCommand(disableCompanyRequest, companyId));

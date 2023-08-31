@@ -4,7 +4,7 @@ namespace OMS.WMS.Retailer.Data.Requests.Companies;
 
 public class CreateCompanyRequest
 {
-    public int CompanyTypeId { get; set; }
+    public int CompanyTypeId { get; set; } = 1;
     [Required]
     public string CKRegNo { get; set; } = null!;
     [Required]
