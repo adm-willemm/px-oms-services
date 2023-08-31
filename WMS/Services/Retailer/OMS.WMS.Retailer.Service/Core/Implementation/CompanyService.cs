@@ -12,14 +12,17 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<Company> _repository;
     private readonly IRepositoryService<CompanyAddress> _companyAddressRepository;
     private readonly IRepositoryService<CompanyContactPerson> _companyContactRepository;
+    private readonly IRepositoryService<CompanyType> _companyTypeRepository;
     private readonly OMSWMSDbContext _context;
     public CompanyService(IRepositoryService<Company> repository, IRepositoryService<CompanyAddress> companyAddressRepository,
-                           IRepositoryService<CompanyContactPerson> companyContactRepository, OMSWMSDbContext oMSWMSDbContext)
+                           IRepositoryService<CompanyContactPerson> companyContactRepository, OMSWMSDbContext oMSWMSDbContext,
+                           IRepositoryService<CompanyType> companyTypeRepository)
     {
         _repository = repository;
         _companyAddressRepository = companyAddressRepository;
         _companyContactRepository = companyContactRepository;
         _context = oMSWMSDbContext;
+        _companyTypeRepository = companyTypeRepository;
     }
 
     public async Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest)
@@ -60,6 +63,9 @@ public class CompanyService : ICompanyService
         
         return await response.ToArrayAsync();
     }
+
+    public async Task<IEnumerable<CompanyType>> GetCompanyTypes()
+    =>   await _companyTypeRepository.GetAllAsync(x => x.IsActive);
 
     public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)
     => await _companyAddressRepository.GetAsync(x => x.CompanyId == companyId && x.AddressId == addressId && x.AddressTypeId == addressTypeId);

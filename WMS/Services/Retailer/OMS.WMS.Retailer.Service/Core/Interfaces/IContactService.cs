@@ -9,4 +9,6 @@ public interface IContactService
     Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId);
     Task<Person> GetPersonByIdNumber(string idNumber);
     Task<Address> GetAddressByLinkId(string linkId);
+    Task<IEnumerable<Region>> GetRegions();
+    Task<IEnumerable<AddressType>> GetAddressTypes();
 }

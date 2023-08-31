@@ -2,7 +2,6 @@
 
 public class CreateRetailerProfileRequest
 {   
-    public int RetailerStatusId { get; set; }
     public int RetailerTypeId { get; set; }
     public string RetailerId { get; set; } = null!;
     public string OnlineType { get; set; } = null!;
@@ -18,7 +17,7 @@ public class CreateRetailerProfileRequest
     public string CommissionClass { get; set; } = null!;
     public string CashingType { get; set; } = null!;
     public int StoreTypeId { get; set; }
-    public string StoreType { get; set; } = null!;
+    public string StoreType { get; set; }
     public string B2BChannelId { get; set; } = null!;
     public string ApprovedBy { get; set; } = null!;
     public string MagisterialDistrict { get; set; } = null!;
@@ -39,7 +38,6 @@ public class CreateRetailerProfileRequest
     public int WallMount { get; set; }
     public int JackpotSignAndSleeve { get; set; }
     public int AFramePavementSigns { get; set; }
-    public int RetailerManual { get; set; }
     public int A3Frame { get; set; }
     public int GidaniSidewalkFlag { get; set; }
     public int GidaniPlaystation { get; set; }

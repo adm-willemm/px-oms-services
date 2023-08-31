@@ -14,4 +14,5 @@ public interface IRetailerService
     Task<RetailerTeller> GetTellerByTellerNumber(string tellerNumber);
     Task<RetailerTerminal> GetTerminalByTerminalNumber(string terminalNumber);
     Task<bool> UpdateRetailerProfile(RetailerProfile retailerProfile);
+    Task<IEnumerable<RetailerTeller>> GetRetailerTellersByRetailerId(Guid retailerId);
 }

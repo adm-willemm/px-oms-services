@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
@@ -46,6 +45,13 @@ public class RetailerService : IRetailerService
         response.Skip((page - 1) * pageSize)
         .Take(pageSize);
 
+        return await response.ToArrayAsync();
+    }
+
+    public async Task<IEnumerable<RetailerTeller>> GetRetailerTellersByRetailerId(Guid retailerId)
+    {
+        var response = _context.RetailerTellers.AsQueryable();
+        response.Where(x => x.RetailerId == retailerId);
         return await response.ToArrayAsync();
     }
 
