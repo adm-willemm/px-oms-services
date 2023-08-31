@@ -60,6 +60,9 @@ public class CompanyService : ICompanyService
 
         response.Skip((page - 1) * pageSize)
         .Take(pageSize);
+
+        response.Include(e => e.Region);
+        response.Include(e => e.CompanyType);
         
         return await response.ToArrayAsync();
     }

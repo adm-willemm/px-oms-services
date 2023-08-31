@@ -13,6 +13,8 @@ public class CreateCompanyRequest
     public string RetailerName { get; set; } = null!;
     [Required]
     public string TradingAs { get; set; } = null!;
+    [Required]
+    public string RefCompanyId { get; set; } = null!;
     public Guid RegionId { get; set; }
     [Required]
     public string BusinessCategory { get; set; } = null!;
