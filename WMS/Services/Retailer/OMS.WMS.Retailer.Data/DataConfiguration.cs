@@ -50,11 +50,9 @@ public static class DataConfiguration
         PlayStationG1 = request.PlayStationG1,
         PlayStationG2 = request.PlayStationG2,
         RetailerId = request.RetailerId,
-        RetailerManual = request.RetailerManual,
-        RetailerStatusId = request.RetailerStatusId,
+        RetailerManual = 1,
         RouteNumber = request.RouteNumber,
         SalesClass = request.SalesClass,
-        StoreType = request.StoreType,
         StoreTypeId = request.StoreTypeId,
         TelescopicFlags = request.TelescopicFlags,
         WallMount = request.WallMount
