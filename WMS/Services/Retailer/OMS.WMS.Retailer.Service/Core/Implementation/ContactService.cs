@@ -10,14 +10,17 @@ public class ContactService : IContactService
     private readonly IRepositoryService<Address> _addressRepository;
     private readonly IRepositoryService<Person> _personRepository;
     private readonly IRepositoryService<Region> _regionRepository;
+    private readonly IRepositoryService<ContactType> _contactTypeRepository;
     private readonly IRepositoryService<AddressType> _addressTypeRepository;
     public ContactService(IRepositoryService<Address> addressRepository, IRepositoryService<Person> personRepository, 
-                          IRepositoryService<Region> regionRepository, IRepositoryService<AddressType> addressTypeRepository)
+                          IRepositoryService<Region> regionRepository, IRepositoryService<AddressType> addressTypeRepository,
+                          IRepositoryService<ContactType> contactTypeRepository)
     {
         _addressRepository = addressRepository;
         _personRepository = personRepository;
         _regionRepository = regionRepository;
         _addressTypeRepository = addressTypeRepository;
+        _contactTypeRepository = contactTypeRepository;
     }
 
     public async Task<Address> CreateAddress(CreateAddressRequest createAddressRequest)
@@ -25,6 +28,9 @@ public class ContactService : IContactService
 
     public async Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId)
     => await _personRepository.InsertAsync(createPersonRequest.ToPersonDto(companyId).Adapt<Person>());
+
+    public async Task<Person> GetPersonByPersonId(Guid personId)
+    => await _personRepository.GetAsync(x => x.Id == personId);
 
     public async Task<Address> GetAddressByLinkId(string linkId)
     => await _addressRepository.GetAsync(x => x.LinkId == linkId);
@@ -37,4 +43,7 @@ public class ContactService : IContactService
 
     public async Task<IEnumerable<AddressType>> GetAddressTypes()
     => await _addressTypeRepository.GetAllAsync(x => x.IsActive);
+
+    public async Task<IEnumerable<ContactType>> GetContactTypes()
+    => await _contactTypeRepository.GetAllAsync(x => x.IsActive);
 }
