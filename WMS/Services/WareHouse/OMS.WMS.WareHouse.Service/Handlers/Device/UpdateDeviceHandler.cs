@@ -3,6 +3,7 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using OMS.WMS.Warehouse.Data.Requests.Devices;
 using OMS.WMS.WareHouse.Service.Commands;
+using OMS.WMS.WareHouse.Service.Commands.Device;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.WareHouse.Service.Handlers;

@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Infrastructure;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -10,22 +8,22 @@ namespace OMS.WMS.Warehouse.Api.Controllers
     [ApiController]
     public class WarehouseController : ControllerBase
     {
-        [HttpPost("SubmitStockTicket")]
-        public async Task<IActionResult> SubmitStockTicket([FromBody] StockTicket model)
-        {
-            try
-            {
-                //  nb! stock-ticket is beign submitted into the wms
-                //  1.  submit to workflow process
+        //[HttpPost("SubmitStockTicket")]
+        //public async Task<IActionResult> SubmitStockTicket([FromBody] StockTicket model)
+        //{
+        //    try
+        //    {
+        //        //  nb! stock-ticket is beign submitted into the wms
+        //        //  1.  submit to workflow process
 
-                return await ResponseHandler.Success<bool>(true);
-                //return await ResponseHandler.NoContent();
-            }
-            catch (Exception ex)
-            {
-                return await ResponseHandler.Error(ex);
-            }
-        }
+        //        return await ResponseHandler.Success<bool>(true);
+        //        //return await ResponseHandler.NoContent();
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return await ResponseHandler.Error(ex);
+        //    }
+        //}
 
         //// GET: api/<WarehouseController>
         //[HttpGet]
