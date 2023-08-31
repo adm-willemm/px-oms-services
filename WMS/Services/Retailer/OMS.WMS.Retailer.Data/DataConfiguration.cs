@@ -110,8 +110,7 @@ public static class DataConfiguration
         SequenceNumber = request.SequenceNumber,
         TaxName = request.TaxName,
         TradingAs = request.TradingAs,
-        VatRegNumber = request.VatRegNumber,
-        RefCompanyId = request.RefCompanyId
+        VatRegNumber = request.VatRegNumber
     };
 
     public static CompanyDto ToCompanyDto(this CreateCompanyBranchRequest request, Guid companyId)
