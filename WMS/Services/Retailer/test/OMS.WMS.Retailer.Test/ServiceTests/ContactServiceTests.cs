@@ -6,12 +6,17 @@ public class ContactServiceTests
 {
     private readonly Mock<IRepositoryService<Address>> _repositoryAddressMock;
     private readonly Mock<IRepositoryService<Person>> _repositoryPersonMock;
+    private readonly Mock<IRepositoryService<Region>> _regionRepositoryMock;
+    private readonly Mock<IRepositoryService<AddressType>> _addressTypeRepositoryMock;
     private readonly IContactService _contactService;
     public ContactServiceTests()
     {
         _repositoryAddressMock = new  Mock<IRepositoryService<Address>>();
         _repositoryPersonMock = new Mock <IRepositoryService<Person>>();
-        _contactService = new ContactService(_repositoryAddressMock.Object, _repositoryPersonMock.Object);
+        _regionRepositoryMock = new Mock<IRepositoryService<Region>>();
+        _addressTypeRepositoryMock = new Mock<IRepositoryService<AddressType>>();
+        _contactService = new ContactService(_repositoryAddressMock.Object, _repositoryPersonMock.Object,
+                        _regionRepositoryMock.Object, _addressTypeRepositoryMock.Object);
     }
 
     [Fact]

@@ -1,12 +1,10 @@
-﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
 using OMS.WMS.Retailer.Data.Requests.Retailers;
-using System.Drawing.Printing;
 
 namespace OMS.WMS.Retailer.Service.Core.Implementation;
 

@@ -8,6 +8,7 @@ public class CompanyServiceTests
     private readonly Mock<IRepositoryService<Company>> _repositoryMock;
     private readonly Mock<IRepositoryService<CompanyAddress>> _companyAddressRepositoryMock;
     private readonly Mock<IRepositoryService<CompanyContactPerson>> _companyContactRepositoryMock;
+    private readonly Mock<IRepositoryService<CompanyType>> _companyTypeRepositoryMock;
     private readonly ICompanyService _companyService;
     private readonly Mock<OMSWMSDbContext> _contextMock;
     public CompanyServiceTests()
@@ -15,8 +16,10 @@ public class CompanyServiceTests
         _repositoryMock = new Mock<IRepositoryService<Company>>();
         _companyAddressRepositoryMock = new Mock<IRepositoryService<CompanyAddress>>();
         _companyContactRepositoryMock = new Mock<IRepositoryService<CompanyContactPerson>>();
+        _companyTypeRepositoryMock = new Mock<IRepositoryService<CompanyType>>();
         _contextMock = new Mock<OMSWMSDbContext>();
-        _companyService = new CompanyService(_repositoryMock.Object, _companyAddressRepositoryMock.Object, _companyContactRepositoryMock.Object, _contextMock.Object);
+        _companyService = new CompanyService(_repositoryMock.Object, _companyAddressRepositoryMock.Object, _companyContactRepositoryMock.Object, _contextMock.Object,
+                            _companyTypeRepositoryMock.Object);
     }
 
     [Fact]

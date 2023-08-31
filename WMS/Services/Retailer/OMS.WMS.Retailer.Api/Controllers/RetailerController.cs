@@ -3,6 +3,7 @@ using OMS.WMS.Retailer.Data.Requests.Retailer;
 using OMS.WMS.Retailer.Data.Requests.Retailers;
 using OMS.WMS.Retailer.Service.Command.Retailer;
 using OMS.WMS.Retailer.Service.Query.Retailer;
+using OMS.WMS.Retailer.Service.Query.RetailerUtilities;
 
 namespace OMS.WMS.Retailer.Api.Controllers;
 
@@ -87,4 +88,38 @@ public class RetailerController : ControllerBase
         var response = await _mediator.Send(new GetRetailerTellersByRetailerIdQuery(retailerId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
+
+    [Produces("application/json")]
+    [HttpGet, Route("GetPaymentMethods")]
+    public async Task<IActionResult> GetPaymentMethods()
+    {
+        var response = await _mediator.Send(new GetPaymentMethodsQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [HttpGet, Route("GetFinancialClasses")]
+    public async Task<IActionResult> GetFinancialClasses()
+    {
+        var response = await _mediator.Send(new GetFinancialClassesQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [HttpGet, Route("GetRetailerTypes")]
+    public async Task<IActionResult> GetRetailerTypes()
+    {
+        var response = await _mediator.Send(new GetRetailerTypesQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [HttpGet, Route("GetStoreTypes")]
+    public async Task<IActionResult> GetStoreTypes()
+    {
+        var response = await _mediator.Send(new GetStoreTypesQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+
 }
