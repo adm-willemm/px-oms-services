@@ -12,10 +12,8 @@ public class CreateCompanyRequest
     [Required]
     public string RetailerName { get; set; } = null!;
     [Required]
-    public string RefCompanyId { get; set; }
-    [Required]
     public string TradingAs { get; set; } = null!;
-    public Guid RegionId { get; set; } = Guid.Parse("0DF72D06-DC9E-ED11-9801-A0E70BCD5C71");
+    public Guid RegionId { get; set; }
     [Required]
     public string BusinessCategory { get; set; } = null!;
     [Required]
