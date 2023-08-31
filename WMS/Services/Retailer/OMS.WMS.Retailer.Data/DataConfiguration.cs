@@ -54,6 +54,7 @@ public static class DataConfiguration
         RouteNumber = request.RouteNumber,
         SalesClass = request.SalesClass,
         StoreTypeId = request.StoreTypeId,
+        StoreType = request.StoreType,
         TelescopicFlags = request.TelescopicFlags,
         WallMount = request.WallMount
     };    

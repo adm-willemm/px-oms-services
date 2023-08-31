@@ -17,6 +17,7 @@ public class CreateRetailerProfileRequest
     public string CommissionClass { get; set; } = null!;
     public string CashingType { get; set; } = null!;
     public int StoreTypeId { get; set; }
+    public string StoreType { get; set; }
     public string B2BChannelId { get; set; } = null!;
     public string ApprovedBy { get; set; } = null!;
     public string MagisterialDistrict { get; set; } = null!;
