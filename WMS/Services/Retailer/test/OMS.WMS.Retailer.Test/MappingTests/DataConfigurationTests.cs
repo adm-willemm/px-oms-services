@@ -16,7 +16,7 @@ public class DataConfigurationTests
         Guid companyId = Guid.NewGuid();
 
         // Act
-        var result = request.ToRetailerDto(companyId);
+        var result = request.ToRetailerDb(companyId);
 
         // Assert
         Assert.NotNull(result);
@@ -33,7 +33,7 @@ public class DataConfigurationTests
         var retailerProfileId = Guid.NewGuid();
 
         // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.ToRetailerDto(retailerProfileId));
+        Assert.Throws<NullReferenceException>(() => request.ToRetailerDb(retailerProfileId));
     }
 
     [Fact]

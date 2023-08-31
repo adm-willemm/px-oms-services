@@ -16,7 +16,7 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSR
     public async Task<OMSResponse> Handle(CreateRetailerCommand request, CancellationToken cancellationToken)
     {
         var result = await _retailerService.GetRetailerById(request.CompanyId);
-        if (result.IsNull())
+        if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result);
         var response = await _retailerService.CreateRetailerProfile(request.CreateRetailerProfileRequest, request.CompanyId);
         if (response.IsNull())

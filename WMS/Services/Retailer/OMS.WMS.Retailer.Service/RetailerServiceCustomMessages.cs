@@ -22,3 +22,10 @@ public static class AddressServiceCustomMessages
 {
     public static readonly string AddressNotCreated = "We Could Not Create The Address At This Time. Please Try Again Later.";
 }
+
+public static class RetailerNoteServiceCustomMessages
+{
+    public static readonly string RetailerNoteNotCreated = "We Could Not Create The Retailer Note At This Time. Please Try Again Later.";
+    public static readonly string RetailerNoteNotUpdated = "We Could Not Update The Retailer Note At This Time. Please Try Again Later.";
+    public static readonly string RetailerNoteNotDeleted = "We Could Not Delete The Retailer Note At This Time. Please Try Again Later.";
+}

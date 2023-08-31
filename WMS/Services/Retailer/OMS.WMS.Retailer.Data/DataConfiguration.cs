@@ -4,13 +4,14 @@ using OMS.WMS.Retailer.Data.Requests.Address;
 using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Data.Requests.Contact;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
+using OMS.WMS.Retailer.Data.Requests.RetailerNotes;
 
 namespace OMS.WMS.Retailer.Data;
 
 public static class DataConfiguration
 {
     #region Retailer
-    public static RetailerProfileDto ToRetailerDto(this CreateRetailerProfileRequest request, Guid companyId)
+    public static RetailerProfile ToRetailerDb(this CreateRetailerProfileRequest request, Guid companyId)
     => new()
     {
         CompanyId = companyId,
@@ -49,6 +50,7 @@ public static class DataConfiguration
         PaymentTypeId = request.PaymentTypeId,
         PlayStationG1 = request.PlayStationG1,
         PlayStationG2 = request.PlayStationG2,
+        RetailerStatusId = 1,
         RetailerId = request.RetailerId,
         RetailerManual = 1,
         RouteNumber = request.RouteNumber,
@@ -107,7 +109,8 @@ public static class DataConfiguration
         SequenceNumber = request.SequenceNumber,
         TaxName = request.TaxName,
         TradingAs = request.TradingAs,
-        VatRegNumber = request.VatRegNumber
+        VatRegNumber = request.VatRegNumber,
+        RefCompanyId = request.RefCompanyId
     };
 
     public static CompanyDto ToCompanyDto(this CreateCompanyBranchRequest request, Guid companyId)
@@ -191,6 +194,16 @@ public static class DataConfiguration
         ContactTypeId = createCompanyContactPersonRequest.ContactTypeId,
         PersonId = createCompanyContactPersonRequest.PersonId,
         IsPrimary = createCompanyContactPersonRequest.IsPrimary
+    };
+
+    #endregion
+
+    #region RetailerNotes
+    public static RetailerNote ToRetailerNotesDb(this CreateRetailerNoteRequest request, Guid retailerId)
+    => new()
+    {
+       RetailerId = retailerId,
+       Description = request.Description,
     };
 
     #endregion
