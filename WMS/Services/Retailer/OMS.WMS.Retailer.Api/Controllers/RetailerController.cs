@@ -18,8 +18,8 @@ public class RetailerController : ControllerBase
     }
 
     [Produces("application/json")]
-    [HttpGet, Route("GetRetailers/{page}/{pageSize}")]
-    public async Task<IActionResult> GetAllRetailerProfiles(int page, int pageSize, [FromQuery] GetRetailerFilter getRetailerFilter)
+    [HttpGet, Route("GetRetailers")]
+    public async Task<IActionResult> GetAllRetailerProfiles([FromQuery] GetRetailerFilter getRetailerFilter, int page = 1, int pageSize = 20)
     {
         var response = await _mediator.Send(new GetAllRetailerProfilesQuery(page, pageSize, getRetailerFilter));
         return StatusCode(response.ResponseCode, response.ResponseData);
