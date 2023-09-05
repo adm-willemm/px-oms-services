@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Warehouse.Data.Requests.Warehouses;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Query.Warehouses;
 
@@ -34,6 +35,14 @@ public class WarehouseController : ControllerBase
     public async Task<IActionResult> DeleteWarehouse(Guid warehouseId, Guid companyId)
     {
         var response = await _mediator.Send(new DeleteWarehouseCommand(warehouseId, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateWarehouseStatus/{companyId}/{warehouseId}")]
+    public async Task<IActionResult> UpdateWarehouseStatus(UpdateWarehouseStatusRequest updateWarehouseStatusRequest, Guid warehouseId, Guid companyId)
+    {
+        var response = await _mediator.Send(new UpdateWarehouseStatusCommand(updateWarehouseStatusRequest, warehouseId, companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 }
