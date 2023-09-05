@@ -12,7 +12,6 @@ public class ContactService : IContactService
     private readonly IRepositoryService<Region> _regionRepository;
     private readonly IRepositoryService<ContactType> _contactTypeRepository;
     private readonly IRepositoryService<AddressType> _addressTypeRepository;
-    private readonly IRepositoryService<ContactType> _contactTypeRepository;
     public ContactService(IRepositoryService<Address> addressRepository, IRepositoryService<Person> personRepository, 
                           IRepositoryService<Region> regionRepository, IRepositoryService<AddressType> addressTypeRepository,
                           IRepositoryService<ContactType> contactTypeRepository)
