@@ -29,7 +29,7 @@ public partial class RetailerControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(retailers));
 
         // Act        
-        var result = await _retailerController.GetAllRetailerProfiles(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<GetRetailerFilter>());
+        var result = await _retailerController.GetAllRetailerProfiles(It.IsAny<GetRetailerFilter>(), It.IsAny<int>(), It.IsAny<int>());
 
         // Assert
         Assert.NotNull(result);
@@ -49,7 +49,7 @@ public partial class RetailerControllerTests
                     .ReturnsAsync(OMSResponse.CustomExistsResponse(emptyList));
 
         // Act
-        var result = await _retailerController.GetAllRetailerProfiles(It.IsAny<int>(), It.IsAny<int>(), It.IsAny<GetRetailerFilter>());
+        var result = await _retailerController.GetAllRetailerProfiles(It.IsAny<GetRetailerFilter>(), It.IsAny<int>(), It.IsAny<int>());
 
         // Assert
         var okResult = Assert.IsType<ObjectResult>(result);

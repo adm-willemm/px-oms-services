@@ -88,7 +88,7 @@ public class ContactsController : ControllerBase
     [HttpGet, Route("GetContactType")]
     public async Task<IActionResult> GetContactType()
     {
-        var response = await _mediator.Send(new GetContactTypeQuery());
+        var response = await _mediator.Send(new GetContactTypesQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 }
