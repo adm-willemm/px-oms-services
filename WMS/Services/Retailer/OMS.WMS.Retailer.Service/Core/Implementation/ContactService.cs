@@ -11,13 +11,16 @@ public class ContactService : IContactService
     private readonly IRepositoryService<Person> _personRepository;
     private readonly IRepositoryService<Region> _regionRepository;
     private readonly IRepositoryService<AddressType> _addressTypeRepository;
+    private readonly IRepositoryService<ContactType> _contactTypeRepository;
     public ContactService(IRepositoryService<Address> addressRepository, IRepositoryService<Person> personRepository, 
-                          IRepositoryService<Region> regionRepository, IRepositoryService<AddressType> addressTypeRepository)
+                          IRepositoryService<Region> regionRepository, IRepositoryService<AddressType> addressTypeRepository,
+                          IRepositoryService<ContactType> contactTypeRepository)
     {
         _addressRepository = addressRepository;
         _personRepository = personRepository;
         _regionRepository = regionRepository;
         _addressTypeRepository = addressTypeRepository;
+        _contactTypeRepository = contactTypeRepository;
     }
 
     public async Task<Address> CreateAddress(CreateAddressRequest createAddressRequest)
@@ -37,4 +40,7 @@ public class ContactService : IContactService
 
     public async Task<IEnumerable<AddressType>> GetAddressTypes()
     => await _addressTypeRepository.GetAllAsync(x => x.IsActive);
+
+    public async Task<IEnumerable<ContactType>> GetContactTypes()
+    => await _contactTypeRepository.GetAllAsync(x => x.IsActive);
 }

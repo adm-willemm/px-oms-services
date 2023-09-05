@@ -11,4 +11,5 @@ public interface IContactService
     Task<Address> GetAddressByLinkId(string linkId);
     Task<IEnumerable<Region>> GetRegions();
     Task<IEnumerable<AddressType>> GetAddressTypes();
+    Task<IEnumerable<ContactType>> GetContactTypes();
 }

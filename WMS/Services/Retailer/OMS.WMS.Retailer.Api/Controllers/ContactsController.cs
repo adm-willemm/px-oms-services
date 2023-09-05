@@ -82,4 +82,13 @@ public class ContactsController : ControllerBase
         var response = await _mediator.Send(new GetTitleQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
+
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+    [HttpGet, Route("GetContactType")]
+    public async Task<IActionResult> GetContactType()
+    {
+        var response = await _mediator.Send(new GetContactTypesQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
 }

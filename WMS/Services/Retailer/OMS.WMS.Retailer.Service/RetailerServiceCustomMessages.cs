@@ -7,6 +7,7 @@ public static class RetailerServiceCustomMessages
     public static readonly string RetailerStatusNotUpdated = "We Could Not Update The Retailer Status At This Time. Please Try Again Later.";
 
     public static readonly string TellerNotCreated = "We Could Not Create The Tellers for the Retailer Profile At This Time. Please Try Again Later.";
+    public static readonly string TellerNotUpdated = "We Could Not Update The Teller Information At This Time. Please Try Again Later.";
 
     public static readonly string TerminalNotCreated = "We Could Not Create The Terminals for the Retailer Profile At This Time. Please Try Again Later.";
 }
