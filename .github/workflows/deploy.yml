@@ -1,0 +1,32 @@
+name: Deploy Docker App
+
+on:
+  push:
+    branches:
+      - uat  # deployment branch name
+
+jobs:
+  deploy:
+    runs-on: self-hosted  # Use the label for self-hosted runner
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v2
+
+      - name: Pull Docker Images from Docker Hub
+        run: |
+          # Navigate to the directory where application code and docker-compose.yml are located
+          cd /WMS/Services
+
+          # Pull the latest Docker images from Docker Hub (replace with image names)
+          docker-compose pull
+
+          # Stop and remove the old containers (replace with your service/container names)
+          docker-compose stop oms.wms.utilities.api oms.wms.casemanagement.api oms.wms.retailer.api
+          docker-compose rm -f oms.wms.utilities.api oms.wms.casemanagement.api oms.wms.retailer.api
+
+          # Start new containers with the updated images, binding ports 8000, 8001, and 8002
+          docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+
+          # Optional: Show the status of containers (for debugging or verification purposes)
+          docker-compose ps
