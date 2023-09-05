@@ -16,6 +16,7 @@ jobs:
       - name: Pull Docker Images from Docker Hub
         run: |
           # Navigate to the directory where application code and docker-compose.yml are located
+          cd /WMS/Services
 
           # Pull the latest Docker images from Docker Hub (replace with image names)
           docker-compose pull
