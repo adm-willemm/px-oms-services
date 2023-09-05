@@ -1,4 +1,4 @@
-﻿using Mapster;
+﻿using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
@@ -7,58 +7,23 @@ namespace OMS.WMS.WareHouse.Service.Core.Implementation;
 
 public class WarehouseService : IWarehouseService
 {
-    private readonly OMSWMSDbContext context;
+    private readonly OMSWMSDbContext _context;
+    private readonly IRepositoryService<BuildingBlocks.Domain.Entities.Warehouse> _repositoryService;
 
-    public WarehouseService(
+    public WarehouseService(IRepositoryService<BuildingBlocks.Domain.Entities.Warehouse> repositoryService,
                         OMSWMSDbContext ctxt)
     {
-        context = ctxt;
+        _context = ctxt;
+        _repositoryService = repositoryService;
     }
 
-    public async Task<List<BuildingBlocks.Domain.Entities.Warehouse>> GetAllAsync(CancellationToken token = default)
+    public async Task<IEnumerable<BuildingBlocks.Domain.Entities.Warehouse>> GetAllWarehouses(int page, int pageSize)
     {
-        return await context.Warehouses
-                                        .Where(m => m.IsActive)
-                                        .ToListAsync(token);
-    }
-    public async Task<BuildingBlocks.Domain.Entities.Warehouse?> GetAsync(Guid id, CancellationToken token = default)
-    {
-        return await context.Warehouses.SingleOrDefaultAsync(m => m.Id == id);
-    }
-    public async Task<Guid> InsertAsync(BuildingBlocks.Domain.Entities.Warehouse model, CancellationToken token = default)
-    {
-        var instance = await context.Warehouses.SingleOrDefaultAsync(m => m.Id == model.Id);
-        if (instance == null)
-        {
-            context.Warehouses.Add(model);
-            await context.SaveChangesAsync();
+        var response = _context.Warehouses.AsQueryable();
+       
+        response.Skip((page - 1) * pageSize)
+        .Take(pageSize);         
 
-            return model.Id;
-        }
-
-        throw new InvalidDataException("An existing record match was found, insert failed!");
-    }
-    public async Task<bool> UpdateAsync(BuildingBlocks.Domain.Entities.Warehouse model, CancellationToken token = default)
-    {
-        var instance = await context.Warehouses.SingleOrDefaultAsync(m => m.Id == model.Id);
-        if (instance != null)
-        {
-            model.Adapt(instance);
-            return await context.SaveChangesAsync() > 0;
-        }
-
-        throw new InvalidDataException("No matching record for specified Id, update failed!");
-    }
-    public async Task<bool> DeleteAsync(Guid id, CancellationToken token = default)
-    {
-        var instance = await context.Warehouses.SingleOrDefaultAsync(m => m.Id == id);
-        if (instance != null)
-        {
-            context.Warehouses.Remove(instance);
-
-            return await context.SaveChangesAsync() > 0;
-        }
-
-        throw new InvalidDataException("No matching record for specified Id, delete failed!");
+        return await response.ToArrayAsync();
     }
 }
