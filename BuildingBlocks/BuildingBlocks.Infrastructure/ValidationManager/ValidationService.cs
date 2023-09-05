@@ -1,7 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.ValidationManager.Interface;
-using FluentValidation;
+﻿using FluentValidation;
 
-namespace BuildingBlocks.Infrastructure.ValidationManager.Manager
+namespace BuildingBlocks.Infrastructure.ValidationManager
 {
     public class ValidationService<T> : IValidationService<T>
     {

@@ -1,7 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.ValidationManager.Interface;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
-namespace BuildingBlocks.Infrastructure.ValidationManager.Manager
+namespace BuildingBlocks.Infrastructure.ValidationManager
 {
     public class ValidationExceptionHandler : IValidationExceptionHandler
     {
