@@ -16,7 +16,7 @@ jobs:
       - name: Pull Docker Images from Docker Hub
         run: |
           # Navigate to the directory where application code and docker-compose.yml are located
-          cd C:\actions-runner\_work\ithuba-backend-main
+
 
           # Loop through your API subdirectories and perform Docker operations
 
