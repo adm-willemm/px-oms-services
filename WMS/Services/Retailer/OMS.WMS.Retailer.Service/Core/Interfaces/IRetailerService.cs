@@ -10,9 +10,11 @@ public interface IRetailerService
     Task<RetailerProfile> GetRetailerByRetailerId(string retailerId);
     Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest, Guid companyId);
     Task<RetailerTeller> CreateTeller(CreateTellerRequest createTellerRequest, Guid retailerId);
+    Task<RetailerTeller> GetTellerById(Guid id, Guid retailerId);
     Task<RetailerTerminal> CreateTerminal(CreateTerminalRequest createTerminalRequest, Guid retailerId);
     Task<RetailerTeller> GetTellerByTellerNumber(string tellerNumber);
     Task<RetailerTerminal> GetTerminalByTerminalNumber(string terminalNumber);
     Task<bool> UpdateRetailerProfile(RetailerProfile retailerProfile);
+    Task<bool> UpdateTeller(RetailerTeller teller);
     Task<IEnumerable<RetailerTeller>> GetRetailerTellersByRetailerId(Guid retailerId);
 }

@@ -14,18 +14,8 @@ public static class Extensions
                 Version = "1.0",
                 Description = "Ithuba API Services"
             });
-            c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-            {
-                Description = "JWT Authorization header using the Bearer scheme.",
-                Name = "Authorization",
-                In = ParameterLocation.Header,
-                Scheme = "Bearer",
-                BearerFormat = "JWT",
-                Type = SecuritySchemeType.ApiKey
-            });
             c.CustomSchemaIds(x => x.FullName);
             c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
-
         });
         return services;
     }

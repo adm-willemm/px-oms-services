@@ -18,6 +18,6 @@ public class GetRetailerTellersByRetailerIdHandler : IRequestHandler<GetRetailer
         if(response?.Count() < 1)
             return OMSResponse.CustomExistsResponse(response);
 
-        return OMSResponse.SuccessResponse(response.Adapt<RetailerTellerDto>());
+        return OMSResponse.SuccessResponse(response.Adapt<IEnumerable<RetailerTellerDto>>());
     }
 }

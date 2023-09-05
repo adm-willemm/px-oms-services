@@ -13,6 +13,17 @@ public class OMSResponse
 
     public override string ToString() => JsonSerializer.Serialize(this);
 
+
+    public static OMSResponse BadRequestResponse(object data)
+    {
+        return new OMSResponse
+        {
+            Status = false,
+            ResponseData = data,
+            ResponseCode = ApiStatusConstants.BadRequest
+        };
+    }
+
     public static OMSResponse SuccessResponse(object? data)
     {
         return new OMSResponse
