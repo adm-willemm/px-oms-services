@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace BuildingBlocks.Infrastructure.Attributes;
+namespace BuildingBlocks.Infrastructure.AttributesManager;
 
 public class SecurityHeadersAttribute : ActionFilterAttribute
 {
