@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
@@ -27,6 +28,15 @@ public class WarehouseService : IWarehouseService
         return await response.ToArrayAsync();
     }
 
+    public async Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouse(Guid id, Guid companyId)
+    {
+        BuildingBlocks.Domain.Entities.Warehouse warehouse = new();
+        var result = await _repositoryService.GetAsync(x => x.Id == id && x.CompanyId == companyId);
+        if (result.IsNull())
+            return warehouse;
+        return result;
+    }
+
     public async Task<IEnumerable<BuildingBlocks.Domain.Entities.Warehouse>> GetWarehousesByCompanyId(int page, int pageSize, Guid companyId)
     {
         var response = _context.Warehouses.AsQueryable();
@@ -37,4 +47,7 @@ public class WarehouseService : IWarehouseService
 
         return await response.ToArrayAsync();
     }
+
+    public async Task<bool> UpdateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse)
+    => await _repositoryService.UpdateAsync(warehouse);
 }
