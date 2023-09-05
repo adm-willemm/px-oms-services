@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Infrastructure.ValidationManager.Interface;
+using Microsoft.AspNetCore.Mvc;
 
 namespace BuildingBlocks.Infrastructure.ValidationManager.Manager
 {

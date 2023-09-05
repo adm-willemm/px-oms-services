@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.ValidationManager.Interface;
-
-namespace BuildingBlocks.Infrastructure.ValidationManager
+﻿namespace BuildingBlocks.Infrastructure.ValidationManager.Interface
 {
     public interface IValidationServiceFactory
     {
