@@ -10,6 +10,7 @@ public class ContactService : IContactService
     private readonly IRepositoryService<Address> _addressRepository;
     private readonly IRepositoryService<Person> _personRepository;
     private readonly IRepositoryService<Region> _regionRepository;
+    private readonly IRepositoryService<ContactType> _contactTypeRepository;
     private readonly IRepositoryService<AddressType> _addressTypeRepository;
     private readonly IRepositoryService<ContactType> _contactTypeRepository;
     public ContactService(IRepositoryService<Address> addressRepository, IRepositoryService<Person> personRepository, 
@@ -28,6 +29,9 @@ public class ContactService : IContactService
 
     public async Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId)
     => await _personRepository.InsertAsync(createPersonRequest.ToPersonDto(companyId).Adapt<Person>());
+
+    public async Task<Person> GetPersonByPersonId(Guid personId)
+    => await _personRepository.GetAsync(x => x.Id == personId);
 
     public async Task<Address> GetAddressByLinkId(string linkId)
     => await _addressRepository.GetAsync(x => x.LinkId == linkId);

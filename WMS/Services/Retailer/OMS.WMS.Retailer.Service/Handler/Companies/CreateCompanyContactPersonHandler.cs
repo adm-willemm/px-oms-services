@@ -8,15 +8,25 @@ namespace OMS.WMS.Retailer.Service.Handler.Company;
 public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyContactPersonCommand, OMSResponse>
 {
     private readonly ICompanyService _companyService;
-    public CreateCompanyContactPersonHandler(ICompanyService companyService)
+    private readonly IContactService _contactService;
+    public CreateCompanyContactPersonHandler(ICompanyService companyService, IContactService contactService)
     {
         _companyService = companyService;
+        _contactService = contactService;
     }
 
     public async Task<OMSResponse> Handle(CreateCompanyContactPersonCommand request, CancellationToken cancellationToken)
     {
-
         var newCompanyContactRequest = request.CreateCompanyContactPersonRequest;
+        var companyResult = await _companyService.GetCompanyById(request.CompanyId);
+        if (companyResult.IsNull())
+            return OMSResponse.CustomExistsResponse(companyResult);
+
+        var personResult = await _contactService.GetPersonByPersonId(newCompanyContactRequest.PersonId);
+
+        if(personResult.IsNull())
+            return OMSResponse.CustomExistsResponse(personResult);
+
         var result = await _companyService.GetCompanyContactPerson(request.CompanyId, newCompanyContactRequest.PersonId, newCompanyContactRequest.ContactTypeId);
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result);
