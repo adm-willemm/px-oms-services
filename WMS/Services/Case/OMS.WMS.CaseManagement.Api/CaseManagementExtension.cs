@@ -2,7 +2,7 @@
 using BuildingBlocks.Infrastructure.MiddlewareManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
-using BuildingBlocks.Infrastructure.ValidationManager;
+using BuildingBlocks.Infrastructure.Validation;
 using Microsoft.OpenApi.Models;
 using OMS.WMS.CaseManagement.Api.Validators;
 using System.Reflection;

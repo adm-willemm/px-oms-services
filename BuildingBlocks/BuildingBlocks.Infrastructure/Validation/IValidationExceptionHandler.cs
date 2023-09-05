@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace BuildingBlocks.Infrastructure.ValidationManager
+namespace BuildingBlocks.Infrastructure.Validation
 {
     public interface IValidationExceptionHandler
     {
