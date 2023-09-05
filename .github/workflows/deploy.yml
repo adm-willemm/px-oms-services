@@ -16,17 +16,44 @@ jobs:
       - name: Pull Docker Images from Docker Hub
         run: |
           # Navigate to the directory where application code and docker-compose.yml are located
-          cd /WMS/Services
+          cd C:\actions-runner\_work\ithuba-backend-main
 
-          # Pull the latest Docker images from Docker Hub (replace with image names)
-          docker-compose pull
+          # Loop through your API subdirectories and perform Docker operations
 
-          # Stop and remove the old containers (replace with your service/container names)
-          docker-compose stop oms.wms.utilities.api oms.wms.casemanagement.api oms.wms.retailer.api
-          docker-compose rm -f oms.wms.utilities.api oms.wms.casemanagement.api oms.wms.retailer.api
+          # Pull the latest Docker image from Docker Hub (replace with your image name)
+          #docker pull paytronix/ithuba-oms-dev:utilitieslatest
+          docker pull paytronix/ithuba-oms-dev:caselatest
+          docker pull paytronix/ithuba-oms-dev:retailerlatest
 
-          # Start new containers with the updated images, binding ports 8000, 8001, and 8002
-          docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+          # Stop and remove the old container for the API (replace with your container name)
+          #docker stop paytronix/ithuba-oms-dev:utilitieslatest
+          docker stop paytronix/ithuba-oms-dev:caselatest
+          docker stop paytronix/ithuba-oms-dev:retailerlatest
+          
+          docker rm paytronix/ithuba-oms-dev:utilitieslatest
+          docker rm paytronix/ithuba-oms-dev:caselatest
+          docker rm paytronix/ithuba-oms-dev:retailerlatest
 
-          # Optional: Show the status of containers (for debugging or verification purposes)
+          # Start a new container with the updated image, binding the port as needed
+          #docker run -d -p 8000:80 --name paytronix/ithuba-oms-dev:utilitieslatest
+          docker run -d -p 8001:80 --name paytronix/ithuba-oms-dev:caselatest
+          docker run -d -p 8002:80 --name paytronix/ithuba-oms-dev:retailerlatest
+
           docker-compose ps
+          cd ~
+          done
+
+          
+        # # env:
+        # #   DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+        # #   DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+
+        #   # Stop and remove the old containers (replace with your service/container names)
+        #   docker-compose stop oms.wms.utilities.api oms.wms.casemanagement.api oms.wms.retailer.api
+        #   docker-compose rm -f oms.wms.utilities.api oms.wms.casemanagement.api oms.wms.retailer.api
+
+        #   # Start new containers with the updated images, binding ports 8000, 8001, and 8002
+        #   docker-compose -f docker-compose.yml -f docker-compose.prod.cicd.yml up -d
+
+        #   # Optional: Show the status of containers (for debugging or verification purposes)
+          
