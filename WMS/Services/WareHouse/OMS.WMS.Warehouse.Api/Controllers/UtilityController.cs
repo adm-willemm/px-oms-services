@@ -6,10 +6,10 @@ namespace OMS.WMS.Warehouse.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class VehicleTypeController : ControllerBase
+public class UtilityController : ControllerBase
 {
     private readonly IMediator _mediator;
-    public VehicleTypeController(IMediator mediator) => _mediator = mediator;
+    public UtilityController(IMediator mediator) => _mediator = mediator;
 
     [Produces("application/json")]
     [HttpGet, Route("GetVehicleType")]
