@@ -10,7 +10,7 @@ public class UpdateRetailerProfileStatusHandler : IRequestHandler<UpdateRetailer
     private readonly IRetailerService _retailerService;
     public UpdateRetailerProfileStatusHandler(IRetailerService retailerService)
     {
-        _retailerService = retailerService; 
+        _retailerService = retailerService;
     }
 
     public async Task<OMSResponse> Handle(UpdateRetailerProfileStatusCommand request, CancellationToken cancellationToken)
@@ -21,7 +21,7 @@ public class UpdateRetailerProfileStatusHandler : IRequestHandler<UpdateRetailer
 
         response.RetailerStatusId = request.UpdateRetailerStatusRequest.RetailerStatusId;
         response.IsActive = false;
-        if(!await _retailerService.UpdateRetailerProfile(response))
+        if (!await _retailerService.UpdateRetailerProfile(response))
             return OMSResponse.CustomResponse(false);
 
         return OMSResponse.SuccessResponse(response.Adapt<RetailerProfileDto>());

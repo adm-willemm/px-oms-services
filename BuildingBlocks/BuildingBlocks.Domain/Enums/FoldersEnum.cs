@@ -1,6 +1,6 @@
 ﻿namespace BuildingBlocks.Domain.Enums;
 
-public enum FoldersEnum 
+public enum FoldersEnum
 {
-    CaseSupportingDocumentsZip = 1,  
+    CaseSupportingDocumentsZip = 1,
 }

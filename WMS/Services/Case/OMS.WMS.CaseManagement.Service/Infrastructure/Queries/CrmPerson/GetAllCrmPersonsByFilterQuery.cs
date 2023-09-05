@@ -3,7 +3,7 @@
 public class GetAllCrmPersonsByFilterQuery : IRequest<OMSResponse>
 {
     public GetCrmPersonsByFiltersInputModel Model { get; set; }
-    public GetAllCrmPersonsByFilterQuery(GetCrmPersonsByFiltersInputModel model) 
+    public GetAllCrmPersonsByFilterQuery(GetCrmPersonsByFiltersInputModel model)
     {
         Model = model;
     }

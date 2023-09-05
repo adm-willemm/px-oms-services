@@ -1,10 +1,5 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.Retailer.Service.Command.Retailer;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OMS.WMS.Retailer.Service.Handler.Retailers;
 

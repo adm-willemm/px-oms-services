@@ -24,7 +24,7 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
 
         var personResult = await _contactService.GetPersonByPersonId(newCompanyContactRequest.PersonId);
 
-        if(personResult.IsNull())
+        if (personResult.IsNull())
             return OMSResponse.CustomExistsResponse(personResult);
 
         var result = await _companyService.GetCompanyContactPerson(request.CompanyId, newCompanyContactRequest.PersonId, newCompanyContactRequest.ContactTypeId);

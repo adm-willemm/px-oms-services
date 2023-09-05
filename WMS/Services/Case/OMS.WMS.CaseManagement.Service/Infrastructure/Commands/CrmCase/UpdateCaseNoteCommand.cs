@@ -4,8 +4,8 @@ public class UpdateCaseNoteCommand : IRequest<OMSResponse>
 {
     public UpdateCaseNoteInputModel UpdateCaseNoteInputModel { get; }
 
-    public UpdateCaseNoteCommand(UpdateCaseNoteInputModel model)  
+    public UpdateCaseNoteCommand(UpdateCaseNoteInputModel model)
     {
-        UpdateCaseNoteInputModel = model; 
+        UpdateCaseNoteInputModel = model;
     }
 }

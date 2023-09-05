@@ -6,12 +6,12 @@ using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace BuildingBlocks.Infrastructure.Helpers
 {
-    public static class FilterHelper 
+    public static class FilterHelper
     {
         public static dynamic GetContextArgumentToValidate(ActionExecutingContext context, dynamic id)
         {
             var args = context.ActionArguments;
-            dynamic paramId = string.Empty; 
+            dynamic paramId = string.Empty;
 
             if (args.Any() && args.Keys.Any())
             {
@@ -20,7 +20,7 @@ namespace BuildingBlocks.Infrastructure.Helpers
 
             string paramCheck = paramId.ToString();
 
-            if (paramCheck.IsNullOrEmpty()) 
+            if (paramCheck.IsNullOrEmpty())
             {
                 var response = new ObjectResult(new OMSResponse
                 {
@@ -30,7 +30,7 @@ namespace BuildingBlocks.Infrastructure.Helpers
                 context.Result = response;
             }
 
-            return paramId; 
+            return paramId;
         }
     }
 }

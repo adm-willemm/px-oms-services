@@ -99,7 +99,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
             return await ResponseHandler.Success(
                 new
                 {
-                    UploadResponse = uploadResult, 
+                    UploadResponse = uploadResult,
                     Message = "File zip created and uploaded successfully",
                     ReferenceToken = referenceToken
                 });

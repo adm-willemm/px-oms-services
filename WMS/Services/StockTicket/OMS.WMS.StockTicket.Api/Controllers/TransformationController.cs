@@ -36,7 +36,7 @@ public class TransformationController : ControllerBase
                             new StockTicketDto
                             {
                                 Id = Guid.NewGuid(),
-                                
+
                             });
     }
     /// <summary>

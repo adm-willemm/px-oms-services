@@ -9,7 +9,7 @@ public class GetCompanyTypesHandler : IRequestHandler<GetCompanyTypesQuery, OMSR
     private readonly ICompanyService _companyService;
     public GetCompanyTypesHandler(ICompanyService companyService)
     {
-        _companyService = companyService; 
+        _companyService = companyService;
     }
     public async Task<OMSResponse> Handle(GetCompanyTypesQuery request, CancellationToken cancellationToken)
     {

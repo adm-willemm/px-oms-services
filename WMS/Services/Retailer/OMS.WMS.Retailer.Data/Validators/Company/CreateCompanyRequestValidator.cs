@@ -15,6 +15,6 @@ public class CreateCompanyRequestValidator : AbstractValidator<CreateCompanyRequ
         RuleFor(x => x.BusinessCategory).NotEmpty();
         RuleFor(x => x.TradingAs).NotEmpty();
         RuleFor(x => x.VatRegNumber).NotEmpty().When(x => x.IsVatRegistered);
-        RuleFor(x => x.RegionId).NotNull().NotEqual(Guid.Empty);      
+        RuleFor(x => x.RegionId).NotNull().NotEqual(Guid.Empty);
     }
 }

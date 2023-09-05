@@ -14,7 +14,7 @@ public class CrmPersonServiceTests
     }
 
     [Fact]
-    public async Task GetAllCrmPersonsByFilterAsync_Should_ReturnsCrmPersons() 
+    public async Task GetAllCrmPersonsByFilterAsync_Should_ReturnsCrmPersons()
     {
         // Arrange
         var request = new GetCrmPersonsByFiltersInputModel { CompanyId = Guid.NewGuid() };

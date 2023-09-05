@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.HttpClientManager;
 using Moq.Protected;
 using System.Net;

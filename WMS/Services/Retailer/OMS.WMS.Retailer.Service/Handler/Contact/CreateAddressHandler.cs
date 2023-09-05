@@ -1,7 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Service.Command.Address;
 
 namespace OMS.WMS.Retailer.Service.Handler.Address;

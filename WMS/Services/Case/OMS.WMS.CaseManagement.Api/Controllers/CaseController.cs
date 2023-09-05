@@ -59,13 +59,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case deletion.</returns>
-        [HttpDelete("DeleteCase")] 
+        [HttpDelete("DeleteCase")]
         [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> DeleteCase([FromQuery] DeleteCaseDto request) 
+        public async Task<IActionResult> DeleteCase([FromQuery] DeleteCaseDto request)
         {
             var model = request.Adapt<DeleteCaseInputModel>();
             var data = await _caseManagementService.DeleteCaseAsync(model);
@@ -101,13 +101,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var data = await _caseManagementService.GetCaseByIdAsync(Id);
             return StatusCode(data.ResponseCode, data);
         }
-         
+
         /// <summary>
         /// Assigns Case to team and user
         /// </summary>
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case assignment.</returns>
-        [HttpPost("AssignCase")]  
+        [HttpPost("AssignCase")]
         [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
@@ -116,7 +116,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         public async Task<IActionResult> AssignCase([FromBody] AssignCaseDto request)
         {
             var model = request.Adapt<AssignCaseInputModel>();
-            var data = await _caseManagementService.AssignCaseAsync(model); 
+            var data = await _caseManagementService.AssignCaseAsync(model);
             return StatusCode(data.ResponseCode, data);
         }
 
@@ -124,7 +124,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="Id">The ID of the CRM case.</param>
         /// <returns>The CRM case Overview.</returns>
-        [HttpGet("GetCaseOverviewByCaseId")] 
+        [HttpGet("GetCaseOverviewByCaseId")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmCaseOverviewOutputModel))]

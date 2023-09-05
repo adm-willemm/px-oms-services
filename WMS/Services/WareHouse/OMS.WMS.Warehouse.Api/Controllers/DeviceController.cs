@@ -12,7 +12,7 @@ namespace OMS.WMS.Warehouse.Api.Controllers;
 public class DeviceController : ControllerBase
 {
     private readonly IMediator _mediator;
-    public DeviceController(IMediator mediator)  => _mediator = mediator;
+    public DeviceController(IMediator mediator) => _mediator = mediator;
 
     [Produces("application/json")]
     [HttpGet, Route("GetDevicesByCompanyId/{companyId}")]
@@ -34,7 +34,7 @@ public class DeviceController : ControllerBase
     [HttpPatch, Route("UpdateDevice/{deviceId}/{companyId}")]
     public async Task<IActionResult> UpdateDevice(UpdateDeviceRequest updateDeviceRequest, Guid deviceId, Guid companyId)
     {
-        var response = await _mediator.Send(new UpdateDeviceCommand(updateDeviceRequest,deviceId, companyId));
+        var response = await _mediator.Send(new UpdateDeviceCommand(updateDeviceRequest, deviceId, companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 

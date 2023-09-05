@@ -3,7 +3,6 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using OMS.WMS.Warehouse.Data.Requests.Devices;
 using OMS.WMS.WareHouse.Service.Commands;
-using OMS.WMS.WareHouse.Service.Commands.Device;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.WareHouse.Service.Handlers;
@@ -13,7 +12,7 @@ public class UpdateDeviceHandler : IRequestHandler<UpdateDeviceCommand, OMSRespo
     private readonly IDeviceService _deviceService;
     public UpdateDeviceHandler(IDeviceService deviceService)
     {
-        _deviceService = deviceService;  
+        _deviceService = deviceService;
     }
 
     public async Task<OMSResponse> Handle(UpdateDeviceCommand request, CancellationToken cancellationToken)
@@ -31,7 +30,7 @@ public class UpdateDeviceHandler : IRequestHandler<UpdateDeviceCommand, OMSRespo
 
     private static BuildingBlocks.Domain.Entities.Device UpdateDevice(BuildingBlocks.Domain.Entities.Device company, UpdateDeviceRequest updateDeviceRequest)
     {
-         company.DeviceTypeId = updateDeviceRequest.DeviceTypeId;
+        company.DeviceTypeId = updateDeviceRequest.DeviceTypeId;
         company.SerialNo = updateDeviceRequest.SerialNo;
         company.Make = updateDeviceRequest.Make;
         company.Model = updateDeviceRequest.Model;

@@ -23,6 +23,6 @@ public class CreateRetailerProfileRequestValidator : AbstractValidator<CreateRet
         RuleFor(x => x.PaymentTypeId).GreaterThan(0);
         RuleFor(x => x.MagisterialDistrict).NotEmpty();
         RuleFor(x => x.SalesClass).NotEmpty();
-        RuleFor(x => x.APPC).NotEmpty();   
+        RuleFor(x => x.APPC).NotEmpty();
     }
 }

@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Http;
 using System.IO.Compression;
 
@@ -35,7 +34,7 @@ namespace BuildingBlocks.Infrastructure.Helpers
             }
         }
 
-        public static async Task<List<string>> SaveFiles(Guid ownerId, IFormFileCollection files, string storagePath)  
+        public static async Task<List<string>> SaveFiles(Guid ownerId, IFormFileCollection files, string storagePath)
         {
             var savedFileUrls = new List<string>();
 

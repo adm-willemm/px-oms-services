@@ -1,6 +1,6 @@
 ﻿namespace BuildingBlocks.Domain.Enums;
 
-public enum DocumentCategoryEnum 
+public enum DocumentCategoryEnum
 {
-    ZipFile = 1,    
+    ZipFile = 1,
 }

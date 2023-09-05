@@ -13,7 +13,7 @@ public sealed class CaseManagementService : ICaseManagementService
     public async Task<OMSResponse> CreateCaseAsync(CreateCaseInputModel model)
     {
         return await _mediator.Send(new CreateCaseCommand(model));
-    } 
+    }
 
     public async Task<OMSResponse> UpdateCaseAsync(UpdateCaseInputModel model)
     {
@@ -46,8 +46,8 @@ public sealed class CaseManagementService : ICaseManagementService
     public async Task<OMSResponse> UpdateCaseNoteAsync(UpdateCaseNoteInputModel model)
     {
         return await _mediator.Send(new UpdateCaseNoteCommand(model));
-    } 
-    public async Task<OMSResponse> DeleteCaseNoteAsync(DeleteCaseNoteInputModel model)  
+    }
+    public async Task<OMSResponse> DeleteCaseNoteAsync(DeleteCaseNoteInputModel model)
     {
         return await _mediator.Send(new DeleteCaseNoteCommand(model));
     }
@@ -57,12 +57,12 @@ public sealed class CaseManagementService : ICaseManagementService
     }
     public async Task<OMSResponse> GetCaseNotesByCaseIdAsync(Guid caseId)
     {
-        return await _mediator.Send(new GetCaseNotesByCaseIdQuery(caseId)); 
+        return await _mediator.Send(new GetCaseNotesByCaseIdQuery(caseId));
     }
     #endregion
 
     public async Task<OMSResponse> AssignCaseAsync(AssignCaseInputModel model)
     {
-        return await _mediator.Send(new AssignCaseCommand(model)); 
+        return await _mediator.Send(new AssignCaseCommand(model));
     }
 }

@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain;
-
-namespace OMS.WMS.Retailer.Data.Responses.Address;
+﻿namespace OMS.WMS.Retailer.Data.Responses.Address;
 
 public class CreateAddressResponse
 {

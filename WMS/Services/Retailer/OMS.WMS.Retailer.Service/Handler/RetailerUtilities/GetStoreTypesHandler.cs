@@ -15,7 +15,7 @@ public class GetStoreTypesHandler : IRequestHandler<GetStoreTypesQuery, OMSRespo
     public async Task<OMSResponse> Handle(GetStoreTypesQuery request, CancellationToken cancellationToken)
     {
         var response = await _retailerUtilityService.GetStoreTypes();
-        if(response?.Count() < 1) 
+        if (response?.Count() < 1)
             return OMSResponse.CustomExistsResponse(response);
 
         return OMSResponse.SuccessResponse(response.Adapt<IEnumerable<StoreTypeDto>>());

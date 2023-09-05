@@ -36,6 +36,6 @@ public sealed class CrmAddOnsService : ICrmAddOnsService
 
     public async Task<OMSResponse> GetAllCaseTypeAsync()
     {
-        return await _mediator.Send(new GetCrmCaseTypeQuery()); 
+        return await _mediator.Send(new GetCrmCaseTypeQuery());
     }
 }

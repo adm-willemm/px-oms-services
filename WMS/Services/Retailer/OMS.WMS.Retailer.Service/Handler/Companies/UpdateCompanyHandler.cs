@@ -29,24 +29,24 @@ public class UpdateCompanyHandler : IRequestHandler<UpdateCompanyCommand, OMSRes
 
     private static BuildingBlocks.Domain.Entities.Company UpdateCompany(BuildingBlocks.Domain.Entities.Company company, UpdateCompanyRequest updateCompanyRequest)
     {
-       company.CompanyTypeId = updateCompanyRequest.CompanyTypeId;
-       company.CKRegNo = updateCompanyRequest.CKRegNo;
-       company.Code = updateCompanyRequest.Code;
-       company.RetailerName = updateCompanyRequest.RetailerName;
-       company.TradingAs = updateCompanyRequest.TradingAs;
-       company.RegionId = updateCompanyRequest.RegionId;
-       company.BusinessCategory = updateCompanyRequest.BusinessCategory;
-       company.IsVatRegistered = updateCompanyRequest.IsVatRegistered;
-       company.VatRegNumber = updateCompanyRequest.VatRegNumber;
-       company.TaxName = updateCompanyRequest.TaxName;
-       company.MerchantId = updateCompanyRequest.MerchantId;
-       company.SequenceNumber = updateCompanyRequest.SequenceNumber;
-       company.LibraryDir = updateCompanyRequest.LibraryDir;
-       company.BBBEECertificate = updateCompanyRequest.BBBEECertificate;
-       company.BBBEEAffidavit = updateCompanyRequest.BBBEEAffidavit;
-       company.EvoClientId = updateCompanyRequest.EvoClientId;
-       company.EvoIntegrated = updateCompanyRequest.EvoIntegrated;
-       company.IsExported = updateCompanyRequest.IsExported; 
-       return company;
+        company.CompanyTypeId = updateCompanyRequest.CompanyTypeId;
+        company.CKRegNo = updateCompanyRequest.CKRegNo;
+        company.Code = updateCompanyRequest.Code;
+        company.RetailerName = updateCompanyRequest.RetailerName;
+        company.TradingAs = updateCompanyRequest.TradingAs;
+        company.RegionId = updateCompanyRequest.RegionId;
+        company.BusinessCategory = updateCompanyRequest.BusinessCategory;
+        company.IsVatRegistered = updateCompanyRequest.IsVatRegistered;
+        company.VatRegNumber = updateCompanyRequest.VatRegNumber;
+        company.TaxName = updateCompanyRequest.TaxName;
+        company.MerchantId = updateCompanyRequest.MerchantId;
+        company.SequenceNumber = updateCompanyRequest.SequenceNumber;
+        company.LibraryDir = updateCompanyRequest.LibraryDir;
+        company.BBBEECertificate = updateCompanyRequest.BBBEECertificate;
+        company.BBBEEAffidavit = updateCompanyRequest.BBBEEAffidavit;
+        company.EvoClientId = updateCompanyRequest.EvoClientId;
+        company.EvoIntegrated = updateCompanyRequest.EvoIntegrated;
+        company.IsExported = updateCompanyRequest.IsExported;
+        return company;
     }
 }

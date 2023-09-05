@@ -10,7 +10,7 @@ public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCom
     private readonly ICompanyService _companyService;
     public CreateCompanyBranchHandler(ICompanyService companyService)
     {
-         _companyService = companyService;
+        _companyService = companyService;
     }
     public async Task<OMSResponse> Handle(CreateCompanyBranchCommand request, CancellationToken cancellationToken)
     {

@@ -11,7 +11,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
     {
         private readonly ICaseManagementService _caseManagementService;
 
-        public CaseNoteController(ICaseManagementService caseManagementService) 
+        public CaseNoteController(ICaseManagementService caseManagementService)
         {
             _caseManagementService = caseManagementService;
         }
@@ -28,11 +28,11 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> AddCaseNote([FromBody] AddCaseNoteDto request) 
-        { 
+        public async Task<IActionResult> AddCaseNote([FromBody] AddCaseNoteDto request)
+        {
             var caseNoteInput = request.Adapt<AddCaseNoteInputModel>();
-            var data = await _caseManagementService.AddCaseNoteAsync(caseNoteInput); 
-            return StatusCode(data.ResponseCode, data); 
+            var data = await _caseManagementService.AddCaseNoteAsync(caseNoteInput);
+            return StatusCode(data.ResponseCode, data);
         }
 
         /// <summary>
@@ -46,11 +46,11 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> UpdateCaseNote([FromBody] UpdateCaseNoteDto request) 
+        public async Task<IActionResult> UpdateCaseNote([FromBody] UpdateCaseNoteDto request)
         {
             var caseNoteInput = request.Adapt<UpdateCaseNoteInputModel>();
-            var data = await _caseManagementService.UpdateCaseNoteAsync(caseNoteInput); 
-            return StatusCode(data.ResponseCode, data);  
+            var data = await _caseManagementService.UpdateCaseNoteAsync(caseNoteInput);
+            return StatusCode(data.ResponseCode, data);
         }
 
         /// <summary>
@@ -58,17 +58,17 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing case note.</param>
         /// <returns>The result of case note deletion.</returns>
-        [HttpDelete("DeleteCaseNote")] 
+        [HttpDelete("DeleteCaseNote")]
         [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> DeleteCaseNote([FromQuery] DeleteCaseNoteDto request)  
+        public async Task<IActionResult> DeleteCaseNote([FromQuery] DeleteCaseNoteDto request)
         {
-            var model = request.Adapt<DeleteCaseNoteInputModel>(); 
+            var model = request.Adapt<DeleteCaseNoteInputModel>();
             var data = await _caseManagementService.DeleteCaseNoteAsync(model);
-            return StatusCode(data.ResponseCode, data); 
+            return StatusCode(data.ResponseCode, data);
         }
 
         /// <summary>
@@ -76,13 +76,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="Id">The ID of the CRM Case Note.</param>
         /// <returns>The CRM Case Note.</returns>
-        [HttpGet("GetCaseNoteById")] 
+        [HttpGet("GetCaseNoteById")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmCaseNoteOutputModel))]
-        public async Task<IActionResult> GetCaseNoteById([FromQuery] Guid Id) 
-        { 
-            var data = await _caseManagementService.GetCaseNoteByIdAsync(Id); 
+        public async Task<IActionResult> GetCaseNoteById([FromQuery] Guid Id)
+        {
+            var data = await _caseManagementService.GetCaseNoteByIdAsync(Id);
             return StatusCode(data.ResponseCode, data);
         }
 
@@ -91,13 +91,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="CaseId">The ID of the CRM Case Note.</param>
         /// <returns>The CRM Case Notes.</returns>
-        [HttpGet("GetCaseNotesByCaseId")] 
+        [HttpGet("GetCaseNotesByCaseId")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<CrmCaseNoteOutputModel>))]
-        public async Task<IActionResult> GetCaseNotesByCaseId([FromQuery] Guid CaseId) 
+        public async Task<IActionResult> GetCaseNotesByCaseId([FromQuery] Guid CaseId)
         {
-            var data = await _caseManagementService.GetCaseNotesByCaseIdAsync(CaseId);  
+            var data = await _caseManagementService.GetCaseNotesByCaseIdAsync(CaseId);
             return StatusCode(data.ResponseCode, data);
         }
     }

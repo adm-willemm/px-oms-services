@@ -9,7 +9,7 @@ public class GetGenderHandler : IRequestHandler<GetGenderQuery, OMSResponse>
     private readonly ICompanyUtilityService _companyUtilityService;
     public GetGenderHandler(ICompanyUtilityService companyUtilityService)
     {
-        _companyUtilityService = companyUtilityService; 
+        _companyUtilityService = companyUtilityService;
     }
 
     public async Task<OMSResponse> Handle(GetGenderQuery request, CancellationToken cancellationToken)

@@ -111,7 +111,7 @@ public class CaseManagementServiceTests
     public async Task GetCaseNoteByIdAsync_Should_ReturnSuccessOMSResponse()
     {
         // Arrange
-        var noteId = Guid.NewGuid(); 
+        var noteId = Guid.NewGuid();
         var expectedResponse = new OMSResponse();
 
         _mediatorMock
@@ -122,7 +122,7 @@ public class CaseManagementServiceTests
         var result = await _caseManagementService.GetCaseNoteByIdAsync(noteId);
 
         // Assert
-        Assert.Equal(expectedResponse, result); 
+        Assert.Equal(expectedResponse, result);
         _mediatorMock.Verify(m => m.Send(It.IsAny<GetCaseNoteByIdQuery>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -130,7 +130,7 @@ public class CaseManagementServiceTests
     public async Task GetCaseByIdAsync_Should_ReturnSuccessOMSResponse()
     {
         // Arrange
-        var caseId = Guid.NewGuid(); 
+        var caseId = Guid.NewGuid();
         var expectedResponse = new OMSResponse();
 
         _mediatorMock
@@ -138,7 +138,7 @@ public class CaseManagementServiceTests
             .ReturnsAsync(expectedResponse);
 
         // Act 
-        var result = await _caseManagementService.GetCaseNotesByCaseIdAsync(caseId); 
+        var result = await _caseManagementService.GetCaseNotesByCaseIdAsync(caseId);
 
         // Assert 
         Assert.Equal(expectedResponse, result);
@@ -146,10 +146,10 @@ public class CaseManagementServiceTests
     }
 
     [Fact]
-    public async Task AssignCaseAsync_Should_ReturnSuccess()  
+    public async Task AssignCaseAsync_Should_ReturnSuccess()
     {
         // Arrange
-        var inputModel = new AssignCaseInputModel();  
+        var inputModel = new AssignCaseInputModel();
         var expectedResponse = OMSResponse.UpdateResponse(new SpResponse { Success = true });
 
         _mediatorMock
@@ -161,12 +161,12 @@ public class CaseManagementServiceTests
 
         // Assert
         Assert.Equal(expectedResponse.Status, result.Status);
-        Assert.Equal(expectedResponse, result); 
+        Assert.Equal(expectedResponse, result);
         _mediatorMock.Verify(m => m.Send(It.IsAny<AssignCaseCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
     [Fact]
-    public async Task AddCaseNoteAsync_Should_ReturnCreatedResultOMSResponse()  
+    public async Task AddCaseNoteAsync_Should_ReturnCreatedResultOMSResponse()
     {
         // Arrange
         var inputModel = new AddCaseNoteInputModel();
@@ -185,8 +185,8 @@ public class CaseManagementServiceTests
         _mediatorMock.Verify(m => m.Send(It.IsAny<AddCaseNoteCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
-    [Fact] 
-    public async Task UpdateCaseNoteAsync_Should_ReturnOKResultOMSResponse() 
+    [Fact]
+    public async Task UpdateCaseNoteAsync_Should_ReturnOKResultOMSResponse()
     {
         // Arrange
         var inputModel = new UpdateCaseNoteInputModel();
@@ -197,7 +197,7 @@ public class CaseManagementServiceTests
             .ReturnsAsync(expectedResponse);
 
         // Act
-        var result = await _caseManagementService.UpdateCaseNoteAsync(inputModel);  
+        var result = await _caseManagementService.UpdateCaseNoteAsync(inputModel);
 
         // Assert
         Assert.Equal(expectedResponse.Status, result.Status);
@@ -206,12 +206,12 @@ public class CaseManagementServiceTests
     }
 
     [Fact]
-    public async Task DeleteCaseNoteAsync_Should_ReturnSuccessOMSResponse() 
+    public async Task DeleteCaseNoteAsync_Should_ReturnSuccessOMSResponse()
     {
         // Arrange
         var inputModel = new DeleteCaseNoteInputModel();
         var expectedResponse = OMSResponse.DeleteResponse(new SpResponse { Success = true });
-         
+
         _mediatorMock
             .Setup(m => m.Send(It.IsAny<DeleteCaseNoteCommand>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(expectedResponse);
@@ -222,7 +222,6 @@ public class CaseManagementServiceTests
         // Assert
         Assert.Equal(expectedResponse.Status, result.Status);
         Assert.Equal(expectedResponse, result);
-        _mediatorMock.Verify(m => m.Send(It.IsAny<DeleteCaseNoteCommand>(), It.IsAny<CancellationToken>()), Times.Once); 
+        _mediatorMock.Verify(m => m.Send(It.IsAny<DeleteCaseNoteCommand>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 }
- 

@@ -14,7 +14,7 @@ namespace OMS.WMS.Utilities.Api.Infrastructure.Validators
             RuleFor(x => x.Files!).Must(HaveValidFileExtensions).WithMessage($"Only {_validFiles.ToCommaSeparatedList()} files are allowed.");
             RuleFor(x => x.Files!).Must(HaveValidFileSize).WithMessage("document size should be less than 5MB.");
         }
-         
+
         private bool HaveValidFileExtensions(IFormFileCollection supportingDocuments)
         {
             if (supportingDocuments.IsNullOrEmpty())

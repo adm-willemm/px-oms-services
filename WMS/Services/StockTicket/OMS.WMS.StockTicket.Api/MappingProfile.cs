@@ -6,8 +6,8 @@ namespace OMS.WMS.StockTicket.Api;
 
 public class MappingProfile : Profile
 {
-	public MappingProfile()
-	{
+    public MappingProfile()
+    {
         CreateMap<Entities.StockTicket, Models.StockTicketDto>();
         CreateMap<Entities.StockTicketApproval, Models.StockTicketApprovalDto>();
         CreateMap<Entities.StockTicketItem, Models.StockTicketItemDto>();

@@ -9,7 +9,7 @@ public class GetContactTypesHandler : IRequestHandler<GetContactTypesQuery, OMSR
     private readonly IContactService _contactService;
     public GetContactTypesHandler(IContactService contactService)
     {
-        _contactService = contactService; 
+        _contactService = contactService;
     }
 
     public async Task<OMSResponse> Handle(GetContactTypesQuery request, CancellationToken cancellationToken)

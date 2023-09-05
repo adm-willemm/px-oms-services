@@ -1,7 +1,7 @@
 ﻿namespace OMS.WMS.Retailer.Data.Requests.Retailers;
 
 public class UpdateRetailerProfileRequest
-{ 
+{
     public int RetailerTypeId { get; set; }
     public string OnlineType { get; set; } = null!;
     public string OnlinePriv { get; set; } = null!;

@@ -26,7 +26,7 @@ public class CompanyService : ICompanyService
     }
 
     public async Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest)
-    => await _repository.InsertAsync(createCompanyRequest.ToCompanyDto().Adapt<Company>()); 
+    => await _repository.InsertAsync(createCompanyRequest.ToCompanyDto().Adapt<Company>());
 
     public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
     => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.ToCompanyAddressDto(companyId).Adapt<CompanyAddress>());
@@ -45,30 +45,30 @@ public class CompanyService : ICompanyService
 
     public async Task<IEnumerable<Company>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter)
     {
-        var response = _context.Companies.AsQueryable();          
-     
+        var response = _context.Companies.AsQueryable();
+
         if (filter.IsNotNull())
         {
             if (!string.IsNullOrEmpty(filter.CompanyName))
-                response.Where(e => e.RetailerName ==  filter.CompanyName);
+                response.Where(e => e.RetailerName == filter.CompanyName);
 
             if (filter.CompanyType > 1)
                 response.Where(e => e.CompanyTypeId == filter.CompanyType);
 
             response.Where(e => e.IsActive == filter.Status);
-        }            
+        }
 
         response.Skip((page - 1) * pageSize)
         .Take(pageSize);
 
         response.Include(e => e.Region);
         response.Include(e => e.CompanyType);
-        
+
         return await response.ToArrayAsync();
     }
 
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()
-    =>   await _companyTypeRepository.GetAllAsync(x => x.IsActive);
+    => await _companyTypeRepository.GetAllAsync(x => x.IsActive);
 
     public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)
     => await _companyAddressRepository.GetAsync(x => x.CompanyId == companyId && x.AddressId == addressId && x.AddressTypeId == addressTypeId);
@@ -81,7 +81,7 @@ public class CompanyService : ICompanyService
 
     public async Task<Company> GetCompanyByRegistrationId(string regId)
     => await _repository.GetAsync(x => x.CKRegNo == regId);
-    
+
     public async Task<Company> GetCompanyByCompanyName(string companyName)
     => await _repository.GetAsync(x => x.TradingAs == companyName);
 
@@ -93,6 +93,6 @@ public class CompanyService : ICompanyService
 
     public async Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId)
     {
-       return await _companyContactRepository.GetAllAsync(x => x.CompanyId == companyId);
+        return await _companyContactRepository.GetAllAsync(x => x.CompanyId == companyId);
     }
 }

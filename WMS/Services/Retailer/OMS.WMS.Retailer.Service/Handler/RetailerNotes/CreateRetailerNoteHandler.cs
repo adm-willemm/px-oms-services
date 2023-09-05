@@ -1,8 +1,8 @@
-﻿using OMS.WMS.Retailer.Service.Command.RetailerNotes;
-using OMS.WMS.Retailer.Data;
+﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using BuildingBlocks.Domain.Models;
+using OMS.WMS.Retailer.Data;
+using OMS.WMS.Retailer.Service.Command.RetailerNotes;
 
 namespace OMS.WMS.Retailer.Service.Handler.RetailerNotes;
 
@@ -11,7 +11,7 @@ public class CreateRetailerNoteHandler : IRequestHandler<CreateRetailerNoteComma
     private readonly IRetailerNoteService _retailerNoteService;
     public CreateRetailerNoteHandler(IRetailerNoteService retailerNoteService)
     {
-        _retailerNoteService = retailerNoteService;  
+        _retailerNoteService = retailerNoteService;
     }
     public async Task<OMSResponse> Handle(CreateRetailerNoteCommand request, CancellationToken cancellationToken)
     {

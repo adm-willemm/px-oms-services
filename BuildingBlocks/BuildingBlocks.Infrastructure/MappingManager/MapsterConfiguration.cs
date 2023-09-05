@@ -10,8 +10,8 @@ namespace BuildingBlocks.Infrastructure.MappingManager
         public static TypeAdapterConfig AddMapster(this IServiceCollection services, int? maxDepth = 3, bool withPreserve = false)
         {
             TypeAdapterConfig.GlobalSettings.Default.PreserveReference(withPreserve);
-            Mapster.TypeAdapterConfig.GlobalSettings.Scan(typeof(BaseORMType<,>).Assembly);
-            Mapster.TypeAdapterConfig.GlobalSettings.Default.MaxDepth(maxDepth);
+            TypeAdapterConfig.GlobalSettings.Scan(typeof(BaseORMType<,>).Assembly);
+            TypeAdapterConfig.GlobalSettings.Default.MaxDepth(maxDepth);
             //, params Type[] preservedTypes
             //if (preservedTypes != null)
             //{

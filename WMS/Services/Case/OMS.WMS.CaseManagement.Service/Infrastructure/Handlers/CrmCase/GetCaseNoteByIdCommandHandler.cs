@@ -4,17 +4,17 @@ public class GetCaseNoteByIdCommandHandler : IRequestHandler<GetCaseNoteByIdQuer
 {
     private readonly IGetQuery _getQuery;
 
-    public GetCaseNoteByIdCommandHandler( 
+    public GetCaseNoteByIdCommandHandler(
                         IGetQuery getQuery)
     {
         _getQuery = getQuery;
-    } 
+    }
 
-    public async Task<OMSResponse> Handle(GetCaseNoteByIdQuery query, CancellationToken cancellationToken) 
+    public async Task<OMSResponse> Handle(GetCaseNoteByIdQuery query, CancellationToken cancellationToken)
     {
         return OMSResponse.CustomExistsResponse(
             await _getQuery.GetAsync<CrmCaseNoteOutputModel>(
-            CaseQueryConstants.GetCaseNoteById, new { query.NoteId })); 
+            CaseQueryConstants.GetCaseNoteById, new { query.NoteId }));
     }
 }
 

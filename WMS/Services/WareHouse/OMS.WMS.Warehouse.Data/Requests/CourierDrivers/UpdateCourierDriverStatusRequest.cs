@@ -6,7 +6,7 @@ public class UpdateCourierDriverStatusRequest
 {
     [Required]
     public Guid CourierId { get; set; }
-    
+
     [Required]
     public Guid PersonId { get; set; }
 

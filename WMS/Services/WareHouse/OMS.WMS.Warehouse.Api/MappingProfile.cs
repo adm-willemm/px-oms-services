@@ -1,5 +1,5 @@
 namespace OMS.WMS.Warehouse.Api;
 
-public class MappingProfile 
+public class MappingProfile
 {
 }

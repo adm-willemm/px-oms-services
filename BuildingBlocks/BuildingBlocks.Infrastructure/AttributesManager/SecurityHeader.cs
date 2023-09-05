@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace BuildingBlocks.Infrastructure.AttributesManager;
- 
+
 public class SecurityHeader : ActionFilterAttribute
 {
     public override void OnResultExecuting(ResultExecutingContext context)

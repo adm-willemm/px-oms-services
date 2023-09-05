@@ -1,7 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-using Mapster;
-using System.Data;
+﻿using Mapster;
 
 namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
@@ -27,7 +24,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
         });
 
         // Load main result set
-        var (totalCases, crmCases) = ( multi.Read<int>().FirstOrDefault(),  multi.Read<CrmCaseOutputEvaluatedModel>().ToList() );
+        var (totalCases, crmCases) = (multi.Read<int>().FirstOrDefault(), multi.Read<CrmCaseOutputEvaluatedModel>().ToList());
 
         CrmOutputPaginatedData pagedData = new()
         {
@@ -36,7 +33,7 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
 
         if (crmCases.IsNotNullOrEmpty())
         {
-            foreach (var serviceCase in crmCases) 
+            foreach (var serviceCase in crmCases)
             {
                 var data = serviceCase.Adapt<CrmCaseOutputModel>();
                 data.CompanyDetails = serviceCase.Adapt<CompanyDetailsModel>();

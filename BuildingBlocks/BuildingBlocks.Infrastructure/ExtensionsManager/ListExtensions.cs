@@ -54,7 +54,7 @@ public static class ListExtensions
             .ToList();
     }
 
-    public static List<T> SortByProperty<T, TKey>(this List<T> items, Func<T, TKey> keySelector, SortByEnum sortBy) 
+    public static List<T> SortByProperty<T, TKey>(this List<T> items, Func<T, TKey> keySelector, SortByEnum sortBy)
     {
         return sortBy switch
         {

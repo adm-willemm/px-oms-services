@@ -35,7 +35,7 @@ public static class GuidExtension
     }
     public static string ConvertIdToSubmissionFormat(this Guid id) => id.ToString().Replace("-", "");
 
-    public static bool IsValidGuid(this Guid? target)  
+    public static bool IsValidGuid(this Guid? target)
     {
         if (target.IsNullOrEmpty())
         {

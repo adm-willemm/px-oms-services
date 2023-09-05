@@ -15,7 +15,7 @@ public class GetAllCrmPersonsByFilterCommandHandler : IRequestHandler<GetAllCrmP
     public async Task<OMSResponse> Handle(GetAllCrmPersonsByFilterQuery command, CancellationToken cancellationToken)
     {
         var data = await _getQuery.GetFilterAsync<CrmPersonsOutputModel>(
-                CaseQueryConstants.GetAllCrmPersonsByFilters, command.Model 
+                CaseQueryConstants.GetAllCrmPersonsByFilters, command.Model
                 );
 
         CrmPersonsOutputPaginatedData pagedData = new()

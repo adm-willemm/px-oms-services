@@ -1,5 +1,5 @@
-﻿using OMS.WMS.Retailer.Data;
-using Mapster;
+﻿using Mapster;
+using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Address;
 using OMS.WMS.Retailer.Data.Requests.Contact;
 
@@ -12,7 +12,7 @@ public class ContactService : IContactService
     private readonly IRepositoryService<Region> _regionRepository;
     private readonly IRepositoryService<ContactType> _contactTypeRepository;
     private readonly IRepositoryService<AddressType> _addressTypeRepository;
-    public ContactService(IRepositoryService<Address> addressRepository, IRepositoryService<Person> personRepository, 
+    public ContactService(IRepositoryService<Address> addressRepository, IRepositoryService<Person> personRepository,
                           IRepositoryService<Region> regionRepository, IRepositoryService<AddressType> addressTypeRepository,
                           IRepositoryService<ContactType> contactTypeRepository)
     {

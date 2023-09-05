@@ -77,9 +77,9 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddValidationService<UpdateCaseDto, UpdateCaseValidator>();
             services.AddValidationService<AssignCaseDto, AssignCaseValidator>();
             services.AddValidationService<AddCaseNoteDto, AddCaseNoteValidator>();
-            services.AddValidationService<UpdateCaseNoteDto, UpdateCaseNoteValidator>(); 
-            services.AddValidationService<DeleteCaseNoteDto, DeleteCaseNoteValidator>();  
-            services.AddValidationService<DeleteCaseDto, DeleteCaseValidator>();  
+            services.AddValidationService<UpdateCaseNoteDto, UpdateCaseNoteValidator>();
+            services.AddValidationService<DeleteCaseNoteDto, DeleteCaseNoteValidator>();
+            services.AddValidationService<DeleteCaseDto, DeleteCaseValidator>();
 
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();
@@ -129,7 +129,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddEndpointsApiExplorer();
             services.AddSwaggerGen();
         }
-      
+
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
             // Configure the HTTP request pipeline.

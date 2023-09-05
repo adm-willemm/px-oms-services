@@ -101,13 +101,13 @@ public static class EnumExtensions
 
     public static string GetCategory(this Enum? value)
     {
-        if (EnumCategories.IsNotNullOrEmpty())  
+        if (EnumCategories.IsNotNullOrEmpty())
         {
             return value is not null && EnumCategories.TryGetValue(value, out CategoryAttribute? categoryAttribute)
                 ? categoryAttribute.Category
                 : value?.ToString() ?? string.Empty;
         }
-        return string.Empty;    
+        return string.Empty;
     }
 
 

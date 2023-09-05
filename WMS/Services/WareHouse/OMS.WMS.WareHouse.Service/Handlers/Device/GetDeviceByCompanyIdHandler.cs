@@ -10,7 +10,7 @@ public class GetDeviceByCompanyIdHandler : IRequestHandler<GetDeviceByCompanyIdQ
     private readonly IDeviceService _deviceService;
     public GetDeviceByCompanyIdHandler(IDeviceService deviceService)
     {
-        _deviceService = deviceService; 
+        _deviceService = deviceService;
     }
 
     public async Task<OMSResponse> Handle(GetDeviceByCompanyIdQuery request, CancellationToken cancellationToken)

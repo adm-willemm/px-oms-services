@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Enums;
-using System.ComponentModel.DataAnnotations;
 
 namespace OMS.WMS.Utilities.Api.DTO.Request.Document
 {
@@ -8,7 +7,7 @@ namespace OMS.WMS.Utilities.Api.DTO.Request.Document
         public string? Comment { get; set; }
         public string? Description { get; set; }
         public int DocumentTypeId { get; set; }
-        public FoldersEnum FolderId { get; set; } 
+        public FoldersEnum FolderId { get; set; }
         public IFormFileCollection? Files { get; set; }
     }
 }

@@ -31,6 +31,12 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Services.StockTicket", "WMS\Services\StockTicket\OMS.WMS.Services.StockTicket\OMS.WMS.Services.StockTicket.csproj", "{17655CD1-282B-4E31-B7E4-D56FF05A5517}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BuildingBlocks", "BuildingBlocks", "{0E207D69-0CF6-4033-B917-3137037388A9}"
+	ProjectSection(SolutionItems) = preProject
+		BuildingBlocks\BuildingBlocks.Infrastructure\Helpers\FileHelper.cs = BuildingBlocks\BuildingBlocks.Infrastructure\Helpers\FileHelper.cs
+		BuildingBlocks\BuildingBlocks.Infrastructure\Helpers\FilterHelper.cs = BuildingBlocks\BuildingBlocks.Infrastructure\Helpers\FilterHelper.cs
+		BuildingBlocks\BuildingBlocks.Infrastructure\ExtensionsManager\NumberExtensions.cs = BuildingBlocks\BuildingBlocks.Infrastructure\ExtensionsManager\NumberExtensions.cs
+		BuildingBlocks\BuildingBlocks.Infrastructure\Helpers\StartupHelper.cs = BuildingBlocks\BuildingBlocks.Infrastructure\Helpers\StartupHelper.cs
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BuildingBlocks.Domain", "BuildingBlocks\BuildingBlocks.Domain\BuildingBlocks.Domain.csproj", "{81987813-2BD6-4B42-880F-AE8798CBE895}"
 EndProject
@@ -100,7 +106,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Retailer.Test", "WM
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.WareHouse.Service", "WMS\Services\WareHouse\OMS.WMS.WareHouse.Service\OMS.WMS.WareHouse.Service.csproj", "{3979E756-7121-47A1-AB0F-F225513C38F8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Warehouse.Data", "WMS\Services\WareHouse\OMS.WMS.Warehouse.Data\OMS.WMS.Warehouse.Data.csproj", "{FEB5EA14-7BBA-44A5-9C54-536599A00473}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Warehouse.Data", "WMS\Services\WareHouse\OMS.WMS.Warehouse.Data\OMS.WMS.Warehouse.Data.csproj", "{FEB5EA14-7BBA-44A5-9C54-536599A00473}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

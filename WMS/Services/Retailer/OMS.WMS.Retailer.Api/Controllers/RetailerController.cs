@@ -59,7 +59,7 @@ public class RetailerController : ControllerBase
 
     [Produces("application/json")]
     [HttpDelete, Route("DeleteTeller/{retailerId}/{tellerId}")]
-    public async Task<IActionResult> DeleteTeller(Guid tellerId,Guid retailerId)
+    public async Task<IActionResult> DeleteTeller(Guid tellerId, Guid retailerId)
     {
         var response = await _mediator.Send(new DeleteTellerCommand(tellerId, retailerId));
         return StatusCode(response.ResponseCode, response.ResponseData);
@@ -67,9 +67,9 @@ public class RetailerController : ControllerBase
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateTellerStatus/{retailerId}/{tellerId}")]
-    public async Task<IActionResult> UpdateTellerStatus(UpdateTellerStatusRequest updateTellerStatusRequest,Guid tellerId, Guid retailerId)
+    public async Task<IActionResult> UpdateTellerStatus(UpdateTellerStatusRequest updateTellerStatusRequest, Guid tellerId, Guid retailerId)
     {
-        var response = await _mediator.Send(new UpdateTellerStatusCommand(updateTellerStatusRequest,tellerId, retailerId));
+        var response = await _mediator.Send(new UpdateTellerStatusCommand(updateTellerStatusRequest, tellerId, retailerId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 

@@ -12,7 +12,7 @@ public class GetCrmCaseAreaCommandHandler : IRequestHandler<GetCrmCaseAreaQuery,
 
     public async Task<OMSResponse> Handle(GetCrmCaseAreaQuery query, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse( 
+        return OMSResponse.CustomExistsResponse(
             (await _getQuery.GetAllAsync
             <CrmCaseAreaOutputModel?>(CaseQueryConstants.GetAllCrmCaseArea)));
     }

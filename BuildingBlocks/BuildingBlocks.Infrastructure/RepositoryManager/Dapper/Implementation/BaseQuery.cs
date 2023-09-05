@@ -1,5 +1,4 @@
-﻿using Azure;
-using BuildingBlocks.Domain.Models.Response;
+﻿using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using Dapper;
@@ -19,7 +18,7 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
         var connectionString = configuration.GetConnectionString("oms-wms-conn");
         return new SqlConnection(connectionString);
     }
-    public BaseQuery(IConfiguration configuration) 
+    public BaseQuery(IConfiguration configuration)
     {
         _db ??= CreateConnection(configuration);
     }
@@ -42,19 +41,19 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
 
     public Task<IEnumerable<T?>> GetAllAsync<T>(string query, object? obj, CommandType? commandType)
     {
-        var param = new DynamicParameters(); 
+        var param = new DynamicParameters();
         LoadProps(obj, param);
         return _db.QueryAsync<T?>(query, obj, commandType: commandType);
     }
 
     public Task<IEnumerable<T?>> GetFilterAsync<T>(string query, object? obj, CommandType? commandType, bool includeSortProp = false)
     {
-        var param = new DynamicParameters(); 
+        var param = new DynamicParameters();
         LoadProps(obj, param, includeSortProp);
         return _db.QueryAsync<T?>(query, param, commandType: commandType);
     }
     public async Task<T> GetGenericTypeAsync<T>(string query, object? obj, CommandType? commandType)
-    { 
+    {
         return (T)await _db.QueryAsync<T>(query, obj, commandType: commandType);
     }
     public Task<SqlMapper.GridReader> GetMultipleAsync(string query, object? obj, CommandType? commandType)
@@ -68,7 +67,7 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
         commandType: commandType,
         param: obj,
         splitOn: splitter);
-    } 
+    }
     public int CreateOrUpdate<T>(string query, T? obj, IDbTransaction? dbTransaction, int? timeout, CommandType? commandType)
     {
         return _db.Execute(query, obj, dbTransaction, timeout, commandType);
@@ -76,7 +75,7 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
 
     public async Task<SpResponse> CreateOrUpdateAsyncWithResult<T>(string query, T? obj, IDbTransaction? dbTransaction = null, int? timeout = null, CommandType? commandType = CommandType.StoredProcedure)
     {
-        var response = new SpResponse(); 
+        var response = new SpResponse();
         var param = new DynamicParameters();
 
         if (obj is not null)
@@ -87,16 +86,16 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
             }
             param.Add("@code", response.Code, null, ParameterDirection.InputOutput);
             param.Add("@message", response.Message, null, ParameterDirection.InputOutput, 500);
-            param.Add("@success", response.Success, null, ParameterDirection.InputOutput); 
-            param.Add("@data", response.Data, null, ParameterDirection.InputOutput, 500);  
+            param.Add("@success", response.Success, null, ParameterDirection.InputOutput);
+            param.Add("@data", response.Data, null, ParameterDirection.InputOutput, 500);
         }
 
         int exec = await _db.ExecuteAsync(query, param, dbTransaction, timeout, commandType);
 
-        response.Code = param.Get<int>("@code"); 
+        response.Code = param.Get<int>("@code");
         response.Message = param.Get<string>("@message");
         response.Success = param.Get<bool>("@success");
-        response.Data = param.Get<object>("@data");  
+        response.Data = param.Get<object>("@data");
 
         return response;
     }
