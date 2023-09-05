@@ -71,7 +71,7 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICaseManagementService))!));
 
-            services.AddScoped<ValidationFilterAttribute>();
+            services.AddScoped<ValidationFilter>();
 
             services.AddValidationService<CreateCaseDto, CreateCaseValidator>();
             services.AddValidationService<UpdateCaseDto, UpdateCaseValidator>();

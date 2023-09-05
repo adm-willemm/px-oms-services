@@ -76,7 +76,7 @@ namespace OMS.WMS.Utilities.Api
 
             //services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
 
-            services.AddScoped<ValidationFilterAttribute>();
+            services.AddScoped<ValidationFilter>();
 
             services.AddValidationService<DocumentsUploadDto, DocumentsUploadValidator>();
             services.AddScoped<IFileProvider, PhysicalFileProvider>();

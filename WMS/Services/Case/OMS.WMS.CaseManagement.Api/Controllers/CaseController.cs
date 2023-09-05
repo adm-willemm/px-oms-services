@@ -22,7 +22,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The request body containing case details.</param>
         /// <returns>The result of case creation.</returns>
         [HttpPost("CreateCase")]
-        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
@@ -42,7 +42,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The request body containing case details.</param>
         /// <returns>The result of case creation.</returns>
         [HttpPut("UpdateCase")]
-        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
@@ -60,7 +60,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case deletion.</returns>
         [HttpDelete("DeleteCase")] 
-        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
@@ -108,7 +108,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case assignment.</returns>
         [HttpPost("AssignCase")]  
-        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]

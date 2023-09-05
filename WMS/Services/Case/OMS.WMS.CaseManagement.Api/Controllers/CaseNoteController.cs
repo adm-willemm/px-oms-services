@@ -22,7 +22,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The request body containing case note.</param>
         /// <returns>The result of case note addition.</returns>
         [HttpPost("AddCaseNote")]
-        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
@@ -41,7 +41,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The request body containing case note.</param>
         /// <returns>The result of case note update.</returns>
         [HttpPut("EditCaseNote")]
-        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
@@ -59,7 +59,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The request body containing case note.</param>
         /// <returns>The result of case note deletion.</returns>
         [HttpDelete("DeleteCaseNote")] 
-        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
