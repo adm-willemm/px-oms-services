@@ -19,5 +19,13 @@ namespace OMS.WMS.Warehouse.Api.Controllers
             var response = await _mediator.Send(new GetAllWarehousesQuery(page, pageSize));
             return StatusCode(response.ResponseCode, response.ResponseData);
         }
+
+        [Produces("application/json")]
+        [HttpGet, Route("GetWarehousesByCompanyId/{companyId}")]
+        public async Task<IActionResult> GetWarehousesByCompanyId(Guid companyId, int page = 1, int pageSize = 20)
+        {
+            var response = await _mediator.Send(new GetWarehousesByCompanyIdQuery(page, pageSize, companyId));
+            return StatusCode(response.ResponseCode, response.ResponseData);
+        }
     }
 }

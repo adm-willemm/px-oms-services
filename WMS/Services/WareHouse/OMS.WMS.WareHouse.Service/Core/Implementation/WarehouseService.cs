@@ -26,4 +26,15 @@ public class WarehouseService : IWarehouseService
 
         return await response.ToArrayAsync();
     }
+
+    public async Task<IEnumerable<BuildingBlocks.Domain.Entities.Warehouse>> GetWarehousesByCompanyId(int page, int pageSize, Guid companyId)
+    {
+        var response = _context.Warehouses.AsQueryable();
+
+        response.Where(x => x.CompanyId == companyId);
+        response.Skip((page - 1) * pageSize)
+        .Take(pageSize);
+
+        return await response.ToArrayAsync();
+    }
 }
