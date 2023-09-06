@@ -45,4 +45,12 @@ public class WarehouseController : ControllerBase
         var response = await _mediator.Send(new UpdateWarehouseStatusCommand(updateWarehouseStatusRequest, warehouseId, companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateWarehouse/{companyId}")]
+    public async Task<IActionResult> CreateWarehouse(CreateWarehouseRequest createWarehouseRequest, Guid companyId)
+    {
+        var response = await _mediator.Send(new CreateWarehouseCommand(createWarehouseRequest, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
 }

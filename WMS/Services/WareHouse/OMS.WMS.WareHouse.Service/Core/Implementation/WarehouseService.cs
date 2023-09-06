@@ -18,6 +18,15 @@ public class WarehouseService : IWarehouseService
         _repositoryService = repositoryService;
     }
 
+    public async Task<BuildingBlocks.Domain.Entities.Warehouse> CreateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse)
+    {
+        BuildingBlocks.Domain.Entities.Warehouse warehouseResponse = new();
+        var result = await _repositoryService.InsertAsync(warehouse);
+        if (result.IsNull())
+            return warehouseResponse;
+        return result;
+    }
+
     public async Task<IEnumerable<BuildingBlocks.Domain.Entities.Warehouse>> GetAllWarehouses(int page, int pageSize)
     {
         var response = _context.Warehouses.AsQueryable();
@@ -46,6 +55,15 @@ public class WarehouseService : IWarehouseService
         .Take(pageSize);
 
         return await response.ToArrayAsync();
+    }
+
+    public async Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouseByGps(string gpsLocation, Guid companyId)
+    {
+        BuildingBlocks.Domain.Entities.Warehouse warehouse = new();
+        var result = await _repositoryService.GetAsync(x => x.GPSLocation == gpsLocation && x.CompanyId == companyId);
+        if (result.IsNull())
+            return warehouse;
+        return result;
     }
 
     public async Task<bool> UpdateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse)
