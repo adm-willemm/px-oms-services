@@ -46,6 +46,9 @@ public class ContactService : IContactService
     public async Task<Person> GetPersonByPersonId(Guid personId)
     => await _personRepository.GetAsync(x => x.Id == personId);
 
+    public async Task<IEnumerable<Person>> GetAllPersonsByCompanyId(Guid companyId)
+    => await _personRepository.GetAllAsync(x => x.CompanyId == companyId);
+
     public async Task<Address> GetAddressByLinkId(string linkId)
     => await _addressRepository.GetAsync(x => x.LinkId == linkId);
 
