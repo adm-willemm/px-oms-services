@@ -40,7 +40,8 @@ public class OMSResponse
         {
             Status = false,
             ResponseMessage = errorMessage,
-            ResponseCode = ApiStatusConstants.InternalServerError
+            ResponseCode = ApiStatusConstants.InternalServerError,
+            ResponseData = errorMessage
         };
     }
 
