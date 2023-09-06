@@ -46,6 +46,7 @@ try
     builder.Services.AddTransient<ICourierDriverService, CourierDriverService>();
     builder.Services.AddTransient<ICourierService, CourierService>();
     builder.Services.AddTransient<IDeviceService, DeviceService>();
+    builder.Services.AddTransient<IVehicleTypeService, VehicleTypeService>();
     builder.Services.AddAuthorization();
 
     builder.Services.AddFluentValidationAutoValidation();
