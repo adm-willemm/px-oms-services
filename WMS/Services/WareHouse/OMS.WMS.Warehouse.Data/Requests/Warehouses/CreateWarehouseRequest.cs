@@ -5,6 +5,7 @@ public class CreateWarehouseRequest
     public Guid RegionId { get; set; }
 
     public int WarehouseTypeId { get; set; }
+    public Guid? ParentWarehouseId { get; set; }
 
     public string Code { get; set; }
 

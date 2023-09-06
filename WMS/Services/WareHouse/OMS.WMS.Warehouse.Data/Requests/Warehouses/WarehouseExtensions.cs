@@ -19,6 +19,7 @@ public static class WarehouseExtensions
         Notes = request.Notes,
         RegionId = request.RegionId,
         SageEvoTypeId = request.SageEvoTypeId,
-        WarehouseTypeId = request.WarehouseTypeId
+        WarehouseTypeId = request.WarehouseTypeId,
+        ParentWarehouseId = request.ParentWarehouseId
     };
 }
