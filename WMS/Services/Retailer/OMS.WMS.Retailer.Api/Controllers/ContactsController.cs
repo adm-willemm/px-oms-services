@@ -39,6 +39,24 @@ public class ContactsController : ControllerBase
 
     [Produces("application/json")]
     [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+    [HttpGet, Route("GetAddressById/{addressId}")]
+    public async Task<IActionResult> GetAddressById(Guid addressId)
+    {
+        var response = await _mediator.Send(new GetAddressByIdQuery(addressId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+    [HttpGet, Route("GetAllAddresses")]
+    public async Task<IActionResult> GetAllAddresses()
+    {
+        var response = await _mediator.Send(new GetAllAddressesQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetRegions")]
     public async Task<IActionResult> GetRegions()
     {
@@ -54,7 +72,6 @@ public class ContactsController : ControllerBase
         var response = await _mediator.Send(new GetAddressTypesQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
-
 
     [Produces("application/json")]
     [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
