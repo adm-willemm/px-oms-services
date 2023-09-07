@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
@@ -10,12 +11,14 @@ public class WarehouseService : IWarehouseService
 {
     private readonly OMSWMSDbContext _context;
     private readonly IRepositoryService<BuildingBlocks.Domain.Entities.Warehouse> _repositoryService;
+    private readonly IRepositoryService<MobileWarehouse> _mobileRepositoryService;
 
     public WarehouseService(IRepositoryService<BuildingBlocks.Domain.Entities.Warehouse> repositoryService,
-                        OMSWMSDbContext ctxt)
+                        OMSWMSDbContext ctxt, IRepositoryService<MobileWarehouse> mobileRepositoryService)
     {
         _context = ctxt;
         _repositoryService = repositoryService;
+        _mobileRepositoryService = mobileRepositoryService;
     }
 
     public async Task<BuildingBlocks.Domain.Entities.Warehouse> CreateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse)
@@ -68,4 +71,25 @@ public class WarehouseService : IWarehouseService
 
     public async Task<bool> UpdateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse)
     => await _repositoryService.UpdateAsync(warehouse);
+
+    public async Task<MobileWarehouse> CreateMobileWarehouse(MobileWarehouse warehouse)
+    {
+        MobileWarehouse mobileWarehouse = new();
+        var result = await _mobileRepositoryService.InsertAsync(warehouse);
+        if (result.IsNull())
+            return mobileWarehouse;
+        return result;
+    }
+
+    public async Task<MobileWarehouse> GetMobileWarehouse(Guid warehouseId, string registrationNo)
+    {
+        MobileWarehouse mobileWarehouse = new();
+        var result = await _mobileRepositoryService.GetAsync(x => x.WarehouseId == warehouseId && x.RegistrationNo == registrationNo);
+        if (result.IsNull())
+            return mobileWarehouse;
+        return result;
+    }
+
+    public async Task<bool> UpdateMobileWarehouse(MobileWarehouse warehouse)
+    => await _mobileRepositoryService.UpdateAsync(warehouse);
 }

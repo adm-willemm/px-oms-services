@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.WareHouse.Service.Core.Interfaces;
+﻿using BuildingBlocks.Domain.Entities;
+
+namespace OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 public interface IWarehouseService
 {
@@ -8,4 +10,7 @@ public interface IWarehouseService
     Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouse(Guid id, Guid companyId);
     Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouseByGps(string gpsLocation, Guid companyId);
     Task<BuildingBlocks.Domain.Entities.Warehouse> CreateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse);
+    Task<MobileWarehouse> CreateMobileWarehouse(MobileWarehouse warehouse);
+    Task<MobileWarehouse> GetMobileWarehouse(Guid warehouseId, string registrationNo);
+    Task<bool> UpdateMobileWarehouse(MobileWarehouse warehouse);
 }

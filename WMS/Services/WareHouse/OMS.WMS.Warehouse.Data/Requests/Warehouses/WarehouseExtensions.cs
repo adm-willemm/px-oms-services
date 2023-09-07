@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.Warehouse.Data.Requests.Warehouses;
+﻿using BuildingBlocks.Domain.Entities;
+
+namespace OMS.WMS.Warehouse.Data.Requests.Warehouses;
 
 public static class WarehouseExtensions
 {
@@ -21,5 +23,15 @@ public static class WarehouseExtensions
         SageEvoTypeId = request.SageEvoTypeId,
         WarehouseTypeId = request.WarehouseTypeId,
         ParentWarehouseId = request.ParentWarehouseId
+    };
+
+    public static MobileWarehouse ToMobileWarehouseDb(this CreateMobileWarehouseRequest request, Guid warehouseId)
+    => new()
+    {
+        VehicelTypeId = request.VehicelTypeId,
+        WarehouseId = warehouseId,
+        MakeModel = request.MakeModel,
+        PersonId = request.PersonId,
+        RegistrationNo = request.RegistrationNo
     };
 }
