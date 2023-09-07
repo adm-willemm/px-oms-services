@@ -2,11 +2,10 @@
 {
     public abstract record CaseNoteInputModel : BaseInputModel
     {
-        public Guid CaseId { get; set; }
         public string? Note { get; set; }
     }
 
-    public record AddCaseNoteInputModel : CaseNoteInputModel { }
+    public record AddCaseNoteInputModel : CaseNoteInputModel { public Guid CaseId { get; set; } }
 
-    public record UpdateCaseNoteInputModel : CaseNoteInputModel { }
+    public record UpdateCaseNoteInputModel : CaseNoteInputModel { public Guid NoteId { get; set; } } 
 }
