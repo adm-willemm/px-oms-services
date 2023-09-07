@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
@@ -7,58 +8,64 @@ namespace OMS.WMS.WareHouse.Service.Core.Implementation;
 
 public class WarehouseService : IWarehouseService
 {
-    private readonly OMSWMSDbContext context;
+    private readonly OMSWMSDbContext _context;
+    private readonly IRepositoryService<BuildingBlocks.Domain.Entities.Warehouse> _repositoryService;
 
-    public WarehouseService(
+    public WarehouseService(IRepositoryService<BuildingBlocks.Domain.Entities.Warehouse> repositoryService,
                         OMSWMSDbContext ctxt)
     {
-        context = ctxt;
+        _context = ctxt;
+        _repositoryService = repositoryService;
     }
 
-    public async Task<List<BuildingBlocks.Domain.Entities.Warehouse>> GetAllAsync(CancellationToken token = default)
+    public async Task<BuildingBlocks.Domain.Entities.Warehouse> CreateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse)
     {
-        return await context.Warehouses
-                                        .Where(m => m.IsActive)
-                                        .ToListAsync(token);
+        BuildingBlocks.Domain.Entities.Warehouse warehouseResponse = new();
+        var result = await _repositoryService.InsertAsync(warehouse);
+        if (result.IsNull())
+            return warehouseResponse;
+        return result;
     }
-    public async Task<BuildingBlocks.Domain.Entities.Warehouse?> GetAsync(Guid id, CancellationToken token = default)
+
+    public async Task<IEnumerable<BuildingBlocks.Domain.Entities.Warehouse>> GetAllWarehouses(int page, int pageSize)
     {
-        return await context.Warehouses.SingleOrDefaultAsync(m => m.Id == id);
+        var response = _context.Warehouses.AsQueryable();
+       
+        response.Skip((page - 1) * pageSize)
+        .Take(pageSize);         
+
+        return await response.ToArrayAsync();
     }
-    public async Task<Guid> InsertAsync(BuildingBlocks.Domain.Entities.Warehouse model, CancellationToken token = default)
+
+    public async Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouse(Guid id, Guid companyId)
     {
-        var instance = await context.Warehouses.SingleOrDefaultAsync(m => m.Id == model.Id);
-        if (instance == null)
-        {
-            context.Warehouses.Add(model);
-            await context.SaveChangesAsync();
-
-            return model.Id;
-        }
-
-        throw new InvalidDataException("An existing record match was found, insert failed!");
+        BuildingBlocks.Domain.Entities.Warehouse warehouse = new();
+        var result = await _repositoryService.GetAsync(x => x.Id == id && x.CompanyId == companyId);
+        if (result.IsNull())
+            return warehouse;
+        return result;
     }
-    public async Task<bool> UpdateAsync(BuildingBlocks.Domain.Entities.Warehouse model, CancellationToken token = default)
+
+    public async Task<IEnumerable<BuildingBlocks.Domain.Entities.Warehouse>> GetWarehousesByCompanyId(int page, int pageSize, Guid companyId)
     {
-        var instance = await context.Warehouses.SingleOrDefaultAsync(m => m.Id == model.Id);
-        if (instance != null)
-        {
-            model.Adapt(instance);
-            return await context.SaveChangesAsync() > 0;
-        }
+        var response = _context.Warehouses.AsQueryable();
 
-        throw new InvalidDataException("No matching record for specified Id, update failed!");
+        response.Where(x => x.CompanyId == companyId);
+        response.Skip((page - 1) * pageSize)
+        .Take(pageSize);
+
+        return await response.ToArrayAsync();
     }
-    public async Task<bool> DeleteAsync(Guid id, CancellationToken token = default)
+
+    public async Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouseByGps(string gpsLocation, Guid companyId)
     {
-        var instance = await context.Warehouses.SingleOrDefaultAsync(m => m.Id == id);
-        if (instance != null)
-        {
-            context.Warehouses.Remove(instance);
-
-            return await context.SaveChangesAsync() > 0;
-        }
-
-        throw new InvalidDataException("No matching record for specified Id, delete failed!");
+        BuildingBlocks.Domain.Entities.Warehouse warehouse = new();
+        var result = await _repositoryService.GetAsync(x => x.GPSLocation == gpsLocation && x.CompanyId == companyId);
+        if (result.IsNull())
+            return warehouse;
+        return result;
     }
+
+    public async Task<bool> UpdateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse)
+    => await _repositoryService.UpdateAsync(warehouse);
 }
