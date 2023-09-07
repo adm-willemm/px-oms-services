@@ -53,4 +53,21 @@ public class WarehouseController : ControllerBase
         var response = await _mediator.Send(new CreateWarehouseCommand(createWarehouseRequest, companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateMobileWarehouse/{companyId}/{warehouseId}")]
+    public async Task<IActionResult> CreateMobileWarehouse(CreateMobileWarehouseRequest createWarehouseRequest, Guid companyId, Guid warehouseId)
+    {
+        var response = await _mediator.Send(new CreateMobileWarehouseCommand(createWarehouseRequest,warehouseId, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateMobileWarehouse/{companyId}/{warehouseId}")]
+    public async Task<IActionResult> UpdateMobileWarehouse(UpdateMobileWarehouseRequest updateMobileWarehouseRequest, Guid companyId, Guid warehouseId)
+    {
+        var response = await _mediator.Send(new UpdateMobileWarehouseCommand(updateMobileWarehouseRequest, warehouseId, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
 }

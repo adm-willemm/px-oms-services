@@ -21,6 +21,14 @@ public class UtilityController : ControllerBase
     }
 
     [Produces("application/json")]
+    [HttpGet, Route("GetVehicleTypeById/{vehicleType}")]
+    public async Task<IActionResult> GetVehicleTypeById(int vehicleType = 1)
+    {
+        var response = await _mediator.Send(new GetVehicleTypeByIdQuery(vehicleType));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
     [HttpGet, Route("GetWarehouseType")]
     public async Task<IActionResult> GetWarehouseType()
     {
