@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 
 namespace BuildingBlocks.Infrastructure.ExtensionsManager;
@@ -340,7 +341,7 @@ public static class EnumerableExtensions
         }
     }
 
-    public static T? GetOne<T>(this IEnumerable<T> target) 
+    public static T? GetOne<T>(this IEnumerable<T> target)
     {
         if (target.IsNotNullOrEmpty())
         {

@@ -2,6 +2,6 @@
 {
     public record DeleteCaseNoteInputModel : BaseInputModel
     {
-        public Guid NoteId { get; set; }  
+        public Guid NoteId { get; set; }
     }
 }

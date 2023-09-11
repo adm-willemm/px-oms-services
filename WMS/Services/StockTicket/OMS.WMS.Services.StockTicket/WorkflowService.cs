@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities;
-using Mapster;
+﻿using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 

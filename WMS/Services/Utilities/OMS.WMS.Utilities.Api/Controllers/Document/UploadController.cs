@@ -50,7 +50,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
         }
 
         [HttpPost("UploadFilesAsZip")]
-        [ServiceFilter(typeof(ValidationFilterAttribute))]
+        [ServiceFilter(typeof(ValidationFilter))]
         public async Task<IActionResult> UploadFiles([FromForm] DocumentsUploadDto documents)
         {
             var savedFileUrls = await FileHelper.SaveFiles(Guid.NewGuid(), documents.Files!, _tempFolderPath);
@@ -99,7 +99,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
             return await ResponseHandler.Success(
                 new
                 {
-                    UploadResponse = uploadResult, 
+                    UploadResponse = uploadResult,
                     Message = "File zip created and uploaded successfully",
                     ReferenceToken = referenceToken
                 });

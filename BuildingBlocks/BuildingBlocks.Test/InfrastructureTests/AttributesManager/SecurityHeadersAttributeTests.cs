@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.Attributes;
+﻿using BuildingBlocks.Infrastructure.AttributesManager;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
@@ -40,7 +40,7 @@ public class SecurityHeadersAttributeTests
 
         context.HttpContext = httpContextMock.Object;
 
-        var attribute = new SecurityHeadersAttribute();
+        var attribute = new SecurityHeader();
 
         // Act
         attribute.OnResultExecuting(context);

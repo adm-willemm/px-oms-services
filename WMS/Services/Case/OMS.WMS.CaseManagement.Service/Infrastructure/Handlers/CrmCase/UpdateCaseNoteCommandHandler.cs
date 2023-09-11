@@ -3,9 +3,9 @@
 public class UpdateCaseNoteCommandHandler : IRequestHandler<UpdateCaseNoteCommand, OMSResponse>
 {
     private readonly ICreateUpdateQuery _createUpdateQuery;
-     
+
     public UpdateCaseNoteCommandHandler(ICreateUpdateQuery createUpdateQuery)
-    { 
+    {
         _createUpdateQuery = createUpdateQuery;
     }
 
@@ -14,6 +14,6 @@ public class UpdateCaseNoteCommandHandler : IRequestHandler<UpdateCaseNoteComman
         var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueryConstants.UpdateCaseNote,
             command.UpdateCaseNoteInputModel);
         return OMSResponse.UpdateResponse(operation);
-    } 
+    }
 }
 

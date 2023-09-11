@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Infrastructure;
-using Microsoft.EntityFrameworkCore;
 
 namespace OMS.WMS.StockTicket.Api
 {

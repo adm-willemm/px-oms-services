@@ -59,7 +59,7 @@ public static class DataConfiguration
         StoreType = request.StoreType,
         TelescopicFlags = request.TelescopicFlags,
         WallMount = request.WallMount
-    };    
+    };
 
     public static RetailerTellerDto ToRetailerTellerDto(this CreateTellerRequest request, Guid retailerProfileId)
     => new()
@@ -202,8 +202,8 @@ public static class DataConfiguration
     public static RetailerNote ToRetailerNotesDb(this CreateRetailerNoteRequest request, Guid retailerId)
     => new()
     {
-       RetailerId = retailerId,
-       Description = request.Description,
+        RetailerId = retailerId,
+        Description = request.Description,
     };
 
     #endregion

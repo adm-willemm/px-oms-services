@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Utilities.Api.Contract;
 using OMS.WMS.Utilities.Api.Controllers.Document;
 using System.IO.Abstractions;
@@ -12,7 +11,7 @@ public class DownloadControllerTests
 
     // Create a mock of the Directory class
     private Mock<IFileProvider> _directoryMock;
-    private Mock<IPath> _pathMock; 
+    private Mock<IPath> _pathMock;
 
     public DownloadControllerTests()
     {

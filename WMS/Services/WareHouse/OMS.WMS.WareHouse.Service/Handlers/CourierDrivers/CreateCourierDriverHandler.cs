@@ -1,9 +1,9 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
+using OMS.WMS.Warehouse.Data.Requests.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Commands.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
-using OMS.WMS.Warehouse.Data.Requests.CourierDrivers;
 
 namespace OMS.WMS.WareHouse.Service.Handlers.CourierDrivers;
 
@@ -12,7 +12,7 @@ public class CreateCourierDriverHandler : IRequestHandler<CreateCourierDriverCom
     private readonly ICourierDriverService _courierDriverService;
     public CreateCourierDriverHandler(ICourierDriverService courierDriverService)
     {
-        _courierDriverService = courierDriverService; 
+        _courierDriverService = courierDriverService;
     }
 
     public async Task<OMSResponse> Handle(CreateCourierDriverCommand request, CancellationToken cancellationToken)

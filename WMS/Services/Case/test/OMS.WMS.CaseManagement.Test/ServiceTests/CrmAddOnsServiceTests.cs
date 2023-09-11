@@ -33,7 +33,7 @@ public class CrmAddOnsServiceTests
 
     [Fact]
     public async Task GetAllCaseSourceAsync_Should_ReturnAllCaseSources()
-    { 
+    {
         // Arrange 
         var expectedResponse = new OMSResponse();
 
@@ -50,7 +50,7 @@ public class CrmAddOnsServiceTests
     }
 
     [Fact]
-    public async Task GetAllCasePriorityAsync_Should_ReturnAllCasePriorities() 
+    public async Task GetAllCasePriorityAsync_Should_ReturnAllCasePriorities()
     {
         // Arrange
         var expectedResponse = new OMSResponse();
@@ -68,7 +68,7 @@ public class CrmAddOnsServiceTests
     }
 
     [Fact]
-    public async Task GetAllCaseTypeAsync_Should_ReturnAllCaseTypes() 
+    public async Task GetAllCaseTypeAsync_Should_ReturnAllCaseTypes()
     {
         // Arrange
         var expectedResponse = new OMSResponse();
@@ -86,7 +86,7 @@ public class CrmAddOnsServiceTests
     }
 
     [Fact]
-    public async Task GetAllCaseProblemTypeAsync_Should_ReturnAllCaseProblemTypes() 
+    public async Task GetAllCaseProblemTypeAsync_Should_ReturnAllCaseProblemTypes()
     {
         // Arrange
         var expectedResponse = new OMSResponse();
@@ -96,7 +96,7 @@ public class CrmAddOnsServiceTests
             .ReturnsAsync(expectedResponse);
 
         // Act 
-        var result = await _crmAddOnsService.GetAllCaseProblemTypeAsync(); 
+        var result = await _crmAddOnsService.GetAllCaseProblemTypeAsync();
 
         // Assert
         Assert.Equal(expectedResponse, result);
@@ -104,7 +104,7 @@ public class CrmAddOnsServiceTests
     }
 
     [Fact]
-    public async Task GetAllCaseSolutionTypeAsync_Should_ReturnAllCaseSolutionTypes() 
+    public async Task GetAllCaseSolutionTypeAsync_Should_ReturnAllCaseSolutionTypes()
     {
         // Arrange
         var expectedResponse = new OMSResponse();
@@ -115,7 +115,7 @@ public class CrmAddOnsServiceTests
 
         // Act 
         var result = await _crmAddOnsService.GetAllCaseSolutionTypeAsync();
-         
+
         // Assert
         Assert.Equal(expectedResponse, result);
         _mediatorMock.Verify(m => m.Send(It.IsAny<GetCrmCaseSolutionTypeQuery>(), It.IsAny<CancellationToken>()), Times.Once);

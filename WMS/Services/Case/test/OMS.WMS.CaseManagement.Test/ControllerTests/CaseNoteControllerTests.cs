@@ -3,7 +3,7 @@
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
     public class CaseNoteControllerTests
-    { 
+    {
         private readonly CaseNoteController _controller;
         private readonly Mock<ICaseManagementService> _caseManagementServiceMock;
 
@@ -14,7 +14,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
-        public async Task AddCaseNote_ValidRequest_Returns201Created() 
+        public async Task AddCaseNote_ValidRequest_Returns201Created()
         {
             // Arrange
             var request = new AddCaseNoteDto { };
@@ -22,7 +22,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
             // Mock the behavior of CreateCaseDetailsAsync
             var expectedResult = new OMSResponse
             {
-                ResponseCode = ApiStatusConstants.Created, 
+                ResponseCode = ApiStatusConstants.Created,
             };
 
             _caseManagementServiceMock.Setup(service => service.AddCaseNoteAsync(It.IsAny<AddCaseNoteInputModel>()))
@@ -55,7 +55,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
 
             // Act
             var result = await _controller.UpdateCaseNote(request);
-             
+
             // Assert
             Assert.IsType<ObjectResult>(result);
             var objectResult = (ObjectResult)result;
@@ -64,7 +64,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
-        public async Task DeleteCaseNote_ValidRequest_Returns200OK()   
+        public async Task DeleteCaseNote_ValidRequest_Returns200OK()
         {
             // Arrange
             var request = new DeleteCaseNoteDto { };
@@ -79,7 +79,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
                 .ReturnsAsync(expectedResult);
 
             // Act
-            var result = await _controller.DeleteCaseNote(request); 
+            var result = await _controller.DeleteCaseNote(request);
 
             // Assert
             Assert.IsType<ObjectResult>(result);
@@ -100,7 +100,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
                 ResponseData = new CrmCaseNoteOutputModel
                 {
                 }
-            }; 
+            };
 
             _caseManagementServiceMock.Setup(mock => mock.GetCaseNoteByIdAsync(It.IsAny<Guid>()))
                 .ReturnsAsync(response);
@@ -119,11 +119,11 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         public async Task GetCaseNotesByCaseId_WhenValidCaseId_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
-            var caseId = Guid.NewGuid(); 
+            var caseId = Guid.NewGuid();
 
             var response = new OMSResponse
             {
-                ResponseData = new List<CrmCaseNoteOutputModel> 
+                ResponseData = new List<CrmCaseNoteOutputModel>
                 {
                     new CrmCaseNoteOutputModel {}
                 }
@@ -133,7 +133,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
                 .ReturnsAsync(response);
 
             // Act
-            var result = await _controller.GetCaseNotesByCaseId(caseId); 
+            var result = await _controller.GetCaseNotesByCaseId(caseId);
 
             // Assert
             Assert.NotNull(result);

@@ -2,11 +2,11 @@
 using BuildingBlocks.Infrastructure.MiddlewareManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
-using BuildingBlocks.Infrastructure.ValidationManager;
-using BuildingBlocks.Infrastructure.ValidationManager.Interface;
-using BuildingBlocks.Infrastructure.ValidationManager.Manager;
+using BuildingBlocks.Infrastructure.Validation;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.OpenApi.Models;
 using OMS.WMS.CaseManagement.Api.Validators;
+using System.Globalization;
 using System.Reflection;
 
 namespace OMS.WMS.CaseManagement.Api
@@ -71,15 +71,15 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICaseManagementService))!));
 
-            services.AddScoped<ValidationFilterAttribute>();
+            services.AddScoped<ValidationFilter>();
 
             services.AddValidationService<CreateCaseDto, CreateCaseValidator>();
             services.AddValidationService<UpdateCaseDto, UpdateCaseValidator>();
             services.AddValidationService<AssignCaseDto, AssignCaseValidator>();
             services.AddValidationService<AddCaseNoteDto, AddCaseNoteValidator>();
-            services.AddValidationService<UpdateCaseNoteDto, UpdateCaseNoteValidator>(); 
-            services.AddValidationService<DeleteCaseNoteDto, DeleteCaseNoteValidator>();  
-            services.AddValidationService<DeleteCaseDto, DeleteCaseValidator>();  
+            services.AddValidationService<UpdateCaseNoteDto, UpdateCaseNoteValidator>();
+            services.AddValidationService<DeleteCaseNoteDto, DeleteCaseNoteValidator>();
+            services.AddValidationService<DeleteCaseDto, DeleteCaseValidator>();
 
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();
@@ -129,20 +129,28 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddEndpointsApiExplorer();
             services.AddSwaggerGen();
         }
-      
+
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
+            var myAllowedOrigins = "_myAllowedOrigins";
             // Configure the HTTP request pipeline.
             app.UseSwagger();
             app.UseSwaggerUI();
 
             app.ConfigureExceptionHandler();
+            var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
+            app.UseRequestLocalization(new RequestLocalizationOptions
+            {
+                DefaultRequestCulture = new RequestCulture("en-GB"),
+                SupportedCultures = supportedCultures,
+                SupportedUICultures = supportedCultures,
+            });
 
-            app.UseCors();
+            app.UseRouting();
+            app.UseCors(myAllowedOrigins);
+            app.UseHttpsRedirection();
+            app.UseResponseCaching();
 
-            //app.UseHttpsRedirection();
-
-            app.UseAuthentication();
             app.UseAuthorization();
         }
     }

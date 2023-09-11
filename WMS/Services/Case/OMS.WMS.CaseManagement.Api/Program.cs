@@ -1,52 +1,86 @@
+using BuildingBlocks.Infrastructure.MiddlewareManager;
+using HealthChecks.UI.Client;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Localization;
+using OMS.WMS.CaseManagement.Api;
 using Serilog;
+using System.Globalization;
 
-namespace OMS.WMS.CaseManagement.Api;
+Log.Logger = new LoggerConfiguration()
+.WriteTo.Console()
+.CreateBootstrapLogger();
 
-public class Program
+Log.Information("Starting up");
+
+var myAllowedOrigins = "_myAllowedOrigins";
+try
 {
-    public static void Main(string[] args)
+    var builder = WebApplication.CreateBuilder(new WebApplicationOptions
     {
-        Log.Logger = new LoggerConfiguration()
-            .WriteTo.Console()
-            .CreateBootstrapLogger();
+        ApplicationName = typeof(Program).Assembly.FullName,
+        ContentRootPath = Directory.GetCurrentDirectory(),
+    });
 
-        Log.Information("Starting up");
+    // Add services to the container.
 
-        Log.Logger = new LoggerConfiguration()
-            .WriteTo.Console()
-            .CreateBootstrapLogger();
-
-        Log.Information("Starting up");
-
-        try
-        {
-            var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+    builder.Services.AddHttpContextAccessor();
+    builder.Services.AddResponseCaching();
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy(name: myAllowedOrigins,
+            builder =>
             {
-                ApplicationName = typeof(Program).Assembly.FullName,
-                ContentRootPath = Directory.GetCurrentDirectory(),
+                builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
             });
+    });
+    builder.Services.AddAuthorization();
 
-            builder.Services.ConfigureSwagger();
-            builder.Services.ConfigureServices(builder.Configuration);
+    builder.Services.AddRouting(opt => opt.LowercaseUrls = true);
+    builder.Services.AddHealthChecks();
+    builder.Services.AddControllers();
 
-            var app = builder.Build();
+    // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+    builder.Services.AddEndpointsApiExplorer();
+    builder.Services.ConfigureSwagger();
+    builder.Services.ConfigureServices(builder.Configuration);
 
-            // Configure the HTTP request pipeline.
-            app.ConfigureAppBuilder(builder.Environment);
 
-            //app.MapControllers().RequireCors(builder.Configuration.GetValue<string>("cors-policy"));
+    var app = builder.Build();
 
-            app.MapControllers();
-
-            app.Run();
-        }
-        catch (Exception ex) when (ex.GetType().Name == "StopTheHostException")
-        {
-        }
-        finally
-        {
-            Log.Information("Shut down complete");
-            Log.CloseAndFlush();
-        }
+    // Configure the HTTP request pipeline.
+    if (app.Environment.IsDevelopment())
+    {
+        app.UseDeveloperExceptionPage();
     }
+    app.ConfigureAppBuilder(builder.Environment);
+
+    app.UseEndpoints(endpoints =>
+    {
+        endpoints.MapHealthChecks("/health", new HealthCheckOptions
+        {
+            AllowCachingResponses = false,
+            Predicate = _ => true,
+            ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
+        });
+        endpoints.MapControllers();
+    });
+
+    app.Run();
+}
+
+
+catch (Exception ex)
+{
+    string type = ex.GetType().Name;
+    if (type.Equals("StopTheHostException", StringComparison.Ordinal))
+    {
+        throw;
+    }
+
+    Log.Fatal(ex, "Unhandled exception");
+}
+finally
+{
+    Log.Information("Shut down complete");
+    Log.CloseAndFlush();
 }

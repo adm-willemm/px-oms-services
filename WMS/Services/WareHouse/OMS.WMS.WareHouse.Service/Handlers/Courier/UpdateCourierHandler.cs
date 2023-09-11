@@ -11,11 +11,11 @@ public class UpdateCourierHandler : IRequestHandler<UpdateCourierCommand, OMSRes
     private readonly ICourierService _courierService;
     public UpdateCourierHandler(ICourierService courierService)
     {
-        _courierService = courierService; 
+        _courierService = courierService;
     }
 
     public async Task<OMSResponse> Handle(UpdateCourierCommand request, CancellationToken cancellationToken)
-    {         
+    {
         var result = await _courierService.GetCourierByCompanyId(request.CompanyId);
         if (result.IsNotNull())
             return OMSResponse.CustomObjectExistsResponse(result.Adapt<CourierDto>());

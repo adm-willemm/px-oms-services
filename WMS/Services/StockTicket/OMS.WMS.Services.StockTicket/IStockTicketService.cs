@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Contracts;
+﻿using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Contracts;
 
 namespace OMS.WMS.Services.StockTicketService;
 

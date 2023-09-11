@@ -9,4 +9,3 @@ public record GetCaseOverviewByIdQuery : IRequest<OMSResponse>
         CaseId = caseId;
     }
 }
- 

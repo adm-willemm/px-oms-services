@@ -1,4 +1,4 @@
-﻿namespace BuildingBlocks.Infrastructure.ValidationManager.Interface
+﻿namespace BuildingBlocks.Infrastructure.Validation
 {
     public interface IValidationService<T>
     {

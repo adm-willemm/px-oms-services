@@ -8,7 +8,7 @@ public sealed class CrmPersonService : ICrmPersonService
 
     public CrmPersonService(IMediator mediator)
     {
-        _mediator = mediator; 
+        _mediator = mediator;
     }
 
     public async Task<OMSResponse> GetAllCrmPersonsByFilterAsync(GetCrmPersonsByFiltersInputModel model)

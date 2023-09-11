@@ -2,11 +2,11 @@
 
 namespace OMS.WMS.CaseManagement.Api.Validators
 {
-    public class UpdateCaseNoteValidator : AbstractValidator<UpdateCaseNoteDto> 
+    public class UpdateCaseNoteValidator : AbstractValidator<UpdateCaseNoteDto>
     {
-        public UpdateCaseNoteValidator() 
+        public UpdateCaseNoteValidator()
         {
-            RuleFor(x => x.CaseId).NotEmpty().Must(v => v.IsNotEmpty()).WithMessage("Invalid CaseId.");
+            RuleFor(x => x.NoteId).NotEmpty().Must(v => v.IsNotEmpty()).WithMessage("Invalid CaseId.");
 
             RuleFor(x => x.Note)
                 .NotEmpty().WithMessage("Note is required.")

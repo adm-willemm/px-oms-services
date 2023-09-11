@@ -8,21 +8,21 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
     [ApiController]
     public class CrmPersonController : ControllerBase
     {
-        private readonly ICrmPersonService _crmPersonService; 
+        private readonly ICrmPersonService _crmPersonService;
 
-        public CrmPersonController(ICrmPersonService crmPersonService) 
+        public CrmPersonController(ICrmPersonService crmPersonService)
         {
             _crmPersonService = crmPersonService;
         }
 
-        [HttpGet("GetAllCrmPersonsByFilter")] 
+        [HttpGet("GetAllCrmPersonsByFilter")]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(CrmPersonsOutputPaginatedData), StatusCodes.Status200OK)] 
+        [ProducesResponseType(typeof(CrmPersonsOutputPaginatedData), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAllCrmPersonsByFilter([FromQuery] GetCrmPersonsByFiltersInputModel model)
         {
             var data = await _crmPersonService.GetAllCrmPersonsByFilterAsync(model);
-            return StatusCode(data.ResponseCode, data); 
+            return StatusCode(data.ResponseCode, data);
         }
     }
 }

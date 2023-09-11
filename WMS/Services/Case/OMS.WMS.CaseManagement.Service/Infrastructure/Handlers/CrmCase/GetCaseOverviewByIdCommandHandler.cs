@@ -4,15 +4,15 @@ public class GetCaseOverviewByIdCommandHandler : IRequestHandler<GetCaseOverview
 {
     private readonly IGetQuery _getQuery;
 
-    public GetCaseOverviewByIdCommandHandler( 
+    public GetCaseOverviewByIdCommandHandler(
                         IGetQuery getQuery)
     {
         _getQuery = getQuery;
-    } 
+    }
 
     public async Task<OMSResponse> Handle(GetCaseOverviewByIdQuery command, CancellationToken cancellationToken)
     {
-        var data = await _getQuery.GetAsync<CrmCaseOverviewOutputModel>( 
+        var data = await _getQuery.GetAsync<CrmCaseOverviewOutputModel>(
             CaseQueryConstants.GetCrmCaseOverviewById, new
             {
                 command.CaseId

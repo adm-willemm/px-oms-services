@@ -12,7 +12,7 @@
         }
 
         [Fact]
-        public async Task GetAllCrmTeam_ReturnsCrmTeam() 
+        public async Task GetAllCrmTeam_ReturnsCrmTeam()
         {
             // Arrange 
 

@@ -2,15 +2,15 @@
 
 namespace OMS.WMS.CaseManagement.Service.Models.Responses
 {
-    public record CrmPersonsOutputPaginatedData : PageDetails 
+    public record CrmPersonsOutputPaginatedData : PageDetails
     {
         public int TotalPersons { get; set; } = 0;
 
         [JsonProperty(Order = 2)]
-        public List<CrmPersonsOutputModel>? CrmPersonsData { get; set; } 
+        public List<CrmPersonsOutputModel>? CrmPersonsData { get; set; }
     }
 
-    public record CrmPersonsOutputModel 
+    public record CrmPersonsOutputModel
     {
         public Guid? PersonId { get; set; }
         public int? TitleId { get; set; }

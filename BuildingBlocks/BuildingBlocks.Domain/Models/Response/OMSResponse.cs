@@ -4,12 +4,12 @@ using System.Text.Json;
 
 namespace BuildingBlocks.Domain.Models.Response;
 
-public class OMSResponse 
+public class OMSResponse
 {
     public bool Status { get; set; }
-    public int ResponseCode { get; set; } 
+    public int ResponseCode { get; set; }
     public string? ResponseMessage { get; set; }
-    public object? ResponseData { get; set; } 
+    public object? ResponseData { get; set; }
 
     public override string ToString() => JsonSerializer.Serialize(this);
 
@@ -139,10 +139,10 @@ public class OMSResponse
         };
     }
 
-    public static OMSResponse CreateResponse(SpResponse spResponse) 
+    public static OMSResponse CreateResponse(SpResponse spResponse)
     {
         int statusCode = spResponse.Success ? ApiStatusConstants.Created : ApiStatusConstants.UnprocessableEntity;
-        if (!(new int []{0, 1}.Contains(spResponse.Code)))
+        if (!(new int[] { 0, 1 }.Contains(spResponse.Code)))
         {
             statusCode = spResponse.Code;
         }
@@ -154,7 +154,7 @@ public class OMSResponse
         return GetOperationResponse(spResponse);
     }
 
-    public static OMSResponse DeleteResponse(SpResponse spResponse) 
+    public static OMSResponse DeleteResponse(SpResponse spResponse)
     {
         return GetOperationResponse(spResponse);
     }
@@ -162,7 +162,7 @@ public class OMSResponse
     private static OMSResponse GetAddUpdateDeleteResponse(SpResponse spResponse, int statusCode)
     {
         return new OMSResponse
-        { 
+        {
             Status = spResponse.Success,
             ResponseCode = statusCode,
             ResponseMessage = spResponse.Message,

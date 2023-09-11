@@ -12,7 +12,7 @@ public class UpdateCourierDriverStatusHandler : IRequestHandler<UpdateCourierDri
     private readonly ICourierDriverService _courierDriverService;
     public UpdateCourierDriverStatusHandler(ICourierDriverService courierDriverService)
     {
-        _courierDriverService = courierDriverService; 
+        _courierDriverService = courierDriverService;
     }
     public async Task<OMSResponse> Handle(UpdateCourierDriverStatusCommand request, CancellationToken cancellationToken)
     {

@@ -5,15 +5,15 @@ public class DeleteCaseNoteCommandHandler : IRequestHandler<DeleteCaseNoteComman
     private readonly ICreateUpdateQuery _createUpdateQuery;
 
     public DeleteCaseNoteCommandHandler(ICreateUpdateQuery createUpdateQuery)
-    {  
-        _createUpdateQuery = createUpdateQuery; 
+    {
+        _createUpdateQuery = createUpdateQuery;
     }
 
     public async Task<OMSResponse> Handle(DeleteCaseNoteCommand command, CancellationToken cancellationToken)
     {
         var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueryConstants.DeleteCaseNote,
             command.DeleteCaseNoteInput);
-        return OMSResponse.DeleteResponse(operation);  
+        return OMSResponse.DeleteResponse(operation);
     }
 }
 

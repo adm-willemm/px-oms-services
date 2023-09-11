@@ -46,11 +46,11 @@ namespace OMS.WMS.CaseManagement.Service.Models.Responses
         public CompanyDetailsModel? CompanyDetails { get; set; }
 
         // COMPANY CONTACT PERSON
-        public CompanyContactPersonDetailsModel? ContactPersonDetails { get; set; } 
+        public CompanyContactPersonDetailsModel? ContactPersonDetails { get; set; }
 
     }
 
-    public record CrmCaseOutputEvaluatedModel 
+    public record CrmCaseOutputEvaluatedModel
     {
         public Guid Id { get; set; }
         public int CaseTypeId { get; set; }
@@ -119,7 +119,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Responses
         public Guid? TeamId { get; set; }
         public string? TeamName { get; set; }
     }
-    public class CompanyContactPersonDetailsModel 
+    public class CompanyContactPersonDetailsModel
     {
         public Guid CompanyContactPersonId { get; set; }
         public string? ContactGender { get; set; }
@@ -135,10 +135,10 @@ namespace OMS.WMS.CaseManagement.Service.Models.Responses
         public Guid? CaseId { get; set; } = null;
         public Guid? PersonId { get; set; }
         public int? TitleId { get; set; }
-        public string? Title { get; set; } 
+        public string? Title { get; set; }
         public int? GenderId { get; set; }
         public string? Gender { get; set; }
-        public int? DesignationId { get; set; } 
+        public int? DesignationId { get; set; }
         public string? Designation { get; set; }
         public string? FirstName { get; set; }
         public string? Surname { get; set; }
@@ -156,7 +156,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Responses
         public Guid DocumentId { get; set; }
         public int CaseDocumentStatusId { get; set; }
         public string? CaseDocumentStatus { get; set; }
-        public Guid? DocumentReferenceNo { get; set; } 
+        public Guid? DocumentReferenceNo { get; set; }
     }
 
     public class CRMCaseDocumentStatusModel
@@ -169,7 +169,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Responses
     public class CRMCaseNoteModel
     {
         public Guid? CaseId { get; set; }
-        public Guid? CaseNoteId { get; set; } 
+        public Guid? CaseNoteId { get; set; }
         public string? CaseNote { get; set; }
     }
 
@@ -183,15 +183,15 @@ namespace OMS.WMS.CaseManagement.Service.Models.Responses
 
     public class CRMCaseStatusChangeModel
     {
-        public Guid? CaseId { get; set; } 
-        public int? CaseStatusChangeId { get; set; } 
+        public Guid? CaseId { get; set; }
+        public int? CaseStatusChangeId { get; set; }
         public string? CaseStatus { get; set; }
         public Guid? AssignedToUserId { get; set; }
         public string? Comment { get; set; }
-        public int? SortId { get; set; } 
+        public int? SortId { get; set; }
     }
 
-    public class CompanyDetailsModel 
+    public class CompanyDetailsModel
     {
         public Guid RegionId { get; set; }
         public Guid CompanyId { get; set; }

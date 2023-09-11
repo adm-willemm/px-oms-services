@@ -1,6 +1,5 @@
 ﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmAddOns;
 
-public record GetCrmCasePriorityQuery : IRequest<OMSResponse> 
+public record GetCrmCasePriorityQuery : IRequest<OMSResponse>
 {
 }
- 

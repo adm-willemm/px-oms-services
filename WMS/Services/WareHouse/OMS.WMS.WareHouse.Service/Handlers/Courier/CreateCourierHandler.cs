@@ -1,9 +1,9 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
+using OMS.WMS.Warehouse.Data.Requests.Couriers;
 using OMS.WMS.WareHouse.Service.Commands.Courier;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
-using OMS.WMS.Warehouse.Data.Requests.Couriers;
 
 namespace OMS.WMS.WareHouse.Service.Handlers.Courier;
 
