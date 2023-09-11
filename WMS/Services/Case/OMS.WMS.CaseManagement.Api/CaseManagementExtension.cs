@@ -3,8 +3,10 @@ using BuildingBlocks.Infrastructure.MiddlewareManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Infrastructure.Validation;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.OpenApi.Models;
 using OMS.WMS.CaseManagement.Api.Validators;
+using System.Globalization;
 using System.Reflection;
 
 namespace OMS.WMS.CaseManagement.Api
@@ -130,17 +132,25 @@ namespace OMS.WMS.CaseManagement.Api
 
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
+            var myAllowedOrigins = "_myAllowedOrigins";
             // Configure the HTTP request pipeline.
             app.UseSwagger();
             app.UseSwaggerUI();
 
             app.ConfigureExceptionHandler();
+            var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
+            app.UseRequestLocalization(new RequestLocalizationOptions
+            {
+                DefaultRequestCulture = new RequestCulture("en-GB"),
+                SupportedCultures = supportedCultures,
+                SupportedUICultures = supportedCultures,
+            });
 
-            app.UseCors();
+            app.UseRouting();
+            app.UseCors(myAllowedOrigins);
+            app.UseHttpsRedirection();
+            app.UseResponseCaching();
 
-            //app.UseHttpsRedirection();
-
-            app.UseAuthentication();
             app.UseAuthorization();
         }
     }
