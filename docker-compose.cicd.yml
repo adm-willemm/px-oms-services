@@ -42,3 +42,14 @@ services:
     restart: always
     ports:
       - "8002:80"
+
+  oms.wms.warehouse.api:
+    image: paytronix/ithuba-oms-dev:warehouselatest
+    container_name: oms.wms.warehouse.api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+    depends_on:
+        - mssql_server
+    restart: always
+    ports:
+      - "8003:80"

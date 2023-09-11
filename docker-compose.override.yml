@@ -51,4 +51,14 @@ services:
         - mssql_server
     restart: always
     ports:
-      - "8002:80"
+      - "8002:80" 
+   
+  oms.wms.warehouse.api:
+     container_name: oms.wms.warehouse.api
+     environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+     depends_on:
+        - mssql_server
+     restart: always
+     ports:
+      - "8003:80"
