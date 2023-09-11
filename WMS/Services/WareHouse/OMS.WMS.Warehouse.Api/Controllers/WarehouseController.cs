@@ -113,4 +113,12 @@ public class WarehouseController : ControllerBase
         var response = await _mediator.Send(new GetWareHouseLocationsByWareHouseIdQuery(warehouseId,page, pageSize));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateWarehouseLocation/{warehouseId}/{warehouseLocationId}")]
+    public async Task<IActionResult> UpdateWarehouseLocation(UpdateWarehouseLocationRequest updateWarehouseLocationRequest, Guid warehouseId, Guid warehouseLocationId)
+    {
+        var response = await _mediator.Send(new UpdateWarehouseLocationCommand(updateWarehouseLocationRequest, warehouseLocationId, warehouseId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
 }
