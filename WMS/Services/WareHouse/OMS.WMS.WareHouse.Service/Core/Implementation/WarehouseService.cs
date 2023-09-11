@@ -4,6 +4,7 @@ using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
+using System.ComponentModel.Design;
 
 namespace OMS.WMS.WareHouse.Service.Core.Implementation;
 
@@ -92,4 +93,13 @@ public class WarehouseService : IWarehouseService
 
     public async Task<bool> UpdateMobileWarehouse(MobileWarehouse warehouse)
     => await _mobileRepositoryService.UpdateAsync(warehouse);
+
+    public async Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouseById(Guid id)
+    {
+        BuildingBlocks.Domain.Entities.Warehouse warehouse = new();
+        var result = await _repositoryService.GetAsync(x => x.Id == id);
+        if (result.IsNull())
+            return warehouse;
+        return result;
+    }
 }

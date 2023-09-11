@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.Attributes;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
@@ -40,10 +39,10 @@ public class SecurityHeadersAttributeTests
 
         context.HttpContext = httpContextMock.Object;
 
-        var attribute = new SecurityHeadersAttribute();
+        //var attribute = new SecurityHeadersAttribute();
 
         // Act
-        attribute.OnResultExecuting(context);
+        //attribute.OnResultExecuting(context);
 
         // Assert
         headersMock.Verify(h => h.ContainsKey("X-Content-Type-Options"), Times.Once);

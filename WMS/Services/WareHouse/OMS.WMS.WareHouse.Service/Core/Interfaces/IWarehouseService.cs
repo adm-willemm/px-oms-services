@@ -8,6 +8,7 @@ public interface IWarehouseService
     Task<IEnumerable<BuildingBlocks.Domain.Entities.Warehouse>> GetWarehousesByCompanyId(int page, int pageSize, Guid companyId);
     Task<bool> UpdateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse);
     Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouse(Guid id, Guid companyId);
+    Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouseById(Guid id);
     Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouseByGps(string gpsLocation, Guid companyId);
     Task<BuildingBlocks.Domain.Entities.Warehouse> CreateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse);
     Task<MobileWarehouse> CreateMobileWarehouse(MobileWarehouse warehouse);

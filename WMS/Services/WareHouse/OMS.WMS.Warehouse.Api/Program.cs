@@ -49,6 +49,7 @@ try
     builder.Services.AddTransient<IVehicleTypeService, VehicleTypeService>();
     builder.Services.AddTransient<IWarehouseTypeService, WarehouseTypeService>();
     builder.Services.AddTransient<IWarehouseService, WarehouseService>();
+    builder.Services.AddTransient<IWarehouseLocationService, WarehouseLocationService>();
     builder.Services.AddAuthorization();
 
     builder.Services.AddFluentValidationAutoValidation();
