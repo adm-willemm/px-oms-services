@@ -27,7 +27,7 @@ services:
        dockerfile:  WMS/Services/Retailer/OMS.WMS.Retailer.Api/Dockerfile
 
   oms.wms.warehouse.api:
-     image: ${DOCKER_REGISTRY-}omswmsretailerapi
+     image: ${DOCKER_REGISTRY-}omswmswarehouseapi
      build:
        context: .
        dockerfile:  WMS/Services/Warehouse/OMS.WMS.Warehouse.Api/Dockerfile
