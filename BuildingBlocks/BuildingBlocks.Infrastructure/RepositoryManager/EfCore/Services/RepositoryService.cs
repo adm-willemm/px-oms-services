@@ -69,9 +69,9 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
     {
         if (model.IsNullOrEmpty())
             throw new ArgumentNullException(nameof(model));
-        
+
         await _context.Set<List<TEntity>>().AddRangeAsync(model);
-        
+
         return await _context.SaveChangesAsync(token) > 0;
     }
 
@@ -98,7 +98,7 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         }
 
         throw new InvalidDataException("No data to delete!");
-    }       
+    }
 
     //#region child entity searches
     //public async Task<T> GetAsync(Expression<Func<T, bool>> filter, CancellationToken token = default, params Expression<Func<T, object>>[] includes)

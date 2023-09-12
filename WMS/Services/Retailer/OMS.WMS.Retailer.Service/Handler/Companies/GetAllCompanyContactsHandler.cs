@@ -11,7 +11,7 @@ public class GetAllCompanyContactsHandler : IRequestHandler<GetAllCompanyContact
     {
         _companyService = companyService;
     }
-  
+
     public async Task<OMSResponse> Handle(GetAllCompanyContactsQuery request, CancellationToken cancellationToken)
     {
         var response = await _companyService.GetAllCompanyContacts(request.CompanyId);

@@ -6,7 +6,6 @@ public record DeleteCaseNoteCommand : IRequest<OMSResponse>
 
     public DeleteCaseNoteCommand(DeleteCaseNoteInputModel model)
     {
-        DeleteCaseNoteInput = model;  
-    } 
+        DeleteCaseNoteInput = model;
+    }
 }
-  

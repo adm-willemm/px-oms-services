@@ -16,8 +16,8 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
     public async Task<OMSResponse> Handle(CreateTellerCommand request, CancellationToken cancellationToken)
     {
         var result = await _retailerService.GetTellerByTellerNumber(request.CreateTellerRequest.TellerNumber);
-        
-        if(result.IsNotNull())
+
+        if (result.IsNotNull())
             return OMSResponse.CustomObjectExistsResponse(result.Adapt<RetailerTellerDto>());
         var response = await _retailerService.CreateTeller(request.CreateTellerRequest, request.RetailerId);
         if (response.IsNull())

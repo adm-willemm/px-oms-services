@@ -2,9 +2,7 @@
 using BuildingBlocks.Infrastructure.MiddlewareManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
-using BuildingBlocks.Infrastructure.ValidationManager;
-using BuildingBlocks.Infrastructure.ValidationManager.Interface;
-using BuildingBlocks.Infrastructure.ValidationManager.Manager;
+using BuildingBlocks.Infrastructure.Validation;
 using Microsoft.OpenApi.Models;
 using OMS.WMS.Utilities.Api.Contract;
 using OMS.WMS.Utilities.Api.DTO.Request.Document;
@@ -76,7 +74,7 @@ namespace OMS.WMS.Utilities.Api
 
             //services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
 
-            services.AddScoped<ValidationFilterAttribute>();
+            services.AddScoped<ValidationFilter>();
 
             services.AddValidationService<DocumentsUploadDto, DocumentsUploadValidator>();
             services.AddScoped<IFileProvider, PhysicalFileProvider>();

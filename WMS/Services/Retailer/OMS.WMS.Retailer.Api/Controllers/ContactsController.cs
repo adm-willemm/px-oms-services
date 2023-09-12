@@ -115,7 +115,7 @@ public class ContactsController : ControllerBase
         var response = await _mediator.Send(new GetGenderQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
-                                                                                
+
     [Produces("application/json")]
     [HttpGet, Route("GetTitle")]
     public async Task<IActionResult> GetTitle()

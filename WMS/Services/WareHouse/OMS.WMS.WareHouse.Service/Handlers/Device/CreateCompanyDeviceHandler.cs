@@ -1,9 +1,9 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.WareHouse.Service.Core.Interfaces;
-using OMS.WMS.WareHouse.Service.Commands.Device;
 using OMS.WMS.Warehouse.Data.Requests.Devices;
+using OMS.WMS.WareHouse.Service.Commands.Device;
+using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.WareHouse.Service.Handlers;
 
@@ -12,7 +12,7 @@ public class CreateCompanyDeviceHandler : IRequestHandler<CreateCompanyDeviceCom
     private readonly IDeviceService _deviceService;
     public CreateCompanyDeviceHandler(IDeviceService deviceService)
     {
-        _deviceService = deviceService; 
+        _deviceService = deviceService;
     }
 
     public async Task<OMSResponse> Handle(CreateCompanyDeviceCommand request, CancellationToken cancellationToken)

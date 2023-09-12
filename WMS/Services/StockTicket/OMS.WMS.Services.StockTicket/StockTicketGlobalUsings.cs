@@ -1,2 +1,1 @@
-﻿global using BuildingBlocks.Infrastructure;
-global using BuildingBlocks.Domain.Entities;
+﻿global using BuildingBlocks.Domain.Entities;

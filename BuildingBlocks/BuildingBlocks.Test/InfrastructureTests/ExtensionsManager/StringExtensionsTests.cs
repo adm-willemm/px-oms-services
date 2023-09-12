@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Routing;
-
-namespace BuildingBlocks.Test.InfrastructureTests.ExtensionsManager;
+﻿namespace BuildingBlocks.Test.InfrastructureTests.ExtensionsManager;
 
 public class StringExtensionsTests
 {

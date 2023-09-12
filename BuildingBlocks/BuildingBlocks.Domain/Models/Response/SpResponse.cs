@@ -2,8 +2,8 @@
 
 namespace BuildingBlocks.Domain.Models.Response;
 
-public class SpResponse 
-{ 
+public class SpResponse
+{
     public bool Success { get; set; }
     public int Code { get; set; } = ApiStatusConstants.BadRequest;
     public string Message { get; set; } = "unable to process request";

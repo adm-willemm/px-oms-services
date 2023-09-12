@@ -15,7 +15,7 @@ public class GetContactTypeHandler : IRequestHandler<GetContactTypeQuery, OMSRes
     public async Task<OMSResponse> Handle(GetContactTypeQuery request, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetContactTypes();
-        if(response?.Count() < 1)
+        if (response?.Count() < 1)
             return OMSResponse.CustomExistsResponse(response);
 
         return OMSResponse.SuccessResponse(response.Adapt<IEnumerable<ContactTypeDto>>());

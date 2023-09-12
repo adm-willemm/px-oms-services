@@ -16,9 +16,9 @@ public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, OMSRes
     public async Task<OMSResponse> Handle(CreateCompanyCommand request, CancellationToken cancellationToken)
     {
         var result = await _companyService.GetCompanyByCompanyName(request.CreateCompanyRequest.TradingAs);
-        if(result.IsNotNull())
+        if (result.IsNotNull())
             return OMSResponse.CustomObjectExistsResponse(result.Adapt<CompanyDto>());
-        
+
         var response = await _companyService.CreateCompany(request.CreateCompanyRequest);
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);

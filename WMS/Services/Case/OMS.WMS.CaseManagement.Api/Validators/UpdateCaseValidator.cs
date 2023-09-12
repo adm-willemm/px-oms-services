@@ -39,7 +39,7 @@ namespace OMS.WMS.CaseManagement.Api.Validators
         //private static bool HaveValidGuidIfNotNull(Guid? guid) => guid.IsValidGuid();
 
         private static bool HaveSingleValueForTeamOrUser(UpdateCaseDto dto)
-        { 
+        {
             return (dto.CrmTeamId.IsNull() && dto.CrmUserId.IsNull()) ||
                    (dto.CrmTeamId.IsNull() || dto.CrmUserId.IsNull());
         }

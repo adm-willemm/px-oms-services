@@ -1,6 +1,5 @@
 ﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmAddOns;
 
-public record GetCrmCaseProblemTypeQuery : IRequest<OMSResponse> 
+public record GetCrmCaseProblemTypeQuery : IRequest<OMSResponse>
 {
 }
- 

@@ -153,7 +153,7 @@
         }
 
         [Fact]
-        public async Task GetAllCaseSolutionType_ReturnsSuccessResultWithResponseData() 
+        public async Task GetAllCaseSolutionType_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
             var response = new OMSResponse
@@ -161,7 +161,7 @@
                 ResponseData = new List<CrmCaseSolutionTypeOutputModel>
                 {
                     new CrmCaseSolutionTypeOutputModel
-                    { 
+                    {
                         Id = 1
                     }
                 }
@@ -172,7 +172,7 @@
 
             // Act
             var result = await _controller.GetAllCaseSolutionType();
-             
+
             // Assert
             Assert.NotNull(result);
             Assert.IsType<ObjectResult>(result);

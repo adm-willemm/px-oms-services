@@ -3,7 +3,7 @@
 public abstract record CaseDto
 {
     public int CaseTypeId { get; set; }
-    public int CasePriorityId { get; set; } 
+    public int CasePriorityId { get; set; }
     public int CaseAreaId { get; set; }
     public int CaseSourceId { get; set; }
     public int CaseProblemTypeId { get; set; }
@@ -24,6 +24,6 @@ public abstract record CaseDto
 public record CreateCaseDto : CaseDto { }
 
 public record UpdateCaseDto : CaseDto
-{ 
+{
     public Guid? CaseId { get; set; }
 }

@@ -9,4 +9,3 @@ public class AssignCaseCommand : IRequest<OMSResponse>
         AssignCaseInputModel = model;
     }
 }
-  

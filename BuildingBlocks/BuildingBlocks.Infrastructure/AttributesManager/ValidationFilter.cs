@@ -1,17 +1,17 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.ValidationManager;
+using BuildingBlocks.Infrastructure.Validation;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using System.Collections;
 
 namespace BuildingBlocks.Infrastructure.AttributesManager
 {
-    public class ValidationFilterAttribute : IActionFilter
+    public class ValidationFilter : IActionFilter
     {
         private readonly IValidationServiceFactory _validationServiceFactory;
         private readonly IValidationExceptionHandler _validationExceptionHandler;
-        public ValidationFilterAttribute(
-            IValidationServiceFactory validationServiceFactory, 
+        public ValidationFilter(
+            IValidationServiceFactory validationServiceFactory,
             IValidationExceptionHandler validationExceptionHandler)
         {
             _validationServiceFactory = validationServiceFactory;
@@ -33,7 +33,7 @@ namespace BuildingBlocks.Infrastructure.AttributesManager
             var param = contextArgs
                 .SingleOrDefault(x =>
                 {
-                    #pragma warning disable CS8602 // Dereference of a possibly null reference.
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
                     return x.Value.ToString().ToLower()
                                     .ContainsAny(new string[] { "dto", "request" });
                 }).Value;
@@ -44,10 +44,10 @@ namespace BuildingBlocks.Infrastructure.AttributesManager
                 return;
             }
 
-            #pragma warning disable CS8602 // Dereference of a possibly null reference.
+#pragma warning disable CS8602 // Dereference of a possibly null reference.
             var paramType = param.GetType();
-            
-            #pragma warning restore CS8602 // Dereference of a possibly null reference.
+
+#pragma warning restore CS8602 // Dereference of a possibly null reference.
             object? validationServiceType = typeof(IValidationServiceFactory)?
                 .GetMethod("GetValidationService")?
                 .MakeGenericMethod(paramType)
@@ -64,7 +64,7 @@ namespace BuildingBlocks.Infrastructure.AttributesManager
             // Cast the validationErrors to List<string>
             var errorList = validationErrors.Cast<string>().ToList();
 
-            if (errorList.Any()) 
+            if (errorList.Any())
             {
                 context.Result = _validationExceptionHandler.HandleValidationErrors(errorList);
                 return;

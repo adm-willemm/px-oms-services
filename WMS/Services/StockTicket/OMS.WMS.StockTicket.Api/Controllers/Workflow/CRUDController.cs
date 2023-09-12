@@ -53,7 +53,8 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         [HttpPost]
         public async Task<IActionResult> Post([FromBody] WorkflowDto model, CancellationToken token = default)
         {
-            try { 
+            try
+            {
                 await new WorkflowValidator().ValidateAndThrowAsync(model);
                 var newId = await repository.InsertAsync(model.Adapt<BuildingBlocks.Domain.Entities.Workflow>(), token);
                 if (!newId.Equals(Guid.Empty))

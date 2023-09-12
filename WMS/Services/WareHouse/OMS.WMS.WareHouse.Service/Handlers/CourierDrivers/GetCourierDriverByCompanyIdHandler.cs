@@ -10,7 +10,7 @@ public class GetCourierDriverByCompanyIdHandler : IRequestHandler<GetCourierDriv
     private readonly ICourierDriverService _courierDriverService;
     public GetCourierDriverByCompanyIdHandler(ICourierDriverService courierDriverService)
     {
-        _courierDriverService = courierDriverService;  
+        _courierDriverService = courierDriverService;
     }
 
     public async Task<OMSResponse> Handle(GetCourierDriverByCompanyIdQuery request, CancellationToken cancellationToken)

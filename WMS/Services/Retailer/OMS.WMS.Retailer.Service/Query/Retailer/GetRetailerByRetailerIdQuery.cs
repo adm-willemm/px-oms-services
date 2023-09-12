@@ -1,5 +1,3 @@
-﻿using BuildingBlocks.Domain;
-
-namespace OMS.WMS.Retailer.Service.Query.Retailer;
+﻿namespace OMS.WMS.Retailer.Service.Query.Retailer;
 
 public record GetRetailerByRetailerIdQuery(string RetailerId) : IRequest<OMSResponse> { }

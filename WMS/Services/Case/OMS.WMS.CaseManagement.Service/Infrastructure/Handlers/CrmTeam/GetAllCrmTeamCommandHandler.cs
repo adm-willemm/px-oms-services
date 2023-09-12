@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmTeam;
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmTeam;
 
 public class GetAllCrmTeamCommandHandler : IRequestHandler<GetAllCrmTeamQuery, OMSResponse>
 {

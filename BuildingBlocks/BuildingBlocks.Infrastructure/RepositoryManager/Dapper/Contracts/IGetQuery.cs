@@ -14,4 +14,3 @@ public interface IGetQuery
     Task<SqlMapper.GridReader> GetMultipleAsync(string query, object? obj, CommandType? commandType = CommandType.StoredProcedure);
     Task<T> GetGenericTypeAsync<T>(string query, object? obj, CommandType? commandType = CommandType.StoredProcedure);
 }
-  

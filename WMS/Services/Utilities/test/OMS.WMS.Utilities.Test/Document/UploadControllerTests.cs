@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain;
-using BuildingBlocks.Domain.Constants;
+﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -23,7 +22,7 @@ public class UploadControllerTests
             {
                 HttpContext = new DefaultHttpContext()
             }
-        };    
+        };
     }
 
     [Fact]
@@ -41,9 +40,9 @@ public class UploadControllerTests
 
         _docMock.Setup(d => d.CreateDocumentAsync(It.IsAny<CreateDocumentInputModel>())).ReturnsAsync(
             new BuildingBlocks.Domain.Models.Response.SpResponse
-        {
-            Success = true, 
-        });
+            {
+                Success = true,
+            });
 
         // Act
         var result = _controller.Upload(document);

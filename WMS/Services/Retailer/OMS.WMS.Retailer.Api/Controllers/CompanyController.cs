@@ -13,8 +13,9 @@ public class CompanyController : ControllerBase
     public CompanyController(IMediator mediator)
     {
         _mediator = mediator;
-    }      
-   
+    }
+
+    [Produces("application/json")]
     [HttpGet, Route("GetCompanies")]
     public async Task<IActionResult> GetCompanies([FromQuery] GetCompanyFilter filters, int page = 1, int pageSize = 20)
     {
@@ -112,12 +113,12 @@ public class CompanyController : ControllerBase
 
     [Produces("application/json")]
     [HttpGet, Route("GetAllCompanyAddressesByCompanyId/{companyId}")]
-    public async Task<IActionResult> GetAllCompanyAddressesByCompanyId(Guid companyId)  
+    public async Task<IActionResult> GetAllCompanyAddressesByCompanyId(Guid companyId)
     {
         var response = await _mediator.Send(new GetAllCompanyAddressesByCompanyIdQuery(companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
-        
+
     [Produces("application/json")]
     [HttpGet, Route("GetAllCompanyContacts/{companyId}")]
     public async Task<IActionResult> GetAllCompanyContacts(Guid companyId)

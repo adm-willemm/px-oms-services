@@ -11,7 +11,7 @@ public class GetAllCompanyAddressesByCompanyIdHandler : IRequestHandler<GetAllCo
     public GetAllCompanyAddressesByCompanyIdHandler(ICompanyService companyService)
     {
         _companyService = companyService;
-    }  
+    }
 
     public async Task<OMSResponse> Handle(GetAllCompanyAddressesByCompanyIdQuery request, CancellationToken cancellationToken)
     {

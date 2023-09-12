@@ -1,13 +1,11 @@
-﻿using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
 public class AssignCaseCommandHandler : IRequestHandler<AssignCaseCommand, OMSResponse>
 {
     private readonly ICreateUpdateQuery _createUpdateQuery;
 
     public AssignCaseCommandHandler(ICreateUpdateQuery createUpdateQuery)
-    { 
+    {
         _createUpdateQuery = createUpdateQuery;
     }
 
@@ -15,7 +13,7 @@ public class AssignCaseCommandHandler : IRequestHandler<AssignCaseCommand, OMSRe
     {
         var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueryConstants.AssignCase,
             command.AssignCaseInputModel);
-        return OMSResponse.UpdateResponse(operation); 
+        return OMSResponse.UpdateResponse(operation);
     }
 }
 

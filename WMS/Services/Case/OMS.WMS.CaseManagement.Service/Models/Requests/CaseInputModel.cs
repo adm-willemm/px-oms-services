@@ -17,11 +17,11 @@
         public string? Description { get; set; }
         public string? ProblemDetail { get; set; }
         public Guid? CrmTeamId { get; set; }
-        public Guid? CrmUserId { get; set; } 
+        public Guid? CrmUserId { get; set; }
         public Guid? FileReferenceToken { get; set; }
 
     }
-     
+
     public record CreateCaseInputModel : CaseInputModel
     {
     }

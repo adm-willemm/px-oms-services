@@ -1,7 +1,7 @@
 ﻿namespace OMS.WMS.Retailer.Data.Requests.Companies;
 
 public class CreateCompanyBranchRequest : CreateCompanyRequest
-{   
+{
     public Guid? BillToParentCompanyId { get; set; }
     public string HeadOfficeCompId { get; set; }
 }

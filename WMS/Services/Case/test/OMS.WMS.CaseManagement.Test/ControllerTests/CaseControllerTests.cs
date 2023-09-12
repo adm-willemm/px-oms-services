@@ -75,7 +75,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
-        public async Task CreateCase_ValidRequest_Returns201Created() 
+        public async Task CreateCase_ValidRequest_Returns201Created()
         {
             // Arrange
             var request = new CreateCaseDto { /* Initialize with valid request data */ };
@@ -101,7 +101,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
-        public async Task UpdateCase_ValidRequest_ReturnsOk() 
+        public async Task UpdateCase_ValidRequest_ReturnsOk()
         {
             // Arrange
             var request = new UpdateCaseDto { };
@@ -126,10 +126,10 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         }
 
         [Fact]
-        public async Task GetCaseOverviewById_WhenValidCaseId_ReturnsSuccessResultWithResponseData() 
+        public async Task GetCaseOverviewById_WhenValidCaseId_ReturnsSuccessResultWithResponseData()
         {
             // Arrange
-            var id = Guid.NewGuid(); 
+            var id = Guid.NewGuid();
 
             var response = new OMSResponse
             {

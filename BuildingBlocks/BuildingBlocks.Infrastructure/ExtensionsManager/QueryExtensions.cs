@@ -5,7 +5,7 @@
         // Method 1: FilterBy for Lists
         public static List<T> FilterToList<T>(this IEnumerable<T> source, Func<T, bool> predicate)
         {
-            return source.Where(predicate).ToList(); 
+            return source.Where(predicate).ToList();
         }
 
         // Method 2: FindBy for Single Records 

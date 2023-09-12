@@ -2,11 +2,10 @@
 
 public record DeleteCaseCommand : IRequest<OMSResponse>
 {
-    public DeleteCaseInputModel DeleteCaseInput { get; } 
+    public DeleteCaseInputModel DeleteCaseInput { get; }
 
     public DeleteCaseCommand(DeleteCaseInputModel model)
     {
-        DeleteCaseInput = model;  
-    } 
+        DeleteCaseInput = model;
+    }
 }
-  

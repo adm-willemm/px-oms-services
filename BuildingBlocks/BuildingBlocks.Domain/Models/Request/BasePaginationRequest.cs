@@ -3,7 +3,7 @@
 namespace BuildingBlocks.Domain.Models.Request
 {
     public abstract record BasePaginationRequest
-    { 
+    {
         const int maxPageSize = 50;
         public int PageNumber { get; set; } = 1;
 

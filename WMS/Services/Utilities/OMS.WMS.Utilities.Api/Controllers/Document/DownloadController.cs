@@ -26,7 +26,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
         {
             if (folder.IsNotNull())
             {
-                _tempFolderPath += FolderNameConstants._folderName.GetValueOrDefault(folder); 
+                _tempFolderPath += FolderNameConstants._folderName.GetValueOrDefault(folder);
             }
             var matchingFiles = _fileProvider.GetFiles(_tempFolderPath, $"{fileId}.*");
 

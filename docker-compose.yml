@@ -26,6 +26,12 @@ services:
        context: .
        dockerfile:  WMS/Services/Retailer/OMS.WMS.Retailer.Api/Dockerfile
 
+  oms.wms.warehouse.api:
+     image: ${DOCKER_REGISTRY-}omswmswarehouseapi
+     build:
+       context: .
+       dockerfile:  WMS/Services/WareHouse/OMS.WMS.Warehouse.Api/Dockerfile
+
 volumes:
   #sqlserver_data:
   portainer_data:

@@ -3,7 +3,7 @@
     public class CrmPersonControllerTests
     {
         private readonly CrmPersonController _controller;
-        private readonly Mock<ICrmPersonService> _crmPersonMock; 
+        private readonly Mock<ICrmPersonService> _crmPersonMock;
 
         public CrmPersonControllerTests()
         {
@@ -11,9 +11,9 @@
             _controller = new CrmPersonController(_crmPersonMock.Object);
         }
 
-       
+
         [Fact]
-        public async Task GetAllCrmPersonsByFilter_ReturnsCrmPersons()  
+        public async Task GetAllCrmPersonsByFilter_ReturnsCrmPersons()
         {
             // Arrange 
             Guid companyId = Guid.NewGuid();

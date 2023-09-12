@@ -11,7 +11,7 @@ public class UpdateCompanyAddressHandler : IRequestHandler<UpdateCompanyAddressC
     private readonly ICompanyService _companyService;
     public UpdateCompanyAddressHandler(ICompanyService companyService)
     {
-        _companyService = companyService; 
+        _companyService = companyService;
     }
 
     public async Task<OMSResponse> Handle(UpdateCompanyAddressCommand request, CancellationToken cancellationToken)
