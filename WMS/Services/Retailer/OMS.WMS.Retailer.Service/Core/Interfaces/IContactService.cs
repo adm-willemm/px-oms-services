@@ -7,11 +7,14 @@ public interface IContactService
 {
     Task<Address> CreateAddress(CreateAddressRequest createAddressRequest);
     Task<Address> GetAddressById(Guid addressId);
-    Task<IEnumerable<Address>> GetAddresses();
+    Task<Person> GetPersonByCompanyId(Guid personId, Guid companyId);
+    Task<IEnumerable<Address>> GetAddresses(int page, int pageSize);
+    Task<bool> UpdateAddress(Address address);
+    Task<bool> UpdatePerson(Person person);
     Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId);
     Task<Person> GetPersonByIdNumber(string idNumber);
     Task<Person> GetPersonByPersonId(Guid personId);
-    Task<IEnumerable<Person>> GetAllPersonsByCompanyId(Guid companyId);
+    Task<IEnumerable<Person>> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize);
     Task<Address> GetAddressByLinkId(string linkId);
     Task<IEnumerable<Region>> GetRegions();
     Task<IEnumerable<AddressType>> GetAddressTypes();

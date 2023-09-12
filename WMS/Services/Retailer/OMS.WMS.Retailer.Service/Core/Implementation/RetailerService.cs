@@ -38,14 +38,11 @@ public class RetailerService : IRetailerService
             if (getRetailerFilter.RetailerTypeId > 0)
                 response.Where(e => e.RetailerTypeId == getRetailerFilter.RetailerTypeId);
 
+           response.Where(e => e.IsActive == getRetailerFilter.Status);
+        }  
 
-            response.Where(e => e.IsActive == getRetailerFilter.Status);
-        }
-
-        response.Skip((page - 1) * pageSize)
-        .Take(pageSize);
-
-        return await response.ToArrayAsync();
+        await response.Include(e => e.RetailerType).Include(e => e.StoreTypeNavigation).Include(e => e.FinancialClass).Include(e => e.Company).ToArrayAsync();
+        return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
 
     public async Task<IEnumerable<RetailerTeller>> GetRetailerTellersByRetailerId(Guid retailerId)

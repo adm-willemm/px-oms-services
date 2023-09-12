@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Service.Command.Company;
 using OMS.WMS.Retailer.Service.Query.Company;
@@ -14,9 +13,8 @@ public class CompanyController : ControllerBase
     public CompanyController(IMediator mediator)
     {
         _mediator = mediator;
-    }
-    
-    [Produces("application/json")]
+    }      
+   
     [HttpGet, Route("GetCompanies")]
     public async Task<IActionResult> GetCompanies([FromQuery] GetCompanyFilter filters, int page = 1, int pageSize = 20)
     {

@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Address;
 using OMS.WMS.Retailer.Data.Requests.Contact;
 using OMS.WMS.Retailer.Service.Command.Address;
@@ -38,7 +37,22 @@ public class ContactsController : ControllerBase
     }
 
     [Produces("application/json")]
-    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+    [HttpDelete, Route("DeletePerson/{companyId}/{personId}")]
+    public async Task<IActionResult> DeletePerson(Guid personId, Guid companyId)
+    {
+        var response = await _mediator.Send(new DeletePersonCommand(personId, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [HttpDelete, Route("DeleteAddress/{addressId}")]
+    public async Task<IActionResult> DeleteAddress(Guid addressId)
+    {
+        var response = await _mediator.Send(new DeleteAddressCommand(addressId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
     [HttpGet, Route("GetSinglePersonById/{personId}")]
     public async Task<IActionResult> GetSinglePersonById(Guid personId)
     {
@@ -47,16 +61,14 @@ public class ContactsController : ControllerBase
     }
 
     [Produces("application/json")]
-    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetAllPersonsByCompanyId/{companyId}")]
-    public async Task<IActionResult> GetAllPersonsByCompanyId(Guid companyId)
+    public async Task<IActionResult> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize)
     {
-        var response = await _mediator.Send(new GetAllPersonsByCompanyIdQuery(companyId));
+        var response = await _mediator.Send(new GetAllPersonsByCompanyIdQuery(companyId, page, pageSize));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetAddressById/{addressId}")]
     public async Task<IActionResult> GetAddressById(Guid addressId)
     {
@@ -65,16 +77,14 @@ public class ContactsController : ControllerBase
     }
 
     [Produces("application/json")]
-    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetAllAddresses")]
-    public async Task<IActionResult> GetAllAddresses()
+    public async Task<IActionResult> GetAllAddresses(int page = 1, int pageSize = 20)
     {
-        var response = await _mediator.Send(new GetAllAddressesQuery());
+        var response = await _mediator.Send(new GetAllAddressesQuery(page, pageSize));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetRegions")]
     public async Task<IActionResult> GetRegions()
     {
@@ -83,7 +93,6 @@ public class ContactsController : ControllerBase
     }
 
     [Produces("application/json")]
-    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetAddressTypes")]
     public async Task<IActionResult> GetAddressTypes()
     {
@@ -92,7 +101,6 @@ public class ContactsController : ControllerBase
     }
 
     [Produces("application/json")]
-    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetDesignation")]
     public async Task<IActionResult> GetDesignation()
     {
@@ -101,7 +109,6 @@ public class ContactsController : ControllerBase
     }
 
     [Produces("application/json")]
-    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetGender")]
     public async Task<IActionResult> GetGender()
     {
@@ -110,7 +117,6 @@ public class ContactsController : ControllerBase
     }
                                                                                 
     [Produces("application/json")]
-    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetTitle")]
     public async Task<IActionResult> GetTitle()
     {
@@ -119,7 +125,6 @@ public class ContactsController : ControllerBase
     }
 
     [Produces("application/json")]
-    [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetContactType")]
     public async Task<IActionResult> GetContactType()
     {

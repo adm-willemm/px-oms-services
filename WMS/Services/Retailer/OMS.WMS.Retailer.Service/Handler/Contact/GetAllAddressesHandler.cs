@@ -14,7 +14,7 @@ public class GetAllAddressesHandler : IRequestHandler<GetAllAddressesQuery, OMSR
 
     public async Task<OMSResponse> Handle(GetAllAddressesQuery request, CancellationToken cancellationToken)
     {
-        var response = await _contactService.GetAddresses();
+        var response = await _contactService.GetAddresses(request.Page, request.PageSize);
 
         if (response?.Count() < 1)
             return OMSResponse.CustomExistsResponse(response);
