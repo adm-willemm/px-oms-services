@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Suppliers;
 using OMS.WMS.Retailer.Service.Command.Suppliers;
+using OMS.WMS.Retailer.Service.Query.Suppliers;
 
 namespace OMS.WMS.Retailer.Api.Controllers;
 
@@ -24,6 +25,23 @@ public class SupplierController : ControllerBase
     public async Task<IActionResult> UpdateSupplier(UpdateSupplierRequest updateSupplierRequest, Guid companyId)
     {
         var response = await _mediator.Send(new UpdateSupplierCommand(updateSupplierRequest, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [HttpGet, Route("GetSupplierById/{id}")]
+    public async Task<IActionResult> GetSupplierById(Guid id)
+    {
+        var response = await _mediator.Send(new GetSupplierByCompanyIdQuery(id));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+
+    [Produces("application/json")]
+    [HttpGet, Route("GetAllSuppliers")]
+    public async Task<IActionResult> GetAllSuppliers(int page = 1, int pageSize = 20)
+    {
+        var response = await _mediator.Send(new GetAllSuppliersQuery(page, pageSize));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 }
