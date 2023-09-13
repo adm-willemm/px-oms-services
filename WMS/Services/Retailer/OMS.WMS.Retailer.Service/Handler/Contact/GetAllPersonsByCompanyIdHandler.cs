@@ -14,7 +14,7 @@ public class GetAllPersonsByCompanyIdHandler : IRequestHandler<GetAllPersonsByCo
 
     public async Task<OMSResponse> Handle(GetAllPersonsByCompanyIdQuery request, CancellationToken cancellationToken)
     {
-        var response = await _contactService.GetAllPersonsByCompanyId(request.CompanyId);
+        var response = await _contactService.GetAllPersonsByCompanyId(request.CompanyId, request.Page, request.PageSize);
         if (response?.Count() < 1)
             return OMSResponse.CustomExistsResponse(response);
 

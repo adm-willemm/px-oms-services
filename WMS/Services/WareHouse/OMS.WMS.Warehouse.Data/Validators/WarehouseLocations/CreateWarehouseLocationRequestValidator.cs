@@ -1,0 +1,15 @@
+﻿using FluentValidation;
+using OMS.WMS.Warehouse.Data.Requests.WarehouseLocations;
+
+namespace OMS.WMS.Warehouse.Data.Validators.WarehouseLocations;
+
+public class CreateWarehouseLocationRequestValidator : AbstractValidator<CreateWarehouseLocationRequest>
+{
+    public CreateWarehouseLocationRequestValidator()
+    {
+        RuleFor(x => x.Code).NotEmpty();
+        RuleFor(x => x.Store).NotEmpty();
+        RuleFor(x => x.BinNumber).NotEmpty();
+        RuleFor(x => x.Description).NotEmpty();
+    }
+}

@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Retailer.Data.Requests.Contact;
+﻿using OMS.WMS.Data;
+using OMS.WMS.Retailer.Data.Requests.Contact;
 
 namespace OMS.WMS.Retailer.Test.ServiceTests;
 
@@ -9,6 +10,7 @@ public class ContactServiceTests
     private readonly Mock<IRepositoryService<Region>> _regionRepositoryMock;
     private readonly Mock<IRepositoryService<AddressType>> _addressTypeRepositoryMock;
     private readonly Mock<IRepositoryService<ContactType>> contactTypeRepositoryMock;
+    private readonly Mock<OMSWMSDbContext> _context;
     private readonly IContactService _contactService;
     public ContactServiceTests()
     {
@@ -17,7 +19,8 @@ public class ContactServiceTests
         _regionRepositoryMock = new Mock<IRepositoryService<Region>>();
         _addressTypeRepositoryMock = new Mock<IRepositoryService<AddressType>>();
         _contactService = new ContactService(_repositoryAddressMock.Object, _repositoryPersonMock.Object,
-                        _regionRepositoryMock.Object, _addressTypeRepositoryMock.Object, contactTypeRepositoryMock.Object);
+                        _regionRepositoryMock.Object, _addressTypeRepositoryMock.Object, contactTypeRepositoryMock.Object,
+                        _context.Object);
     }
 
     [Fact]

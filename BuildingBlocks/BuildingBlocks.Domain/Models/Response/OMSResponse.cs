@@ -11,9 +11,6 @@ public class OMSResponse
     public string? ResponseMessage { get; set; }
     public object? ResponseData { get; set; }
 
-    public override string ToString() => JsonSerializer.Serialize(this);
-
-
     public static OMSResponse BadRequestResponse(object data)
     {
         return new OMSResponse
