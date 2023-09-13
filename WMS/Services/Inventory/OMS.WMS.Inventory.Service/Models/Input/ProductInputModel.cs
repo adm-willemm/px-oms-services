@@ -1,6 +1,6 @@
 ﻿namespace OMS.WMS.Inventory.Service.Models.Input
 {
-    public class CreateProductInputModel : BaseInputModel
+    public record CreateProductInputModel : BaseInputModel
     {
         public Guid SupplierId { get; set; }
         public int ProductClassId { get; set; }
@@ -18,7 +18,7 @@
         public bool IsActive { get => true; }
     }
 
-    public class UpdateProductInputModel : BaseInputModel
+    public record UpdateProductInputModel : BaseInputModel
     {
         public Guid ProductId { get; set; }
         public Guid? SupplierId { get; set; }
@@ -33,5 +33,5 @@
         public bool? EnforceUniqueness { get; set; } = false;
     }
 
-    public class DeleteProductInputModel : BaseInputModel { public Guid ProductId { get; set; } }
+    public record DeleteProductInputModel : BaseInputModel { public Guid ProductId { get; set; } }
 }
