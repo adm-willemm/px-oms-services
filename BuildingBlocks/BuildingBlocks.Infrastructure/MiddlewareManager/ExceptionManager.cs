@@ -10,7 +10,7 @@ namespace BuildingBlocks.Infrastructure.MiddlewareManager
     { 
         public static void ConfigureExceptionHandler(this IApplicationBuilder app)
         {
-            app.UseExceptionHandler(
+            _ = app.UseExceptionHandler(
                 appError =>
                 {
                     appError.Run(async context =>
@@ -21,7 +21,8 @@ namespace BuildingBlocks.Infrastructure.MiddlewareManager
                         var contextFeature = context.Features.Get<IExceptionHandlerFeature>();
                         if (contextFeature != null)
                         {
-                            await context.Response.WriteAsync("Unable to process your request at this time");
+                            await context.Response.WriteAsync(
+                                OMSResponse.ExceptionResponse("Unable to process your request at this time").ToString());
                         }
                     });
                 });
