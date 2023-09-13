@@ -94,7 +94,7 @@ public class DataConfigurationTests
         var retailerProfileId = Guid.NewGuid();
 
         // Act
-        var result = request.ToRetailerTerminalDto(retailerProfileId);
+        var result = request.ToRetailerTerminalDb(retailerProfileId);
 
         // Assert
         Assert.NotNull(result);
@@ -116,7 +116,7 @@ public class DataConfigurationTests
         var retailerProfileId = Guid.NewGuid();
 
         // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.ToRetailerTerminalDto(retailerProfileId));
+        Assert.Throws<NullReferenceException>(() => request.ToRetailerTerminalDb(retailerProfileId));
     }
 
     [Fact]

@@ -90,6 +90,14 @@ public class RetailerController : ControllerBase
     }
 
     [Produces("application/json")]
+    [HttpPatch, Route("UpdateTerminal/{retailerId}")]
+    public async Task<IActionResult> UpdateTerminal(UpdateTerminalRequest terminalRequest, Guid retailerId)
+    {
+        var response = await _mediator.Send(new UpdateTerminalCommand(terminalRequest, retailerId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
     [HttpPatch, Route("UpdateRetailerStatus/{retailerId}")]
     public async Task<IActionResult> UpdateRetailerStatus(UpdateRetailerStatusRequest updateRetailerStatusRequest, Guid retailerId)
     {
