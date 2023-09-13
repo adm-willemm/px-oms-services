@@ -89,7 +89,6 @@ public class DataConfigurationTests
             CommisionClass = "ClassB",
             ActivationDate = DateTime.Now,
             TerminalTypeId = 1,
-            InventoryId = Guid.NewGuid(),
             RetailerTellerId = Guid.NewGuid()
         };
         var retailerProfileId = Guid.NewGuid();
@@ -105,7 +104,6 @@ public class DataConfigurationTests
         Assert.Equal(request.CommisionClass, result.CommisionClass);
         Assert.Equal(request.ActivationDate, result.ActivationDate);
         Assert.Equal(request.TerminalTypeId, result.TerminalTypeId);
-        Assert.Equal(request.InventoryId, result.InventoryId);
         Assert.Equal(retailerProfileId, result.RetailerId);
         Assert.Equal(request.RetailerTellerId, result.RetailerTellerId);
     }

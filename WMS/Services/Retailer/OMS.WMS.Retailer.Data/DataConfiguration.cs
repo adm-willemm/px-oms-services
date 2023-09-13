@@ -82,7 +82,6 @@ public static class DataConfiguration
         CommisionClass = request.CommisionClass,
         ActivationDate = request.ActivationDate,
         TerminalTypeId = request.TerminalTypeId,
-        InventoryId = request.InventoryId,
         RetailerId = retailerProfileId,
         RetailerTellerId = request.RetailerTellerId
     };
