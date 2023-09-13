@@ -21,7 +21,8 @@ namespace BuildingBlocks.Infrastructure.MiddlewareManager
                         var contextFeature = context.Features.Get<IExceptionHandlerFeature>();
                         if (contextFeature != null)
                         {
-                            await context.Response.WriteAsync("Unable to process your request at this time");
+                            await context.Response.WriteAsync(
+                                OMSResponse.ExceptionResponse("Unable to process your request at this time").ToString());
                         }
                     });
                 });
