@@ -49,6 +49,7 @@ try
     builder.Services.AddTransient<IRetailerUtilityService, RetailerUtilityService>();
     builder.Services.AddTransient<ICompanyUtilityService, CompanyUtilityService>();
     builder.Services.AddTransient<IRetailerNoteService, RetailerNoteService>();
+    builder.Services.AddTransient<ISupplierService, SupplierService>();
 
 
     builder.Services.AddAuthorization();
