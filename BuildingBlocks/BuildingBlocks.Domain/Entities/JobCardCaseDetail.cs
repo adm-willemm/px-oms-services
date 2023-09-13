@@ -10,6 +10,8 @@ public partial class JobCardCaseDetail
 
     public string? CustReferenceNo { get; set; }
 
+    public string RouteNumber { get; set; } = null!;
+
     public string? Description { get; set; }
 
     public string? ProblemDetail { get; set; }

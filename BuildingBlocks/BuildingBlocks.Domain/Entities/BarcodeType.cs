@@ -20,5 +20,5 @@ public partial class BarcodeType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Barcode> Barcodes { get; } = new List<Barcode>();
+    public virtual ICollection<Barcode> Barcodes { get; set; } = new List<Barcode>();
 }

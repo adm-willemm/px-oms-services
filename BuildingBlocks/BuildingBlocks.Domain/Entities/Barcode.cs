@@ -22,15 +22,15 @@ public partial class Barcode
 
     public virtual BarcodeType BarcodeType { get; set; } = null!;
 
-    public virtual ICollection<DocumentBarcode> DocumentBarcodes { get; } = new List<DocumentBarcode>();
+    public virtual ICollection<DocumentBarcode> DocumentBarcodes { get; set; } = new List<DocumentBarcode>();
 
-    public virtual ICollection<InventoryBarcode> InventoryBarcodes { get; } = new List<InventoryBarcode>();
+    public virtual ICollection<InventoryBarcode> InventoryBarcodes { get; set; } = new List<InventoryBarcode>();
 
-    public virtual ICollection<WarehouseBarcode> WarehouseBarcodes { get; } = new List<WarehouseBarcode>();
+    public virtual ICollection<WarehouseBarcode> WarehouseBarcodes { get; set; } = new List<WarehouseBarcode>();
 
-    public virtual ICollection<WarehouseLocationBarcode> WarehouseLocationBarcodes { get; } = new List<WarehouseLocationBarcode>();
+    public virtual ICollection<WarehouseLocationBarcode> WarehouseLocationBarcodes { get; set; } = new List<WarehouseLocationBarcode>();
 
-    public virtual ICollection<Photo> Photos { get; } = new List<Photo>();
+    public virtual ICollection<Photo> Photos { get; set; } = new List<Photo>();
 
-    public virtual ICollection<Product> Products { get; } = new List<Product>();
+    public virtual ICollection<Product> Products { get; set; } = new List<Product>();
 }

@@ -4,7 +4,7 @@ public partial class RetailerTeller
 {
     public Guid Id { get; set; }
 
-    public Guid RetailerId { get; set; }
+    public Guid CompanyId { get; set; }
 
     public string TellerNumber { get; set; } = null!;
 
@@ -30,5 +30,5 @@ public partial class RetailerTeller
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual RetailerProfile Retailer { get; set; } = null!;
+    public virtual RetailerProfile RetailerProfile { get; set; } = null!;
 }

@@ -38,21 +38,21 @@ public partial class StockTicket
 
     public virtual Warehouse FromWarehouse { get; set; } = null!;
 
-    public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; } = new List<StockTicketApproval>();
+    public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; set; } = new List<StockTicketApproval>();
 
-    public virtual ICollection<StockTicketItem> StockTicketItems { get; } = new List<StockTicketItem>();
+    public virtual ICollection<StockTicketItem> StockTicketItems { get; set; } = new List<StockTicketItem>();
 
     public virtual StockTicketStatus StockTicketStatus { get; set; } = null!;
 
-    public virtual ICollection<StockTicketStatusChange> StockTicketStatusChanges { get; } = new List<StockTicketStatusChange>();
+    public virtual ICollection<StockTicketStatusChange> StockTicketStatusChanges { get; set; } = new List<StockTicketStatusChange>();
 
     public virtual StockTicketType StockTicketType { get; set; } = null!;
 
-    public virtual ICollection<StockTransaction> StockTransactions { get; } = new List<StockTransaction>();
+    public virtual ICollection<StockTransaction> StockTransactions { get; set; } = new List<StockTransaction>();
 
     public virtual Warehouse ToWarehouse { get; set; } = null!;
 
-    public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
+    public virtual ICollection<JobCard> JobCards { get; set; } = new List<JobCard>();
 
-    public virtual ICollection<Photo> Photos { get; } = new List<Photo>();
+    public virtual ICollection<Photo> Photos { get; set; } = new List<Photo>();
 }

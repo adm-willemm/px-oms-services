@@ -48,35 +48,35 @@ public partial class Warehouse
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalHeader> ApprovalHeaders { get; } = new List<ApprovalHeader>();
+    public virtual ICollection<ApprovalHeader> ApprovalHeaders { get; set; } = new List<ApprovalHeader>();
 
     public virtual Company Company { get; set; } = null!;
 
-    public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
+    public virtual ICollection<Inventory> Inventories { get; set; } = new List<Inventory>();
 
-    public virtual ICollection<Warehouse> InverseParentWarehouse { get; } = new List<Warehouse>();
+    public virtual ICollection<Warehouse> InverseParentWarehouse { get; set; } = new List<Warehouse>();
 
-    public virtual ICollection<MobileWarehouse> MobileWarehouses { get; } = new List<MobileWarehouse>();
+    public virtual ICollection<MobileWarehouse> MobileWarehouses { get; set; } = new List<MobileWarehouse>();
 
     public virtual Warehouse? ParentWarehouse { get; set; }
 
     public virtual Region Region { get; set; } = null!;
 
-    public virtual ICollection<StockTake> StockTakes { get; } = new List<StockTake>();
+    public virtual ICollection<StockTake> StockTakes { get; set; } = new List<StockTake>();
 
-    public virtual ICollection<StockTicket> StockTicketFromWarehouses { get; } = new List<StockTicket>();
+    public virtual ICollection<StockTicket> StockTicketFromWarehouses { get; set; } = new List<StockTicket>();
 
-    public virtual ICollection<StockTicket> StockTicketToWarehouses { get; } = new List<StockTicket>();
+    public virtual ICollection<StockTicket> StockTicketToWarehouses { get; set; } = new List<StockTicket>();
 
-    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; } = new List<StockTicketWorkflow>();
+    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflow>();
 
-    public virtual ICollection<StockTransaction> StockTransactions { get; } = new List<StockTransaction>();
+    public virtual ICollection<StockTransaction> StockTransactions { get; set; } = new List<StockTransaction>();
 
-    public virtual ICollection<WarehouseBarcode> WarehouseBarcodes { get; } = new List<WarehouseBarcode>();
+    public virtual ICollection<WarehouseBarcode> WarehouseBarcodes { get; set; } = new List<WarehouseBarcode>();
 
-    public virtual ICollection<WarehouseCertificate> WarehouseCertificates { get; } = new List<WarehouseCertificate>();
+    public virtual ICollection<WarehouseCertificate> WarehouseCertificates { get; set; } = new List<WarehouseCertificate>();
 
-    public virtual ICollection<WarehouseLocation> WarehouseLocations { get; } = new List<WarehouseLocation>();
+    public virtual ICollection<WarehouseLocation> WarehouseLocations { get; set; } = new List<WarehouseLocation>();
 
     public virtual WarehouseType WarehouseType { get; set; } = null!;
 }

@@ -8,5 +8,5 @@ public partial class Courier
 
     public virtual Company Company { get; set; } = null!;
 
-    public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
+    public virtual ICollection<CourierDriver> CourierDrivers { get; set; } = new List<CourierDriver>();
 }

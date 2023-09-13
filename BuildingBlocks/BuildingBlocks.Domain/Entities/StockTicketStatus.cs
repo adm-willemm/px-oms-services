@@ -22,13 +22,13 @@ public partial class StockTicketStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<StockTicketStatusChange> StockTicketStatusChanges { get; } = new List<StockTicketStatusChange>();
+    public virtual ICollection<StockTicketStatusChange> StockTicketStatusChanges { get; set; } = new List<StockTicketStatusChange>();
 
     public virtual StockTicketType StockTicketType { get; set; } = null!;
 
-    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowFromStatuses { get; } = new List<StockTicketWorkflow>();
+    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowFromStatuses { get; set; } = new List<StockTicketWorkflow>();
 
-    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowToStatuses { get; } = new List<StockTicketWorkflow>();
+    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowToStatuses { get; set; } = new List<StockTicketWorkflow>();
 
-    public virtual ICollection<StockTicket> StockTickets { get; } = new List<StockTicket>();
+    public virtual ICollection<StockTicket> StockTickets { get; set; } = new List<StockTicket>();
 }

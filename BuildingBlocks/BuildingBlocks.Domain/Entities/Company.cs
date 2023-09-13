@@ -14,11 +14,13 @@ public partial class Company
 
     public string Code { get; set; } = null!;
 
-    public string RetailerName { get; set; } = null!;
+    public string CompanyName { get; set; } = null!;
 
     public string TradingAs { get; set; } = null!;
 
     public Guid RegionId { get; set; }
+
+    public int RouteId { get; set; }
 
     public string RefCompanyId { get; set; } = null!;
 
@@ -60,35 +62,39 @@ public partial class Company
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+    public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
 
-    public virtual ICollection<CompanyAddress> CompanyAddresses { get; } = new List<CompanyAddress>();
+    public virtual ICollection<CompanyAddress> CompanyAddresses { get; set; } = new List<CompanyAddress>();
 
-    public virtual ICollection<CompanyContactPerson> CompanyContactPeople { get; } = new List<CompanyContactPerson>();
+    public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; set; } = new List<CompanyBankDetail>();
 
-    public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();
+    public virtual ICollection<CompanyContactPerson> CompanyContactPeople { get; set; } = new List<CompanyContactPerson>();
+
+    public virtual ICollection<CompanyDocument> CompanyDocuments { get; set; } = new List<CompanyDocument>();
 
     public virtual CompanyType CompanyType { get; set; } = null!;
 
     public virtual Courier? Courier { get; set; }
 
-    public virtual ICollection<Device> Devices { get; } = new List<Device>();
+    public virtual ICollection<Device> Devices { get; set; } = new List<Device>();
 
-    public virtual ICollection<Company> InverseParentCompany { get; } = new List<Company>();
+    public virtual ICollection<Company> InverseParentCompany { get; set; } = new List<Company>();
 
     public virtual Company? ParentCompany { get; set; }
 
-    public virtual ICollection<Person> PeopleNavigation { get; } = new List<Person>();
+    public virtual ICollection<Person> PeopleNavigation { get; set; } = new List<Person>();
 
     public virtual Region Region { get; set; } = null!;
 
     public virtual RetailerProfile? RetailerProfile { get; set; }
 
+    public virtual Route Route { get; set; } = null!;
+
     public virtual Supplier? Supplier { get; set; }
 
-    public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
+    public virtual ICollection<Warehouse> Warehouses { get; set; } = new List<Warehouse>();
 
-    public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
+    public virtual ICollection<ContactDetail> ContactDetails { get; set; } = new List<ContactDetail>();
 
-    public virtual ICollection<Person> People { get; } = new List<Person>();
+    public virtual ICollection<Person> People { get; set; } = new List<Person>();
 }

@@ -20,5 +20,5 @@ public partial class DeviceType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Device> Devices { get; } = new List<Device>();
+    public virtual ICollection<Device> Devices { get; set; } = new List<Device>();
 }

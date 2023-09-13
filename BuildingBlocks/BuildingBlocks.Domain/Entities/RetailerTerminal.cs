@@ -2,9 +2,9 @@
 
 public partial class RetailerTerminal
 {
-    public Guid RetailerId { get; set; }
+    public Guid Id { get; set; }
 
-    public Guid InventoryId { get; set; }
+    public Guid CompanyId { get; set; }
 
     public int TerminalTypeId { get; set; }
 
@@ -32,9 +32,7 @@ public partial class RetailerTerminal
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual Inventory Inventory { get; set; } = null!;
-
-    public virtual RetailerProfile Retailer { get; set; } = null!;
+    public virtual RetailerProfile RetailerProfile { get; set; } = null!;
 
     public virtual TerminalType TerminalType { get; set; } = null!;
 }

@@ -22,15 +22,17 @@ public partial class ApprovalHeader
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalEvidenceStatusChange> ApprovalEvidenceStatusChanges { get; } = new List<ApprovalEvidenceStatusChange>();
+    public virtual ICollection<ApprovalEvidenceStatusChange> ApprovalEvidenceStatusChanges { get; set; } = new List<ApprovalEvidenceStatusChange>();
 
-    public virtual ICollection<ApprovalRequiredAuth> ApprovalRequiredAuths { get; } = new List<ApprovalRequiredAuth>();
+    public virtual ICollection<ApprovalEvidence> ApprovalEvidences { get; set; } = new List<ApprovalEvidence>();
+
+    public virtual ICollection<ApprovalRequiredAuth> ApprovalRequiredAuths { get; set; } = new List<ApprovalRequiredAuth>();
 
     public virtual ApprovalType ApprovalType { get; set; } = null!;
 
     public virtual JobCardApprovalHeader? JobCardApprovalHeader { get; set; }
 
-    public virtual ICollection<StockTakeApproval> StockTakeApprovals { get; } = new List<StockTakeApproval>();
+    public virtual ICollection<StockTakeApproval> StockTakeApprovals { get; set; } = new List<StockTakeApproval>();
 
     public virtual StockTicketApprovalHeader? StockTicketApprovalHeader { get; set; }
 

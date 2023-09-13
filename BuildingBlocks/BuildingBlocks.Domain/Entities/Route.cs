@@ -1,6 +1,6 @@
 ﻿namespace BuildingBlocks.Domain.Entities;
 
-public partial class CRMCaseArea
+public partial class Route
 {
     public int Id { get; set; }
 
@@ -20,5 +20,5 @@ public partial class CRMCaseArea
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+    public virtual ICollection<Company> Companies { get; set; } = new List<Company>();
 }
