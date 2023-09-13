@@ -57,7 +57,7 @@ public class CompanyService : ICompanyService
 
             response.Where(e => e.IsActive == filter.Status);
         }
-        return await response.Include(e => e.RetailerProfile).Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
+        return await response.Include(e => e.RetailerProfile).Include(e => e.Supplier).Include(e => e.Courier).Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
 
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()
