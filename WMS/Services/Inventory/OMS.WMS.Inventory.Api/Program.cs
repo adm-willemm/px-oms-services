@@ -1,4 +1,3 @@
-using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using OMS.WMS.Inventory.Api;
@@ -21,6 +20,7 @@ try
 
     // Add services to the container.
 
+    builder.Services.ConfigureSwagger();
     builder.Services.ConfigureServices(builder.Configuration);
 
 

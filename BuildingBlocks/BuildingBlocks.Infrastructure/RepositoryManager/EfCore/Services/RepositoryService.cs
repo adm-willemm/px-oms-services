@@ -1,7 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
-using System.Diagnostics.CodeAnalysis;
 using System.Linq.Expressions;
 
 namespace BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
@@ -52,7 +51,17 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
     {
         var model = await _context.Set<TEntity>()
                                 .FirstOrDefaultAsync(filter, token);
-        return model;
+        return model; 
+    }    
+    public async Task<TEntity?> GetSingleAsync(Expression<Func<TEntity, bool>> filter, bool trackChanges = false, CancellationToken token = default)
+    {
+        if (!trackChanges)
+        {
+            return await _context.Set<TEntity>()
+                                .Where(filter).AsNoTracking().FirstOrDefaultAsync();
+        }
+        return await _context.Set<TEntity>()
+                                .Where(filter).FirstOrDefaultAsync(cancellationToken: token);
     }
 
     public async Task<TEntity?> InsertAsync(TEntity model, CancellationToken token = default)
@@ -95,28 +104,10 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         return await _context.SaveChangesAsync(token) > 0;
     }
 
-    public async Task<bool> UpdateAsync(TEntity model)
-    {
-        if (model == null)
-            throw new ArgumentNullException(nameof(model));
-
-        _context.Set<TEntity>().Update(model);
-        return await _context.SaveChangesAsync() > 0;
-    }
-
-    public async Task<bool> UpdateAsync(TEntity model, bool noTracking = false)
-    {
-        if (model == null)
-            throw new ArgumentNullException(nameof(model));
-
-        _context.Set<TEntity>().Update(model);
-        return await _context.SaveChangesAsync() > 0;
-    }
-
     public async Task<bool> UpdateEntityAsync(TEntity entity)
     {
-        var update = await Task.Run(() => _context.Set<TEntity>().Update(entity).Entity);
-        return update.IsNotNull();
+        await Task.Run(() => _context.Set<TEntity>().Update(entity));
+        return await _context.SaveChangesAsync() > 0;
     }
 
     //public async Task<bool> UpdateAsync<TKey>(TEntity model, TKey Id)
