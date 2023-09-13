@@ -50,10 +50,10 @@ public class DataConfigurationTests
             IsSST = true
         };
 
-        var retailerProfileId = Guid.NewGuid();
+        var companyId = Guid.NewGuid();
 
         // Act
-        var result = request.ToRetailerTellerDto(retailerProfileId);
+        var result = request.ToRetailerTellerDto(companyId);
 
         // Assert
         Assert.NotNull(result);
@@ -62,7 +62,7 @@ public class DataConfigurationTests
         Assert.Equal(request.TellerType, result.TellerType);
         Assert.Equal(request.TellerNumber, result.TellerNumber);
         Assert.Equal(request.TemplateName, result.TemplateName);
-        Assert.Equal(retailerProfileId, result.RetailerId);
+        Assert.Equal(companyId, result.CompanyId);
         Assert.Equal(request.IsSST, result.IsSST);
     }
 
@@ -92,10 +92,10 @@ public class DataConfigurationTests
             InventoryId = Guid.NewGuid(),
             RetailerTellerId = Guid.NewGuid()
         };
-        var retailerProfileId = Guid.NewGuid();
+        var companyId = Guid.NewGuid();
 
         // Act
-        var result = request.ToRetailerTerminalDto(retailerProfileId);
+        var result = request.ToRetailerTerminalDto(companyId);
 
         // Assert
         Assert.NotNull(result);
@@ -105,8 +105,7 @@ public class DataConfigurationTests
         Assert.Equal(request.CommisionClass, result.CommisionClass);
         Assert.Equal(request.ActivationDate, result.ActivationDate);
         Assert.Equal(request.TerminalTypeId, result.TerminalTypeId);
-        Assert.Equal(request.InventoryId, result.InventoryId);
-        Assert.Equal(retailerProfileId, result.RetailerId);
+        Assert.Equal(companyId, result.CompanyId);
         Assert.Equal(request.RetailerTellerId, result.RetailerTellerId);
     }
 
@@ -140,7 +139,7 @@ public class DataConfigurationTests
             LibraryDir = "LibraryDir",
             MerchantId = "MerchantId",
             RegionId = Guid.NewGuid(),
-            RetailerName = "RetailerName",
+            CompanyName = "RetailerName",
             SequenceNumber = "123",
             TaxName = "TaxName",
             TradingAs = "TradingAs",
@@ -164,7 +163,7 @@ public class DataConfigurationTests
         Assert.Equal(request.LibraryDir, result.LibraryDir);
         Assert.Equal(request.MerchantId, result.MerchantId);
         Assert.Equal(request.RegionId, result.RegionId);
-        Assert.Equal(request.RetailerName, result.RetailerName);
+        Assert.Equal(request.CompanyName, result.CompanyName);
         Assert.Equal(request.SequenceNumber, result.SequenceNumber);
         Assert.Equal(request.TaxName, result.TaxName);
         Assert.Equal(request.TradingAs, result.TradingAs);
@@ -200,7 +199,7 @@ public class DataConfigurationTests
             LibraryDir = "LibraryDir",
             MerchantId = "MerchantId",
             RegionId = Guid.NewGuid(),
-            RetailerName = "RetailerName",
+            CompanyName = "RetailerName",
             SequenceNumber = "123",
             TaxName = "TaxName",
             TradingAs = "TradingAs",
@@ -224,7 +223,7 @@ public class DataConfigurationTests
         Assert.Equal(request.LibraryDir, result.LibraryDir);
         Assert.Equal(request.MerchantId, result.MerchantId);
         Assert.Equal(request.RegionId, result.RegionId);
-        Assert.Equal(request.RetailerName, result.RetailerName);
+        Assert.Equal(request.CompanyName, result.CompanyName);
         Assert.Equal(request.SequenceNumber, result.SequenceNumber);
         Assert.Equal(request.TaxName, result.TaxName);
         Assert.Equal(request.TradingAs, result.TradingAs);

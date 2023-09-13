@@ -45,10 +45,10 @@ public class RetailerService : IRetailerService
         return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
 
-    public async Task<IEnumerable<RetailerTeller>> GetRetailerTellersByRetailerId(Guid retailerId)
+    public async Task<IEnumerable<RetailerTeller>> GetRetailerTellersByCompanyId(Guid companyId)
     {
         var response = _context.RetailerTellers.AsQueryable();
-        response.Where(x => x.RetailerId == retailerId);
+        response.Where(x => x.CompanyId == companyId);
         return await response.ToArrayAsync();
     }
 
@@ -70,8 +70,8 @@ public class RetailerService : IRetailerService
     public async Task<RetailerTeller> CreateTeller(CreateTellerRequest createTellerRequest, Guid retailerId)
     => await _repositoryTeller.InsertAsync(createTellerRequest.ToRetailerTellerDto(retailerId).Adapt<RetailerTeller>());
 
-    public async Task<RetailerTeller> GetTellerById(Guid id, Guid retailerId)
-    => await _repositoryTeller.GetAsync(x => x.Id == id && x.RetailerId == retailerId);
+    public async Task<RetailerTeller> GetTellerById(Guid id, Guid companyId)
+    => await _repositoryTeller.GetAsync(x => x.Id == id && x.CompanyId == companyId);
 
     public async Task<bool> UpdateTeller(RetailerTeller teller)
         => await _repositoryTeller.UpdateAsync(teller);

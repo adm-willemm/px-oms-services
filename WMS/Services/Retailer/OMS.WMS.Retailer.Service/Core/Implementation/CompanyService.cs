@@ -50,7 +50,7 @@ public class CompanyService : ICompanyService
         if (filter.IsNotNull())
         {
             if (!string.IsNullOrEmpty(filter.CompanyName))
-                response.Where(e => e.RetailerName == filter.CompanyName);
+                response.Where(e => e.CompanyName == filter.CompanyName);
 
             if (filter.CompanyType > 1)
                 response.Where(e => e.CompanyTypeId == filter.CompanyType);

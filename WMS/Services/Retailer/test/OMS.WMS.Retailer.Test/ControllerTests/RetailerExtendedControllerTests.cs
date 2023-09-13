@@ -10,7 +10,7 @@ public partial class RetailerControllerTests
         // Arrange
         var activationDate = DateTime.Now;
         var inventoryId = Guid.NewGuid();
-        var retailerId = Guid.NewGuid();
+        var companyId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
 
         var createTerminalRequest = new CreateTerminalRequest
@@ -32,18 +32,17 @@ public partial class RetailerControllerTests
             FinancialClass = "123TYS",
             ActivationDate = activationDate,
             CommisionClass = "test",
-            InventoryId = inventoryId,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
-            RetailerId = retailerId
+            CompanyId = companyId
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateTerminalCommand>(), default))
             .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.CreateTerminal(createTerminalRequest, retailerId) as ObjectResult;
+        var result = await _retailerController.CreateTerminal(createTerminalRequest, companyId) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -59,7 +58,7 @@ public partial class RetailerControllerTests
         // Arrange
         var activationDate = DateTime.Now;
         var inventoryId = Guid.NewGuid();
-        var retailerId = Guid.NewGuid();
+        var companyId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
 
         var createTerminalRequest = new CreateTerminalRequest
@@ -81,18 +80,17 @@ public partial class RetailerControllerTests
             FinancialClass = "123TYS",
             ActivationDate = activationDate,
             CommisionClass = "test",
-            InventoryId = inventoryId,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
-            RetailerId = retailerId
+            CompanyId = companyId
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateTerminalCommand>(), default))
             .ReturnsAsync(OMSResponse.CustomObjectExistsResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.CreateTerminal(createTerminalRequest, retailerId) as ObjectResult;
+        var result = await _retailerController.CreateTerminal(createTerminalRequest, companyId) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
