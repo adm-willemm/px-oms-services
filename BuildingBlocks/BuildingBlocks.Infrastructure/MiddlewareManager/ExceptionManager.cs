@@ -10,7 +10,7 @@ namespace BuildingBlocks.Infrastructure.MiddlewareManager
     { 
         public static void ConfigureExceptionHandler(this IApplicationBuilder app)
         {
-            app.UseExceptionHandler(
+            _ = app.UseExceptionHandler(
                 appError =>
                 {
                     appError.Run(async context =>
