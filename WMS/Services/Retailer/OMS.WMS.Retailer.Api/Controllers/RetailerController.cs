@@ -66,6 +66,14 @@ public class RetailerController : ControllerBase
     }
 
     [Produces("application/json")]
+    [HttpDelete, Route("DeleteTerminal/{retailerId}/{tellerId}")]
+    public async Task<IActionResult> DeleteTerminal(Guid tellerId, Guid retailerId)
+    {
+        var response = await _mediator.Send(new DeleteTerminalCommand(retailerId, tellerId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
     [HttpPatch, Route("UpdateTellerStatus/{retailerId}/{tellerId}")]
     public async Task<IActionResult> UpdateTellerStatus(UpdateTellerStatusRequest updateTellerStatusRequest, Guid tellerId, Guid retailerId)
     {

@@ -91,6 +91,15 @@ public class RetailerService : IRetailerService
         return terminal;
     }
 
+    public async Task<RetailerTerminal> GetTerminalByRetailerId(Guid tellerId, Guid retailerId)
+    {
+        RetailerTerminal retailerTerminal = null;
+        var terminal = await _repositoryTerminal.GetAsync(x => x.RetailerTellerId == tellerId && x.RetailerId == retailerId);
+        if (terminal.IsNull())
+            return retailerTerminal;
+        return terminal;
+    }
+
     public async Task<bool> UpdateRetailerProfile(RetailerProfile retailerProfile)
     => await _repository.UpdateAsync(retailerProfile);
 }

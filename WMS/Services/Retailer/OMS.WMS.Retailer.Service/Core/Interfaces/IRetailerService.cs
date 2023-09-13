@@ -13,6 +13,7 @@ public interface IRetailerService
     Task<RetailerTeller> GetTellerById(Guid id, Guid retailerId);
     Task<RetailerTerminal> CreateTerminal(RetailerTerminal retailerTerminal);
     Task<RetailerTerminal> GetTerminalByRetailerTellerId(Guid tellerId);
+    Task<RetailerTerminal> GetTerminalByRetailerId(Guid tellerId, Guid retailerId);
     Task<RetailerTeller> GetTellerByTellerNumber(string tellerNumber);
     Task<RetailerTerminal> GetTerminalByTerminalNumber(string terminalNumber);
     Task<bool> UpdateRetailerProfile(RetailerProfile retailerProfile);
