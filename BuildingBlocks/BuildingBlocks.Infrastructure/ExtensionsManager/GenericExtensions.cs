@@ -80,4 +80,9 @@ public static class GenericTypeExtensions
 
         return EqualityComparer<TKey>.Default.Equals(sourcePropertyValue, otherPropertyValue);
     }
+
+    public static string GetGenericName<T>(this T instance)
+    {
+        return instance.GetType().FullName;  
+    }
 }

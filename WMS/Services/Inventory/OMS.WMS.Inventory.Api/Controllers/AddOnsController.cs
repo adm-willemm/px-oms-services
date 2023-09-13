@@ -1,0 +1,47 @@
+﻿using OMS.WMS.Inventory.Service.Infrastructure.Queries.Addons;
+using OMS.WMS.Inventory.Service.Models.Output;
+
+namespace OMS.WMS.Inventory.Api.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class AddOnsController : ControllerBase
+    {
+        private readonly IMediator _mediator;  
+
+        public AddOnsController(IMediator mediator)
+        {
+            _mediator = mediator; 
+        }
+
+        [HttpGet("GetProductCategories")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ProductCategoryOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetProductCategories()
+        {
+            var data = await _mediator.Send(new GetProductCategoriesQuery());
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetProductClasses")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ProductClassOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetProductClasses()
+        {
+            var data = await _mediator.Send(new GetProductClassesQuery()); 
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetProductTypes")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ProductTypeOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetProductTypes()
+        {
+            var data = await _mediator.Send(new GetProductTypesQuery());
+            return StatusCode(data.ResponseCode, data);
+        }
+    }
+}

@@ -1,0 +1,37 @@
+﻿namespace OMS.WMS.Inventory.Service.Models.Input
+{
+    public record CreateProductInputModel : BaseInputModel
+    {
+        public Guid SupplierId { get; set; }
+        public int ProductClassId { get; set; }
+        public int ProductTypeId { get; set; }
+        public int ProductCategoryId { get; set; }
+        public double UnitPrice { get; set; }
+        public Guid? ManufacturerId { get; set; }
+        public string? Code { get; set; }
+        public string? Description { get; set; }
+        public string? CurrencyCode { get; set; }
+        public bool? EnforceUniqueness { get; set; } = false;
+        public bool IsDiscontinued { get => false; }
+        public int ProductStatusId { get => 1; }
+        public bool IsDeleted { get => false; }
+        public bool IsActive { get => true; }
+    }
+
+    public record UpdateProductInputModel : BaseInputModel
+    {
+        public Guid ProductId { get; set; }
+        public Guid? SupplierId { get; set; }
+        public int? ProductClassId { get; set; }
+        public int? ProductTypeId { get; set; }
+        public int? ProductCategoryId { get; set; }
+        public double? UnitPrice { get; set; }
+        public Guid? ManufacturerId { get; set; }
+        public string? Code { get; set; }
+        public string? Description { get; set; }
+        public string? CurrencyCode { get; set; }
+        public bool? EnforceUniqueness { get; set; } = false;
+    }
+
+    public record DeleteProductInputModel : BaseInputModel { public Guid ProductId { get; set; } }
+}

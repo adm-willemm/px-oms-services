@@ -13,4 +13,10 @@ public interface IRepositoryService<TEntity>
     Task<bool> InsertBulkAsync(List<TEntity> model, CancellationToken token = default);
     Task<bool> UpdateAsync(TEntity model, CancellationToken token = default);
     Task<bool> DeleteAsync(Expression<Func<TEntity, bool>>? filter, CancellationToken token = default);
+    Task<int> CreateAsync(TEntity model);
+    Task<IEnumerable<TEntity>> GetPagedAsync(int page, int pageSize);
+    Task<IEnumerable<TEntity>> GetFilteredAndPagedAsync(Expression<Func<TEntity, bool>> filter, int page, int pageSize);
+    Task<bool> UpdateAsync(TEntity model);
+    Task<bool> UpdateAsync(TEntity model, bool noTracking = false);
+    Task<bool> UpdateEntityAsync(TEntity entity);
 }
