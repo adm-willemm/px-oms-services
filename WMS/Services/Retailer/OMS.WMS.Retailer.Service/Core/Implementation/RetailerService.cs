@@ -41,7 +41,7 @@ public class RetailerService : IRetailerService
            response.Where(e => e.IsActive == getRetailerFilter.Status);
         }  
 
-        await response.Include(e => e.RetailerType).Include(e => e.StoreTypeNavigation).Include(e => e.FinancialClass).Include(e => e.Company).ToArrayAsync();
+       // await response.Include(e => e.RetailerType).Include(e => e.StoreTypeNavigation).Include(e => e.FinancialClass).Include(e => e.Company).ToArrayAsync();
         return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
 
