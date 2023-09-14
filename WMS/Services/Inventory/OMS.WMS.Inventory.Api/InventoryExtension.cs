@@ -18,15 +18,6 @@ namespace OMS.WMS.Inventory.Api
 {
     public static class InventoryExtension  
     {
-        //public static void ConfigureMapping(this IServiceCollection services)
-        //{
-        //    services.Configure<ApiBehaviorOptions>(options => { options.SuppressModelStateInvalidFilter = true; });
-        //    var mapperConfig = new MapperConfiguration(map =>
-        //    {
-        //        map.AddProfile<ProductMappingProfile>();
-        //    });
-        //    services.AddSingleton(mapperConfig.CreateMapper());
-        //}
         public static void AddValidationExceptionHandler(this IServiceCollection services)
         {
             services.AddScoped<IValidationExceptionHandler, ValidationExceptionHandler>();
@@ -99,7 +90,6 @@ namespace OMS.WMS.Inventory.Api
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
-            services.AddSwaggerGen();
 
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
 
@@ -108,26 +98,6 @@ namespace OMS.WMS.Inventory.Api
 
             services.AddCors(options =>
             {
-                //options.AddPolicy(name: Configuration.GetValue<string>("cors-policy"),
-                //                  policy =>
-                //                  {
-                //                      policy.AllowAnyOrigin()
-                //                            .AllowAnyHeader()
-                //                            .AllowAnyMethod();
-                //                      //policy.WithOrigins("https://localhost:4200");
-                //                      //policy.SetIsOriginAllowed(host =>
-                //                      //{
-                //                      //    try
-                //                      //    {
-                //                      //        return true;
-                //                      //    }
-                //                      //    catch (Exception ex)
-                //                      //    {
-                //                      //        throw;
-                //                      //    }
-                //                      //});
-                //                  });
-
                 options.AddPolicy(name: "AllowAllReq",
                                  policy =>
                                  {
@@ -141,9 +111,10 @@ namespace OMS.WMS.Inventory.Api
 
             services.AddAuthorization();
 
+            services.AddControllers().AddNewtonsoftJson();
+
             services.AddRouting(opt => opt.LowercaseUrls = true);
             services.AddHealthChecks();
-            services.AddControllers().AddNewtonsoftJson();
         }
 
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
@@ -151,6 +122,7 @@ namespace OMS.WMS.Inventory.Api
             HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
 
             var myAllowedOrigins = "_myAllowedOrigins";
+
             // Configure the HTTP request pipeline.
             app.UseSwagger();
             app.UseSwaggerUI();

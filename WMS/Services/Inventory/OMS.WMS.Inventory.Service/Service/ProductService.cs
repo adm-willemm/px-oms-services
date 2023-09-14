@@ -26,7 +26,7 @@ public class ProductService : IProductService
 
     public async Task<Product?> GetProductByIdAsync(Guid productId) 
     {
-        var data = await _productRepository.GetAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId); 
+        var data = await _productRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId, false); 
         return data;
     }
 

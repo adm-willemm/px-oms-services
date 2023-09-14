@@ -16,7 +16,6 @@ public interface IRepositoryService<TEntity>
     Task<int> CreateAsync(TEntity model);
     Task<IEnumerable<TEntity>> GetPagedAsync(int page, int pageSize);
     Task<IEnumerable<TEntity>> GetFilteredAndPagedAsync(Expression<Func<TEntity, bool>> filter, int page, int pageSize);
-    Task<bool> UpdateAsync(TEntity model);
-    Task<bool> UpdateAsync(TEntity model, bool noTracking = false);
+    Task<TEntity?> GetSingleAsync(Expression<Func<TEntity, bool>> filter, bool trackChanges = false, CancellationToken token = default);
     Task<bool> UpdateEntityAsync(TEntity entity);
-}
+} 

@@ -23,8 +23,8 @@ public class UpdateProductCommandHandler : IRequestHandler<UpdateProductCommand,
          
         if (existingProduct.IsNotNull())
         {
-            Product product = command.UpdateProductInputModel.Adapt(existingProduct); 
-            operation = await _productService.UpdateProductAsync(product);
+            existingProduct = command.UpdateProductInputModel.Adapt(existingProduct); 
+            operation = await _productService.UpdateProductAsync(existingProduct);
         }
         return OMSResponse.UpdateResponse(operation); 
     } 
