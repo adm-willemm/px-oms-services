@@ -46,18 +46,24 @@ public class CompanyService : ICompanyService
     public async Task<IEnumerable<Company>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter)
     {
         var response = _context.Companies.AsQueryable();
+       
+       if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.Courier)
+            response = response.Where(x => x.Courier != null).Include(e => e.Courier);
 
-        if (filter.IsNotNull())
-        {
-            if (!string.IsNullOrEmpty(filter.CompanyName))
-                response.Where(e => e.RetailerName == filter.CompanyName);
+       if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.Retailer)
+            response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
 
-            if (filter.CompanyType > 1)
-                response.Where(e => e.CompanyTypeId == filter.CompanyType);
+        if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.Supplier)
+            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
 
-            response.Where(e => e.IsActive == filter.Status);
-        }
-        return await response.Include(e => e.RetailerProfile).Include(e => e.Supplier).Include(e => e.Courier).Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
+        if (!string.IsNullOrEmpty(filter?.CompanyName))
+            response = response.Where(e => e.RetailerName == filter.CompanyName);
+
+        if (filter?.CompanyType > 1)
+            response = response.Where(e => e.CompanyTypeId == filter.CompanyType);
+
+        response = response.Where(e => e.IsActive == filter.Status);
+        return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
 
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()
