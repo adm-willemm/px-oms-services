@@ -15,9 +15,9 @@ namespace OMS.WMS.Inventory.Api.Controllers
         }
 
         [HttpPost("DownloadReportAsCsv")]
-        public async Task<IActionResult> DownloadReportAsCsv(ReportRequest request)
+        public async Task<IActionResult> DownloadReportAsCsv(Request.ReportRequest request)
         {
-            var model = request.Adapt<ReportInputModel>();
+            var model = request.Adapt<BuildingBlocks.Domain.Models.Request.ReportRequest>();
             var response = await _reportSvc.GenerateCsvReportAsync(model);
             return File(response.Content, response.ContentType, response.FileName);
         }

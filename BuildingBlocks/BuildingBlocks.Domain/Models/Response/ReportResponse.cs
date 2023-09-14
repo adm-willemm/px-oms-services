@@ -1,8 +1,8 @@
 ﻿using BuildingBlocks.Domain.Enums;
 
-namespace BuildingBlocks.Infrastructure.Report
+namespace BuildingBlocks.Domain.Models.Response
 {
-    public record ReportOutputModel
+    public record ReportResponse
     (
         string? FileName,
         ReportTypeEnum ReportType,
