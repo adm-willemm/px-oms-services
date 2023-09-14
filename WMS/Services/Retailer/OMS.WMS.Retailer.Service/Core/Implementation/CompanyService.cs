@@ -47,16 +47,16 @@ public class CompanyService : ICompanyService
     {
         var response = _context.Companies.AsQueryable();
 
-        if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.All)
+        if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.All)
             response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
 
-        if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.Courier)
+        if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Courier)
             response = response.Where(x => x.Courier != null).Include(e => e.Courier);
 
-       if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.Retailer)
+       if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Retailer)
             response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
 
-        if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.Supplier)
+        if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Supplier)
             response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
 
         if (!string.IsNullOrEmpty(filter?.CompanyName))
