@@ -1,6 +1,6 @@
 ﻿namespace BuildingBlocks.Domain.Enums;
 
-public enum GetCompanyTypeFilterEnum
+public enum CompanyTypeEnum
 {
     None,
     Courier,
