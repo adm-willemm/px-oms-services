@@ -136,6 +136,20 @@ public class OMSResponse
         };
     }
 
+    public static OMSResponse GetDownloadResponse(object data)
+    {
+        bool success = data != null;
+        int statusCode = success ? ApiStatusConstants.OK : ApiStatusConstants.NoContent;
+
+        return new OMSResponse
+        {
+            Status = success,
+            ResponseCode = statusCode,
+            ResponseMessage = success ? "File downloaded successfully" : "Failure downloading file",
+            ResponseData = data,
+        };
+    }
+
     public static OMSResponse CreateResponse(SpResponse spResponse)
     {
         int statusCode = spResponse.Success ? ApiStatusConstants.Created : ApiStatusConstants.UnprocessableEntity;

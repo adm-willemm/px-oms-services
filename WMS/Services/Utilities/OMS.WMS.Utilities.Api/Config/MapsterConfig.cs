@@ -9,7 +9,7 @@
                 .Map(dest => dest.Description, src => src.Description)
                 .Map(dest => dest.DocumentTypeId, src => src.DocumentTypeId)
                 .Map(dest => dest.DocumentCategoryId, src => DocumentCategoryEnum.ZipFile)
-                .Map(dest => dest.MimeType, src => ContentTypeConstants.ZIP)
+                .Map(dest => dest.MimeType, src => ContentTypeConstants.Zip)
                 .Map(dest => dest.HashSignature, src => string.Empty)
                 .Map(dest => dest.EncryptionSalt, src => Guid.NewGuid())
                 .Map(dest => dest.SourcedFrom, src => string.Empty)

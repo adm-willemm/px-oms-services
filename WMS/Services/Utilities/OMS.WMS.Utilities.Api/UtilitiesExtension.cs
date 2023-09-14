@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Infrastructure.MiddlewareManager;
+using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Infrastructure.Validation;
@@ -66,6 +67,7 @@ namespace OMS.WMS.Utilities.Api
 
             services.AddSingleton<ICreateUpdateQuery, BaseQuery>();
             services.AddSingleton<IGetQuery, BaseQuery>();
+            services.AddSingleton<IReportManager, ReportManager>();
 
 
             //services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
