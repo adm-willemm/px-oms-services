@@ -355,7 +355,6 @@ public class RetailerServiceTests
             FinancialClass = "123TYS",
             ActivationDate = activationDate,
             CommisionClass = "test",
-            InventoryId = inventoryId,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3
@@ -399,7 +398,6 @@ public class RetailerServiceTests
             FinancialClass = "123TYS",
             ActivationDate = activationDate,
             CommisionClass = "test",
-            InventoryId = inventoryId,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3

@@ -89,13 +89,12 @@ public class DataConfigurationTests
             CommisionClass = "ClassB",
             ActivationDate = DateTime.Now,
             TerminalTypeId = 1,
-            InventoryId = Guid.NewGuid(),
             RetailerTellerId = Guid.NewGuid()
         };
         var retailerProfileId = Guid.NewGuid();
 
         // Act
-        var result = request.ToRetailerTerminalDto(retailerProfileId);
+        var result = request.ToRetailerTerminalDb(retailerProfileId);
 
         // Assert
         Assert.NotNull(result);
@@ -105,7 +104,6 @@ public class DataConfigurationTests
         Assert.Equal(request.CommisionClass, result.CommisionClass);
         Assert.Equal(request.ActivationDate, result.ActivationDate);
         Assert.Equal(request.TerminalTypeId, result.TerminalTypeId);
-        Assert.Equal(request.InventoryId, result.InventoryId);
         Assert.Equal(retailerProfileId, result.RetailerId);
         Assert.Equal(request.RetailerTellerId, result.RetailerTellerId);
     }
@@ -118,7 +116,7 @@ public class DataConfigurationTests
         var retailerProfileId = Guid.NewGuid();
 
         // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.ToRetailerTerminalDto(retailerProfileId));
+        Assert.Throws<NullReferenceException>(() => request.ToRetailerTerminalDb(retailerProfileId));
     }
 
     [Fact]

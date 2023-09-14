@@ -15,7 +15,7 @@ public class DeleteTellerHandler : IRequestHandler<DeleteTellerCommand, OMSRespo
     {
         var tellerResponse = await _retailerService.GetTellerById(request.TellerId, request.RetailerId);
         if (tellerResponse.IsNull())
-            return OMSResponse.CustomExistsResponse(tellerResponse);
+            return OMSResponse.CustomExistsResponse(data: "Company/Teller Does not Exist");
 
         tellerResponse.IsDeleted = true;
         tellerResponse.IsActive = false;

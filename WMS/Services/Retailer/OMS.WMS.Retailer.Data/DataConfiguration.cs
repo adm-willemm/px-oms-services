@@ -73,7 +73,7 @@ public static class DataConfiguration
         IsSST = request.IsSST
     };
 
-    public static RetailerTerminalDto ToRetailerTerminalDto(this CreateTerminalRequest request, Guid retailerProfileId)
+    public static RetailerTerminal ToRetailerTerminalDb(this CreateTerminalRequest request, Guid retailerProfileId)
     => new()
     {
         TemplateName = request.TemplateName,
@@ -82,7 +82,6 @@ public static class DataConfiguration
         CommisionClass = request.CommisionClass,
         ActivationDate = request.ActivationDate,
         TerminalTypeId = request.TerminalTypeId,
-        InventoryId = request.InventoryId,
         RetailerId = retailerProfileId,
         RetailerTellerId = request.RetailerTellerId
     };
