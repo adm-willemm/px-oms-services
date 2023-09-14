@@ -7,5 +7,5 @@ public class GetCompanyFilter
     public int CompanyType { get; set; }
     public string CompanyName { get; set; }
     public bool Status { get; set; } = true;
-    public GetCompanyTypeFilterEnum GetCompanyTypeFilter { get; set; } = GetCompanyTypeFilterEnum.None;
+    public CompanyTypeEnum GetCompanyTypeFilter { get; set; } = CompanyTypeEnum.None;
 }

@@ -51,7 +51,17 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
     {
         var model = await _context.Set<TEntity>()
                                 .FirstOrDefaultAsync(filter, token);
-        return model;
+        return model; 
+    }    
+    public async Task<TEntity?> GetSingleAsync(Expression<Func<TEntity, bool>> filter, bool trackChanges = false, CancellationToken token = default)
+    {
+        if (!trackChanges)
+        {
+            return await _context.Set<TEntity>()
+                                .Where(filter).AsNoTracking().FirstOrDefaultAsync();
+        }
+        return await _context.Set<TEntity>()
+                                .Where(filter).FirstOrDefaultAsync(cancellationToken: token);
     }
 
     public async Task<TEntity?> InsertAsync(TEntity model, CancellationToken token = default)
@@ -63,6 +73,15 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         await _context.SaveChangesAsync(token);
 
         return model;
+    }
+
+    public async Task<int> CreateAsync(TEntity model) 
+    {
+        if (model.IsNull())
+            throw new ArgumentNullException(nameof(model));
+
+        await _context.Set<TEntity>().AddAsync(model);
+        return await _context.SaveChangesAsync();
     }
 
     public async Task<bool> InsertBulkAsync(List<TEntity> model, CancellationToken token = default)
@@ -85,6 +104,29 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         return await _context.SaveChangesAsync(token) > 0;
     }
 
+    public async Task<bool> UpdateEntityAsync(TEntity entity)
+    {
+        await Task.Run(() => _context.Set<TEntity>().Update(entity));
+        return await _context.SaveChangesAsync() > 0;
+    }
+
+    //public async Task<bool> UpdateAsync<TKey>(TEntity model, TKey Id)
+    //{
+    //    if (model == null)
+    //        throw new ArgumentNullException(nameof(model));
+
+
+    //    if (existingEntity != null)
+    //    {
+    //        //_context.Entry(existingEntity).CurrentValues.SetValues(model);
+    //        _context.Set<TEntity>().Update(model);
+    //        return await _context.SaveChangesAsync() > 0;
+    //    }
+
+    //    return false;
+    //}
+
+
     public async Task<bool> DeleteAsync(Expression<Func<TEntity, bool>>? filter, CancellationToken token = default)
     {
         if (filter == null)
@@ -98,6 +140,16 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         }
 
         throw new InvalidDataException("No data to delete!");
+    }
+
+    public async Task<IEnumerable<TEntity>> GetPagedAsync(int page, int pageSize)
+    {
+        return await _context.Set<TEntity>().Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+    }
+
+    public async Task<IEnumerable<TEntity>> GetFilteredAndPagedAsync(Expression<Func<TEntity, bool>> filter, int page, int pageSize)
+    {
+        return await _context.Set<TEntity>().Where(filter).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
     }
 
     //#region child entity searches

@@ -1,35 +1,65 @@
-namespace OMS.WMS.Inventory.Api
+using HealthChecks.UI.Client;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using OMS.WMS.Inventory.Api;
+using Serilog;
+
+
+Log.Logger = new LoggerConfiguration()
+.WriteTo.Console()
+.CreateBootstrapLogger();
+
+Log.Information("Starting up");
+
+try
 {
-    public class Program
+    var builder = WebApplication.CreateBuilder(new WebApplicationOptions
     {
-        public static void Main(string[] args)
-        {
-            var builder = WebApplication.CreateBuilder(args);
+        ApplicationName = typeof(Program).Assembly.FullName,
+        ContentRootPath = Directory.GetCurrentDirectory(),
+    });
 
-            // Add services to the container.
+    // Add services to the container.
 
-            builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-            builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
-
-            var app = builder.Build();
-
-            // Configure the HTTP request pipeline.
-            if (app.Environment.IsDevelopment())
-            {
-                app.UseSwagger();
-                app.UseSwaggerUI();
-            }
-
-            app.UseHttpsRedirection();
-
-            app.UseAuthorization();
+    builder.Services.ConfigureSwagger();
+    builder.Services.ConfigureServices(builder.Configuration);
 
 
-            app.MapControllers();
+    var app = builder.Build();
 
-            app.Run();
-        }
+    // Configure the HTTP request pipeline.
+    if (app.Environment.IsDevelopment())
+    {
+        app.UseDeveloperExceptionPage();
     }
+    app.ConfigureAppBuilder(builder.Environment);
+
+    app.UseEndpoints(endpoints =>
+    {
+        endpoints.MapHealthChecks("/health", new HealthCheckOptions
+        {
+            AllowCachingResponses = false,
+            Predicate = _ => true,
+            ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
+        });
+        endpoints.MapControllers();
+    });
+
+    app.Run();
+}
+
+
+catch (Exception ex)
+{
+    string type = ex.GetType().Name;
+    if (type.Equals("StopTheHostException", StringComparison.Ordinal))
+    {
+        throw;
+    }
+
+    Log.Fatal(ex, "Unhandled exception");
+}
+finally
+{
+    Log.Information("Shut down complete");
+    Log.CloseAndFlush();
 }

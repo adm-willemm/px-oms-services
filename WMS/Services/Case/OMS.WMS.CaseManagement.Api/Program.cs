@@ -1,10 +1,7 @@
-using BuildingBlocks.Infrastructure.MiddlewareManager;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
-using Microsoft.AspNetCore.Localization;
 using OMS.WMS.CaseManagement.Api;
 using Serilog;
-using System.Globalization;
 
 Log.Logger = new LoggerConfiguration()
 .WriteTo.Console()

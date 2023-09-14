@@ -1,0 +1,36 @@
+﻿namespace OMS.WMS.Inventory.Service.Service;
+
+public class AddonsService : IAddonsService
+{
+    private readonly IRepositoryService<ProductCategory> _productCatRepository;
+    private readonly IRepositoryService<ProductClass> _productClassRepository;
+    private readonly IRepositoryService<ProductType> _productTypeRepository;
+    public AddonsService(
+        IRepositoryService<ProductCategory> productCatRepository,
+        IRepositoryService<ProductClass> productClassRepository,
+        IRepositoryService<ProductType> productTypeRepository
+        )
+    {
+        _productCatRepository = productCatRepository;
+        _productClassRepository = productClassRepository;
+        _productTypeRepository = productTypeRepository;
+    }
+
+    public async Task<IEnumerable<ProductCategory>> GetAllProductCategoriesAsync()
+    {
+        var data = await _productCatRepository.GetAllAsync(x => x.IsActive); 
+        return data;
+    }
+
+    public async Task<IEnumerable<ProductClass>> GetAllProductClassesAsync()  
+    {
+        var data = await _productClassRepository.GetAllAsync(x => x.IsActive);
+        return data;
+    }
+
+    public async Task<IEnumerable<ProductType>> GetAllProductTypesAsync() 
+    {
+        var data = await _productTypeRepository.GetAllAsync(x => x.IsActive);
+        return data;
+    }
+}

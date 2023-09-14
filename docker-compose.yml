@@ -30,7 +30,13 @@ services:
      image: ${DOCKER_REGISTRY-}omswmswarehouseapi
      build:
        context: .
-       dockerfile:  WMS/Services/WareHouse/OMS.WMS.Warehouse.Api/Dockerfile
+       dockerfile:  WMS/Services/WareHouse/OMS.WMS.Warehouse.Api/Dockerfile  
+  
+  oms.wms.inventory.api:
+     image: ${DOCKER_REGISTRY-}omswmsinventoryapi
+     build:
+       context: .
+       dockerfile:  WMS/Services/Inventory/OMS.WMS.Inventory.Api/Dockerfile
 
 volumes:
   #sqlserver_data:
