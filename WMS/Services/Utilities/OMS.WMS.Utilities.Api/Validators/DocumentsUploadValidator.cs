@@ -1,11 +1,6 @@
-﻿using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using FluentValidation;
-using OMS.WMS.Utilities.Api.DTO.Request.Document;
-
-namespace OMS.WMS.Utilities.Api.Infrastructure.Validators
+﻿namespace OMS.WMS.Utilities.Api.Validators
 {
-    public class DocumentsUploadValidator : AbstractValidator<DocumentsUploadDto>
+    public class DocumentsUploadValidator : AbstractValidator<DocumentsUploadRequest>
     {
         private List<string> _validFiles = ContentTypeConstants._contentTypeToExtensionMap.Values.ToList();
         public DocumentsUploadValidator()

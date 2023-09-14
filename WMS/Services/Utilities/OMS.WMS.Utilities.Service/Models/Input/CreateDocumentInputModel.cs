@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain;
 using BuildingBlocks.Domain.Enums;
 
-namespace OMS.WMS.Utilities.Api.Infrastructure.Models.Requests
+namespace OMS.WMS.Utilities.Service.Models.Input
 {
     public record CreateDocumentInputModel : BaseInputModel
     {

@@ -1,4 +1,4 @@
-﻿namespace OMS.WMS.Utilities.Api.Infrastructure.Queries;
+﻿namespace OMS.WMS.Utilities.Service.Infrastructure.Queries;
 
 
 public static class UtilitiesQueries

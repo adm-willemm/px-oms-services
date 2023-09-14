@@ -1,7 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using OMS.WMS.Utilities.Api.Infrastructure.Models.Requests;
-
-namespace OMS.WMS.Utilities.Api.Infrastructure.Commands;
+﻿namespace OMS.WMS.Utilities.Service.Infrastructure.Commands;
 
 public class CreateDocumentCommand : IRequest<SpResponse>
 {

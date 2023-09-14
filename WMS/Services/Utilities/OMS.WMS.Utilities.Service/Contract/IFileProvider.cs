@@ -1,4 +1,4 @@
-﻿namespace OMS.WMS.Utilities.Api.Contract
+﻿namespace OMS.WMS.Utilities.Service.Contract
 {
     public interface IFileProvider
     {
