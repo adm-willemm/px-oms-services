@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Utilities.Api.Contract;
 using OMS.WMS.Utilities.Api.Controllers.Document;
+using OMS.WMS.Utilities.Service.Contract;
 using System.IO.Abstractions;
 
 namespace OMS.WMS.Utilities.Test.Document;

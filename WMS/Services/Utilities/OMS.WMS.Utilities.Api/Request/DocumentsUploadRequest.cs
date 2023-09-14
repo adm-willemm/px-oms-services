@@ -1,8 +1,8 @@
 ﻿using BuildingBlocks.Domain.Enums;
 
-namespace OMS.WMS.Utilities.Api.DTO.Request.Document
+namespace OMS.WMS.Utilities.Api.Request
 {
-    public class DocumentsUploadDto
+    public class DocumentsUploadRequest
     {
         public string? Comment { get; set; }
         public string? Description { get; set; }

@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
-using OMS.WMS.Utilities.Api.Infrastructure.Models.Requests;
+using OMS.WMS.Utilities.Service.Models.Input;
 
-namespace OMS.WMS.Utilities.Api.Contract
+namespace OMS.WMS.Utilities.Service.Contract
 {
     public interface IDocumentManagementService
     {

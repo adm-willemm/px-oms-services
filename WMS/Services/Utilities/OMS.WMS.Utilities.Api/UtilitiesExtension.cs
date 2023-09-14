@@ -1,15 +1,11 @@
-﻿using BuildingBlocks.Infrastructure.AttributesManager;
-using BuildingBlocks.Infrastructure.MiddlewareManager;
+﻿using BuildingBlocks.Infrastructure.MiddlewareManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Infrastructure.Validation;
 using Microsoft.OpenApi.Models;
-using OMS.WMS.Utilities.Api.Contract;
-using OMS.WMS.Utilities.Api.DTO.Request.Document;
-using OMS.WMS.Utilities.Api.Infrastructure.Config;
-using OMS.WMS.Utilities.Api.Infrastructure.Validators;
-using OMS.WMS.Utilities.Api.Service;
-using System.Reflection;
+using OMS.WMS.Utilities.Api.Validators;
+using OMS.WMS.Utilities.Service.Config;
+using OMS.WMS.Utilities.Service.Service;
 
 namespace OMS.WMS.Utilities.Api
 {
@@ -76,7 +72,7 @@ namespace OMS.WMS.Utilities.Api
 
             services.AddScoped<ValidationFilter>();
 
-            services.AddValidationService<DocumentsUploadDto, DocumentsUploadValidator>();
+            services.AddValidationService<DocumentsUploadRequest, DocumentsUploadValidator>();
             services.AddScoped<IFileProvider, PhysicalFileProvider>();
 
             services.AddValidationServiceFactory();

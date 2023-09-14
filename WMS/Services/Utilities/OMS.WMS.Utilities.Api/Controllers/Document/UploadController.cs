@@ -1,15 +1,4 @@
-﻿using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.AttributesManager;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.Helpers;
-using Mapster;
-using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Utilities.Api.Contract;
-using OMS.WMS.Utilities.Api.DTO.Request.Document;
-using OMS.WMS.Utilities.Api.Infrastructure.Models.Requests;
-
-namespace OMS.WMS.Utilities.Api.Controllers.Document
+﻿namespace OMS.WMS.Utilities.Api.Controllers.Document
 {
     [Route("api/document/[controller]")]
     [ApiController]
@@ -51,7 +40,7 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
 
         [HttpPost("UploadFilesAsZip")]
         [ServiceFilter(typeof(ValidationFilter))]
-        public async Task<IActionResult> UploadFiles([FromForm] DocumentsUploadDto documents)
+        public async Task<IActionResult> UploadFiles([FromForm] DocumentsUploadRequest documents)
         {
             var savedFileUrls = await FileHelper.SaveFiles(Guid.NewGuid(), documents.Files!, _tempFolderPath);
 

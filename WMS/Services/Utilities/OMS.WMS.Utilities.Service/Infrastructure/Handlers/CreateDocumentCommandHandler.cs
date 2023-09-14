@@ -1,9 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-using OMS.WMS.Utilities.Api.Infrastructure.Commands;
-using OMS.WMS.Utilities.Api.Infrastructure.Queries;
-
-namespace OMS.WMS.Utilities.Api.Infrastructure.Handlers;
+﻿namespace OMS.WMS.Utilities.Service.Infrastructure.Handlers;
 
 public class CreateDocumentCommandHandler : IRequestHandler<CreateDocumentCommand, SpResponse>
 {

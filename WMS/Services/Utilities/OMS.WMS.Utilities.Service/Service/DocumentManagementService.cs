@@ -1,9 +1,6 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-using OMS.WMS.Utilities.Api.Contract;
-using OMS.WMS.Utilities.Api.Infrastructure.Commands;
-using OMS.WMS.Utilities.Api.Infrastructure.Models.Requests;
+﻿
 
-namespace OMS.WMS.Utilities.Api.Service
+namespace OMS.WMS.Utilities.Service.Service
 {
     public class DocumentManagementService : IDocumentManagementService
     {

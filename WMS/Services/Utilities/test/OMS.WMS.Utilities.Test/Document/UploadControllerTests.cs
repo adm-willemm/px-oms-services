@@ -2,9 +2,10 @@
 using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Utilities.Api.Contract;
 using OMS.WMS.Utilities.Api.Controllers.Document;
 using OMS.WMS.Utilities.Api.Infrastructure.Models.Requests;
+using OMS.WMS.Utilities.Service.Contract;
+using OMS.WMS.Utilities.Service.Models.Input;
 
 namespace OMS.WMS.Utilities.Test.Document;
 

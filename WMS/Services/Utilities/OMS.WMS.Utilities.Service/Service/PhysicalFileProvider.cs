@@ -1,6 +1,6 @@
-﻿using OMS.WMS.Utilities.Api.Contract;
+﻿using OMS.WMS.Utilities.Service.Contract;
 
-namespace OMS.WMS.Utilities.Api.Service
+namespace OMS.WMS.Utilities.Service.Service
 {
     public class PhysicalFileProvider : IFileProvider
     {
