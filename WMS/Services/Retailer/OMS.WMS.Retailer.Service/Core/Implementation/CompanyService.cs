@@ -46,8 +46,11 @@ public class CompanyService : ICompanyService
     public async Task<IEnumerable<Company>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter)
     {
         var response = _context.Companies.AsQueryable();
-       
-       if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.Courier)
+
+        if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.All)
+            response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
+
+        if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.Courier)
             response = response.Where(x => x.Courier != null).Include(e => e.Courier);
 
        if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilter.Retailer)
