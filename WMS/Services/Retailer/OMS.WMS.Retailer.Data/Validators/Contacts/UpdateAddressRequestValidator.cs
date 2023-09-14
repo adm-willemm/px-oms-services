@@ -6,8 +6,7 @@ namespace OMS.WMS.Retailer.Data.Validators.Contacts;
 public class UpdateAddressRequestValidator : AbstractValidator<UpdateAddressRequest>
 {
     public UpdateAddressRequestValidator()
-    {
-        RuleFor(x => x.AddressTypeId).GreaterThan(0);
+    {           
         RuleFor(x => x.PostalCode).NotEmpty();
         RuleFor(x => x.City).NotEmpty();
         RuleFor(x => x.Line1).NotEmpty();

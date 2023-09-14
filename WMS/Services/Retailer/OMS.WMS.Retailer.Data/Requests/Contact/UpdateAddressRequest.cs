@@ -1,8 +1,7 @@
 ﻿namespace OMS.WMS.Retailer.Data.Requests.Contact;
 
 public class UpdateAddressRequest
-{
-    public int AddressTypeId { get; set; }
+{       
     public Guid RegionId { get; set; }
 
     public string Line1 { get; set; }
