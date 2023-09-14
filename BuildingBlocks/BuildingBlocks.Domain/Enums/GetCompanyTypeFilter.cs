@@ -5,5 +5,6 @@ public enum GetCompanyTypeFilter
     None,
     Courier,
     Retailer,
-    Supplier
+    Supplier,
+    All
 }
