@@ -74,6 +74,7 @@ public static class DataConfiguration
     };
 
     public static RetailerTerminalDto ToRetailerTerminalDto(this CreateTerminalRequest request, Guid companyId)
+
     => new()
     {
         TemplateName = request.TemplateName,

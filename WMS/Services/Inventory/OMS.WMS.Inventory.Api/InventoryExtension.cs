@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.AttributesManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using BuildingBlocks.Infrastructure.MiddlewareManager;
+using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.Validation;
 using Microsoft.AspNetCore.Localization;
@@ -82,6 +83,8 @@ namespace OMS.WMS.Inventory.Api
             services.AddValidationService<CreateProductRequest, CreateProductValidator>();
             services.AddValidationService<UpdateProductRequest, UpdateProductValidator>();
             services.AddValidationService<DeleteProductRequest, DeleteProductValidator>();
+
+            services.AddSingleton<IReportManager, ReportManager>();
 
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();

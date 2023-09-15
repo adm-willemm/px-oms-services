@@ -19,7 +19,6 @@ public partial class RetailerControllerTests
             FinancialClass = "123TYS",
             ActivationDate = activationDate,
             CommisionClass = "test",
-            InventoryId = inventoryId,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3
@@ -67,7 +66,6 @@ public partial class RetailerControllerTests
             FinancialClass = "123TYS",
             ActivationDate = activationDate,
             CommisionClass = "test",
-            InventoryId = inventoryId,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3
@@ -114,7 +112,6 @@ public partial class RetailerControllerTests
             FinancialClass = "123TYS",
             ActivationDate = activationDate,
             CommisionClass = "test",
-            InventoryId = inventoryId,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3

@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.AttributesManager;
 using BuildingBlocks.Infrastructure.ExtensionsManager;

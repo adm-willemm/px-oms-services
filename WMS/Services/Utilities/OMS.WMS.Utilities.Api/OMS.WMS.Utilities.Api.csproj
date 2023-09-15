@@ -60,9 +60,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="DTO\Response\Document\" />
-    <Folder Include="DTO\Response\" />
-    <Folder Include="Infrastructure\Models\Responses\" />
+    <Folder Include="Response\" />
     <Folder Include="wwwroot\oms-wms-web\scripts\" />
   </ItemGroup>
 
@@ -110,8 +108,8 @@
     <None Include="wwwroot\oms-wms-web\styles\Material_Icons.css" />
   </ItemGroup>
 
-	<ItemGroup>
-		<ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
-	</ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OMS.WMS.Utilities.Service\OMS.WMS.Utilities.Service.csproj" />
+  </ItemGroup>
 
 </Project>

@@ -1,12 +1,4 @@
-﻿using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Domain.Enums;
-using BuildingBlocks.Domain.Models.Response;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.Helpers;
-using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Utilities.Api.Contract;
-
-namespace OMS.WMS.Utilities.Api.Controllers.Document
+﻿namespace OMS.WMS.Utilities.Api.Controllers.Document
 {
     [Route("api/document/[controller]")]
     [ApiController]

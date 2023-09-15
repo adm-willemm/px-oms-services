@@ -1,8 +1,9 @@
 ﻿namespace BuildingBlocks.Domain.Constants
 {
-    public static class ContentTypeConstants
+    public class ContentTypeConstants
     {
-        public const string ZIP = "application/zip";
+        public const string Zip = "application/zip";
+        public const string Csv = "text/csv"; 
 
         public static readonly Dictionary<string, string> _contentTypeToExtensionMap = new()
         {
@@ -10,7 +11,8 @@
             { "image/jpeg", ".jpeg" },
             { "image/jpg", ".jpg" },
             { "application/pdf", ".pdf" },
-            { ZIP, ".zip" },
+            { Zip, ".zip" },
+            { Csv, ".csv" }, 
             { "image/png", ".png" },
             { "image/gif", ".gif" },
             { "image/svg+xml", ".svg" },

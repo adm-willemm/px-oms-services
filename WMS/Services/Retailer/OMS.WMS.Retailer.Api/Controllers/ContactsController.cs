@@ -29,10 +29,26 @@ public class ContactsController : ControllerBase
     }
 
     [Produces("application/json")]
+    [HttpPatch, Route("UpdateAddress/{addressId}")]
+    public async Task<IActionResult> UpdateAddress(UpdateAddressRequest updateAddressRequest, Guid addressId)
+    {
+        var response = await _mediator.Send(new UpdateAddressCommand(updateAddressRequest, addressId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
     [HttpPost, Route("CreatePerson/{companyId}")]
     public async Task<IActionResult> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId)
     {
         var response = await _mediator.Send(new CreatePersonCommand(createPersonRequest, companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdatePerson/{personId}")]
+    public async Task<IActionResult> UpdatePerson(UpdatePersonRequest updatePersonRequest, Guid personId)
+    {
+        var response = await _mediator.Send(new UpdatePersonCommand(updatePersonRequest, personId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 

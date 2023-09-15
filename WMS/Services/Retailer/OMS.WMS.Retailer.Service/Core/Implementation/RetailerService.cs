@@ -41,7 +41,7 @@ public class RetailerService : IRetailerService
            response.Where(e => e.IsActive == getRetailerFilter.Status);
         }  
 
-        await response.Include(e => e.RetailerType).Include(e => e.StoreTypeNavigation).Include(e => e.FinancialClass).Include(e => e.Company).ToArrayAsync();
+       // await response.Include(e => e.RetailerType).Include(e => e.StoreTypeNavigation).Include(e => e.FinancialClass).Include(e => e.Company).ToArrayAsync();
         return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
 
@@ -76,8 +76,29 @@ public class RetailerService : IRetailerService
     public async Task<bool> UpdateTeller(RetailerTeller teller)
         => await _repositoryTeller.UpdateAsync(teller);
 
-    public async Task<RetailerTerminal> CreateTerminal(CreateTerminalRequest createTerminalRequest, Guid retailerId)
-    => await _repositoryTerminal.InsertAsync(createTerminalRequest.ToRetailerTerminalDto(retailerId).Adapt<RetailerTerminal>());
+    public async Task<bool> UpdateTerminal(RetailerTerminal terminal)
+    => await _repositoryTerminal.UpdateAsync(terminal);
+
+    public async Task<RetailerTerminal> CreateTerminal(RetailerTerminal retailerTerminal)
+    => await _repositoryTerminal.InsertAsync(retailerTerminal);
+
+    public async Task<RetailerTerminal> GetTerminalByRetailerTellerId(Guid tellerId)
+    {
+        RetailerTerminal retailerTerminal = null;
+        var terminal = await _repositoryTerminal.GetAsync(x => x.RetailerTellerId == tellerId);
+        if (terminal.IsNull())
+            return retailerTerminal;
+        return terminal;
+    }
+
+    public async Task<RetailerTerminal> GetTerminalByRetailerId(Guid tellerId, Guid retailerId)
+    {
+        RetailerTerminal retailerTerminal = null;
+        var terminal = await _repositoryTerminal.GetAsync(x => x.RetailerTellerId == tellerId && x.RetailerId == retailerId);
+        if (terminal.IsNull())
+            return retailerTerminal;
+        return terminal;
+    }
 
     public async Task<bool> UpdateRetailerProfile(RetailerProfile retailerProfile)
     => await _repository.UpdateAsync(retailerProfile);

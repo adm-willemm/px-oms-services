@@ -17,7 +17,16 @@ public class DisableCompanyHandler : IRequestHandler<DisableCompanyCommand, OMSR
         if (result.IsNull())
             return OMSResponse.CustomExistsResponse(result);
 
-        result.IsActive = request.DisableCompanyRequest.IsActive;
+        if(request.DisableCompanyRequest.IsActive)
+        {
+            result.IsActive = true;
+            result.IsDeleted = false;
+        }
+        else
+        {
+            result.IsActive = false;
+        }
+
         if (!await _companyService.UpdateCompany(result))
             return OMSResponse.CustomResponse(false);
         return OMSResponse.SuccessResponse(true);
