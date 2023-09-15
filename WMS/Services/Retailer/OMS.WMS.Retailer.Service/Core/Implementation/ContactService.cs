@@ -47,6 +47,15 @@ public class ContactService : IContactService
         return result;
     }
 
+    public async Task<ContactType> GetContactTypeById(int id)
+    {
+        ContactType contactTypeResponse = null;
+        var result = await _contactTypeRepository.GetAsync(x => x.Id == id);
+        if (result.IsNull())
+            return contactTypeResponse;
+        return result;
+    }
+
     public async Task<Address> GetAddressById(Guid addressId)
     {
         Address addressResponse = new();

@@ -35,7 +35,7 @@ public class CompanyService : ICompanyService
     => await _repository.InsertAsync(createCompanyBranchRequest.ToCompanyDto(companyId).Adapt<Company>());
 
     public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId)
-    => await _companyContactRepository.InsertAsync(companyContactPersonRequest.ToCompanyContactPersonDto(companyId).Adapt<CompanyContactPerson>());
+    => await _companyContactRepository.InsertAsync(companyContactPersonRequest.ToCompanyContactPersonDto(companyId));
 
     public async Task<bool> UpdateCompany(Company company)
     => await _repository.UpdateAsync(company);

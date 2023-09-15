@@ -19,4 +19,5 @@ public interface IContactService
     Task<IEnumerable<Region>> GetRegions();
     Task<IEnumerable<AddressType>> GetAddressTypes();
     Task<IEnumerable<ContactType>> GetContactTypes();
+    Task<ContactType> GetContactTypeById(int id);
 }
