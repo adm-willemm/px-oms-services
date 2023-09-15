@@ -106,7 +106,8 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
 
     public async Task<bool> UpdateEntityAsync(TEntity entity)
     {
-        await Task.Run(() => _context.Set<TEntity>().Update(entity));
+        //var result = await Task.Run(() => _context.Set<TEntity>().Update(entity).Entity);
+        var result = _context.Set<TEntity>().Update(entity);
         return await _context.SaveChangesAsync() > 0;
     }
 

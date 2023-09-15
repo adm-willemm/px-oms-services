@@ -52,7 +52,7 @@ public partial class Product
 
     public virtual ProductType ProductType { get; set; } = null!;
 
-    public virtual Supplier Supplier { get; set; } = null!;
+    public virtual Supplier Supplier { get; set; } = new()!;
 
     public virtual ICollection<Barcode> Barcodes { get; } = new List<Barcode>();
 

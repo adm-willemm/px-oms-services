@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using Microsoft.AspNetCore.Mvc.Filters;
@@ -18,7 +19,7 @@ namespace OMS.WMS.Inventory.Api.Filters
         {
             string productId = FilterHelper.GetContextArgumentToValidate(context, "ProductId").ToString(); 
 
-            var product = await _productSvc.GetProductByIdAsync(Guid.Parse(productId));
+            Product? product = await _productSvc.GetProductByIdAsync(Guid.Parse(productId));
 
             if (product.IsNull())
             {
