@@ -20,5 +20,5 @@ public partial class Designation
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Person> People { get; } = new List<Person>();
+    public virtual ICollection<Person> People { get; set; } = new List<Person>();
 }

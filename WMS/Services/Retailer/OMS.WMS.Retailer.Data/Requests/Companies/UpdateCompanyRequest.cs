@@ -5,7 +5,7 @@ public class UpdateCompanyRequest
     public int CompanyTypeId { get; set; }
     public string CKRegNo { get; set; } = null!;
     public string Code { get; set; } = null!;
-    public string RetailerName { get; set; } = null!;
+    public string CompanyName { get; set; } = null!;
     public string TradingAs { get; set; } = null!;
     public Guid RegionId { get; set; }
     public string BusinessCategory { get; set; } = null!;

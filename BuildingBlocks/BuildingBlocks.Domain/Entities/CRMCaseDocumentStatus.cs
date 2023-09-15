@@ -20,5 +20,5 @@ public partial class CRMCaseDocumentStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; } = new List<CRMCaseDocument>();
+    public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; set; } = new List<CRMCaseDocument>();
 }

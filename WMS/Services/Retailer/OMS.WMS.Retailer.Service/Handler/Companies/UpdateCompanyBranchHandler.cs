@@ -32,7 +32,7 @@ public class UpdateCompanyBranchHandler : IRequestHandler<UpdateCompanyBranchCom
         company.CompanyTypeId = updateCompanyBranchRequest.CompanyTypeId;
         company.CKRegNo = updateCompanyBranchRequest.CKRegNo;
         company.Code = updateCompanyBranchRequest.Code;
-        company.RetailerName = updateCompanyBranchRequest.RetailerName;
+        company.CompanyName = updateCompanyBranchRequest.CompanyName;
         company.TradingAs = updateCompanyBranchRequest.TradingAs;
         company.RegionId = updateCompanyBranchRequest.RegionId;
         company.BusinessCategory = updateCompanyBranchRequest.BusinessCategory;

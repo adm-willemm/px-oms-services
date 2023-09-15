@@ -10,7 +10,7 @@ public class CreateCompanyRequest
     [Required]
     public string Code { get; set; } = null!;
     [Required]
-    public string RetailerName { get; set; } = null!;
+    public string CompanyName { get; set; } = null!;
     [Required]
     public string TradingAs { get; set; } = null!;
     [Required]

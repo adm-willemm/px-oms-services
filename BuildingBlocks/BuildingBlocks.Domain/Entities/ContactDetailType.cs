@@ -20,5 +20,5 @@ public partial class ContactDetailType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
+    public virtual ICollection<ContactDetail> ContactDetails { get; set; } = new List<ContactDetail>();
 }

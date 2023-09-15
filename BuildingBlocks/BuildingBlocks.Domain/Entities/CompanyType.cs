@@ -20,5 +20,5 @@ public partial class CompanyType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Company> Companies { get; } = new List<Company>();
+    public virtual ICollection<Company> Companies { get; set; } = new List<Company>();
 }

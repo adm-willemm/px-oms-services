@@ -20,5 +20,5 @@ public partial class VehicleType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<MobileWarehouse> MobileWarehouses { get; } = new List<MobileWarehouse>();
+    public virtual ICollection<MobileWarehouse> MobileWarehouses { get; set; } = new List<MobileWarehouse>();
 }

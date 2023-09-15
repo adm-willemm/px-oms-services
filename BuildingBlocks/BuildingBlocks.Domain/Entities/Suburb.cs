@@ -26,5 +26,5 @@ public partial class Suburb
 
     public virtual Province Province { get; set; } = null!;
 
-    public virtual ICollection<Region> Regions { get; } = new List<Region>();
+    public virtual ICollection<Region> Regions { get; set; } = new List<Region>();
 }

@@ -236,7 +236,7 @@ public partial class RetailerControllerTests
     public async Task CreateTeller_Successful()
     {
         // Arrange
-        var retailerId = Guid.NewGuid();
+        var companyId = Guid.NewGuid();
         var createTellerRequest = new CreateTellerRequest
         {
             DefaultLangCode = "en",
@@ -256,14 +256,14 @@ public partial class RetailerControllerTests
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
             TemplateName = "Ind",
-            RetailerId = retailerId
+            CompanyId = companyId
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateTellerCommand>(), default))
             .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.CreateTeller(createTellerRequest, retailerId) as ObjectResult;
+        var result = await _retailerController.CreateTeller(createTellerRequest, companyId) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -277,7 +277,7 @@ public partial class RetailerControllerTests
     public async Task CreateTeller_AlreadyExists_ReturnsConflict()
     {
         // Arrange
-        var retailerId = Guid.NewGuid();
+        var companyId = Guid.NewGuid();
         var createTellerRequest = new CreateTellerRequest
         {
             DefaultLangCode = "en",
@@ -297,14 +297,14 @@ public partial class RetailerControllerTests
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
             TemplateName = "Ind",
-            RetailerId = retailerId
+            CompanyId = companyId
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateTellerCommand>(), default))
             .ReturnsAsync(OMSResponse.CustomObjectExistsResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.CreateTeller(createTellerRequest, retailerId) as ObjectResult;
+        var result = await _retailerController.CreateTeller(createTellerRequest, companyId) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);

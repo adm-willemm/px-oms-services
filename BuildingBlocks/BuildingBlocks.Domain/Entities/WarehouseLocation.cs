@@ -26,9 +26,9 @@ public partial class WarehouseLocation
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
+    public virtual ICollection<Inventory> Inventories { get; set; } = new List<Inventory>();
 
-    public virtual ICollection<InventoryWarehouseLocation> InventoryWarehouseLocations { get; } = new List<InventoryWarehouseLocation>();
+    public virtual ICollection<InventoryWarehouseLocation> InventoryWarehouseLocations { get; set; } = new List<InventoryWarehouseLocation>();
 
     public virtual Warehouse Warehouse { get; set; } = null!;
 
