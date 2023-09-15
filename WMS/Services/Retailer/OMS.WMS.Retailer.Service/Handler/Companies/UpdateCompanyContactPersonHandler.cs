@@ -38,8 +38,8 @@ public class UpdateCompanyContactPersonHandler : IRequestHandler<UpdateCompanyCo
 
     private static CompanyContactPerson UpdateCompanyContact(CompanyContactPerson company, UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest)
     {
-        company.PersonId = updateCompanyContactPersonRequest.PersonId;
         company.ContactTypeId = updateCompanyContactPersonRequest.ContactTypeId;
+        company.IsPrimary = updateCompanyContactPersonRequest.IsPrimary;
         return company;
     }
 }
