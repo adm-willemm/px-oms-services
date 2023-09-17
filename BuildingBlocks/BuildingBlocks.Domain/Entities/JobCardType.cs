@@ -20,7 +20,7 @@ public partial class JobCardType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
+    public virtual ICollection<JobCard> JobCards { get; set; } = new List<JobCard>();
 
-    public virtual ICollection<Questionnaire> Questionnaires { get; } = new List<Questionnaire>();
+    public virtual ICollection<Questionnaire> Questionnaires { get; set; } = new List<Questionnaire>();
 }

@@ -24,5 +24,5 @@ public partial class WorkflowStatus
 
     public virtual WorkflowType WorkflowType { get; set; } = null!;
 
-    public virtual ICollection<Workflow> Workflows { get; } = new List<Workflow>();
+    public virtual ICollection<Workflow> Workflows { get; set; } = new List<Workflow>();
 }

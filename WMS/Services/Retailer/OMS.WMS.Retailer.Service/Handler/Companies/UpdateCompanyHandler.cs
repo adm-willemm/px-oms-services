@@ -32,7 +32,7 @@ public class UpdateCompanyHandler : IRequestHandler<UpdateCompanyCommand, OMSRes
         company.CompanyTypeId = updateCompanyRequest.CompanyTypeId;
         company.CKRegNo = updateCompanyRequest.CKRegNo;
         company.Code = updateCompanyRequest.Code;
-        company.RetailerName = updateCompanyRequest.RetailerName;
+        company.CompanyName = updateCompanyRequest.CompanyName;
         company.TradingAs = updateCompanyRequest.TradingAs;
         company.RegionId = updateCompanyRequest.RegionId;
         company.BusinessCategory = updateCompanyRequest.BusinessCategory;

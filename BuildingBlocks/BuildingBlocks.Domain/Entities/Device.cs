@@ -40,5 +40,5 @@ public partial class Device
 
     public virtual DeviceType DeviceType { get; set; } = null!;
 
-    public virtual ICollection<DeviceUser> DeviceUsers { get; } = new List<DeviceUser>();
+    public virtual ICollection<DeviceUser> DeviceUsers { get; set; } = new List<DeviceUser>();
 }

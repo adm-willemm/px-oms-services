@@ -18,7 +18,7 @@ public partial class StockAdjustmentHeader
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<StockAdjustmentItem> StockAdjustmentItems { get; } = new List<StockAdjustmentItem>();
+    public virtual ICollection<StockAdjustmentItem> StockAdjustmentItems { get; set; } = new List<StockAdjustmentItem>();
 
     public virtual StockAdjustmentReason StockAdjustmentReason { get; set; } = null!;
 }

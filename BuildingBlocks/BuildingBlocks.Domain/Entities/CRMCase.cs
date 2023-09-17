@@ -4,25 +4,29 @@ public partial class CRMCase
 {
     public Guid Id { get; set; }
 
-    public int CRMCaseTypeId { get; set; }
-
     public int CRMCaseStatusId { get; set; }
+
+    public int CRMCaseTypeId { get; set; }
 
     public int CRMCasePriorityId { get; set; }
 
-    public int CRMCaseAreaId { get; set; }
+    public int CRMCaseServiceTypeId { get; set; }
 
-    public int CRMCaseSourceId { get; set; }
+    public int CRMCaseRequestTypeId { get; set; }
+
+    public int CRMCaseCategoryId { get; set; }
 
     public int CRMCaseProblemTypeId { get; set; }
 
-    public string? CRMCaseProblemTypeOther { get; set; }
+    public string CRMCaseProblemTypeOther { get; set; } = null!;
 
-    public int CRMCaseSolutionTypeId { get; set; }
+    public int CRMCaseProblemReasonId { get; set; }
 
-    public string? CRMCaseSolutionTypeOther { get; set; }
+    public string CRMCaseProblemReasonOther { get; set; } = null!;
 
-    public int CRMCaseWorkflowStateId { get; set; }
+    public int CRMCaseResolutionTypeId { get; set; }
+
+    public string CRMCaseResolutionTypeOther { get; set; } = null!;
 
     public Guid? CompanyId { get; set; }
 
@@ -62,31 +66,33 @@ public partial class CRMCase
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual CRMCaseArea CRMCaseArea { get; set; } = null!;
-
     public virtual CRMCaseAssignedToTeam? CRMCaseAssignedToTeam { get; set; }
 
     public virtual CRMCaseAssignedToUser? CRMCaseAssignedToUser { get; set; }
 
-    public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; } = new List<CRMCaseDocument>();
+    public virtual CRMCaseCategory CRMCaseCategory { get; set; } = null!;
 
-    public virtual ICollection<CRMCaseNote> CRMCaseNotes { get; } = new List<CRMCaseNote>();
+    public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; set; } = new List<CRMCaseDocument>();
+
+    public virtual ICollection<CRMCaseNote> CRMCaseNotes { get; set; } = new List<CRMCaseNote>();
 
     public virtual CRMCasePriority CRMCasePriority { get; set; } = null!;
 
+    public virtual CRMCaseProblemReason CRMCaseProblemReason { get; set; } = null!;
+
     public virtual CRMCaseProblemType CRMCaseProblemType { get; set; } = null!;
 
-    public virtual CRMCaseSolutionType CRMCaseSolutionType { get; set; } = null!;
+    public virtual CRMCaseRequestType CRMCaseRequestType { get; set; } = null!;
 
-    public virtual CRMCaseSource CRMCaseSource { get; set; } = null!;
+    public virtual CRMCaseResolutionType CRMCaseResolutionType { get; set; } = null!;
+
+    public virtual CRMCaseServiceType CRMCaseServiceType { get; set; } = null!;
 
     public virtual CRMCaseStatus CRMCaseStatus { get; set; } = null!;
 
-    public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChange>();
+    public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; set; } = new List<CRMCaseStatusChange>();
 
     public virtual CRMCaseType CRMCaseType { get; set; } = null!;
-
-    public virtual CRMCaseWorkflowState CRMCaseWorkflowState { get; set; } = null!;
 
     public virtual Company? Company { get; set; }
 
@@ -94,5 +100,5 @@ public partial class CRMCase
 
     public virtual Person? CompanyContactPerson { get; set; }
 
-    public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
+    public virtual ICollection<JobCard> JobCards { get; set; } = new List<JobCard>();
 }

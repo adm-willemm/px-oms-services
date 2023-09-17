@@ -22,9 +22,9 @@ public partial class Questionnaire
 
     public virtual JobCardType JobCardType { get; set; } = null!;
 
-    public virtual ICollection<QuestionSection> QuestionSections { get; } = new List<QuestionSection>();
+    public virtual ICollection<QuestionSection> QuestionSections { get; set; } = new List<QuestionSection>();
 
-    public virtual ICollection<QuestionnaireResponse> QuestionnaireResponses { get; } = new List<QuestionnaireResponse>();
+    public virtual ICollection<QuestionnaireResponse> QuestionnaireResponses { get; set; } = new List<QuestionnaireResponse>();
 
-    public virtual ICollection<Question> Questions { get; } = new List<Question>();
+    public virtual ICollection<Question> Questions { get; set; } = new List<Question>();
 }

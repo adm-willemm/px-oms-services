@@ -26,13 +26,15 @@ namespace BuildingBlocks.Infrastructure.Helpers
             resultStream.Seek(0, SeekOrigin.Begin);
         }
 
-        public static void SaveToStream(Domain.Models.DocumentUploadDto document, string filePath)
+        public static void SaveToStream(IFormFile file, string filePath)
         {
             // Save the file to the specified path
-            using var stream = new FileStream(filePath, FileMode.Create);
-            if (document.IsNotNull() && document.File.IsNotNull())
+            using (var stream = new FileStream(filePath, FileMode.Create))
             {
-                document.File.CopyTo(stream);
+                if (file.IsNotNull())
+                {
+                    file.CopyTo(stream);
+                }
             }
         }
 

@@ -22,7 +22,7 @@ public partial class UOM
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
+    public virtual ICollection<Inventory> Inventories { get; set; } = new List<Inventory>();
 
     public virtual UOMCategory UOMCategory { get; set; } = null!;
 }

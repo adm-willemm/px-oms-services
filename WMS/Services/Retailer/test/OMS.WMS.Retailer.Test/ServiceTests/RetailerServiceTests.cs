@@ -130,7 +130,7 @@ public class RetailerServiceTests
             TellerNumber = tellerNumber,
             TellerType = "ClAS12",
             TemplateName = "Ind",
-            RetailerId = Guid.NewGuid()
+            CompanyId = Guid.NewGuid()
         };
 
         _repositoryTellerMock.Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<RetailerTeller, bool>>>(), default))
@@ -183,10 +183,9 @@ public class RetailerServiceTests
             FinancialClass = "123TYS",
             ActivationDate = DateTime.Now,
             CommisionClass = "test",
-            InventoryId = Guid.NewGuid(),
             RetailerTellerId = Guid.NewGuid(),
             TerminalTypeId = 3,
-            RetailerId = Guid.NewGuid()
+            CompanyId = Guid.NewGuid()
         };
      
         _repositoryTerminalMock.Setup(x => x.GetAsync(It.IsAny<Expression<Func<RetailerTerminal, bool>>>(), default))
@@ -284,7 +283,7 @@ public class RetailerServiceTests
     public async Task CreateTeller_Success()
     {
         // Arrange
-        var retailerId = Guid.NewGuid();
+        var companyId = Guid.NewGuid();
         var createTellerRequest = new CreateTellerRequest
         {
             DefaultLangCode = "en",
@@ -304,7 +303,7 @@ public class RetailerServiceTests
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
             TemplateName = "Ind",
-            RetailerId = retailerId
+            CompanyId = companyId
         };
 
         _repositoryTellerMock
@@ -312,7 +311,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedResult);
   
         // Act
-        var result = await _retailerService.CreateTeller(createTellerRequest, retailerId);
+        var result = await _retailerService.CreateTeller(createTellerRequest, companyId);
 
         // Assert
         Assert.NotNull(result);
@@ -366,11 +365,10 @@ public class RetailerServiceTests
             FinancialClass = "123TYS",
             ActivationDate = activationDate,
             CommisionClass = "test",
-            InventoryId = inventoryId,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
-            RetailerId = retailerId
+            CompanyId = retailerId
         };
 
         _repositoryTerminalMock.Setup(repo => repo.InsertAsync(It.IsAny<RetailerTerminal>(), default))

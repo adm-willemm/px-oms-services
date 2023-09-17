@@ -1,6 +1,6 @@
 ﻿namespace BuildingBlocks.Domain.Entities;
 
-public partial class UserType
+public partial class CRMCaseCategory
 {
     public int Id { get; set; }
 
@@ -20,5 +20,7 @@ public partial class UserType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<User> Users { get; } = new List<User>();
+    public virtual ICollection<CRMCaseServiceRequestCategoryMap> CRMCaseServiceRequestCategoryMaps { get; set; } = new List<CRMCaseServiceRequestCategoryMap>();
+
+    public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
 }

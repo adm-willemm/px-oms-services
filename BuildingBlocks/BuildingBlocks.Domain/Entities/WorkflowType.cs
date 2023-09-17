@@ -20,7 +20,7 @@ public partial class WorkflowType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<WorkflowStatus> WorkflowStatuses { get; } = new List<WorkflowStatus>();
+    public virtual ICollection<WorkflowStatus> WorkflowStatuses { get; set; } = new List<WorkflowStatus>();
 
-    public virtual ICollection<Workflow> Workflows { get; } = new List<Workflow>();
+    public virtual ICollection<Workflow> Workflows { get; set; } = new List<Workflow>();
 }

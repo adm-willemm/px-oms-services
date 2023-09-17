@@ -22,6 +22,8 @@ public partial class ApprovalRequiredAuth
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual ICollection<ApprovalEvidence> ApprovalEvidences { get; set; } = new List<ApprovalEvidence>();
+
     public virtual ApprovalHeader ApprovalHeader { get; set; } = null!;
 
     public virtual Person Person { get; set; } = null!;

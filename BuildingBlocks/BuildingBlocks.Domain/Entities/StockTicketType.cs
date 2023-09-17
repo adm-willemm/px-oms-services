@@ -20,11 +20,11 @@ public partial class StockTicketType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<StockTicketApprovalHeader> StockTicketApprovalHeaders { get; } = new List<StockTicketApprovalHeader>();
+    public virtual ICollection<StockTicketApprovalHeader> StockTicketApprovalHeaders { get; set; } = new List<StockTicketApprovalHeader>();
 
-    public virtual ICollection<StockTicketStatus> StockTicketStatuses { get; } = new List<StockTicketStatus>();
+    public virtual ICollection<StockTicketStatus> StockTicketStatuses { get; set; } = new List<StockTicketStatus>();
 
-    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; } = new List<StockTicketWorkflow>();
+    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflow>();
 
-    public virtual ICollection<StockTicket> StockTickets { get; } = new List<StockTicket>();
+    public virtual ICollection<StockTicket> StockTickets { get; set; } = new List<StockTicket>();
 }

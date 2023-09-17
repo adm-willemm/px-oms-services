@@ -20,5 +20,5 @@ public partial class ApprovalEvidenceStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalEvidenceStatusChange> ApprovalEvidenceStatusChanges { get; } = new List<ApprovalEvidenceStatusChange>();
+    public virtual ICollection<ApprovalEvidenceStatusChange> ApprovalEvidenceStatusChanges { get; set; } = new List<ApprovalEvidenceStatusChange>();
 }

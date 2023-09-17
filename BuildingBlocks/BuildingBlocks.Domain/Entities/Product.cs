@@ -40,7 +40,7 @@ public partial class Product
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
+    public virtual ICollection<Inventory> Inventories { get; set; } = new List<Inventory>();
 
     public virtual Manufacturer? Manufacturer { get; set; }
 
@@ -54,7 +54,7 @@ public partial class Product
 
     public virtual Supplier Supplier { get; set; } = new()!;
 
-    public virtual ICollection<Barcode> Barcodes { get; } = new List<Barcode>();
+    public virtual ICollection<Barcode> Barcodes { get; set; } = new List<Barcode>();
 
-    public virtual ICollection<Photo> Photos { get; } = new List<Photo>();
+    public virtual ICollection<Photo> Photos { get; set; } = new List<Photo>();
 }

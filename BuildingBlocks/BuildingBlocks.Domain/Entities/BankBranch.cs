@@ -1,8 +1,10 @@
 ﻿namespace BuildingBlocks.Domain.Entities;
 
-public partial class CRMCaseSource
+public partial class BankBranch
 {
     public int Id { get; set; }
+
+    public int BankId { get; set; }
 
     public string Code { get; set; } = null!;
 
@@ -20,5 +22,5 @@ public partial class CRMCaseSource
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+    public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; set; } = new List<CompanyBankDetail>();
 }

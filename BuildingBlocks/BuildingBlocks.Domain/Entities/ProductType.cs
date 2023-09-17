@@ -20,5 +20,5 @@ public partial class ProductType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Product> Products { get; } = new List<Product>();
+    public virtual ICollection<Product> Products { get; set; } = new List<Product>();
 }

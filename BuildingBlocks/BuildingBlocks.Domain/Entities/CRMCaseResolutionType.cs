@@ -1,6 +1,6 @@
 ﻿namespace BuildingBlocks.Domain.Entities;
 
-public partial class CRMCaseSolutionType
+public partial class CRMCaseResolutionType
 {
     public int Id { get; set; }
 
@@ -20,5 +20,5 @@ public partial class CRMCaseSolutionType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+    public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
 }

@@ -20,5 +20,5 @@ public partial class StockTakeStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<StockTake> StockTakes { get; } = new List<StockTake>();
+    public virtual ICollection<StockTake> StockTakes { get; set; } = new List<StockTake>();
 }

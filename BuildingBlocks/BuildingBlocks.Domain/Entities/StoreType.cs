@@ -20,5 +20,5 @@ public partial class StoreType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<RetailerProfile> RetailerProfiles { get; } = new List<RetailerProfile>();
+    public virtual ICollection<RetailerProfile> RetailerProfiles { get; set; } = new List<RetailerProfile>();
 }

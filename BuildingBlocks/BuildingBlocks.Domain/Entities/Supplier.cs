@@ -10,5 +10,5 @@ public partial class Supplier
 
     public virtual Company Company { get; set; } = null!;
 
-    public virtual ICollection<Product> Products { get; } = new List<Product>();
+    public virtual ICollection<Product> Products { get; set; } = new List<Product>();
 }

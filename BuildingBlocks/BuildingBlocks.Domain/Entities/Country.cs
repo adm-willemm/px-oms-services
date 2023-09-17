@@ -24,7 +24,7 @@ public partial class Country
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Province> Provinces { get; } = new List<Province>();
+    public virtual ICollection<Province> Provinces { get; set; } = new List<Province>();
 
-    public virtual ICollection<Region> Regions { get; } = new List<Region>();
+    public virtual ICollection<Region> Regions { get; set; } = new List<Region>();
 }
