@@ -52,22 +52,24 @@ public class CompanyService : ICompanyService
             if (!string.IsNullOrEmpty(filter.CompanyName))
                 response.Where(e => e.CompanyName == filter.CompanyName);
 
-       // if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Courier)
-       //     response = response.Where(x => x.Courier != null).Include(e => e.Courier);
+            // if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Courier)
+            //     response = response.Where(x => x.Courier != null).Include(e => e.Courier);
 
-       //if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Retailer)
-       //     response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
+            //if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Retailer)
+            //     response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
 
-       // if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Supplier)
-       //     response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
+            // if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Supplier)
+            //     response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
 
-        if (!string.IsNullOrEmpty(filter?.CompanyName))
-            response = response.Where(e => e.RetailerName == filter.CompanyName);
+            if (!string.IsNullOrEmpty(filter?.CompanyName))
+                response = response.Where(e => e.CompanyName == filter.CompanyName);
 
-        if (filter?.CompanyType > 1)
-            response = response.Where(e => e.CompanyTypeId == filter.CompanyType);
+            if (filter?.CompanyType > 1)
+                response = response.Where(e => e.CompanyTypeId == filter.CompanyType);
 
-        response = response.Where(e => e.IsActive == filter.Status);
+            response = response.Where(e => e.IsActive == filter.Status);
+            return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
+        }
         return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
 

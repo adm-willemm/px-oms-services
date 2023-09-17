@@ -73,7 +73,7 @@ public static class DataConfiguration
         IsSST = request.IsSST
     };
 
-    public static RetailerTerminalDto ToRetailerTerminalDto(this CreateTerminalRequest request, Guid companyId)
+    public static RetailerTerminal ToRetailerTerminalDto(this CreateTerminalRequest request, Guid companyId)
 
     => new()
     {

@@ -1,14 +1,3 @@
-using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.AttributesManager;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.Helpers;
-using Mapster;
-using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Utilities.Api.Contract;
-using OMS.WMS.Utilities.Api.DTO.Request.Document;
-using OMS.WMS.Utilities.Api.Infrastructure.Models.Requests;
-
 namespace OMS.WMS.Utilities.Api.Controllers.Document;
 
 [Route("api/document/[controller]")]
@@ -49,59 +38,59 @@ public class UploadController : ControllerBase
         }
     }
 
-    [HttpPost("UploadFilesAsZip")]
-    [ServiceFilter(typeof(ValidationFilter))]
-    public async Task<IActionResult> UploadFiles([FromForm] DocumentsUploadDto documents)
-    {
-        var savedFileUrls = await FileHelper.SaveFiles(Guid.NewGuid(), documents.Files!, _tempFolderPath);
+    //[HttpPost("UploadFilesAsZip")]
+    //[ServiceFilter(typeof(ValidationFilter))]
+    //public async Task<IActionResult> UploadFiles([FromForm] DocumentUploadDto documents)
+    //{
+    //    var savedFileUrls = await FileHelper.SaveFiles(Guid.NewGuid(), documents.Files!, _tempFolderPath);
 
-        // Create a zip archive of the saved files
-        byte[] zipArchiveBytes = await FileHelper.CreateZipArchive(savedFileUrls);
+    //    // Create a zip archive of the saved files
+    //    byte[] zipArchiveBytes = await FileHelper.CreateZipArchive(savedFileUrls);
 
-        if (zipArchiveBytes.IsNullOrEmpty())
-        {
-            return StatusCode(ApiStatusConstants.UnprocessableEntity,
-                "Unable to create a zip of the files, Check that the uploaded files are valid");
-        }
+    //    if (zipArchiveBytes.IsNullOrEmpty())
+    //    {
+    //        return StatusCode(ApiStatusConstants.UnprocessableEntity,
+    //            "Unable to create a zip of the files, Check that the uploaded files are valid");
+    //    }
 
-        // Generate a unique reference token
-        var referenceToken = Guid.NewGuid();
-        var zipFileName = $"{referenceToken}.zip";
+    //    // Generate a unique reference token
+    //    var referenceToken = Guid.NewGuid();
+    //    var zipFileName = $"{referenceToken}.zip";
 
-        var temPath = _tempFolderPath
-            + FolderNameConstants._folderName.GetValueOrDefault(documents.FolderId);
+    //    var temPath = _tempFolderPath
+    //        + FolderNameConstants._folderName.GetValueOrDefault(documents.FolderId);
 
-        if (!Directory.Exists(temPath))
-        {
-            Directory.CreateDirectory(temPath);
-        }
+    //    if (!Directory.Exists(temPath))
+    //    {
+    //        Directory.CreateDirectory(temPath);
+    //    }
 
-        // Save the zip archive to local drive
-        var zipFilePath = Path.Combine(temPath,
-            zipFileName);
+    //    // Save the zip archive to local drive
+    //    var zipFilePath = Path.Combine(temPath,
+    //        zipFileName);
 
-        if (zipFilePath.IsNullOrEmpty())
-        {
-            return StatusCode(ApiStatusConstants.NotFound, "Path does not exist");
-        }
+    //    if (zipFilePath.IsNullOrEmpty())
+    //    {
+    //        return StatusCode(ApiStatusConstants.NotFound, "Path does not exist");
+    //    }
 
-        await System.IO.File.WriteAllBytesAsync(zipFilePath, zipArchiveBytes);
+    //    await System.IO.File.WriteAllBytesAsync(zipFilePath, zipArchiveBytes);
 
-        // Perform the mapping in your code
-        CreateDocumentInputModel inputModel = documents.Adapt<CreateDocumentInputModel>();
-        inputModel.FileName = zipFileName;
-        inputModel.StorageDirectory = zipFilePath;
-        inputModel.ReferenceNo = referenceToken;
+    //    // Perform the mapping in your code
+    //    CreateDocumentInputModel inputModel = documents.Adapt<CreateDocumentInputModel>();
+    //    inputModel.FileName = zipFileName;
+    //    inputModel.StorageDirectory = zipFilePath;
+    //    inputModel.ReferenceNo = referenceToken;
 
-        //To be reviewed
-        var uploadResult = await _docSvc.CreateDocumentAsync(inputModel);
+    //    //To be reviewed
+    //    var uploadResult = await _docSvc.CreateDocumentAsync(inputModel);
 
-        return await ResponseHandler.Success(
-            new
-            {
-                UploadResponse = uploadResult,
-                Message = "File zip created and uploaded successfully",
-                ReferenceToken = referenceToken
-            });
-    }
+    //    return await ResponseHandler.Success(
+    //        new
+    //        {
+    //            UploadResponse = uploadResult,
+    //            Message = "File zip created and uploaded successfully",
+    //            ReferenceToken = referenceToken
+    //        });
+    //}
 }

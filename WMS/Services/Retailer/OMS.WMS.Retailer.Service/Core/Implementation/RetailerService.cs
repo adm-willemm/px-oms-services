@@ -94,7 +94,7 @@ public class RetailerService : IRetailerService
     public async Task<RetailerTerminal> GetTerminalByRetailerId(Guid tellerId, Guid retailerId)
     {
         RetailerTerminal retailerTerminal = null;
-        var terminal = await _repositoryTerminal.GetAsync(x => x.RetailerTellerId == tellerId && x.RetailerId == retailerId);
+        var terminal = await _repositoryTerminal.GetAsync(x => x.RetailerTellerId == tellerId && x.CompanyId == retailerId);
         if (terminal.IsNull())
             return retailerTerminal;
         return terminal;
