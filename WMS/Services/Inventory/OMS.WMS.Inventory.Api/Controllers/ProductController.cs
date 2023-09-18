@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Infrastructure.AttributesManager;
+using Microsoft.AspNetCore.Authorization;
 using OMS.WMS.Inventory.Api.Filters;
 using OMS.WMS.Inventory.Api.Request;
 using OMS.WMS.Inventory.Service.Infrastructure.Commands.ProductCommands;
@@ -7,8 +8,9 @@ using OMS.WMS.Inventory.Service.Models.Output;
 
 namespace OMS.WMS.Inventory.Api.Controllers
 {
-    [Route("api/[controller]")]
+    [Authorize]
     [ApiController]
+    [Route("api/[controller]")]
     public class ProductController : ControllerBase
     {
         private readonly IMediator _mediator;

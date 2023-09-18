@@ -1,9 +1,14 @@
-﻿using BuildingBlocks.Infrastructure.AttributesManager;
+﻿using BuildingBlocks.Domain.Models.Configuration;
+using BuildingBlocks.Infrastructure.AttributesManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using BuildingBlocks.Infrastructure.MiddlewareManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using BuildingBlocks.Infrastructure.Token;
 using BuildingBlocks.Infrastructure.Validation;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using OMS.WMS.CaseManagement.Api.Validators;
 using System.Globalization;
@@ -18,51 +23,14 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddScoped<IValidationExceptionHandler, ValidationExceptionHandler>();
         }
 
-        public static void ConfigureSwagger(this IServiceCollection services)
-        {
-            services.AddSwaggerGen(c =>
-            {
-                c.SwaggerDoc("v1", new OpenApiInfo
-                {
-                    Title = "Case Management API",
-                    Version = "v1",
-                    Description = "OMS Case Management API Services.",
-                    Contact = new OpenApiContact
-                    {
-                        Name = "iThuba."
-                    },
-                });
-                c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
-                c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-                {
-                    Name = "Authorization",
-                    Type = SecuritySchemeType.ApiKey,
-                    Scheme = "Bearer",
-                    BearerFormat = "JWT",
-                    In = ParameterLocation.Header,
-                    Description = "JWT Authorization header using the Bearer scheme."
-                });
-
-                c.AddSecurityRequirement(new OpenApiSecurityRequirement
-                {
-                    {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference
-                            {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = "Bearer"
-                            }
-                        },
-                        Array.Empty<string>()
-                    }
-                });
-            });
-        }
-
         public static void ConfigureServices(this IServiceCollection services, IConfiguration Configuration)
         {
+            services.Configure<IdentityConfig>(Configuration.GetSection("IdentityConfig"));
             services.AddHttpContextAccessor();
+            services.AddHttpClient();
+
+            var config = Configuration.GetSection("IdentityConfig");
+            IdentityConfig readconfig = config.Get<IdentityConfig>();
 
             services.AddTransient<ICreateUpdateQuery, BaseQuery>();
             services.AddTransient<IGetQuery, BaseQuery>();
@@ -90,32 +58,17 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddScoped<ICrmTeamService, CrmTeamService>();
             services.AddScoped<ICrmPersonService, CrmPersonService>();
 
-            services.AddControllers().AddNewtonsoftJson();
+            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            services.AddEndpointsApiExplorer();
 
-            services.AddControllers();
+            services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
+            services.AddScoped<ITokenManager, TokenManager>();
+
+            services.RegisterDatabaseService(Configuration);
+            services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
             services.AddCors(options =>
             {
-                //options.AddPolicy(name: Configuration.GetValue<string>("cors-policy"),
-                //                  policy =>
-                //                  {
-                //                      policy.AllowAnyOrigin()
-                //                            .AllowAnyHeader()
-                //                            .AllowAnyMethod();
-                //                      //policy.WithOrigins("https://localhost:4200");
-                //                      //policy.SetIsOriginAllowed(host =>
-                //                      //{
-                //                      //    try
-                //                      //    {
-                //                      //        return true;
-                //                      //    }
-                //                      //    catch (Exception ex)
-                //                      //    {
-                //                      //        throw;
-                //                      //    }
-                //                      //});
-                //                  });
-
                 options.AddPolicy(name: "AllowAllReq",
                                  policy =>
                                  {
@@ -125,17 +78,49 @@ namespace OMS.WMS.CaseManagement.Api
                                  });
             });
 
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-            services.AddEndpointsApiExplorer();
-            services.AddSwaggerGen();
+            services.AddResponseCaching();
+
+            services.ConfigureSwaggerUI("Case Management API", "v1", "OMS Case Management API Services.", new OpenApiContact
+            {
+                Name = "iThuba."
+            });
+
+            services.AddAuthentication("Bearer")
+                .AddJwtBearer("Bearer", options =>
+                {
+                    options.Authority = "https://uat-identity.paytronix.co.za:90";
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateAudience = false
+                    };
+                })
+                .AddOpenIdConnect(options =>
+                {
+                    options.Authority = readconfig.DiscoveryUrl; // Replace with your Identity Server URL
+                    options.ClientId = readconfig.ClientId;
+                    options.ClientSecret = readconfig.ClientSecret;
+                    options.ResponseType = readconfig.ResponseType;
+                    options.Scope.Add("openid");
+                    options.Scope.Add("profile");
+                    options.SaveTokens = readconfig.SaveTokens;
+                });
+
+
+            services.AddAuthorization();
+            services.AddControllers().AddNewtonsoftJson();
+
+            services.AddRouting(opt => opt.LowercaseUrls = true);
+            services.AddHealthChecks();
         }
 
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
+            HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
+
             var myAllowedOrigins = "_myAllowedOrigins";
+
             // Configure the HTTP request pipeline.
-            app.UseSwagger();
-            app.UseSwaggerUI();
+            app.BuildSwagger();
 
             app.ConfigureExceptionHandler();
             var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };

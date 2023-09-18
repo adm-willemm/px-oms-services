@@ -4,12 +4,12 @@ using System.Text;
 
 namespace BuildingBlocks.Infrastructure.HttpClientManager;
 
-public class ApiService : IApiService
+public class ApiManager : IApiManager
 {
     private readonly IHttpClientFactory _httpClientFactory;
     private HttpResponseMessage jsonResponse = new();
 
-    public ApiService(IHttpClientFactory httpClientFactory)
+    public ApiManager(IHttpClientFactory httpClientFactory)
     {
         _httpClientFactory = httpClientFactory;
     }

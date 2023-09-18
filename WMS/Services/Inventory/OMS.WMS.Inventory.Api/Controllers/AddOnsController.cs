@@ -1,10 +1,13 @@
-﻿using OMS.WMS.Inventory.Service.Infrastructure.Queries.Addons;
+﻿using BuildingBlocks.Infrastructure.AttributesManager;
+using Microsoft.AspNetCore.Authorization;
+using OMS.WMS.Inventory.Service.Infrastructure.Queries.Addons;
 using OMS.WMS.Inventory.Service.Models.Output;
 
 namespace OMS.WMS.Inventory.Api.Controllers
 {
-    [Route("api/[controller]")]
+    [Authorize]
     [ApiController]
+    [Route("api/[controller]")]
     public class AddOnsController : ControllerBase
     {
         private readonly IMediator _mediator;  
@@ -14,6 +17,7 @@ namespace OMS.WMS.Inventory.Api.Controllers
             _mediator = mediator; 
         }
 
+        //[ServiceFilter(typeof(AuthenticationFilter))]
         [HttpGet("GetProductCategories")]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
@@ -24,6 +28,7 @@ namespace OMS.WMS.Inventory.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
+        //[ServiceFilter(typeof(AuthenticationFilter))]
         [HttpGet("GetProductClasses")]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
