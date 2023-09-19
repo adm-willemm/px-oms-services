@@ -81,7 +81,8 @@ namespace OMS.WMS.Utilities.Api
                     options.Authority = readconfig.DiscoveryUrl;
                     options.TokenValidationParameters = new TokenValidationParameters
                     {
-                        ValidateAudience = false
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
                     };
                 })
                 .AddOpenIdConnect(options =>
