@@ -9,7 +9,6 @@ Log.Logger = new LoggerConfiguration()
 
 Log.Information("Starting up");
 
-var myAllowedOrigins = "_myAllowedOrigins";
 try
 {
     var builder = WebApplication.CreateBuilder(new WebApplicationOptions
@@ -19,28 +18,7 @@ try
     });
 
     // Add services to the container.
-
-    builder.Services.AddHttpContextAccessor();
-    builder.Services.AddResponseCaching();
-    builder.Services.AddCors(options =>
-    {
-        options.AddPolicy(name: myAllowedOrigins,
-            builder =>
-            {
-                builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
-            });
-    });
-    builder.Services.AddAuthorization();
-
-    builder.Services.AddRouting(opt => opt.LowercaseUrls = true);
-    builder.Services.AddHealthChecks();
-    builder.Services.AddControllers();
-
-    // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-    builder.Services.AddEndpointsApiExplorer();
-    builder.Services.ConfigureSwagger();
     builder.Services.ConfigureServices(builder.Configuration);
-
 
     var app = builder.Build();
 

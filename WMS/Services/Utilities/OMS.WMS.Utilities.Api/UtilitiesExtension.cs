@@ -1,12 +1,16 @@
-﻿using BuildingBlocks.Infrastructure.MiddlewareManager;
+﻿using BuildingBlocks.Domain.Models.Configuration;
+using BuildingBlocks.Infrastructure.MiddlewareManager;
 using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Infrastructure.Validation;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using OMS.WMS.Utilities.Api.Validators;
 using OMS.WMS.Utilities.Service.Config;
 using OMS.WMS.Utilities.Service.Service;
+using System.Globalization;
 
 namespace OMS.WMS.Utilities.Api
 {
@@ -17,51 +21,14 @@ namespace OMS.WMS.Utilities.Api
             services.AddScoped<IValidationExceptionHandler, ValidationExceptionHandler>();
         }
 
-        public static void ConfigureSwagger(this IServiceCollection services)
-        {
-            services.AddSwaggerGen(c =>
-            {
-                c.SwaggerDoc("v1", new OpenApiInfo
-                {
-                    Title = "Utilities Management API",
-                    Version = "v1",
-                    Description = "OMS Utilities Management API Services.",
-                    Contact = new OpenApiContact
-                    {
-                        Name = "iThuba."
-                    },
-                });
-                c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
-                c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-                {
-                    Name = "Authorization",
-                    Type = SecuritySchemeType.ApiKey,
-                    Scheme = "Bearer",
-                    BearerFormat = "JWT",
-                    In = ParameterLocation.Header,
-                    Description = "JWT Authorization header using the Bearer scheme."
-                });
-
-                c.AddSecurityRequirement(new OpenApiSecurityRequirement
-                {
-                    {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference
-                            {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = "Bearer"
-                            }
-                        },
-                        Array.Empty<string>()
-                    }
-                });
-            });
-        }
-
         public static void ConfigureServices(this IServiceCollection services, IConfiguration Configuration)
         {
+            services.Configure<IdentityConfig>(Configuration.GetSection("IdentityConfig"));
             services.AddHttpContextAccessor();
+            services.AddHttpClient();
+
+            var config = Configuration.GetSection("IdentityConfig");
+            IdentityConfig readconfig = config.Get<IdentityConfig>();
 
             services.RegisterMapsterConfiguration();
 
@@ -92,44 +59,78 @@ namespace OMS.WMS.Utilities.Api
 
             services.AddCors(options =>
             {
-                options.AddPolicy(name: Configuration.GetValue<string>("cors-policy"),
-                                  policy =>
-                                  {
-                                      policy.AllowAnyOrigin()
-                                            .AllowAnyHeader()
-                                            .AllowAnyMethod();
-                                      //policy.WithOrigins("https://localhost:4200");
-                                      //policy.SetIsOriginAllowed(host =>
-                                      //{
-                                      //    try
-                                      //    {
-                                      //        return true;
-                                      //    }
-                                      //    catch (Exception ex)
-                                      //    {
-                                      //        throw;
-                                      //    }
-                                      //});
-                                  });
+                options.AddPolicy(name: "AllowAllReq",
+                                 policy =>
+                                 {
+                                     policy.AllowAnyOrigin()
+                                           .AllowAnyHeader()
+                                           .AllowAnyMethod();
+                                 });
             });
 
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-            services.AddEndpointsApiExplorer();
-            services.AddSwaggerGen();
+            services.AddResponseCaching();
+
+            services.ConfigureSwaggerUI("Utilities Management API", "v1", "OMS Utilities Management API Services.", new OpenApiContact
+            {
+                Name = "iThuba."
+            });
+
+            services.AddAuthentication("Bearer")
+                .AddJwtBearer("Bearer", options =>
+                {
+                    options.Authority = readconfig.DiscoveryUrl;
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateAudience = false
+                    };
+                })
+                .AddOpenIdConnect(options =>
+                {
+                    options.Authority = readconfig.DiscoveryUrl; // Replace with your Identity Server URL
+                    options.ClientId = readconfig.ClientId;
+                    options.ClientSecret = readconfig.ClientSecret;
+                    options.ResponseType = readconfig.ResponseType;
+                    options.Scope.Add(readconfig.ApiScope);
+                    options.Scope.Add("openid");
+                    options.Scope.Add("email");
+                    options.Scope.Add("profile");
+                    options.Scope.Add("roles");
+                    options.SaveTokens = readconfig.SaveTokens;
+                });
+
+
+            services.AddAuthorization();
+            services.AddControllers().AddNewtonsoftJson();
+
+            services.AddRouting(opt => opt.LowercaseUrls = true);
+            services.AddHealthChecks();
         }
 
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
+            HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
+
+            var myAllowedOrigins = "_myAllowedOrigins";
+
             // Configure the HTTP request pipeline.
-            app.UseSwagger();
-            app.UseSwaggerUI();
+
+            app.BuildSwagger();
 
             app.ConfigureExceptionHandler();
+            var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
+            app.UseRequestLocalization(new RequestLocalizationOptions
+            {
+                DefaultRequestCulture = new RequestCulture("en-GB"),
+                SupportedCultures = supportedCultures,
+                SupportedUICultures = supportedCultures,
+            });
 
-            app.UseCors();
+            app.UseRouting();
+            app.UseCors(myAllowedOrigins);
+            app.UseHttpsRedirection();
+            app.UseResponseCaching();
 
-            //app.UseHttpsRedirection();
-
+            // Inside Configure method
             app.UseAuthentication();
             app.UseAuthorization();
         }

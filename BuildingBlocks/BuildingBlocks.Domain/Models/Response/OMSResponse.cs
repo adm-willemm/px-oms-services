@@ -54,6 +54,16 @@ public class OMSResponse
         };
     }
 
+    public static OMSResponse UnauthorizedResponse(int code, string? errorMessage = "") 
+    {
+        return new OMSResponse
+        {
+            Status = false,
+            ResponseCode = code,
+            ResponseMessage = errorMessage ?? ApiResponseMessages.DefaultMessages[code]
+        };
+    }
+
     public static OMSResponse CustomResponse(bool isSuccess, object? data = null, string? message = "")
     {
         if (isSuccess)

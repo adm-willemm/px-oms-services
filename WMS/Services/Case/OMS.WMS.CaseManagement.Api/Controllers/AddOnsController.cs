@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
-    [Route("api/[controller]")]
+    [Authorize]
     [ApiController]
+    [Route("api/[controller]")]
     public class AddOnsController : ControllerBase
     {
         private readonly ICrmAddOnsService _crmAddOnsService;

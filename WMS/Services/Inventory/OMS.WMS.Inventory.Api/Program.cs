@@ -20,7 +20,6 @@ try
 
     // Add services to the container.
 
-    builder.Services.ConfigureSwagger();
     builder.Services.ConfigureServices(builder.Configuration);
 
 

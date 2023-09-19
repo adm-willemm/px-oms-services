@@ -1,10 +1,14 @@
-﻿using BuildingBlocks.Infrastructure.AttributesManager;
+﻿using BuildingBlocks.Domain.Models.Configuration;
+using BuildingBlocks.Infrastructure.AttributesManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using BuildingBlocks.Infrastructure.MiddlewareManager;
 using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using BuildingBlocks.Infrastructure.Token;
 using BuildingBlocks.Infrastructure.Validation;
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Localization;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using OMS.WMS.Inventory.Api.Filters;
 using OMS.WMS.Inventory.Api.Mapping;
@@ -24,60 +28,22 @@ namespace OMS.WMS.Inventory.Api
             services.AddScoped<IValidationExceptionHandler, ValidationExceptionHandler>();
         }
 
-        public static void ConfigureSwagger(this IServiceCollection services)
-        {
-            services.AddSwaggerGen(c =>
-            {
-                c.SwaggerDoc("v1", new OpenApiInfo
-                {
-                    Title = "Inventory Management API",
-                    Version = "v1",
-                    Description = "OMS Inventory Management API Services.",
-                    Contact = new OpenApiContact
-                    {
-                        Name = "iThuba."
-                    },
-                });
-                c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
-                c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
-                {
-                    Name = "Authorization",
-                    Type = SecuritySchemeType.ApiKey,
-                    Scheme = "Bearer",
-                    BearerFormat = "JWT",
-                    In = ParameterLocation.Header,
-                    Description = "JWT Authorization header using the Bearer scheme."
-                });
-
-                c.AddSecurityRequirement(new OpenApiSecurityRequirement
-                {
-                    {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference
-                            {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = "Bearer"
-                            }
-                        },
-                        Array.Empty<string>()
-                    }
-                });
-            });
-        }
-
         public static void ConfigureServices(this IServiceCollection services, IConfiguration Configuration)
         {
+            services.Configure<IdentityConfig>(Configuration.GetSection("IdentityConfig"));
             services.AddHttpContextAccessor();
+            services.AddHttpClient();
+
+            var config = Configuration.GetSection("IdentityConfig"); 
+            IdentityConfig readconfig = config.Get<IdentityConfig>();
 
             services.AddTransient<IAddonsService, AddonsService>();
             services.AddTransient<IProductService, ProductService>();
 
-            //services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
-
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IAddonsService))!));
 
             services.AddScoped<ValidationFilter>();
+            services.AddScoped<AuthenticationFilter>();
             services.AddScoped<ValidateProductExistsFilter>();
 
             services.AddValidationService<CreateProductRequest, CreateProductValidator>();
@@ -95,6 +61,7 @@ namespace OMS.WMS.Inventory.Api
             services.AddEndpointsApiExplorer();
 
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
+            services.AddScoped<ITokenManager, TokenManager>();
 
             services.RegisterDatabaseService(Configuration);
             services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
@@ -112,8 +79,36 @@ namespace OMS.WMS.Inventory.Api
 
             services.AddResponseCaching();
 
-            services.AddAuthorization();
+            services.ConfigureSwaggerUI("Inventory Management API", "v1", "OMS Inventory Management API Services.", new OpenApiContact
+            {
+                Name = "iThuba."
+            });
 
+            services.AddAuthentication("Bearer")
+                .AddJwtBearer("Bearer", options =>
+                {
+                    options.Authority = readconfig.DiscoveryUrl;
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateAudience = false
+                    };
+                })
+                .AddOpenIdConnect(options =>
+                {
+                    options.Authority = readconfig.DiscoveryUrl; // Replace with your Identity Server URL
+                    options.ClientId = readconfig.ClientId;
+                    options.ClientSecret = readconfig.ClientSecret;
+                    options.ResponseType = readconfig.ResponseType;
+                    options.Scope.Add(readconfig.ApiScope);
+                    options.Scope.Add("openid");
+                    options.Scope.Add("email");
+                    options.Scope.Add("profile");
+                    options.Scope.Add("roles");
+                    options.SaveTokens = readconfig.SaveTokens;
+                });
+
+
+            services.AddAuthorization();
             services.AddControllers().AddNewtonsoftJson();
 
             services.AddRouting(opt => opt.LowercaseUrls = true);
@@ -127,8 +122,8 @@ namespace OMS.WMS.Inventory.Api
             var myAllowedOrigins = "_myAllowedOrigins";
 
             // Configure the HTTP request pipeline.
-            app.UseSwagger();
-            app.UseSwaggerUI();
+
+            app.BuildSwagger();
 
             app.ConfigureExceptionHandler();
             var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
@@ -144,6 +139,10 @@ namespace OMS.WMS.Inventory.Api
             app.UseHttpsRedirection();
             app.UseResponseCaching();
 
+            // Inside Configure method
+
+            //app.UseMiddleware<AuthorizationMiddleware>();
+            app.UseAuthentication();
             app.UseAuthorization();
         }
     }

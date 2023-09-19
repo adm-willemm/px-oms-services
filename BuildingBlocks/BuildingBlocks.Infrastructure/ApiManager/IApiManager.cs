@@ -2,7 +2,7 @@
 
 namespace BuildingBlocks.Infrastructure.HttpClientManager;
 
-public interface IApiService
+public interface IApiManager
 {
     Task<ExternalApiResponse> CreateRequestAsync<T>(string BaseUrl, string EndPoint, T JsonContent, IDictionary<string, string>? Headers = default);
     Task<ExternalApiResponse> UpdateRequestAsync<T>(string BaseUrl, string EndPoint, T JsonContent, IDictionary<string, string>? Headers = default);
