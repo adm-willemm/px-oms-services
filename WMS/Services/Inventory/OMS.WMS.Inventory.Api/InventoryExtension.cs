@@ -87,7 +87,7 @@ namespace OMS.WMS.Inventory.Api
             services.AddAuthentication("Bearer")
                 .AddJwtBearer("Bearer", options =>
                 {
-                    options.Authority = "https://uat-identity.paytronix.co.za:90";
+                    options.Authority = readconfig.DiscoveryUrl;
                     options.TokenValidationParameters = new TokenValidationParameters
                     {
                         ValidateAudience = false
