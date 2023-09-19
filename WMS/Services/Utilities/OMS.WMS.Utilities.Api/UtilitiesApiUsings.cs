@@ -1,0 +1,15 @@
+﻿global using BuildingBlocks.Domain.Constants;
+global using BuildingBlocks.Domain.Enums;
+global using BuildingBlocks.Domain.Models.Response;
+global using BuildingBlocks.Infrastructure;
+global using BuildingBlocks.Infrastructure.ExtensionsManager;
+global using BuildingBlocks.Infrastructure.Helpers;
+global using FluentValidation;
+global using Mapster;
+global using Microsoft.AspNetCore.Mvc;
+global using OMS.WMS.Utilities.Api.Request;
+global using OMS.WMS.Utilities.Service.Contract;
+global using OMS.WMS.Utilities.Service.Models.Input;
+global using System.Reflection;
+global using BuildingBlocks.Domain.Models;
+global using BuildingBlocks.Infrastructure.AttributesManager;

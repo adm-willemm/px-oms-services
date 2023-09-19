@@ -29,7 +29,7 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
             return OMSResponse.CustomObjectExistsResponse(result.Adapt<RetailerTerminalDto>());
 
      
-        var response = await _retailerService.CreateTerminal(request.CreateTerminalRequest.ToRetailerTerminalDb(request.RetailerId));
+        var response = await _retailerService.CreateTerminal(request.CreateTerminalRequest.ToRetailerTerminalDto(request.RetailerId));
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
 

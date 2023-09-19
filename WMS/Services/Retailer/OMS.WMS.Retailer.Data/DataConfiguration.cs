@@ -68,7 +68,7 @@ public static class DataConfiguration
         WallMount = request.WallMount
     };
 
-    public static RetailerTellerDto ToRetailerTellerDto(this CreateTellerRequest request, Guid retailerProfileId)
+    public static RetailerTellerDto ToRetailerTellerDto(this CreateTellerRequest request, Guid companyId)
     => new()
     {
         DefaultLangCode = request.DefaultLangCode,
@@ -76,11 +76,12 @@ public static class DataConfiguration
         TellerType = request.TellerType,
         TellerNumber = request.TellerNumber,
         TemplateName = request.TemplateName,
-        RetailerId = retailerProfileId,
+        CompanyId = companyId,
         IsSST = request.IsSST
     };
 
-    public static RetailerTerminal ToRetailerTerminalDb(this CreateTerminalRequest request, Guid retailerProfileId)
+    public static RetailerTerminal ToRetailerTerminalDto(this CreateTerminalRequest request, Guid companyId)
+
     => new()
     {
         TemplateName = request.TemplateName,
@@ -89,7 +90,7 @@ public static class DataConfiguration
         CommisionClass = request.CommisionClass,
         ActivationDate = request.ActivationDate,
         TerminalTypeId = request.TerminalTypeId,
-        RetailerId = retailerProfileId,
+        CompanyId = companyId,
         RetailerTellerId = request.RetailerTellerId
     };
 
@@ -207,7 +208,7 @@ public static class DataConfiguration
         LibraryDir = request.LibraryDir,
         MerchantId = request.MerchantId,
         RegionId = request.RegionId,
-        RetailerName = request.RetailerName,
+        CompanyName = request.CompanyName,
         SequenceNumber = request.SequenceNumber,
         TaxName = request.TaxName,
         TradingAs = request.TradingAs,
@@ -230,7 +231,7 @@ public static class DataConfiguration
         LibraryDir = request.LibraryDir,
         MerchantId = request.MerchantId,
         RegionId = request.RegionId,
-        RetailerName = request.RetailerName,
+        CompanyName = request.CompanyName,
         SequenceNumber = request.SequenceNumber,
         TaxName = request.TaxName,
         TradingAs = request.TradingAs,

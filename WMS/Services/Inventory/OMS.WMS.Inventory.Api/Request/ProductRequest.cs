@@ -13,7 +13,7 @@
         public int ProductCategoryId { get; set; }
         public double UnitPrice { get; set; }
     }
-    public record UpdateProductRequest  
+    public class UpdateProductRequest  
     {
         public Guid ProductId { get; set; }
         public Guid? ManufacturerId { get; set; }

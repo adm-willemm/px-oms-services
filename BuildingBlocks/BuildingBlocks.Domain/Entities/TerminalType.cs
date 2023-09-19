@@ -20,5 +20,5 @@ public partial class TerminalType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<RetailerTerminal> RetailerTerminals { get; } = new List<RetailerTerminal>();
+    public virtual ICollection<RetailerTerminal> RetailerTerminals { get; set; } = new List<RetailerTerminal>();
 }

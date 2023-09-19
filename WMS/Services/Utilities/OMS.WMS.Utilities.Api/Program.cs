@@ -1,3 +1,5 @@
+using HealthChecks.UI.Client;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
 
 namespace OMS.WMS.Utilities.Api;
@@ -26,15 +28,30 @@ public class Program
                 ContentRootPath = Directory.GetCurrentDirectory(),
             });
 
-            builder.Services.ConfigureSwagger();
+            // Add services to the container.
+
             builder.Services.ConfigureServices(builder.Configuration);
+
 
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
             app.ConfigureAppBuilder(builder.Environment);
 
-            app.MapControllers().RequireCors(builder.Configuration.GetValue<string>("cors-policy"));
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapHealthChecks("/health", new HealthCheckOptions
+                {
+                    AllowCachingResponses = false,
+                    Predicate = _ => true,
+                    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
+                });
+                endpoints.MapControllers();
+            });
 
             app.Run();
         }

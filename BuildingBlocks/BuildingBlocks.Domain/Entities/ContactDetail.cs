@@ -22,7 +22,7 @@ public partial class ContactDetail
 
     public virtual ContactDetailType ContactDetailType { get; set; } = null!;
 
-    public virtual ICollection<PersonContactDetail> PersonContactDetails { get; } = new List<PersonContactDetail>();
+    public virtual ICollection<PersonContactDetail> PersonContactDetails { get; set; } = new List<PersonContactDetail>();
 
-    public virtual ICollection<Company> Companies { get; } = new List<Company>();
+    public virtual ICollection<Company> Companies { get; set; } = new List<Company>();
 }

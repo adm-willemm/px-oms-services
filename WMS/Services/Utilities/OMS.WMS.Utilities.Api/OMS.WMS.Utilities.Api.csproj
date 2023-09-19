@@ -60,9 +60,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="DTO\Response\Document\" />
-    <Folder Include="DTO\Response\" />
-    <Folder Include="Infrastructure\Models\Responses\" />
+    <Folder Include="Response\" />
     <Folder Include="wwwroot\oms-wms-web\scripts\" />
   </ItemGroup>
 

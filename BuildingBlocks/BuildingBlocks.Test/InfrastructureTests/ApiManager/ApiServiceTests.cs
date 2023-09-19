@@ -16,7 +16,7 @@ public class ApiServiceTests
     private readonly Mock<IHttpClientFactory> _httpClientFactoryMock;
     private readonly HttpClient _httpClientMock;
 
-    private readonly ApiService _httpClientService;
+    private readonly Infrastructure.HttpClientManager.ApiManager _httpClientService;
     private Mock<HttpMessageHandler> _mockHttpMessageHandler;
 
     public ApiServiceTests()
@@ -27,7 +27,7 @@ public class ApiServiceTests
 
         _httpClientMock = new HttpClient(_mockHttpMessageHandler.Object);
 
-        _httpClientService = new ApiService(_httpClientFactoryMock.Object);
+        _httpClientService = new Infrastructure.HttpClientManager.ApiManager(_httpClientFactoryMock.Object);
 
         _httpClientFactoryMock.Setup(_ => _.CreateClient(It.IsAny<string>())).Returns(_httpClientMock);
         _endPoint = "/api/endpoint";

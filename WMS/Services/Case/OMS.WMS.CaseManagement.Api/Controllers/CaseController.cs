@@ -1,12 +1,14 @@
 ﻿using BuildingBlocks.Infrastructure.AttributesManager;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Service.Models.Requests;
 using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
-    [Route("api/[controller]")]
+    [Authorize]
     [ApiController]
+    [Route("api/[controller]")]
     public class CaseController : ControllerBase
     {
         private readonly ICaseManagementService _caseManagementService;

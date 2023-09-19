@@ -20,7 +20,7 @@ public partial class CRMCaseStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChange>();
+    public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; set; } = new List<CRMCaseStatusChange>();
 
-    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+    public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
 }

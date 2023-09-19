@@ -5,42 +5,34 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
 public static class SpResponseExtension
 {
-    public static SpResponse GetSpResponse<T>(this int result) where T : class
+    public static SpResponse GetSpCreateResponse<T>(this int result) where T : class
     {
-        SpResponse response = new();
-        if (result > 0)
-        {
-            response.Success = true;
-            response.Code = ApiStatusConstants.Created;
-            response.Message = $"{GetClassName<T>()} Successfully Created";
-        }
-        return response;
+        return GetSpCreateResponse<T>(result > 0);
     }
 
-    public static SpResponse GetSpResponse<T>(this bool result) where T : class
+    public static SpResponse GetSpUpdateResponse<T>(this int result) where T : class
+    {
+        return GetSpUpdateResponse<T>(result > 0);
+    }
+    public static SpResponse GetSpDeleteResponse<T>(this int result) where T : class
+    {
+        return GetSpDeleteResponse<T>(result > 0); 
+    }
+
+    public static SpResponse GetSpCreateResponse<T>(this bool result) where T : class
     {
         SpResponse response = new();
         if (result)
         {
             response.Success = true;
             response.Code = ApiStatusConstants.Created;
-            response.Message = $"{GetClassName<T>()} Successfully Updated";
+            response.Message = $"{GetClassName<T>()} Successfully Created"; 
         }
-        return response;
+        response.Message = $"Failure Creating {GetClassName<T>()}";
+        response.Code = ApiStatusConstants.BadRequest;
+        return response; 
     }
     public static SpResponse GetSpUpdateResponse<T>(this bool result) where T : class
-    {
-        return GetResponse<T>(result);
-    }    
-    
-    public static SpResponse GetSpDeleteResponse<T>(this bool result) where T : class
-    {
-        var response = GetResponse<T>(result);
-        response.Message = $"{GetClassName<T>()} Successfully Deleted";
-        return response;
-    }
-
-    private static SpResponse GetResponse<T>(bool result) where T : class
     {
         SpResponse response = new();
         if (result)
@@ -49,6 +41,22 @@ public static class SpResponseExtension
             response.Code = ApiStatusConstants.OK;
             response.Message = $"{GetClassName<T>()} Successfully Updated";
         }
+        response.Message = $"Failure Updating {GetClassName<T>()}";
+        response.Code = ApiStatusConstants.BadRequest;
+        return response; 
+    }
+    
+    public static SpResponse GetSpDeleteResponse<T>(this bool result) where T : class
+    {
+        SpResponse response = new();
+        if (result)
+        {
+            response.Success = true;
+            response.Code = ApiStatusConstants.OK;
+            response.Message = $"{GetClassName<T>()} Successfully Deleted";
+        }
+        response.Message = $"Failure Deleting {GetClassName<T>()}";
+        response.Code = ApiStatusConstants.BadRequest;
         return response;
     }
 

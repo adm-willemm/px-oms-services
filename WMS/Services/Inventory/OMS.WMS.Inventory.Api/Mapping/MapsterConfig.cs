@@ -10,7 +10,6 @@ namespace OMS.WMS.Inventory.Api.Mapping
         {
             TypeAdapterConfig<Product, UpdateProductInputModel>
                 .NewConfig()
-                .TwoWays()
                 .Map(dest => dest.ProductId, src => src.Id);
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);

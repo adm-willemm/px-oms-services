@@ -28,17 +28,23 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<ApprovalType> ApprovalTypes { get; set; }
 
+    public virtual DbSet<Bank> Banks { get; set; }
+
+    public virtual DbSet<BankAccountType> BankAccountTypes { get; set; }
+
+    public virtual DbSet<BankBranch> BankBranches { get; set; }
+
     public virtual DbSet<Barcode> Barcodes { get; set; }
 
     public virtual DbSet<BarcodeType> BarcodeTypes { get; set; }
 
     public virtual DbSet<CRMCase> CRMCases { get; set; }
 
-    public virtual DbSet<CRMCaseArea> CRMCaseAreas { get; set; }
-
     public virtual DbSet<CRMCaseAssignedToTeam> CRMCaseAssignedToTeams { get; set; }
 
     public virtual DbSet<CRMCaseAssignedToUser> CRMCaseAssignedToUsers { get; set; }
+
+    public virtual DbSet<CRMCaseCategory> CRMCaseCategories { get; set; }
 
     public virtual DbSet<CRMCaseDocument> CRMCaseDocuments { get; set; }
 
@@ -48,11 +54,17 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCasePriority> CRMCasePriorities { get; set; }
 
+    public virtual DbSet<CRMCaseProblemReason> CRMCaseProblemReasons { get; set; }
+
     public virtual DbSet<CRMCaseProblemType> CRMCaseProblemTypes { get; set; }
 
-    public virtual DbSet<CRMCaseSolutionType> CRMCaseSolutionTypes { get; set; }
+    public virtual DbSet<CRMCaseRequestType> CRMCaseRequestTypes { get; set; }
 
-    public virtual DbSet<CRMCaseSource> CRMCaseSources { get; set; }
+    public virtual DbSet<CRMCaseResolutionType> CRMCaseResolutionTypes { get; set; }
+
+    public virtual DbSet<CRMCaseServiceRequestCategoryMap> CRMCaseServiceRequestCategoryMaps { get; set; }
+
+    public virtual DbSet<CRMCaseServiceType> CRMCaseServiceTypes { get; set; }
 
     public virtual DbSet<CRMCaseStatus> CRMCaseStatuses { get; set; }
 
@@ -62,8 +74,6 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
-    public virtual DbSet<CRMCaseWorkflowState> CRMCaseWorkflowStates { get; set; }
-
     public virtual DbSet<CRMTeam> CRMTeams { get; set; }
 
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
@@ -71,6 +81,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Company> Companies { get; set; }
 
     public virtual DbSet<CompanyAddress> CompanyAddresses { get; set; }
+
+    public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
 
     public virtual DbSet<CompanyContactPerson> CompanyContactPeople { get; set; }
 
@@ -200,6 +212,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<RetailerType> RetailerTypes { get; set; }
 
+    public virtual DbSet<Route> Routes { get; set; }
+
     public virtual DbSet<StockAdjustmentHeader> StockAdjustmentHeaders { get; set; }
 
     public virtual DbSet<StockAdjustmentItem> StockAdjustmentItems { get; set; }
@@ -252,9 +266,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<UOMCategory> UOMCategories { get; set; }
 
-    public virtual DbSet<User> Users { get; set; }
-
-    public virtual DbSet<UserType> UserTypes { get; set; }
+    public virtual DbSet<UserProfile> UserProfiles { get; set; }
 
     public virtual DbSet<VehicleType> VehicleTypes { get; set; }
 
@@ -342,6 +354,16 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DigitalSignature).HasMaxLength(250);
             entity.Property(e => e.Note).HasMaxLength(250);
+
+            entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.ApprovalEvidences)
+                .HasForeignKey(d => d.ApprovalHeaderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_ApprovalEvidence_ApprovalHeader");
+
+            entity.HasOne(d => d.ApprovalRequiredAuth).WithMany(p => p.ApprovalEvidences)
+                .HasForeignKey(d => d.ApprovalRequiredAuthId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_ApprovalEvidence_ApprovalRequiredAuth");
         });
 
         modelBuilder.Entity<ApprovalEvidenceStatus>(entity =>
@@ -435,6 +457,33 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<Bank>(entity =>
+        {
+            entity.ToTable("Bank", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<BankAccountType>(entity =>
+        {
+            entity.ToTable("BankAccountType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<BankBranch>(entity =>
+        {
+            entity.ToTable("BankBranch", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<Barcode>(entity =>
         {
             entity.ToTable("Barcode", "wms");
@@ -482,8 +531,11 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("CRMCase", "crm");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.CRMCaseProblemTypeOther).HasMaxLength(150);
-            entity.Property(e => e.CRMCaseSolutionTypeOther).HasMaxLength(150);
+            entity.Property(e => e.CRMCaseProblemReasonOther).HasMaxLength(50);
+            entity.Property(e => e.CRMCaseProblemTypeOther)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.CRMCaseResolutionTypeOther).HasMaxLength(50);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.CustReferenceNo)
                 .HasMaxLength(50)
@@ -496,30 +548,40 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.ProblemDetail).HasMaxLength(150);
             entity.Property(e => e.ReferenceNo).HasMaxLength(50);
 
-            entity.HasOne(d => d.CRMCaseArea).WithMany(p => p.CRMCases)
-                .HasForeignKey(d => d.CRMCaseAreaId)
+            entity.HasOne(d => d.CRMCaseCategory).WithMany(p => p.CRMCases)
+                .HasForeignKey(d => d.CRMCaseCategoryId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CRMCase_CRMCaseArea");
+                .HasConstraintName("FK_CRMCase_CRMCaseCategory");
 
             entity.HasOne(d => d.CRMCasePriority).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCasePriorityId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCasePriority");
 
+            entity.HasOne(d => d.CRMCaseProblemReason).WithMany(p => p.CRMCases)
+                .HasForeignKey(d => d.CRMCaseProblemReasonId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCase_CRMCaseProblemReason");
+
             entity.HasOne(d => d.CRMCaseProblemType).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseProblemTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseProblemType");
 
-            entity.HasOne(d => d.CRMCaseSolutionType).WithMany(p => p.CRMCases)
-                .HasForeignKey(d => d.CRMCaseSolutionTypeId)
+            entity.HasOne(d => d.CRMCaseRequestType).WithMany(p => p.CRMCases)
+                .HasForeignKey(d => d.CRMCaseRequestTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CRMCase_CRMCaseSolutionType");
+                .HasConstraintName("FK_CRMCase_CRMCaseRequestType");
 
-            entity.HasOne(d => d.CRMCaseSource).WithMany(p => p.CRMCases)
-                .HasForeignKey(d => d.CRMCaseSourceId)
+            entity.HasOne(d => d.CRMCaseResolutionType).WithMany(p => p.CRMCases)
+                .HasForeignKey(d => d.CRMCaseResolutionTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CRMCase_CRMCaseSource");
+                .HasConstraintName("FK_CRMCase_CRMCaseResolutionType");
+
+            entity.HasOne(d => d.CRMCaseServiceType).WithMany(p => p.CRMCases)
+                .HasForeignKey(d => d.CRMCaseServiceTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCase_CRMCaseServiceType");
 
             entity.HasOne(d => d.CRMCaseStatus).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseStatusId)
@@ -530,11 +592,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CRMCaseTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseType");
-
-            entity.HasOne(d => d.CRMCaseWorkflowState).WithMany(p => p.CRMCases)
-                .HasForeignKey(d => d.CRMCaseWorkflowStateId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CRMCase_CRMCaseWorkflowState");
 
             entity.HasOne(d => d.CompanyAddress).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CompanyAddressId)
@@ -547,15 +604,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.Company).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CompanyId)
                 .HasConstraintName("FK_CRMCase_Company");
-        });
-
-        modelBuilder.Entity<CRMCaseArea>(entity =>
-        {
-            entity.ToTable("CRMCaseArea", "crm");
-
-            entity.Property(e => e.Code).HasMaxLength(20);
-            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.Description).HasMaxLength(100);
         });
 
         modelBuilder.Entity<CRMCaseAssignedToTeam>(entity =>
@@ -594,6 +642,15 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.PersonId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCaseAssignedToUser_Person");
+        });
+
+        modelBuilder.Entity<CRMCaseCategory>(entity =>
+        {
+            entity.ToTable("CRMCaseCategory", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
         });
 
         modelBuilder.Entity<CRMCaseDocument>(entity =>
@@ -650,6 +707,15 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<CRMCaseProblemReason>(entity =>
+        {
+            entity.ToTable("CRMCaseProblemReason", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<CRMCaseProblemType>(entity =>
         {
             entity.ToTable("CRMCaseProblemType", "crm");
@@ -659,18 +725,48 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
-        modelBuilder.Entity<CRMCaseSolutionType>(entity =>
+        modelBuilder.Entity<CRMCaseRequestType>(entity =>
         {
-            entity.ToTable("CRMCaseSolutionType", "crm");
+            entity.ToTable("CRMCaseRequestType", "crm");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
-        modelBuilder.Entity<CRMCaseSource>(entity =>
+        modelBuilder.Entity<CRMCaseResolutionType>(entity =>
         {
-            entity.ToTable("CRMCaseSource", "crm");
+            entity.ToTable("CRMCaseResolutionType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<CRMCaseServiceRequestCategoryMap>(entity =>
+        {
+            entity.ToTable("CRMCaseServiceRequestCategoryMap", "crm");
+
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.CRMCaseCategory).WithMany(p => p.CRMCaseServiceRequestCategoryMaps)
+                .HasForeignKey(d => d.CRMCaseCategoryId)
+                .HasConstraintName("FK_CRMCaseServiceRequestCategoryMap_CRMCaseCategory");
+
+            entity.HasOne(d => d.CRMCaseRequestType).WithMany(p => p.CRMCaseServiceRequestCategoryMaps)
+                .HasForeignKey(d => d.CRMCaseRequestTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseServiceRequestCategoryMap_CRMCaseRequestType");
+
+            entity.HasOne(d => d.CRMCaseServiceType).WithMany(p => p.CRMCaseServiceRequestCategoryMaps)
+                .HasForeignKey(d => d.CRMCaseServiceTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseServiceRequestCategoryMap_CRMCaseServiceType");
+        });
+
+        modelBuilder.Entity<CRMCaseServiceType>(entity =>
+        {
+            entity.ToTable("CRMCaseServiceType", "crm");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
@@ -736,15 +832,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_CRMCaseWorkflow_Workflow");
         });
 
-        modelBuilder.Entity<CRMCaseWorkflowState>(entity =>
-        {
-            entity.ToTable("CRMCaseWorkflowState", "crm");
-
-            entity.Property(e => e.Code).HasMaxLength(20);
-            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.Description).HasMaxLength(100);
-        });
-
         modelBuilder.Entity<CRMTeam>(entity =>
         {
             entity.ToTable("CRMTeam", "crm");
@@ -791,6 +878,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.BusinessCategory).HasMaxLength(100);
             entity.Property(e => e.CKRegNo).HasMaxLength(100);
             entity.Property(e => e.Code).HasMaxLength(50);
+            entity.Property(e => e.CompanyName).HasMaxLength(150);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.EvoClientId).HasMaxLength(50);
             entity.Property(e => e.EvoIntegrated).HasMaxLength(50);
@@ -798,7 +886,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.LibraryDir).HasMaxLength(150);
             entity.Property(e => e.MerchantId).HasMaxLength(20);
             entity.Property(e => e.RefCompanyId).HasMaxLength(50);
-            entity.Property(e => e.RetailerName).HasMaxLength(100);
             entity.Property(e => e.SequenceNumber).HasMaxLength(10);
             entity.Property(e => e.TaxName)
                 .HasMaxLength(100)
@@ -823,6 +910,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.RegionId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Company_Region");
+
+            entity.HasOne(d => d.Route).WithMany(p => p.Companies)
+                .HasForeignKey(d => d.RouteId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Company_Route");
 
             entity.HasMany(d => d.ContactDetails).WithMany(p => p.Companies)
                 .UsingEntity<Dictionary<string, object>>(
@@ -879,6 +971,35 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyAddress_Company");
+        });
+
+        modelBuilder.Entity<CompanyBankDetail>(entity =>
+        {
+            entity.ToTable("CompanyBankDetail", "crm");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.AccountNo).HasMaxLength(100);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.BankAccountType).WithMany(p => p.CompanyBankDetails)
+                .HasForeignKey(d => d.BankAccountTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyBankDetail_BankAccountType");
+
+            entity.HasOne(d => d.BankBranch).WithMany(p => p.CompanyBankDetails)
+                .HasForeignKey(d => d.BankBranchId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyBankDetail_BankBranch");
+
+            entity.HasOne(d => d.Bank).WithMany(p => p.CompanyBankDetails)
+                .HasForeignKey(d => d.BankId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyBankDetail_Bank");
+
+            entity.HasOne(d => d.Company).WithMany(p => p.CompanyBankDetails)
+                .HasForeignKey(d => d.CompanyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyBankDetail_Company");
         });
 
         modelBuilder.Entity<CompanyContactPerson>(entity =>
@@ -1483,6 +1604,7 @@ public partial class OMSWMSDbContext : DbContext
                 .IsFixedLength();
             entity.Property(e => e.ReferenceNo).HasMaxLength(50);
             entity.Property(e => e.RetailerId).HasMaxLength(50);
+            entity.Property(e => e.RouteNumber).HasMaxLength(10);
             entity.Property(e => e.SalesRegionName).HasMaxLength(100);
             entity.Property(e => e.TeamName).HasMaxLength(100);
 
@@ -1640,6 +1762,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.TitleId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Person_Title");
+
+            entity.HasOne(d => d.UserProfile).WithMany(p => p.People)
+                .HasForeignKey(d => d.UserProfileId)
+                .HasConstraintName("FK_Person_UserProfile");
         });
 
         modelBuilder.Entity<PersonContactDetail>(entity =>
@@ -2054,8 +2180,6 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.ToTable("RetailerTeller", "crm");
 
-            entity.HasIndex(e => e.RetailerId, "IX_RetailerTeller_RetailerId");
-
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DefaultLangCode)
@@ -2070,22 +2194,21 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.Retailer).WithMany(p => p.RetailerTellers)
-                .HasForeignKey(d => d.RetailerId)
+            entity.HasOne(d => d.RetailerProfile).WithMany(p => p.RetailerTellers)
+                .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerTeller_RetailerProfile");
         });
 
         modelBuilder.Entity<RetailerTerminal>(entity =>
         {
-            entity.HasKey(e => new { e.RetailerId, e.InventoryId }).HasName("PK_RetailerTerminal_1");
+            entity.HasKey(e => e.Id).HasName("PK_RetailerTerminal_1");
 
             entity.ToTable("RetailerTerminal", "crm");
 
-            entity.HasIndex(e => e.RetailerId, "IX_RetailerTerminal_RetailerId");
-
             entity.HasIndex(e => e.RetailerTellerId, "IX_RetailerTerminal_RetailerTellerId");
 
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.CommisionClass)
                 .HasMaxLength(20)
                 .HasDefaultValueSql("('')");
@@ -2096,15 +2219,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.TemplateName).HasMaxLength(50);
             entity.Property(e => e.TerminalNumber).HasMaxLength(50);
 
-            entity.HasOne(d => d.Inventory).WithMany(p => p.RetailerTerminals)
-                .HasForeignKey(d => d.InventoryId)
+            entity.HasOne(d => d.RetailerProfile).WithMany(p => p.RetailerTerminals)
+                .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_RetailerTerminal_Inventory");
-
-            entity.HasOne(d => d.Retailer).WithMany(p => p.RetailerTerminals)
-                .HasForeignKey(d => d.RetailerId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_RetailerTerminal_RetailerProfile1");
+                .HasConstraintName("FK_RetailerTerminal_RetailerProfile");
 
             entity.HasOne(d => d.TerminalType).WithMany(p => p.RetailerTerminals)
                 .HasForeignKey(d => d.TerminalTypeId)
@@ -2115,6 +2233,15 @@ public partial class OMSWMSDbContext : DbContext
         modelBuilder.Entity<RetailerType>(entity =>
         {
             entity.ToTable("RetailerType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<Route>(entity =>
+        {
+            entity.ToTable("Route", "crm");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
@@ -2609,32 +2736,9 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
-        modelBuilder.Entity<User>(entity =>
+        modelBuilder.Entity<UserProfile>(entity =>
         {
-            entity.HasKey(e => e.PersonId);
-
-            entity.ToTable("User", "wms");
-
-            entity.Property(e => e.PersonId).ValueGeneratedNever();
-            entity.Property(e => e.ApprovalWeight).HasDefaultValueSql("((0.00))");
-            entity.Property(e => e.CellNo).HasMaxLength(50);
-            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.EMail).HasMaxLength(50);
-
-            entity.HasOne(d => d.Person).WithOne(p => p.User)
-                .HasForeignKey<User>(d => d.PersonId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_User_Person");
-
-            entity.HasOne(d => d.UserType).WithMany(p => p.Users)
-                .HasForeignKey(d => d.UserTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_User_UserType");
-        });
-
-        modelBuilder.Entity<UserType>(entity =>
-        {
-            entity.ToTable("UserType", "wms");
+            entity.ToTable("UserProfile", "crm");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
@@ -2836,3 +2940,5 @@ public partial class OMSWMSDbContext : DbContext
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }
+
+

@@ -20,5 +20,5 @@ public partial class PushNotificationType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<PushNotification> PushNotifications { get; } = new List<PushNotification>();
+    public virtual ICollection<PushNotification> PushNotifications { get; set; } = new List<PushNotification>();
 }

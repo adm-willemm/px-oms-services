@@ -15,7 +15,7 @@ public class ProductService : IProductService
     public async Task<SpResponse> CreateProductAsync(Product product)
     {
         var result = await _productRepository.CreateAsync(product);
-        return result.GetSpResponse<Product>();
+        return result.GetSpCreateResponse<Product>();
     }
 
     public async Task<SpResponse> DeleteProductAsync(Product product)
@@ -26,7 +26,7 @@ public class ProductService : IProductService
 
     public async Task<Product?> GetProductByIdAsync(Guid productId) 
     {
-        var data = await _productRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId, false); 
+        var data = await _productRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId, true); 
         return data;
     }
 

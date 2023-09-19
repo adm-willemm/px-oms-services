@@ -6,6 +6,8 @@ public partial class Person
 
     public Guid CompanyId { get; set; }
 
+    public int? UserProfileId { get; set; }
+
     public int TitleId { get; set; }
 
     public int GenderId { get; set; }
@@ -40,35 +42,35 @@ public partial class Person
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalRequiredAuth> ApprovalRequiredAuths { get; } = new List<ApprovalRequiredAuth>();
+    public virtual ICollection<ApprovalRequiredAuth> ApprovalRequiredAuths { get; set; } = new List<ApprovalRequiredAuth>();
 
-    public virtual ICollection<CRMCaseAssignedToUser> CRMCaseAssignedToUsers { get; } = new List<CRMCaseAssignedToUser>();
+    public virtual ICollection<CRMCaseAssignedToUser> CRMCaseAssignedToUsers { get; set; } = new List<CRMCaseAssignedToUser>();
 
-    public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChange>();
+    public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; set; } = new List<CRMCaseStatusChange>();
 
-    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+    public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
 
     public virtual Company Company { get; set; } = null!;
 
-    public virtual ICollection<CompanyContactPerson> CompanyContactPeople { get; } = new List<CompanyContactPerson>();
+    public virtual ICollection<CompanyContactPerson> CompanyContactPeople { get; set; } = new List<CompanyContactPerson>();
 
-    public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
+    public virtual ICollection<CourierDriver> CourierDrivers { get; set; } = new List<CourierDriver>();
 
     public virtual Designation Designation { get; set; } = null!;
 
-    public virtual ICollection<DeviceUser> DeviceUsers { get; } = new List<DeviceUser>();
+    public virtual ICollection<DeviceUser> DeviceUsers { get; set; } = new List<DeviceUser>();
 
     public virtual Gender Gender { get; set; } = null!;
 
-    public virtual ICollection<MobileWarehouse> MobileWarehouses { get; } = new List<MobileWarehouse>();
+    public virtual ICollection<MobileWarehouse> MobileWarehouses { get; set; } = new List<MobileWarehouse>();
 
-    public virtual ICollection<PersonContactDetail> PersonContactDetails { get; } = new List<PersonContactDetail>();
+    public virtual ICollection<PersonContactDetail> PersonContactDetails { get; set; } = new List<PersonContactDetail>();
 
     public virtual Title Title { get; set; } = null!;
 
-    public virtual User? User { get; set; }
+    public virtual UserProfile? UserProfile { get; set; }
 
-    public virtual ICollection<CRMTeam> CRMTeams { get; } = new List<CRMTeam>();
+    public virtual ICollection<CRMTeam> CRMTeams { get; set; } = new List<CRMTeam>();
 
-    public virtual ICollection<Company> Companies { get; } = new List<Company>();
+    public virtual ICollection<Company> Companies { get; set; } = new List<Company>();
 }

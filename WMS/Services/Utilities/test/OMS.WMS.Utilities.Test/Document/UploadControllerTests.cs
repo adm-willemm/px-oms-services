@@ -1,10 +1,10 @@
 ﻿using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Request;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Utilities.Api.Contract;
 using OMS.WMS.Utilities.Api.Controllers.Document;
-using OMS.WMS.Utilities.Api.Infrastructure.Models.Requests;
+using OMS.WMS.Utilities.Service.Contract;
+using OMS.WMS.Utilities.Service.Models.Input;
 
 namespace OMS.WMS.Utilities.Test.Document;
 
@@ -29,7 +29,7 @@ public class UploadControllerTests
     public void Upload_ValidFile_ReturnsOkResultWithReferenceToken()
     {
         // Arrange
-        var document = new DocumentUploadDto
+        var document = new BuildingBlocks.Domain.Models.Request.DocumentUploadRequest
         {
             File = CreateFormFile("test.txt", "This is a test file.")
         };
@@ -60,7 +60,7 @@ public class UploadControllerTests
     public void Upload_InvalidFile_ReturnsBadRequest()
     {
         // Arrange
-        var document = new DocumentUploadDto
+        var document = new DocumentUploadRequest
         {
             File = CreateFormFile("test.txt", string.Empty)
         };

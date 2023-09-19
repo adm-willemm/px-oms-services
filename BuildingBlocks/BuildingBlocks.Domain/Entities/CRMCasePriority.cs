@@ -20,5 +20,5 @@ public partial class CRMCasePriority
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+    public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
 }

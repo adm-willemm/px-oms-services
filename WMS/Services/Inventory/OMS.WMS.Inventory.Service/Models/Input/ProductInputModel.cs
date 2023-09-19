@@ -31,6 +31,18 @@
         public string? Description { get; set; }
         public string? CurrencyCode { get; set; }
         public bool? EnforceUniqueness { get; set; } = false;
+        public virtual Manufacturer? Manufacturer { get; set; }
+
+        public virtual ProductCategory ProductCategory { get; set; } = null!;
+
+        public virtual ProductClass ProductClass { get; set; } = null!;
+
+        public virtual ProductStatus ProductStatus { get; set; } = null!;
+
+        public virtual ProductType ProductType { get; set; } = null!;
+
+        public virtual Supplier Supplier { get; set; } = null!;
+
     }
 
     public record DeleteProductInputModel : BaseInputModel { public Guid ProductId { get; set; } }

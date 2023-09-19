@@ -11,6 +11,8 @@ public class OMSResponse
     public string? ResponseMessage { get; set; }
     public object? ResponseData { get; set; }
 
+    public override string ToString() => JsonSerializer.Serialize(this);
+
     public static OMSResponse BadRequestResponse(object data)
     {
         return new OMSResponse
@@ -49,6 +51,16 @@ public class OMSResponse
             Status = false,
             ResponseCode = ApiStatusConstants.InternalServerError,
             ResponseMessage = errorMessage ?? ApiResponseMessages.DefaultMessages[ApiStatusConstants.InternalServerError]
+        };
+    }
+
+    public static OMSResponse UnauthorizedResponse(int code, string? errorMessage = "") 
+    {
+        return new OMSResponse
+        {
+            Status = false,
+            ResponseCode = code,
+            ResponseMessage = errorMessage ?? ApiResponseMessages.DefaultMessages[code]
         };
     }
 
@@ -133,6 +145,20 @@ public class OMSResponse
             ResponseCode = statusCode,
             ResponseMessage = isSuccess ? "Record(s) Found" : "No record(s) found",
             ResponseData = newData,
+        };
+    }
+
+    public static OMSResponse GetDownloadResponse(object data)
+    {
+        bool success = data != null;
+        int statusCode = success ? ApiStatusConstants.OK : ApiStatusConstants.NoContent;
+
+        return new OMSResponse
+        {
+            Status = success,
+            ResponseCode = statusCode,
+            ResponseMessage = success ? "File downloaded successfully" : "Failure downloading file",
+            ResponseData = data,
         };
     }
 

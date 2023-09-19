@@ -20,9 +20,9 @@ public partial class JobCardStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<JobCardOperatingTime> JobCardOperatingTimes { get; } = new List<JobCardOperatingTime>();
+    public virtual ICollection<JobCardOperatingTime> JobCardOperatingTimes { get; set; } = new List<JobCardOperatingTime>();
 
-    public virtual ICollection<JobCardStatusChange> JobCardStatusChanges { get; } = new List<JobCardStatusChange>();
+    public virtual ICollection<JobCardStatusChange> JobCardStatusChanges { get; set; } = new List<JobCardStatusChange>();
 
-    public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
+    public virtual ICollection<JobCard> JobCards { get; set; } = new List<JobCard>();
 }
