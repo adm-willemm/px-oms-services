@@ -1,5 +1,4 @@
-﻿using Azure;
-using BuildingBlocks.Domain.Entities;
+﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Enums;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;

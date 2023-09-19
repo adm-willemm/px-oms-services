@@ -375,7 +375,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _retailerService.CreateTerminal(createTerminalRequest, retailerId);
+        var result = await _retailerService.CreateTerminal(createTerminalRequest.ToRetailerTerminalDto(retailerId));
 
         // Assert
         Assert.Equal(expectedResult, result);
@@ -405,7 +405,7 @@ public class RetailerServiceTests
           .ThrowsAsync(new Exception("Failed to insert retailer teller."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTerminal(createTerminalRequest, retailerId));
+        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTerminal(createTerminalRequest.ToRetailerTerminalDto(retailerId)));
     }
 
     [Fact]
