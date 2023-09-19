@@ -59,9 +59,6 @@ public class CompanyService : ICompanyService
         if (filter.GetCompanyTypeFilter == CompanyTypeEnum.Supplier)
             response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
 
-        if (!string.IsNullOrEmpty(filter?.CompanyName))
-            response = response.Where(e => e.RetailerName == filter.CompanyName);
-
         if (filter?.CompanyType > 1)
             response = response.Where(e => e.CompanyTypeId == filter.CompanyType);
 
