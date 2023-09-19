@@ -1,8 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using Mapster;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Service.Command.Company;
+using OMS.WMS.Retailer.Data;
 
 namespace OMS.WMS.Retailer.Service.Handler.Companies;
 
@@ -24,7 +23,7 @@ public class UpdateCompanyHandler : IRequestHandler<UpdateCompanyCommand, OMSRes
 
         if (!await _companyService.UpdateCompany(result))
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(result.Adapt<CompanyDto>());
+        return OMSResponse.SuccessResponse(result.ToCompanyResponse());
     }
 
     private static BuildingBlocks.Domain.Entities.Company UpdateCompany(BuildingBlocks.Domain.Entities.Company company, UpdateCompanyRequest updateCompanyRequest)

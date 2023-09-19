@@ -1,4 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Enums;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
@@ -47,17 +47,17 @@ public class CompanyService : ICompanyService
     {
         var response = _context.Companies.AsQueryable();
 
-       // if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.All)
-       //     response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
+        if (filter.GetCompanyTypeFilter == CompanyTypeEnum.All)
+            response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
 
-       // if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Courier)
-       //     response = response.Where(x => x.Courier != null).Include(e => e.Courier);
+        if (filter.GetCompanyTypeFilter == CompanyTypeEnum.Courier)
+            response = response.Where(x => x.Courier != null).Include(e => e.Courier);
 
-       //if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Retailer)
-       //     response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
+        if (filter.GetCompanyTypeFilter == CompanyTypeEnum.Retailer)
+            response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
 
-       // if (filter.GetCompanyTypeFilter == BuildingBlocks.Domain.Enums.GetCompanyTypeFilterEnum.Supplier)
-       //     response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
+        if (filter.GetCompanyTypeFilter == CompanyTypeEnum.Supplier)
+            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
 
         if (!string.IsNullOrEmpty(filter?.CompanyName))
             response = response.Where(e => e.RetailerName == filter.CompanyName);
@@ -66,7 +66,7 @@ public class CompanyService : ICompanyService
             response = response.Where(e => e.CompanyTypeId == filter.CompanyType);
 
         response = response.Where(e => e.IsActive == filter.Status);
-        return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
+        return await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
     }
 
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()

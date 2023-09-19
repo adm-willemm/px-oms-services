@@ -106,13 +106,13 @@ public partial class RetailerProfile
 
     public virtual FinancialClass? FinancialClass { get; set; }
 
-    public virtual ICollection<RetailerNote> RetailerNotes { get; } = new List<RetailerNote>();
+    public virtual ICollection<RetailerNote> RetailerNotes { get; set; } = new List<RetailerNote>();
 
     public virtual RetailerStatus RetailerStatus { get; set; } = null!;
 
-    public virtual ICollection<RetailerTeller> RetailerTellers { get; } = new List<RetailerTeller>();
+    public virtual ICollection<RetailerTeller> RetailerTellers { get; set; } = new List<RetailerTeller>();
 
-    public virtual ICollection<RetailerTerminal> RetailerTerminals { get; } = new List<RetailerTerminal>();
+    public virtual ICollection<RetailerTerminal> RetailerTerminals { get; set; } = new List<RetailerTerminal>();
 
     public virtual RetailerType RetailerType { get; set; } = null!;
 

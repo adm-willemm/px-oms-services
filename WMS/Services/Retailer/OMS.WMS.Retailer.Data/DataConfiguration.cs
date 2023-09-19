@@ -1,10 +1,17 @@
-﻿using BuildingBlocks.Domain.Entities;
+﻿using Azure;
+using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Enums;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.Retailer.Data.Requests.Address;
 using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Data.Requests.Contact;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
 using OMS.WMS.Retailer.Data.Requests.RetailerNotes;
+using OMS.WMS.Retailer.Data.Responses.Companies;
+using OMS.WMS.Retailer.Data.Responses.Courier;
+using OMS.WMS.Retailer.Data.Responses.Retailers;
+using OMS.WMS.Retailer.Data.Responses.Supplier;
 
 namespace OMS.WMS.Retailer.Data;
 
@@ -85,6 +92,101 @@ public static class DataConfiguration
         RetailerId = retailerProfileId,
         RetailerTellerId = request.RetailerTellerId
     };
+
+    public static RetailerProfileResponse ToRetailerResponse(this RetailerProfile retailerProfile)
+    {
+        var response = new RetailerProfileResponse();
+        if (retailerProfile.IsNull())
+            return null;
+
+        response.A3Frame = retailerProfile.A3Frame;
+        response.AFramePavementSigns = retailerProfile.AFramePavementSigns;
+        response.AgeComplianceSticker = retailerProfile.AgeComplianceSticker;
+        response.APPC = retailerProfile.APPC;
+        response.ApprovedBy = retailerProfile.ApprovedBy;
+        response.B2BChannelId = retailerProfile?.B2BChannelId;
+        response.SalesClass = retailerProfile?.SalesClass;
+        response.BetslipHolder = retailerProfile?.BetslipHolder;
+        response.CashingType = retailerProfile?.CashingType;
+        response.CommissionClass = retailerProfile?.CommissionClass;
+        response.CompanyId = retailerProfile.CompanyId;
+        response.ContractExpiryDate = retailerProfile?.ContractExpiryDate;
+        response.DDRID = retailerProfile?.DDRID;
+        response.RouteNumber = retailerProfile.RouteNumber;
+        response.ITCRiskType = retailerProfile?.ITCRiskType;
+        response.ITCRiskScore = retailerProfile.ITCRiskScore;
+        response.GidaniSidewalkFlag = retailerProfile.GidaniSidewalkFlag;
+        response.GidaniJackpotSign = retailerProfile.GidaniJackpotSign;
+        response.GidaniPlaystation = retailerProfile?.GidaniPlaystation;
+        response.GidaniWallmountSign = retailerProfile.GidaniWallmountSign;
+        response.IsAutoCash = retailerProfile.IsAutoCash;
+        response.RetailerId = retailerProfile?.RetailerId;
+        response.DepositAmount = retailerProfile?.DepositAmount;
+        response.DepositPaid = retailerProfile?.DepositPaid;
+        response.OnlinePriv = retailerProfile?.OnlinePriv;
+        response.OnlineType = retailerProfile?.OnlineType;
+        response.PlayStationG1 = retailerProfile?.PlayStationG1;
+        response.PlayStationG2 = retailerProfile?.PlayStationG2;
+        response.EaziwinBetslipHolder1 = retailerProfile.EaziwinBetslipHolder1;
+        response.EaziwinBetslipHolder2 = retailerProfile.EaziwinBetslipHolder2;
+        response.EaziwinBetslipHolder3 = retailerProfile.EaziwinBetslipHolder3;
+        response.MagisterialDistrict = retailerProfile.MagisterialDistrict;
+        response.PavementFlags = retailerProfile?.PavementFlags;
+        response.PavementFlagsBase = retailerProfile?.PavementFlagsBase;
+        response.TelescopicFlags = retailerProfile?.TelescopicFlags;
+        response.WallMount = retailerProfile?.WallMount;
+        response.JackpotSignAndSleeve = retailerProfile?.JackpotSignAndSleeve;
+        return response;
+    }
+
+    public static IEnumerable<RetailerProfileResponse> ToRetailerListResponse(this IEnumerable<RetailerProfile> retailerProfiles)
+    {
+        var result = new List<RetailerProfileResponse>();
+        if (retailerProfiles?.Count() < 1)
+            return result;
+
+        result.AddRange(retailerProfiles.Select(retailerProfile => new RetailerProfileResponse()
+        {
+            A3Frame = retailerProfile.A3Frame,
+            AFramePavementSigns = retailerProfile.AFramePavementSigns,
+            AgeComplianceSticker = retailerProfile.AgeComplianceSticker,
+            APPC = retailerProfile.APPC,
+            ApprovedBy = retailerProfile.ApprovedBy,
+            B2BChannelId = retailerProfile?.B2BChannelId,
+            SalesClass = retailerProfile?.SalesClass,
+            BetslipHolder = retailerProfile?.BetslipHolder,
+            CashingType = retailerProfile?.CashingType,
+            CommissionClass = retailerProfile?.CommissionClass,
+            CompanyId = retailerProfile.CompanyId,
+            ContractExpiryDate = retailerProfile?.ContractExpiryDate,
+            DDRID = retailerProfile?.DDRID,
+            RouteNumber = retailerProfile.RouteNumber,
+            ITCRiskType = retailerProfile?.ITCRiskType,
+            ITCRiskScore = retailerProfile.ITCRiskScore,
+            GidaniSidewalkFlag = retailerProfile.GidaniSidewalkFlag,
+            GidaniJackpotSign = retailerProfile.GidaniJackpotSign,
+            GidaniPlaystation = retailerProfile?.GidaniPlaystation,
+            GidaniWallmountSign = retailerProfile.GidaniWallmountSign,
+            IsAutoCash = retailerProfile.IsAutoCash,
+            RetailerId = retailerProfile?.RetailerId,
+            DepositAmount = retailerProfile?.DepositAmount,
+            DepositPaid = retailerProfile?.DepositPaid,
+            OnlinePriv = retailerProfile?.OnlinePriv,
+            OnlineType = retailerProfile?.OnlineType,
+            PlayStationG1 = retailerProfile?.PlayStationG1,
+            PlayStationG2 = retailerProfile?.PlayStationG2,
+            EaziwinBetslipHolder1 = retailerProfile.EaziwinBetslipHolder1,
+            EaziwinBetslipHolder2 = retailerProfile.EaziwinBetslipHolder2,
+            EaziwinBetslipHolder3 = retailerProfile.EaziwinBetslipHolder3,
+            MagisterialDistrict = retailerProfile.MagisterialDistrict,
+            PavementFlags = retailerProfile?.PavementFlags,
+            PavementFlagsBase = retailerProfile?.PavementFlagsBase,
+            TelescopicFlags = retailerProfile?.TelescopicFlags,
+            WallMount = retailerProfile?.WallMount,
+            JackpotSignAndSleeve = retailerProfile?.JackpotSignAndSleeve
+        }));
+        return result;
+    }
     #endregion
 
     #region Company
@@ -138,6 +240,96 @@ public static class DataConfiguration
         RefCompanyId = request.RefCompanyId,
         HeadOfficeCompId = request.HeadOfficeCompId
     };
+
+    public static IEnumerable<CompanyProfileResponse> ToCompanyListResponse(this IEnumerable<Company> companies)   
+    {
+        var result = new List<CompanyProfileResponse>();
+        if (companies?.Count() < 1)
+            return result;
+        
+        result.AddRange(companies.Select(companyResponse => new CompanyProfileResponse()
+        {
+            BBBEEAffidavit = companyResponse.BBBEEAffidavit,
+            BBBEECertificate = companyResponse.BBBEECertificate,
+            BillToParentCompanyId = companyResponse.BillToParentCompanyId,
+            BusinessCategory = companyResponse.BusinessCategory,
+            CKRegNo = companyResponse.CKRegNo,
+            Code = companyResponse.Code,
+            CompanyTypeId = companyResponse.CompanyTypeId,
+            EvoClientId = companyResponse.EvoClientId,
+            EvoIntegrated = companyResponse.EvoIntegrated,
+            HeadOfficeCompId = companyResponse.HeadOfficeCompId,
+            IsExported = companyResponse.IsExported,
+            IsVatRegistered = companyResponse.IsVatRegistered,
+            LibraryDir = companyResponse.LibraryDir,
+            MerchantId = companyResponse.MerchantId,
+            ParentCompanyId = companyResponse.ParentCompanyId,
+            RefCompanyId = companyResponse.RefCompanyId,
+            RegionId = companyResponse.RegionId,
+            RetailerName = companyResponse.RetailerName,
+            SequenceNumber = companyResponse.SequenceNumber,
+            TaxName = companyResponse.TaxName,
+            TradingAs = companyResponse.TradingAs,
+            VatRegNumber = companyResponse.VatRegNumber,
+            CompanyContext = companyResponse.DetermineCompanyContext(),
+            RetailerProfile = companyResponse?.RetailerProfile.ToRetailerResponse(),
+            Supplier = companyResponse?.Supplier.ToSupplierResponse(),
+            Courier = companyResponse?.Courier.ToCourierResponse()
+        }));
+        return result;
+    }
+
+    public static CompanyTypeEnum DetermineCompanyContext(this Company company)
+    {
+        if (company.RetailerProfile.IsNotNull())
+            return CompanyTypeEnum.Retailer;
+
+        if (company.Supplier.IsNotNull())
+            return CompanyTypeEnum.Supplier;
+
+        if (company.Courier.IsNotNull())
+            return CompanyTypeEnum.Courier;
+
+        return CompanyTypeEnum.None;
+    }
+
+    public static CompanyProfileResponse ToCompanyResponse(this Company company)    
+    {
+        CompanyProfileResponse response = null;
+        if (company.IsNull())
+            return response;
+
+        response = new CompanyProfileResponse
+        {
+            BBBEEAffidavit = company.BBBEEAffidavit,
+            BBBEECertificate = company.BBBEECertificate,
+            BillToParentCompanyId = company.BillToParentCompanyId,
+            BusinessCategory = company.BusinessCategory,
+            CKRegNo = company.CKRegNo,
+            Code = company.Code,
+            CompanyTypeId = company.CompanyTypeId,
+            EvoClientId = company.EvoClientId,
+            EvoIntegrated = company.EvoIntegrated,
+            HeadOfficeCompId = company.HeadOfficeCompId,
+            IsExported = company.IsExported,
+            IsVatRegistered = company.IsVatRegistered,
+            LibraryDir = company.LibraryDir,
+            MerchantId = company.MerchantId,
+            ParentCompanyId = company.ParentCompanyId,
+            RefCompanyId = company.RefCompanyId,
+            RegionId = company.RegionId,
+            RetailerName = company.RetailerName,
+            SequenceNumber = company.SequenceNumber,
+            TaxName = company.TaxName,
+            TradingAs = company.TradingAs,
+            VatRegNumber = company.VatRegNumber,
+            CompanyContext = company.DetermineCompanyContext(),
+            RetailerProfile = company?.RetailerProfile.ToRetailerResponse(),
+            Supplier = company?.Supplier.ToSupplierResponse(),
+            Courier = company?.Courier.ToCourierResponse()
+        };
+        return response;
+    }
 
     #endregion
 
@@ -204,6 +396,36 @@ public static class DataConfiguration
         RetailerId = retailerId,
         Description = request.Description,
     };
+
+    #endregion
+
+    #region Supplier
+    public static SupplierResponse ToSupplierResponse(this Supplier supplier)
+    {
+        var response = new SupplierResponse();
+        if (supplier.IsNull())
+            return null;
+        
+        response.Code = supplier.Code;
+        response.Description = supplier.Description;
+        response.CompanyId = supplier.CompanyId;
+        return response;
+    }
+
+    #endregion
+
+
+    #region Courier
+    public static CourierResponse ToCourierResponse(this Courier courier)    
+    {
+        var response = new CourierResponse();
+        if (courier.IsNull())
+            return null;
+
+        response.HasSLA = courier.HasSLA;
+        response.CompanyId = courier.CompanyId;
+        return response;
+    }
 
     #endregion
 }
