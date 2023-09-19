@@ -100,8 +100,11 @@ namespace OMS.WMS.CaseManagement.Api
                     options.ClientId = readconfig.ClientId;
                     options.ClientSecret = readconfig.ClientSecret;
                     options.ResponseType = readconfig.ResponseType;
+                    options.Scope.Add(readconfig.ApiScope);
                     options.Scope.Add("openid");
+                    options.Scope.Add("email");
                     options.Scope.Add("profile");
+                    options.Scope.Add("roles");
                     options.SaveTokens = readconfig.SaveTokens;
                 });
 
@@ -136,6 +139,8 @@ namespace OMS.WMS.CaseManagement.Api
             app.UseHttpsRedirection();
             app.UseResponseCaching();
 
+            //app.UseMiddleware<AuthorizationMiddleware>();
+            app.UseAuthentication();
             app.UseAuthorization();
         }
     }
