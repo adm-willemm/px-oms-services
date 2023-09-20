@@ -2,6 +2,7 @@
 {
     public class IdentityConfig
     {
+        public string? Issuer { get; set; } 
         public string? DiscoveryUrl { get; set; }
         public string? GrantType { get; set; }
         public string? ClientData { get; set; }

@@ -88,7 +88,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddAuthentication("Bearer")
                 .AddJwtBearer("Bearer", options =>
                 {
-                    options.Authority = readconfig.DiscoveryUrl;
+                    options.Authority = readconfig.Issuer;
                     options.TokenValidationParameters = new TokenValidationParameters
                     {
                         ValidateIssuer = true,
@@ -97,7 +97,7 @@ namespace OMS.WMS.CaseManagement.Api
                 })
                 .AddOpenIdConnect(options =>
                 {
-                    options.Authority = readconfig.DiscoveryUrl; // Replace with your Identity Server URL
+                    options.Authority = readconfig.Issuer; // Replace with your Identity Server URL
                     options.ClientId = readconfig.ClientId;
                     options.ClientSecret = readconfig.ClientSecret;
                     options.ResponseType = readconfig.ResponseType;
