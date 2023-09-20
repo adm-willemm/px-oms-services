@@ -6,6 +6,7 @@ using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.Token;
 using BuildingBlocks.Infrastructure.Validation;
+using IdentityModel.Client;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.IdentityModel.Tokens;
@@ -32,10 +33,16 @@ namespace OMS.WMS.Inventory.Api
         {
             services.Configure<IdentityConfig>(Configuration.GetSection("IdentityConfig"));
             services.AddHttpContextAccessor();
-            services.AddHttpClient();
+            
 
             var config = Configuration.GetSection("IdentityConfig"); 
             IdentityConfig readconfig = config.Get<IdentityConfig>();
+
+            services.AddSingleton<IDiscoveryCache>(r =>
+            {
+                var factory = r.GetRequiredService<IHttpClientFactory>();
+                return new DiscoveryCache(readconfig.Issuer!, () => factory.CreateClient());
+            });
 
             services.AddTransient<IAddonsService, AddonsService>();
             services.AddTransient<IProductService, ProductService>();
@@ -87,15 +94,16 @@ namespace OMS.WMS.Inventory.Api
             services.AddAuthentication("Bearer")
                 .AddJwtBearer("Bearer", options =>
                 {
-                    options.Authority = readconfig.DiscoveryUrl;
+                    options.Authority = readconfig.Issuer;
                     options.TokenValidationParameters = new TokenValidationParameters
                     {
-                        ValidateAudience = false
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
                     };
                 })
                 .AddOpenIdConnect(options =>
                 {
-                    options.Authority = readconfig.DiscoveryUrl; // Replace with your Identity Server URL
+                    options.Authority = readconfig.Issuer;
                     options.ClientId = readconfig.ClientId;
                     options.ClientSecret = readconfig.ClientSecret;
                     options.ResponseType = readconfig.ResponseType;
