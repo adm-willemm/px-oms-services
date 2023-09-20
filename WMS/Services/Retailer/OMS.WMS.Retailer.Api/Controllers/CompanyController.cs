@@ -21,7 +21,7 @@ public class CompanyController : ControllerBase
     {
         var response = await _mediator.Send(new GetAllCompaniesQuery(page, pageSize, filters));
         return StatusCode(response.ResponseCode, response.ResponseData);
-    }
+    }   
 
     [Produces("application/json")]
     [HttpGet, Route("GetCompanyByRegistrationId/{registrationId}")]

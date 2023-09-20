@@ -116,7 +116,7 @@ public class DataConfigurationTests
         var retailerProfileId = Guid.NewGuid();
 
         // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.ToRetailerTerminalDb(retailerProfileId));
+        Assert.Throws<NullReferenceException>(() => request.ToRetailerTerminalDto(retailerProfileId));
     }
 
     [Fact]

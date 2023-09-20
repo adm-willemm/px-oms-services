@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models;
-using Mapster;
+﻿using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Service.Query.Retailer;
 
 namespace OMS.WMS.Retailer.Service.Handler.Retailers;
@@ -15,9 +14,6 @@ public class GetAllRetailerProfilesHandler : IRequestHandler<GetAllRetailerProfi
     public async Task<OMSResponse> Handle(GetAllRetailerProfilesQuery request, CancellationToken cancellationToken)
     {
         var response = await _retailerService.GetAllRetailerProfiles(request.Page, request.PageSize, request.GetRetailerFilter);
-        if (response?.Count() < 1)
-            return OMSResponse.CustomExistsResponse(response);
-
-        return OMSResponse.SuccessResponse(response.Adapt<IEnumerable<RetailerProfileDto>>());
+        return OMSResponse.CustomExistsResponse(response?.ToRetailerListResponse());
     }
 }
