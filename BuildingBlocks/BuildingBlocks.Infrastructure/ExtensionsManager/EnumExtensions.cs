@@ -53,6 +53,7 @@ public static class EnumExtensions
         return target.ToString().ToEnum(defaultValue);
     }
 
+
     [DebuggerStepThrough]
     public static TEnum ToEnum<TEnum>(this object? target, TEnum defaultValue) where TEnum : struct, Enum
     {
@@ -232,6 +233,11 @@ public static class EnumExtensions
         }
 
         return value?.ToString() ?? string.Empty;
+    }
+
+    public static bool IsValidEnumValue<TEnum>(this TEnum value) where TEnum : Enum
+    {
+        return Enum.IsDefined(typeof(TEnum), value);
     }
 
 }
