@@ -61,5 +61,19 @@ namespace OMS.WMS.Inventory.Api.Controllers
             var data = await _mediator.Send(new DeleteProductCommand(productInput));
             return StatusCode(data.ResponseCode, data);
         }
+
+        [HttpPut("SetProductStatus")]
+        [ServiceFilter(typeof(ValidationFilter))]
+        [ServiceFilter(typeof(ValidateProductExistsFilter))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> SetProductStatus(ProductStatusRequest request)
+        { 
+            var productInput = request.Adapt<ProductStatusInputModel>(); 
+            var data = await _mediator.Send(new UpdateProductStatusCommand(productInput));
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

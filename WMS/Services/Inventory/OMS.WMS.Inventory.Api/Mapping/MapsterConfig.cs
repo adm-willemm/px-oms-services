@@ -12,6 +12,10 @@ namespace OMS.WMS.Inventory.Api.Mapping
                 .NewConfig()
                 .Map(dest => dest.ProductId, src => src.Id);
 
+            TypeAdapterConfig<Product, ProductStatusInputModel>
+                .NewConfig()
+                .Map(dest => dest.ProductId, src => src.Id);
+
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
         }

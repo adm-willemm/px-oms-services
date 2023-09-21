@@ -1,5 +1,3 @@
-using HealthChecks.UI.Client;
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using OMS.WMS.Inventory.Api;
 using Serilog;
 
@@ -22,31 +20,12 @@ try
 
     builder.Services.ConfigureServices(builder.Configuration);
 
-
     var app = builder.Build();
 
-    // Configure the HTTP request pipeline.
-    if (app.Environment.IsDevelopment())
-    {
-        app.UseDeveloperExceptionPage();
-    }
     app.ConfigureAppBuilder(builder.Environment);
-
-    app.UseEndpoints(endpoints =>
-    {
-        endpoints.MapHealthChecks("/health", new HealthCheckOptions
-        {
-            AllowCachingResponses = false,
-            Predicate = _ => true,
-            ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
-        });
-        endpoints.MapControllers();
-    });
 
     app.Run();
 }
-
-
 catch (Exception ex)
 {
     string type = ex.GetType().Name;
@@ -54,7 +33,6 @@ catch (Exception ex)
     {
         throw;
     }
-
     Log.Fatal(ex, "Unhandled exception");
 }
 finally
