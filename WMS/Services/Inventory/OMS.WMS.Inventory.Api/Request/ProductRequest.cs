@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.Inventory.Api.Request
+﻿using BuildingBlocks.Domain.Enums;
+
+namespace OMS.WMS.Inventory.Api.Request
 {
     public record CreateProductRequest  
     {
@@ -27,5 +29,11 @@
         public int? ProductCategoryId { get; set; }
         public double? UnitPrice { get; set; }
     }  
-    public record DeleteProductRequest { public Guid ProductId { get; set; } }   
+    public record DeleteProductRequest { public Guid ProductId { get; set; } }
+
+    public record ProductStatusRequest
+    { 
+        public Guid ProductId { get; set; }
+        public ProductStatusEnum ProductStatusId { get; set; } 
+    }
 }

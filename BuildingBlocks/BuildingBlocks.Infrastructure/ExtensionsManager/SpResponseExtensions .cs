@@ -28,8 +28,11 @@ public static class SpResponseExtension
             response.Code = ApiStatusConstants.Created;
             response.Message = $"{GetClassName<T>()} Successfully Created"; 
         }
-        response.Message = $"Failure Creating {GetClassName<T>()}";
-        response.Code = ApiStatusConstants.BadRequest;
+        else
+        {
+            response.Message = $"Failure Creating {GetClassName<T>()}";
+            response.Code = ApiStatusConstants.BadRequest;
+        }
         return response; 
     }
     public static SpResponse GetSpUpdateResponse<T>(this bool result) where T : class
@@ -41,11 +44,31 @@ public static class SpResponseExtension
             response.Code = ApiStatusConstants.OK;
             response.Message = $"{GetClassName<T>()} Successfully Updated";
         }
-        response.Message = $"Failure Updating {GetClassName<T>()}";
-        response.Code = ApiStatusConstants.BadRequest;
+        else
+        {
+            response.Message = $"Failure Updating {GetClassName<T>()}";
+            response.Code = ApiStatusConstants.BadRequest;
+        }
         return response; 
     }
-    
+
+    public static SpResponse GetSpStatusSetResponse<T>(this bool result, string newStatus) where T : class
+    {
+        SpResponse response = new(); 
+        if (result)
+        {
+            response.Success = true;
+            response.Code = ApiStatusConstants.OK;
+            response.Message = $"{GetClassName<T>()} Status Successfully Set to {newStatus}";
+        }
+        else
+        {
+            response.Message = $"Failure Setting {GetClassName<T>()} Status to {newStatus}";
+            response.Code = ApiStatusConstants.BadRequest;
+        }
+        return response;
+    }
+
     public static SpResponse GetSpDeleteResponse<T>(this bool result) where T : class
     {
         SpResponse response = new();
@@ -55,8 +78,11 @@ public static class SpResponseExtension
             response.Code = ApiStatusConstants.OK;
             response.Message = $"{GetClassName<T>()} Successfully Deleted";
         }
-        response.Message = $"Failure Deleting {GetClassName<T>()}";
-        response.Code = ApiStatusConstants.BadRequest;
+        else
+        {
+            response.Message = $"Failure Deleting {GetClassName<T>()}";
+            response.Code = ApiStatusConstants.BadRequest;
+        }
         return response;
     }
 
