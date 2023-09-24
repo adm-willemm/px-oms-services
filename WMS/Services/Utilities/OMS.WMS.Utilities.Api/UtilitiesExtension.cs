@@ -23,11 +23,12 @@ namespace OMS.WMS.Utilities.Api
 
         public static void ConfigureServices(this IServiceCollection services, IConfiguration Configuration)
         {
-            services.Configure<IdentityConfig>(Configuration.GetSection("IdentityConfig"));
+            var config = Configuration.GetSection("IdentityConfig");
+
+            services.Configure<IdentityConfig>(config);
             services.AddHttpContextAccessor();
             services.AddHttpClient();
 
-            var config = Configuration.GetSection("IdentityConfig");
             IdentityConfig readconfig = config.Get<IdentityConfig>();
 
             services.RegisterMapsterConfiguration();
