@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Inventory.Service.Models.Input;
+﻿using BuildingBlocks.Domain.Enums;
+using OMS.WMS.Inventory.Service.Models.Input;
 
 namespace OMS.WMS.Inventory.Service.Service;
 
@@ -30,7 +31,7 @@ public class ProductService : IProductService
         return data;
     }
 
-    public Task<IEnumerable<Product>> GetProductsByFilterAsync(GetProductsByFiltersInputModel filters)
+    public Task<IEnumerable<Product>> GetProductsByFilterAsync(ProductsFiltersInputModel filters)
     {
         throw new NotImplementedException();
     }
@@ -39,5 +40,11 @@ public class ProductService : IProductService
     {
         var result = await _productRepository.UpdateEntityAsync(product);
         return result.GetSpUpdateResponse<Product>();
+    }
+
+    public async Task<SpResponse> UpdateProductStatusAsync(Product product) 
+    {
+        var result = await _productRepository.UpdateEntityAsync(product);
+        return result.GetSpStatusSetResponse<Product>(product.ProductStatusId.ToEnumString<ProductStatusEnum>());
     }
 }
