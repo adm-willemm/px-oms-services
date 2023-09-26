@@ -352,7 +352,6 @@ public static class DataConfiguration
         Line2 = createAddressRequest.Line2,
         Line3 = createAddressRequest.Line3,
         Line4 = createAddressRequest.Line4,
-        LinkId = createAddressRequest.LinkId,
         PostalCode = createAddressRequest.PostalCode,
         RegionId = createAddressRequest.RegionId
     };

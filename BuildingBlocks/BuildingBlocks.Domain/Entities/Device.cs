@@ -20,6 +20,8 @@ public partial class Device
 
     public string IMEI_2 { get; set; } = null!;
 
+    public string? AppVersion { get; set; }
+
     public string PlatformVersion { get; set; } = null!;
 
     public bool IsDeleted { get; set; }

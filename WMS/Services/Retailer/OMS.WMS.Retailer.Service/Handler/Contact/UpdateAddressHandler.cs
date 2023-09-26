@@ -48,7 +48,6 @@ public class UpdateAddressHandler : IRequestHandler<UpdateAddressCommand, OMSRes
         address.PostalCode = updateAddressRequest.PostalCode;
         address.City = updateAddressRequest.City;
         address.GPSCoOrdinates = updateAddressRequest.GPSCoOrdinates;
-        address.LinkId = updateAddressRequest.LinkId;
         return address;
     }
 }

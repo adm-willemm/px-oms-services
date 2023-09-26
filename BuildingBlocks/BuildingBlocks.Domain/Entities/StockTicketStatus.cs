@@ -4,8 +4,6 @@ public partial class StockTicketStatus
 {
     public int Id { get; set; }
 
-    public int StockTicketTypeId { get; set; }
-
     public string Code { get; set; } = null!;
 
     public string Description { get; set; } = null!;
@@ -23,8 +21,6 @@ public partial class StockTicketStatus
     public Guid? ModifiedBy { get; set; }
 
     public virtual ICollection<StockTicketStatusChange> StockTicketStatusChanges { get; set; } = new List<StockTicketStatusChange>();
-
-    public virtual StockTicketType StockTicketType { get; set; } = null!;
 
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowFromStatuses { get; set; } = new List<StockTicketWorkflow>();
 
