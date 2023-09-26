@@ -327,6 +327,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.SalesArea)
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
+
+            entity.HasOne(d => d.Province).WithMany(p => p.Addresses)
+                .HasForeignKey(d => d.ProvinceId)
+                .HasConstraintName("FK_Address_Province");
         });
 
         modelBuilder.Entity<AddressType>(entity =>
@@ -2207,7 +2211,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.Company).WithMany(p => p.RetailerTellers)
+            entity.HasOne(d => d.RetailerProfile).WithMany(p => p.RetailerTellers)
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerTeller_RetailerProfile");
@@ -2232,7 +2236,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.TemplateName).HasMaxLength(50);
             entity.Property(e => e.TerminalNumber).HasMaxLength(50);
 
-            entity.HasOne(d => d.Company).WithMany(p => p.RetailerTerminals)
+            entity.HasOne(d => d.RetailerProfile).WithMany(p => p.RetailerTerminals)
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerTerminal_RetailerProfile");
@@ -2958,6 +2962,4 @@ public partial class OMSWMSDbContext : DbContext
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }
-
-
 
