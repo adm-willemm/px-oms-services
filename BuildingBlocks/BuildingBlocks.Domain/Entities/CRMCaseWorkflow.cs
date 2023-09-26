@@ -2,6 +2,8 @@
 
 public partial class CRMCaseWorkflow
 {
+    public Guid Id { get; set; }
+
     public Guid WorkflowId { get; set; }
 
     public int CRMRequestTypeId { get; set; }

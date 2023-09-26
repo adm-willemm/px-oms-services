@@ -28,6 +28,8 @@ public partial class Product
 
     public bool IsDiscontinued { get; set; }
 
+    public int? mig_prod_id { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }
@@ -52,7 +54,7 @@ public partial class Product
 
     public virtual ProductType ProductType { get; set; } = null!;
 
-    public virtual Supplier Supplier { get; set; } = new()!;
+    public virtual Supplier Supplier { get; set; } = null!;
 
     public virtual ICollection<Barcode> Barcodes { get; set; } = new List<Barcode>();
 

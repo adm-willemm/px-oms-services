@@ -250,6 +250,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<StockTicketWorkflow> StockTicketWorkflows { get; set; }
 
+    public virtual DbSet<StockTicketWorkflowAction> StockTicketWorkflowActions { get; set; }
+
     public virtual DbSet<StockTransaction> StockTransactions { get; set; }
 
     public virtual DbSet<StoreType> StoreTypes { get; set; }
@@ -257,6 +259,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Suburb> Suburbs { get; set; }
 
     public virtual DbSet<Supplier> Suppliers { get; set; }
+
+    public virtual DbSet<TbldberrorLog> TbldberrorLogs { get; set; }
 
     public virtual DbSet<TerminalType> TerminalTypes { get; set; }
 
@@ -285,8 +289,6 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<WarehouseType> WarehouseTypes { get; set; }
 
     public virtual DbSet<Workflow> Workflows { get; set; }
-
-    public virtual DbSet<WorkflowStatus> WorkflowStatuses { get; set; }
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
 
@@ -319,15 +321,12 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Line4)
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
-            entity.Property(e => e.LinkId).HasMaxLength(100);
             entity.Property(e => e.PostalCode)
                 .HasMaxLength(20)
                 .HasDefaultValueSql("('')");
-
-            entity.HasOne(d => d.Region).WithMany(p => p.Addresses)
-                .HasForeignKey(d => d.RegionId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Address_Region");
+            entity.Property(e => e.SalesArea)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('')");
         });
 
         modelBuilder.Entity<AddressType>(entity =>
@@ -817,17 +816,15 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<CRMCaseWorkflow>(entity =>
         {
-            entity.HasKey(e => e.WorkflowId);
-
             entity.ToTable("CRMCaseWorkflow", "crm");
 
-            entity.Property(e => e.WorkflowId).ValueGeneratedNever();
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Action).HasMaxLength(50);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.StepName).HasMaxLength(50);
 
-            entity.HasOne(d => d.Workflow).WithOne(p => p.CRMCaseWorkflow)
-                .HasForeignKey<CRMCaseWorkflow>(d => d.WorkflowId)
+            entity.HasOne(d => d.Workflow).WithMany(p => p.CRMCaseWorkflows)
+                .HasForeignKey(d => d.WorkflowId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCaseWorkflow_Workflow");
         });
@@ -877,15 +874,21 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.BBBEECertificate).HasMaxLength(10);
             entity.Property(e => e.BusinessCategory).HasMaxLength(100);
             entity.Property(e => e.CKRegNo).HasMaxLength(100);
-            entity.Property(e => e.Code).HasMaxLength(50);
+            entity.Property(e => e.Code)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('')");
             entity.Property(e => e.CompanyName).HasMaxLength(150);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.EvoClientId).HasMaxLength(50);
             entity.Property(e => e.EvoIntegrated).HasMaxLength(50);
             entity.Property(e => e.HeadOfficeCompId).HasMaxLength(50);
             entity.Property(e => e.LibraryDir).HasMaxLength(150);
-            entity.Property(e => e.MerchantId).HasMaxLength(20);
-            entity.Property(e => e.RefCompanyId).HasMaxLength(50);
+            entity.Property(e => e.MerchantId)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.RefCompanyId)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('')");
             entity.Property(e => e.SequenceNumber).HasMaxLength(10);
             entity.Property(e => e.TaxName)
                 .HasMaxLength(100)
@@ -896,6 +899,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.VatRegNumber)
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
+
+            entity.HasOne(d => d.BillToParentCompany).WithMany(p => p.InverseBillToParentCompany)
+                .HasForeignKey(d => d.BillToParentCompanyId)
+                .HasConstraintName("FK_Company_Company1");
 
             entity.HasOne(d => d.CompanyType).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.CompanyTypeId)
@@ -908,7 +915,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.Region).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.RegionId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Company_Region");
 
             entity.HasOne(d => d.Route).WithMany(p => p.Companies)
@@ -1152,6 +1158,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasIndex(e => e.DeviceStatusId, "IX_Device_DeviceStatusId");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.AppVersion).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.IMEI_1)
                 .HasMaxLength(50)
@@ -2073,9 +2080,9 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-            entity.Property(e => e.SubDistrict)
-                .HasMaxLength(10)
-                .IsFixedLength();
+            entity.Property(e => e.MagisterialDistrict).HasMaxLength(100);
+            entity.Property(e => e.PostalCode).HasMaxLength(10);
+            entity.Property(e => e.SubDistrict).HasMaxLength(100);
 
             entity.HasOne(d => d.Country).WithMany(p => p.Regions)
                 .HasForeignKey(d => d.CountryId)
@@ -2129,16 +2136,22 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.APPC).HasMaxLength(10);
             entity.Property(e => e.ApprovedBy).HasMaxLength(20);
             entity.Property(e => e.B2BChannelId).HasMaxLength(50);
+            entity.Property(e => e.BillToRetailerId).HasMaxLength(50);
             entity.Property(e => e.CashingType).HasMaxLength(50);
+            entity.Property(e => e.Code)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("('')");
             entity.Property(e => e.CommissionClass).HasMaxLength(50);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DDRID).HasMaxLength(20);
             entity.Property(e => e.DepositAmount).HasMaxLength(50);
             entity.Property(e => e.DepositPaid).HasColumnType("datetime");
+            entity.Property(e => e.ESConnectId).HasMaxLength(20);
             entity.Property(e => e.ITCRiskType).HasMaxLength(20);
             entity.Property(e => e.MagisterialDistrict).HasMaxLength(20);
             entity.Property(e => e.OnlinePriv).HasMaxLength(20);
             entity.Property(e => e.OnlineType).HasMaxLength(20);
+            entity.Property(e => e.ReportToRetailerId).HasMaxLength(50);
             entity.Property(e => e.RetailerId).HasMaxLength(50);
             entity.Property(e => e.SalesClass).HasMaxLength(20);
             entity.Property(e => e.StoreType).HasMaxLength(100);
@@ -2194,7 +2207,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.RetailerProfile).WithMany(p => p.RetailerTellers)
+            entity.HasOne(d => d.Company).WithMany(p => p.RetailerTellers)
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerTeller_RetailerProfile");
@@ -2219,7 +2232,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.TemplateName).HasMaxLength(50);
             entity.Property(e => e.TerminalNumber).HasMaxLength(50);
 
-            entity.HasOne(d => d.RetailerProfile).WithMany(p => p.RetailerTerminals)
+            entity.HasOne(d => d.Company).WithMany(p => p.RetailerTerminals)
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerTerminal_RetailerProfile");
@@ -2548,16 +2561,9 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.ToTable("StockTicketStatus", "wms");
 
-            entity.HasIndex(e => e.StockTicketTypeId, "IX_StockTicketStatus_StockTicketTypeId");
-
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-
-            entity.HasOne(d => d.StockTicketType).WithMany(p => p.StockTicketStatuses)
-                .HasForeignKey(d => d.StockTicketTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_StockTicketStatus_StockTicketType");
         });
 
         modelBuilder.Entity<StockTicketStatusChange>(entity =>
@@ -2594,38 +2600,57 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<StockTicketWorkflow>(entity =>
         {
-            entity.HasKey(e => e.WorkflowId);
-
             entity.ToTable("StockTicketWorkflow", "wms");
 
-            entity.Property(e => e.WorkflowId).ValueGeneratedNever();
-            entity.Property(e => e.Action).HasMaxLength(50);
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.StepName).HasMaxLength(50);
+            entity.Property(e => e.Description)
+                .HasMaxLength(150)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.ExtendedActionTypeHandler)
+                .HasMaxLength(150)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.ProcessTypeCode)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.TypicalRoleType)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.FromStatus).WithMany(p => p.StockTicketWorkflowFromStatuses)
                 .HasForeignKey(d => d.FromStatusId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicketWorkflow_StockTicketStatus");
 
-            entity.HasOne(d => d.StockTicketType).WithMany(p => p.StockTicketWorkflows)
-                .HasForeignKey(d => d.StockTicketTypeId)
+            entity.HasOne(d => d.NoteType).WithMany(p => p.StockTicketWorkflows)
+                .HasForeignKey(d => d.NoteTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicketWorkflow_StockTicketType");
 
+            entity.HasOne(d => d.StockTicketWorkflowAction).WithMany(p => p.StockTicketWorkflows)
+                .HasForeignKey(d => d.StockTicketWorkflowActionId)
+                .HasConstraintName("FK_StockTicketWorkflow_StockTicketWorkflowAction");
+
             entity.HasOne(d => d.ToStatus).WithMany(p => p.StockTicketWorkflowToStatuses)
                 .HasForeignKey(d => d.ToStatusId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicketWorkflow_StockTicketStatus1");
 
-            entity.HasOne(d => d.Warehouse).WithMany(p => p.StockTicketWorkflows)
-                .HasForeignKey(d => d.WarehouseId)
-                .HasConstraintName("FK_StockTicketWorkflow_Warehouse");
+            entity.HasOne(d => d.WarehouseType).WithMany(p => p.StockTicketWorkflows)
+                .HasForeignKey(d => d.WarehouseTypeID)
+                .HasConstraintName("FK_StockTicketWorkflow_WarehouseType");
 
-            entity.HasOne(d => d.Workflow).WithOne(p => p.StockTicketWorkflow)
-                .HasForeignKey<StockTicketWorkflow>(d => d.WorkflowId)
+            entity.HasOne(d => d.Workflow).WithMany(p => p.StockTicketWorkflows)
+                .HasForeignKey(d => d.WorkflowId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicketWorkflow_Workflow");
+        });
+
+        modelBuilder.Entity<StockTicketWorkflowAction>(entity =>
+        {
+            entity.ToTable("StockTicketWorkflowAction", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
         });
 
         modelBuilder.Entity<StockTransaction>(entity =>
@@ -2693,6 +2718,20 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey<Supplier>(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Supplier_Company");
+        });
+
+        modelBuilder.Entity<TbldberrorLog>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("TbldberrorLog");
+
+            entity.Property(e => e.DbErrorDate).HasColumnType("datetime");
+            entity.Property(e => e.DbErrorId).ValueGeneratedOnAdd();
+            entity.Property(e => e.DbErrorLocation)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.DbErrorMsg).IsUnicode(false);
         });
 
         modelBuilder.Entity<TerminalType>(entity =>
@@ -2899,31 +2938,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
 
-            entity.HasOne(d => d.WorkflowStatus).WithMany(p => p.Workflows)
-                .HasForeignKey(d => d.WorkflowStatusId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_Workflow_WorkflowStatus");
-
             entity.HasOne(d => d.WorkflowType).WithMany(p => p.Workflows)
                 .HasForeignKey(d => d.WorkflowTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Workflow_WorkflowType");
-        });
-
-        modelBuilder.Entity<WorkflowStatus>(entity =>
-        {
-            entity.ToTable("WorkflowStatus", "wrkflw");
-
-            entity.HasIndex(e => e.WorkflowTypeId, "IX_WorkflowStatus_WorkflowTypeId");
-
-            entity.Property(e => e.Code).HasMaxLength(20);
-            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.Description).HasMaxLength(100);
-
-            entity.HasOne(d => d.WorkflowType).WithMany(p => p.WorkflowStatuses)
-                .HasForeignKey(d => d.WorkflowTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_WorkflowStatus_WorkflowType");
         });
 
         modelBuilder.Entity<WorkflowType>(entity =>
@@ -2940,5 +2958,6 @@ public partial class OMSWMSDbContext : DbContext
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }
+
 
 

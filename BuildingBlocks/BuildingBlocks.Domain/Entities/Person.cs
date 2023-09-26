@@ -30,6 +30,8 @@ public partial class Person
 
     public string Department { get; set; } = null!;
 
+    public int? mig_pers_id { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }

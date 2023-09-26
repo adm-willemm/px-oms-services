@@ -34,16 +34,14 @@ public class ContactServiceTests
             AddressTypeId = addressTypeId,
             RegionId = regionId,
             City = "CapeTown",
-            PostalCode = "ETY-1249",
-            LinkId = "https://www.linkedmaps.com"
+            PostalCode = "ETY-1249"
         };
 
         var expectedResult = new Address
         {
             RegionId = regionId,
             City = "CapeTown",
-            PostalCode = "ETY-1249",
-            LinkId = "https://www.linkedmaps.com"
+            PostalCode = "ETY-1249"
         };
 
         _repositoryAddressMock.Setup(repo => repo.InsertAsync(It.IsAny<Address>(), default)).ReturnsAsync(expectedResult);
@@ -162,8 +160,7 @@ public class ContactServiceTests
         {
             RegionId = regionId,
             City = "CapeTown",
-            PostalCode = "ETY-1249",
-            LinkId = validLinkId
+            PostalCode = "ETY-1249"
 
         };
         _repositoryAddressMock
@@ -171,11 +168,12 @@ public class ContactServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _contactService.GetAddressByLinkId(validLinkId);
+        throw new NotSupportedException("'linkid' has been removed");
+        //var result = await _contactService.GetAddressByLinkId(validLinkId);
 
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(expectedResult, result);
+        //// Assert
+        //Assert.NotNull(result);
+        //Assert.Equal(expectedResult, result);
     }
 
     [Fact]
@@ -188,10 +186,11 @@ public class ContactServiceTests
             .ReturnsAsync((Address)null);
 
         // Act
-        var result = await _contactService.GetAddressByLinkId(invalidLinkId);
+        throw new NotSupportedException("'linkid' has been removed");
+        //var result = await _contactService.GetAddressByLinkId(invalidLinkId);
 
-        // Assert
-        Assert.Null(result);
+        //// Assert
+        //Assert.Null(result);
     }
 
     [Fact]
@@ -205,7 +204,8 @@ public class ContactServiceTests
             .ThrowsAsync(expectedException);
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _contactService.GetAddressByLinkId(errorLinkId));
+        throw new NotSupportedException("'linkid' has been removed");
+        //await Assert.ThrowsAsync<Exception>(() => _contactService.GetAddressByLinkId(errorLinkId));
     }
 
     [Fact]

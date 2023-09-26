@@ -36,6 +36,8 @@ public partial class Warehouse
 
     public bool AllowBinLocations { get; set; }
 
+    public int? mig_wh_id { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }
@@ -67,8 +69,6 @@ public partial class Warehouse
     public virtual ICollection<StockTicket> StockTicketFromWarehouses { get; set; } = new List<StockTicket>();
 
     public virtual ICollection<StockTicket> StockTicketToWarehouses { get; set; } = new List<StockTicket>();
-
-    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflow>();
 
     public virtual ICollection<StockTransaction> StockTransactions { get; set; } = new List<StockTransaction>();
 

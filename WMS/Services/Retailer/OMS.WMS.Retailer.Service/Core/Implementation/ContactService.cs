@@ -78,8 +78,8 @@ public class ContactService : IContactService
         return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
 
-    public async Task<Address> GetAddressByLinkId(string linkId)
-    => await _addressRepository.GetAsync(x => x.LinkId == linkId);
+    //public async Task<Address> GetAddressByLinkId(string linkId)
+    //=> await _addressRepository.GetAsync(x => x.LinkId == linkId);
 
     public async Task<Person> GetPersonByIdNumber(string idNumber)
     => await _personRepository.GetAsync(x => x.IDNumber == idNumber);
