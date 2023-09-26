@@ -6,8 +6,8 @@ using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.Token;
 using BuildingBlocks.Infrastructure.Validation;
-using IdentityModel.Client;
-using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using HealthChecks.UI.Client;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -33,16 +33,10 @@ namespace OMS.WMS.Inventory.Api
         {
             services.Configure<IdentityConfig>(Configuration.GetSection("IdentityConfig"));
             services.AddHttpContextAccessor();
-            
+            services.AddHttpClient();
 
             var config = Configuration.GetSection("IdentityConfig"); 
             IdentityConfig readconfig = config.Get<IdentityConfig>();
-
-            services.AddSingleton<IDiscoveryCache>(r =>
-            {
-                var factory = r.GetRequiredService<IHttpClientFactory>();
-                return new DiscoveryCache(readconfig.Issuer!, () => factory.CreateClient());
-            });
 
             services.AddTransient<IAddonsService, AddonsService>();
             services.AddTransient<IProductService, ProductService>();
@@ -56,6 +50,7 @@ namespace OMS.WMS.Inventory.Api
             services.AddValidationService<CreateProductRequest, CreateProductValidator>();
             services.AddValidationService<UpdateProductRequest, UpdateProductValidator>();
             services.AddValidationService<DeleteProductRequest, DeleteProductValidator>();
+            services.AddValidationService<ProductStatusRequest, UpdateProductStatusValidator>();
 
             services.AddSingleton<IReportManager, ReportManager>();
 
@@ -98,7 +93,7 @@ namespace OMS.WMS.Inventory.Api
                     options.TokenValidationParameters = new TokenValidationParameters
                     {
                         ValidateIssuer = true,
-                        ValidateAudience = true,
+                        ValidateAudience = false,
                     };
                 })
                 .AddOpenIdConnect(options =>
@@ -125,6 +120,12 @@ namespace OMS.WMS.Inventory.Api
 
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
+            // Configure the HTTP request pipeline.
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+
             HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
 
             var myAllowedOrigins = "_myAllowedOrigins";
@@ -152,6 +153,17 @@ namespace OMS.WMS.Inventory.Api
             //app.UseMiddleware<AuthorizationMiddleware>();
             app.UseAuthentication();
             app.UseAuthorization();
+
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapHealthChecks("/health", new HealthCheckOptions
+                {
+                    AllowCachingResponses = false,
+                    Predicate = _ => true,
+                    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
+                });
+                endpoints.MapControllers();
+            });
         }
     }
 }

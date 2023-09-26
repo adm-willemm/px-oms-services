@@ -2,6 +2,6 @@
 
 public class CourierResponse
 {
-    public Guid Id { get; set; }
+    public Guid CompanyId { get; set; }
     public bool HasSLA { get; set; }
 }

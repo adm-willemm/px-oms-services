@@ -1,7 +1,6 @@
-﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using FluentValidation.Results;
-using Mapster;
+using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
 using OMS.WMS.Retailer.Data.Validators.Retailers;
 using OMS.WMS.Retailer.Service.Command.Retailer;
@@ -28,7 +27,7 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSR
         var response = await _retailerService.CreateRetailerProfile(request.CreateRetailerProfileRequest, request.CompanyId);
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.Adapt<RetailerProfileDto>());
+        return OMSResponse.SuccessResponse(response.ToRetailerResponse());
     }
 
     private static ValidationResult ValidateRequest(CreateRetailerProfileRequest createRetailerProfileRequest)

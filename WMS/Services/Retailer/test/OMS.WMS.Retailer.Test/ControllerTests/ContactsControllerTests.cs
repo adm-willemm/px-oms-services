@@ -34,8 +34,7 @@ public class ContactsControllerTests
             AddressTypeId = addressTypeId,
             RegionId = regionId,
             City = "CapeTown",
-            PostalCode = "ETY-1249",
-            LinkId = "https://www.linkedmaps.com"
+            PostalCode = "ETY-1249"
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateAddressCommand>(), default))
@@ -72,8 +71,7 @@ public class ContactsControllerTests
             AddressTypeId = addressTypeId,
             RegionId = regionId,
             City = "CapeTown",
-            PostalCode = "ETY-1249",
-            LinkId = "https://www.linkedmaps.com"
+            PostalCode = "ETY-1249"
         };
 
 

@@ -20,7 +20,9 @@ public partial class Address
 
     public string GPSCoOrdinates { get; set; } = null!;
 
-    public string LinkId { get; set; } = null!;
+    public string SalesArea { get; set; } = null!;
+
+    public int? mig_addr_id { get; set; }
 
     public bool IsDeleted { get; set; }
 
@@ -37,6 +39,4 @@ public partial class Address
     public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
 
     public virtual ICollection<CompanyAddress> CompanyAddresses { get; set; } = new List<CompanyAddress>();
-
-    public virtual Region Region { get; set; } = null!;
 }

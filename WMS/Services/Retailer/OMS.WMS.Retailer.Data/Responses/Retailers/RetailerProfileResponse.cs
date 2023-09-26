@@ -49,8 +49,7 @@ public class RetailerProfileResponse
     public int? GidaniPlaystation { get; set; }
     public int? GidaniJackpotSign { get; set; }
     public int? GidaniWallmountSign { get; set; }
-    public int? AgeComplianceSticker { get; set; }
-    public CompanyProfileResponse Company { get; set; }
+    public int? AgeComplianceSticker { get; set; }    
     public FinancialClassResponse FinancialClass { get; set; }
     public RetailerTypeResponse RetailerType { get; set; }
     public StoreTypeResponse StoreTypeNavigation { get; set; }

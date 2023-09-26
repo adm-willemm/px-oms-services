@@ -18,7 +18,9 @@ public partial class Company
 
     public string TradingAs { get; set; } = null!;
 
-    public Guid RegionId { get; set; }
+    public Guid? RegionId { get; set; }
+
+    public Guid? SalesPersonId { get; set; }
 
     public int RouteId { get; set; }
 
@@ -48,6 +50,8 @@ public partial class Company
 
     public string? EvoIntegrated { get; set; }
 
+    public int? mig_comp_id { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsExported { get; set; }
@@ -61,6 +65,8 @@ public partial class Company
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual Company? BillToParentCompany { get; set; }
 
     public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
 
@@ -78,13 +84,15 @@ public partial class Company
 
     public virtual ICollection<Device> Devices { get; set; } = new List<Device>();
 
+    public virtual ICollection<Company> InverseBillToParentCompany { get; set; } = new List<Company>();
+
     public virtual ICollection<Company> InverseParentCompany { get; set; } = new List<Company>();
 
     public virtual Company? ParentCompany { get; set; }
 
     public virtual ICollection<Person> PeopleNavigation { get; set; } = new List<Person>();
 
-    public virtual Region Region { get; set; } = null!;
+    public virtual Region? Region { get; set; }
 
     public virtual RetailerProfile? RetailerProfile { get; set; }
 

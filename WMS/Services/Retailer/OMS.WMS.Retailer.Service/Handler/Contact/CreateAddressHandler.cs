@@ -15,14 +15,15 @@ public class CreateAddressHandler : IRequestHandler<CreateAddressCommand, OMSRes
 
     public async Task<OMSResponse> Handle(CreateAddressCommand request, CancellationToken cancellationToken)
     {
-        var response = await _addressService.GetAddressByLinkId(request.CreateAddressRequest.LinkId);
-        if (response.IsNotNull())
-            return OMSResponse.CustomExistsResponse(response);
+        throw new NotSupportedException("'LinkId' has been removed!");
+        //var response = await _addressService.GetAddressByLinkId(request.CreateAddressRequest.LinkId);
+        //if (response.IsNotNull())
+        //    return OMSResponse.CustomExistsResponse(response);
 
-        var result = await _addressService.CreateAddress(request.CreateAddressRequest);
-        if (result.IsNull())
-            return OMSResponse.CustomResponse(false);
+        //var result = await _addressService.CreateAddress(request.CreateAddressRequest);
+        //if (result.IsNull())
+        //    return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.SuccessResponse(result.Adapt<AddressDto>());
+        //return OMSResponse.SuccessResponse(result.Adapt<AddressDto>());
     }
 }

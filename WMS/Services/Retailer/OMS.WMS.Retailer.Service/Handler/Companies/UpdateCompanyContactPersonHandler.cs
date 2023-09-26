@@ -9,9 +9,11 @@ namespace OMS.WMS.Retailer.Service.Handler.Companies;
 public class UpdateCompanyContactPersonHandler : IRequestHandler<UpdateCompanyContactPersonCommand, OMSResponse>
 {
     private readonly ICompanyService _companyService;
-    public UpdateCompanyContactPersonHandler(ICompanyService companyService)
+    private readonly IContactService _contactService;
+    public UpdateCompanyContactPersonHandler(ICompanyService companyService, IContactService contactService)
     {
         _companyService = companyService;
+        _contactService = contactService;
     }
     public async Task<OMSResponse> Handle(UpdateCompanyContactPersonCommand request, CancellationToken cancellationToken)
     {
@@ -24,6 +26,10 @@ public class UpdateCompanyContactPersonHandler : IRequestHandler<UpdateCompanyCo
         if (companyContactResult.IsNull())
             return OMSResponse.CustomExistsResponse(companyContactResult);
 
+        var contactType = await _contactService.GetContactTypeById(companyContactRequest.ContactTypeId);
+        if (contactType.IsNull())
+            return OMSResponse.BadRequestResponse("Contact Type Does Not Exist");
+
         companyContactResult = UpdateCompanyContact(companyContactResult, companyContactRequest);
         if (!await _companyService.UpdateCompanyContact(companyContactResult))
             return OMSResponse.CustomResponse(false);
@@ -32,8 +38,8 @@ public class UpdateCompanyContactPersonHandler : IRequestHandler<UpdateCompanyCo
 
     private static CompanyContactPerson UpdateCompanyContact(CompanyContactPerson company, UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest)
     {
-        company.PersonId = updateCompanyContactPersonRequest.PersonId;
         company.ContactTypeId = updateCompanyContactPersonRequest.ContactTypeId;
+        company.IsPrimary = updateCompanyContactPersonRequest.IsPrimary;
         return company;
     }
 }

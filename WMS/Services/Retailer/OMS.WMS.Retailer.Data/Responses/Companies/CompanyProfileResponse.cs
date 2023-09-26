@@ -1,4 +1,6 @@
-﻿using OMS.WMS.Retailer.Data.Responses.Courier;
+﻿using BuildingBlocks.Domain.Enums;
+using OMS.WMS.Retailer.Data.Requests.Companies;
+using OMS.WMS.Retailer.Data.Responses.Courier;
 using OMS.WMS.Retailer.Data.Responses.Regions;
 using OMS.WMS.Retailer.Data.Responses.Retailers;
 using OMS.WMS.Retailer.Data.Responses.Supplier;
@@ -14,7 +16,7 @@ public class CompanyProfileResponse
     public string Code { get; set; } = null!;
     public string RetailerName { get; set; } = null!;
     public string TradingAs { get; set; } = null!;
-    public Guid RegionId { get; set; }
+    public Guid? RegionId { get; set; }
     public string RefCompanyId { get; set; } = null!;
     public string BusinessCategory { get; set; } = null!;
     public bool IsVatRegistered { get; set; }
@@ -25,6 +27,7 @@ public class CompanyProfileResponse
     public string SequenceNumber { get; set; }
     public string LibraryDir { get; set; }
     public string BBBEECertificate { get; set; }
+    public CompanyTypeEnum CompanyContext { get; set; } = CompanyTypeEnum.None;
     public string BBBEEAffidavit { get; set; }
     public string EvoClientId { get; set; }
     public string EvoIntegrated { get; set; }

@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.Helpers;
-using Microsoft.AspNetCore.Http;
-using OMS.WMS.Inventory.Service.Infrastructure.Commands.ProductCommands;
+﻿using OMS.WMS.Inventory.Service.Infrastructure.Commands.ProductCommands;
 
 namespace OMS.WMS.Inventory.Service.Infrastructure.Handlers.ProductHandlers;
 

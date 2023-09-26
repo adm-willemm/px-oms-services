@@ -1,10 +1,8 @@
 ﻿namespace BuildingBlocks.Domain.Entities;
 
-public partial class WorkflowStatus
+public partial class StockTicketWorkflowAction
 {
     public int Id { get; set; }
-
-    public int WorkflowTypeId { get; set; }
 
     public string Code { get; set; } = null!;
 
@@ -22,7 +20,5 @@ public partial class WorkflowStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual WorkflowType WorkflowType { get; set; } = null!;
-
-    public virtual ICollection<Workflow> Workflows { get; set; } = new List<Workflow>();
+    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflow>();
 }

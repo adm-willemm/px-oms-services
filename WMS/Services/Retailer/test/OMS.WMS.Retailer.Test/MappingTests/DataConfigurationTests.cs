@@ -116,7 +116,7 @@ public class DataConfigurationTests
         var retailerProfileId = Guid.NewGuid();
 
         // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.ToRetailerTerminalDb(retailerProfileId));
+        Assert.Throws<NullReferenceException>(() => request.ToRetailerTerminalDto(retailerProfileId));
     }
 
     [Fact]
@@ -304,7 +304,6 @@ public class DataConfigurationTests
         Assert.Equal(createAddressRequest.Line2, result.Line2);
         Assert.Equal(createAddressRequest.Line3, result.Line3);
         Assert.Equal(createAddressRequest.Line4, result.Line4);
-        Assert.Equal(createAddressRequest.LinkId, result.LinkId);
         Assert.Equal(createAddressRequest.PostalCode, result.PostalCode);
         Assert.Equal(createAddressRequest.RegionId, result.RegionId);
     }

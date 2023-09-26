@@ -10,7 +10,15 @@ public partial class RetailerProfile
 
     public string RetailerId { get; set; } = null!;
 
+    public string? ReportToRetailerId { get; set; }
+
+    public string? BillToRetailerId { get; set; }
+
+    public string Code { get; set; } = null!;
+
     public string OnlineType { get; set; } = null!;
+
+    public string? ESConnectId { get; set; }
 
     public string OnlinePriv { get; set; } = null!;
 
@@ -91,6 +99,8 @@ public partial class RetailerProfile
     public int? GidaniWallmountSign { get; set; }
 
     public int? AgeComplianceSticker { get; set; }
+
+    public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }
 

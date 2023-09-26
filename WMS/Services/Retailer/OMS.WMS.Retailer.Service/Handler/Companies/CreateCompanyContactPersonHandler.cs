@@ -31,6 +31,10 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result);
 
+        var contactType = await _contactService.GetContactTypeById(newCompanyContactRequest.ContactTypeId);
+        if (contactType.IsNull())
+            return OMSResponse.BadRequestResponse("Contact Type Does Not Exist");
+
         var response = await _companyService.CreateCompanyContactPerson(newCompanyContactRequest, request.CompanyId);
 
         if (response.IsNull())

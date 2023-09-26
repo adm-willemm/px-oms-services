@@ -9,3 +9,5 @@ global using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 global using Mapster;
 global using OMS.WMS.Inventory.Service.Contract;
 global using OMS.WMS.Inventory.Service.Infrastructure.Queries;
+global using BuildingBlocks.Infrastructure.Helpers;
+global using Microsoft.AspNetCore.Http;

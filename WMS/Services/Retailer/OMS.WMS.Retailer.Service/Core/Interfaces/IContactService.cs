@@ -15,8 +15,9 @@ public interface IContactService
     Task<Person> GetPersonByIdNumber(string idNumber);
     Task<Person> GetPersonByPersonId(Guid personId);
     Task<IEnumerable<Person>> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize);
-    Task<Address> GetAddressByLinkId(string linkId);
+    //Task<Address> GetAddressByLinkId(string linkId);
     Task<IEnumerable<Region>> GetRegions();
     Task<IEnumerable<AddressType>> GetAddressTypes();
     Task<IEnumerable<ContactType>> GetContactTypes();
+    Task<ContactType> GetContactTypeById(int id);
 }
