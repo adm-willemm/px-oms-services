@@ -22,6 +22,8 @@ public partial class Province
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual ICollection<Address> Addresses { get; set; } = new List<Address>();
+
     public virtual Country Country { get; set; } = null!;
 
     public virtual ICollection<Region> Regions { get; set; } = new List<Region>();
