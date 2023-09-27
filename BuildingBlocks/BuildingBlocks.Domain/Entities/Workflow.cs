@@ -6,9 +6,7 @@ public partial class Workflow
 
     public int WorkflowTypeId { get; set; }
 
-    public int WorkflowStatusId { get; set; }
-
-    public Guid? ModifiedBy { get; set; }
+    public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }
 
@@ -18,13 +16,11 @@ public partial class Workflow
 
     public DateTimeOffset? Modified { get; set; }
 
-    public bool IsDeleted { get; set; }
+    public Guid? ModifiedBy { get; set; }
 
-    public virtual CRMCaseWorkflow? CRMCaseWorkflow { get; set; }
+    public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflows { get; set; } = new List<CRMCaseWorkflow>();
 
-    public virtual StockTicketWorkflow? StockTicketWorkflow { get; set; }
-
-    public virtual WorkflowStatus WorkflowStatus { get; set; } = null!;
+    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflow>();
 
     public virtual WorkflowType WorkflowType { get; set; } = null!;
 }

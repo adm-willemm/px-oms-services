@@ -16,7 +16,7 @@ public class CompanyProfileResponse
     public string Code { get; set; } = null!;
     public string RetailerName { get; set; } = null!;
     public string TradingAs { get; set; } = null!;
-    public Guid RegionId { get; set; }
+    public Guid? RegionId { get; set; }
     public string RefCompanyId { get; set; } = null!;
     public string BusinessCategory { get; set; } = null!;
     public bool IsVatRegistered { get; set; }
