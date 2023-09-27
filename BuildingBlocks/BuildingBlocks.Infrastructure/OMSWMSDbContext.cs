@@ -2207,10 +2207,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(20)
                 .IsUnicode(false);
 
-            entity.HasOne(d => d.Company).WithMany(p => p.RetailerTellers)
-                .HasForeignKey(d => d.CompanyId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_RetailerTeller_RetailerProfile");
+            //entity.HasOne(d => d.Company).WithMany(p => p.RetailerTellers)
+            //    .HasForeignKey(d => d.CompanyId)
+            //    .OnDelete(DeleteBehavior.ClientSetNull)
+            //    .HasConstraintName("FK_RetailerTeller_RetailerProfile");
         });
 
         modelBuilder.Entity<RetailerTerminal>(entity =>
@@ -2232,10 +2232,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.TemplateName).HasMaxLength(50);
             entity.Property(e => e.TerminalNumber).HasMaxLength(50);
 
-            entity.HasOne(d => d.Company).WithMany(p => p.RetailerTerminals)
-                .HasForeignKey(d => d.CompanyId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_RetailerTerminal_RetailerProfile");
+            //entity.HasOne(d => d.Company).WithMany(p => p.RetailerTerminals)
+            //    .HasForeignKey(d => d.CompanyId)
+            //    .OnDelete(DeleteBehavior.ClientSetNull)
+            //    .HasConstraintName("FK_RetailerTerminal_RetailerProfile");
 
             entity.HasOne(d => d.TerminalType).WithMany(p => p.RetailerTerminals)
                 .HasForeignKey(d => d.TerminalTypeId)
