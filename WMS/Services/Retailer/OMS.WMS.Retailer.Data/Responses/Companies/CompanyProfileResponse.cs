@@ -26,9 +26,9 @@ public class CompanyProfileResponse
     public string HeadOfficeCompId { get; set; }
     public string SequenceNumber { get; set; }
     public string LibraryDir { get; set; }
-    public string BBBEECertificate { get; set; }
+    public bool BBBEECertificate { get; set; }
     public CompanyTypeEnum CompanyContext { get; set; } = CompanyTypeEnum.None;
-    public string BBBEEAffidavit { get; set; }
+    public bool BBBEEAffidavit { get; set; }
     public string EvoClientId { get; set; }
     public string EvoIntegrated { get; set; }
     public bool IsExported { get; set; }  

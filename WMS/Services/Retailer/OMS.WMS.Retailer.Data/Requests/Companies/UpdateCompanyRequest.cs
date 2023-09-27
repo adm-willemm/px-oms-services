@@ -15,8 +15,8 @@ public class UpdateCompanyRequest
     public string MerchantId { get; set; } = null!;
     public string SequenceNumber { get; set; }
     public string LibraryDir { get; set; } = null!;
-    public string BBBEECertificate { get; set; }
-    public string BBBEEAffidavit { get; set; }
+    public bool BBBEECertificate { get; set; }
+    public bool BBBEEAffidavit { get; set; }
     public string EvoClientId { get; set; }
     public string EvoIntegrated { get; set; }
     public bool IsExported { get; set; }
