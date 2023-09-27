@@ -19,12 +19,14 @@ public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
     public string Line4 { get; set; } = null!;
     public string PostalCode { get; set; } = null!;
     public string? City { get; set; }
+    public int? ProvinceId { get; set; }
     public string GPSCoOrdinates { get; set; } = null!;
     public string SalesArea { get; set; } = null!;
     public int? mig_addr_id { get; set; }
 
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
     public IList<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
+    public ProvinceDto? Province { get; set; }
 }
 public class AddressTypeDto : BaseDtoReferenceType<AddressTypeDto, Entities.AddressType>
 {
@@ -150,8 +152,14 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public string? HeadOfficeCompId { get; set; }
     public string? SequenceNumber { get; set; }
     public string LibraryDir { get; set; } = null!;
-    public string? BBBEECertificate { get; set; }
-    public string? BBBEEAffidavit { get; set; }
+    public bool BBBEECertificate { get; set; }
+    public bool BBBEEAffidavit { get; set; }
+    public int BBBEECertificateLevel { get; set; }
+    public int BBBEEAffidavitLevel { get; set; }
+    public DateTimeOffset? BBBEECertificateDate { get; set; }
+    public DateTimeOffset? BBBEECertificateExpiryDate { get; set; }
+    public DateTimeOffset? BBBEEAffidavitDate { get; set; }
+    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
     public string? EvoClientId { get; set; }
     public string? EvoIntegrated { get; set; }
     public int? mig_comp_id { get; set; }
@@ -893,6 +901,7 @@ public class ProvinceDto : BaseDtoReferenceType<ProvinceDto, Entities.Province>
 {
     public int CountryId { get; set; }
 
+    public IList<AddressDto> Addresses { get; set; } = new List<AddressDto>();
     public CountryDto Country { get; set; } = null!;
     public List<RegionDto> Regions { get; set; } = new List<RegionDto>();
     public IList<SuburbDto> Suburbs { get; set; } = new List<SuburbDto>();
@@ -1260,11 +1269,11 @@ public class StockTicketWorkflowDto : BaseDtoType<StockTicketWorkflowDto, Entiti
     public string Description { get; set; } = null!;
     public int SortId { get; set; }
 
-    public virtual StockTicketStatusDto? FromStatus { get; set; }
-    public virtual StockTicketTypeDto NoteType { get; set; } = null!;
-    public virtual StockTicketWorkflowActionDto? StockTicketWorkflowAction { get; set; }
-    public virtual StockTicketStatusDto? ToStatus { get; set; }
-    public virtual WarehouseTypeDto? WarehouseType { get; set; }
+    public StockTicketStatusDto? FromStatus { get; set; }
+    public StockTicketTypeDto NoteType { get; set; } = null!;
+    public StockTicketWorkflowActionDto? StockTicketWorkflowAction { get; set; }
+    public StockTicketStatusDto? ToStatus { get; set; }
+    public WarehouseTypeDto? WarehouseType { get; set; }
     public WorkflowDto Workflow { get; set; } = null!;
 }
 public partial class StockTicketWorkflowActionDto : BaseDtoReferenceType<StockTicketWorkflowActionDto, Entities.StockTicketWorkflowAction>

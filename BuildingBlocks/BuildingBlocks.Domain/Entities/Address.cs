@@ -18,6 +18,8 @@ public partial class Address
 
     public string? City { get; set; }
 
+    public int? ProvinceId { get; set; }
+
     public string GPSCoOrdinates { get; set; } = null!;
 
     public string SalesArea { get; set; } = null!;
@@ -39,4 +41,6 @@ public partial class Address
     public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
 
     public virtual ICollection<CompanyAddress> CompanyAddresses { get; set; } = new List<CompanyAddress>();
+
+    public virtual Province? Province { get; set; }
 }
