@@ -42,9 +42,17 @@ public partial class Company
 
     public string LibraryDir { get; set; } = null!;
 
-    public string? BBBEECertificate { get; set; }
+    public bool BBBEECertificate { get; set; }
 
-    public string? BBBEEAffidavit { get; set; }
+    public bool BBBEEAffidavit { get; set; }
+
+    public DateTimeOffset? BBBEECertificateDate { get; set; }
+
+    public DateTimeOffset? BBBEECertificateExpiryDate { get; set; }
+
+    public DateTimeOffset? BBBEEAffidavitDate { get; set; }
+
+    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
 
     public string? EvoClientId { get; set; }
 
