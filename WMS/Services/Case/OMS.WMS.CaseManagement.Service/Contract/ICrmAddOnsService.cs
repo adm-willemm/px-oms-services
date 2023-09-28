@@ -1,11 +1,15 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Contract;
+﻿using BuildingBlocks.Domain.Entities;
 
-public interface ICrmAddOnsService
+namespace OMS.WMS.CaseManagement.Service.Contract;
+
+public interface ICrmAddonsService
 {
-    Task<OMSResponse> GetAllCaseAreaAsync();
-    Task<OMSResponse> GetAllCasePriorityAsync();
-    Task<OMSResponse> GetAllCaseProblemTypeAsync();
-    Task<OMSResponse> GetAllCaseSolutionTypeAsync();
-    Task<OMSResponse> GetAllCaseSourceAsync();
-    Task<OMSResponse> GetAllCaseTypeAsync();
+    Task<IEnumerable<CRMCaseCategory>> GetAllCaseCategoriesAsync();
+    Task<IEnumerable<CRMCasePriority>> GetAllCasePrioritiesAsync();
+    Task<IEnumerable<CRMCaseProblemReason>> GetAllCaseProblemReasonsAsync();
+    Task<IEnumerable<CRMCaseProblemType>> GetAllCaseProblemTypesAsync();
+    Task<IEnumerable<CRMCaseRequestType>> GetAllCaseRequestTypesAsync();
+    Task<IEnumerable<CRMCaseResolutionType>> GetAllCaseResolutionTypesAsync();
+    Task<IEnumerable<CRMCaseServiceType>> GetAllCaseServiceTypesAsync();
+    Task<IEnumerable<CRMCaseType>> GetAllCaseTypesAsync();
 }

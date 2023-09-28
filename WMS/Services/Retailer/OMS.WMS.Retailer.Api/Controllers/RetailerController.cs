@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Retailer;
 using OMS.WMS.Retailer.Data.Requests.Retailers;
+using OMS.WMS.Retailer.Data.Responses.Retailers;
 using OMS.WMS.Retailer.Service.Command.Retailer;
 using OMS.WMS.Retailer.Service.Query.Retailer;
 using OMS.WMS.Retailer.Service.Query.RetailerUtilities;
@@ -17,7 +19,7 @@ public class RetailerController : ControllerBase
         _mediator = mediator;
     }
 
-    [Produces("application/json")]
+    [ProducesResponseType(typeof(List<RetailerProfileResponse>), StatusCodes.Status200OK)]
     [HttpGet, Route("GetRetailers")]
     public async Task<IActionResult> GetAllRetailerProfiles([FromQuery] GetRetailerFilter getRetailerFilter, int page = 1, int pageSize = 20)
     {
@@ -25,7 +27,7 @@ public class RetailerController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
+    [ProducesResponseType(typeof(RetailerProfileResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetRetailerByRetailerId/{retailerId}")]
     public async Task<IActionResult> GetRetailerByRetailerId(string retailerId)
     {
@@ -33,7 +35,7 @@ public class RetailerController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
+    [ProducesResponseType(typeof(RetailerProfileResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetRetailerById/{id}")]
     public async Task<IActionResult> GetRetailerById(Guid id)
     {
@@ -121,40 +123,40 @@ public class RetailerController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetRetailerTellersByRetailerId/{retailerId}")]
+    [ProducesResponseType(typeof(List<RetailerTellerDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetRetailerTellersByRetailerId(Guid retailerId)
     {
         var response = await _mediator.Send(new GetRetailerTellersByRetailerIdQuery(retailerId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetPaymentMethods")]
+    [ProducesResponseType(typeof(List<PaymentMethodDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPaymentMethods()
     {
         var response = await _mediator.Send(new GetPaymentMethodsQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetFinancialClasses")]
+    [ProducesResponseType(typeof(List<FinancialClassDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetFinancialClasses()
     {
         var response = await _mediator.Send(new GetFinancialClassesQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetRetailerTypes")]
+    [ProducesResponseType(typeof(List<RetailerTypeDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetRetailerTypes()
     {
         var response = await _mediator.Send(new GetRetailerTypesQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetStoreTypes")]
+    [ProducesResponseType(typeof(List<StoreTypeDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetStoreTypes()
     {
         var response = await _mediator.Send(new GetStoreTypesQuery());

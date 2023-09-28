@@ -1,5 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Companies;
+using OMS.WMS.Retailer.Data.Responses.Companies;
 using OMS.WMS.Retailer.Service.Command.Company;
 using OMS.WMS.Retailer.Service.Query.Company;
 
@@ -15,15 +17,15 @@ public class CompanyController : ControllerBase
         _mediator = mediator;
     }
 
-    [Produces("application/json")]
+    [ProducesResponseType(typeof(List<CompanyProfileResponse>), StatusCodes.Status200OK)]
     [HttpGet, Route("GetCompanies")]
     public async Task<IActionResult> GetCompanies([FromQuery] GetCompanyFilter filters, int page = 1, int pageSize = 20)
     {
         var response = await _mediator.Send(new GetAllCompaniesQuery(page, pageSize, filters));
         return StatusCode(response.ResponseCode, response.ResponseData);
-    }   
+    }
 
-    [Produces("application/json")]
+    [ProducesResponseType(typeof(CompanyProfileResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetCompanyByRegistrationId/{registrationId}")]
     public async Task<IActionResult> GetCompanyByRegistrationId(string registrationId)
     {
@@ -31,7 +33,7 @@ public class CompanyController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
+    [ProducesResponseType(typeof(CompanyProfileResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetCompanyById/{id}")]
     public async Task<IActionResult> GetCompanyById(Guid id)
     {
@@ -111,24 +113,24 @@ public class CompanyController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetAllCompanyAddressesByCompanyId/{companyId}")]
+    [ProducesResponseType(typeof(CompanyAddressesResponse), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllCompanyAddressesByCompanyId(Guid companyId)
     {
         var response = await _mediator.Send(new GetAllCompanyAddressesByCompanyIdQuery(companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetAllCompanyContacts/{companyId}")]
+    [ProducesResponseType(typeof(CompanyContactPersonDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllCompanyContacts(Guid companyId)
     {
         var response = await _mediator.Send(new GetAllCompanyContactsQuery(companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetCompanyTypes")]
+    [ProducesResponseType(typeof(CompanyTypeDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCompanyTypes()
     {
         var response = await _mediator.Send(new GetCompanyTypesQuery());

@@ -2,18 +2,16 @@
 
 public class GetCrmCaseTypeCommandHandler : IRequestHandler<GetCrmCaseTypeQuery, OMSResponse>
 {
-    private readonly IGetQuery _getQuery;
+    private readonly ICrmAddonsService _addOns;
 
-    public GetCrmCaseTypeCommandHandler(
-                        IGetQuery getQuery)
+    public GetCrmCaseTypeCommandHandler(ICrmAddonsService addOns)
     {
-        _getQuery = getQuery;
+        _addOns = addOns;
     }
 
     public async Task<OMSResponse> Handle(GetCrmCaseTypeQuery query, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse((await _getQuery.GetAllAsync
-            <CrmCaseTypeOutputModel>(CaseQueryConstants.GetAllCrmCaseType)));
+        return OMSResponse.CustomExistsResponse(await _addOns.GetAllCaseTypesAsync());
     }
 }
 

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.RetailerNotes;
 using OMS.WMS.Retailer.Service.Command.RetailerNotes;
 using OMS.WMS.Retailer.Service.Query.RetailerNotes;
@@ -12,8 +13,8 @@ public class RetailerNoteController : ControllerBase
     private readonly IMediator _mediator;
     public RetailerNoteController(IMediator mediator) => _mediator = mediator;
 
-    [Produces("application/json")]
     [HttpGet, Route("GetRetailerNotes/{retailerId}")]
+    [ProducesResponseType(typeof(List<RetailerNoteDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetRetailerNotes(Guid retailerId)
     {
         var response = await _mediator.Send(new GetRetailerNotesQuery(retailerId));

@@ -152,8 +152,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public string? HeadOfficeCompId { get; set; }
     public string? SequenceNumber { get; set; }
     public string LibraryDir { get; set; } = null!;
-    public string BBBEECertificate { get; set; }
-    public string BBBEEAffidavit { get; set; }
+    public bool BBBEECertificate { get; set; }
+    public bool BBBEEAffidavit { get; set; }
     public int BBBEECertificateLevel { get; set; }
     public int BBBEEAffidavitLevel { get; set; }
     public DateTimeOffset? BBBEECertificateDate { get; set; }

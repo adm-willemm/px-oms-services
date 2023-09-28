@@ -1,58 +1,50 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmAddOns;
 using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
-    [Authorize]
+    //[Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class AddOnsController : ControllerBase
     {
-        private readonly ICrmAddOnsService _crmAddOnsService;
+        private readonly IMediator _mediator;
 
-        public AddOnsController(ICrmAddOnsService crmAddOnsService)
+        public AddOnsController(IMediator mediator)
         {
-            _crmAddOnsService = crmAddOnsService;
+            _mediator = mediator;
         }
-
-        [HttpGet("GetAllCaseArea")]
+         
+        [HttpGet("GetAllCaseCategories")] 
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(CrmCaseAreaOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCaseArea()
+        [ProducesResponseType(typeof(CrmCaseCategoryOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetCrmCaseCategories() 
         {
-            var data = await _crmAddOnsService.GetAllCaseAreaAsync();
+            var data = await _mediator.Send(new GetCrmCaseCategoryQuery());
             return StatusCode(data.ResponseCode, data);
-        }
-
-        [HttpGet("GetAllCaseType")]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(CrmCaseTypeOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCaseType()
-        {
-            var data = await _crmAddOnsService.GetAllCaseTypeAsync();
-            return StatusCode(data.ResponseCode, data);
-        }
-
-        [HttpGet("GetAllCaseSource")]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(CrmCaseSourceOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCaseSource()
-        {
-            var data = await _crmAddOnsService.GetAllCaseSourceAsync();
-            return StatusCode(data.ResponseCode, data);
-        }
-
-        [HttpGet("GetAllCasePriority")]
+        }        
+        
+        [HttpGet("GetAllCasePriority")] 
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(CrmCasePriorityOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCasePriority()
+        public async Task<IActionResult> GetAllCasePriority()  
         {
-            var data = await _crmAddOnsService.GetAllCasePriorityAsync();
+            var data = await _mediator.Send(new GetCrmCasePriorityQuery()); 
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetAllCaseType")] 
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CrmCaseTypeOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetAllCaseType() 
+        {
+            var data = await _mediator.Send(new GetCrmCaseTypeQuery());
             return StatusCode(data.ResponseCode, data);
         }
 
@@ -60,19 +52,39 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
         [ProducesResponseType(typeof(CrmCaseProblemTypeOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCaseProblemType()
+        public async Task<IActionResult> GetAllCaseProblemType() 
         {
-            var data = await _crmAddOnsService.GetAllCaseProblemTypeAsync();
+            var data = await _mediator.Send(new GetCrmCaseProblemTypeQuery());
             return StatusCode(data.ResponseCode, data);
         }
 
-        [HttpGet("GetAllCaseSolutionTypes")]
+        [HttpGet("GetAllCaseProblemReason")]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(CrmCaseSolutionTypeOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetAllCaseSolutionType()
+        [ProducesResponseType(typeof(CrmCaseProblemReasonOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetAllCaseProblemReason() 
         {
-            var data = await _crmAddOnsService.GetAllCaseSolutionTypeAsync();
+            var data = await _mediator.Send(new GetCrmCaseProblemReasonQuery());
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetAllCaseResolutionType")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CrmCaseResolutionTypeOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetAllCaseResolutionTypes() 
+        {
+            var data = await _mediator.Send(new GetCrmCaseResolutionTypeQuery());
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetAllCaseRequestType")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CrmCaseRequestTypeOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetAllCaseRequestType()
+        {
+            var data = await _mediator.Send(new GetCrmCaseRequestTypeQuery());
             return StatusCode(data.ResponseCode, data);
         }
     }
