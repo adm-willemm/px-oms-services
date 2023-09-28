@@ -31,9 +31,9 @@ public class CreateCompanyRequest
     [Required]
     public string LibraryDir { get; set; } = null!;
     [Required]
-    public string BBBEECertificate { get; set; }
+    public bool BBBEECertificate { get; set; }
     [Required]
-    public string BBBEEAffidavit { get; set; }
+    public bool BBBEEAffidavit { get; set; }
     [Required]
     public string EvoClientId { get; set; }
     [Required]

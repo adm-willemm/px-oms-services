@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Address;
 using OMS.WMS.Retailer.Data.Requests.Contact;
 using OMS.WMS.Retailer.Service.Command.Address;
@@ -68,80 +69,81 @@ public class ContactsController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetSinglePersonById/{personId}")]
+    [ProducesResponseType(typeof(PersonDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetSinglePersonById(Guid personId)
     {
         var response = await _mediator.Send(new GetSinglePersonByIdQuery(personId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetAllPersonsByCompanyId/{companyId}")]
+    [ProducesResponseType(typeof(List<PersonDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize)
     {
         var response = await _mediator.Send(new GetAllPersonsByCompanyIdQuery(companyId, page, pageSize));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetAddressById/{addressId}")]
+    [ProducesResponseType(typeof(AddressDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAddressById(Guid addressId)
     {
         var response = await _mediator.Send(new GetAddressByIdQuery(addressId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetAllAddresses")]
+    [ProducesResponseType(typeof(List<AddressDto>), StatusCodes.Status200OK)]
+
     public async Task<IActionResult> GetAllAddresses(int page = 1, int pageSize = 20)
     {
         var response = await _mediator.Send(new GetAllAddressesQuery(page, pageSize));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetRegions")]
+    [ProducesResponseType(typeof(List<RegionDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetRegions()
     {
         var response = await _mediator.Send(new GetRegionsQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetAddressTypes")]
+    [ProducesResponseType(typeof(List<AddressTypeDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAddressTypes()
     {
         var response = await _mediator.Send(new GetAddressTypesQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetDesignation")]
+    [ProducesResponseType(typeof(List<DesignationDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetDesignation()
     {
         var response = await _mediator.Send(new GetDesignationQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetGender")]
+    [ProducesResponseType(typeof(List<GenderDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetGender()
     {
         var response = await _mediator.Send(new GetGenderQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetTitle")]
+    [ProducesResponseType(typeof(List<TitleDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetTitle()
     {
         var response = await _mediator.Send(new GetTitleQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetContactType")]
+    [ProducesResponseType(typeof(List<ContactTypeDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetContactType()
     {
         var response = await _mediator.Send(new GetContactTypesQuery());
