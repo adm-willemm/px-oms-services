@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Retailer.Data.Requests.Suppliers;
 using OMS.WMS.Retailer.Service.Command.Suppliers;
 using OMS.WMS.Retailer.Service.Query.Suppliers;
@@ -28,17 +29,16 @@ public class SupplierController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
     [HttpGet, Route("GetSupplierById/{id}")]
+    [ProducesResponseType(typeof(SupplierDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetSupplierById(Guid id)
     {
         var response = await _mediator.Send(new GetSupplierByCompanyIdQuery(id));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-
-    [Produces("application/json")]
     [HttpGet, Route("GetAllSuppliers")]
+    [ProducesResponseType(typeof(List<SupplierDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllSuppliers(int page = 1, int pageSize = 20)
     {
         var response = await _mediator.Send(new GetAllSuppliersQuery(page, pageSize));

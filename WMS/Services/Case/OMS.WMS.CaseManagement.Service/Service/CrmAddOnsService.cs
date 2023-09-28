@@ -1,41 +1,83 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Service;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 
-public sealed class CrmAddOnsService : ICrmAddOnsService
+namespace OMS.WMS.CaseManagement.Service.Service;
+
+public sealed class CrmAddOnsService : ICrmAddonsService
 {
-    private readonly IMediator _mediator;
+    private readonly IRepositoryService<CRMCaseCategory> _caseCatRepository; 
+    private readonly IRepositoryService<CRMCasePriority> _casePriorityRepository; 
+    private readonly IRepositoryService<CRMCaseProblemReason> _caseProblemReasonRepository;
+    private readonly IRepositoryService<CRMCaseProblemType> _caseProblemTypeRepository;
+    private readonly IRepositoryService<CRMCaseRequestType> _caseRequestTypeRepository;
+    private readonly IRepositoryService<CRMCaseResolutionType> _caseResolutionTypeRepository;
+    private readonly IRepositoryService<CRMCaseServiceType> _caseServiceTypeRepository;
+    private readonly IRepositoryService<CRMCaseType> _caseTypeRepository;
 
-    public CrmAddOnsService(IMediator mediator)
+    public CrmAddOnsService(
+        IRepositoryService<CRMCaseCategory> caseCatRepository, 
+        IRepositoryService<CRMCasePriority> casePriorityRepository, 
+        IRepositoryService<CRMCaseProblemReason> caseProblemReasonRepository, 
+        IRepositoryService<CRMCaseProblemType> caseProblemTypeRepository, 
+        IRepositoryService<CRMCaseRequestType> caseRequestTypeRepository, 
+        IRepositoryService<CRMCaseResolutionType> caseResolutionTypeRepository, 
+        IRepositoryService<CRMCaseServiceType> caseServiceTypeRepository, 
+        IRepositoryService<CRMCaseType> caseTypeRepository)
     {
-        _mediator = mediator;
+        _caseCatRepository = caseCatRepository;
+        _casePriorityRepository = casePriorityRepository;
+        _caseProblemReasonRepository = caseProblemReasonRepository;
+        _caseProblemTypeRepository = caseProblemTypeRepository;
+        _caseRequestTypeRepository = caseRequestTypeRepository;
+        _caseResolutionTypeRepository = caseResolutionTypeRepository;
+        _caseServiceTypeRepository = caseServiceTypeRepository;
+        _caseTypeRepository = caseTypeRepository;
     }
 
-    public async Task<OMSResponse> GetAllCaseAreaAsync()
+    public async Task<IEnumerable<CRMCaseCategory>> GetAllCaseCategoriesAsync() 
     {
-        return await _mediator.Send(new GetCrmCaseAreaQuery());
+        var data = await _caseCatRepository.GetAllAsync(x => x.IsActive);
+        return data;
     }
 
-    public async Task<OMSResponse> GetAllCasePriorityAsync()
+    public async Task<IEnumerable<CRMCasePriority>> GetAllCasePrioritiesAsync()  
     {
-        return await _mediator.Send(new GetCrmCasePriorityQuery());
+        var data = await _casePriorityRepository.GetAllAsync(x => x.IsActive); 
+        return data;
+    }    
+    
+    public async Task<IEnumerable<CRMCaseProblemReason>> GetAllCaseProblemReasonsAsync()   
+    {
+        var data = await _caseProblemReasonRepository.GetAllAsync(x => x.IsActive); 
+        return data;
     }
-
-    public async Task<OMSResponse> GetAllCaseProblemTypeAsync()
+    
+    public async Task<IEnumerable<CRMCaseProblemType>> GetAllCaseProblemTypesAsync()    
     {
-        return await _mediator.Send(new GetCrmCaseProblemTypeQuery());
-    }
-
-    public async Task<OMSResponse> GetAllCaseSolutionTypeAsync()
+        var data = await _caseProblemTypeRepository.GetAllAsync(x => x.IsActive); 
+        return data;
+    }    
+    
+    public async Task<IEnumerable<CRMCaseRequestType>> GetAllCaseRequestTypesAsync()    
     {
-        return await _mediator.Send(new GetCrmCaseSolutionTypeQuery());
-    }
-
-    public async Task<OMSResponse> GetAllCaseSourceAsync()
+        var data = await _caseRequestTypeRepository.GetAllAsync(x => x.IsActive); 
+        return data;
+    }    
+    public async Task<IEnumerable<CRMCaseResolutionType>> GetAllCaseResolutionTypesAsync()    
     {
-        return await _mediator.Send(new GetCrmCaseSourceQuery());
-    }
-
-    public async Task<OMSResponse> GetAllCaseTypeAsync()
+        var data = await _caseResolutionTypeRepository.GetAllAsync(x => x.IsActive); 
+        return data;
+    }    
+    
+    public async Task<IEnumerable<CRMCaseServiceType>> GetAllCaseServiceTypesAsync()    
     {
-        return await _mediator.Send(new GetCrmCaseTypeQuery());
+        var data = await _caseServiceTypeRepository.GetAllAsync(x => x.IsActive); 
+        return data;
+    }    
+    
+    public async Task<IEnumerable<CRMCaseType>> GetAllCaseTypesAsync()    
+    {
+        var data = await _caseTypeRepository.GetAllAsync(x => x.IsActive); 
+        return data;
     }
 }

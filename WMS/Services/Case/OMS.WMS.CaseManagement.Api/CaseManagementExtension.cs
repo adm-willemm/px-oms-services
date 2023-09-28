@@ -54,7 +54,7 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
             services.AddScoped<ICaseManagementService, CaseManagementService>();
-            services.AddScoped<ICrmAddOnsService, CrmAddOnsService>();
+            services.AddScoped<ICrmAddonsService, CrmAddOnsService>();
             services.AddScoped<ICrmTeamService, CrmTeamService>();
             services.AddScoped<ICrmPersonService, CrmPersonService>();
 
@@ -85,6 +85,7 @@ namespace OMS.WMS.CaseManagement.Api
                 Name = "iThuba."
             });
 
+
             services.AddAuthentication("Bearer")
                 .AddJwtBearer("Bearer", options =>
                 {
@@ -92,12 +93,12 @@ namespace OMS.WMS.CaseManagement.Api
                     options.TokenValidationParameters = new TokenValidationParameters
                     {
                         ValidateIssuer = true,
-                        ValidateAudience = true,
+                        ValidateAudience = false,
                     };
                 })
                 .AddOpenIdConnect(options =>
                 {
-                    options.Authority = readconfig.Issuer; // Replace with your Identity Server URL
+                    options.Authority = readconfig.Issuer;
                     options.ClientId = readconfig.ClientId;
                     options.ClientSecret = readconfig.ClientSecret;
                     options.ResponseType = readconfig.ResponseType;

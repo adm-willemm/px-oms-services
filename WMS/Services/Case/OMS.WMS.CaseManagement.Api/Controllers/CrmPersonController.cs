@@ -5,7 +5,7 @@ using OMS.WMS.CaseManagement.Service.Models.Responses;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
-    [Authorize]
+    //[Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class CrmPersonController : ControllerBase
