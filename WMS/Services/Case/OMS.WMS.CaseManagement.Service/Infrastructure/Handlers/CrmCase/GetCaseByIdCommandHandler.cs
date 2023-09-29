@@ -1,4 +1,5 @@
 ﻿using Mapster;
+using OMS.WMS.CaseManagement.Service.Models.Output;
 
 namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 

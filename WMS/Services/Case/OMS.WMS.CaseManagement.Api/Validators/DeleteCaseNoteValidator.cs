@@ -1,8 +1,9 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using OMS.WMS.CaseManagement.Api.Request;
 
 namespace OMS.WMS.CaseManagement.Api.Validators
 {
-    public class DeleteCaseNoteValidator : AbstractValidator<DeleteCaseNoteDto>
+    public class DeleteCaseNoteValidator : AbstractValidator<DeleteCaseNoteRequest>
     {
         public DeleteCaseNoteValidator()
         {

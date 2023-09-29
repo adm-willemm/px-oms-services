@@ -1,9 +1,10 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.IdentityModel.Tokens;
+using OMS.WMS.CaseManagement.Api.Request;
 
 namespace OMS.WMS.CaseManagement.Api.Validators
 {
-    public class AssignCaseValidator : AbstractValidator<AssignCaseDto>
+    public class AssignCaseValidator : AbstractValidator<AssignCaseRequest>
     {
         public AssignCaseValidator()
         {
@@ -24,7 +25,7 @@ namespace OMS.WMS.CaseManagement.Api.Validators
                 .When(x => x.AssignToTeamId.IsNullOrEmpty()); // Only required if Team Id is not provided
         }
 
-        private bool BeValidAssigneeCombination(AssignCaseDto assignCaseDto)
+        private bool BeValidAssigneeCombination(AssignCaseRequest assignCaseDto)
         {
             return (assignCaseDto.AssignToTeamId.IsNullOrEmpty() || assignCaseDto.AssignToUserId.IsNullOrEmpty()) &&
                    (!assignCaseDto.AssignToTeamId.IsNullOrEmpty() || !assignCaseDto.AssignToUserId.IsNullOrEmpty());

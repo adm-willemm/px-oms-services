@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.AttributesManager;
 using BuildingBlocks.Infrastructure.Helpers;
-using BuildingBlocks.Infrastructure.MiddlewareManager;
+using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
@@ -10,6 +10,9 @@ using BuildingBlocks.Infrastructure.Validation;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using OMS.WMS.CaseManagement.Api.Filters;
+using OMS.WMS.CaseManagement.Api.Mapping;
+using OMS.WMS.CaseManagement.Api.Request;
 using OMS.WMS.CaseManagement.Api.Validators;
 using System.Globalization;
 using System.Reflection;
@@ -25,36 +28,38 @@ namespace OMS.WMS.CaseManagement.Api
 
         public static void ConfigureServices(this IServiceCollection services, IConfiguration Configuration)
         {
-            services.Configure<IdentityConfig>(Configuration.GetSection("IdentityConfig"));
-            services.AddHttpContextAccessor();
-            services.AddHttpClient();
-
             var config = Configuration.GetSection("IdentityConfig");
             IdentityConfig readconfig = config.Get<IdentityConfig>();
+
+            services.Configure<IdentityConfig>(config);
+            services.AddHttpContextAccessor();
+            services.AddHttpClient();
 
             services.AddTransient<ICreateUpdateQuery, BaseQuery>();
             services.AddTransient<IGetQuery, BaseQuery>();
 
-            //services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
-
-            services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICaseManagementService))!));
+            services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICrmCaseService))!));
 
             services.AddScoped<ValidationFilter>();
+            services.AddScoped<ValidateCaseExistsFilter>();
+            services.AddScoped<ValidateCaseNoteExistsFilter>();
 
-            services.AddValidationService<CreateCaseDto, CreateCaseValidator>();
-            services.AddValidationService<UpdateCaseDto, UpdateCaseValidator>();
-            services.AddValidationService<AssignCaseDto, AssignCaseValidator>();
-            services.AddValidationService<AddCaseNoteDto, AddCaseNoteValidator>();
-            services.AddValidationService<UpdateCaseNoteDto, UpdateCaseNoteValidator>();
-            services.AddValidationService<DeleteCaseNoteDto, DeleteCaseNoteValidator>();
-            services.AddValidationService<DeleteCaseDto, DeleteCaseValidator>();
+            services.AddValidationService<CreateCaseRequest, CreateCaseValidator>();
+            services.AddValidationService<UpdateCaseRequest, UpdateCaseValidator>();
+            services.AddValidationService<AssignCaseRequest, AssignCaseValidator>();
+            services.AddValidationService<AddCaseNoteRequest, AddCaseNoteValidator>();
+            services.AddValidationService<UpdateCaseNoteRequest, UpdateCaseNoteValidator>();
+            services.AddValidationService<DeleteCaseNoteRequest, DeleteCaseNoteValidator>();
+            services.AddValidationService<DeleteCaseRequest, DeleteCaseValidator>();
 
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();
 
+            services.RegisterMapsterConfiguration();
+
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
-            services.AddScoped<ICaseManagementService, CaseManagementService>();
-            services.AddScoped<ICrmAddonsService, CrmAddOnsService>();
+            services.AddScoped<ICrmCaseService, CrmCaseService>();
+            services.AddScoped<ICrmAddonsService, CrmAddonsService>();
             services.AddScoped<ICrmTeamService, CrmTeamService>();
             services.AddScoped<ICrmPersonService, CrmPersonService>();
 

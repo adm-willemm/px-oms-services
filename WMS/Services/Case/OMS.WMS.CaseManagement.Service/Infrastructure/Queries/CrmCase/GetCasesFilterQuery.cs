@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
+﻿using OMS.WMS.CaseManagement.Service.Models.Input;
+
+namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 
 public record GetCasesFilterQuery : IRequest<OMSResponse>
 {

@@ -3,7 +3,7 @@ using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
-public sealed class CrmAddOnsService : ICrmAddonsService
+public sealed class CrmAddonsService : ICrmAddonsService
 {
     private readonly IRepositoryService<CRMCaseCategory> _caseCatRepository; 
     private readonly IRepositoryService<CRMCasePriority> _casePriorityRepository; 
@@ -14,7 +14,7 @@ public sealed class CrmAddOnsService : ICrmAddonsService
     private readonly IRepositoryService<CRMCaseServiceType> _caseServiceTypeRepository;
     private readonly IRepositoryService<CRMCaseType> _caseTypeRepository;
 
-    public CrmAddOnsService(
+    public CrmAddonsService(
         IRepositoryService<CRMCaseCategory> caseCatRepository, 
         IRepositoryService<CRMCasePriority> casePriorityRepository, 
         IRepositoryService<CRMCaseProblemReason> caseProblemReasonRepository, 

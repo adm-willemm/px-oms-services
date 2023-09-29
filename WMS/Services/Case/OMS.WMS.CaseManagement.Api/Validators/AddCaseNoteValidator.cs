@@ -1,8 +1,9 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using OMS.WMS.CaseManagement.Api.Request;
 
 namespace OMS.WMS.CaseManagement.Api.Validators
 {
-    public class AddCaseNoteValidator : AbstractValidator<AddCaseNoteDto>
+    public class AddCaseNoteValidator : AbstractValidator<AddCaseNoteRequest>
     {
         public AddCaseNoteValidator()
         {

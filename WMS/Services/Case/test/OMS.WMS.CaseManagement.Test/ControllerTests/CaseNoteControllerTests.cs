@@ -1,146 +1,105 @@
 ﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using OMS.WMS.CaseManagement.Api.Request;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
     public class CaseNoteControllerTests
     {
-        private readonly CaseNoteController _controller;
-        private readonly Mock<ICaseManagementService> _caseManagementServiceMock;
+        private readonly Mock<IMediator> _mockMediator;
+        private readonly CaseNoteController _caseNoteController;
 
         public CaseNoteControllerTests()
         {
-            _caseManagementServiceMock = new Mock<ICaseManagementService>();
-            _controller = new CaseNoteController(_caseManagementServiceMock.Object);
+            _mockMediator = new Mock<IMediator>();
+            _caseNoteController = new CaseNoteController(_mockMediator.Object);
         }
 
         [Fact]
-        public async Task AddCaseNote_ValidRequest_Returns201Created()
+        public async Task AddCaseNote_ShouldReturnCorrectStatusCode()
         {
             // Arrange
-            var request = new AddCaseNoteDto { };
-
-            // Mock the behavior of CreateCaseDetailsAsync
-            var expectedResult = new OMSResponse
-            {
-                ResponseCode = ApiStatusConstants.Created,
-            };
-
-            _caseManagementServiceMock.Setup(service => service.AddCaseNoteAsync(It.IsAny<AddCaseNoteInputModel>()))
-                .ReturnsAsync(expectedResult);
+            var request = new AddCaseNoteRequest();
+            _mockMediator.Setup(m => m.Send(It.IsAny<AddCaseNoteCommand>(), default))
+                         .ReturnsAsync(OMSResponse.CreateResponse(1.GetSpCreateResponse<CRMCaseNote>()));
 
             // Act
-            var result = await _controller.AddCaseNote(request);
-
-            // Assert
-            Assert.IsType<ObjectResult>(result);
-            var objectResult = (ObjectResult)result;
-            Assert.Equal(StatusCodes.Status201Created, objectResult.StatusCode);
-            Assert.Same(expectedResult, objectResult.Value);
-        }
-
-        [Fact]
-        public async Task UpdateCaseNote_ValidRequest_Returns201Created()
-        {
-            // Arrange
-            var request = new UpdateCaseNoteDto { };
-
-            // Mock the behavior of CreateCaseDetailsAsync
-            var expectedResult = new OMSResponse
-            {
-                ResponseCode = ApiStatusConstants.OK,
-            };
-
-            _caseManagementServiceMock.Setup(service => service.UpdateCaseNoteAsync(It.IsAny<UpdateCaseNoteInputModel>()))
-                .ReturnsAsync(expectedResult);
-
-            // Act
-            var result = await _controller.UpdateCaseNote(request);
-
-            // Assert
-            Assert.IsType<ObjectResult>(result);
-            var objectResult = (ObjectResult)result;
-            Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
-            Assert.Same(expectedResult, objectResult.Value);
-        }
-
-        [Fact]
-        public async Task DeleteCaseNote_ValidRequest_Returns200OK()
-        {
-            // Arrange
-            var request = new DeleteCaseNoteDto { };
-
-            // Mock the behavior of CreateCaseDetailsAsync
-            var expectedResult = new OMSResponse
-            {
-                ResponseCode = ApiStatusConstants.OK,
-            };
-
-            _caseManagementServiceMock.Setup(service => service.DeleteCaseNoteAsync(It.IsAny<DeleteCaseNoteInputModel>()))
-                .ReturnsAsync(expectedResult);
-
-            // Act
-            var result = await _controller.DeleteCaseNote(request);
-
-            // Assert
-            Assert.IsType<ObjectResult>(result);
-            var objectResult = (ObjectResult)result;
-            Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
-            Assert.Same(expectedResult, objectResult.Value);
-        }
-
-
-        [Fact]
-        public async Task GetCaseNoteById_WhenValidNoteId_ReturnsSuccessResultWithResponseData()
-        {
-            // Arrange 
-            var id = Guid.NewGuid();
-
-            var response = new OMSResponse
-            {
-                ResponseData = new CrmCaseNoteOutputModel
-                {
-                }
-            };
-
-            _caseManagementServiceMock.Setup(mock => mock.GetCaseNoteByIdAsync(It.IsAny<Guid>()))
-                .ReturnsAsync(response);
-
-            // Act
-            var result = await _controller.GetCaseNoteById(id);
+            var result = await _caseNoteController.AddCaseNote(request);
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<ObjectResult>(result);
-            var successResult = Assert.IsType<ObjectResult>(result);
-            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
+            var statusCodeResult = Assert.IsType<ObjectResult>(result);
+            Assert.Equal(ApiStatusConstants.Created, statusCodeResult.StatusCode);
         }
 
         [Fact]
-        public async Task GetCaseNotesByCaseId_WhenValidCaseId_ReturnsSuccessResultWithResponseData()
+        public async Task UpdateCaseNote_ShouldReturnCorrectStatusCode()
+        {
+            // Arrange
+            var request = new UpdateCaseNoteRequest(); 
+            _mockMediator.Setup(m => m.Send(It.IsAny<UpdateCaseNoteCommand>(), default))
+                         .ReturnsAsync(OMSResponse.UpdateResponse(1.GetSpUpdateResponse<CRMCaseNote>()));
+
+            // Act
+            var result = await _caseNoteController.UpdateCaseNote(request);
+
+            // Assert
+            Assert.NotNull(result);
+            var statusCodeResult = Assert.IsType<ObjectResult>(result);
+            Assert.Equal(ApiStatusConstants.OK, statusCodeResult.StatusCode);
+        }
+
+        [Fact]
+        public async Task DeleteCaseNote_ShouldReturnCorrectStatusCode()
+        {
+            // Arrange
+            var request = new DeleteCaseNoteRequest();
+            _mockMediator.Setup(m => m.Send(It.IsAny<DeleteCaseNoteCommand>(), default))
+                         .ReturnsAsync(OMSResponse.DeleteResponse(1.GetSpDeleteResponse<CRMCaseNote>()));
+
+            // Act
+            var result = await _caseNoteController.DeleteCaseNote(request);
+
+            // Assert
+            Assert.NotNull(result);
+            var statusCodeResult = Assert.IsType<ObjectResult>(result);
+            Assert.Equal(ApiStatusConstants.OK, statusCodeResult.StatusCode);
+        }
+
+        [Fact]
+        public async Task GetCaseNoteById_ShouldReturnCorrectStatusCode()
+        {
+            // Arrange
+            var caseNoteId = Guid.NewGuid();
+            _mockMediator.Setup(m => m.Send(It.IsAny<GetCaseNoteByIdQuery>(), default))
+                         .ReturnsAsync(OMSResponse.CustomExistsResponse(new CRMCaseNote()));
+
+            // Act
+            var result = await _caseNoteController.GetCaseNoteById(caseNoteId);
+
+            // Assert
+            Assert.NotNull(result);
+            var statusCodeResult = Assert.IsType<ObjectResult>(result);
+            Assert.Equal(ApiStatusConstants.OK, statusCodeResult.StatusCode);
+        }
+
+        [Fact]
+        public async Task GetCaseNotesByCaseId_ShouldReturnCorrectStatusCode()
         {
             // Arrange
             var caseId = Guid.NewGuid();
-
-            var response = new OMSResponse
-            {
-                ResponseData = new List<CrmCaseNoteOutputModel>
-                {
-                    new CrmCaseNoteOutputModel {}
-                }
-            };
-
-            _caseManagementServiceMock.Setup(mock => mock.GetCaseNotesByCaseIdAsync(It.IsAny<Guid>()))
-                .ReturnsAsync(response);
+            _mockMediator.Setup(m => m.Send(It.IsAny<GetCaseNotesByCaseIdQuery>(), default))
+                         .ReturnsAsync((OMSResponse.CustomExistsResponse(new List<CRMCaseNote> { new CRMCaseNote() })));
 
             // Act
-            var result = await _controller.GetCaseNotesByCaseId(caseId);
+            var result = await _caseNoteController.GetCaseNotesByCaseId(caseId);
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<ObjectResult>(result);
-            var successResult = Assert.IsType<ObjectResult>(result);
-            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
+            var statusCodeResult = Assert.IsType<ObjectResult>(result);
+            Assert.Equal(ApiStatusConstants.OK, statusCodeResult.StatusCode);
         }
-
     }
+
 }

@@ -1,4 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.Helpers;
+﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
@@ -6,8 +8,8 @@ namespace OMS.WMS.CaseManagement.Api.Filters
 {
     public class ValidateCaseExistsFilter : IAsyncActionFilter
     {
-        private readonly ICaseManagementService _caseMgtSvc;
-        public ValidateCaseExistsFilter(ICaseManagementService caseManagementService)
+        private readonly ICrmCaseService _caseMgtSvc;
+        public ValidateCaseExistsFilter(ICrmCaseService caseManagementService)
         {
             _caseMgtSvc = caseManagementService;
         }
@@ -16,15 +18,15 @@ namespace OMS.WMS.CaseManagement.Api.Filters
         {
             string caseId = FilterHelper.GetContextArgumentToValidate(context, "caseId").ToString();
 
-            var crmCase = await _caseMgtSvc.GetCaseByIdAsync(caseId);
-            if (!crmCase.Status)
+            var crmCase = await _caseMgtSvc.GetCaseByIdAsync(Guid.Parse(caseId));
+            if (crmCase.IsNull())
             {
                 var response = new ObjectResult(new OMSResponse
                 {
-                    Status = crmCase.Status,
-                    ResponseCode = crmCase.ResponseCode,
+                    Status = false,
+                    ResponseCode = ApiStatusConstants.UnprocessableEntity,
                     ResponseMessage = $"Case with {nameof(caseId)}: {caseId} doesn't exist in the database.",
-                    ResponseData = crmCase.ResponseData
+                    ResponseData = null
                 });
                 context.Result = response;
             }
