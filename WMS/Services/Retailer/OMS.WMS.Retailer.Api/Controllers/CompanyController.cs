@@ -4,6 +4,7 @@ using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Data.Responses.Companies;
 using OMS.WMS.Retailer.Service.Command.Company;
 using OMS.WMS.Retailer.Service.Query.Company;
+using OMS.WMS.Retailer.Service.Query.CompanyUtilities;
 
 namespace OMS.WMS.Retailer.Api.Controllers;
 
@@ -134,6 +135,14 @@ public class CompanyController : ControllerBase
     public async Task<IActionResult> GetCompanyTypes()
     {
         var response = await _mediator.Send(new GetCompanyTypesQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [HttpGet, Route("GetRoutes")]
+    [ProducesResponseType(typeof(RouteDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetRoutes()
+    {
+        var response = await _mediator.Send(new GetRoutesQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 }
