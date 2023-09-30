@@ -17,17 +17,17 @@
         public Guid? CompanyId { get; set; }
         public Guid? CompanyContactPersonId { get; set; }
         public Guid? CompanyAddressId { get; set; }
-        public string CustReferenceNo { get; set; } = null!;
+        public string? CustReferenceNo { get; set; }
         public string? Description { get; set; }
         public string? ProblemDetail { get; set; }
         public Guid? ReferenceCRMCaseId { get; set; }
-        public string? ReferenceNo { get; set; } //To be generated
+        public string ReferenceNo { get => ""; } //To be generated
 
         //Defaulted Values
-        public int CurrentStatusId { get => 0; }
-        public int CRMCaseStatusId { get => 0; } 
+        public int CurrentStatusId { get => 1; }
+        public int CRMCaseStatusId { get => 1; } 
         public bool IsDeleted { get => false; }
-        public bool IsActive { get => false; }
+        public bool IsActive { get => true; }
         public double MTTRES { get => 0; }
         public double MTTRSLV { get => 0; }
         public double MTTCLS { get => 0; }
@@ -56,5 +56,10 @@
         public string? Description { get; set; }
         public string? ProblemDetail { get; set; }
         public Guid? ReferenceCRMCaseId { get; set; }
+        public virtual Company? Company { get; set; } = null;
+
+        public virtual Address? CompanyAddress { get; set; } = null;
+
+        public virtual Person? CompanyContactPerson { get; set; } = null;
     }
 }

@@ -20,7 +20,7 @@ public class DeleteCaseNoteCommandHandler : IRequestHandler<DeleteCaseNoteComman
         {
             var crmCaseNote = (CRMCaseNote)existingCaseNote;  
             crmCaseNote.IsDeleted = true;
-            operation = await _crmCaseNoteService.UpdateCaseNoteAsync(crmCaseNote);
+            operation = await _crmCaseNoteService.DeleteCaseNoteAsync(crmCaseNote);
         }
         return OMSResponse.DeleteResponse(operation);
     }

@@ -16,7 +16,7 @@ namespace OMS.WMS.CaseManagement.Api.Filters
 
         public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
         {
-            string caseId = FilterHelper.GetContextArgumentToValidate(context, "caseId").ToString();
+            string caseId = FilterHelper.GetContextArgumentToValidate(context, "CaseId").ToString();
 
             var crmCase = await _caseMgtSvc.GetCaseByIdAsync(Guid.Parse(caseId));
             if (crmCase.IsNull())
@@ -27,7 +27,10 @@ namespace OMS.WMS.CaseManagement.Api.Filters
                     ResponseCode = ApiStatusConstants.UnprocessableEntity,
                     ResponseMessage = $"Case with {nameof(caseId)}: {caseId} doesn't exist in the database.",
                     ResponseData = null
-                });
+                })
+                {
+                    StatusCode = ApiStatusConstants.UnprocessableEntity
+                };
                 context.Result = response;
             }
             else

@@ -29,7 +29,10 @@ namespace OMS.WMS.Inventory.Api.Filters
                     ResponseCode = ApiStatusConstants.UnprocessableEntity,
                     ResponseMessage = $"Invalid Product Id",
                     ResponseData = product
-                });
+                })
+                {
+                    StatusCode = ApiStatusConstants.UnprocessableEntity
+                };
                 context.Result = response;
             }
             else

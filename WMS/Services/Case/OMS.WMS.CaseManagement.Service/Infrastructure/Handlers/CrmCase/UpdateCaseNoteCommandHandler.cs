@@ -14,7 +14,7 @@ public class UpdateCaseNoteCommandHandler : IRequestHandler<UpdateCaseNoteComman
         SpResponse operation = new();
         HttpContext context = HttpContextHelper.Current;
 
-        var existingCaseNote = context.Items["caseNote"]; 
+        var existingCaseNote = context.Items["crmCaseNote"]; 
 
         if (existingCaseNote.IsNotNull())
         {

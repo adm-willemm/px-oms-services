@@ -1,10 +1,12 @@
 ﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System.Data.SqlClient;
+using System.Linq;
 
 namespace BuildingBlocks.Infrastructure.Middleware
 {
@@ -29,8 +31,9 @@ namespace BuildingBlocks.Infrastructure.Middleware
                             {
                                 // Handle constraint violation error
                                 context.Response.StatusCode = ApiStatusConstants.BadRequest;
+                                string message = exception.InnerException.Message;
                                 await context.Response.WriteAsync(
-                                    OMSResponse.ExceptionResponse("Invalid data or constraint violation.").ToString());
+                                    OMSResponse.BadRequestResponse($"Invalid data or constraint violation or Id does not exist in {message[message.IndexOf("table")..]}").ToString());
                             }
                             else
                             {
@@ -46,19 +49,21 @@ namespace BuildingBlocks.Infrastructure.Middleware
         private static bool IsConstraintViolation(Exception exception)
         {
             // Check if the exception or its inner exceptions are related to constraint violations
-            while (exception != null)
+            if (exception != null)
             {
                 if (exception is DbUpdateException dbUpdateException)
                 {
                     // Check the specific exception types related to constraint violations
                     if (dbUpdateException.InnerException is SqlException sqlException &&
-                        (sqlException.Number == 547 || sqlException.Number == 2601))
+                        (sqlException.Number == 547 || sqlException.Number == 2601)
+                        || dbUpdateException.InnerException?.Message.ContainsAny(new string[] { "constraint", "foreign", "conflicted" }) == true)
+
                     {
                         return true;
                     }
                 }
 
-                exception = exception.InnerException;
+                exception = exception?.InnerException;
             }
 
             return false;

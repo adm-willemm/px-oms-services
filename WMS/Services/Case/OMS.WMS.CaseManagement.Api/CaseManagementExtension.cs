@@ -59,6 +59,7 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
             services.AddScoped<ICrmCaseService, CrmCaseService>();
+            services.AddScoped<ICrmCaseNoteService, CrmCaseNoteService>();
             services.AddScoped<ICrmAddonsService, CrmAddonsService>();
             services.AddScoped<ICrmTeamService, CrmTeamService>();
             services.AddScoped<ICrmPersonService, CrmPersonService>();

@@ -15,15 +15,15 @@ public record CreateCaseRequest
 
     public int CaseProblemTypeId { get; set; }
 
-    public string? CaseProblemTypeOther { get; set; }
+    public string? CaseProblemTypeOther { get; set; } = "";
 
     public int CaseProblemReasonId { get; set; }
 
-    public string? CaseProblemReasonOther { get; set; }
+    public string? CaseProblemReasonOther { get; set; } = "";
 
     public int CaseResolutionTypeId { get; set; }
 
-    public string? CaseResolutionTypeOther { get; set; }
+    public string? CaseResolutionTypeOther { get; set; } = "";
 
     public Guid? CompanyId { get; set; }
 
@@ -31,7 +31,7 @@ public record CreateCaseRequest
 
     public Guid? CompanyAddressId { get; set; }
 
-    public string CustReferenceNo { get; set; } = null!;
+    public string? CustReferenceNo { get; set; } = ""!;
 
     public string? Description { get; set; }
 

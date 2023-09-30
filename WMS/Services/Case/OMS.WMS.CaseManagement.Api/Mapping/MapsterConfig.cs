@@ -8,51 +8,50 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
     {
         public static void RegisterMapsterConfiguration(this IServiceCollection services)
         {
-            TypeAdapterConfig<CRMCase, CreateCaseInputModel>
+            TypeAdapterConfig<CreateCaseInputModel, CRMCase>
                 .NewConfig()
-                .Map(dest => dest.CaseCategoryId, src => src.CRMCaseCategoryId)
-                .Map(dest => dest.CasePriorityId, src => src.CRMCasePriorityId)
-                .Map(dest => dest.CaseProblemReasonId, src => src.CRMCaseProblemReasonId)
-                .Map(dest => dest.CaseProblemTypeId, src => src.CRMCaseProblemTypeId)
-                .Map(dest => dest.CaseRequestTypeId, src => src.CRMCaseRequestTypeId)
-                .Map(dest => dest.CaseResolutionTypeId, src => src.CRMCaseResolutionTypeId)
-                .Map(dest => dest.CaseServiceTypeId, src => src.CRMCaseServiceTypeId)
-                .Map(dest => dest.CaseTypeId, src => src.CRMCaseTypeId)
-                .Map(dest => dest.CaseProblemReasonOther, src => src.CRMCaseProblemReasonOther)
-                .Map(dest => dest.CaseProblemTypeOther, src => src.CRMCaseProblemTypeOther)
-                .Map(dest => dest.CaseResolutionTypeOther, src => src.CRMCaseResolutionTypeOther);
+                .Map(dest => dest.CRMCaseCategoryId, src => src.CaseCategoryId)
+                .Map(dest => dest.CRMCasePriorityId, src => src.CasePriorityId)
+                .Map(dest => dest.CRMCaseProblemReasonId, src => src.CaseProblemReasonId)
+                .Map(dest => dest.CRMCaseProblemTypeId, src => src.CaseProblemTypeId)
+                .Map(dest => dest.CRMCaseRequestTypeId, src => src.CaseRequestTypeId)
+                .Map(dest => dest.CRMCaseResolutionTypeId, src => src.CaseResolutionTypeId)
+                .Map(dest => dest.CRMCaseServiceTypeId, src => src.CaseServiceTypeId)
+                .Map(dest => dest.CRMCaseTypeId, src => src.CaseTypeId)
+                .Map(dest => dest.CRMCaseProblemReasonOther, src => src.CaseProblemReasonOther)
+                .Map(dest => dest.CRMCaseProblemTypeOther, src => src.CaseProblemTypeOther)
+                .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther);
 
-            TypeAdapterConfig<CRMCase, UpdateCaseInputModel>
+            TypeAdapterConfig<UpdateCaseInputModel, CRMCase>
                 .NewConfig()
-                .Map(dest => dest.CaseCategoryId, src => src.CRMCaseCategoryId)
-                .Map(dest => dest.CasePriorityId, src => src.CRMCasePriorityId)
-                .Map(dest => dest.CaseProblemReasonId, src => src.CRMCaseProblemReasonId)
-                .Map(dest => dest.CaseProblemTypeId, src => src.CRMCaseProblemTypeId)
-                .Map(dest => dest.CaseRequestTypeId, src => src.CRMCaseRequestTypeId)
-                .Map(dest => dest.CaseResolutionTypeId, src => src.CRMCaseResolutionTypeId)
-                .Map(dest => dest.CaseServiceTypeId, src => src.CRMCaseServiceTypeId)
-                .Map(dest => dest.CaseTypeId, src => src.CRMCaseTypeId)
-                .Map(dest => dest.CaseProblemReasonOther, src => src.CRMCaseProblemReasonOther)
-                .Map(dest => dest.CaseProblemTypeOther, src => src.CRMCaseProblemTypeOther)
-                .Map(dest => dest.CaseResolutionTypeOther, src => src.CRMCaseResolutionTypeOther);
+                .Map(dest => dest.CRMCaseCategoryId, src => src.CaseCategoryId)
+                .Map(dest => dest.CRMCasePriorityId, src => src.CasePriorityId)
+                .Map(dest => dest.CRMCaseProblemReasonId, src => src.CaseProblemReasonId)
+                .Map(dest => dest.CRMCaseProblemTypeId, src => src.CaseProblemTypeId)
+                .Map(dest => dest.CRMCaseRequestTypeId, src => src.CaseRequestTypeId)
+                .Map(dest => dest.CRMCaseResolutionTypeId, src => src.CaseResolutionTypeId)
+                .Map(dest => dest.CRMCaseServiceTypeId, src => src.CaseServiceTypeId)
+                .Map(dest => dest.CRMCaseTypeId, src => src.CaseTypeId)
+                .Map(dest => dest.CRMCaseProblemReasonOther, src => src.CaseProblemReasonOther)
+                .Map(dest => dest.CRMCaseProblemTypeOther, src => src.CaseProblemTypeOther)
+                .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther);
 
-           TypeAdapterConfig<CRMCase, DeleteCaseInputModel>
+           TypeAdapterConfig<DeleteCaseInputModel, CRMCase>
                  .NewConfig()
-                 .Map(dest => dest.CaseId, src => src.Id);
+                 .Map(dest => dest.Id, src => src.CaseId).TwoWays();
 
-            TypeAdapterConfig<CRMCaseNote, AddCaseNoteInputModel>
+            TypeAdapterConfig<AddCaseNoteInputModel, CRMCaseNote >
                 .NewConfig()
-                .Map(dest => dest.CaseId, src => src.CRMCaseId)
-                .Map(dest => dest.Note, src => src.Description); 
+                .Map(dest => dest.CRMCaseId, src => src.CaseId)
+                .Map(dest => dest.Description, src => src.Note); 
             
-            TypeAdapterConfig<CRMCaseNote, UpdateCaseNoteInputModel>
+            TypeAdapterConfig<UpdateCaseNoteInputModel, CRMCaseNote>
                 .NewConfig()
-                .Map(dest => dest.NoteId, src => src.Id)
-                .Map(dest => dest.Note, src => src.Description);
+                .Map(dest => dest.Description, src => src.Note);
 
-            TypeAdapterConfig<CRMCaseNote, DeleteCaseNoteInputModel>
+            TypeAdapterConfig<DeleteCaseNoteInputModel, CRMCaseNote>
                  .NewConfig()
-                 .Map(dest => dest.NoteId, src => src.Id);
+                 .Map(dest => dest.Id, src => src.NoteId).TwoWays();
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

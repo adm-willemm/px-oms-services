@@ -68,6 +68,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <returns>The result of case deletion.</returns>
         [HttpDelete("DeleteCase")]
         [ServiceFilter(typeof(ValidationFilter))]
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
@@ -99,7 +100,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="Id">The ID of the CRM case.</param>
         /// <returns>The CRM case.</returns>
-        [HttpGet("GetCRMCaseById")]
+        [HttpGet("GetCaseById")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmCaseOutputModel))]
