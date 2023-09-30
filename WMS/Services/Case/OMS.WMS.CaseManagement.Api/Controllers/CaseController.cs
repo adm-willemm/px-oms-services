@@ -88,7 +88,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         //[HttpGet("GetCRMCasesByFilters")]
         //[ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         //[ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
-        //[ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmOutputPaginatedData))]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmCaseOutputModel))]
         //public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
         //{
         //    var data = await _caseManagementService.GetCasesByFilterAsync(request);
