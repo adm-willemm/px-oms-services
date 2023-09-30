@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Infrastructure.AttributesManager;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.AttributesManager;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.CaseManagement.Api.Filters;
@@ -85,15 +86,15 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The case filter request.</param>
         /// <returns>The paginated CRM cases.</returns>
-        //[HttpGet("GetCRMCasesByFilters")]
-        //[ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
-        //[ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CrmCaseOutputModel))]
-        //public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
-        //{
-        //    var data = await _caseManagementService.GetCasesByFilterAsync(request);
-        //    return StatusCode(data.ResponseCode, data);
-        //}
+        [HttpGet("GetCRMCasesByFilters")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
+        {
+            var data = await _mediator.Send(new GetCasesFilterQuery(request));
+            return StatusCode(data.ResponseCode, data);
+        }
 
         /// <summary>
         /// Get a CRM case by its ID.

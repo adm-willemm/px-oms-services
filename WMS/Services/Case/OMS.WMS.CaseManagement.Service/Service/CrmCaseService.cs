@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using System.Linq.Expressions;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -37,6 +38,33 @@ public sealed class CrmCaseService : ICrmCaseService
     {
         var data = await _caseRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == caseId, true);
         return data;
+    }
+
+    public async Task<IEnumerable<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters) 
+    {
+        Expression<Func<CRMCase, bool>> filter = p => !p.IsDeleted; 
+
+        if (!string.IsNullOrWhiteSpace(filters.CaseTypeIds))
+        {
+            var caseTypeIdsArray = filters.CaseTypeIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => caseTypeIdsArray.Contains(p.CRMCaseTypeId));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.Search))
+        {
+            filter = filter.And(p => p.Description.Contains(filters.Search));
+        }
+
+        // Include related entities in the query
+        var crmCases = await _caseRepository.GetFilteredAndPagedAsync(
+            filter,
+            filters.PageNumber,
+            filters.PageSize,
+            includeProperties: "CRMCaseProblemType,CRMCasePriority",
+            "Created"
+        );
+
+        return crmCases;
     }
 
     public async Task<SpResponse> AddCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam)  

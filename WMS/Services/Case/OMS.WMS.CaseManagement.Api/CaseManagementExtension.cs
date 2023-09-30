@@ -118,7 +118,10 @@ namespace OMS.WMS.CaseManagement.Api
 
 
             services.AddAuthorization();
-            services.AddControllers().AddNewtonsoftJson();
+            services.AddControllers().AddNewtonsoftJson(options =>
+            {
+                options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+            });
 
             services.AddRouting(opt => opt.LowercaseUrls = true);
             services.AddHealthChecks();

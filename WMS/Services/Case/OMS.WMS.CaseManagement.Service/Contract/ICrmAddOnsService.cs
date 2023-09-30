@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities;
-
-namespace OMS.WMS.CaseManagement.Service.Contract;
+﻿namespace OMS.WMS.CaseManagement.Service.Contract;
 
 public interface ICrmAddonsService
 {

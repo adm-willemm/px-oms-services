@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using OMS.WMS.CaseManagement.Service.Models.Input;
+using OMS.WMS.CaseManagement.Service.Models.Output;
 using System.Reflection;
 
 namespace OMS.WMS.CaseManagement.Api.Mapping
@@ -52,6 +53,10 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
             TypeAdapterConfig<DeleteCaseNoteInputModel, CRMCaseNote>
                  .NewConfig()
                  .Map(dest => dest.Id, src => src.NoteId).TwoWays();
+            
+            //TypeAdapterConfig<CRMCase, CrmCaseOutputModel>
+            //     .NewConfig()
+            //     .Map(dest => dest., src => src.NoteId).TwoWays();
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

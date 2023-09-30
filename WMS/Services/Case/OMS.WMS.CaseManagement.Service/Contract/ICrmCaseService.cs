@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities;
-
-namespace OMS.WMS.CaseManagement.Service.Contract;
+﻿namespace OMS.WMS.CaseManagement.Service.Contract;
 
 public interface ICrmCaseService
 {
@@ -10,6 +8,7 @@ public interface ICrmCaseService
     Task<SpResponse> CreateCaseAsync(CRMCase crmCase);
     Task<SpResponse> DeleteCaseAsync(CRMCase crmCase);
     Task<CRMCase?> GetCaseByIdAsync(Guid caseId);
+    Task<IEnumerable<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters);
     Task<SpResponse> UpdateCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam);
     Task<SpResponse> UpdateCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser);
     Task<SpResponse> UpdateCaseAsync(CRMCase crmCase);
