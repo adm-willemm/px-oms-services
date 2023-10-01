@@ -4,6 +4,7 @@ using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Data.Responses.Companies;
 using OMS.WMS.Retailer.Service.Command.Company;
 using OMS.WMS.Retailer.Service.Query.Company;
+using OMS.WMS.Retailer.Service.Query.CompanyUtilities;
 
 namespace OMS.WMS.Retailer.Api.Controllers;
 
@@ -121,8 +122,7 @@ public class CompanyController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [HttpGet, Route("GetAllCompanyContacts/{companyId}")]
-    [ProducesResponseType(typeof(CompanyContactPersonDto), StatusCodes.Status200OK)]
+    [HttpGet, Route("GetAllCompanyContacts/{companyId}")]     
     public async Task<IActionResult> GetAllCompanyContacts(Guid companyId)
     {
         var response = await _mediator.Send(new GetAllCompanyContactsQuery(companyId));
@@ -130,10 +130,16 @@ public class CompanyController : ControllerBase
     }
 
     [HttpGet, Route("GetCompanyTypes")]
-    [ProducesResponseType(typeof(CompanyTypeDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetCompanyTypes()
     {
         var response = await _mediator.Send(new GetCompanyTypesQuery());
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [HttpGet, Route("GetRoutes")]
+    public async Task<IActionResult> GetRoutes()
+    {
+        var response = await _mediator.Send(new GetRoutesQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 }

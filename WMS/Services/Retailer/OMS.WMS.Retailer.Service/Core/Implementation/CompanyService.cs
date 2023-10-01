@@ -26,13 +26,13 @@ public class CompanyService : ICompanyService
     }
 
     public async Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest)
-    => await _repository.InsertAsync(createCompanyRequest.ToCompanyDto().Adapt<Company>());
+    => await _repository.InsertAsync(createCompanyRequest.ToCompanyDto());
 
     public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
     => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.ToCompanyAddressDto(companyId).Adapt<CompanyAddress>());
 
     public async Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest, Guid companyId)
-    => await _repository.InsertAsync(createCompanyBranchRequest.ToCompanyDto(companyId).Adapt<Company>());
+    => await _repository.InsertAsync(createCompanyBranchRequest.ToCompanyDto(companyId));
 
     public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId)
     => await _companyContactRepository.InsertAsync(companyContactPersonRequest.ToCompanyContactPersonDto(companyId));
@@ -47,23 +47,22 @@ public class CompanyService : ICompanyService
     {
         var response = _context.Companies.AsQueryable();
 
-        if (filter.GetCompanyTypeFilter == CompanyTypeEnum.All)
+        if (filter.CompanyContext == CompanyTypeEnum.All)
             response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
 
-        if (filter.GetCompanyTypeFilter == CompanyTypeEnum.Courier)
+        if (filter.CompanyContext == CompanyTypeEnum.Courier)
             response = response.Where(x => x.Courier != null).Include(e => e.Courier);
 
-        if (filter.GetCompanyTypeFilter == CompanyTypeEnum.Retailer)
+        if (filter.CompanyContext == CompanyTypeEnum.Retailer)
             response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
 
-        if (filter.GetCompanyTypeFilter == CompanyTypeEnum.Supplier)
-            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
-
-        if (filter?.CompanyType > 1)
-            response = response.Where(e => e.CompanyTypeId == filter.CompanyType);
+        if (filter.CompanyContext == CompanyTypeEnum.Supplier)
+            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);       
 
         response = response.Where(e => e.IsActive == filter.Status);
-        return await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+
+        return result;
     }
 
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()

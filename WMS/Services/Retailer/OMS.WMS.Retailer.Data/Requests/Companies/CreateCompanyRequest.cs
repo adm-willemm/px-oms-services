@@ -40,4 +40,6 @@ public class CreateCompanyRequest
     public string EvoIntegrated { get; set; }
     [Required]
     public bool IsExported { get; set; }
+    [Range(1, 60, ErrorMessage = "Please Enter the Correct RouteId")]
+    public int RouteId { get; set; } = 1;
 }

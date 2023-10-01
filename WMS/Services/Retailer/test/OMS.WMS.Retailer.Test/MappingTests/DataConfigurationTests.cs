@@ -125,8 +125,8 @@ public class DataConfigurationTests
         // Arrange
         var request = new CreateCompanyRequest
         {
-            BBBEEAffidavit = "BBBEEAffidavit",
-            BBBEECertificate = "BBBEECertificate",
+            BBBEEAffidavit = true,
+            BBBEECertificate = true,
             BusinessCategory = "BusinessCategory",
             CKRegNo = "CKRegNo",
             Code = "Code",
@@ -185,8 +185,8 @@ public class DataConfigurationTests
         // Arrange
         var request = new CreateCompanyBranchRequest
         {
-            BBBEEAffidavit = "BBBEEAffidavit",
-            BBBEECertificate = "BBBEECertificate",
+            BBBEEAffidavit = true,
+            BBBEECertificate = true,
             BusinessCategory = "BusinessCategory",
             CKRegNo = "CKRegNo",
             Code = "Code",

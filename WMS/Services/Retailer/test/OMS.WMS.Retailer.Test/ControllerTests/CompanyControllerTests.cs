@@ -17,9 +17,9 @@ public partial class CompanyControllerTests
     public async Task GetCompanies_ReturnsOkResultWithListOfCompanies()
     {
         // Arrange
-        var companies = new List<CompanyDto>
+        var companies = new List<Company>
         {
-           new CompanyDto { CKRegNo = "12345TY", BBBEEAffidavit = "GenerateTest", BillToParentCompanyId = Guid.NewGuid() }
+           new Company { CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() }
         };
        
 
@@ -83,7 +83,7 @@ public partial class CompanyControllerTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var company = new CompanyDto { Id = companyId, CKRegNo = "12345TY", BBBEEAffidavit = "GenerateTest", BillToParentCompanyId = Guid.NewGuid() };
+        var company = new Company { Id = companyId, CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() };
         _mediatorMock.Setup(m => m.Send(It.IsAny<GetCompanyByIdQuery>(), default))
                     .ReturnsAsync(OMSResponse.SuccessResponse(company));
 
@@ -122,7 +122,7 @@ public partial class CompanyControllerTests
     {
         // Arrange
         var companyId = "Comp12THS";
-        var company = new CompanyDto { Id = Guid.NewGuid(), CKRegNo = "12345TY", BBBEEAffidavit = "GenerateTest", BillToParentCompanyId = Guid.NewGuid() };
+        var company = new Company { Id = Guid.NewGuid(), CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() };
         _mediatorMock.Setup(m => m.Send(It.IsAny<GetCompanyByRegistrationIdQuery>(), default))
                     .ReturnsAsync(OMSResponse.SuccessResponse(company));
 
