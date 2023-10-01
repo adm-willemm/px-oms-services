@@ -149,6 +149,22 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         return await _context.Set<TEntity>().Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
     }
 
+    public async Task<TEntity?> GetByIdAsync(
+    Expression<Func<TEntity, bool>> filter,
+    string? includeProperties = null)
+    {
+        IQueryable<TEntity> query = _context.Set<TEntity>();
+
+        if (filter != null)
+        {
+            query = query.Where(filter);
+        }
+
+        // Include related entities
+        query = SetJoins(includeProperties, query);
+        return await query.FirstOrDefaultAsync();
+    }
+
     public async Task<IEnumerable<TEntity>> GetFilteredAndPagedAsync(
         Expression<Func<TEntity, bool>> filter,
         int page,
@@ -164,13 +180,7 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         }
 
         // Include related entities
-        if (!string.IsNullOrWhiteSpace(includeProperties))
-        {
-            foreach (var includeProperty in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
-            {
-                query = query.Include(includeProperty);
-            }
-        }
+        query = SetJoins(includeProperties, query);
 
         if (!string.IsNullOrWhiteSpace(orderBy))
         {
@@ -179,6 +189,18 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         return await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
     }
 
+    private static IQueryable<TEntity> SetJoins(string? includeProperties, IQueryable<TEntity> query)
+    {
+        if (!string.IsNullOrWhiteSpace(includeProperties))
+        {
+            foreach (var includeProperty in includeProperties.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                query = query.Include(includeProperty);
+            }
+        }
+
+        return query;
+    }
 
     public async Task<IEnumerable<TEntity>> GetFilteredAndPagedAsync(Expression<Func<TEntity, bool>> filter, int page, int pageSize)
     {

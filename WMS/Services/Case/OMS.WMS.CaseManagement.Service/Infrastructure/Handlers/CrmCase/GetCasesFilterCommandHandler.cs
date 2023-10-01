@@ -12,7 +12,8 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
     public async Task<OMSResponse> Handle(GetCasesFilterQuery command, CancellationToken cancellationToken)
     {
         var data = await _crmCaseService.GetCasesByFilterAsync(command.CaseFilterRequest);
-        return OMSResponse.CustomExistsResponse(data.Adapt<CrmCaseOutputModel>());
+        var mappedData = data.Adapt<IEnumerable<CrmCaseOutputModel>>();
+        return OMSResponse.CustomExistsResponse(mappedData);
     }
 }
 

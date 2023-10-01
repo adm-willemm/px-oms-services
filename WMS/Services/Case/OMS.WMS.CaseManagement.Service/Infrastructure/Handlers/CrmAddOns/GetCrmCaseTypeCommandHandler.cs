@@ -11,7 +11,7 @@ public class GetCrmCaseTypeCommandHandler : IRequestHandler<GetCrmCaseTypeQuery,
 
     public async Task<OMSResponse> Handle(GetCrmCaseTypeQuery query, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse(await _addOns.GetAllCaseTypesAsync());
+        return OMSResponse.CustomExistsResponse((await _addOns.GetAllCaseTypesAsync()).Adapt<IEnumerable<CrmCaseTypeOutputModel>>());
     }
 }
 

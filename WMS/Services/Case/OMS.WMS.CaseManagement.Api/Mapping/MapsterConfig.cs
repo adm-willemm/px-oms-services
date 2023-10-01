@@ -53,10 +53,18 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
             TypeAdapterConfig<DeleteCaseNoteInputModel, CRMCaseNote>
                  .NewConfig()
                  .Map(dest => dest.Id, src => src.NoteId).TwoWays();
-            
-            //TypeAdapterConfig<CRMCase, CrmCaseOutputModel>
-            //     .NewConfig()
-            //     .Map(dest => dest., src => src.NoteId).TwoWays();
+
+            TypeAdapterConfig<CRMCaseNote, CrmCaseNoteOutputModel>
+                 .NewConfig()
+                 .Map(dest => dest.NoteId, src => src.Id)
+                 .Map(dest => dest.Note, src => src.Description);
+
+            TypeAdapterConfig<CRMCase, CrmCaseOutputModel>
+                 .NewConfig()
+                 .Map(dest => dest.CRMCaseCategory, src => src.CRMCaseCategory)
+                 .Map(dest => dest.Id, src => src.Id)
+                 .Map(dest => dest.CRMCasePriority, src => src.CRMCasePriority)
+                 .Map(dest => dest.CRMCaseProblemType, src => src.CRMCaseProblemType);
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

@@ -36,13 +36,19 @@ public sealed class CrmCaseService : ICrmCaseService
 
     public async Task<CRMCase?> GetCaseByIdAsync(Guid caseId) 
     {
-        var data = await _caseRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == caseId, true);
-        return data;
+        Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.Id == caseId);
+
+        // Include related entities in the query
+        var crmCase = await _caseRepository.GetByIdAsync(
+            filter,
+            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company"
+        );
+        return crmCase;
     }
 
     public async Task<IEnumerable<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters) 
     {
-        Expression<Func<CRMCase, bool>> filter = p => !p.IsDeleted; 
+        Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
         if (!string.IsNullOrWhiteSpace(filters.CaseTypeIds))
         {
@@ -60,7 +66,7 @@ public sealed class CrmCaseService : ICrmCaseService
             filter,
             filters.PageNumber,
             filters.PageSize,
-            includeProperties: "CRMCaseProblemType,CRMCasePriority",
+            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company",
             "Created"
         );
 

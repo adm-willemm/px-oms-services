@@ -13,7 +13,7 @@ public class GetCaseNotesByCaseIdCommandHandler : IRequestHandler<GetCaseNotesBy
     public async Task<OMSResponse> Handle(GetCaseNotesByCaseIdQuery query, CancellationToken cancellationToken)
     {
         return OMSResponse.CustomExistsResponse(
-            await _crmCaseNoteService.GetCaseNotesByCaseIdAsync(query.CaseId));
+            (await _crmCaseNoteService.GetCaseNotesByCaseIdAsync(query.CaseId)).Adapt<IEnumerable<CrmCaseNoteOutputModel>>());
     }
 }
 
