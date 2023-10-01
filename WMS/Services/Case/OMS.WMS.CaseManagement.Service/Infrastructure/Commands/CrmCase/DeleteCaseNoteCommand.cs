@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
+﻿using OMS.WMS.CaseManagement.Service.Models.Input;
+
+namespace OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
 
 public record DeleteCaseNoteCommand : IRequest<OMSResponse>
 {

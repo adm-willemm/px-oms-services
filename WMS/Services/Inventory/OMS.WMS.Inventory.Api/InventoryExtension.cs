@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.AttributesManager;
 using BuildingBlocks.Infrastructure.Helpers;
-using BuildingBlocks.Infrastructure.MiddlewareManager;
+using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.Token;

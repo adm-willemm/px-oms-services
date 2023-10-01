@@ -2,17 +2,26 @@
 
 public class DeleteCaseNoteCommandHandler : IRequestHandler<DeleteCaseNoteCommand, OMSResponse>
 {
-    private readonly ICreateUpdateQuery _createUpdateQuery;
+    private readonly ICrmCaseNoteService _crmCaseNoteService;
 
-    public DeleteCaseNoteCommandHandler(ICreateUpdateQuery createUpdateQuery)
+    public DeleteCaseNoteCommandHandler(ICrmCaseNoteService crmCaseNoteService)
     {
-        _createUpdateQuery = createUpdateQuery;
+        _crmCaseNoteService = crmCaseNoteService;
     }
 
     public async Task<OMSResponse> Handle(DeleteCaseNoteCommand command, CancellationToken cancellationToken)
     {
-        var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueryConstants.DeleteCaseNote,
-            command.DeleteCaseNoteInput);
+        SpResponse operation = new();
+        HttpContext context = HttpContextHelper.Current;
+
+        var existingCaseNote = context.Items["crmCaseNote"];
+
+        if (existingCaseNote.IsNotNull())
+        {
+            var crmCaseNote = (CRMCaseNote)existingCaseNote;  
+            crmCaseNote.IsDeleted = true;
+            operation = await _crmCaseNoteService.DeleteCaseNoteAsync(crmCaseNote);
+        }
         return OMSResponse.DeleteResponse(operation);
     }
 }

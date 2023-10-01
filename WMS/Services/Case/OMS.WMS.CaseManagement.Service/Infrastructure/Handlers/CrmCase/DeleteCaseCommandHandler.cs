@@ -2,17 +2,26 @@
 
 public class DeleteCaseCommandHandler : IRequestHandler<DeleteCaseCommand, OMSResponse>
 {
-    private readonly ICreateUpdateQuery _createUpdateQuery;
+    private readonly ICrmCaseService _crmCaseService;
 
-    public DeleteCaseCommandHandler(ICreateUpdateQuery createUpdateQuery)
+    public DeleteCaseCommandHandler(ICrmCaseService crmCaseService) 
     {
-        _createUpdateQuery = createUpdateQuery;
+        _crmCaseService = crmCaseService;
     }
 
     public async Task<OMSResponse> Handle(DeleteCaseCommand command, CancellationToken cancellationToken)
     {
-        var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueryConstants.DeleteCase,
-            command.DeleteCaseInput);
+        SpResponse operation = new();
+        HttpContext context = HttpContextHelper.Current;
+
+        var existingCase = context.Items["crmCase"];
+
+        if (existingCase.IsNotNull())
+        {
+            var crmCase = (CRMCase)existingCase;
+            crmCase.IsDeleted = true;
+            operation = await _crmCaseService.DeleteCaseAsync(crmCase);
+        }
         return OMSResponse.DeleteResponse(operation);
     }
 }

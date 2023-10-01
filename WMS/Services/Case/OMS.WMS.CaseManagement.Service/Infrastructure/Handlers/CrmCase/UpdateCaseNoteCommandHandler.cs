@@ -2,17 +2,26 @@
 
 public class UpdateCaseNoteCommandHandler : IRequestHandler<UpdateCaseNoteCommand, OMSResponse>
 {
-    private readonly ICreateUpdateQuery _createUpdateQuery;
+    private readonly ICrmCaseNoteService _crmCaseNoteService;
 
-    public UpdateCaseNoteCommandHandler(ICreateUpdateQuery createUpdateQuery)
+    public UpdateCaseNoteCommandHandler(ICrmCaseNoteService crmCaseNoteService)
     {
-        _createUpdateQuery = createUpdateQuery;
+        _crmCaseNoteService = crmCaseNoteService;
     }
 
     public async Task<OMSResponse> Handle(UpdateCaseNoteCommand command, CancellationToken cancellationToken)
     {
-        var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueryConstants.UpdateCaseNote,
-            command.UpdateCaseNoteInputModel);
+        SpResponse operation = new();
+        HttpContext context = HttpContextHelper.Current;
+
+        var existingCaseNote = context.Items["crmCaseNote"]; 
+
+        if (existingCaseNote.IsNotNull())
+        {
+            var mappedCaseNote = command.UpdateCaseNoteInputModel.Adapt((CRMCaseNote)existingCaseNote);
+
+            operation = await _crmCaseNoteService.UpdateCaseNoteAsync(mappedCaseNote);
+        }
         return OMSResponse.UpdateResponse(operation);
     }
 }

@@ -1,0 +1,82 @@
+﻿namespace OMS.WMS.CaseManagement.Api.Request;
+
+
+public record CreateCaseRequest 
+{
+    public int CaseTypeId { get; set; }
+
+    public int CasePriorityId { get; set; }
+
+    public int CaseServiceTypeId { get; set; }
+
+    public int CaseRequestTypeId { get; set; }
+
+    public int CaseCategoryId { get; set; }
+
+    public int CaseProblemTypeId { get; set; }
+
+    public string? CaseProblemTypeOther { get; set; } = "";
+
+    public int CaseProblemReasonId { get; set; }
+
+    public string? CaseProblemReasonOther { get; set; } = "";
+
+    public int CaseResolutionTypeId { get; set; }
+
+    public string? CaseResolutionTypeOther { get; set; } = "";
+
+    public Guid? CompanyId { get; set; }
+
+    public Guid? CompanyContactPersonId { get; set; }
+
+    public Guid? CompanyAddressId { get; set; }
+
+    public string? CustReferenceNo { get; set; } = ""!;
+
+    public string? Description { get; set; }
+
+    public string? ProblemDetail { get; set; }
+
+    public Guid? ReferenceCRMCaseId { get; set; }
+}
+
+public record UpdateCaseRequest
+{
+    public Guid? CaseId { get; set; }
+
+    public int? CaseTypeId { get; set; }
+
+    public int? CasePriorityId { get; set; }
+
+    public int? CaseServiceTypeId { get; set; }
+
+    public int? CaseRequestTypeId { get; set; }
+
+    public int? CaseCategoryId { get; set; }
+
+    public int? CaseProblemTypeId { get; set; }
+
+    public string? CaseProblemTypeOther { get; set; }
+
+    public int? CaseProblemReasonId { get; set; }
+
+    public string? CaseProblemReasonOther { get; set; }
+
+    public int? CaseResolutionTypeId { get; set; }
+
+    public string? CaseResolutionTypeOther { get; set; }
+
+    public Guid? CompanyId { get; set; }
+
+    public Guid? CompanyContactPersonId { get; set; }
+
+    public Guid? CompanyAddressId { get; set; }
+
+    public string? CustReferenceNo { get; set; }
+
+    public string? Description { get; set; }
+
+    public string? ProblemDetail { get; set; }
+
+    public Guid? ReferenceCRMCaseId { get; set; }
+}

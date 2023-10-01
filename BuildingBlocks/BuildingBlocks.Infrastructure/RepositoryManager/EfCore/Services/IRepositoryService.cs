@@ -8,7 +8,16 @@ public interface IRepositoryService<TEntity>
     Task<List<TEntity>> GetAllAsync(Expression<Func<TEntity, bool>> filter, CancellationToken token = default);
     Task<List<TEntity>> GetAllAsync(CancellationToken token = default);
     Task<List<TEntity>> GetAllAsync(int page, int pageSize, Expression<Func<TEntity, bool>> filter, CancellationToken token = default);
+    Task<TEntity?> GetByIdAsync(
+    Expression<Func<TEntity, bool>> filter,
+    string? includeProperties = null);
     Task<TEntity?> GetAsync(Expression<Func<TEntity, bool>> filter, CancellationToken token = default);
+    Task<IEnumerable<TEntity>> GetFilteredAndPagedAsync(
+        Expression<Func<TEntity, bool>> filter,
+        int page,
+        int pageSize,
+        string? includeProperties = null,
+        string? orderBy = null);
     Task<TEntity?> InsertAsync(TEntity model, CancellationToken token = default);
     Task<bool> InsertBulkAsync(List<TEntity> model, CancellationToken token = default);
     Task<bool> UpdateAsync(TEntity model, CancellationToken token = default);

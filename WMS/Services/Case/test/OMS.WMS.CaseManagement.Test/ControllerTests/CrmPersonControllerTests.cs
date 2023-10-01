@@ -1,4 +1,7 @@
-﻿namespace OMS.WMS.CaseManagement.Test.ControllerTests
+﻿using OMS.WMS.CaseManagement.Service.Models.Input;
+using OMS.WMS.CaseManagement.Service.Models.Output;
+
+namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
     public class CrmPersonControllerTests
     {

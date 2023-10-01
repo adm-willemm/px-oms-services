@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Contract;
+﻿using OMS.WMS.CaseManagement.Service.Models.Input;
+
+namespace OMS.WMS.CaseManagement.Service.Contract;
 
 public interface ICrmPersonService
 {

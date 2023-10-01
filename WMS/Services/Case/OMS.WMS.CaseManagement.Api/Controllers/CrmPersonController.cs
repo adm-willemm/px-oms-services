@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Service.Models.Requests;
-using OMS.WMS.CaseManagement.Service.Models.Responses;
+using OMS.WMS.CaseManagement.Service.Models.Input;
+using OMS.WMS.CaseManagement.Service.Models.Output;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
