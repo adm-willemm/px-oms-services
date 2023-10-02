@@ -56,6 +56,12 @@ public sealed class CrmCaseService : ICrmCaseService
             filter = filter.And(p => caseTypeIdsArray.Contains(p.CRMCaseTypeId));
         }
 
+        if (!string.IsNullOrWhiteSpace(filters.CaseStatusIds))
+        {
+            var caseStatusIdsArray = filters.CaseStatusIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => caseStatusIdsArray.Contains(p.CRMCaseStatusId)); 
+        }
+
         if (!string.IsNullOrWhiteSpace(filters.Search))
         {
             filter = filter.And(p => p.Description.Contains(filters.Search));

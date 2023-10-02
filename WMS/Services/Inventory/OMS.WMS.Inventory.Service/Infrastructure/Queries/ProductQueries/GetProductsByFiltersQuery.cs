@@ -1,5 +1,12 @@
-﻿namespace OMS.WMS.Inventory.Service.Infrastructure.Queries.Addons;
+﻿using OMS.WMS.Inventory.Service.Models.Input;
 
-public record GetProductsByFiltersQuery : IRequest<OMSResponse> 
+namespace OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries;
+
+public record GetProductsByFiltersQuery : IRequest<OMSResponse>
 {
+    public ProductsFiltersInputModel ProductsFiltersInput { get; }
+    public GetProductsByFiltersQuery(ProductsFiltersInputModel model)
+    {
+        ProductsFiltersInput = model;
+    } 
 }

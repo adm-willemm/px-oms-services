@@ -9,10 +9,11 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
         _crmCaseService = crmCaseService;
     }
 
-    public async Task<OMSResponse> Handle(GetCasesFilterQuery command, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetCasesFilterQuery query, CancellationToken cancellationToken)
     {
-        var data = await _crmCaseService.GetCasesByFilterAsync(command.CaseFilterRequest);
-        var mappedData = data.Adapt<IEnumerable<CrmCaseOutputModel>>();
+        var crmPaginatedData = new CrmOutputPaginatedData();
+        var data = await _crmCaseService.GetCasesByFilterAsync(query.CaseFilterRequest);
+        var mappedData = data.Adapt(crmPaginatedData.CrmCaseData);
         return OMSResponse.CustomExistsResponse(mappedData);
     }
 }
