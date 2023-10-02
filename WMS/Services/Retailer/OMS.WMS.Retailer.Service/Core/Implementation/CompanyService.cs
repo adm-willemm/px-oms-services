@@ -43,7 +43,7 @@ public class CompanyService : ICompanyService
     public async Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress)
     => await _companyAddressRepository.UpdateAsync(companyAddress);
 
-    public async Task<IEnumerable<Company>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter)
+    public async Task<Tuple<List<Company>, int>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter)
     {
         var response = _context.Companies.AsQueryable();
 
@@ -60,9 +60,11 @@ public class CompanyService : ICompanyService
             response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);       
 
         response = response.Where(e => e.IsActive == filter.Status);
+
+        var itemCount = await response.CountAsync();
         var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
 
-        return result;
+        return Tuple.Create(result, itemCount);
     }
 
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()

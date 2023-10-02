@@ -243,10 +243,10 @@ public static class DataConfiguration
         RouteId = request.RouteId
     };
 
-    public static IEnumerable<CompanyProfileResponse> ToCompanyListResponse(this IEnumerable<Company> companies)   
+    public static List<CompanyProfileResponse> ToCompanyListResponse(this List<Company> companies)   
     {
         var result = new List<CompanyProfileResponse>();
-        if (companies?.Count() < 1)
+        if (companies?.Count < 1)
             return result;
         
         result.AddRange(companies.Select(companyResponse => new CompanyProfileResponse()
