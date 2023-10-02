@@ -275,7 +275,8 @@ public static class DataConfiguration
             CompanyContext = companyResponse.DetermineCompanyContext(),
             RetailerProfile = companyResponse?.RetailerProfile.ToRetailerResponse(),
             Supplier = companyResponse?.Supplier.ToSupplierResponse(),
-            Courier = companyResponse?.Courier.ToCourierResponse()
+            Courier = companyResponse?.Courier.ToCourierResponse(),
+            CompanyId = companyResponse.Id
         }));
         return result;
     }
@@ -326,7 +327,8 @@ public static class DataConfiguration
             CompanyContext = company.DetermineCompanyContext(),
             RetailerProfile = company?.RetailerProfile.ToRetailerResponse(),
             Supplier = company?.Supplier.ToSupplierResponse(),
-            Courier = company?.Courier.ToCourierResponse()
+            Courier = company?.Courier.ToCourierResponse(),
+            CompanyId = company.Id
         };
         return response;
     }
