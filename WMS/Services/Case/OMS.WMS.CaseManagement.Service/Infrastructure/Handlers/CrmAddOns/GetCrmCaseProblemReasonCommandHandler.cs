@@ -1,6 +1,6 @@
 ﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmAddOns;
 
-public class GetCrmCaseProblemReasonCommandHandler : IRequestHandler<GetCrmCaseProblemTypeQuery, OMSResponse>
+public class GetCrmCaseProblemReasonCommandHandler : IRequestHandler<GetCrmCaseProblemReasonQuery, OMSResponse>
 {
     private readonly ICrmAddonsService _addOns;
 
@@ -8,9 +8,9 @@ public class GetCrmCaseProblemReasonCommandHandler : IRequestHandler<GetCrmCaseP
     {
         _addOns = addOns;
     }
-    public async Task<OMSResponse> Handle(GetCrmCaseProblemTypeQuery query, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetCrmCaseProblemReasonQuery query, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse(await _addOns.GetAllCaseProblemReasonsAsync());
+        return OMSResponse.CustomExistsResponse((await _addOns.GetAllCaseProblemReasonsAsync()).Adapt<IEnumerable<CrmCaseProblemReasonOutputModel>>());
     }
 }
 

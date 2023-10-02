@@ -11,7 +11,7 @@ public class GetCrmCasePriorityCommandHandler : IRequestHandler<GetCrmCasePriori
 
     public async Task<OMSResponse> Handle(GetCrmCasePriorityQuery command, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse(await _addOns.GetAllCasePrioritiesAsync());
+        return OMSResponse.CustomExistsResponse((await _addOns.GetAllCasePrioritiesAsync()).Adapt<IEnumerable<CrmCasePriorityOutputModel>>());
     }
 }
 

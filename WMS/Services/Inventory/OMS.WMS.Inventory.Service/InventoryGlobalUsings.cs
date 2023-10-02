@@ -1,13 +1,10 @@
 ﻿global using BuildingBlocks.Domain;
-global using BuildingBlocks.Domain.Constants;
+global using BuildingBlocks.Domain.Entities;
 global using BuildingBlocks.Domain.Models.Response;
 global using BuildingBlocks.Infrastructure.ExtensionsManager;
-global using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-global using MediatR;
-global using BuildingBlocks.Domain.Entities;
+global using BuildingBlocks.Infrastructure.Helpers;
 global using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 global using Mapster;
-global using OMS.WMS.Inventory.Service.Contract;
-global using OMS.WMS.Inventory.Service.Infrastructure.Queries;
-global using BuildingBlocks.Infrastructure.Helpers;
+global using MediatR;
 global using Microsoft.AspNetCore.Http;
+global using OMS.WMS.Inventory.Service.Contract;

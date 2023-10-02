@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.AttributesManager;
 using BuildingBlocks.Infrastructure.Helpers;
-using BuildingBlocks.Infrastructure.MiddlewareManager;
+using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.Token;
@@ -22,7 +22,7 @@ using System.Reflection;
 
 namespace OMS.WMS.Inventory.Api
 {
-    public static class InventoryExtension  
+    public static class InventoryExtension
     {
         public static void AddValidationExceptionHandler(this IServiceCollection services)
         {
@@ -35,7 +35,7 @@ namespace OMS.WMS.Inventory.Api
             services.AddHttpContextAccessor();
             services.AddHttpClient();
 
-            var config = Configuration.GetSection("IdentityConfig"); 
+            var config = Configuration.GetSection("IdentityConfig");
             IdentityConfig readconfig = config.Get<IdentityConfig>();
 
             services.AddTransient<IAddonsService, AddonsService>();

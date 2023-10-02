@@ -2,18 +2,16 @@
 
 public class AddCaseNoteCommandHandler : IRequestHandler<AddCaseNoteCommand, OMSResponse>
 {
-    private readonly ICreateUpdateQuery _createUpdateQuery;
+    private readonly ICrmCaseNoteService _crmCaseNoteService;
 
-    public AddCaseNoteCommandHandler(ICreateUpdateQuery createUpdateQuery)
+    public AddCaseNoteCommandHandler(ICrmCaseNoteService crmCaseNoteService)
     {
-        _createUpdateQuery = createUpdateQuery;
+        _crmCaseNoteService = crmCaseNoteService;
     }
 
     public async Task<OMSResponse> Handle(AddCaseNoteCommand command, CancellationToken cancellationToken)
     {
-        var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueryConstants.AddCaseNote,
-            command.AddCaseNoteInputModel);
-
+        var operation = await _crmCaseNoteService.AddCaseNoteAsync(command.AddCaseNoteInputModel.Adapt<CRMCaseNote>());
         return OMSResponse.CreateResponse(operation);
     }
 }

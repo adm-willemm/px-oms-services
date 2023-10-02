@@ -8,10 +8,10 @@ public class GetCrmCaseReuestTypeCommandHandler : IRequestHandler<GetCrmCaseRequ
     {
         _addOns = addOns;
     }
-     
+
     public async Task<OMSResponse> Handle(GetCrmCaseRequestTypeQuery query, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse(await _addOns.GetAllCaseTypesAsync());
+        return OMSResponse.CustomExistsResponse((await _addOns.GetAllCaseTypesAsync()).Adapt<IEnumerable<CrmCaseRequestTypeOutputModel>>());
     }
 }
 

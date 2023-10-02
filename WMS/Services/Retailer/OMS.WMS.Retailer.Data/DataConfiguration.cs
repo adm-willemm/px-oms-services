@@ -190,7 +190,7 @@ public static class DataConfiguration
     #endregion
 
     #region Company
-    public static CompanyDto ToCompanyDto(this CreateCompanyRequest request)
+    public static Company ToCompanyDto(this CreateCompanyRequest request)
     => new()
     {
         BBBEEAffidavit = request.BBBEEAffidavit,
@@ -211,10 +211,11 @@ public static class DataConfiguration
         SequenceNumber = request.SequenceNumber,
         TaxName = request.TaxName,
         TradingAs = request.TradingAs,
-        VatRegNumber = request.VatRegNumber
+        VatRegNumber = request.VatRegNumber,
+        RouteId = request.RouteId
     };
 
-    public static CompanyDto ToCompanyDto(this CreateCompanyBranchRequest request, Guid companyId)
+    public static Company ToCompanyDto(this CreateCompanyBranchRequest request, Guid companyId)
     => new()
     {
         BBBEEAffidavit = request.BBBEEAffidavit,
@@ -238,7 +239,8 @@ public static class DataConfiguration
         BillToParentCompanyId = request.BillToParentCompanyId,
         ParentCompanyId = companyId,
         RefCompanyId = request.RefCompanyId,
-        HeadOfficeCompId = request.HeadOfficeCompId
+        HeadOfficeCompId = request.HeadOfficeCompId,
+        RouteId = request.RouteId
     };
 
     public static IEnumerable<CompanyProfileResponse> ToCompanyListResponse(this IEnumerable<Company> companies)   

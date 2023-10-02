@@ -1,5 +1,5 @@
 using BuildingBlocks.Infrastructure;
-using BuildingBlocks.Infrastructure.MiddlewareManager;
+using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using FluentValidation;
 using FluentValidation.AspNetCore;

@@ -2,7 +2,7 @@
 
 namespace OMS.WMS.CaseManagement.Api.Validators
 {
-    public class UpdateCaseNoteValidator : AbstractValidator<UpdateCaseNoteDto>
+    public class UpdateCaseNoteValidator : AbstractValidator<UpdateCaseNoteRequest>
     {
         public UpdateCaseNoteValidator()
         {

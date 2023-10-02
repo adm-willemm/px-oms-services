@@ -1,12 +1,11 @@
-﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+﻿using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
-public sealed class CrmAddOnsService : ICrmAddonsService
+public sealed class CrmAddonsService : ICrmAddonsService
 {
-    private readonly IRepositoryService<CRMCaseCategory> _caseCatRepository; 
-    private readonly IRepositoryService<CRMCasePriority> _casePriorityRepository; 
+    private readonly IRepositoryService<CRMCaseCategory> _caseCatRepository;
+    private readonly IRepositoryService<CRMCasePriority> _casePriorityRepository;
     private readonly IRepositoryService<CRMCaseProblemReason> _caseProblemReasonRepository;
     private readonly IRepositoryService<CRMCaseProblemType> _caseProblemTypeRepository;
     private readonly IRepositoryService<CRMCaseRequestType> _caseRequestTypeRepository;
@@ -14,14 +13,14 @@ public sealed class CrmAddOnsService : ICrmAddonsService
     private readonly IRepositoryService<CRMCaseServiceType> _caseServiceTypeRepository;
     private readonly IRepositoryService<CRMCaseType> _caseTypeRepository;
 
-    public CrmAddOnsService(
-        IRepositoryService<CRMCaseCategory> caseCatRepository, 
-        IRepositoryService<CRMCasePriority> casePriorityRepository, 
-        IRepositoryService<CRMCaseProblemReason> caseProblemReasonRepository, 
-        IRepositoryService<CRMCaseProblemType> caseProblemTypeRepository, 
-        IRepositoryService<CRMCaseRequestType> caseRequestTypeRepository, 
-        IRepositoryService<CRMCaseResolutionType> caseResolutionTypeRepository, 
-        IRepositoryService<CRMCaseServiceType> caseServiceTypeRepository, 
+    public CrmAddonsService(
+        IRepositoryService<CRMCaseCategory> caseCatRepository,
+        IRepositoryService<CRMCasePriority> casePriorityRepository,
+        IRepositoryService<CRMCaseProblemReason> caseProblemReasonRepository,
+        IRepositoryService<CRMCaseProblemType> caseProblemTypeRepository,
+        IRepositoryService<CRMCaseRequestType> caseRequestTypeRepository,
+        IRepositoryService<CRMCaseResolutionType> caseResolutionTypeRepository,
+        IRepositoryService<CRMCaseServiceType> caseServiceTypeRepository,
         IRepositoryService<CRMCaseType> caseTypeRepository)
     {
         _caseCatRepository = caseCatRepository;
@@ -34,50 +33,50 @@ public sealed class CrmAddOnsService : ICrmAddonsService
         _caseTypeRepository = caseTypeRepository;
     }
 
-    public async Task<IEnumerable<CRMCaseCategory>> GetAllCaseCategoriesAsync() 
+    public async Task<IEnumerable<CRMCaseCategory>> GetAllCaseCategoriesAsync()
     {
         var data = await _caseCatRepository.GetAllAsync(x => x.IsActive);
         return data;
     }
 
-    public async Task<IEnumerable<CRMCasePriority>> GetAllCasePrioritiesAsync()  
+    public async Task<IEnumerable<CRMCasePriority>> GetAllCasePrioritiesAsync()
     {
-        var data = await _casePriorityRepository.GetAllAsync(x => x.IsActive); 
-        return data;
-    }    
-    
-    public async Task<IEnumerable<CRMCaseProblemReason>> GetAllCaseProblemReasonsAsync()   
-    {
-        var data = await _caseProblemReasonRepository.GetAllAsync(x => x.IsActive); 
+        var data = await _casePriorityRepository.GetAllAsync(x => x.IsActive);
         return data;
     }
-    
-    public async Task<IEnumerable<CRMCaseProblemType>> GetAllCaseProblemTypesAsync()    
+
+    public async Task<IEnumerable<CRMCaseProblemReason>> GetAllCaseProblemReasonsAsync()
     {
-        var data = await _caseProblemTypeRepository.GetAllAsync(x => x.IsActive); 
+        var data = await _caseProblemReasonRepository.GetAllAsync(x => x.IsActive);
         return data;
-    }    
-    
-    public async Task<IEnumerable<CRMCaseRequestType>> GetAllCaseRequestTypesAsync()    
+    }
+
+    public async Task<IEnumerable<CRMCaseProblemType>> GetAllCaseProblemTypesAsync()
     {
-        var data = await _caseRequestTypeRepository.GetAllAsync(x => x.IsActive); 
+        var data = await _caseProblemTypeRepository.GetAllAsync(x => x.IsActive);
         return data;
-    }    
-    public async Task<IEnumerable<CRMCaseResolutionType>> GetAllCaseResolutionTypesAsync()    
+    }
+
+    public async Task<IEnumerable<CRMCaseRequestType>> GetAllCaseRequestTypesAsync()
     {
-        var data = await _caseResolutionTypeRepository.GetAllAsync(x => x.IsActive); 
+        var data = await _caseRequestTypeRepository.GetAllAsync(x => x.IsActive);
         return data;
-    }    
-    
-    public async Task<IEnumerable<CRMCaseServiceType>> GetAllCaseServiceTypesAsync()    
+    }
+    public async Task<IEnumerable<CRMCaseResolutionType>> GetAllCaseResolutionTypesAsync()
     {
-        var data = await _caseServiceTypeRepository.GetAllAsync(x => x.IsActive); 
+        var data = await _caseResolutionTypeRepository.GetAllAsync(x => x.IsActive);
         return data;
-    }    
-    
-    public async Task<IEnumerable<CRMCaseType>> GetAllCaseTypesAsync()    
+    }
+
+    public async Task<IEnumerable<CRMCaseServiceType>> GetAllCaseServiceTypesAsync()
     {
-        var data = await _caseTypeRepository.GetAllAsync(x => x.IsActive); 
+        var data = await _caseServiceTypeRepository.GetAllAsync(x => x.IsActive);
+        return data;
+    }
+
+    public async Task<IEnumerable<CRMCaseType>> GetAllCaseTypesAsync()
+    {
+        var data = await _caseTypeRepository.GetAllAsync(x => x.IsActive);
         return data;
     }
 }

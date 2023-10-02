@@ -2,9 +2,9 @@
 
 public record GetCaseByIdQuery : IRequest<OMSResponse>
 {
-    public string CaseId { get; }
+    public Guid CaseId { get; }
 
-    public GetCaseByIdQuery(string caseId)
+    public GetCaseByIdQuery(Guid caseId)
     {
         CaseId = caseId;
     }

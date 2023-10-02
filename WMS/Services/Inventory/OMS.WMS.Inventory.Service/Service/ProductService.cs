@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Enums;
 using OMS.WMS.Inventory.Service.Models.Input;
+using System.Linq.Expressions;
 
 namespace OMS.WMS.Inventory.Service.Service;
 
@@ -20,20 +21,60 @@ public class ProductService : IProductService
     }
 
     public async Task<SpResponse> DeleteProductAsync(Product product)
-    { 
+    {
         var result = await _productRepository.UpdateAsync(product);
         return result.GetSpDeleteResponse<Product>();
     }
 
-    public async Task<Product?> GetProductByIdAsync(Guid productId) 
+    public async Task<Product?> GetProductByIdAsync(Guid productId)
     {
-        var data = await _productRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId, true); 
+        var data = await _productRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId, true);
         return data;
     }
 
-    public Task<IEnumerable<Product>> GetProductsByFilterAsync(ProductsFiltersInputModel filters)
+    public async Task<Product?> GetProductAsync(Guid productId)
     {
-        throw new NotImplementedException();
+        Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.Id == productId);
+
+        // Include related entities in the query
+        var product = await _productRepository.GetByIdAsync(
+            filter,
+            includeProperties: "ProductCategory,ProductClass,ProductStatus,ProductType,Supplier"
+        );
+        return product;
+    }
+
+    public async Task<IEnumerable<Product>> GetProductsByFilterAsync(ProductsFiltersInputModel filters)
+    {
+        Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);
+
+        if (!string.IsNullOrWhiteSpace(filters.ProductTypeIds))
+        {
+            var productTypeIdsArray = filters.ProductTypeIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => productTypeIdsArray.Contains(p.ProductTypeId));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.CategoryIds))
+        {
+            var categoryIdsArray = filters.CategoryIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => categoryIdsArray.Contains(p.ProductCategoryId));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.Search))
+        {
+            filter = filter.And(p => p.Description.Contains(filters.Search));
+        }
+
+        // Include related entities in the query
+        var crmCases = await _productRepository.GetFilteredAndPagedAsync(
+            filter,
+            filters.PageNumber,
+            filters.PageSize,
+            includeProperties: "ProductCategory,ProductClass,ProductStatus,ProductType,Supplier",
+            "Created"
+        );
+
+        return crmCases;
     }
 
     public async Task<SpResponse> UpdateProductAsync(Product product)
@@ -42,7 +83,7 @@ public class ProductService : IProductService
         return result.GetSpUpdateResponse<Product>();
     }
 
-    public async Task<SpResponse> UpdateProductStatusAsync(Product product) 
+    public async Task<SpResponse> UpdateProductStatusAsync(Product product)
     {
         var result = await _productRepository.UpdateEntityAsync(product);
         return result.GetSpStatusSetResponse<Product>(product.ProductStatusId.ToEnumString<ProductStatusEnum>());

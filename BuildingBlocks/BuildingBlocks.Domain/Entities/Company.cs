@@ -22,7 +22,7 @@ public partial class Company
 
     public Guid? SalesPersonId { get; set; }
 
-    public int RouteId { get; set; }
+    public int RouteId { get; set; } = 0;
 
     public string RefCompanyId { get; set; } = null!;
 

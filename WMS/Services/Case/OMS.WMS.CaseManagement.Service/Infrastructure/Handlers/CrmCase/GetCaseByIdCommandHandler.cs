@@ -1,32 +1,19 @@
-﻿using Mapster;
-
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
 public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSResponse>
 {
-    private readonly IGetQuery _getQuery;
+    private readonly ICrmCaseService _crmCaseService;
 
-    public GetCaseByIdCommandHandler(
-                        IGetQuery getQuery)
+    public GetCaseByIdCommandHandler(ICrmCaseService crmCaseService)
     {
-        _getQuery = getQuery;
+        _crmCaseService = crmCaseService;
     }
 
-    public async Task<OMSResponse> Handle(GetCaseByIdQuery command, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetCaseByIdQuery query, CancellationToken cancellationToken)
     {
-        var crmCase = await _getQuery.GetAsync<CrmCaseOutputEvaluatedModel>(
-            CaseQueryConstants.GetCrmCaseById, new { command.CaseId });
-
-        CrmCaseOutputModel? data = new();
-
-        if (crmCase.IsNotNull())
-        {
-            data = crmCase.Adapt<CrmCaseOutputModel>();
-            data.CompanyDetails = crmCase.Adapt<CompanyDetailsModel>();
-            data.ContactPersonDetails = crmCase.Adapt<CompanyContactPersonDetailsModel>();
-        }
-
-        return OMSResponse.CustomExistsResponse(data.Id.IsNotNullOrEmpty() ? data : null);
+        var data = await _crmCaseService.GetCaseByIdAsync(query.CaseId);
+        var mappedData = data?.Adapt<CrmCaseOutputModel>();
+        return OMSResponse.CustomExistsResponse(mappedData);
     }
 }
 

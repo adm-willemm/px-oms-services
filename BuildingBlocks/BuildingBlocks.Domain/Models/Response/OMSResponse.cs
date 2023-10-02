@@ -53,6 +53,15 @@ public class OMSResponse
             ResponseMessage = errorMessage ?? ApiResponseMessages.DefaultMessages[ApiStatusConstants.InternalServerError]
         };
     }
+    public static OMSResponse BadRequestResponse(string? errorMessage = "")
+    {
+        return new OMSResponse
+        {
+            Status = false,
+            ResponseCode = ApiStatusConstants.BadRequest,
+            ResponseMessage = errorMessage ?? ApiResponseMessages.DefaultMessages[ApiStatusConstants.BadRequest]
+        };
+    }
 
     public static OMSResponse UnauthorizedResponse(int code, string? errorMessage = "") 
     {
