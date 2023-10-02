@@ -2,7 +2,7 @@
 
 namespace OMS.WMS.CaseManagement.Service.Models.Output
 {
-    public record CrmOutputPaginatedData : PageDetails
+    public record CrmCaseOutputPaginatedData : PageDetails
     {
         public int TotalCases { get; set; } = 0;
 
@@ -10,7 +10,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public IEnumerable<CrmCaseOutputModel>? CrmCaseData { get; set; }
     }
 
-    public record CrmCaseOutputModel
+    public record CrmCaseOutputModel 
     {
         public Guid? Id { get; set; }
         public int CRMCaseStatusId { get; set; }
@@ -21,15 +21,15 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public int CRMCaseCategoryId { get; set; }
         public int CRMCaseProblemTypeId { get; set; }
         public string? CRMCaseProblemReasonId { get; set; }
-        public string? CRMCaseProblemReasonOther { get; set; } = null!;
+        public string? CRMCaseProblemReasonOther { get; set; }
         public int? CRMCaseResolutionTypeId { get; set; }
-        public string CRMCaseResolutionTypeOther { get; set; } = null!;
+        public string? CRMCaseResolutionTypeOther { get; set; }
         public Guid? CompanyId { get; set; }
         public Guid? CompanyContactPersonId { get; set; }
         public Guid? CompanyAddressId { get; set; }
-        public string ReferenceNo { get; set; } = null!;
-        public string CustReferenceNo { get; set; } = null!;
-        public string Description { get; set; } = null!;
+        public string? ReferenceNo { get; set; }
+        public string? CustReferenceNo { get; set; }
+        public string? Description { get; set; }
         public string? ProblemDetail { get; set; }
         public Guid? ReferenceCRMCaseId { get; set; }
         public int CurrentStatusId { get; set; }
@@ -41,8 +41,8 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public bool IsActive { get; set; }
         public DateTimeOffset Created { get; set; }
         public Guid CreatedBy { get; set; }
-        public CaseAssignedToTeam? CRMCaseAssignedToTeam { get; set; }
-        public CaseAssignedToUser? CRMCaseAssignedToUser { get; set; }
+        public CaseAssignedToTeam? CRMCaseAssignedToTeam { get; set; } = null;
+        public CaseAssignedToUser? CRMCaseAssignedToUser { get; set; } = null;
         public CaseCategory CRMCaseCategory { get; set; } = null!;
         public CasePriority CRMCasePriority { get; set; } = null!;
         public CaseProblemReason CRMCaseProblemReason { get; set; } = null!;
@@ -76,14 +76,14 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
     {
         public Guid CRMCaseId { get; set; }
         public Guid CRMTeamId { get; set; }
-        //public CRMTeam CRMTeam { get; set; } = null!;
+        public AssignedCrmTeam CRMTeam { get; set; } = null!;
     }
 
     public record CaseAssignedToUser
     {
-        public Guid CRMCaseId { get; set; }
+        public Guid CRMCaseId { get; set; } 
         public Guid PersonId { get; set; }
-        //public Person Person { get; set; } = null!;
+        public CrmPerson Person { get; set; } = null!;
     }
 
     public record CaseCategory : BaseOutputModel
@@ -120,7 +120,63 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
     }
     public record CaseServiceType : BaseOutputModel
     {
+    }    
+    
+    public record CrmDesignation : BaseOutputModel
+    {
+    }    
+    
+    public record CrmGender : BaseOutputModel 
+    {
     }
+    public record CrmTitle : BaseOutputModel  
+    {
+    }
+    public record CrmUserProfile : BaseOutputModel 
+    {
+    }     
+    
+    public record AssignedCrmTeam : BaseOutputModel 
+    {
+    }
+
+    public record CrmPerson
+    {
+        public Guid CompanyId { get; set; }
+
+        public int? UserProfileId { get; set; }
+
+        public int TitleId { get; set; }
+
+        public int GenderId { get; set; }
+
+        public int DesignationId { get; set; }
+
+        public string? FirstName { get; set; }
+
+        public string? Surname { get; set; }
+
+        public string? OtherName { get; set; }
+
+        public DateTime? DOB { get; set; }
+
+        public string? IDNumber { get; set; }
+
+        public string? PassportNumber { get; set; }
+
+        public string? EmployeeNumber { get; set; }
+
+        public string? Department { get; set; }
+
+        public CrmDesignation? Designation { get; set; } 
+
+        public CrmGender? Gender { get; set; }
+
+        public CrmTitle? Title { get; set; }
+
+        public CrmUserProfile? UserProfile { get; set; }
+    }
+
 
     public record CaseCompany
     {
