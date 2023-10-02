@@ -7,7 +7,7 @@ public class GetCrmCaseProblemReasonCommandHandler : IRequestHandler<GetCrmCaseP
     public GetCrmCaseProblemReasonCommandHandler(ICrmAddonsService addOns)
     {
         _addOns = addOns;
-    } 
+    }
     public async Task<OMSResponse> Handle(GetCrmCaseProblemReasonQuery query, CancellationToken cancellationToken)
     {
         return OMSResponse.CustomExistsResponse((await _addOns.GetAllCaseProblemReasonsAsync()).Adapt<IEnumerable<CrmCaseProblemReasonOutputModel>>());

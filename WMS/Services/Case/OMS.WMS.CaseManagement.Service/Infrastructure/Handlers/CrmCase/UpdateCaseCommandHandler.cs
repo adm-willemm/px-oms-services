@@ -18,7 +18,7 @@ public class UpdateCaseCommandHandler : IRequestHandler<UpdateCaseCommand, OMSRe
 
         if (existingCase.IsNotNull())
         {
-            var mappedCase = command.UpdateCaseInputModel.Adapt((CRMCase)existingCase); 
+            var mappedCase = command.UpdateCaseInputModel.Adapt((CRMCase)existingCase);
 
             operation = await _crmCaseService.UpdateCaseAsync(mappedCase);
         }

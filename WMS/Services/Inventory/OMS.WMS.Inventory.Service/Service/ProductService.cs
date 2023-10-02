@@ -21,19 +21,19 @@ public class ProductService : IProductService
     }
 
     public async Task<SpResponse> DeleteProductAsync(Product product)
-    { 
+    {
         var result = await _productRepository.UpdateAsync(product);
         return result.GetSpDeleteResponse<Product>();
     }
 
-    public async Task<Product?> GetProductByIdAsync(Guid productId) 
+    public async Task<Product?> GetProductByIdAsync(Guid productId)
     {
-        var data = await _productRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId, true); 
+        var data = await _productRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId, true);
         return data;
     }
 
     public async Task<Product?> GetProductAsync(Guid productId)
-    { 
+    {
         Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.Id == productId);
 
         // Include related entities in the query
@@ -41,7 +41,7 @@ public class ProductService : IProductService
             filter,
             includeProperties: "ProductCategory,ProductClass,ProductStatus,ProductType,Supplier"
         );
-        return product; 
+        return product;
     }
 
     public async Task<IEnumerable<Product>> GetProductsByFilterAsync(ProductsFiltersInputModel filters)
@@ -83,7 +83,7 @@ public class ProductService : IProductService
         return result.GetSpUpdateResponse<Product>();
     }
 
-    public async Task<SpResponse> UpdateProductStatusAsync(Product product) 
+    public async Task<SpResponse> UpdateProductStatusAsync(Product product)
     {
         var result = await _productRepository.UpdateEntityAsync(product);
         return result.GetSpStatusSetResponse<Product>(product.ProductStatusId.ToEnumString<ProductStatusEnum>());

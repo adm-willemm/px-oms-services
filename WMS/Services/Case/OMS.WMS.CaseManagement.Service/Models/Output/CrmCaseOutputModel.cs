@@ -72,14 +72,14 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
 
 
 
-    public record CaseAssignedToTeam 
+    public record CaseAssignedToTeam
     {
         public Guid CRMCaseId { get; set; }
         public Guid CRMTeamId { get; set; }
         //public CRMTeam CRMTeam { get; set; } = null!;
     }
 
-    public record CaseAssignedToUser 
+    public record CaseAssignedToUser
     {
         public Guid CRMCaseId { get; set; }
         public Guid PersonId { get; set; }
@@ -89,8 +89,8 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
     public record CaseCategory : BaseOutputModel
     {
         //public virtual ICollection<CRMCaseServiceRequestCategoryMap> CRMCaseServiceRequestCategoryMaps { get; set; } = new List<CRMCaseServiceRequestCategoryMap>();
-    }    
-    
+    }
+
     public record CaseStatus : BaseOutputModel
     {
     }
@@ -110,19 +110,19 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
 
     public record CaseRequestType : BaseOutputModel
     {
-    }    
+    }
     public record CaseResolutionType : BaseOutputModel
     {
-    }    
-    
-    public record CaseType : BaseOutputModel
-    { 
-    }
-    public record CaseServiceType : BaseOutputModel
-    { 
     }
 
-    public record CaseCompany 
+    public record CaseType : BaseOutputModel
+    {
+    }
+    public record CaseServiceType : BaseOutputModel
+    {
+    }
+
+    public record CaseCompany
     {
         public Guid Id { get; set; }
         public Guid? ParentCompanyId { get; set; }
@@ -180,5 +180,5 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
 
 
 
-   
+
 }

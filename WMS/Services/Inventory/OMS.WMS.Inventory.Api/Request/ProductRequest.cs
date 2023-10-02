@@ -2,7 +2,7 @@
 
 namespace OMS.WMS.Inventory.Api.Request
 {
-    public record CreateProductRequest  
+    public record CreateProductRequest
     {
         public Guid? ManufacturerId { get; set; }
         public string? Code { get; set; }
@@ -15,7 +15,7 @@ namespace OMS.WMS.Inventory.Api.Request
         public int ProductCategoryId { get; set; }
         public double UnitPrice { get; set; }
     }
-    public class UpdateProductRequest  
+    public class UpdateProductRequest
     {
         public Guid ProductId { get; set; }
         public Guid? ManufacturerId { get; set; }
@@ -28,12 +28,12 @@ namespace OMS.WMS.Inventory.Api.Request
         public int? ProductTypeId { get; set; }
         public int? ProductCategoryId { get; set; }
         public double? UnitPrice { get; set; }
-    }  
+    }
     public record DeleteProductRequest { public Guid ProductId { get; set; } }
 
     public record ProductStatusRequest
-    { 
+    {
         public Guid ProductId { get; set; }
-        public ProductStatusEnum ProductStatusId { get; set; } 
+        public ProductStatusEnum ProductStatusId { get; set; }
     }
 }

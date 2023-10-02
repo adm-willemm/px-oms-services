@@ -1,6 +1,4 @@
-﻿using OMS.WMS.CaseManagement.Service.Models.Input;
-
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
 
 public class AddCaseNoteCommand : IRequest<OMSResponse>
 {

@@ -1,7 +1,6 @@
 ﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace OMS.WMS.CaseManagement.Api.Filters

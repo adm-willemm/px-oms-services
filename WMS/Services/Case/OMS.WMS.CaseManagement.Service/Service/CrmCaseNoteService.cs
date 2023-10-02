@@ -2,7 +2,7 @@
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
-public sealed class CrmCaseNoteService : ICrmCaseNoteService 
+public sealed class CrmCaseNoteService : ICrmCaseNoteService
 {
     private readonly IRepositoryService<CRMCaseNote> _caseNoteRepository;
 
@@ -30,13 +30,13 @@ public sealed class CrmCaseNoteService : ICrmCaseNoteService
         return result.GetSpDeleteResponse<CRMCaseNote>();
     }
 
-    public async Task<CRMCaseNote?> GetCaseNoteByIdAsync(Guid noteId) 
+    public async Task<CRMCaseNote?> GetCaseNoteByIdAsync(Guid noteId)
     {
         var data = await _caseNoteRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == noteId, true);
         return data;
-    }    
-    
-    public async Task<IEnumerable<CRMCaseNote?>> GetCaseNotesByCaseIdAsync(Guid caseId)  
+    }
+
+    public async Task<IEnumerable<CRMCaseNote?>> GetCaseNotesByCaseIdAsync(Guid caseId)
     {
         var data = await _caseNoteRepository.GetAllAsync(x => x.IsActive && !x.IsDeleted && x.CRMCaseId == caseId);
         return data;

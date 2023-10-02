@@ -8,5 +8,5 @@ public record GetProductsByFiltersQuery : IRequest<OMSResponse>
     public GetProductsByFiltersQuery(ProductsFiltersInputModel model)
     {
         ProductsFiltersInput = model;
-    } 
+    }
 }

@@ -1,6 +1,4 @@
-﻿using OMS.WMS.CaseManagement.Api.Request;
-
-namespace OMS.WMS.CaseManagement.Api.Validators
+﻿namespace OMS.WMS.CaseManagement.Api.Validators
 {
     public class CreateCaseValidator : AbstractValidator<CreateCaseRequest>
     {

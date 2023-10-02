@@ -1,9 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.AttributesManager;
-using MediatR;
-using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Api.Filters;
-using OMS.WMS.CaseManagement.Api.Request;
-using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
+﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
@@ -38,7 +33,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         public async Task<IActionResult> AddCaseNote([FromBody] AddCaseNoteRequest request)
         {
             var caseNoteInput = request.Adapt<AddCaseNoteInputModel>();
-            var data = await _mediator.Send(new AddCaseNoteCommand(caseNoteInput)); 
+            var data = await _mediator.Send(new AddCaseNoteCommand(caseNoteInput));
             return StatusCode(data.ResponseCode, data);
         }
 

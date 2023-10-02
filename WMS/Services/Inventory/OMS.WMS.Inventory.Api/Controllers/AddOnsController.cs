@@ -1,20 +1,19 @@
-﻿using BuildingBlocks.Infrastructure.AttributesManager;
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using OMS.WMS.Inventory.Service.Infrastructure.Queries.Addons;
 using OMS.WMS.Inventory.Service.Models.Output;
 
 namespace OMS.WMS.Inventory.Api.Controllers
 {
-    [Authorize]
+    //[Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class AddOnsController : ControllerBase
     {
-        private readonly IMediator _mediator;  
+        private readonly IMediator _mediator;
 
         public AddOnsController(IMediator mediator)
         {
-            _mediator = mediator; 
+            _mediator = mediator;
         }
 
         //[ServiceFilter(typeof(AuthenticationFilter))]
@@ -35,7 +34,7 @@ namespace OMS.WMS.Inventory.Api.Controllers
         [ProducesResponseType(typeof(ProductClassOutputModel), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetProductClasses()
         {
-            var data = await _mediator.Send(new GetProductClassesQuery()); 
+            var data = await _mediator.Send(new GetProductClassesQuery());
             return StatusCode(data.ResponseCode, data);
         }
 

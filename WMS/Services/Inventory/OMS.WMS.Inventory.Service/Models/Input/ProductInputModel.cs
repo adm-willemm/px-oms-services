@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Enums;
-using BuildingBlocks.Domain.Models.Request;
+﻿using BuildingBlocks.Domain.Models.Request;
 
 namespace OMS.WMS.Inventory.Service.Models.Input
 {
@@ -11,7 +10,7 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public int ProductCategoryId { get; set; }
         public double UnitPrice { get; set; }
         public Guid? ManufacturerId { get; set; }
-        public string? Code { get; set; } 
+        public string? Code { get; set; }
         public string? Description { get; set; }
         public string? CurrencyCode { get; set; }
         public bool? EnforceUniqueness { get; set; } = false;
@@ -57,9 +56,9 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public string? Search { get; set; }
     }
 
-    public record ProductStatusInputModel : BaseInputModel 
-    { 
-        public Guid ProductId { get; set; } 
-        public int ProductStatusId { get; set; }   
-    } 
+    public record ProductStatusInputModel : BaseInputModel
+    {
+        public Guid ProductId { get; set; }
+        public int ProductStatusId { get; set; }
+    }
 }

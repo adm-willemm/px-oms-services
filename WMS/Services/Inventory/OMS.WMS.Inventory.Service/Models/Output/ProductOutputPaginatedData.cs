@@ -69,14 +69,14 @@ namespace OMS.WMS.Inventory.Service.Models.Output
 
     public record ProductManufacturer : BaseOutputModel
     {
-    }        
-    
-    public record ProductStatusOutputModel : BaseOutputModel 
+    }
+
+    public record ProductStatusOutputModel : BaseOutputModel
     {
-    }        
-    
-    public record SupplierOutputModel : BaseOutputModel  
+    }
+
+    public record SupplierOutputModel : BaseOutputModel
     {
-    }    
+    }
 
 }

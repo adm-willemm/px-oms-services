@@ -5,8 +5,8 @@ namespace OMS.WMS.Inventory.Api.Validators
 {
     public class UpdateProductStatusValidator : AbstractValidator<ProductStatusRequest>
     {
-        public UpdateProductStatusValidator() 
-        { 
+        public UpdateProductStatusValidator()
+        {
             RuleFor(x => x.ProductId)
                    .NotEmpty().WithMessage("Product Id is required.")
                    .Must(v => v.IsNotEmpty()).WithMessage("Product Id cannot be empty.");

@@ -4,7 +4,7 @@ public record GetProductByIdQuery : IRequest<OMSResponse>
 {
     public Guid ProductId { get; set; }
 
-    public GetProductByIdQuery(Guid productId) 
+    public GetProductByIdQuery(Guid productId)
     {
         ProductId = productId;
     }

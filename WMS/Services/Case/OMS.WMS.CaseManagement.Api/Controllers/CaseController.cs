@@ -1,10 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Infrastructure.AttributesManager;
-using MediatR;
-using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Api.Filters;
-using OMS.WMS.CaseManagement.Api.Request;
-using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
+﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
@@ -50,7 +44,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <returns>The result of case creation.</returns>
         [HttpPut("UpdateCase")]
         [ServiceFilter(typeof(ValidationFilter))]
-        [ServiceFilter(typeof(ValidateCaseExistsFilter))] 
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
@@ -86,11 +80,11 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The case filter request.</param>
         /// <returns>The paginated CRM cases.</returns>
-        [HttpGet("GetCRMCasesByFilters")]
+        [HttpGet("GetCasesByFilters")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(typeof(CrmOutputPaginatedData), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetCRMCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
+        public async Task<IActionResult> GetCrmCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
         {
             var data = await _mediator.Send(new GetCasesFilterQuery(request));
             return StatusCode(data.ResponseCode, data);
@@ -105,7 +99,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(typeof(CrmCaseOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetCRMCaseById([FromQuery] Guid Id)
+        public async Task<IActionResult> GetCrmCaseById([FromQuery] Guid Id)
         {
             var data = await _mediator.Send(new GetCaseByIdQuery(Id));
             return StatusCode(data.ResponseCode, data);

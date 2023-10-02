@@ -3,12 +3,13 @@ using Microsoft.AspNetCore.Authorization;
 using OMS.WMS.Inventory.Api.Filters;
 using OMS.WMS.Inventory.Api.Request;
 using OMS.WMS.Inventory.Service.Infrastructure.Commands.ProductCommands;
+using OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries;
 using OMS.WMS.Inventory.Service.Models.Input;
 using OMS.WMS.Inventory.Service.Models.Output;
 
 namespace OMS.WMS.Inventory.Api.Controllers
 {
-    [Authorize]
+    //[Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class ProductController : ControllerBase
@@ -18,7 +19,7 @@ namespace OMS.WMS.Inventory.Api.Controllers
         public ProductController(IMediator mediator)
         {
             _mediator = mediator;
-        } 
+        }
 
         [HttpPost("CreateProduct")]
         [ServiceFilter(typeof(ValidationFilter))]
@@ -28,7 +29,7 @@ namespace OMS.WMS.Inventory.Api.Controllers
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
         [ProducesResponseType(typeof(ProductCategoryOutputModel), StatusCodes.Status201Created)]
-        public async Task<IActionResult> CreateProduct(CreateProductRequest request) 
+        public async Task<IActionResult> CreateProduct(CreateProductRequest request)
         {
             var productInput = request.Adapt<CreateProductInputModel>();
             var data = await _mediator.Send(new CreateProductCommand(productInput));
@@ -48,14 +49,14 @@ namespace OMS.WMS.Inventory.Api.Controllers
             var data = await _mediator.Send(new UpdateProductCommand(productInput));
             return StatusCode(data.ResponseCode, data);
         }
-        
+
         [HttpDelete("DeleteProduct")]
         [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> DeleteProduct(DeleteProductRequest request) 
+        public async Task<IActionResult> DeleteProduct(DeleteProductRequest request)
         {
             var productInput = request.Adapt<DeleteProductInputModel>();
             var data = await _mediator.Send(new DeleteProductCommand(productInput));
@@ -70,9 +71,39 @@ namespace OMS.WMS.Inventory.Api.Controllers
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> SetProductStatus(ProductStatusRequest request)
-        { 
-            var productInput = request.Adapt<ProductStatusInputModel>(); 
+        {
+            var productInput = request.Adapt<ProductStatusInputModel>();
             var data = await _mediator.Send(new UpdateProductStatusCommand(productInput));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        /// <summary>
+        /// Get Products by filters.
+        /// </summary>
+        /// <param name="request">The products filter request.</param>
+        /// <returns>The paginated Products.</returns>
+        [HttpGet("GetProductsByFilters")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(typeof(ProductOutputPaginatedData), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetProductsByFilters([FromQuery] ProductsFiltersInputModel request)
+        {
+            var data = await _mediator.Send(new GetProductsByFiltersQuery(request));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        /// <summary>
+        /// Get a Product by its ID.
+        /// </summary>
+        /// <param name="Id">The ID of the Product.</param>
+        /// <returns>The Product.</returns>
+        [HttpGet("GetProductById")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(typeof(ProductOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetProductById([FromQuery] Guid Id)
+        {
+            var data = await _mediator.Send(new GetProductByIdQuery(Id));
             return StatusCode(data.ResponseCode, data);
         }
     }

@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Models.Configuration;
-using BuildingBlocks.Infrastructure.AttributesManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
@@ -10,9 +9,7 @@ using BuildingBlocks.Infrastructure.Validation;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using OMS.WMS.CaseManagement.Api.Filters;
 using OMS.WMS.CaseManagement.Api.Mapping;
-using OMS.WMS.CaseManagement.Api.Request;
 using OMS.WMS.CaseManagement.Api.Validators;
 using System.Globalization;
 using System.Reflection;

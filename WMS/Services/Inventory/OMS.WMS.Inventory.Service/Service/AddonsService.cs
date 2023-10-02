@@ -18,17 +18,17 @@ public class AddonsService : IAddonsService
 
     public async Task<IEnumerable<ProductCategory>> GetAllProductCategoriesAsync()
     {
-        var data = await _productCatRepository.GetAllAsync(x => x.IsActive); 
+        var data = await _productCatRepository.GetAllAsync(x => x.IsActive);
         return data;
     }
 
-    public async Task<IEnumerable<ProductClass>> GetAllProductClassesAsync()  
+    public async Task<IEnumerable<ProductClass>> GetAllProductClassesAsync()
     {
         var data = await _productClassRepository.GetAllAsync(x => x.IsActive);
         return data;
     }
 
-    public async Task<IEnumerable<ProductType>> GetAllProductTypesAsync() 
+    public async Task<IEnumerable<ProductType>> GetAllProductTypesAsync()
     {
         var data = await _productTypeRepository.GetAllAsync(x => x.IsActive);
         return data;

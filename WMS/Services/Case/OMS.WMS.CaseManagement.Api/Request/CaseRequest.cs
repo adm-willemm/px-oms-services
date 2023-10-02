@@ -1,7 +1,7 @@
 ﻿namespace OMS.WMS.CaseManagement.Api.Request;
 
 
-public record CreateCaseRequest 
+public record CreateCaseRequest
 {
     public int CaseTypeId { get; set; }
 

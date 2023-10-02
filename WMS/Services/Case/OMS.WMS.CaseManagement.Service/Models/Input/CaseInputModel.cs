@@ -25,7 +25,7 @@
 
         //Defaulted Values
         public int CurrentStatusId { get => 1; }
-        public int CRMCaseStatusId { get => 1; } 
+        public int CRMCaseStatusId { get => 1; }
         public bool IsDeleted { get => false; }
         public bool IsActive { get => true; }
         public double MTTRES { get => 0; }
