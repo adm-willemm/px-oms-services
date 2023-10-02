@@ -9,7 +9,7 @@ public class DeleteProductCommandHandler : IRequestHandler<DeleteProductCommand,
     public DeleteProductCommandHandler(IProductService productService)
     {
         _productService = productService;
-    } 
+    }
 
     public async Task<OMSResponse> Handle(DeleteProductCommand command, CancellationToken cancellationToken)
     {
@@ -21,7 +21,7 @@ public class DeleteProductCommandHandler : IRequestHandler<DeleteProductCommand,
         if (existingProduct.IsNotNull())
         {
             var product = (Product)existingProduct;
-            product.IsDeleted = true; 
+            product.IsDeleted = true;
             operation = await _productService.UpdateProductAsync(product);
         }
         return OMSResponse.DeleteResponse(operation);

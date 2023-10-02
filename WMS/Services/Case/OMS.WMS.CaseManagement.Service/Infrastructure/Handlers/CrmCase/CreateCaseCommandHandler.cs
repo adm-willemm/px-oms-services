@@ -6,7 +6,7 @@ public class CreateCaseCommandHandler : IRequestHandler<CreateCaseCommand, OMSRe
 
     public CreateCaseCommandHandler(ICrmCaseService crmCaseService)
     {
-        _crmCaseService = crmCaseService; 
+        _crmCaseService = crmCaseService;
     }
 
     public async Task<OMSResponse> Handle(CreateCaseCommand command, CancellationToken cancellationToken)

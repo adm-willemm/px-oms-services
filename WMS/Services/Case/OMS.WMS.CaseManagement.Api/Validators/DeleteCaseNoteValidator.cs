@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using OMS.WMS.CaseManagement.Api.Request;
 
 namespace OMS.WMS.CaseManagement.Api.Validators
 {

@@ -17,10 +17,10 @@ public sealed class CrmCaseService : ICrmCaseService
     }
 
     #region Case
-    public async Task<SpResponse> CreateCaseAsync(CRMCase crmCase) 
+    public async Task<SpResponse> CreateCaseAsync(CRMCase crmCase)
     {
-        var result = await _caseRepository.CreateAsync(crmCase); 
-        return result.GetSpCreateResponse<CRMCase>(); 
+        var result = await _caseRepository.CreateAsync(crmCase);
+        return result.GetSpCreateResponse<CRMCase>();
     }
 
     public async Task<SpResponse> UpdateCaseAsync(CRMCase crmCase)
@@ -34,7 +34,7 @@ public sealed class CrmCaseService : ICrmCaseService
         return result.GetSpDeleteResponse<CRMCase>();
     }
 
-    public async Task<CRMCase?> GetCaseByIdAsync(Guid caseId) 
+    public async Task<CRMCase?> GetCaseByIdAsync(Guid caseId)
     {
         Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.Id == caseId);
 
@@ -46,7 +46,7 @@ public sealed class CrmCaseService : ICrmCaseService
         return crmCase;
     }
 
-    public async Task<IEnumerable<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters) 
+    public async Task<IEnumerable<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters)
     {
         Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
@@ -54,6 +54,12 @@ public sealed class CrmCaseService : ICrmCaseService
         {
             var caseTypeIdsArray = filters.CaseTypeIds.Split(',').Select(int.Parse);
             filter = filter.And(p => caseTypeIdsArray.Contains(p.CRMCaseTypeId));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.CaseStatusIds))
+        {
+            var caseStatusIdsArray = filters.CaseStatusIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => caseStatusIdsArray.Contains(p.CRMCaseStatusId));
         }
 
         if (!string.IsNullOrWhiteSpace(filters.Search))
@@ -73,12 +79,12 @@ public sealed class CrmCaseService : ICrmCaseService
         return crmCases;
     }
 
-    public async Task<SpResponse> AddCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam)  
+    public async Task<SpResponse> AddCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam)
     {
         var result = await _caseAssignedToTeamRepository.CreateAsync(assignedToTeam);
         return result.GetSpCreateResponse<CRMCaseAssignedToTeam>();
-    }    
-    public async Task<SpResponse> UpdateCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam) 
+    }
+    public async Task<SpResponse> UpdateCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam)
     {
         var result = await _caseAssignedToTeamRepository.UpdateEntityAsync(assignedToTeam);
         return result.GetSpDeleteResponse<CRMCaseAssignedToTeam>();

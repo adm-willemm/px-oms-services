@@ -1,6 +1,4 @@
-﻿using OMS.WMS.CaseManagement.Service.Models.Output;
-
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmTeam;
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmTeam;
 
 public class GetAllCrmTeamMembersByIdCommandHandler : IRequestHandler<GetAllCrmTeamMembersQuery, OMSResponse>
 {

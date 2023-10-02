@@ -7,7 +7,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public int TotalCases { get; set; } = 0;
 
         [JsonProperty(Order = 2)]
-        public List<CrmCaseOutputModel>? CrmCaseData { get; set; }
+        public IEnumerable<CrmCaseOutputModel>? CrmCaseData { get; set; }
     }
 
     public record CrmCaseOutputModel
@@ -41,8 +41,6 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public bool IsActive { get; set; }
         public DateTimeOffset Created { get; set; }
         public Guid CreatedBy { get; set; }
-        public DateTimeOffset? Modified { get; set; }
-        public Guid? ModifiedBy { get; set; }
         public CaseAssignedToTeam? CRMCaseAssignedToTeam { get; set; }
         public CaseAssignedToUser? CRMCaseAssignedToUser { get; set; }
         public CaseCategory CRMCaseCategory { get; set; } = null!;
@@ -53,7 +51,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public CaseResolutionType CRMCaseResolutionType { get; set; } = null!;
         public CaseServiceType CRMCaseServiceType { get; set; } = null!;
         public CaseStatus CRMCaseStatus { get; set; } = null!;
-        public ICollection<CaseStatusChange> CRMCaseStatusChanges { get; set; } = new List<CaseStatusChange>();
+        //public ICollection<CaseStatusChange> CRMCaseStatusChanges { get; set; } = new List<CaseStatusChange>();
         public CaseType CRMCaseType { get; set; } = null!;
         public CaseCompany? Company { get; set; }
 
@@ -74,25 +72,25 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
 
 
 
-    public record CaseAssignedToTeam 
+    public record CaseAssignedToTeam
     {
         public Guid CRMCaseId { get; set; }
         public Guid CRMTeamId { get; set; }
-        public CRMTeam CRMTeam { get; set; } = null!;
+        //public CRMTeam CRMTeam { get; set; } = null!;
     }
 
-    public record CaseAssignedToUser 
+    public record CaseAssignedToUser
     {
         public Guid CRMCaseId { get; set; }
         public Guid PersonId { get; set; }
-        public Person Person { get; set; } = null!;
+        //public Person Person { get; set; } = null!;
     }
 
     public record CaseCategory : BaseOutputModel
     {
         //public virtual ICollection<CRMCaseServiceRequestCategoryMap> CRMCaseServiceRequestCategoryMaps { get; set; } = new List<CRMCaseServiceRequestCategoryMap>();
-    }    
-    
+    }
+
     public record CaseStatus : BaseOutputModel
     {
     }
@@ -112,25 +110,23 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
 
     public record CaseRequestType : BaseOutputModel
     {
-    }    
+    }
     public record CaseResolutionType : BaseOutputModel
     {
-    }    
-    
-    public record CaseType : BaseOutputModel
-    { 
-    }
-    public record CaseServiceType : BaseOutputModel
-    { 
     }
 
-    public record CaseCompany 
+    public record CaseType : BaseOutputModel
+    {
+    }
+    public record CaseServiceType : BaseOutputModel
+    {
+    }
+
+    public record CaseCompany
     {
         public Guid Id { get; set; }
         public Guid? ParentCompanyId { get; set; }
-        public Guid? BillToParentCompanyId { get; set; }
         public int CompanyTypeId { get; set; }
-        public string CKRegNo { get; set; } = null!;
         public string Code { get; set; } = null!;
         public string CompanyName { get; set; } = null!;
         public string TradingAs { get; set; } = null!;
@@ -184,5 +180,5 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
 
 
 
-   
+
 }

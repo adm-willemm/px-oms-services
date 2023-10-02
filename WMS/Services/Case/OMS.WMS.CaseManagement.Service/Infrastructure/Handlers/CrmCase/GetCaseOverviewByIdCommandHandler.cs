@@ -1,6 +1,4 @@
-﻿using OMS.WMS.CaseManagement.Service.Models.Output;
-
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
 public class GetCaseOverviewByIdCommandHandler : IRequestHandler<GetCaseOverviewByIdQuery, OMSResponse>
 {

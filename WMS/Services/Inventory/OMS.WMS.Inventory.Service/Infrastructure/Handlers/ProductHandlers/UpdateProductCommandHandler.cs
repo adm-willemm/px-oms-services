@@ -17,13 +17,13 @@ public class UpdateProductCommandHandler : IRequestHandler<UpdateProductCommand,
         HttpContext context = HttpContextHelper.Current;
 
         var existingProduct = context.Items["product"];
-         
+
         if (existingProduct.IsNotNull())
         {
             var mappedProduct = command.UpdateProductInputModel.Adapt((Product)existingProduct);
-            
+
             operation = await _productService.UpdateProductAsync(mappedProduct);
         }
-        return OMSResponse.UpdateResponse(operation); 
-    } 
+        return OMSResponse.UpdateResponse(operation);
+    }
 }

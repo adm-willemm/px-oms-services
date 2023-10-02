@@ -22,7 +22,7 @@ using System.Reflection;
 
 namespace OMS.WMS.Inventory.Api
 {
-    public static class InventoryExtension  
+    public static class InventoryExtension
     {
         public static void AddValidationExceptionHandler(this IServiceCollection services)
         {
@@ -35,7 +35,7 @@ namespace OMS.WMS.Inventory.Api
             services.AddHttpContextAccessor();
             services.AddHttpClient();
 
-            var config = Configuration.GetSection("IdentityConfig"); 
+            var config = Configuration.GetSection("IdentityConfig");
             IdentityConfig readconfig = config.Get<IdentityConfig>();
 
             services.AddTransient<IAddonsService, AddonsService>();

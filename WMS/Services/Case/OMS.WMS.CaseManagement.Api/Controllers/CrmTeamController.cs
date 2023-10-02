@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Service.Models.Output;
+﻿using OMS.WMS.CaseManagement.Service.Models.Output;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {

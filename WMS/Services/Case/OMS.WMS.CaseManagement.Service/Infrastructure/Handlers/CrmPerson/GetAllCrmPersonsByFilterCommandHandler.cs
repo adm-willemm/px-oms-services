@@ -1,5 +1,4 @@
 ﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmPerson;
-using OMS.WMS.CaseManagement.Service.Models.Output;
 
 namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmPerson;
 

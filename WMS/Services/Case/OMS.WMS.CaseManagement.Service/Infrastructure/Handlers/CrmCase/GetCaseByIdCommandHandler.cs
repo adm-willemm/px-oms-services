@@ -1,7 +1,4 @@
-﻿using Mapster;
-using OMS.WMS.CaseManagement.Service.Models.Output;
-
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
 public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSResponse>
 {

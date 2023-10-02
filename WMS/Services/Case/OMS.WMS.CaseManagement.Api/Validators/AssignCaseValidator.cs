@@ -1,6 +1,5 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.IdentityModel.Tokens;
-using OMS.WMS.CaseManagement.Api.Request;
 
 namespace OMS.WMS.CaseManagement.Api.Validators
 {

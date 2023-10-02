@@ -6,10 +6,10 @@ public class AddCaseNoteCommandHandler : IRequestHandler<AddCaseNoteCommand, OMS
 
     public AddCaseNoteCommandHandler(ICrmCaseNoteService crmCaseNoteService)
     {
-        _crmCaseNoteService = crmCaseNoteService; 
+        _crmCaseNoteService = crmCaseNoteService;
     }
 
-    public async Task<OMSResponse> Handle(AddCaseNoteCommand command, CancellationToken cancellationToken) 
+    public async Task<OMSResponse> Handle(AddCaseNoteCommand command, CancellationToken cancellationToken)
     {
         var operation = await _crmCaseNoteService.AddCaseNoteAsync(command.AddCaseNoteInputModel.Adapt<CRMCaseNote>());
         return OMSResponse.CreateResponse(operation);

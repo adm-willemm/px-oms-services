@@ -77,7 +77,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
                          .ReturnsAsync(OMSResponse.CustomExistsResponse(new CRMCase()));
 
             // Act
-            var result = await _caseController.GetCRMCaseById(caseId);
+            var result = await _caseController.GetCrmCaseById(caseId);
 
             // Assert
             Assert.NotNull(result);

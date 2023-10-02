@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities;
-using OMS.WMS.CaseManagement.Service.Models.Input;
+﻿using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
 using System.Reflection;
 
@@ -37,15 +36,15 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                 .Map(dest => dest.CRMCaseProblemTypeOther, src => src.CaseProblemTypeOther)
                 .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther);
 
-           TypeAdapterConfig<DeleteCaseInputModel, CRMCase>
-                 .NewConfig()
-                 .Map(dest => dest.Id, src => src.CaseId).TwoWays();
+            TypeAdapterConfig<DeleteCaseInputModel, CRMCase>
+                  .NewConfig()
+                  .Map(dest => dest.Id, src => src.CaseId).TwoWays();
 
-            TypeAdapterConfig<AddCaseNoteInputModel, CRMCaseNote >
+            TypeAdapterConfig<AddCaseNoteInputModel, CRMCaseNote>
                 .NewConfig()
                 .Map(dest => dest.CRMCaseId, src => src.CaseId)
-                .Map(dest => dest.Description, src => src.Note); 
-            
+                .Map(dest => dest.Description, src => src.Note);
+
             TypeAdapterConfig<UpdateCaseNoteInputModel, CRMCaseNote>
                 .NewConfig()
                 .Map(dest => dest.Description, src => src.Note);

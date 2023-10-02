@@ -1,8 +1,8 @@
 ﻿namespace OMS.WMS.Inventory.Service.Contract;
 
-public interface IAddonsService 
+public interface IAddonsService
 {
-    Task<IEnumerable<ProductCategory>> GetAllProductCategoriesAsync(); 
+    Task<IEnumerable<ProductCategory>> GetAllProductCategoriesAsync();
     Task<IEnumerable<ProductClass>> GetAllProductClassesAsync();
     Task<IEnumerable<ProductType>> GetAllProductTypesAsync();
 }
