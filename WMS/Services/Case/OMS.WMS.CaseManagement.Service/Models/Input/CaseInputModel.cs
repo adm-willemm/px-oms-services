@@ -21,7 +21,7 @@
         public string? Description { get; set; }
         public string? ProblemDetail { get; set; }
         public Guid? ReferenceCRMCaseId { get; set; }
-        public string ReferenceNo { get => ""; } //To be generated
+        public string? ReferenceNo { get => CharacterGenHelper.GenerateNextReferenceNo().Result; } //To be generated
 
         //Defaulted Values
         public int CurrentStatusId { get => 1; }

@@ -43,9 +43,10 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.AddValidationService<CreateCaseRequest, CreateCaseValidator>();
             services.AddValidationService<UpdateCaseRequest, UpdateCaseValidator>();
-            services.AddValidationService<AssignCaseRequest, AssignCaseValidator>();
+            services.AddValidationService<AssignCaseToTeamRequest, AssignCaseToTeamValidator>();
+            services.AddValidationService<AssignCaseToUserRequest, AssignCaseToUserValidator>();
             services.AddValidationService<AddCaseNoteRequest, AddCaseNoteValidator>();
-            services.AddValidationService<UpdateCaseNoteRequest, UpdateCaseNoteValidator>();
+            services.AddValidationService<UpdateCaseNoteRequest, UpdateCaseNoteValidator>(); 
             services.AddValidationService<DeleteCaseNoteRequest, DeleteCaseNoteValidator>();
             services.AddValidationService<DeleteCaseRequest, DeleteCaseValidator>();
 
