@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.Warehouse.Data.Requests.Couriers;
+using OMS.WMS.Warehouse.Data.Models.Requests.Couriers;
 using OMS.WMS.WareHouse.Service.Commands.Courier;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
