@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Companies;
+using System.Drawing.Printing;
 
 namespace OMS.WMS.Retailer.Service.Core.Implementation;
 
@@ -42,6 +43,27 @@ public class CompanyService : ICompanyService
 
     public async Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress)
     => await _companyAddressRepository.UpdateAsync(companyAddress);
+
+    public async Task<List<Company>> GetAllCompanies(GetCompanyFilter filter)
+    {
+        var response = _context.Companies.AsQueryable();
+
+        if (filter.CompanyContext == CompanyTypeEnum.All)
+            response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
+
+        if (filter.CompanyContext == CompanyTypeEnum.Courier)
+            response = response.Where(x => x.Courier != null).Include(e => e.Courier);
+
+        if (filter.CompanyContext == CompanyTypeEnum.Retailer)
+            response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
+
+        if (filter.CompanyContext == CompanyTypeEnum.Supplier)
+            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
+
+        response = response.Where(e => e.IsActive == filter.Status);
+
+        return await response.ToListAsync();
+    }
 
     public async Task<Tuple<List<Company>, int>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter)
     {

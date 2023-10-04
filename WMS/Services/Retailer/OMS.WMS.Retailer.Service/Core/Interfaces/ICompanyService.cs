@@ -10,6 +10,7 @@ public interface ICompanyService
     Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest);
     Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest, Guid companyId);
     Task<Tuple<List<Company>, int>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter);
+    Task<List<Company>> GetAllCompanies(GetCompanyFilter filter);
     Task<bool> UpdateCompany(Company company);
     Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress);
     Task<bool> UpdateCompanyContact(CompanyContactPerson companyContactPerson);
