@@ -4,6 +4,7 @@ namespace OMS.WMS.Warehouse.Data.Models.Responses.Warehouses;
 
 public class WarehouseResponse
 {
+    public Guid WarehouseId { get; set; }
     public Guid CompanyId { get; set; }
     public Guid RegionId { get; set; }
     public int WarehouseTypeId { get; set; }

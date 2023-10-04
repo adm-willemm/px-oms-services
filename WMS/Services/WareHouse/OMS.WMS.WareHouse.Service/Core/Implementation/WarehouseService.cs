@@ -3,6 +3,7 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
+using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.WareHouse.Service.Core.Implementation;
@@ -30,14 +31,20 @@ public class WarehouseService : IWarehouseService
         return result;
     }
 
-    public async Task<IEnumerable<BuildingBlocks.Domain.Entities.Warehouse>> GetAllWarehouses(int page, int pageSize)
+    public async Task<Tuple<List<BuildingBlocks.Domain.Entities.Warehouse>, int>> GetAllWarehouses(int page, int pageSize, WarehouseFilters warehouseFilters)
     {
         var response = _context.Warehouses.AsQueryable();
-       
-        response.Skip((page - 1) * pageSize)
-        .Take(pageSize);         
+        if (warehouseFilters.CompanyId != null)
+            response = response.Where(x => x.CompanyId == warehouseFilters.CompanyId);
 
-        return await response.ToArrayAsync();
+        if (warehouseFilters.WarehouseId != null)
+            response = response.Where(x => x.Id == warehouseFilters.WarehouseId);
+
+        response = response.Where(e => e.IsActive == warehouseFilters.Status);
+
+        var itemCount = await response.CountAsync();        
+        var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        return Tuple.Create(result, itemCount); 
     }
 
     public async Task<BuildingBlocks.Domain.Entities.Warehouse> GetWarehouse(Guid id, Guid companyId)

@@ -3,7 +3,6 @@ using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using OMS.WMS.Retailer.Data;
-using OMS.WMS.Retailer.Data.Requests.Address;
 using OMS.WMS.Retailer.Data.Requests.Contact;
 
 namespace OMS.WMS.Retailer.Service.Core.Implementation;
@@ -28,8 +27,8 @@ public class ContactService : IContactService
         _context = dbContext;
     }
 
-    public async Task<Address> CreateAddress(CreateAddressRequest createAddressRequest)
-    => await _addressRepository.InsertAsync(createAddressRequest.ToAddressDto().Adapt<Address>());
+    public async Task<Address> CreateAddress(Address address)
+    => await _addressRepository.InsertAsync(address);
 
     public async Task<IEnumerable<Address>> GetAddresses(int page, int pageSize)
     {
@@ -77,10 +76,7 @@ public class ContactService : IContactService
         var response = _context.People.AsQueryable();
         return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
-
-    //public async Task<Address> GetAddressByLinkId(string linkId)
-    //=> await _addressRepository.GetAsync(x => x.LinkId == linkId);
-
+    
     public async Task<Person> GetPersonByIdNumber(string idNumber)
     => await _personRepository.GetAsync(x => x.IDNumber == idNumber);
 

@@ -2,6 +2,7 @@
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using OMS.WMS.Retailer.Service.Command.Address;
+using OMS.WMS.Retailer.Data;
 
 namespace OMS.WMS.Retailer.Service.Handler.Address;
 
@@ -14,16 +15,10 @@ public class CreateAddressHandler : IRequestHandler<CreateAddressCommand, OMSRes
     }
 
     public async Task<OMSResponse> Handle(CreateAddressCommand request, CancellationToken cancellationToken)
-    {
-        throw new NotSupportedException("'LinkId' has been removed!");
-        //var response = await _addressService.GetAddressByLinkId(request.CreateAddressRequest.LinkId);
-        //if (response.IsNotNull())
-        //    return OMSResponse.CustomExistsResponse(response);
-
-        //var result = await _addressService.CreateAddress(request.CreateAddressRequest);
-        //if (result.IsNull())
-        //    return OMSResponse.CustomResponse(false);
-
-        //return OMSResponse.SuccessResponse(result.Adapt<AddressDto>());
+    {          
+        var result = await _addressService.CreateAddress(request.CreateAddressRequest.ToAddress());
+        if (result.IsNull())
+            return OMSResponse.CustomResponse(false);
+        return OMSResponse.SuccessResponse(result.Adapt<AddressDto>());
     }
 }

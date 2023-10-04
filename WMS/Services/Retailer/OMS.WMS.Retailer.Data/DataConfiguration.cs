@@ -212,7 +212,9 @@ public static class DataConfiguration
         TaxName = request.TaxName,
         TradingAs = request.TradingAs,
         VatRegNumber = request.VatRegNumber,
-        RouteId = request.RouteId
+        RouteId = request.RouteId,
+        IsActive = true,
+        IsDeleted = false
     };
 
     public static Company ToCompanyDto(this CreateCompanyBranchRequest request, Guid companyId)
@@ -240,7 +242,9 @@ public static class DataConfiguration
         ParentCompanyId = companyId,
         RefCompanyId = request.RefCompanyId,
         HeadOfficeCompId = request.HeadOfficeCompId,
-        RouteId = request.RouteId
+        RouteId = request.RouteId,
+        IsActive = true,
+        IsDeleted = false
     };
 
     public static List<CompanyProfileResponse> ToCompanyListResponse(this List<Company> companies)   
@@ -346,10 +350,9 @@ public static class DataConfiguration
         CompanyId = companyId
     };
 
-    public static AddressDto ToAddressDto(this CreateAddressRequest createAddressRequest)
+    public static Address ToAddress(this CreateAddressRequest createAddressRequest)
     => new()
-    {
-        AddressTypeId = createAddressRequest.AddressTypeId,
+    {           
         City = createAddressRequest.City,
         GPSCoOrdinates = createAddressRequest?.GPSCoOrdinates,
         Line1 = createAddressRequest.Line1,

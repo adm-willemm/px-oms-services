@@ -19,9 +19,9 @@ public class WarehouseController : ControllerBase
 
     [Produces("application/json")]
     [HttpGet, Route("GetAllWarehouses")]
-    public async Task<IActionResult> GetAllWarehouses(int page = 1, int pageSize = 20)
+    public async Task<IActionResult> GetAllWarehouses([FromQuery] WarehouseFilters warehouseFilters, int page = 1, int pageSize = 20)
     {
-        var response = await _mediator.Send(new GetAllWarehousesQuery(page, pageSize));
+        var response = await _mediator.Send(new GetAllWarehousesQuery(page, pageSize, warehouseFilters));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 

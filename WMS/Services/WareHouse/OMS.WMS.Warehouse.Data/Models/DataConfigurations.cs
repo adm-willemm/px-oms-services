@@ -27,8 +27,41 @@ public static class DataConfigurations
         SageEvoTypeId = warehouse.SageEvoTypeId,
         WarehouseTypeId = warehouse.WarehouseTypeId,
         RegionResponse = warehouse?.Region?.ToRegionResponse(),
-        WarehouseTypeResponse = warehouse?.WarehouseType?.ToWarehouseTypeResponse()
+        WarehouseTypeResponse = warehouse?.WarehouseType?.ToWarehouseTypeResponse(),
+        WarehouseId = warehouse.Id
     };
+
+    public static List<WarehouseResponse> ToWarehouseListResponse(this List<BuildingBlocks.Domain.Entities.Warehouse> warehouses)
+    {
+        var result = new List<WarehouseResponse>();
+        if (warehouses?.Count < 1)
+            return result;
+
+        result.AddRange(warehouses.Select(warehouse => new WarehouseResponse()
+        {
+            AllowBinLocations = warehouse.AllowBinLocations,
+            AllowBuyInto = warehouse.AllowBuyInto,
+            AllowNegativeStock = warehouse.AllowNegativeStock,
+            AllowSellFrom = warehouse.AllowSellFrom,
+            CanDispatch = warehouse.CanDispatch,
+            CanReceive = warehouse.CanReceive,
+            CanReceivePR = warehouse.CanReceivePR,
+            Code = warehouse.Code,
+            CompanyId = warehouse.CompanyId,
+            Description = warehouse.Description,
+            GPSLocation = warehouse.GPSLocation,
+            mig_wh_id = warehouse.mig_wh_id,
+            Notes = warehouse.Notes,
+            ParentWarehouseId = warehouse.ParentWarehouseId,
+            RegionId = warehouse.RegionId,
+            SageEvoTypeId = warehouse.SageEvoTypeId,
+            WarehouseTypeId = warehouse.WarehouseTypeId,
+            RegionResponse = warehouse?.Region?.ToRegionResponse(),
+            WarehouseTypeResponse = warehouse?.WarehouseType?.ToWarehouseTypeResponse(),
+            WarehouseId = warehouse.Id
+        }));
+        return result;
+    }
 
     public static RegionResponse ToRegionResponse(this Region region)
     => new()
