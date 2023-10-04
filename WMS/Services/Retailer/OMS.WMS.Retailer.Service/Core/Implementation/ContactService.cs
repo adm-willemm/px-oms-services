@@ -66,7 +66,7 @@ public class ContactService : IContactService
     }
 
     public async Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId)
-    => await _personRepository.InsertAsync(createPersonRequest.ToPersonDto(companyId).Adapt<Person>());
+    => await _personRepository.InsertAsync(createPersonRequest.ToPerson(companyId));
 
     public async Task<Person> GetPersonByPersonId(Guid personId)
     => await _personRepository.GetAsync(x => x.Id == personId);

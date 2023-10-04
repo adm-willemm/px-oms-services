@@ -365,7 +365,7 @@ public static class DataConfiguration
     #endregion
 
     #region Person
-    public static PersonDto ToPersonDto(this CreatePersonRequest createPersonRequest, Guid companyId)
+    public static Person ToPerson(this CreatePersonRequest createPersonRequest, Guid companyId)
     => new()
     {
         CompanyId = companyId,

@@ -1,7 +1,6 @@
 ﻿using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Responses.Companies;
 using OMS.WMS.Retailer.Service.Query.Company;
-using System.Drawing.Printing;
 
 namespace OMS.WMS.Retailer.Service.Handler.Company;
 
