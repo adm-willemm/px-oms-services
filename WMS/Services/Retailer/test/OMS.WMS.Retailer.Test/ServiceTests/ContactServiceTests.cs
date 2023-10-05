@@ -47,7 +47,7 @@ public class ContactServiceTests
         _repositoryAddressMock.Setup(repo => repo.InsertAsync(It.IsAny<Address>(), default)).ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _contactService.CreateAddress(createAddressRequest);
+        var result = await _contactService.CreateAddress(createAddressRequest.ToAddress());
 
         // Assert
         Assert.NotNull(result);
@@ -65,14 +65,13 @@ public class ContactServiceTests
             AddressTypeId = addressTypeId,
             RegionId = regionId,
             City = "CapeTown",
-            PostalCode = "ETY-1249",
-            LinkId = "https://www.linkedmaps.com"
+            PostalCode = "ETY-1249"
         };
 
         _repositoryAddressMock.Setup(repo => repo.InsertAsync(It.IsAny<Address>(), default)).ThrowsAsync(new Exception("Repository error"));
 
         // Act and Assert
-        await Assert.ThrowsAsync<Exception>(async () => await _contactService.CreateAddress(createAddressRequest));
+        await Assert.ThrowsAsync<Exception>(async () => await _contactService.CreateAddress(createAddressRequest.ToAddress()));
     }
 
     [Fact]

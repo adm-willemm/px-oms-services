@@ -2,7 +2,7 @@
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using FluentValidation.Results;
 using Mapster;
-using OMS.WMS.Warehouse.Data.Requests.WarehouseLocations;
+using OMS.WMS.Warehouse.Data.Models.Requests.WarehouseLocations;
 using OMS.WMS.Warehouse.Data.Validators.WarehouseLocations;
 using OMS.WMS.WareHouse.Service.Commands.WarehouseLocations;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;

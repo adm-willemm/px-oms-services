@@ -18,7 +18,7 @@ public class CompanyController : ControllerBase
         _mediator = mediator;
     }
 
-    [ProducesResponseType(typeof(List<CompanyProfileResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(CompanyProfileListResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetCompanies")]
     public async Task<IActionResult> GetCompanies([FromQuery] GetCompanyFilter filters, int page = 1, int pageSize = 20)
     {
