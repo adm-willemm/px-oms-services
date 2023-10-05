@@ -28,6 +28,7 @@ public static class CaseQueryConstants
     public const string GetCrmCaseById = "[crm].[CRMCase_GetById]";
     public const string AssignCase = "[crm].[CRMCaseAssignedToUser_Assign]";
     public const string GetCrmCaseOverviewById = "[crm].[CRMCase_GetOverview]";
+    public const string GetCrmCaseReferenceNo = "SELECT [crm].[GetNextReferenceNo]()"; 
     #endregion
 
     #region CrmCaseNote SP

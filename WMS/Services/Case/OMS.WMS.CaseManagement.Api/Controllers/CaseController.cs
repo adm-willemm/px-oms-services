@@ -1,4 +1,5 @@
 ﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
@@ -83,7 +84,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [HttpGet("GetCasesByFilters")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
-        [ProducesResponseType(typeof(CrmOutputPaginatedData), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(CrmCaseOutputPaginatedData), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetCrmCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
         {
             var data = await _mediator.Send(new GetCasesFilterQuery(request));
@@ -104,6 +105,45 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var data = await _mediator.Send(new GetCaseByIdQuery(Id));
             return StatusCode(data.ResponseCode, data);
         }
+
+        /// <summary>
+        /// Assigns Case to team
+        /// </summary>
+        /// <param name="request">The request body containing case assign.</param>
+        /// <returns>The result of case assignment.</returns>
+        [HttpPost("AssignCaseToTeam")]
+        [ServiceFilter(typeof(ValidationFilter))]
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> AssignCaseToTeam([FromBody] AssignCaseToTeamRequest request)
+        {
+            var model = request.Adapt<AssignCaseToTeamInputModel>();
+            var data = await _mediator.Send(new AssignCaseToTeamCommand(model));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        // <summary>
+        /// Assigns Case to user
+        /// </summary>
+        /// <param name="request">The request body containing case assign.</param>
+        /// <returns>The result of case assignment.</returns>
+        [HttpPost("AssignCaseToUser")] 
+        [ServiceFilter(typeof(ValidationFilter))]
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> AssignCaseToUser([FromBody] AssignCaseToUserRequest request)
+        {
+            var model = request.Adapt<AssignCaseToUserInputModel>();
+            var data = await _mediator.Send(new AssignCaseToUserCommand(model)); 
+            return StatusCode(data.ResponseCode, data);
+        }
+
 
         /// <summary>
         /// Assigns Case to team and user

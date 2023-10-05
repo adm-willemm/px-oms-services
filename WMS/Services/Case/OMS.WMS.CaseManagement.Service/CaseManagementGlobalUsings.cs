@@ -15,3 +15,6 @@ global using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 global using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmTeam;
 global using OMS.WMS.CaseManagement.Service.Models.Input;
 global using OMS.WMS.CaseManagement.Service.Models.Output;
+global using BuildingBlocks.Domain.Enums;
+global using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+global using System.Linq.Expressions;

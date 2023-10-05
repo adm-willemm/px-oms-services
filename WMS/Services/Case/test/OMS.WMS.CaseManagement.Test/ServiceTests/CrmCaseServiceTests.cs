@@ -85,7 +85,7 @@ public class CrmCaseServiceTests
                                          .ReturnsAsync(1);
 
         // Act
-        var result = await _crmCaseService.AddCaseAssignedToTeamAsync(new CRMCaseAssignedToTeam());
+        var result = await _crmCaseService.AddCaseAssignedToTeamAsync(new CRMCaseAssignedToTeam(), new CRMCase());
 
         // Assert
         Assert.NotNull(result);
@@ -99,7 +99,7 @@ public class CrmCaseServiceTests
                                          .ReturnsAsync(true);
 
         // Act
-        var result = await _crmCaseService.UpdateCaseAssignedToTeamAsync(new CRMCaseAssignedToTeam());
+        var result = await _crmCaseService.UpdateCaseAssignedToTeamAsync(new CRMCaseAssignedToTeam(), new CRMCase());
 
         // Assert
         Assert.NotNull(result);
@@ -113,7 +113,7 @@ public class CrmCaseServiceTests
                                          .ReturnsAsync(1);
 
         // Act
-        var result = await _crmCaseService.AddCaseAssignedToUserAsync(new CRMCaseAssignedToUser());
+        var result = await _crmCaseService.AddCaseAssignedToUserAsync(new CRMCaseAssignedToUser(), new CRMCase());
 
         // Assert
         Assert.NotNull(result);
@@ -127,7 +127,7 @@ public class CrmCaseServiceTests
                                          .ReturnsAsync(true);
 
         // Act
-        var result = await _crmCaseService.UpdateCaseAssignedToUserAsync(new CRMCaseAssignedToUser());
+        var result = await _crmCaseService.UpdateCaseAssignedToUserAsync(new CRMCaseAssignedToUser(), new CRMCase());
 
         // Assert
         Assert.NotNull(result);
