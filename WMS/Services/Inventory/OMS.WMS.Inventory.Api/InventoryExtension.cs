@@ -40,17 +40,24 @@ namespace OMS.WMS.Inventory.Api
 
             services.AddTransient<IAddonsService, AddonsService>();
             services.AddTransient<IProductService, ProductService>();
+            services.AddTransient<IInventoryService, InventoryService>(); 
 
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IAddonsService))!));
 
             services.AddScoped<ValidationFilter>();
             services.AddScoped<AuthenticationFilter>();
             services.AddScoped<ValidateProductExistsFilter>();
+            services.AddScoped<ValidateInventoryExistsFilter>(); 
 
             services.AddValidationService<CreateProductRequest, CreateProductValidator>();
             services.AddValidationService<UpdateProductRequest, UpdateProductValidator>();
             services.AddValidationService<DeleteProductRequest, DeleteProductValidator>();
             services.AddValidationService<ProductStatusRequest, UpdateProductStatusValidator>();
+
+            services.AddValidationService<CreateInventoryRequest, CreateInventoryValidator>();
+            services.AddValidationService<UpdateInventoryRequest, UpdateInventoryValidator>();
+            services.AddValidationService<DeleteInventoryRequest, DeleteInventoryValidator>();
+            services.AddValidationService<InventoryStatusRequest, UpdateInventoryStatusValidator>();
 
             services.AddSingleton<IReportManager, ReportManager>();
 
