@@ -52,6 +52,7 @@ namespace OMS.WMS.Inventory.Api.Controllers
 
         [HttpDelete("DeleteProduct")]
         [ServiceFilter(typeof(ValidationFilter))]
+        [ServiceFilter(typeof(ValidateProductExistsFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]

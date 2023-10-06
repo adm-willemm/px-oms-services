@@ -18,7 +18,7 @@ public class CompanyController : ControllerBase
         _mediator = mediator;
     }
 
-    [ProducesResponseType(typeof(List<CompanyProfileResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(CompanyProfileListResponse), StatusCodes.Status200OK)]
     [HttpGet, Route("GetCompanies")]
     public async Task<IActionResult> GetCompanies([FromQuery] GetCompanyFilter filters, int page = 1, int pageSize = 20)
     {
@@ -141,5 +141,12 @@ public class CompanyController : ControllerBase
     {
         var response = await _mediator.Send(new GetRoutesQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [HttpGet, Route("ExportCompany")]
+    public async Task<IActionResult> ExportCompany([FromQuery]GetCompanyFilter getCompanyFilter, int page = 1, int pageSize = 20)
+    {
+        var response = await _mediator.Send(new ExportCompanyCsvQuery(page, pageSize, getCompanyFilter));
+        return File(response.Content, response.ContentType, response.FileName);
     }
 }

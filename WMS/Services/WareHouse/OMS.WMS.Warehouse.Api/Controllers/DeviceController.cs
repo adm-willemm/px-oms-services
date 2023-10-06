@@ -1,6 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Warehouse.Data.Requests.Devices;
+using OMS.WMS.Warehouse.Data.Models.Requests.Devices;
 using OMS.WMS.WareHouse.Service.Commands;
 using OMS.WMS.WareHouse.Service.Commands.Device;
 using OMS.WMS.WareHouse.Service.Query.Device;

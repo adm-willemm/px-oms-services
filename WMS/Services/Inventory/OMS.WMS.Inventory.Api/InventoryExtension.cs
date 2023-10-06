@@ -40,17 +40,24 @@ namespace OMS.WMS.Inventory.Api
 
             services.AddTransient<IAddonsService, AddonsService>();
             services.AddTransient<IProductService, ProductService>();
+            services.AddTransient<IInventoryService, InventoryService>(); 
 
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IAddonsService))!));
 
             services.AddScoped<ValidationFilter>();
             services.AddScoped<AuthenticationFilter>();
             services.AddScoped<ValidateProductExistsFilter>();
+            services.AddScoped<ValidateInventoryExistsFilter>(); 
 
             services.AddValidationService<CreateProductRequest, CreateProductValidator>();
             services.AddValidationService<UpdateProductRequest, UpdateProductValidator>();
             services.AddValidationService<DeleteProductRequest, DeleteProductValidator>();
             services.AddValidationService<ProductStatusRequest, UpdateProductStatusValidator>();
+
+            services.AddValidationService<CreateInventoryRequest, CreateInventoryValidator>();
+            services.AddValidationService<UpdateInventoryRequest, UpdateInventoryValidator>();
+            services.AddValidationService<DeleteInventoryRequest, DeleteInventoryValidator>();
+            services.AddValidationService<InventoryStatusRequest, UpdateInventoryStatusValidator>();
 
             services.AddSingleton<IReportManager, ReportManager>();
 
@@ -120,18 +127,11 @@ namespace OMS.WMS.Inventory.Api
 
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
-            // Configure the HTTP request pipeline.
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
-            }
-
             HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
 
             var myAllowedOrigins = "_myAllowedOrigins";
 
             // Configure the HTTP request pipeline.
-
             app.BuildSwagger();
 
             app.ConfigureExceptionHandler();
@@ -148,22 +148,9 @@ namespace OMS.WMS.Inventory.Api
             app.UseHttpsRedirection();
             app.UseResponseCaching();
 
-            // Inside Configure method
-
             //app.UseMiddleware<AuthorizationMiddleware>();
             app.UseAuthentication();
             app.UseAuthorization();
-
-            app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapHealthChecks("/health", new HealthCheckOptions
-                {
-                    AllowCachingResponses = false,
-                    Predicate = _ => true,
-                    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
-                });
-                endpoints.MapControllers();
-            });
         }
     }
 }

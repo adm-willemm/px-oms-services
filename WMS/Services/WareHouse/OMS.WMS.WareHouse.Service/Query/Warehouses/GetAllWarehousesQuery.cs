@@ -1,3 +1,5 @@
-﻿namespace OMS.WMS.WareHouse.Service.Query.Warehouses;
+﻿using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
 
-public record GetAllWarehousesQuery(int Page, int PageSize) : IRequest<OMSResponse>;
+namespace OMS.WMS.WareHouse.Service.Query.Warehouses;
+
+public record GetAllWarehousesQuery(int Page, int PageSize, WarehouseFilters WarehouseFilters) : IRequest<OMSResponse>;

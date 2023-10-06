@@ -1,4 +1,4 @@
-﻿using OMS.WMS.Warehouse.Data.Requests.Warehouses;
+﻿using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
 
 namespace OMS.WMS.WareHouse.Service.Commands.Warehouses;
 

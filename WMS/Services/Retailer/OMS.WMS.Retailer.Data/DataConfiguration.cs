@@ -212,7 +212,9 @@ public static class DataConfiguration
         TaxName = request.TaxName,
         TradingAs = request.TradingAs,
         VatRegNumber = request.VatRegNumber,
-        RouteId = request.RouteId
+        RouteId = request.RouteId,
+        IsActive = true,
+        IsDeleted = false
     };
 
     public static Company ToCompanyDto(this CreateCompanyBranchRequest request, Guid companyId)
@@ -240,13 +242,15 @@ public static class DataConfiguration
         ParentCompanyId = companyId,
         RefCompanyId = request.RefCompanyId,
         HeadOfficeCompId = request.HeadOfficeCompId,
-        RouteId = request.RouteId
+        RouteId = request.RouteId,
+        IsActive = true,
+        IsDeleted = false
     };
 
-    public static IEnumerable<CompanyProfileResponse> ToCompanyListResponse(this IEnumerable<Company> companies)   
+    public static List<CompanyProfileResponse> ToCompanyListResponse(this List<Company> companies)   
     {
         var result = new List<CompanyProfileResponse>();
-        if (companies?.Count() < 1)
+        if (companies?.Count < 1)
             return result;
         
         result.AddRange(companies.Select(companyResponse => new CompanyProfileResponse()
@@ -275,7 +279,8 @@ public static class DataConfiguration
             CompanyContext = companyResponse.DetermineCompanyContext(),
             RetailerProfile = companyResponse?.RetailerProfile.ToRetailerResponse(),
             Supplier = companyResponse?.Supplier.ToSupplierResponse(),
-            Courier = companyResponse?.Courier.ToCourierResponse()
+            Courier = companyResponse?.Courier.ToCourierResponse(),
+            CompanyId = companyResponse.Id
         }));
         return result;
     }
@@ -326,7 +331,8 @@ public static class DataConfiguration
             CompanyContext = company.DetermineCompanyContext(),
             RetailerProfile = company?.RetailerProfile.ToRetailerResponse(),
             Supplier = company?.Supplier.ToSupplierResponse(),
-            Courier = company?.Courier.ToCourierResponse()
+            Courier = company?.Courier.ToCourierResponse(),
+            CompanyId = company.Id
         };
         return response;
     }
@@ -344,10 +350,9 @@ public static class DataConfiguration
         CompanyId = companyId
     };
 
-    public static AddressDto ToAddressDto(this CreateAddressRequest createAddressRequest)
+    public static Address ToAddress(this CreateAddressRequest createAddressRequest)
     => new()
-    {
-        AddressTypeId = createAddressRequest.AddressTypeId,
+    {           
         City = createAddressRequest.City,
         GPSCoOrdinates = createAddressRequest?.GPSCoOrdinates,
         Line1 = createAddressRequest.Line1,
@@ -360,7 +365,7 @@ public static class DataConfiguration
     #endregion
 
     #region Person
-    public static PersonDto ToPersonDto(this CreatePersonRequest createPersonRequest, Guid companyId)
+    public static Person ToPerson(this CreatePersonRequest createPersonRequest, Guid companyId)
     => new()
     {
         CompanyId = companyId,
@@ -411,10 +416,26 @@ public static class DataConfiguration
         return response;
     }
 
+    public static IEnumerable<SupplierResponse> ToSupplierListResponse(this IEnumerable<Supplier> suppliers)
+    {
+        var result = new List<SupplierResponse>();
+        if (suppliers?.Count() < 1)
+            return result;
+
+        result.AddRange(suppliers.Select(supplier => new SupplierResponse()
+        {
+            Code = supplier.Code,
+            Description = supplier.Description,
+            CompanyId = supplier.CompanyId,
+            
+        }));
+        return result;
+    }
+
     #endregion
 
 
-    #region Courier
+            #region Courier
     public static CourierResponse ToCourierResponse(this Courier courier)    
     {
         var response = new CourierResponse();

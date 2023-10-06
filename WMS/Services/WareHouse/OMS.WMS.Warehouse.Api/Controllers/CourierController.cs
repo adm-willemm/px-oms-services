@@ -1,7 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Warehouse.Data.Requests.Courier;
-using OMS.WMS.Warehouse.Data.Requests.CourierDrivers;
+using OMS.WMS.Warehouse.Data.Models.Requests.CourierDrivers;
+using OMS.WMS.Warehouse.Data.Models.Requests.Couriers;
 using OMS.WMS.WareHouse.Service.Commands.Courier;
 using OMS.WMS.WareHouse.Service.Commands.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Commands.Couriers;

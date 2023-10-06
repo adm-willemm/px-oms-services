@@ -16,7 +16,7 @@ public class GetProductsFilterCommandHandler : IRequestHandler<GetProductsByFilt
     {
         var productPaginatedData = new ProductOutputPaginatedData();
         var data = await _productService.GetProductsByFilterAsync(query.ProductsFiltersInput);
-        var mappedData = data.Adapt(productPaginatedData.CrmCaseData);
+        var mappedData = data.Adapt(productPaginatedData.InventoryData);
         return OMSResponse.CustomExistsResponse(mappedData);
     }
 }

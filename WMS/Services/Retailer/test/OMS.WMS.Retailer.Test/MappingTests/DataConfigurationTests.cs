@@ -287,17 +287,15 @@ public class DataConfigurationTests
             Line2 = "Test Address Line 2",
             Line3 = "Test Address Line 3",
             Line4 = "Test Address Line 4",
-            LinkId = "https://www.linkedmap.com",
             PostalCode = "12345",
             RegionId = Guid.NewGuid()
         };
 
         // Act
-        var result = createAddressRequest.ToAddressDto();
+        var result = createAddressRequest.ToAddress();
 
         // Assert
         Assert.NotNull(result);
-        Assert.Equal(createAddressRequest.AddressTypeId, result.AddressTypeId);
         Assert.Equal(createAddressRequest.City, result.City);
         Assert.Equal(createAddressRequest.GPSCoOrdinates, result.GPSCoOrdinates);
         Assert.Equal(createAddressRequest.Line1, result.Line1);
@@ -315,7 +313,7 @@ public class DataConfigurationTests
         CreateAddressRequest createRequest = null;
       
         // Act & Assert
-        Assert.Throws<NullReferenceException>(() => createRequest.ToAddressDto());
+        Assert.Throws<NullReferenceException>(() => createRequest.ToAddress());
     }
 
     [Fact]

@@ -1,5 +1,5 @@
 ﻿using FluentValidation;
-using OMS.WMS.Warehouse.Data.Requests.WarehouseLocations;
+using OMS.WMS.Warehouse.Data.Models.Requests.WarehouseLocations;
 
 namespace OMS.WMS.Warehouse.Data.Validators.WarehouseLocations;
 

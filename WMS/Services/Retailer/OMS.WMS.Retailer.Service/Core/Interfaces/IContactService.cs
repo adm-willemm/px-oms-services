@@ -5,7 +5,7 @@ namespace OMS.WMS.Retailer.Service.Core.Interfaces;
 
 public interface IContactService
 {
-    Task<Address> CreateAddress(CreateAddressRequest createAddressRequest);
+    Task<Address> CreateAddress(Address address);
     Task<Address> GetAddressById(Guid addressId);
     Task<Person> GetPersonByCompanyId(Guid personId, Guid companyId);
     Task<IEnumerable<Address>> GetAddresses(int page, int pageSize);
@@ -15,7 +15,6 @@ public interface IContactService
     Task<Person> GetPersonByIdNumber(string idNumber);
     Task<Person> GetPersonByPersonId(Guid personId);
     Task<IEnumerable<Person>> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize);
-    //Task<Address> GetAddressByLinkId(string linkId);
     Task<IEnumerable<Region>> GetRegions();
     Task<IEnumerable<AddressType>> GetAddressTypes();
     Task<IEnumerable<ContactType>> GetContactTypes();

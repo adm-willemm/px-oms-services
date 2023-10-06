@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.Warehouse.Data.Requests.Devices;
+using OMS.WMS.Warehouse.Data.Models.Requests.Devices;
 using OMS.WMS.WareHouse.Service.Commands.Device;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 

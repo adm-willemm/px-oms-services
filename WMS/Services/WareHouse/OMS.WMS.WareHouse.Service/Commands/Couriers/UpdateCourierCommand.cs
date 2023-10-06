@@ -1,4 +1,4 @@
-﻿using OMS.WMS.Warehouse.Data.Requests.Courier;
+﻿using OMS.WMS.Warehouse.Data.Models.Requests.Couriers;
 
 namespace OMS.WMS.WareHouse.Service.Commands.Couriers;
 

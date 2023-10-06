@@ -68,6 +68,23 @@ public static class SpResponseExtension
         }
         return response;
     }
+    
+    public static SpResponse GetSpStatusSetResponse<T>(this int result, string newStatus) where T : class
+    {
+        SpResponse response = new(); 
+        if (result > 0)
+        {
+            response.Success = true;
+            response.Code = ApiStatusConstants.OK;
+            response.Message = $"{GetClassName<T>()} Status Successfully Set to {newStatus}";
+        }
+        else
+        {
+            response.Message = $"Failure Setting {GetClassName<T>()} Status to {newStatus}";
+            response.Code = ApiStatusConstants.BadRequest;
+        }
+        return response;
+    }
 
     public static SpResponse GetSpDeleteResponse<T>(this bool result) where T : class
     {

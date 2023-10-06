@@ -1,6 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using Mapster;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Service.Query.Suppliers;
 
 namespace OMS.WMS.Retailer.Service.Handler.Suppliers;
@@ -18,7 +17,6 @@ public class GetSupplierByCompanyIdHandler : IRequestHandler<GetSupplierByCompan
         var supplier = await _supplierService.GetSupplierByCompanyId(request.CompanyId);
        if(supplier.IsNull())
             return OMSResponse.CustomExistsResponse(supplier);
-
-        return OMSResponse.SuccessResponse(supplier.Adapt<SupplierDto>());
+        return OMSResponse.SuccessResponse(supplier.ToSupplierResponse());
     }
 }

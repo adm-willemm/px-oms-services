@@ -1,9 +1,10 @@
-﻿using BuildingBlocks.Domain.Entities;
-using OMS.WMS.Inventory.Service.Models.Input;
+﻿using OMS.WMS.Inventory.Service.Models.Input;
 using System.Reflection;
 
 namespace OMS.WMS.Inventory.Api.Mapping
 {
+    using BuildingBlocks.Domain.Entities;
+
     public static class MapsterConfig
     {
         public static void RegisterMapsterConfiguration(this IServiceCollection services)
@@ -15,6 +16,14 @@ namespace OMS.WMS.Inventory.Api.Mapping
             TypeAdapterConfig<Product, ProductStatusInputModel>
                 .NewConfig()
                 .Map(dest => dest.ProductId, src => src.Id);
+
+            TypeAdapterConfig<Inventory, UpdateInventoryInputModel>
+                .NewConfig()
+                .Map(dest => dest.InventoryId, src => src.Id);
+
+            TypeAdapterConfig<Inventory, InventoryStatusInputModel>
+                .NewConfig()
+                .Map(dest => dest.InventoryId, src => src.Id); 
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

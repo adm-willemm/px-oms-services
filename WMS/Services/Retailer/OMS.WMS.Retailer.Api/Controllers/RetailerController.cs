@@ -162,6 +162,4 @@ public class RetailerController : ControllerBase
         var response = await _mediator.Send(new GetStoreTypesQuery());
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
-
-
 }

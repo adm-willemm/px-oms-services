@@ -1,4 +1,4 @@
-﻿using OMS.WMS.Warehouse.Data.Requests.Devices;
+﻿using OMS.WMS.Warehouse.Data.Models.Requests.Devices;
 
 namespace OMS.WMS.WareHouse.Service.Commands;
 

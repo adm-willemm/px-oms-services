@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Enums;
-using OMS.WMS.Retailer.Data.Requests.Companies;
 using OMS.WMS.Retailer.Data.Responses.Courier;
 using OMS.WMS.Retailer.Data.Responses.Regions;
 using OMS.WMS.Retailer.Data.Responses.Retailers;
@@ -9,6 +8,7 @@ namespace OMS.WMS.Retailer.Data.Responses.Companies;
 
 public class CompanyProfileResponse
 {
+    public Guid CompanyId { get; set; }
     public Guid? ParentCompanyId { get; set; }
     public Guid? BillToParentCompanyId { get; set; }
     public int CompanyTypeId { get; set; }

@@ -1,4 +1,4 @@
-﻿using OMS.WMS.Warehouse.Data.Requests.CourierDrivers;
+﻿using OMS.WMS.Warehouse.Data.Models.Requests.CourierDrivers;
 
 namespace OMS.WMS.WareHouse.Service.Commands.CourierDrivers;
 
