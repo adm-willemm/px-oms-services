@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Retailer.Service.Query.Company;
 
-public record ExportCompanyCsvQuery(GetCompanyFilter GetCompanyFilter) : IRequest<ReportResponse>;
+public record ExportCompanyCsvQuery(int Page, int PageSize, GetCompanyFilter GetCompanyFilter) : IRequest<ReportResponse>;
