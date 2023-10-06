@@ -23,7 +23,7 @@ public class DeleteProductCommandHandler : IRequestHandler<DeleteProductCommand,
             var product = (Product)existingProduct;
             product.IsDeleted = true;
             product.IsActive = false;
-            operation = await _productService.UpdateProductAsync(product);
+            operation = await _productService.DeleteProductAsync(product);
         }
         return OMSResponse.DeleteResponse(operation);
     }

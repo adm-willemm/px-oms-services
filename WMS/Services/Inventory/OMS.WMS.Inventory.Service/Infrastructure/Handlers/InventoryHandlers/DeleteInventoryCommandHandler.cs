@@ -24,7 +24,7 @@ public class DeleteInventoryCommandHandler : IRequestHandler<DeleteInventoryComm
             var inventory = (Inventory)existingInventory;
             inventory.IsDeleted = true;
             inventory.IsActive = false;
-            operation = await _inventoryService.UpdateInventoryAsync(inventory);
+            operation = await _inventoryService.DeleteInventoryAsync(inventory);
         }
         return OMSResponse.DeleteResponse(operation);
     }
