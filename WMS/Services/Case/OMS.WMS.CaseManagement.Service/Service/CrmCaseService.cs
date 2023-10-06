@@ -1,7 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
-using System.Linq.Expressions;
-
-namespace OMS.WMS.CaseManagement.Service.Service;
+﻿namespace OMS.WMS.CaseManagement.Service.Service;
 
 public sealed class CrmCaseService : ICrmCaseService
 {
@@ -79,32 +76,39 @@ public sealed class CrmCaseService : ICrmCaseService
         return crmCases;
     }
 
-    public async Task<SpResponse> AddCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam)
+    public async Task<SpResponse> AddCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam, CRMCase crmCase)
     {
         var result = await _caseAssignedToTeamRepository.CreateAsync(assignedToTeam);
-        return result.GetSpCreateResponse<CRMCaseAssignedToTeam>();
+        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.ToEnumString<CrmCaseStatusEnum>());
     }
-    public async Task<SpResponse> UpdateCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam)
+    public async Task<SpResponse> UpdateCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam, CRMCase crmCase)
     {
         var result = await _caseAssignedToTeamRepository.UpdateEntityAsync(assignedToTeam);
-        return result.GetSpDeleteResponse<CRMCaseAssignedToTeam>();
+        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.ToEnumString<CrmCaseStatusEnum>());
     }
 
-    public async Task<SpResponse> AddCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser)
+    public async Task<CRMCaseAssignedToTeam?> GetCaseAssignedToTeamAsync(Guid caseId) 
+    {
+        var data = await _caseAssignedToTeamRepository.GetSingleAsync(x => (x.CRMCaseId == caseId), true);
+        return data;
+    }
+
+    public async Task<SpResponse> AddCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase)
     {
         var result = await _caseAssignedToUserRepository.CreateAsync(assignedToUser);
-        return result.GetSpCreateResponse<CRMCaseAssignedToUser>();
+        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.ToEnumString<CrmCaseStatusEnum>());
     }
-    public async Task<SpResponse> UpdateCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser)
+    public async Task<SpResponse> UpdateCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase)
     {
         var result = await _caseAssignedToUserRepository.UpdateEntityAsync(assignedToUser);
-        return result.GetSpDeleteResponse<CRMCaseAssignedToUser>();
+        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.ToEnumString<CrmCaseStatusEnum>());
     }
 
-    //public async Task<OMSResponse> GetCasesByFilterAsync(GetCaseByFiltersInputModel model)
-    //{
-    //    return await _mediator.Send(new GetCasesFilterQuery(model));
-    //}
+    public async Task<CRMCaseAssignedToUser?> GetCaseAssignedToUserAsync(Guid caseId)
+    {
+        var data = await _caseAssignedToUserRepository.GetSingleAsync(x => (x.CRMCaseId == caseId), true);
+        return data;
+    }
 
     //public async Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId)
     //{
@@ -112,49 +116,4 @@ public sealed class CrmCaseService : ICrmCaseService
     //}
     #endregion
 
-
-
-    //#region Case
-    //public async Task<OMSResponse> GetCasesByFilterAsync(GetCaseByFiltersInputModel model)
-    //{
-    //    return await _mediator.Send(new GetCasesFilterQuery(model));
-    //}
-    //public async Task<OMSResponse> GetCaseByIdAsync(string caseId)
-    //{
-    //    return await _mediator.Send(new GetCaseByIdQuery(caseId));
-    //}
-
-    //public async Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId)
-    //{
-    //    return await _mediator.Send(new GetCaseOverviewByIdQuery(caseId));
-    //}
-    //#endregion
-
-    //#region Case Note
-    //public async Task<OMSResponse> AddCaseNoteAsync(AddCaseNoteInputModel model)
-    //{
-    //    return await _mediator.Send(new AddCaseNoteCommand(model));
-    //}
-    //public async Task<OMSResponse> UpdateCaseNoteAsync(UpdateCaseNoteInputModel model)
-    //{
-    //    return await _mediator.Send(new UpdateCaseNoteCommand(model));
-    //}
-    //public async Task<OMSResponse> DeleteCaseNoteAsync(DeleteCaseNoteInputModel model)
-    //{
-    //    return await _mediator.Send(new DeleteCaseNoteCommand(model));
-    //}
-    //public async Task<OMSResponse> GetCaseNoteByIdAsync(Guid Id)
-    //{
-    //    return await _mediator.Send(new GetCaseNoteByIdQuery(Id));
-    //}
-    //public async Task<OMSResponse> GetCaseNotesByCaseIdAsync(Guid caseId)
-    //{
-    //    return await _mediator.Send(new GetCaseNotesByCaseIdQuery(caseId));
-    //}
-    //#endregion
-
-    //public async Task<OMSResponse> AssignCaseAsync(AssignCaseInputModel model)
-    //{
-    //    return await _mediator.Send(new AssignCaseCommand(model));
-    //}
 }
