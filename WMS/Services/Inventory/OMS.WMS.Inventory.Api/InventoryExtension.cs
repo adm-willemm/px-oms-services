@@ -127,18 +127,11 @@ namespace OMS.WMS.Inventory.Api
 
         public static void ConfigureAppBuilder(this IApplicationBuilder app, IWebHostEnvironment env)
         {
-            // Configure the HTTP request pipeline.
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
-            }
-
             HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
 
             var myAllowedOrigins = "_myAllowedOrigins";
 
             // Configure the HTTP request pipeline.
-
             app.BuildSwagger();
 
             app.ConfigureExceptionHandler();
@@ -155,22 +148,9 @@ namespace OMS.WMS.Inventory.Api
             app.UseHttpsRedirection();
             app.UseResponseCaching();
 
-            // Inside Configure method
-
             //app.UseMiddleware<AuthorizationMiddleware>();
             app.UseAuthentication();
             app.UseAuthorization();
-
-            app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapHealthChecks("/health", new HealthCheckOptions
-                {
-                    AllowCachingResponses = false,
-                    Predicate = _ => true,
-                    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
-                });
-                endpoints.MapControllers();
-            });
         }
     }
 }
