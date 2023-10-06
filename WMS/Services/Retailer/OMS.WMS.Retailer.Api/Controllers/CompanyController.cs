@@ -146,7 +146,7 @@ public class CompanyController : ControllerBase
     [HttpGet, Route("ExportCompany")]
     public async Task<IActionResult> ExportCompany([FromQuery]GetCompanyFilter getCompanyFilter, int page = 1, int pageSize = 20)
     {
-        var response = await _mediator.Send(new ExportCompanyCsvQuery(getCompanyFilter));
+        var response = await _mediator.Send(new ExportCompanyCsvQuery(page, pageSize, getCompanyFilter));
         return File(response.Content, response.ContentType, response.FileName);
     }
 }
