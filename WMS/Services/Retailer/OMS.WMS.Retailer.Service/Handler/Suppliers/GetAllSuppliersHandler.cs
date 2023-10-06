@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models;
-using Mapster;
+﻿using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Service.Query.Suppliers;
 
 namespace OMS.WMS.Retailer.Service.Handler.Suppliers;
@@ -18,6 +17,6 @@ public class GetAllSuppliersHandler : IRequestHandler<GetAllSuppliersQuery, OMSR
         if (suppliers?.Count() < 1)
             return OMSResponse.CustomExistsResponse(suppliers);
 
-        return OMSResponse.SuccessResponse(suppliers.Adapt<IEnumerable<SupplierDto>>());
+        return OMSResponse.SuccessResponse(suppliers.ToSupplierListResponse());
     }
 }

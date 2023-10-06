@@ -416,10 +416,26 @@ public static class DataConfiguration
         return response;
     }
 
+    public static IEnumerable<SupplierResponse> ToSupplierListResponse(this IEnumerable<Supplier> suppliers)
+    {
+        var result = new List<SupplierResponse>();
+        if (suppliers?.Count() < 1)
+            return result;
+
+        result.AddRange(suppliers.Select(supplier => new SupplierResponse()
+        {
+            Code = supplier.Code,
+            Description = supplier.Description,
+            CompanyId = supplier.CompanyId,
+            
+        }));
+        return result;
+    }
+
     #endregion
 
 
-    #region Courier
+            #region Courier
     public static CourierResponse ToCourierResponse(this Courier courier)    
     {
         var response = new CourierResponse();
