@@ -1,5 +1,6 @@
 using BuildingBlocks.Infrastructure;
 using BuildingBlocks.Infrastructure.Middleware;
+using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using FluentValidation;
 using FluentValidation.AspNetCore;
@@ -50,6 +51,7 @@ try
     builder.Services.AddTransient<ICompanyUtilityService, CompanyUtilityService>();
     builder.Services.AddTransient<IRetailerNoteService, RetailerNoteService>();
     builder.Services.AddTransient<ISupplierService, SupplierService>();
+    builder.Services.AddTransient<IReportManager, ReportManager>();
 
 
     builder.Services.AddAuthorization();

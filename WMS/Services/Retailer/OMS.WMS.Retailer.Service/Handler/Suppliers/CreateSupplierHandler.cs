@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
+using OMS.WMS.Retailer.Data;
 using OMS.WMS.Retailer.Data.Requests.Suppliers;
 using OMS.WMS.Retailer.Service.Command.Suppliers;
 
@@ -19,22 +20,15 @@ public class CreateSupplierHandler : IRequestHandler<CreateSupplierCommand, OMSR
         var supplierRequest = request.CreateSupplierRequest;
         var supplier = await _supplierService.GetSupplierByCompanyId(request.CompanyId);
         if (supplier.IsNotNull())
-            return OMSResponse.CustomExistsResponse(supplier.Adapt<SupplierDto>());
-
-        var supplierDb = new Supplier
-        {
-            CompanyId = request.CompanyId,
-            Code = supplierRequest.Code,
-            Description = supplierRequest.Description
-        };
+            return OMSResponse.CustomExistsResponse(supplier.Adapt<SupplierDto>());     
 
         supplier = await _supplierService.CreateSupplier(ToSupplierDb(supplierRequest, request.CompanyId));
         if (supplier.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.CustomExistsResponse(supplier.Adapt<SupplierDto>());
+        return OMSResponse.CustomExistsResponse(supplier.ToSupplierResponse());
     }
 
-    private Supplier ToSupplierDb(CreateSupplierRequest supplierRequest, Guid companyId)
+    private static Supplier ToSupplierDb(CreateSupplierRequest supplierRequest, Guid companyId)
         => new()
         {
             Code = supplierRequest.Code,
