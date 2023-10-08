@@ -26,6 +26,14 @@ public class WarehouseController : ControllerBase
     }
 
     [Produces("application/json")]
+    [HttpGet, Route("GetWarehouseById/{warehouseId}")]
+    public async Task<IActionResult> GetWarehouseById(Guid warehouseId)
+    {
+        var response = await _mediator.Send(new GetWarehouseByIdQuery(warehouseId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [Produces("application/json")]
     [HttpGet, Route("GetWarehousesByCompanyId/{companyId}")]
     public async Task<IActionResult> GetWarehousesByCompanyId(Guid companyId, int page = 1, int pageSize = 20)
     {
@@ -120,5 +128,12 @@ public class WarehouseController : ControllerBase
     {
         var response = await _mediator.Send(new UpdateWarehouseLocationCommand(updateWarehouseLocationRequest, warehouseLocationId, warehouseId));
         return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [HttpGet, Route("ExportWarehouse")]
+    public async Task<IActionResult> ExportWarehouse([FromQuery] WarehouseFilters warehouseFilters, int page = 1, int pageSize = 20)
+    {
+        var response = await _mediator.Send(new ExportWarehouseCsvQuery(page, pageSize, warehouseFilters));
+        return File(response.Content, response.ContentType, response.FileName);
     }
 }
