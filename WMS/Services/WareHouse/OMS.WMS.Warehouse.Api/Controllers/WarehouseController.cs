@@ -58,20 +58,20 @@ public class WarehouseController : ControllerBase
     }
 
     [Produces("application/json")]
-    [HttpPost, Route("CreateMobileWarehouse/{companyId}/{warehouseId}")]
-    public async Task<IActionResult> CreateMobileWarehouse(CreateMobileWarehouseRequest createWarehouseRequest, Guid companyId, Guid warehouseId)
+    [HttpPost, Route("CreateMobileWarehouse")]
+    public async Task<IActionResult> CreateMobileWarehouse(CreateMobileWarehouseRequest createWarehouseRequest)
     {
-        var response = await _mediator.Send(new CreateMobileWarehouseCommand(createWarehouseRequest,warehouseId, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        var response = await _mediator.Send(new CreateMobileWarehouseCommand(createWarehouseRequest));
+        return StatusCode(response.ResponseCode, response);
     }
 
 
-    [Produces("application/json")]
-    [HttpPatch, Route("UpdateMobileWarehouse/{companyId}/{warehouseId}")]
-    public async Task<IActionResult> UpdateMobileWarehouse(UpdateMobileWarehouseRequest updateMobileWarehouseRequest, Guid companyId, Guid warehouseId)
+    [Produces("application/json")] 
+    [HttpPatch, Route("UpdateMobileWarehouse")]
+    public async Task<IActionResult> UpdateMobileWarehouse(UpdateMobileWarehouseRequest updateMobileWarehouseRequest)
     {
-        var response = await _mediator.Send(new UpdateMobileWarehouseCommand(updateMobileWarehouseRequest, warehouseId, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        var response = await _mediator.Send(new UpdateMobileWarehouseCommand(updateMobileWarehouseRequest));
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]

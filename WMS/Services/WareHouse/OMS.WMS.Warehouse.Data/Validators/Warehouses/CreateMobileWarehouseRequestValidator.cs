@@ -7,7 +7,7 @@ public class CreateMobileWarehouseRequestValidator : AbstractValidator<CreateMob
 {
     public CreateMobileWarehouseRequestValidator()
     {
-        RuleFor(x => x.VehicelTypeId).GreaterThanOrEqualTo(1);
+        RuleFor(x => x.VehicleTypeId).GreaterThanOrEqualTo(1);
         RuleFor(x => x.MakeModel).NotEmpty();
         RuleFor(x => x.RegistrationNo).NotEmpty();
     }

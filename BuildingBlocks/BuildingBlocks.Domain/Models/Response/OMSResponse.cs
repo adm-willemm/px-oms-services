@@ -135,6 +135,20 @@ public class OMSResponse
             ResponseMessage = isSuccess ? "Record(s) Found" : "No record(s) found",
             ResponseData = data,
         };
+    }    
+    
+    public static OMSResponse CustomExistsResponse<T>(T? data, string errMessage = "")
+    {
+        bool isSuccess = data is not null;
+        int statusCode = isSuccess ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
+
+        return new OMSResponse
+        {
+            Status = isSuccess,
+            ResponseCode = statusCode,
+            ResponseMessage = string.IsNullOrEmpty(errMessage) ? isSuccess ? "Record(s) Found" : "No record(s) found" : errMessage,
+            ResponseData = data,
+        };
     }
 
     public static OMSResponse CustomExistsResponse<T>(IEnumerable<T>? data)
