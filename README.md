@@ -50,7 +50,7 @@ Manage warehouse stock with CRUD operations. Also, records ***stock-transactions
 ### OMS.WMS.MasterData.Api
 Distributes ***master-data*** across the system, Also supports ```dotnet ef ...``` functionality across the DAL libraries during development. 
 
-### OMS.WMS.Retailer.Api
+### OMS.WMS.Company.Api
 Manages all access to ***Retailer*** customer. Currently, ***vetting*** is unsupported as an external process.
 
 ### OMS.WMS.StockTicket.Api
