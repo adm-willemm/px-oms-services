@@ -6,7 +6,7 @@ using OMS.WMS.WareHouse.Service.Commands.Device;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.WareHouse.Service.Handlers;
-
+using BuildingBlocks.Domain.Entities;
 public class CreateCompanyDeviceHandler : IRequestHandler<CreateCompanyDeviceCommand, OMSResponse>
 {
     private readonly IDeviceService _deviceService;
@@ -23,8 +23,7 @@ public class CreateCompanyDeviceHandler : IRequestHandler<CreateCompanyDeviceCom
             return OMSResponse.CustomObjectExistsResponse(result.Adapt<DeviceDto>());
 
         var response = await _deviceService.CreateCompanyDevice(deviceRequest.ToDeviceDb(request.CompanyId));
-        if (response.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.Adapt<DeviceDto>());
+        var res = response.IsNotNull().GetSpCreateResponse<Device>();
+        return OMSResponse.CreateResponse(res);
     }
 }
