@@ -42,8 +42,8 @@ services:
     ports:
       - "8001:80"
  
-  oms.wms.retailer.api:
-    container_name: oms.wms.retailer.api
+  oms.wms.company.api:
+    container_name: oms.wms.company.api
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       #- ConnectionStrings:oms-wms-conn=Server=mssql-server,1433;Initial Catalog=OMS_WMS;Integrated Security=False;TrustServerCertificate=true;User Id=sa;Password=Passw0rd!

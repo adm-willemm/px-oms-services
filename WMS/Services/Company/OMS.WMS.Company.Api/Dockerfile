@@ -7,14 +7,14 @@ EXPOSE 443
 
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
 WORKDIR /src
-COPY ["WMS/Services/Retailer/OMS.WMS.Company.Api/OMS.WMS.Company.Api.csproj", "WMS/Services/Retailer/OMS.WMS.Company.Api/"]
+COPY ["WMS/Services/Company/OMS.WMS.Company.Api/OMS.WMS.Company.Api.csproj", "WMS/Services/Company/OMS.WMS.Company.Api/"]
 COPY ["BuildingBlocks/BuildingBlocks.Infrastructure/BuildingBlocks.Infrastructure.csproj", "BuildingBlocks/BuildingBlocks.Infrastructure/"]
 COPY ["BuildingBlocks/BuildingBlocks.Domain/BuildingBlocks.Domain.csproj", "BuildingBlocks/BuildingBlocks.Domain/"]
-COPY ["WMS/Services/Retailer/OMS.WMS.Company.Service/OMS.WMS.Company.Service.csproj", "WMS/Services/Retailer/OMS.WMS.Company.Service/"]
-COPY ["WMS/Services/Retailer/OMS.WMS.Company.Data/OMS.WMS.Company.Data.csproj", "WMS/Services/Retailer/OMS.WMS.Company.Data/"]
-RUN dotnet restore "WMS/Services/Retailer/OMS.WMS.Company.Api/OMS.WMS.Company.Api.csproj"
+COPY ["WMS/Services/Company/OMS.WMS.Company.Service/OMS.WMS.Company.Service.csproj", "WMS/Services/Company/OMS.WMS.Company.Service/"]
+COPY ["WMS/Services/Company/OMS.WMS.Company.Data/OMS.WMS.Company.Data.csproj", "WMS/Services/Company/OMS.WMS.Company.Data/"]
+RUN dotnet restore "WMS/Services/Company/OMS.WMS.Company.Api/OMS.WMS.Company.Api.csproj"
 COPY . .
-WORKDIR "/src/WMS/Services/Retailer/OMS.WMS.Company.Api"
+WORKDIR "/src/WMS/Services/Company/OMS.WMS.Company.Api"
 RUN dotnet build "OMS.WMS.Company.Api.csproj" -c Release -o /app/build
 
 FROM build AS publish

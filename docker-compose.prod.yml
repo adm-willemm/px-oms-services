@@ -30,8 +30,8 @@ services:
     ports:
       - "8001:80"
  
-  oms.wms.retailer.api:
-    container_name: oms.wms.retailer.api
+  oms.wms.company.api:
+    container_name: oms.wms.company.api
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
     depends_on:
