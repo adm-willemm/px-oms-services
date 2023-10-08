@@ -37,4 +37,5 @@ public class CompanyProfileResponse
     public RegionResponse Region { get; set; }
     public RetailerProfileResponse RetailerProfile { get; set; }
     public SupplierResponse Supplier { get; set; }
-}
+    public bool IsActive { get; set; }
+} 
