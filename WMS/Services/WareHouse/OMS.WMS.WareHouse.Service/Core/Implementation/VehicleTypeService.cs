@@ -13,7 +13,7 @@ public class VehicleTypeService : IVehicleTypeService
         _repositoryService = repositoryService;  
     }
 
-    public async Task<IEnumerable<VehicleType>> GetVehicleTypes()
+    public async Task<List<VehicleType>> GetVehicleTypes()
     => await _repositoryService.GetAllAsync(x => x.IsActive);
 
     public async Task<VehicleType> GetVehicleTypeById(int vehicleTypeId)
