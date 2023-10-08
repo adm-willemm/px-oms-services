@@ -282,7 +282,8 @@ public static class DataConfiguration
             RetailerProfile = companyResponse?.RetailerProfile.ToRetailerResponse(),
             Supplier = companyResponse?.Supplier.ToSupplierResponse(),
             Courier = companyResponse?.Courier.ToCourierResponse(),
-            CompanyId = companyResponse.Id
+            CompanyId = companyResponse.Id,
+            IsActive = companyResponse.IsActive
         }));
         return result;
     }
@@ -334,7 +335,8 @@ public static class DataConfiguration
             RetailerProfile = company?.RetailerProfile.ToRetailerResponse(),
             Supplier = company?.Supplier.ToSupplierResponse(),
             Courier = company?.Courier.ToCourierResponse(),
-            CompanyId = company.Id
+            CompanyId = company.Id,
+            IsActive = company.IsActive
         };
         return response;
     }
