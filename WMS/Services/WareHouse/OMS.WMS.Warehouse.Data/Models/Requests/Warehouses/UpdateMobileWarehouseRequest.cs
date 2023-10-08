@@ -2,6 +2,8 @@
 
 public class UpdateMobileWarehouseRequest
 {
+    public Guid CompanyId { get; set; }
+    public Guid WarehouseId { get; set; }
     public Guid PersonId { get; set; }
 
     public int VehicelTypeId { get; set; }

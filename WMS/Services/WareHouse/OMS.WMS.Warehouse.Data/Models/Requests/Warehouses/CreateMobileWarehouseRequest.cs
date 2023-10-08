@@ -2,9 +2,11 @@
 
 public class CreateMobileWarehouseRequest
 {
+    public Guid CompanyId { get; set; }
+    public Guid WarehouseId { get; set; }
     public Guid PersonId { get; set; }
 
-    public int VehicelTypeId { get; set; }
+    public int VehicleTypeId { get; set; } 
 
     public string MakeModel { get; set; }
 
