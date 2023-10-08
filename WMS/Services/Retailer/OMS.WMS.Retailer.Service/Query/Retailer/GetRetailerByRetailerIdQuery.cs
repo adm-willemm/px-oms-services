@@ -1,3 +1,0 @@
-﻿namespace OMS.WMS.Retailer.Service.Query.Retailer;
-
-public record GetRetailerByRetailerIdQuery(string RetailerId) : IRequest<OMSResponse> { }
