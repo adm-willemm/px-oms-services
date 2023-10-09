@@ -38,6 +38,12 @@ services:
        context: .
        dockerfile:  WMS/Services/Inventory/OMS.WMS.Inventory.Api/Dockerfile
 
+  oms.wms.userprofile.api:
+     image: ${DOCKER_REGISTRY-}omswmsuserprofileapi
+     build:
+       context: .
+       dockerfile:  WMS/Services/UserProfile/OMS.WMS.UserProfile.Api/Dockerfile  
+
 volumes:
   #sqlserver_data:
   portainer_data:

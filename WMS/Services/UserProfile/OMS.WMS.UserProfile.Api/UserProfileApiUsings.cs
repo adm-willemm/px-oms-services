@@ -1,0 +1,9 @@
+﻿global using BuildingBlocks.Domain.Entities;
+global using BuildingBlocks.Domain.Models.Response;
+global using BuildingBlocks.Infrastructure;
+global using BuildingBlocks.Infrastructure.AttributesManager;
+global using Mapster;
+global using MediatR;
+global using Microsoft.AspNetCore.Mvc;
+global using OMS.WMS.UserProfile.Service.Contract;
+global using OMS.WMS.UserProfile.Service.Service;

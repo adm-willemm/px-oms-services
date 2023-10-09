@@ -7,7 +7,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public int TotalCases { get; set; } = 0;
 
         [JsonProperty(Order = 2)]
-        public IEnumerable<CrmCaseOutputModel>? CrmCaseData { get; set; }
+        public List<CrmCaseOutputModel>? CrmCaseData { get; set; }
     }
 
     public record CrmCaseOutputModel 
