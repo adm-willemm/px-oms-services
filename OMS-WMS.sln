@@ -5,7 +5,7 @@ VisualStudioVersion = 17.4.33213.308
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Warehouse.Api", "WMS\Services\WareHouse\OMS.WMS.Warehouse.Api\OMS.WMS.Warehouse.Api.csproj", "{A5BF39E1-62D6-423D-BB39-C465CC116B88}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Retailer.Api", "WMS\Services\Retailer\OMS.WMS.Retailer.Api\OMS.WMS.Retailer.Api.csproj", "{04FF7EB1-9B79-466E-8CF1-19DEA926BDA9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Company.Api", "WMS\Services\Company\OMS.WMS.Company.Api\OMS.WMS.Company.Api.csproj", "{04FF7EB1-9B79-466E-8CF1-19DEA926BDA9}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Inventory.Api", "WMS\Services\Inventory\OMS.WMS.Inventory.Api\OMS.WMS.Inventory.Api.csproj", "{FABEB770-1399-40A1-B8E1-5149FA9FB97C}"
 EndProject
@@ -22,7 +22,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.IDSUser.Api", "WMS\Services\IDSUser\OMS.WMS.IDSUser.Api\OMS.WMS.IDSUser.Api.csproj", "{676B622A-999C-466B-815F-FC93FECB945D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.UserProfile.Api", "WMS\Services\UserProfile\OMS.WMS.UserProfile.Api\OMS.WMS.UserProfile.Api.csproj", "{676B622A-999C-466B-815F-FC93FECB945D}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{CA568B9C-E153-47AC-B21A-16CFE63EBD13}"
 EndProject
@@ -44,11 +44,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "StockTicket", "StockTicket"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WareHouse", "WareHouse", "{FCE9F618-556D-43DA-9079-18F7B6E209D5}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Retailer", "Retailer", "{CC1E292B-99B4-4778-9B9E-EA25B31C6124}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Company", "Company", "{CC1E292B-99B4-4778-9B9E-EA25B31C6124}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inventory", "Inventory", "{45E63418-2BCB-4C49-9BDF-E78E4C5836E9}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IDSUser", "IDSUser", "{A64FB743-5227-442C-871C-61EA565251C9}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UserProfile", "UserProfile", "{A64FB743-5227-442C-871C-61EA565251C9}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Case", "Case", "{C6D2FFD8-3F7B-4EC5-BD46-11DB378532DE}"
 EndProject
@@ -78,7 +78,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Approval.Test", "WM
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.CaseManagement.Test", "WMS\Services\Case\test\OMS.WMS.CaseManagement.Test\OMS.WMS.CaseManagement.Test.csproj", "{0BA8C61E-9309-4D46-9116-BC355BD38E24}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.IDSUser.Test", "WMS\Services\IDSUser\test\OMS.WMS.IDSUser.Test\OMS.WMS.IDSUser.Test.csproj", "{E0E43EF1-A6B5-473E-991B-3D7036A0B8FA}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.UserProfile.Test", "WMS\Services\UserProfile\test\OMS.WMS.UserProfile.Test\OMS.WMS.UserProfile.Test.csproj", "{E0E43EF1-A6B5-473E-991B-3D7036A0B8FA}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{F5AB426A-6944-4ED8-9E83-74B7B746723C}"
 EndProject
@@ -88,15 +88,15 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{A9B1D4A0-D
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.WareHouse.Test", "WMS\Services\WareHouse\test\OMS.WMS.WareHouse.Test\OMS.WMS.WareHouse.Test.csproj", "{5192E6BE-607B-4ABC-AABC-C99E057D8E3B}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Retailer.Service", "WMS\Services\Retailer\OMS.WMS.Retailer.Service\OMS.WMS.Retailer.Service.csproj", "{C97F462D-23E6-4BFE-949D-008E9B6ACA48}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Company.Service", "WMS\Services\Company\OMS.WMS.Company.Service\OMS.WMS.Company.Service.csproj", "{C97F462D-23E6-4BFE-949D-008E9B6ACA48}"
 EndProject
 Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{206D7BEA-4B7E-4CC1-B399-B6D57276CC82}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Retailer.Data", "WMS\Services\Retailer\OMS.WMS.Retailer.Data\OMS.WMS.Retailer.Data.csproj", "{FC0A8715-BB7C-44AB-8B8C-2B43D5E860C7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Company.Data", "WMS\Services\Company\OMS.WMS.Company.Data\OMS.WMS.Company.Data.csproj", "{FC0A8715-BB7C-44AB-8B8C-2B43D5E860C7}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.CaseManagement.Service", "WMS\Services\Case\OMS.WMS.CaseManagement.Service\OMS.WMS.CaseManagement.Service.csproj", "{1F579FE5-5140-4713-A5F2-31EEBC3DBFAE}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Retailer.Test", "WMS\Services\Retailer\test\OMS.WMS.Retailer.Test\OMS.WMS.Retailer.Test.csproj", "{D4C2BAB4-0097-4066-8AA9-E4A0B1AF2CDD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Company.Test", "WMS\Services\Company\test\OMS.WMS.Company.Test\OMS.WMS.Company.Test.csproj", "{D4C2BAB4-0097-4066-8AA9-E4A0B1AF2CDD}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.WareHouse.Service", "WMS\Services\WareHouse\OMS.WMS.WareHouse.Service\OMS.WMS.WareHouse.Service.csproj", "{3979E756-7121-47A1-AB0F-F225513C38F8}"
 EndProject
@@ -104,7 +104,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Warehouse.Data", "W
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Inventory.Service", "WMS\Services\Inventory\OMS.WMS.Inventory.Service\OMS.WMS.Inventory.Service.csproj", "{F9697F39-E002-40C4-A1D8-68F8EE93737D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Utilities.Service", "WMS\Services\Utilities\OMS.WMS.Utilities.Service\OMS.WMS.Utilities.Service.csproj", "{E2DEF283-3C9E-4273-9652-98632879EC93}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Utilities.Service", "WMS\Services\Utilities\OMS.WMS.Utilities.Service\OMS.WMS.Utilities.Service.csproj", "{E2DEF283-3C9E-4273-9652-98632879EC93}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.UserProfile.Service", "WMS\Services\UserProfile\OMS.WMS.UserProfile.Service\OMS.WMS.UserProfile.Service.csproj", "{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -224,6 +226,10 @@ Global
 		{E2DEF283-3C9E-4273-9652-98632879EC93}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E2DEF283-3C9E-4273-9652-98632879EC93}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E2DEF283-3C9E-4273-9652-98632879EC93}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -273,6 +279,7 @@ Global
 		{FEB5EA14-7BBA-44A5-9C54-536599A00473} = {FCE9F618-556D-43DA-9079-18F7B6E209D5}
 		{F9697F39-E002-40C4-A1D8-68F8EE93737D} = {45E63418-2BCB-4C49-9BDF-E78E4C5836E9}
 		{E2DEF283-3C9E-4273-9652-98632879EC93} = {70D5AF25-8C98-42CF-8F5A-FA22F25644FC}
+		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF} = {A64FB743-5227-442C-871C-61EA565251C9}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DB973B00-228F-40A0-B60F-A252F5F9FBF7}

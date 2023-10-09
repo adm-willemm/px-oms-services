@@ -6,6 +6,7 @@ using OMS.WMS.WareHouse.Service.Commands;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.WareHouse.Service.Handlers;
+using BuildingBlocks.Domain.Entities;
 
 public class UpdateDeviceHandler : IRequestHandler<UpdateDeviceCommand, OMSResponse>
 {
@@ -22,15 +23,12 @@ public class UpdateDeviceHandler : IRequestHandler<UpdateDeviceCommand, OMSRespo
             return OMSResponse.CustomExistsResponse(result);
 
         result = UpdateDevice(result, request.UpdateDeviceRequest);
-
-        if (!await _deviceService.UpdateDevice(result))
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(result.Adapt<DeviceDto>());
+        return OMSResponse.UpdateResponse((await _deviceService.UpdateDevice(result)).GetSpUpdateResponse<Device>());
     }
 
     private static BuildingBlocks.Domain.Entities.Device UpdateDevice(BuildingBlocks.Domain.Entities.Device company, UpdateDeviceRequest updateDeviceRequest)
     {
-        company.DeviceTypeId = updateDeviceRequest.DeviceTypeId;
+        company.DeviceTypeId = (int)updateDeviceRequest.DeviceTypeId;
         company.SerialNo = updateDeviceRequest.SerialNo;
         company.Make = updateDeviceRequest.Make;
         company.Model = updateDeviceRequest.Model;

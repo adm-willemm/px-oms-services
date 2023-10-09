@@ -28,7 +28,7 @@ public static class WarehouseExtensions
     public static MobileWarehouse ToMobileWarehouseDb(this CreateMobileWarehouseRequest request, Guid warehouseId)
     => new()
     {
-        VehicelTypeId = request.VehicelTypeId,
+        VehicelTypeId = request.VehicleTypeId,
         WarehouseId = warehouseId,
         MakeModel = request.MakeModel,
         PersonId = request.PersonId,

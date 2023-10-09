@@ -1,0 +1,35 @@
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using FluentValidation.Results;
+using OMS.WMS.Company.Data;
+using OMS.WMS.Company.Data.Requests.Retailer;
+using OMS.WMS.Company.Data.Validators.Retailers;
+using OMS.WMS.Company.Service.Command.Retailer;
+
+namespace OMS.WMS.Company.Service.Handler.Retailers;
+
+public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSResponse>
+{
+    private readonly IRetailerService _retailerService;
+    public CreateRetailerHandler(IRetailerService retailerService)
+    {
+        _retailerService = retailerService;
+    }
+
+    public async Task<OMSResponse> Handle(CreateRetailerCommand request, CancellationToken cancellationToken)
+    {
+        var validationResult = ValidateRequest(request.CreateRetailerProfileRequest);
+        if (!validationResult.IsValid)
+            return OMSResponse.BadRequestResponse(validationResult.Errors);
+
+        var result = await _retailerService.GetRetailerById(request.CompanyId);
+        if (result.IsNotNull())
+            return OMSResponse.CustomExistsResponse(result);
+        var response = await _retailerService.CreateRetailerProfile(request.CreateRetailerProfileRequest, request.CompanyId);
+        if (response.IsNull())
+            return OMSResponse.CustomResponse(false);
+        return OMSResponse.SuccessResponse(response.ToRetailerResponse());
+    }
+
+    private static ValidationResult ValidateRequest(CreateRetailerProfileRequest createRetailerProfileRequest)
+     => new CreateRetailerProfileRequestValidator().Validate(createRetailerProfileRequest);
+}

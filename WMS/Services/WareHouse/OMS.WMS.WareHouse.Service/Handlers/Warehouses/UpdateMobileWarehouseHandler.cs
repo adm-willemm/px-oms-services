@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using FluentValidation.Results;
 using Mapster;
@@ -32,21 +33,21 @@ public class UpdateMobileWarehouseHandler : IRequestHandler<UpdateMobileWarehous
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var wareHouseExist = await _warehouseService.GetWarehouse(request.WarehouseId, request.CompanyId);
+        var wareHouseExist = await _warehouseService.GetWarehouse(request.UpdateMobileWarehouseRequest.WarehouseId, request.UpdateMobileWarehouseRequest.CompanyId);
         if (wareHouseExist.IsNull())
-            return OMSResponse.ErrorResponse("Warehouse Is Not Assigned To Company");
+            return OMSResponse.CustomExistsResponse(wareHouseExist, "Warehouse Is Not Assigned To Company");
 
         var vehicleTypeExist = await _vehicleTypeService.GetVehicleTypeById(wareHouseRequest.VehicelTypeId);
-        if (vehicleTypeExist.IsNotNull())
-            return OMSResponse.ErrorResponse("Vehicle Type Does Not Exist");
+        if (vehicleTypeExist.IsNull())
+            return OMSResponse.CustomExistsResponse(vehicleTypeExist, "Vehicle Type Does Not Exist");
 
-        var mobileWarehouseExists = await _warehouseService.GetMobileWarehouse(request.WarehouseId, wareHouseRequest.RegistrationNo);
+        var mobileWarehouseExists = await _warehouseService.GetMobileWarehouse(request.UpdateMobileWarehouseRequest.WarehouseId, wareHouseRequest.RegistrationNo);
         if (mobileWarehouseExists.IsNull())
-            return OMSResponse.ErrorResponse("Mobile Warehouse Does Not Exists");
+            return OMSResponse.CustomExistsResponse(mobileWarehouseExists, "Mobile Warehouse Does Not Exists");
 
-        var personExists = await _dbContext.People.FirstOrDefaultAsync(x => x.Id == wareHouseRequest.PersonId && x.CompanyId == request.CompanyId, cancellationToken: cancellationToken);
+        var personExists = await _dbContext.People.FirstOrDefaultAsync(x => x.Id == wareHouseRequest.PersonId && x.CompanyId == request.UpdateMobileWarehouseRequest.CompanyId, cancellationToken: cancellationToken);
         if (personExists.IsNull())
-            return OMSResponse.ErrorResponse("Person Does Not Exist In Company");           
+            return OMSResponse.CustomExistsResponse(personExists, "Person Does Not Exist In Company");           
 
 
         mobileWarehouseExists.PersonId = wareHouseRequest.PersonId;
@@ -55,9 +56,7 @@ public class UpdateMobileWarehouseHandler : IRequestHandler<UpdateMobileWarehous
         mobileWarehouseExists.RegistrationNo = wareHouseRequest.RegistrationNo;
 
         var updateWarehouseResponse = await _warehouseService.UpdateMobileWarehouse(mobileWarehouseExists);
-        if (!updateWarehouseResponse)
-            return OMSResponse.CustomResponse(false, data: "We Could Not Update The Mobile Warehouse at This time. Please try again later.");
-        return OMSResponse.SuccessResponse(mobileWarehouseExists.Adapt<MobileWarehouseDto>());
+        return OMSResponse.UpdateResponse(mobileWarehouseExists.IsNotNull().GetSpUpdateResponse<MobileWarehouse>());
     }
 
     private static ValidationResult ValidateRequest(UpdateMobileWarehouseRequest updateMobileWarehouseRequest)

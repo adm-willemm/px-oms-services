@@ -20,11 +20,11 @@ services:
       context: .
       dockerfile:  WMS/Services/Case/OMS.WMS.CaseManagement.Api/Dockerfile
 
-  oms.wms.retailer.api:
+  oms.wms.company.api:
      image: ${DOCKER_REGISTRY-}omswmsretailerapi
      build:
        context: .
-       dockerfile:  WMS/Services/Retailer/OMS.WMS.Retailer.Api/Dockerfile
+       dockerfile:  WMS/Services/Retailer/OMS.WMS.Company.Api/Dockerfile
 
   oms.wms.warehouse.api:
      image: ${DOCKER_REGISTRY-}omswmswarehouseapi
@@ -37,6 +37,12 @@ services:
      build:
        context: .
        dockerfile:  WMS/Services/Inventory/OMS.WMS.Inventory.Api/Dockerfile
+
+  oms.wms.userprofile.api:
+     image: ${DOCKER_REGISTRY-}omswmsuserprofileapi
+     build:
+       context: .
+       dockerfile:  WMS/Services/UserProfile/OMS.WMS.UserProfile.Api/Dockerfile  
 
 volumes:
   #sqlserver_data:
