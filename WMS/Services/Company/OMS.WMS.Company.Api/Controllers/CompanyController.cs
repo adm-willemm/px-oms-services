@@ -17,24 +17,21 @@ public class CompanyController : ControllerBase
     {
         _mediator = mediator;
     }
-
-    [ProducesResponseType(typeof(CompanyProfileListResponse), StatusCodes.Status200OK)]
+    
     [HttpGet, Route("GetCompanies")]
     public async Task<IActionResult> GetCompanies([FromQuery] GetCompanyFilter filters, int page = 1, int pageSize = 20)
     {
         var response = await _mediator.Send(new GetAllCompaniesQuery(page, pageSize, filters));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
-
-    [ProducesResponseType(typeof(CompanyProfileResponse), StatusCodes.Status200OK)]
+   
     [HttpGet, Route("GetCompanyByRegistrationId/{registrationId}")]
     public async Task<IActionResult> GetCompanyByRegistrationId(string registrationId)
     {
         var response = await _mediator.Send(new GetCompanyByRegistrationIdQuery(registrationId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
-
-    [ProducesResponseType(typeof(CompanyProfileResponse), StatusCodes.Status200OK)]
+    
     [HttpGet, Route("GetCompanyById/{id}")]
     public async Task<IActionResult> GetCompanyById(Guid id)
     {
@@ -115,7 +112,6 @@ public class CompanyController : ControllerBase
     }
 
     [HttpGet, Route("GetAllCompanyAddressesByCompanyId/{companyId}")]
-    [ProducesResponseType(typeof(CompanyAddressesResponse), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllCompanyAddressesByCompanyId(Guid companyId)
     {
         var response = await _mediator.Send(new GetAllCompanyAddressesByCompanyIdQuery(companyId));

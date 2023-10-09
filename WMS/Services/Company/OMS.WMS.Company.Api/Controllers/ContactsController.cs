@@ -20,7 +20,6 @@ public class ContactsController : ControllerBase
         _mediator = mediator;
     }
 
-
     [Produces("application/json")]
     [HttpPost, Route("CreateAddress")]
     public async Task<IActionResult> CreateAddress(CreateAddressRequest createAddressRequest)
@@ -70,7 +69,6 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetSinglePersonById/{personId}")]
-    [ProducesResponseType(typeof(PersonDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetSinglePersonById(Guid personId)
     {
         var response = await _mediator.Send(new GetSinglePersonByIdQuery(personId));
@@ -78,7 +76,6 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetAllPersonsByCompanyId/{companyId}")]
-    [ProducesResponseType(typeof(List<PersonDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize)
     {
         var response = await _mediator.Send(new GetAllPersonsByCompanyIdQuery(companyId, page, pageSize));
@@ -86,7 +83,6 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetAddressById/{addressId}")]
-    [ProducesResponseType(typeof(AddressDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAddressById(Guid addressId)
     {
         var response = await _mediator.Send(new GetAddressByIdQuery(addressId));
@@ -94,8 +90,6 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetAllAddresses")]
-    [ProducesResponseType(typeof(List<AddressDto>), StatusCodes.Status200OK)]
-
     public async Task<IActionResult> GetAllAddresses(int page = 1, int pageSize = 20)
     {
         var response = await _mediator.Send(new GetAllAddressesQuery(page, pageSize));
@@ -103,7 +97,6 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetRegions")]
-    [ProducesResponseType(typeof(List<RegionDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetRegions()
     {
         var response = await _mediator.Send(new GetRegionsQuery());
@@ -111,7 +104,6 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetAddressTypes")]
-    [ProducesResponseType(typeof(List<AddressTypeDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAddressTypes()
     {
         var response = await _mediator.Send(new GetAddressTypesQuery());
@@ -119,7 +111,6 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetDesignation")]
-    [ProducesResponseType(typeof(List<DesignationDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetDesignation()
     {
         var response = await _mediator.Send(new GetDesignationQuery());
@@ -127,7 +118,6 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetGender")]
-    [ProducesResponseType(typeof(List<GenderDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetGender()
     {
         var response = await _mediator.Send(new GetGenderQuery());
@@ -135,7 +125,6 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetTitle")]
-    [ProducesResponseType(typeof(List<TitleDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetTitle()
     {
         var response = await _mediator.Send(new GetTitleQuery());
@@ -143,7 +132,6 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetContactType")]
-    [ProducesResponseType(typeof(List<ContactTypeDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetContactType()
     {
         var response = await _mediator.Send(new GetContactTypesQuery());
