@@ -1,11 +1,12 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using BuildingBlocks.Domain.Enums;
+using System.ComponentModel.DataAnnotations;
 
 namespace OMS.WMS.Warehouse.Data.Models.Requests.Devices;
 
 public class CreateDeviceRequest
 {
     [Required]
-    public int DeviceTypeId { get; set; }
+    public DeviceTypeEnum DeviceTypeId { get; set; }
 
     [Required]
     public string SerialNo { get; set; }

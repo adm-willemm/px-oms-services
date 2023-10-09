@@ -8,7 +8,7 @@ namespace OMS.WMS.Inventory.Service.Models.Output
         public int TotalCases { get; set; } = 0;
 
         [JsonProperty(Order = 2)]
-        public IEnumerable<ProductOutputModel>? InventoryData { get; set; } 
+        public List<ProductOutputModel>? ProductData { get; set; } 
     }
 
     public record ProductOutputModel

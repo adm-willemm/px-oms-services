@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.WareHouse.Service.Commands.Warehouses;
 
-public record UpdateMobileWarehouseCommand(UpdateMobileWarehouseRequest UpdateMobileWarehouseRequest, Guid WarehouseId, Guid CompanyId) : IRequest<OMSResponse>;
+public record UpdateMobileWarehouseCommand(UpdateMobileWarehouseRequest UpdateMobileWarehouseRequest) : IRequest<OMSResponse>;

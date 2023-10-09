@@ -35,14 +35,14 @@ public class DeviceController : ControllerBase
     public async Task<IActionResult> UpdateDevice(UpdateDeviceRequest updateDeviceRequest, Guid deviceId, Guid companyId)
     {
         var response = await _mediator.Send(new UpdateDeviceCommand(updateDeviceRequest, deviceId, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
-    [Produces("application/json")]
-    [HttpPatch, Route("CreateCompanyDevice/{companyId}")]
+    [Produces("application/json")] 
+    [HttpPost, Route("CreateCompanyDevice/{companyId}")]
     public async Task<IActionResult> CreateCompanyDevice(CreateDeviceRequest createDeviceRequest, Guid companyId)
     {
         var response = await _mediator.Send(new CreateCompanyDeviceCommand(createDeviceRequest, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 }
