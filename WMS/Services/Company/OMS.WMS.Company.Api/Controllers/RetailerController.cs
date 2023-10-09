@@ -99,6 +99,20 @@ public class RetailerController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
+    [HttpGet, Route("GetRetailerTerminalsByCompanyId/{companyId}")]
+    public async Task<IActionResult> GetRetailerTerminalByCompanyId(Guid companyId)
+    {
+        var response = await _mediator.Send(new GetRetailerTerminalsByCompanyIdQuery(companyId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+    [HttpGet, Route("GetTerminalById/{terminalId}")]
+    public async Task<IActionResult> GetTerminalById(Guid terminalId)
+    {
+        var response = await _mediator.Send(new GetTerminalByIdQuery(terminalId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
     [Produces("application/json")]
     [HttpPatch, Route("UpdateTerminal/{retailerId}")]
     public async Task<IActionResult> UpdateTerminal(UpdateTerminalRequest terminalRequest, Guid retailerId)

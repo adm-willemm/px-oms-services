@@ -64,6 +64,9 @@ public class RetailerService : IRetailerService
     public async Task<RetailerTerminal> GetTerminalByTerminalNumber(string terminalNumber)
     => await _repositoryTerminal.GetAsync(x => x.TerminalNumber == terminalNumber);
 
+    public async Task<RetailerTerminal> GetTerminalById(Guid terminalId)
+    => await _repositoryTerminal.GetAsync(x => x.Id == terminalId);
+
     public async Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest, Guid companyId)
     => await _repository.InsertAsync(createRetailerProfileRequest.ToRetailerDb(companyId));
 
@@ -82,6 +85,12 @@ public class RetailerService : IRetailerService
     public async Task<RetailerTerminal> CreateTerminal(RetailerTerminal retailerTerminal)
     => await _repositoryTerminal.InsertAsync(retailerTerminal);
 
+    public async Task<IEnumerable<RetailerTerminal>> GetRetailerTerminalsByCompanyId(Guid companyId)
+    {
+        var response = _context.RetailerTerminals.AsQueryable();
+        response.Where(x => x.CompanyId == companyId && x.IsActive);
+        return await response.ToArrayAsync();
+    }
     public async Task<RetailerTerminal> GetTerminalByRetailerTellerId(Guid tellerId)
     {
         RetailerTerminal retailerTerminal = null;

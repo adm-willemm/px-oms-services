@@ -189,6 +189,41 @@ public static class DataConfiguration
         }));
         return result;
     }
+
+    public static RetailerTerminalResponse ToRetailerTerminalResponse(this RetailerTerminal retailerTerminal)
+    => new()
+    {
+        ActivationDate = retailerTerminal?.ActivationDate,
+        CommisionClass = retailerTerminal?.CommisionClass,
+        CompanyId = retailerTerminal.CompanyId,
+        FinancialClass = retailerTerminal?.FinancialClass,
+        Id = retailerTerminal.Id,
+        RetailerTellerId = retailerTerminal?.RetailerTellerId,
+        TemplateName = retailerTerminal?.TemplateName,
+        TerminalNumber = retailerTerminal?.TerminalNumber,
+        TerminalTypeId = retailerTerminal.TerminalTypeId
+    };
+
+    public static IEnumerable<RetailerTerminalResponse> ToRetailerTerminalListResponse(this IEnumerable<RetailerTerminal> retailerTerminals)
+    {
+        var result = new List<RetailerTerminalResponse>();
+        if (retailerTerminals?.Count() < 1)
+            return result;
+
+        result.AddRange(retailerTerminals.Select(retailerTerminal => new RetailerTerminalResponse()
+        {
+            ActivationDate = retailerTerminal.ActivationDate,
+            CompanyId = retailerTerminal.CompanyId,
+            Id = retailerTerminal.Id,
+            RetailerTellerId = retailerTerminal.RetailerTellerId,
+            TemplateName = retailerTerminal.TemplateName,
+            TerminalNumber = retailerTerminal.TerminalNumber,
+            TerminalTypeId = retailerTerminal.TerminalTypeId,
+            CommisionClass = retailerTerminal.CommisionClass,
+            FinancialClass = retailerTerminal.FinancialClass
+        }));
+        return result;
+    }
     #endregion
 
     #region Company

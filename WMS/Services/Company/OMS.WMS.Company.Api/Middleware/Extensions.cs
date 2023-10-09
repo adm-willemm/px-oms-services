@@ -10,7 +10,7 @@ public static class Extensions
         {
             c.SwaggerDoc("v1", new OpenApiInfo
             {
-                Title = "Ithuba Retailer Services",
+                Title = "Ithuba Company Services",
                 Version = "1.0",
                 Description = "Ithuba API Services"
             });
@@ -25,7 +25,7 @@ public static class Extensions
         app.UseSwagger(c => c.SerializeAsV2 = true);
         app.UseSwaggerUI(c =>
         {
-            c.SwaggerEndpoint("./v1/swagger.json", "Ithuba Retailer Services API");
+            c.SwaggerEndpoint("./v1/swagger.json", "Ithuba Company Services API");
         });
         return app;
     }
