@@ -3,6 +3,8 @@ using BuildingBlocks.Infrastructure.AttributesManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.Report;
+using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.Token;
 using BuildingBlocks.Infrastructure.Validation;
@@ -41,8 +43,9 @@ namespace OMS.WMS.Inventory.Api
 
             services.AddScoped<IAddonsService, AddonsService>();
             services.AddScoped<IProductService, ProductService>();
-            services.AddScoped<IInventoryService, InventoryService>(); 
+            services.AddScoped<IInventoryService, InventoryService>();
 
+            services.AddTransient<IGetQuery, BaseQuery>();
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IAddonsService))!));
 
             services.AddScoped<ValidationFilter>();
