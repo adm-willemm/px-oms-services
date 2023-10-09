@@ -22,6 +22,8 @@ try
 
     var app = builder.Build();
 
+    app.ConfigureAppBuilder(builder.Environment);
+
     app.UseEndpoints(endpoints =>
     {
         endpoints.MapHealthChecks("/health", new HealthCheckOptions
@@ -32,9 +34,6 @@ try
         });
         endpoints.MapControllers();
     });
-
-    app.ConfigureAppBuilder(builder.Environment);
-
     app.Run();
 }
 

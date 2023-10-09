@@ -152,25 +152,13 @@ namespace OMS.WMS.Inventory.Api
 
             app.UseCors("AllowAllOriginsPolicy");
             app.UseRouting();
+
             app.UseHttpsRedirection();
             app.UseResponseCaching();
-
-            app.UseAuthorization();
 
             //app.UseMiddleware<AuthorizationMiddleware>();
             app.UseAuthentication();
             app.UseAuthorization();
-
-            app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapHealthChecks("/health", new HealthCheckOptions
-                {
-                    AllowCachingResponses = false,
-                    Predicate = _ => true,
-                    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
-                });
-                endpoints.MapControllers();
-            });
         }
     }
 }
