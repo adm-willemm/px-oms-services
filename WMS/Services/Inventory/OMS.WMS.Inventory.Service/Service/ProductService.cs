@@ -48,6 +48,12 @@ public class ProductService : IProductService
     {
         Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
+        if (!string.IsNullOrWhiteSpace(filters.ProductStatusIds))
+        {
+            var productStatusIdsArray = filters.ProductStatusIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => productStatusIdsArray.Contains(p.ProductStatusId)); 
+        }
+        
         if (!string.IsNullOrWhiteSpace(filters.ProductTypeIds))
         {
             var productTypeIdsArray = filters.ProductTypeIds.Split(',').Select(int.Parse);

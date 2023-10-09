@@ -16,8 +16,27 @@ public class GetProductsFilterCommandHandler : IRequestHandler<GetProductsByFilt
     {
         var productPaginatedData = new ProductOutputPaginatedData();
         var data = await _productService.GetProductsByFilterAsync(query.ProductsFiltersInput);
-        var mappedData = data.Adapt(productPaginatedData.InventoryData);
-        return OMSResponse.CustomExistsResponse(mappedData);
+        var mappedData = data.Adapt(productPaginatedData.ProductData);
+
+        ProductOutputPaginatedData pagedData = new()
+        {
+            ProductData = mappedData
+        };
+
+        var details = PagedList<ProductOutputModel>.Create(mappedData!, query.ProductsFiltersInput.PageNumber, query.ProductsFiltersInput.PageSize);
+
+        if (details.IsNull())
+        {
+            return OMSResponse.CustomExistsResponse(details);
+        }
+
+        pagedData.TotalPages = details.TotalPages;
+        pagedData.TotalCases = details.TotalCount;
+        pagedData.CurrentPage = details.CurrentPage; 
+        pagedData.PageSize = details.PageSize;
+
+        pagedData.ProductData!.SortByProperty(c => c.Created, sortBy: query.ProductsFiltersInput.SortBy);
+        return OMSResponse.CustomExistsResponse(pagedData);
     }
 }
 

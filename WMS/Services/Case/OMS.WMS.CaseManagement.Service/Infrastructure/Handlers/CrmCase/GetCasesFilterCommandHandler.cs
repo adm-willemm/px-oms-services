@@ -14,7 +14,26 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
         var crmPaginatedData = new CrmCaseOutputPaginatedData();
         var data = await _crmCaseService.GetCasesByFilterAsync(query.CaseFilterRequest);
         var mappedData = data.Adapt(crmPaginatedData.CrmCaseData);
-        return OMSResponse.CustomExistsResponse(mappedData);
+
+        CrmCaseOutputPaginatedData pagedData = new()
+        {
+            CrmCaseData = mappedData
+        };
+
+        var details = PagedList<CrmCaseOutputModel>.Create(mappedData!, query.CaseFilterRequest.PageNumber, query.CaseFilterRequest.PageSize);
+
+        if (details.IsNull())
+        {
+            return OMSResponse.CustomExistsResponse(details);
+        }
+
+        pagedData.TotalPages = details.TotalPages;
+        pagedData.TotalCases = details.TotalCount;
+        pagedData.CurrentPage = details.CurrentPage;
+        pagedData.PageSize = details.PageSize;
+
+        pagedData.CrmCaseData!.SortByProperty(c => c.Created, sortBy: query.CaseFilterRequest.SortBy);
+        return OMSResponse.CustomExistsResponse(pagedData);
     }
 }
 

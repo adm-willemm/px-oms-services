@@ -22,7 +22,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		README.md = README.md
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.IDSUser.Api", "WMS\Services\IDSUser\OMS.WMS.IDSUser.Api\OMS.WMS.IDSUser.Api.csproj", "{676B622A-999C-466B-815F-FC93FECB945D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.UserProfile.Api", "WMS\Services\UserProfile\OMS.WMS.UserProfile.Api\OMS.WMS.UserProfile.Api.csproj", "{676B622A-999C-466B-815F-FC93FECB945D}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{CA568B9C-E153-47AC-B21A-16CFE63EBD13}"
 EndProject
@@ -48,7 +48,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Company", "Company", "{CC1E
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Inventory", "Inventory", "{45E63418-2BCB-4C49-9BDF-E78E4C5836E9}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "IDSUser", "IDSUser", "{A64FB743-5227-442C-871C-61EA565251C9}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UserProfile", "UserProfile", "{A64FB743-5227-442C-871C-61EA565251C9}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Case", "Case", "{C6D2FFD8-3F7B-4EC5-BD46-11DB378532DE}"
 EndProject
@@ -78,7 +78,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Approval.Test", "WM
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.CaseManagement.Test", "WMS\Services\Case\test\OMS.WMS.CaseManagement.Test\OMS.WMS.CaseManagement.Test.csproj", "{0BA8C61E-9309-4D46-9116-BC355BD38E24}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.IDSUser.Test", "WMS\Services\IDSUser\test\OMS.WMS.IDSUser.Test\OMS.WMS.IDSUser.Test.csproj", "{E0E43EF1-A6B5-473E-991B-3D7036A0B8FA}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.UserProfile.Test", "WMS\Services\UserProfile\test\OMS.WMS.UserProfile.Test\OMS.WMS.UserProfile.Test.csproj", "{E0E43EF1-A6B5-473E-991B-3D7036A0B8FA}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "test", "test", "{F5AB426A-6944-4ED8-9E83-74B7B746723C}"
 EndProject
@@ -105,6 +105,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Inventory.Service", "WMS\Services\Inventory\OMS.WMS.Inventory.Service\OMS.WMS.Inventory.Service.csproj", "{F9697F39-E002-40C4-A1D8-68F8EE93737D}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Utilities.Service", "WMS\Services\Utilities\OMS.WMS.Utilities.Service\OMS.WMS.Utilities.Service.csproj", "{E2DEF283-3C9E-4273-9652-98632879EC93}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.UserProfile.Service", "WMS\Services\UserProfile\OMS.WMS.UserProfile.Service\OMS.WMS.UserProfile.Service.csproj", "{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -224,6 +226,10 @@ Global
 		{E2DEF283-3C9E-4273-9652-98632879EC93}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E2DEF283-3C9E-4273-9652-98632879EC93}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E2DEF283-3C9E-4273-9652-98632879EC93}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -273,6 +279,7 @@ Global
 		{FEB5EA14-7BBA-44A5-9C54-536599A00473} = {FCE9F618-556D-43DA-9079-18F7B6E209D5}
 		{F9697F39-E002-40C4-A1D8-68F8EE93737D} = {45E63418-2BCB-4C49-9BDF-E78E4C5836E9}
 		{E2DEF283-3C9E-4273-9652-98632879EC93} = {70D5AF25-8C98-42CF-8F5A-FA22F25644FC}
+		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF} = {A64FB743-5227-442C-871C-61EA565251C9}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DB973B00-228F-40A0-B60F-A252F5F9FBF7}
