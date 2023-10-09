@@ -33,14 +33,15 @@ namespace OMS.WMS.Inventory.Api
         {
             services.Configure<IdentityConfig>(Configuration.GetSection("IdentityConfig"));
             services.AddHttpContextAccessor();
+            //services.AddTransient<HttpContextHelper>();
             services.AddHttpClient();
 
             var config = Configuration.GetSection("IdentityConfig");
             IdentityConfig readconfig = config.Get<IdentityConfig>();
 
-            services.AddTransient<IAddonsService, AddonsService>();
-            services.AddTransient<IProductService, ProductService>();
-            services.AddTransient<IInventoryService, InventoryService>(); 
+            services.AddScoped<IAddonsService, AddonsService>();
+            services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IInventoryService, InventoryService>(); 
 
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IAddonsService))!));
 
@@ -73,17 +74,16 @@ namespace OMS.WMS.Inventory.Api
             services.AddScoped<ITokenManager, TokenManager>();
 
             services.RegisterDatabaseService(Configuration);
-            services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
+            services.AddTransient(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
             services.AddCors(options =>
             {
-                options.AddPolicy(name: "AllowAllReq",
-                                 policy =>
-                                 {
-                                     policy.AllowAnyOrigin()
-                                           .AllowAnyHeader()
-                                           .AllowAnyMethod();
-                                 });
+                options.AddPolicy("AllowAllOriginsPolicy", policy =>
+                {
+                    policy.AllowAnyOrigin()
+                           .AllowAnyMethod()
+                           .AllowAnyHeader();
+                });
             });
 
             services.AddResponseCaching();
@@ -129,7 +129,11 @@ namespace OMS.WMS.Inventory.Api
         {
             HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
 
-            var myAllowedOrigins = "_myAllowedOrigins";
+            // Configure the HTTP request pipeline.
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
 
             // Configure the HTTP request pipeline.
             app.BuildSwagger();
@@ -143,14 +147,27 @@ namespace OMS.WMS.Inventory.Api
                 SupportedUICultures = supportedCultures,
             });
 
+            app.UseCors("AllowAllOriginsPolicy");
             app.UseRouting();
-            app.UseCors(myAllowedOrigins);
             app.UseHttpsRedirection();
             app.UseResponseCaching();
+
+            app.UseAuthorization();
 
             //app.UseMiddleware<AuthorizationMiddleware>();
             app.UseAuthentication();
             app.UseAuthorization();
+
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapHealthChecks("/health", new HealthCheckOptions
+                {
+                    AllowCachingResponses = false,
+                    Predicate = _ => true,
+                    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
+                });
+                endpoints.MapControllers();
+            });
         }
     }
 }

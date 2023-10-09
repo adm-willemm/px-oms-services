@@ -21,10 +21,10 @@ services:
       dockerfile:  WMS/Services/Case/OMS.WMS.CaseManagement.Api/Dockerfile
 
   oms.wms.company.api:
-     image: ${DOCKER_REGISTRY-}omswmsretailerapi
+     image: ${DOCKER_REGISTRY-}omswmscompanyapi
      build:
        context: .
-       dockerfile:  WMS/Services/Retailer/OMS.WMS.Company.Api/Dockerfile
+       dockerfile:  WMS/Services/Company/OMS.WMS.Company.Api/Dockerfile
 
   oms.wms.warehouse.api:
      image: ${DOCKER_REGISTRY-}omswmswarehouseapi

@@ -5,7 +5,7 @@ namespace OMS.WMS.Inventory.Service.Models.Output
 
     public record ProductOutputPaginatedData : PageDetails
     {
-        public int TotalCases { get; set; } = 0;
+        public int TotalProducts { get; set; } = 0; 
 
         [JsonProperty(Order = 2)]
         public List<ProductOutputModel>? ProductData { get; set; } 

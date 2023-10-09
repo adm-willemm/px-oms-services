@@ -22,13 +22,6 @@ try
 
     var app = builder.Build();
 
-    // Configure the HTTP request pipeline.
-    if (app.Environment.IsDevelopment())
-    {
-        app.UseDeveloperExceptionPage();
-    }
-    app.ConfigureAppBuilder(builder.Environment);
-
     app.UseEndpoints(endpoints =>
     {
         endpoints.MapHealthChecks("/health", new HealthCheckOptions
@@ -39,6 +32,8 @@ try
         });
         endpoints.MapControllers();
     });
+
+    app.ConfigureAppBuilder(builder.Environment);
 
     app.Run();
 }

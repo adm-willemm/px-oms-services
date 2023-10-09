@@ -33,7 +33,7 @@ services:
       - "8001:80"
  
   oms.wms.company.api:
-    image: paytronix/ithuba-oms-dev:retailerlatest
+    image: paytronix/ithuba-oms-dev:companylatest
     container_name: oms.wms.company.api
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
