@@ -108,7 +108,6 @@ namespace OMS.WMS.Inventory.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
-
         /// <summary>
         /// Get a Inventory by its By WarehouseID.
         /// </summary>

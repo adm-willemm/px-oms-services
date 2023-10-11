@@ -16,7 +16,6 @@ using OMS.WMS.Inventory.Api.Mapping;
 using OMS.WMS.Inventory.Api.Request;
 using OMS.WMS.Inventory.Api.Validators;
 using OMS.WMS.Inventory.Service.Contract;
-using OMS.WMS.Inventory.Service.Infrastructure.Queries.InventoryQueries;
 using OMS.WMS.Inventory.Service.Service;
 using System.Globalization;
 using System.Reflection;
