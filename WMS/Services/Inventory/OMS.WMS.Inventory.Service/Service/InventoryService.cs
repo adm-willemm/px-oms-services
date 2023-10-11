@@ -91,10 +91,10 @@ public class InventoryService : IInventoryService
         return result.GetSpStatusSetResponse<Inventory>(inventory.InventoryStatusId.ToEnumString<InventoryStatusEnum>());
     }
 
-    public async Task<List<Inventory?>> GetInventoryByIdWarehouseId(Guid WarehouseId)
+    public async Task<List<Inventory?>> GetInventoriesByWarehouseId(Guid WarehouseId)
     {
         Expression<Func<Inventory, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.WarehouseId == WarehouseId);
-        // Include related entities in the query
+     
         List<Inventory> inventory = await _inventoryRepository.GetAllAsync(filter);
         return inventory;
     }

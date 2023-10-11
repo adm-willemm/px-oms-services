@@ -1,5 +1,6 @@
 ﻿using OMS.WMS.Inventory.Service.Infrastructure.Queries.InventoryQueries;
 using OMS.WMS.Inventory.Service.Models.Output;
+using BuildingBlocks.Domain.Entities;
 
 namespace OMS.WMS.Inventory.Service.Infrastructure.Handlers.InventoryHandlers;
 
@@ -14,7 +15,7 @@ public class GetInventoriesByWarehouseIdCommandHandler : IRequestHandler<GetInve
 
     public async Task<OMSResponse> Handle(GetInventoriesByWarehouseIdQuery query, CancellationToken cancellationToken)
     {
-        List<BuildingBlocks.Domain.Entities.Inventory?> data = await _inventoryService.GetInventoryByIdWarehouseId(query.WarehouseId);
+        var data = await _inventoryService.GetInventoriesByWarehouseId(query.WarehouseId);
         List<InventoryOutputModel>? mappedData = data?.Adapt<List<InventoryOutputModel>>();
         return OMSResponse.CustomExistsResponse(mappedData);
     }
