@@ -30,11 +30,10 @@ namespace OMS.WMS.CaseManagement.Api
 
             services.Configure<IdentityConfig>(config);
             services.AddHttpContextAccessor();
+            //services.AddTransient<HttpContextHelper>();
             services.AddHttpClient();
-
-            services.AddTransient<ICreateUpdateQuery, BaseQuery>();
+            //services.AddTransient<ICreateUpdateQuery, BaseQuery>();
             services.AddTransient<IGetQuery, BaseQuery>();
-
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICrmCaseService))!));
 
             services.AddScoped<ValidationFilter>();
@@ -65,20 +64,19 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddEndpointsApiExplorer();
 
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
-            services.AddScoped<ITokenManager, TokenManager>();
+            services.AddTransient<ITokenManager, TokenManager>();
 
             services.RegisterDatabaseService(Configuration);
-            services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
+            services.AddTransient(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
             services.AddCors(options =>
             {
-                options.AddPolicy(name: "AllowAllReq",
-                                 policy =>
-                                 {
-                                     policy.AllowAnyOrigin()
-                                           .AllowAnyHeader()
-                                           .AllowAnyMethod();
-                                 });
+                options.AddPolicy("AllowAllOriginsPolicy", policy =>
+                {
+                    policy.AllowAnyOrigin()
+                           .AllowAnyMethod()
+                           .AllowAnyHeader();
+                });
             });
 
             services.AddResponseCaching();
@@ -128,7 +126,11 @@ namespace OMS.WMS.CaseManagement.Api
         {
             HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
 
-            var myAllowedOrigins = "_myAllowedOrigins";
+            // Configure the HTTP request pipeline.
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
 
             // Configure the HTTP request pipeline.
             app.BuildSwagger();
@@ -142,8 +144,9 @@ namespace OMS.WMS.CaseManagement.Api
                 SupportedUICultures = supportedCultures,
             });
 
+            app.UseCors("AllowAllOriginsPolicy");
             app.UseRouting();
-            app.UseCors(myAllowedOrigins);
+
             app.UseHttpsRedirection();
             app.UseResponseCaching();
 

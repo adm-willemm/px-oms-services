@@ -31,7 +31,7 @@ public class GetProductsFilterCommandHandler : IRequestHandler<GetProductsByFilt
         }
 
         pagedData.TotalPages = details.TotalPages;
-        pagedData.TotalCases = details.TotalCount;
+        pagedData.TotalProducts = details.TotalCount;
         pagedData.CurrentPage = details.CurrentPage; 
         pagedData.PageSize = details.PageSize;
 

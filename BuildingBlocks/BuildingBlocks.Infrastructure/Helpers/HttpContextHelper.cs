@@ -13,3 +13,15 @@ public static class HttpContextHelper
 
     public static HttpContext Current => _httpContextAccessor?.HttpContext ?? throw new InvalidOperationException("HttpContextAccessor has not been configured.");
 }
+
+
+//public class HttpContextHelper
+//{
+//    private readonly IHttpContextAccessor _httpContextAccessor;
+
+//    public HttpContextHelper(IHttpContextAccessor httpContextAccessor)
+//    {
+//        _httpContextAccessor = httpContextAccessor ?? throw new ArgumentNullException(nameof(httpContextAccessor));
+//    }
+//    public HttpContext Current => _httpContextAccessor.HttpContext ?? throw new InvalidOperationException("HttpContextAccessor has not been configured.");
+//}
