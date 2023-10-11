@@ -16,6 +16,7 @@ using OMS.WMS.Inventory.Api.Mapping;
 using OMS.WMS.Inventory.Api.Request;
 using OMS.WMS.Inventory.Api.Validators;
 using OMS.WMS.Inventory.Service.Contract;
+using OMS.WMS.Inventory.Service.Infrastructure.Queries.InventoryQueries;
 using OMS.WMS.Inventory.Service.Service;
 using System.Globalization;
 using System.Reflection;
@@ -39,7 +40,7 @@ namespace OMS.WMS.Inventory.Api
             IdentityConfig readconfig = config.Get<IdentityConfig>();
 
             services.AddTransient<IAddonsService, AddonsService>();
-            services.AddTransient<IProductService, ProductService>();
+            services.AddTransient<IProductService, ProductService>();    
             services.AddTransient<IInventoryService, InventoryService>(); 
 
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IAddonsService))!));
@@ -53,7 +54,7 @@ namespace OMS.WMS.Inventory.Api
             services.AddValidationService<UpdateProductRequest, UpdateProductValidator>();
             services.AddValidationService<DeleteProductRequest, DeleteProductValidator>();
             services.AddValidationService<ProductStatusRequest, UpdateProductStatusValidator>();
-
+     
             services.AddValidationService<CreateInventoryRequest, CreateInventoryValidator>();
             services.AddValidationService<UpdateInventoryRequest, UpdateInventoryValidator>();
             services.AddValidationService<DeleteInventoryRequest, DeleteInventoryValidator>();

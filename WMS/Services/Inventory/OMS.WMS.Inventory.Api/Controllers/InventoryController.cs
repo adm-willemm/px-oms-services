@@ -107,5 +107,22 @@ namespace OMS.WMS.Inventory.Api.Controllers
             var data = await _mediator.Send(new GetInventoryByIdQuery(Id));
             return StatusCode(data.ResponseCode, data);
         }
+
+
+        /// <summary>
+        /// Get a Inventory by its By WarehouseID.
+        /// </summary>
+        /// <param name="Id">The ID of the Inventory.</param>
+        /// <returns>The Inventory.</returns>
+        [HttpGet("GetInventoriesByWarehouseId")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(typeof(InventoryOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetInventoriesByWarehouseId([FromQuery] Guid Id)
+        {
+            OMSResponse data = await _mediator.Send(new GetInventoriesByWarehouseIdQuery(Id));
+
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

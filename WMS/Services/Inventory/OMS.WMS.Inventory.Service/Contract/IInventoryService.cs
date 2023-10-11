@@ -10,6 +10,7 @@ public interface IInventoryService
     Task<Inventory?> GetInventoryAsync(Guid inventoryId); 
     Task<SpResponse> DeleteInventoryAsync(Inventory inventory);
     Task<Inventory?> GetInventoryByIdAsync(Guid inventoryId);
+    Task<List<Inventory?>> GetInventoryByIdWarehouseId(Guid WarehouseId);
     Task<SpResponse> UpdateInventoryStatusAsync(Inventory inventory);
 
 }
