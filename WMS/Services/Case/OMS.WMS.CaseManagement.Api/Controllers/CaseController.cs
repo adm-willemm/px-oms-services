@@ -144,6 +144,12 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
+        [HttpGet, Route("ExportCrmCase")]
+        public async Task<IActionResult> ExportCrmCase([FromQuery] CaseCsvExportInputModel request) 
+        {
+            var response = await _mediator.Send(new GetCasesExportFilterQuery(request));
+            return File(response.Content!, response.ContentType!, response.FileName); 
+        }
 
         /// <summary>
         /// Assigns Case to team and user

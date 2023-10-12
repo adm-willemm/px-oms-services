@@ -894,7 +894,7 @@ public static class StringExtensions
     /// <param name="target">The target string.</param>
     /// <returns>True if the string is not null or empty; otherwise, false.</returns>
     [DebuggerStepThrough]
-    public static bool IsNotNullOrEmpty([NotNullWhen(true)] this string target)
+    public static bool IsNotNullOrEmpty([NotNullWhen(true)] this string? target)
     {
         return !string.IsNullOrWhiteSpace(target);
     }
