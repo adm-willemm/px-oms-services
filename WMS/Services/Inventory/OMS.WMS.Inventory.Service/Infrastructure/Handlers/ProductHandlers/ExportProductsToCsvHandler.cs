@@ -18,6 +18,6 @@ public class ExportProductsToCsvHandler : IRequestHandler<GetProductsExportFilte
     public async Task<ReportResponse> Handle(GetProductsExportFilterQuery query, CancellationToken cancellationToken)
     {
         var result = await _productService.GetProductsForExportByFilterAsync(query.ProductFilterRequest);
-        return await _reportManager.GenerateCsvReportAsync(new ReportRequest { ReportData = result.Adapt<IEnumerable<ProductExportOutputModel>>().Cast<object>().ToList() });
+        return await _reportManager.GenerateCsvReportAsync(new ReportRequest { ReportData = result.EntityData.Adapt<IEnumerable<ProductExportOutputModel>>().Cast<object>().ToList() });
     }
 }

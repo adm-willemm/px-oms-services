@@ -13,14 +13,15 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery,
     {
         var crmPaginatedData = new CrmCaseOutputPaginatedData();
         var data = await _crmCaseService.GetCasesByFilterAsync(query.CaseFilterRequest);
-        var mappedData = data.Adapt(crmPaginatedData.CrmCaseData);
+        var mappedData = data.EntityData.Adapt(crmPaginatedData.CrmCaseData);
 
         CrmCaseOutputPaginatedData pagedData = new()
         {
+            TotalCases = data.TotalCount,
             CrmCaseData = mappedData
         };
 
-        var details = PagedList<CrmCaseOutputModel>.Create(mappedData!, query.CaseFilterRequest.PageNumber, query.CaseFilterRequest.PageSize);
+        var details = PagedList<CrmCaseOutputModel>.Create(mappedData!, query.CaseFilterRequest.PageNumber, query.CaseFilterRequest.PageSize, pagedData.TotalCases);
 
         if (details.IsNull())
         {

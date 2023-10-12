@@ -16,6 +16,6 @@ public class ExportCaseToCsvHandler : IRequestHandler<GetCasesExportFilterQuery,
     public async Task<ReportResponse> Handle(GetCasesExportFilterQuery query, CancellationToken cancellationToken)
     {
         var result = await _crmCaseService.GetCasesForExportByFilterAsync(query.CaseFilterRequest); 
-        return await _reportManager.GenerateCsvReportAsync(new ReportRequest { ReportData = result.Adapt<IEnumerable<CrmCaseExportOutputModel>>().Cast<object>().ToList() });
+        return await _reportManager.GenerateCsvReportAsync(new ReportRequest { ReportData = result.EntityData.Adapt<IEnumerable<CrmCaseExportOutputModel>>().Cast<object>().ToList() });
     }
 }

@@ -44,7 +44,7 @@ public class ProductService : IProductService
         return product;
     }
 
-    public async Task<IEnumerable<Product>> GetProductsByFilterAsync(ProductsFiltersInputModel filters)
+    public async Task<PageData<Product>> GetProductsByFilterAsync(ProductsFiltersInputModel filters)
     {
         Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
@@ -83,7 +83,7 @@ public class ProductService : IProductService
         return crmCases;
     } 
     
-    public async Task<IEnumerable<Product>> GetProductsForExportByFilterAsync(ProductCsvExportInputModel filters)
+    public async Task<PageData<Product>> GetProductsForExportByFilterAsync(ProductCsvExportInputModel filters)
     {
         Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 

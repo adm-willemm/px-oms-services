@@ -46,7 +46,7 @@ public class InventoryService : IInventoryService
         return inventory;
     }
 
-    public async Task<IEnumerable<Inventory>> GetInventoryByFilterAsync(InventoryFiltersInputModel filters) 
+    public async Task<PageData<Inventory>> GetInventoriesByFilterAsync(InventoryFiltersInputModel filters)  
     {
         Expression<Func<Inventory, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 

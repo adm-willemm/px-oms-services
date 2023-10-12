@@ -16,14 +16,15 @@ public class GetProductsFilterCommandHandler : IRequestHandler<GetProductsByFilt
     {
         var productPaginatedData = new ProductOutputPaginatedData();
         var data = await _productService.GetProductsByFilterAsync(query.ProductsFiltersInput);
-        var mappedData = data.Adapt(productPaginatedData.ProductData);
+        var mappedData = data.EntityData.Adapt(productPaginatedData.ProductData);
 
         ProductOutputPaginatedData pagedData = new()
         {
+            TotalProducts = data.TotalCount,
             ProductData = mappedData
         };
 
-        var details = PagedList<ProductOutputModel>.Create(mappedData!, query.ProductsFiltersInput.PageNumber, query.ProductsFiltersInput.PageSize);
+        var details = PagedList<ProductOutputModel>.Create(mappedData!, query.ProductsFiltersInput.PageNumber, query.ProductsFiltersInput.PageSize, pagedData.TotalProducts);
 
         if (details.IsNull())
         {

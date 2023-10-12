@@ -43,7 +43,7 @@ public sealed class CrmCaseService : ICrmCaseService
         return crmCase;
     }
 
-    public async Task<IEnumerable<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters)
+    public async Task<PageData<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters)
     {
         Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
@@ -75,7 +75,7 @@ public sealed class CrmCaseService : ICrmCaseService
 
         return crmCases;
     }
-    public async Task<IEnumerable<CRMCase>> GetCasesForExportByFilterAsync(CaseCsvExportInputModel filters)   
+    public async Task<PageData<CRMCase>> GetCasesForExportByFilterAsync(CaseCsvExportInputModel filters)   
     {
         Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted);
 
