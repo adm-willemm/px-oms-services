@@ -23,7 +23,7 @@ public class GetPersonsByFilterCommandHandler : IRequestHandler<GetPersonsFilter
             PersonsData =mappedData
         };
 
-        var details = PagedList<PersonsOutputModel>.Create(mappedData!, query.Model.PageNumber, query.Model.PageSize);
+        var details = PagedList<PersonsOutputModel>.Create(mappedData!, query.Model.PageNumber, query.Model.PageSize, pagedData.TotalPersons);
 
         if (details.IsNull())
         {
