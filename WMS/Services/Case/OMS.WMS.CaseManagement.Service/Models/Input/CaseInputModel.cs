@@ -62,4 +62,9 @@
 
         public virtual Person? CompanyContactPerson { get; set; } = null;
     }
+
+    public record DeleteCaseInputModel : BaseInputModel
+    {
+        public Guid CaseId { get; set; }
+    }
 }
