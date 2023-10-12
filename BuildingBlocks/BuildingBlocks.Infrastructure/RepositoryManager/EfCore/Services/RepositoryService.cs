@@ -175,6 +175,14 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
     {
         IQueryable<TEntity> query = _context.Set<TEntity>();
 
+        int countQuery = 0;
+
+        // Exclude deleted items from the query if the IsDeleted property exists
+        if (typeof(TEntity).GetProperty("IsDeleted") != null)
+        {
+            countQuery = await query.Where(e => EF.Property<bool?>(e, "IsDeleted") != true).CountAsync(); 
+        }
+
         if (filter != null)
         {
             query = query.Where(filter);
@@ -186,8 +194,8 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         if (!string.IsNullOrWhiteSpace(orderBy))
         {
             query.OrderBy(a => orderBy);
-        }
-        return new PageData<TEntity> { EntityData = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(), TotalCount = query.Count() };
+        } 
+        return new PageData<TEntity> { EntityData = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(), TotalCount = countQuery };
     }
 
     private static IQueryable<TEntity> SetJoins(string? includeProperties, IQueryable<TEntity> query)
@@ -206,7 +214,13 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
     public async Task<PageData<TEntity>> GetFilteredAndPagedAsync(Expression<Func<TEntity, bool>> filter, int page, int pageSize)
     {
         var query = _context.Set<TEntity>();
-        return new PageData<TEntity> { EntityData = await query.Where(filter).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(), TotalCount = query.Count() };
+        int countQuery = 0;
+        // Exclude deleted items from the query if the IsDeleted property exists
+        if (typeof(TEntity).GetProperty("IsDeleted") != null)
+        {
+            countQuery = await query.Where(e => EF.Property<bool?>(e, "IsDeleted") != true).CountAsync();
+        }
+        return new PageData<TEntity> { EntityData = await query.Where(filter).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(), TotalCount = countQuery };
     }
 
     //#region child entity searches

@@ -16,10 +16,11 @@ public class GetPersonsByFilterCommandHandler : IRequestHandler<GetPersonsFilter
     {
         var personsPaginatedData = new PersonsOutputPaginatedData(); 
         var data = await _personService.GetAllCrmPersonsByFilterAsync(query.Model);
-        var mappedData = data.Adapt(personsPaginatedData.PersonsData);
+        var mappedData = data.EntityData.Adapt(personsPaginatedData.PersonsData);
 
        PersonsOutputPaginatedData pagedData = new()
         {
+            TotalPersons = data.TotalCount,
             PersonsData =mappedData
         };
 
