@@ -57,7 +57,6 @@ namespace OMS.WMS.Inventory.Api
             services.AddValidationService<UpdateProductRequest, UpdateProductValidator>();
             services.AddValidationService<DeleteProductRequest, DeleteProductValidator>();
             services.AddValidationService<ProductStatusRequest, UpdateProductStatusValidator>();
-
             services.AddValidationService<CreateInventoryRequest, CreateInventoryValidator>();
             services.AddValidationService<UpdateInventoryRequest, UpdateInventoryValidator>();
             services.AddValidationService<DeleteInventoryRequest, DeleteInventoryValidator>();
