@@ -1,7 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Data.Requests.Companies;
-using OMS.WMS.Company.Data.Responses.Companies;
 using OMS.WMS.Company.Service.Command.Company;
 using OMS.WMS.Company.Service.Query.Company;
 using OMS.WMS.Company.Service.Query.CompanyUtilities;

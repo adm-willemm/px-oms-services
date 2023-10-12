@@ -84,8 +84,9 @@ public class CompanyService : ICompanyService
 
         if (filter.CompanyContext == CompanyTypeEnum.None)
             response = response.Where(x => x.RetailerProfile == null).Include(e => e.Supplier).Include(e => e.Courier);
-
-        response = response.Where(e => e.IsActive == filter.Status);
+        
+        if(filter.Status != null)
+            response = response.Where(e => e.IsActive == filter.Status);
 
         var itemCount = await response.CountAsync();
         var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
