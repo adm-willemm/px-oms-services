@@ -43,9 +43,4 @@ namespace OMS.WMS.Inventory.Api.Request
     }
     public record DeleteInventoryRequest { public Guid InventoryId { get; set; } }
 
-    public record InventoryStatusRequest
-    {
-        public Guid InventoryId { get; set; }
-        public InventoryStatusEnum InventoryStatusId { get; set; }
-    }
 }

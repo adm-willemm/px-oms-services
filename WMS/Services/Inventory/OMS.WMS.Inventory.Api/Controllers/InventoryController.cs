@@ -64,20 +64,6 @@ namespace OMS.WMS.Inventory.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
-        [HttpPut("SetInventoryStatus")]
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ServiceFilter(typeof(ValidateInventoryExistsFilter))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> SetInventoryStatus(InventoryStatusRequest request)
-        {
-            var productInput = request.Adapt<InventoryStatusInputModel>();
-            var data = await _mediator.Send(new UpdateInventoryStatusCommand(productInput));
-            return StatusCode(data.ResponseCode, data);
-        }
-
         /// <summary>
         /// Get Inventorys by filters.
         /// </summary>

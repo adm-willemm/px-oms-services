@@ -107,5 +107,13 @@ namespace OMS.WMS.Inventory.Api.Controllers
             var data = await _mediator.Send(new GetProductByIdQuery(Id));
             return StatusCode(data.ResponseCode, data);
         }
+
+        [HttpGet, Route("ExportProducts")] 
+        [ProducesResponseType(typeof(FileContentResult), StatusCodes.Status200OK)]
+        public async Task<IActionResult> ExportProducts([FromQuery] ProductCsvExportInputModel request)
+        {
+            var response = await _mediator.Send(new GetProductsExportFilterQuery(request));
+            return File(response.Content!, response.ContentType!, response.FileName); 
+        }
     }
 }
