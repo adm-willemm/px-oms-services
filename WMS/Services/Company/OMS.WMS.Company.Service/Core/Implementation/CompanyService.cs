@@ -80,10 +80,7 @@ public class CompanyService : ICompanyService
             response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
 
         if (filter.CompanyContext == CompanyTypeEnum.Supplier)
-            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
-
-        if (filter.CompanyContext == CompanyTypeEnum.None)
-            response = response.Where(x => x.RetailerProfile == null).Include(e => e.Supplier).Include(e => e.Courier);
+            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);       
         
         if(filter.Status != null)
             response = response.Where(e => e.IsActive == filter.Status);
