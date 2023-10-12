@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models;
-
-namespace OMS.WMS.Company.Test.ControllerTests;
+using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Entities;
+namespace OMS.WMS.Company.Test.ControllerTests;
 
 public partial class CompanyControllerTests
 {
@@ -18,9 +18,9 @@ public partial class CompanyControllerTests
     public async Task GetCompanies_ReturnsOkResultWithListOfCompanies()
     {
         // Arrange
-        var companies = new List<Company>
+        var companies = new List<BuildingBlocks.Domain.Entities.Company>
         {
-           new Company { CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() }
+           new BuildingBlocks.Domain.Entities.Company { CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() }
         };
        
 
@@ -84,7 +84,7 @@ public partial class CompanyControllerTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var company = new Company { Id = companyId, CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() };
+        var company = new BuildingBlocks.Domain.Entities.Company { Id = companyId, CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() };
         _mediatorMock.Setup(m => m.Send(It.IsAny<GetCompanyByIdQuery>(), default))
                     .ReturnsAsync(OMSResponse.SuccessResponse(company));
 
@@ -123,7 +123,7 @@ public partial class CompanyControllerTests
     {
         // Arrange
         var companyId = "Comp12THS";
-        var company = new Company { Id = Guid.NewGuid(), CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() };
+        var company = new BuildingBlocks.Domain.Entities.Company { Id = Guid.NewGuid(), CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() };
         _mediatorMock.Setup(m => m.Send(It.IsAny<GetCompanyByRegistrationIdQuery>(), default))
                     .ReturnsAsync(OMSResponse.SuccessResponse(company));
 
@@ -250,5 +250,76 @@ public partial class CompanyControllerTests
         Assert.Equal(500, result.StatusCode);
 
         _mediatorMock.Verify(m => m.Send(It.IsAny<CreateCompanyCommand>(), default), Times.Once);
-    }                 
+    }
+
+
+    [Fact]
+    public async Task GetCompanyById_Should_Not_Return_An_Error_When_NestedObjects_Are_Null()
+    {
+        // Arrange
+        var companyId = new  Guid("05f8753e-f36b-1410-86c6-009f302a92a7");
+
+        // Mock the API call and return a response with a retailer object
+        // Arrange
+
+        // Act
+        OMSResponse response = new OMSResponse
+        {
+            Status = true,
+            ResponseData = new CompanyDto
+            {
+                ParentCompanyId = null,
+                Supplier = null,
+                RetailerProfile = null,
+                Courier = null,
+                BillToParentCompanyId = null,
+                CompanyTypeId = 5,
+                CKRegNo = "1991/006805/07",
+                Code = "G",
+                CompanyName = "GAME STORES PTY LTD",
+                TradingAs = "GAME CENTURION",
+                RegionId = new Guid("a6c9433e-f36b-1410-86c6-009f302a92a7"),
+                RouteId = 5,
+                RefCompanyId = "",
+                BusinessCategory = "corporate",
+                IsVatRegistered = true,
+                VatRegNumber = "4300119155",
+                TaxName = "",
+                MerchantId = "",
+                HeadOfficeCompId = null,
+                SequenceNumber = "G\\GAME - CENTERION",
+                LibraryDir = "1",
+                BBBEECertificate = false,
+                BBBEEAffidavit = false,
+                BBBEECertificateLevel = 0,
+                BBBEEAffidavitLevel = 0,
+                BBBEECertificateDate = null,
+                BBBEECertificateExpiryDate = null,
+                BBBEEAffidavitDate = null,
+                BBBEEAffidavitExpiryDate = null,
+                EvoClientId = "",
+                EvoIntegrated = "corporate",
+                mig_comp_id = 0,
+                IsExported = false,
+            }, 
+            ResponseCode = ApiStatusConstants.OK
+         };
+
+        _mediatorMock.Setup(m => m.Send(It.IsAny<GetCompanyByIdQuery>(), default))
+          .ReturnsAsync(response);
+
+        var responseData = await _companyController.GetCompanyById(companyId) as ObjectResult;
+        var result = responseData.Value as CompanyDto;
+
+        // Assert
+        Assert.NotNull(response);
+        Assert.Equal(200, responseData.StatusCode);
+        //var companyResponse = result.ResponseData as CompanyDto;
+       /// Assert.NotNull(companyResponse);
+       // // Assert retailer properties in companyResponse
+   
+    }   
+
 }
+
+
