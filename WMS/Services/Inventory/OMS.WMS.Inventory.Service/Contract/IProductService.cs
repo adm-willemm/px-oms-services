@@ -11,5 +11,6 @@ public interface IProductService
     Task<SpResponse> DeleteProductAsync(Product product);
     Task<Product?> GetProductByIdAsync(Guid productId);
     Task<SpResponse> UpdateProductStatusAsync(Product product);
+    Task<IEnumerable<Product>> GetProductsForExportByFilterAsync(ProductCsvExportInputModel filters);
 
 }
