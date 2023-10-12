@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.Helpers;
 using BuildingBlocks.Infrastructure.Middleware;
+using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
@@ -59,6 +60,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddScoped<ICrmCaseNoteService, CrmCaseNoteService>();
             services.AddScoped<ICrmAddonsService, CrmAddonsService>();
             services.AddScoped<ICrmTeamService, CrmTeamService>();
+            services.AddScoped<IReportManager, ReportManager>();
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
