@@ -24,7 +24,7 @@ public sealed class PersonService : IPersonService
         return crmCase;
     }
 
-    public async Task<IEnumerable<Person>> GetAllCrmPersonsByFilterAsync(GetPersonsByFiltersInputModel filters)
+    public async Task<PageData<Person>> GetAllCrmPersonsByFilterAsync(GetPersonsByFiltersInputModel filters)
     {
         Expression<Func<Person, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 

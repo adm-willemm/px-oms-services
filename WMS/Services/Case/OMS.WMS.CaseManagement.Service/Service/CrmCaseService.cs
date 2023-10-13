@@ -43,25 +43,57 @@ public sealed class CrmCaseService : ICrmCaseService
         return crmCase;
     }
 
-    public async Task<IEnumerable<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters)
+    public async Task<PageData<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters)
     {
         Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
-        if (!string.IsNullOrWhiteSpace(filters.CaseTypeIds))
+        if (filters.CaseTypeIds.IsNotNullOrEmpty())
         {
             var caseTypeIdsArray = filters.CaseTypeIds.Split(',').Select(int.Parse);
             filter = filter.And(p => caseTypeIdsArray.Contains(p.CRMCaseTypeId));
         }
 
-        if (!string.IsNullOrWhiteSpace(filters.CaseStatusIds))
+        if (filters.CaseStatusIds.IsNotNullOrEmpty())
         {
             var caseStatusIdsArray = filters.CaseStatusIds.Split(',').Select(int.Parse);
             filter = filter.And(p => caseStatusIdsArray.Contains(p.CRMCaseStatusId));
         }
 
-        if (!string.IsNullOrWhiteSpace(filters.Search))
+        if (filters.Search.IsNotNullOrEmpty())
         {
             filter = filter.And(p => p.Description.Contains(filters.Search));
+        }
+
+        // Include related entities in the query
+        var crmCases = await _caseRepository.GetFilteredAndPagedAsync(
+            filter,
+            filters.PageNumber,
+            filters.PageSize,
+            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company",
+            "Created"
+        );
+
+        return crmCases;
+    }
+    public async Task<PageData<CRMCase>> GetCasesForExportByFilterAsync(CaseCsvExportInputModel filters)   
+    {
+        Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted);
+
+        if (filters.CaseTypeIds.IsNotNullOrEmpty())
+        {
+            var caseTypeIdsArray = filters.CaseTypeIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => caseTypeIdsArray.Contains(p.CRMCaseTypeId));
+        }
+
+        if (filters.CaseStatusIds.IsNotNullOrEmpty())
+        {
+            var caseStatusIdsArray = filters.CaseStatusIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => caseStatusIdsArray.Contains(p.CRMCaseStatusId));
+        }
+
+        if (filters.IsActive.IsNotNull())
+        {
+            filter = filter.And(p => p.IsActive == filters.IsActive);
         }
 
         // Include related entities in the query

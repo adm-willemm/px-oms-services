@@ -5,10 +5,10 @@ namespace OMS.WMS.Inventory.Service.Models.Output
 
     public record InventoryOutputPaginatedData : PageDetails
     {
-        public int TotalCases { get; set; } = 0;
+        public int TotalInventories { get; set; } = 0;  
 
         [JsonProperty(Order = 2)]
-        public IEnumerable<InventoryOutputModel>? InventoryData { get; set; }
+        public List<InventoryOutputModel>? InventoryData { get; set; }
     }
 
     public record InventoryOutputModel 

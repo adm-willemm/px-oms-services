@@ -4,15 +4,16 @@ using System.Linq.Expressions;
 
 namespace OMS.WMS.Inventory.Service.Service;
 using BuildingBlocks.Domain.Entities;
+using System.Collections.Generic;
 
 public class InventoryService : IInventoryService
 {
-    private readonly IRepositoryService<Inventory> _inventoryRepository;
+    private readonly IRepositoryService<Inventory> _inventoryRepository; 
     public InventoryService(
         IRepositoryService<Inventory> inventoryRepository
         )
     {
-        _inventoryRepository = inventoryRepository;
+        _inventoryRepository = inventoryRepository;        
     }
 
     public async Task<SpResponse> CreateInventoryAsync(Inventory inventory)
@@ -45,7 +46,7 @@ public class InventoryService : IInventoryService
         return inventory;
     }
 
-    public async Task<IEnumerable<Inventory>> GetInventoryByFilterAsync(InventoryFiltersInputModel filters) 
+    public async Task<PageData<Inventory>> GetInventoriesByFilterAsync(InventoryFiltersInputModel filters)  
     {
         Expression<Func<Inventory, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
@@ -88,5 +89,13 @@ public class InventoryService : IInventoryService
     {
         var result = await _inventoryRepository.UpdateEntityAsync(inventory);
         return result.GetSpStatusSetResponse<Inventory>(inventory.InventoryStatusId.ToEnumString<InventoryStatusEnum>());
+    }
+
+    public async Task<List<Inventory?>> GetInventoriesByWarehouseId(Guid warehouseId)
+    {
+        Expression<Func<Inventory, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.WarehouseId == warehouseId);
+     
+        List<Inventory> inventory = await _inventoryRepository.GetAllAsync(filter);
+        return inventory;
     }
 }

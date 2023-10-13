@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using System.Linq;
@@ -165,7 +166,7 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         return await query.FirstOrDefaultAsync();
     }
 
-    public async Task<IEnumerable<TEntity>> GetFilteredAndPagedAsync(
+    public async Task<PageData<TEntity>> GetFilteredAndPagedAsync(
         Expression<Func<TEntity, bool>> filter,
         int page,
         int pageSize,
@@ -173,6 +174,14 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         string? orderBy = null)
     {
         IQueryable<TEntity> query = _context.Set<TEntity>();
+
+        int countQuery = 0;
+
+        // Exclude deleted items from the query if the IsDeleted property exists
+        if (typeof(TEntity).GetProperty("IsDeleted") != null)
+        {
+            countQuery = await query.Where(e => EF.Property<bool?>(e, "IsDeleted") != true).CountAsync(); 
+        }
 
         if (filter != null)
         {
@@ -185,8 +194,8 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         if (!string.IsNullOrWhiteSpace(orderBy))
         {
             query.OrderBy(a => orderBy);
-        }
-        return await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        } 
+        return new PageData<TEntity> { EntityData = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(), TotalCount = countQuery };
     }
 
     private static IQueryable<TEntity> SetJoins(string? includeProperties, IQueryable<TEntity> query)
@@ -202,9 +211,16 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
         return query;
     }
 
-    public async Task<IEnumerable<TEntity>> GetFilteredAndPagedAsync(Expression<Func<TEntity, bool>> filter, int page, int pageSize)
+    public async Task<PageData<TEntity>> GetFilteredAndPagedAsync(Expression<Func<TEntity, bool>> filter, int page, int pageSize)
     {
-        return await _context.Set<TEntity>().Where(filter).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        var query = _context.Set<TEntity>();
+        int countQuery = 0;
+        // Exclude deleted items from the query if the IsDeleted property exists
+        if (typeof(TEntity).GetProperty("IsDeleted") != null)
+        {
+            countQuery = await query.Where(e => EF.Property<bool?>(e, "IsDeleted") != true).CountAsync();
+        }
+        return new PageData<TEntity> { EntityData = await query.Where(filter).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(), TotalCount = countQuery };
     }
 
     //#region child entity searches

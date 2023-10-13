@@ -44,7 +44,7 @@ public class ProductService : IProductService
         return product;
     }
 
-    public async Task<IEnumerable<Product>> GetProductsByFilterAsync(ProductsFiltersInputModel filters)
+    public async Task<PageData<Product>> GetProductsByFilterAsync(ProductsFiltersInputModel filters)
     {
         Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
@@ -69,6 +69,45 @@ public class ProductService : IProductService
         if (!string.IsNullOrWhiteSpace(filters.Search))
         {
             filter = filter.And(p => p.Description.Contains(filters.Search));
+        }
+
+        // Include related entities in the query
+        var crmCases = await _productRepository.GetFilteredAndPagedAsync(
+            filter,
+            filters.PageNumber,
+            filters.PageSize,
+            includeProperties: "ProductCategory,ProductClass,ProductStatus,ProductType,Supplier",
+            "Created"
+        );
+
+        return crmCases;
+    } 
+    
+    public async Task<PageData<Product>> GetProductsForExportByFilterAsync(ProductCsvExportInputModel filters)
+    {
+        Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);
+
+        if (filters.ProductStatusIds.IsNotNullOrEmpty())
+        {
+            var productStatusIdsArray = filters.ProductStatusIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => productStatusIdsArray.Contains(p.ProductStatusId)); 
+        }
+        
+        if (filters.ProductTypeIds.IsNotNullOrEmpty())
+        {
+            var productTypeIdsArray = filters.ProductTypeIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => productTypeIdsArray.Contains(p.ProductTypeId));
+        }
+
+        if (filters.CategoryIds.IsNotNullOrEmpty())
+        {
+            var categoryIdsArray = filters.CategoryIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => categoryIdsArray.Contains(p.ProductCategoryId));
+        }
+
+        if (filters.IsActive.IsNotNull())
+        {
+            filter = filter.And(p => p.IsActive == filters.IsActive);
         }
 
         // Include related entities in the query
