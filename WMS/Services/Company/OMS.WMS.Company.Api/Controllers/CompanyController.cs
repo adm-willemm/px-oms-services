@@ -42,7 +42,7 @@ public class CompanyController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
-    [Produces("application/json")]
+    [Produces("application/json")] 
     [HttpPost, Route("CreateCompany")]
     public async Task<IActionResult> CreateCompany(CreateCompanyRequest createCompanyRequest)
     {
