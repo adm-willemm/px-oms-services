@@ -259,9 +259,6 @@ public partial class CompanyControllerTests
         // Arrange
         var companyId = new  Guid("05f8753e-f36b-1410-86c6-009f302a92a7");
 
-        // Mock the API call and return a response with a retailer object
-        // Arrange
-
         // Act
         OMSResponse response = new OMSResponse
         {
