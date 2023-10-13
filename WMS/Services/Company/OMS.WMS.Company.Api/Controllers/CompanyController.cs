@@ -77,6 +77,7 @@ public class CompanyController : ControllerBase
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
+
     [Produces("application/json")]
     [HttpPost, Route("CreateCompanyContactPerson/{companyId}")]
     public async Task<IActionResult> CreateCompanyContactPerson(CreateCompanyContactPersonRequest createCompanyContactPersonRequest, Guid companyId)

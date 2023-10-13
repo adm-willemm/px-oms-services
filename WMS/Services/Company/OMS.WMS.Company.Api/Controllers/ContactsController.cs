@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Data.Requests.Address;
 using OMS.WMS.Company.Data.Requests.Contact;
 using OMS.WMS.Company.Service.Command.Address;
