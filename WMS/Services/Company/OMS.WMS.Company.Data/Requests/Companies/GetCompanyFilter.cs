@@ -4,6 +4,6 @@ namespace OMS.WMS.Company.Data.Requests.Companies;
 
 public class GetCompanyFilter
 {
-    public bool Status { get; set; } = true;
+    public bool? Status { get; set; }
     public CompanyTypeEnum CompanyContext { get; set; } = CompanyTypeEnum.None;
 }
