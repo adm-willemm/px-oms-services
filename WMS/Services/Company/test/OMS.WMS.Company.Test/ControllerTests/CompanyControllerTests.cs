@@ -266,7 +266,7 @@ public partial class CompanyControllerTests
         OMSResponse response = new OMSResponse
         {
             Status = true,
-            ResponseData = new CompanyDto
+            ResponseData = new BuildingBlocks.Domain.Entities.Company 
             {
                 ParentCompanyId = null,
                 Supplier = null,
@@ -291,8 +291,6 @@ public partial class CompanyControllerTests
                 LibraryDir = "1",
                 BBBEECertificate = false,
                 BBBEEAffidavit = false,
-                BBBEECertificateLevel = 0,
-                BBBEEAffidavitLevel = 0,
                 BBBEECertificateDate = null,
                 BBBEECertificateExpiryDate = null,
                 BBBEEAffidavitDate = null,
@@ -314,12 +312,7 @@ public partial class CompanyControllerTests
         // Assert
         Assert.NotNull(response);
         Assert.Equal(200, responseData.StatusCode);
-        //var companyResponse = result.ResponseData as CompanyDto;
-       /// Assert.NotNull(companyResponse);
-       // // Assert retailer properties in companyResponse
-   
     }   
-
 }
 
 
