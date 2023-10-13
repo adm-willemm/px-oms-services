@@ -1,10 +1,9 @@
 ﻿using BuildingBlocks.Domain.Enums;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Data;
 using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Data.Requests.Companies;
-using System.Drawing.Printing;
+using OMS.WMS.Data;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 using BuildingBlocks.Domain.Entities;
@@ -33,8 +32,8 @@ public class CompanyService : ICompanyService
     public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
     => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.ToCompanyAddressDto(companyId).Adapt<CompanyAddress>());
 
-    public async Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest, Guid companyId)
-    => await _repository.InsertAsync(createCompanyBranchRequest.ToCompanyDto(companyId));
+    public async Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
+    => await _repository.InsertAsync(createCompanyBranchRequest.ToCompanyDto());
 
     public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId)
     => await _companyContactRepository.InsertAsync(companyContactPersonRequest.ToCompanyContactPersonDto(companyId));
@@ -43,28 +42,7 @@ public class CompanyService : ICompanyService
     => await _repository.UpdateAsync(company);
 
     public async Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress)
-    => await _companyAddressRepository.UpdateAsync(companyAddress);
-
-    public async Task<List<Company>> GetAllCompanies(GetCompanyFilter filter)
-    {
-        var response = _context.Companies.AsQueryable();
-
-        if (filter.CompanyContext == CompanyTypeEnum.All)
-            response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
-
-        if (filter.CompanyContext == CompanyTypeEnum.Courier)
-            response = response.Where(x => x.Courier != null).Include(e => e.Courier);
-
-        if (filter.CompanyContext == CompanyTypeEnum.Retailer)
-            response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
-
-        if (filter.CompanyContext == CompanyTypeEnum.Supplier)
-            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
-
-        response = response.Where(e => e.IsActive == filter.Status);
-
-        return await response.ToListAsync();
-    }
+    => await _companyAddressRepository.UpdateAsync(companyAddress);      
 
     public async Task<Tuple<List<Company>, int>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter)
     {

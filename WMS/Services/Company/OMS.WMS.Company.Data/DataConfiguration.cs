@@ -254,7 +254,7 @@ public static class DataConfiguration
         IsDeleted = false
     };
 
-    public static Company ToCompanyDto(this CreateCompanyBranchRequest request, Guid companyId)
+    public static Company ToCompanyDto(this CreateCompanyBranchRequest request)
     => new()
     {
         BBBEEAffidavit = request.BBBEEAffidavit,
@@ -275,8 +275,8 @@ public static class DataConfiguration
         TaxName = request.TaxName,
         TradingAs = request.TradingAs,
         VatRegNumber = request.VatRegNumber,
-        BillToParentCompanyId = request.BillToParentCompanyId,
-        ParentCompanyId = companyId,
+        BillToParentCompanyId = request.ParentCompanyId,
+        ParentCompanyId = request.ParentCompanyId,
         RefCompanyId = request.RefCompanyId,
         HeadOfficeCompId = request.HeadOfficeCompId,
         RouteId = request.RouteId,

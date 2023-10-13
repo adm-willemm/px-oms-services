@@ -14,8 +14,7 @@ public partial class CompanyControllerTests
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",
             IsVatRegistered = true,
-            VatRegNumber = "TINSED12342",
-            BillToParentCompanyId = parentCompanyId
+            VatRegNumber = "TINSED12342"
         };
 
         var expectedResult = new CompanyDto
@@ -53,8 +52,7 @@ public partial class CompanyControllerTests
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",
             IsVatRegistered = true,
-            VatRegNumber = "TINSED12342",
-            BillToParentCompanyId = parentCompanyId
+            VatRegNumber = "TINSED12342"
         };
 
         var expectedResult = new CompanyDto

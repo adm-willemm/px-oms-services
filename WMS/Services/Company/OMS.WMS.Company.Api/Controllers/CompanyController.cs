@@ -46,10 +46,10 @@ public class CompanyController : ControllerBase
     }
 
     [Produces("application/json")]
-    [HttpPost, Route("CreateCompanyBranch/{companyId}")]
-    public async Task<IActionResult> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest, Guid companyId)
+    [HttpPost, Route("CreateCompanyBranch")]
+    public async Task<IActionResult> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
     {
-        var response = await _mediator.Send(new CreateCompanyBranchCommand(createCompanyBranchRequest, companyId));
+        var response = await _mediator.Send(new CreateCompanyBranchCommand(createCompanyBranchRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
