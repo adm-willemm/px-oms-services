@@ -58,7 +58,7 @@ public static class DataConfiguration
         PaymentTypeId = request.PaymentTypeId,
         PlayStationG1 = request.PlayStationG1,
         PlayStationG2 = request.PlayStationG2,
-        RetailerStatusId = 5,
+        RetailerStatusId = 1,
         RetailerId = request.RetailerId,
         RetailerManual = 1,
         RouteNumber = request.RouteNumber,

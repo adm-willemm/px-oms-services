@@ -1,10 +1,9 @@
 ﻿using BuildingBlocks.Domain.Enums;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Data;
 using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Data.Requests.Companies;
-using System.Drawing.Printing;
+using OMS.WMS.Data;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 using BuildingBlocks.Domain.Entities;
@@ -82,13 +81,8 @@ public class CompanyService : ICompanyService
         if (filter.CompanyContext == CompanyTypeEnum.Supplier)
             response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
 
-        if (filter.CompanyContext == CompanyTypeEnum.None)
-            response = response.Where(x => x.RetailerProfile == null).Include(e => e.Supplier).Include(e => e.Courier);
-
         if (filter.Status.HasValue)
-        {
             response = response.Where(e => e.IsActive == filter.Status);
-        }
 
         var itemCount = await response.CountAsync();
         var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();

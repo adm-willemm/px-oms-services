@@ -18,24 +18,21 @@ public class RetailerController : ControllerBase
     {
         _mediator = mediator;
     }
-
-    [ProducesResponseType(typeof(List<RetailerProfileResponse>), StatusCodes.Status200OK)]
+   
     [HttpGet, Route("GetRetailers")]
     public async Task<IActionResult> GetAllRetailerProfiles([FromQuery] GetRetailerFilter getRetailerFilter, int page = 1, int pageSize = 20)
     {
         var response = await _mediator.Send(new GetAllRetailerProfilesQuery(page, pageSize, getRetailerFilter));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
-
-    [ProducesResponseType(typeof(RetailerProfileResponse), StatusCodes.Status200OK)]
+   
     [HttpGet, Route("GetRetailerByRetailerId/{retailerId}")]
     public async Task<IActionResult> GetRetailerByRetailerId(string retailerId)
     {
         var response = await _mediator.Send(new GetRetailerByRetailerIdQuery(retailerId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
-
-    [ProducesResponseType(typeof(RetailerProfileResponse), StatusCodes.Status200OK)]
+  
     [HttpGet, Route("GetRetailerById/{id}")]
     public async Task<IActionResult> GetRetailerById(Guid id)
     {
@@ -138,7 +135,6 @@ public class RetailerController : ControllerBase
     }
 
     [HttpGet, Route("GetRetailerTellersByRetailerId/{retailerId}")]
-    [ProducesResponseType(typeof(List<RetailerTellerDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetRetailerTellersByRetailerId(Guid retailerId)
     {
         var response = await _mediator.Send(new GetRetailerTellersByRetailerIdQuery(retailerId));
@@ -146,7 +142,6 @@ public class RetailerController : ControllerBase
     }
 
     [HttpGet, Route("GetPaymentMethods")]
-    [ProducesResponseType(typeof(List<PaymentMethodDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPaymentMethods()
     {
         var response = await _mediator.Send(new GetPaymentMethodsQuery());
@@ -154,7 +149,6 @@ public class RetailerController : ControllerBase
     }
 
     [HttpGet, Route("GetFinancialClasses")]
-    [ProducesResponseType(typeof(List<FinancialClassDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetFinancialClasses()
     {
         var response = await _mediator.Send(new GetFinancialClassesQuery());
@@ -162,7 +156,6 @@ public class RetailerController : ControllerBase
     }
 
     [HttpGet, Route("GetRetailerTypes")]
-    [ProducesResponseType(typeof(List<RetailerTypeDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetRetailerTypes()
     {
         var response = await _mediator.Send(new GetRetailerTypesQuery());
@@ -170,7 +163,6 @@ public class RetailerController : ControllerBase
     }
 
     [HttpGet, Route("GetStoreTypes")]
-    [ProducesResponseType(typeof(List<StoreTypeDto>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetStoreTypes()
     {
         var response = await _mediator.Send(new GetStoreTypesQuery());
