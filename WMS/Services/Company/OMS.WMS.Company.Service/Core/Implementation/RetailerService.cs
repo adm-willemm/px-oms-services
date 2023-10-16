@@ -13,15 +13,17 @@ public class RetailerService : IRetailerService
     private readonly IRepositoryService<RetailerProfile> _repository;
     private readonly IRepositoryService<RetailerTeller> _repositoryTeller;
     private readonly IRepositoryService<RetailerTerminal> _repositoryTerminal;
+    private readonly IRepositoryService<RetailerStatus> _repositoryStatus;
     private readonly OMSWMSDbContext _context;
-    public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal, OMSWMSDbContext context)
+    public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal, OMSWMSDbContext context,
+        IRepositoryService<RetailerStatus> repositoryStatus)
     {
         _context = context;
         _repository = repository;
         _repositoryTeller = repositoryTeller;
         _repositoryTerminal = repositoryTerminal;
+        _repositoryStatus = repositoryStatus;
     }
-
 
     public async Task<IEnumerable<RetailerProfile>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter)
     {
@@ -97,7 +99,6 @@ public class RetailerService : IRetailerService
             return retailerTerminal;
         return terminal;
     }
-
     public async Task<RetailerTerminal> GetTerminalByRetailerId(Guid tellerId, Guid retailerId)
     {
         RetailerTerminal retailerTerminal = null;
@@ -109,4 +110,7 @@ public class RetailerService : IRetailerService
 
     public async Task<bool> UpdateRetailerProfile(RetailerProfile retailerProfile)
     => await _repository.UpdateAsync(retailerProfile);
+
+    public async Task<IEnumerable<RetailerStatus>> GetAllRetailerStatus()
+    => await _repositoryStatus.GetAllAsync(x => x.IsActive);
 }

@@ -141,5 +141,12 @@ public class RetailerController : ControllerBase
     {
         var response = await _mediator.Send(new GetRetailerTypesQuery());
         return StatusCode(response.ResponseCode, response);
-    }      
+    }
+
+    [HttpGet, Route("GetAllRetailerStatus")]
+    public async Task<IActionResult> GetAllRetailerStatus()
+    {
+        var response = await _mediator.Send(new GetAllRetailerStatusQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
 }

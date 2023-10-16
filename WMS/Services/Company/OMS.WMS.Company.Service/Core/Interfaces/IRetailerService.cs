@@ -22,4 +22,5 @@ public interface IRetailerService
     Task<bool> UpdateTeller(RetailerTeller teller);
     Task<IEnumerable<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId);
     Task<bool> UpdateTerminal(RetailerTerminal terminal);
+    Task<IEnumerable<RetailerStatus>> GetAllRetailerStatus();
 }
