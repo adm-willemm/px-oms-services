@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Service;
+﻿using BuildingBlocks.Domain.Models.Response;
+
+namespace OMS.WMS.CaseManagement.Service.Service;
 
 public sealed class JobCardService : IJobCardService   
 {
@@ -41,7 +43,7 @@ public sealed class JobCardService : IJobCardService
         return crmCase;
     }
 
-    public async Task<IEnumerable<JobCard>> GetJobCardsByFilterAsync(GetJobCardByFiltersInputModel filters) 
+    public async Task<PageData<JobCard>> GetJobCardsByFilterAsync(GetJobCardByFiltersInputModel filters) 
     {
         Expression<Func<JobCard, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
@@ -57,17 +59,17 @@ public sealed class JobCardService : IJobCardService
         //}
 
         // Include related entities in the query
-        var crmCases = await _jobCardRepository.GetFilteredAndPagedAsync(
+        var jobCards = await _jobCardRepository.GetFilteredAndPagedAsync(
             filter,
             filters.PageNumber,
             filters.PageSize,
-            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company",
+            includeProperties: "",
             "Created"
         );
 
-        return crmCases;
+        return jobCards;
     }
-
+     
     #endregion
 
 }
