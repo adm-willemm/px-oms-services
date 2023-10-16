@@ -1,0 +1,12 @@
+﻿namespace OMS.WMS.CaseManagement.Service.Contract;
+
+public interface IJobCardService 
+{
+    #region JobCard
+    Task<SpResponse> CreateJobCardAsync(JobCard jobCard);
+    Task<SpResponse> DeleteJobCardAsync(JobCard jobCard);
+    Task<JobCard?> GetJobCardByIdAsync(Guid jobCardId); 
+    Task<IEnumerable<JobCard>> GetJobCardsByFilterAsync(GetJobCardByFiltersInputModel filters);
+    Task<SpResponse> UpdateJobCardAsync(JobCard jobCard); 
+    #endregion
+}
