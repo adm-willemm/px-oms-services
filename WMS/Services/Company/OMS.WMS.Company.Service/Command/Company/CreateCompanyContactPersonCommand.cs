@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Company.Service.Command.Company;
 
-public record CreateCompanyContactPersonCommand(CreateCompanyContactPersonRequest CreateCompanyContactPersonRequest, Guid CompanyId) : IRequest<OMSResponse>;
+public record CreateCompanyContactPersonCommand(CreateCompanyContactPersonRequest CreateCompanyContactPersonRequest) : IRequest<OMSResponse>;

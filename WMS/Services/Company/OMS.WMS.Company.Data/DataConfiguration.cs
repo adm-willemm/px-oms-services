@@ -81,7 +81,7 @@ public static class DataConfiguration
         IsSST = request.IsSST
     };
 
-    public static RetailerTerminal ToRetailerTerminalDto(this CreateTerminalRequest request, Guid companyId)
+    public static RetailerTerminal ToRetailerTerminalDto(this CreateTerminalRequest request)
 
     => new()
     {
@@ -91,7 +91,7 @@ public static class DataConfiguration
         CommisionClass = request.CommisionClass,
         ActivationDate = request.ActivationDate,
         TerminalTypeId = request.TerminalTypeId,
-        CompanyId = companyId,
+        CompanyId = request.RetailerId,
         RetailerTellerId = request.RetailerTellerId
     };
 
@@ -254,7 +254,7 @@ public static class DataConfiguration
         IsDeleted = false
     };
 
-    public static Company ToCompanyDto(this CreateCompanyBranchRequest request, Guid companyId)
+    public static Company ToCompanyDto(this CreateCompanyBranchRequest request)
     => new()
     {
         BBBEEAffidavit = request.BBBEEAffidavit,
@@ -275,8 +275,8 @@ public static class DataConfiguration
         TaxName = request.TaxName,
         TradingAs = request.TradingAs,
         VatRegNumber = request.VatRegNumber,
-        BillToParentCompanyId = request.BillToParentCompanyId,
-        ParentCompanyId = companyId,
+        BillToParentCompanyId = request.ParentCompanyId,
+        ParentCompanyId = request.ParentCompanyId,
         RefCompanyId = request.RefCompanyId,
         HeadOfficeCompId = request.HeadOfficeCompId,
         RouteId = request.RouteId,
@@ -433,10 +433,10 @@ public static class DataConfiguration
     #endregion
 
     #region RetailerNotes
-    public static RetailerNote ToRetailerNotesDb(this CreateRetailerNoteRequest request, Guid retailerId)
+    public static RetailerNote ToRetailerNotesDb(this CreateRetailerNoteRequest request)
     => new()
     {
-        RetailerId = retailerId,
+        RetailerId = request.RetailerId,
         Description = request.Description,
     };
 

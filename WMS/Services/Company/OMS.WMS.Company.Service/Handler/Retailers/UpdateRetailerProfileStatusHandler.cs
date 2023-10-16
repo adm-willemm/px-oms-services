@@ -14,11 +14,12 @@ public class UpdateRetailerProfileStatusHandler : IRequestHandler<UpdateRetailer
 
     public async Task<OMSResponse> Handle(UpdateRetailerProfileStatusCommand request, CancellationToken cancellationToken)
     {
-        var response = await _retailerService.GetRetailerById(request.RetailerId);
+        var retailerStatusRequest = request.UpdateRetailerStatusRequest;
+        var response = await _retailerService.GetRetailerById(retailerStatusRequest.RetailerId);
         if (response.IsNull())
             return OMSResponse.CustomExistsResponse(response.ToRetailerResponse);
 
-        response.RetailerStatusId = request.UpdateRetailerStatusRequest.RetailerStatusId;
+        response.RetailerStatusId = retailerStatusRequest.RetailerStatusId;
         response.IsActive = false;
         if (!await _retailerService.UpdateRetailerProfile(response))
             return OMSResponse.CustomResponse(false);

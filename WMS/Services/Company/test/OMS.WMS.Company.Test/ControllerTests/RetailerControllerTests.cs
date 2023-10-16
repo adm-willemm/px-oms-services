@@ -146,7 +146,8 @@ public partial class RetailerControllerTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2, 
-            CommissionClass = "S234"
+            CommissionClass = "S234",
+            CompanyId = companyId,
         };
 
         var expectedResult = new RetailerProfileDto
@@ -162,7 +163,7 @@ public partial class RetailerControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.CreateRetailer(createRetailerRequest, companyId) as ObjectResult;
+        var result = await _retailerController.CreateRetailer(createRetailerRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -181,7 +182,8 @@ public partial class RetailerControllerTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClass = "S234",
+            CompanyId = companyId
         };
 
         var expectedResult = new RetailerProfileDto
@@ -198,7 +200,7 @@ public partial class RetailerControllerTests
             .ReturnsAsync(OMSResponse.CustomObjectExistsResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.CreateRetailer(createRetailerRequest, companyId) as ObjectResult;
+        var result = await _retailerController.CreateRetailer(createRetailerRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -216,14 +218,15 @@ public partial class RetailerControllerTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClass = "S234",
+            CompanyId = companyId
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateRetailerCommand>(), default))
             .ReturnsAsync(OMSResponse.CustomResponse(false));
 
         // Act
-        var result = await _retailerController.CreateRetailer(createRetailerRequest, companyId) as ObjectResult;
+        var result = await _retailerController.CreateRetailer(createRetailerRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -244,7 +247,8 @@ public partial class RetailerControllerTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
-            TemplateName = "Ind"
+            TemplateName = "Ind",
+            RetailerId = companyId
         };
 
         var expectedResult = new RetailerTellerDto
@@ -263,7 +267,7 @@ public partial class RetailerControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.CreateTeller(createTellerRequest, companyId) as ObjectResult;
+        var result = await _retailerController.CreateTeller(createTellerRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -285,7 +289,8 @@ public partial class RetailerControllerTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
-            TemplateName = "Ind"
+            TemplateName = "Ind",
+            RetailerId = companyId
         };
 
         var expectedResult = new RetailerTellerDto
@@ -304,7 +309,7 @@ public partial class RetailerControllerTests
             .ReturnsAsync(OMSResponse.CustomObjectExistsResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.CreateTeller(createTellerRequest, companyId) as ObjectResult;
+        var result = await _retailerController.CreateTeller(createTellerRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -325,14 +330,15 @@ public partial class RetailerControllerTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
-            TemplateName = "Ind"
+            TemplateName = "Ind",
+            RetailerId = retailerId
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateTellerCommand>(), default))
             .ReturnsAsync(OMSResponse.CustomResponse(false));
 
         // Act
-        var result = await _retailerController.CreateTeller(createTellerRequest, retailerId) as ObjectResult;
+        var result = await _retailerController.CreateTeller(createTellerRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);

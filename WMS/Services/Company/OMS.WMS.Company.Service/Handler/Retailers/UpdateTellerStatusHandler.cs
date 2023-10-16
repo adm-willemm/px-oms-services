@@ -13,15 +13,16 @@ public class UpdateTellerStatusHandler : IRequestHandler<UpdateTellerStatusComma
 
     public async Task<OMSResponse> Handle(UpdateTellerStatusCommand request, CancellationToken cancellationToken)
     {
-        var tellerResponse = await _retailerService.GetTellerById(request.TellerId, request.RetailerId);
+        var tellerRequest = request.UpdateTellerStatusRequest;
+        var tellerResponse = await _retailerService.GetTellerById(tellerRequest.TellerId, tellerRequest.RetailerId);
         if (tellerResponse.IsNull())
             return OMSResponse.CustomExistsResponse(tellerResponse);
 
-        if (request.UpdateTellerStatusRequest.IsActive)
+        if (tellerRequest.IsActive)
         {
             tellerResponse.IsDeleted = true;
         }
-        tellerResponse.IsActive = request.UpdateTellerStatusRequest.IsActive;
+        tellerResponse.IsActive = tellerRequest.IsActive;
 
         if (!await _retailerService.UpdateTeller(tellerResponse))
             return OMSResponse.CustomResponse(false, message: RetailerServiceCustomMessages.TellerNotUpdated);

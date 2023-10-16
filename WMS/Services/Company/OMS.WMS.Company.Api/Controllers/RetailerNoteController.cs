@@ -18,23 +18,23 @@ public class RetailerNoteController : ControllerBase
     public async Task<IActionResult> GetRetailerNotes(Guid retailerId)
     {
         var response = await _mediator.Send(new GetRetailerNotesQuery(retailerId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
-    [HttpPost, Route("CreateRetailerNote/{retailerId}")]
-    public async Task<IActionResult> CreateRetailerNotes(CreateRetailerNoteRequest createRetailerNoteRequest, Guid retailerId)
+    [HttpPost, Route("CreateRetailerNote")]
+    public async Task<IActionResult> CreateRetailerNotes(CreateRetailerNoteRequest createRetailerNoteRequest)
     {
-        var response = await _mediator.Send(new CreateRetailerNoteCommand(createRetailerNoteRequest, retailerId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        var response = await _mediator.Send(new CreateRetailerNoteCommand(createRetailerNoteRequest));
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateRetailerNote/{retailerId}")]
-    public async Task<IActionResult> UpdateRetailerNotes(UpdateRetailerNoteRequest updateRetailerNoteRequest, Guid retailerId)
+    [HttpPatch, Route("UpdateRetailerNote")]
+    public async Task<IActionResult> UpdateRetailerNotes(UpdateRetailerNoteRequest updateRetailerNoteRequest)
     {
-        var response = await _mediator.Send(new UpdateRetailerNoteCommand(updateRetailerNoteRequest, retailerId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        var response = await _mediator.Send(new UpdateRetailerNoteCommand(updateRetailerNoteRequest));
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -42,6 +42,6 @@ public class RetailerNoteController : ControllerBase
     public async Task<IActionResult> DeleteRetailerNote(Guid retailerId, Guid retailerNoteId)
     {
         var response = await _mediator.Send(new DeleteRetailerNotesCommand(retailerNoteId, retailerId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 }

@@ -14,6 +14,6 @@ public class RouteController : ControllerBase
     public async Task<IActionResult> GetRoutes()
     {
         var response = await _mediator.Send(new GetRoutesQuery());
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 }

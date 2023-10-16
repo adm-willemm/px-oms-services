@@ -16,11 +16,11 @@ public class CreateCompanyAddressHandler : IRequestHandler<CreateCompanyAddressC
     public async Task<OMSResponse> Handle(CreateCompanyAddressCommand request, CancellationToken cancellationToken)
     {
         var newCompanyAddressRequest = request.CreateCompanyAddressRequest;
-        var result = await _companyService.GetCompanyAddress(request.CompanyId, newCompanyAddressRequest.AddressId, newCompanyAddressRequest.AddressTypeId);
+        var result = await _companyService.GetCompanyAddress(newCompanyAddressRequest.CompanyId, newCompanyAddressRequest.AddressId, newCompanyAddressRequest.AddressTypeId);
         if (result.IsNotNull())
             return OMSResponse.CustomObjectExistsResponse(result);
 
-        var response = await _companyService.CreateCompanyAddress(newCompanyAddressRequest, request.CompanyId);
+        var response = await _companyService.CreateCompanyAddress(newCompanyAddressRequest, newCompanyAddressRequest.CompanyId);
 
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);

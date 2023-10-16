@@ -9,4 +9,5 @@ public class UpdateTerminalRequest
     public string FinancialClass { get; set; }
     public string CommisionClass { get; set; }
     public DateTimeOffset? ActivationDate { get; set; }
+    public Guid RetailerId { get; set; }
 }

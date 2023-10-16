@@ -18,11 +18,11 @@ public class UpdateCompanyContactPersonHandler : IRequestHandler<UpdateCompanyCo
     public async Task<OMSResponse> Handle(UpdateCompanyContactPersonCommand request, CancellationToken cancellationToken)
     {
         var companyContactRequest = request.UpdateCompanyContactPersonRequest;
-        var result = await _companyService.GetCompanyById(request.CompanyId);
+        var result = await _companyService.GetCompanyById(companyContactRequest.CompanyId);
         if (result.IsNull())
             return OMSResponse.CustomExistsResponse(result);
 
-        var companyContactResult = await _companyService.GetCompanyContactPerson(request.CompanyId, companyContactRequest.PersonId, companyContactRequest.ContactTypeId);
+        var companyContactResult = await _companyService.GetCompanyContactPerson(companyContactRequest.CompanyId, companyContactRequest.PersonId, companyContactRequest.ContactTypeId);
         if (companyContactResult.IsNull())
             return OMSResponse.CustomExistsResponse(companyContactResult);
 

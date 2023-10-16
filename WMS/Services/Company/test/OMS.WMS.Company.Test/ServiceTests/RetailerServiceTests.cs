@@ -345,7 +345,6 @@ public class RetailerServiceTests
     {
         // Arrange
         var activationDate = DateTime.Now;
-        var inventoryId = Guid.NewGuid();
         var retailerId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
         var createTerminalRequest = new CreateTerminalRequest
@@ -356,7 +355,8 @@ public class RetailerServiceTests
             CommisionClass = "test",
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
-            TerminalTypeId = 3
+            TerminalTypeId = 3,
+             RetailerId = retailerId
         };
 
         var expectedResult = new RetailerTerminal
@@ -375,7 +375,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _retailerService.CreateTerminal(createTerminalRequest.ToRetailerTerminalDto(retailerId));
+        var result = await _retailerService.CreateTerminal(createTerminalRequest.ToRetailerTerminalDto());
 
         // Assert
         Assert.Equal(expectedResult, result);
@@ -386,7 +386,6 @@ public class RetailerServiceTests
     {
         // Arrange
         var activationDate = DateTime.Now;
-        var inventoryId = Guid.NewGuid();
         var retailerId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
 
@@ -398,14 +397,15 @@ public class RetailerServiceTests
             CommisionClass = "test",
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
-            TerminalTypeId = 3
+            TerminalTypeId = 3,
+             RetailerId = retailerId
         };
 
         _repositoryTerminalMock.Setup(repo => repo.InsertAsync(It.IsAny<RetailerTerminal>(), default))
           .ThrowsAsync(new Exception("Failed to insert retailer teller."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTerminal(createTerminalRequest.ToRetailerTerminalDto(retailerId)));
+        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTerminal(createTerminalRequest.ToRetailerTerminalDto()));
     }
 
     [Fact]

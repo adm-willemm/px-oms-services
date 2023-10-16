@@ -14,6 +14,6 @@ public class RegionController : ControllerBase
     public async Task<IActionResult> GetRegions()
     {
         var response = await _mediator.Send(new GetRegionsQuery());
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 }

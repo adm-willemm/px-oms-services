@@ -13,7 +13,8 @@ public class DisableCompanyHandler : IRequestHandler<DisableCompanyCommand, OMSR
 
     public async Task<OMSResponse> Handle(DisableCompanyCommand request, CancellationToken cancellationToken)
     {
-        var result = await _companyService.GetCompanyById(request.CompanyId);
+        var disableCompanyRequest = request.DisableCompanyRequest;
+        var result = await _companyService.GetCompanyById(disableCompanyRequest.CompanyId);
         if (result.IsNull())
             return OMSResponse.CustomExistsResponse(result);
 

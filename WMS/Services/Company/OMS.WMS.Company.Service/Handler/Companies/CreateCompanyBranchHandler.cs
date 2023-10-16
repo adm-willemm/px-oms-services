@@ -18,7 +18,7 @@ public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCom
         if (result.IsNotNull())
             return OMSResponse.CustomObjectExistsResponse(result.Adapt<CompanyDto>());
 
-        var response = await _companyService.CreateCompanyBranch(request.CreateCompanyBranchRequest, request.CompanyId);
+        var response = await _companyService.CreateCompanyBranch(request.CreateCompanyBranchRequest);
 
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);

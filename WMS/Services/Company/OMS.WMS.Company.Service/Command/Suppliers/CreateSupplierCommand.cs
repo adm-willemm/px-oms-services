@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Company.Service.Command.Suppliers;
 
-public record CreateSupplierCommand(CreateSupplierRequest CreateSupplierRequest, Guid CompanyId) : IRequest<OMSResponse>;
+public record CreateSupplierCommand(CreateSupplierRequest CreateSupplierRequest) : IRequest<OMSResponse>;

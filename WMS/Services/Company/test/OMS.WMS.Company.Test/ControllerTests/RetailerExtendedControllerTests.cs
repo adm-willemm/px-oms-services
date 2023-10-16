@@ -9,7 +9,6 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var activationDate = DateTime.Now;
-        var inventoryId = Guid.NewGuid();
         var companyId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
 
@@ -21,7 +20,8 @@ public partial class RetailerControllerTests
             CommisionClass = "test",
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
-            TerminalTypeId = 3
+            TerminalTypeId = 3,
+             RetailerId = companyId
         };
 
         var expectedResult = new RetailerTerminalDto
@@ -41,7 +41,7 @@ public partial class RetailerControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.CreateTerminal(createTerminalRequest, companyId) as ObjectResult;
+        var result = await _retailerController.CreateTerminal(createTerminalRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -56,7 +56,6 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var activationDate = DateTime.Now;
-        var inventoryId = Guid.NewGuid();
         var companyId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
 
@@ -68,7 +67,8 @@ public partial class RetailerControllerTests
             CommisionClass = "test",
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
-            TerminalTypeId = 3
+            TerminalTypeId = 3,
+             RetailerId = companyId
         };
 
         var expectedResult = new RetailerTerminalDto
@@ -88,7 +88,7 @@ public partial class RetailerControllerTests
             .ReturnsAsync(OMSResponse.CustomObjectExistsResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.CreateTerminal(createTerminalRequest, companyId) as ObjectResult;
+        var result = await _retailerController.CreateTerminal(createTerminalRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -102,7 +102,6 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var activationDate = DateTime.Now;
-        var inventoryId = Guid.NewGuid();
         var retailerId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
 
@@ -114,14 +113,15 @@ public partial class RetailerControllerTests
             CommisionClass = "test",
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
-            TerminalTypeId = 3
+            TerminalTypeId = 3,
+             RetailerId = retailerId
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateTerminalCommand>(), default))
             .ReturnsAsync(OMSResponse.CustomResponse(false));
 
         // Act
-        var result = await _retailerController.CreateTerminal(createTerminalRequest, retailerId) as ObjectResult;
+        var result = await _retailerController.CreateTerminal(createTerminalRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -137,14 +137,15 @@ public partial class RetailerControllerTests
         var retailerId = Guid.NewGuid();
         var updateRetailerStatusRequest = new UpdateRetailerStatusRequest
         {
-             RetailerStatusId = 2
+             RetailerStatusId = 2,
+              RetailerId = retailerId
         };
 
         var expectedResult = new RetailerProfileDto
         {
             RetailerStatusId = 2,
             A3Frame = 3,
-            CompanyId = Guid.NewGuid(),
+            CompanyId = retailerId,
             AgeComplianceSticker = 2,
             CommissionClass = "S234",
             RetailerId = "RET273828"
@@ -154,7 +155,7 @@ public partial class RetailerControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.UpdateRetailerStatus(updateRetailerStatusRequest, retailerId) as ObjectResult;
+        var result = await _retailerController.UpdateRetailerStatus(updateRetailerStatusRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -171,7 +172,8 @@ public partial class RetailerControllerTests
         var retailerId = Guid.NewGuid();
         var updateRetailerStatusRequest = new UpdateRetailerStatusRequest
         {
-            RetailerStatusId = 2
+            RetailerStatusId = 2,
+             RetailerId = retailerId
         };
 
         RetailerProfileDto expectedResult = null;
@@ -180,7 +182,7 @@ public partial class RetailerControllerTests
              .ReturnsAsync(OMSResponse.CustomExistsResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.UpdateRetailerStatus(updateRetailerStatusRequest, retailerId) as ObjectResult;
+        var result = await _retailerController.UpdateRetailerStatus(updateRetailerStatusRequest) as ObjectResult;
 
         // Assert
         Assert.Null(result.Value);
@@ -198,7 +200,8 @@ public partial class RetailerControllerTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClass = "S234",
+            RetailerId = retailerId
         };
 
         var expectedResult = new RetailerProfileDto
@@ -215,7 +218,7 @@ public partial class RetailerControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.UpdateRetailerProfile(updateRetailerProfileRequest, retailerId) as ObjectResult;
+        var result = await _retailerController.UpdateRetailerProfile(updateRetailerProfileRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -234,7 +237,8 @@ public partial class RetailerControllerTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClass = "S234",
+             RetailerId = retailerId
         };
 
         RetailerProfileDto expectedResult = null;
@@ -243,7 +247,7 @@ public partial class RetailerControllerTests
              .ReturnsAsync(OMSResponse.CustomExistsResponse(expectedResult));
 
         // Act
-        var result = await _retailerController.UpdateRetailerProfile(updateRetailerProfileRequest, retailerId) as ObjectResult;
+        var result = await _retailerController.UpdateRetailerProfile(updateRetailerProfileRequest) as ObjectResult;
 
         // Assert
         Assert.Null(result.Value);

@@ -3,6 +3,7 @@
 public class CreateCompanyContactPersonRequest
 {
     public Guid PersonId { get; set; }
-    public int ContactTypeId { get; set; } = 1;
+    public int ContactTypeId { get; set; }
     public bool IsPrimary { get; set; }
+    public Guid CompanyId { get; set; }
 }

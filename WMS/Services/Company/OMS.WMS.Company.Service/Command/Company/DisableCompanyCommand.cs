@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Company.Service.Command.Company;
 
-public record DisableCompanyCommand(DisableCompanyRequest DisableCompanyRequest, Guid CompanyId) : IRequest<OMSResponse>;
+public record DisableCompanyCommand(DisableCompanyRequest DisableCompanyRequest) : IRequest<OMSResponse>;

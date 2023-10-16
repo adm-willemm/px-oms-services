@@ -8,4 +8,6 @@ public class UpdateTellerRequest
     public string DefaultLangCode { get; set; } = null!;
     public string FinancialClass { get; set; } = null!;
     public bool IsSST { get; set; }
+    public Guid TellerId { get; set; }
+    public Guid RetailerId { get; set; }
 }

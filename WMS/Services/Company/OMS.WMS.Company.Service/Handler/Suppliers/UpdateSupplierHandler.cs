@@ -15,7 +15,7 @@ public class UpdateSupplierHandler : IRequestHandler<UpdateSupplierCommand, OMSR
     public async Task<OMSResponse> Handle(UpdateSupplierCommand request, CancellationToken cancellationToken)
     {
         var supplierRequest = request.UpdateSupplierRequest;
-        var supplier = await _supplierService.GetSupplierByCompanyId(request.CompanyId);
+        var supplier = await _supplierService.GetSupplierByCompanyId(supplierRequest.CompanyId);
         if (supplier.IsNull())
             return OMSResponse.CustomExistsResponse(data: "Supplier Does not Exist");  
         
