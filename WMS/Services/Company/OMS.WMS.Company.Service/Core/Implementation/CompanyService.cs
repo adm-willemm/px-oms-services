@@ -58,9 +58,9 @@ public class CompanyService : ICompanyService
             response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
 
         if (filter.CompanyContext == CompanyTypeEnum.Supplier)
-            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);       
-        
-        if(filter.Status != null)
+            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
+
+        if (filter.Status.HasValue)
             response = response.Where(e => e.IsActive == filter.Status);
 
         var itemCount = await response.CountAsync();
@@ -79,8 +79,19 @@ public class CompanyService : ICompanyService
     => await _companyAddressRepository.GetAllAsync(x => x.CompanyId == companyId);
 
     public async Task<Company> GetCompanyById(Guid id)
-    => await _repository.GetAsync(x => x.Id == id);
+    {
+        var query = _context.Set<Company>().AsQueryable();
 
+        query = query
+            .Where(x => x.Id == id)
+            .Include(c => c.Courier)
+            .Include(r => r.RetailerProfile)
+            .Include(s => s.Supplier);
+           
+        var model = await query.FirstOrDefaultAsync();
+        return model;
+    }
+    
     public async Task<Company> GetCompanyByRegistrationId(string regId)
     => await _repository.GetAsync(x => x.CKRegNo == regId);
 
