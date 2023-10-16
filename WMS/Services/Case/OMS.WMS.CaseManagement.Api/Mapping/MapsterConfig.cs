@@ -1,4 +1,5 @@
-﻿using OMS.WMS.CaseManagement.Service.Models.Input;
+﻿using BuildingBlocks.Domain.Enums;
+using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
 using System.Reflection;
 
@@ -64,6 +65,28 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                  .Map(dest => dest.Id, src => src.Id)
                  .Map(dest => dest.CRMCasePriority, src => src.CRMCasePriority)
                  .Map(dest => dest.CRMCaseProblemType, src => src.CRMCaseProblemType);
+
+            TypeAdapterConfig<CrmCaseOutputModel, CreateJobCardInputModel>
+                 .NewConfig()
+                 .Map(dest => dest.CRMCaseId, src => src.Id)
+                 .Map(dest => dest.JobCardTypeId, src => JobCardTypeEnum.ServiceCall)
+                 .Map(dest => dest.CurrentStatusId, src => JobCardStatusEnum.Assigned)
+                 .Map(dest => dest.AssignedToId, src => src.CRMCaseAssignedToUser!.PersonId);
+
+            TypeAdapterConfig<CrmCaseOutputModel, CrmJobCardCaseDetail>
+                 .NewConfig()
+                 .Map(dest => dest.RetailerId, src => src.CompanyId)
+                 .Map(dest => dest.ProblemDetail, src => src.ProblemDetail)
+                 .Map(dest => dest.CompanyName, src => src.Company.CompanyName)
+                 .Map(dest => dest.ProblemDescription, src => src.Description)
+                 .Map(dest => dest.AddressRegionId, src => src.CompanyAddress.RegionId)
+                 .Map(dest => dest.AddressLine1, src => src.CompanyAddress.Line1)
+                 .Map(dest => dest.AddressLine2, src => src.CompanyAddress.Line2)
+                 .Map(dest => dest.AddressLine3, src => src.CompanyAddress.Line3)
+                 .Map(dest => dest.AddressLine4, src => src.CompanyAddress.Line4)
+                 .Map(dest => dest.AddressRegionId, src => src.CompanyAddress.PostalCode)
+                 .Map(dest => dest.AddressCity, src => src.CompanyAddress.City)
+                 .Map(dest => dest.GPSCoOrdinates, src => src.CompanyAddress.GPSCoOrdinates);
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
