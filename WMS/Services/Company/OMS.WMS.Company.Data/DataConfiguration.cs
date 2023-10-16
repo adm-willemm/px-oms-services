@@ -251,7 +251,12 @@ public static class DataConfiguration
         VatRegNumber = request.VatRegNumber,
         RouteId = request.RouteId,
         IsActive = true,
-        IsDeleted = false
+        IsDeleted = false,
+        BBBEECertificateDate = request.BBBEECertificateDate,
+        BBBEECertificateExpiryDate = request.BBBEECertificateExpiryDate,
+        BBBEEAffidavitDate = request.BBBEEAffidavitDate,
+        BBBEEAffidavitExpiryDate = request.BBBEEAffidavitExpiryDate
+
     };
 
     public static Company ToCompanyDto(this CreateCompanyBranchRequest request)
@@ -281,7 +286,11 @@ public static class DataConfiguration
         HeadOfficeCompId = request.HeadOfficeCompId,
         RouteId = request.RouteId,
         IsActive = true,
-        IsDeleted = false
+        IsDeleted = false,
+        BBBEECertificateDate = request.BBBEECertificateDate,
+        BBBEECertificateExpiryDate = request.BBBEECertificateExpiryDate,
+        BBBEEAffidavitDate = request.BBBEEAffidavitDate,
+        BBBEEAffidavitExpiryDate = request.BBBEEAffidavitExpiryDate
     };
 
     public static List<CompanyProfileResponse> ToCompanyListResponse(this List<Company> companies)   
