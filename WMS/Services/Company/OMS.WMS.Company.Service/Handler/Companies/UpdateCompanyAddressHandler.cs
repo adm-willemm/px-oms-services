@@ -17,11 +17,11 @@ public class UpdateCompanyAddressHandler : IRequestHandler<UpdateCompanyAddressC
     public async Task<OMSResponse> Handle(UpdateCompanyAddressCommand request, CancellationToken cancellationToken)
     {
         var companyAddressRequest = request.UpdateCompanyAddressRequest;
-        var result = await _companyService.GetCompanyById(request.CompanyId);
+        var result = await _companyService.GetCompanyById(companyAddressRequest.CompanyId);
         if (result.IsNull())
             return OMSResponse.CustomExistsResponse(result);
 
-        var companyAddressResult = await _companyService.GetCompanyAddress(request.CompanyId, companyAddressRequest.AddressId, companyAddressRequest.AddressTypeId);
+        var companyAddressResult = await _companyService.GetCompanyAddress(companyAddressRequest.CompanyId, companyAddressRequest.AddressId, companyAddressRequest.AddressTypeId);
         if (companyAddressResult.IsNull())
             return OMSResponse.CustomExistsResponse(companyAddressResult);
 

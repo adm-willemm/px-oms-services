@@ -13,18 +13,18 @@ public class CompanyContactController : ControllerBase
     public CompanyContactController(IMediator mediator) => _mediator = mediator;
 
     [Produces("application/json")]
-    [HttpPost, Route("CreateCompanyContactPerson/{companyId}")]
-    public async Task<IActionResult> CreateCompanyContactPerson(CreateCompanyContactPersonRequest createCompanyContactPersonRequest, Guid companyId)
+    [HttpPost, Route("CreateCompanyContactPerson")]
+    public async Task<IActionResult> CreateCompanyContactPerson(CreateCompanyContactPersonRequest createCompanyContactPersonRequest)
     {
-        var response = await _mediator.Send(new CreateCompanyContactPersonCommand(createCompanyContactPersonRequest, companyId));
+        var response = await _mediator.Send(new CreateCompanyContactPersonCommand(createCompanyContactPersonRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateCompanyContactPerson/{companyId}")]
-    public async Task<IActionResult> UpdateCompanyContactPerson(UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest, Guid companyId)
+    [HttpPatch, Route("UpdateCompanyContactPerson")]
+    public async Task<IActionResult> UpdateCompanyContactPerson(UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest)
     {
-        var response = await _mediator.Send(new UpdateCompanyContactPersonCommand(updateCompanyContactPersonRequest, companyId));
+        var response = await _mediator.Send(new UpdateCompanyContactPersonCommand(updateCompanyContactPersonRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 

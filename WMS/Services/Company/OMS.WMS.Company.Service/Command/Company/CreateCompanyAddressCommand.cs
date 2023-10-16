@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Company.Service.Command.Company;
 
-public record CreateCompanyAddressCommand(CreateCompanyAddressRequest CreateCompanyAddressRequest, Guid CompanyId) : IRequest<OMSResponse>;
+public record CreateCompanyAddressCommand(CreateCompanyAddressRequest CreateCompanyAddressRequest) : IRequest<OMSResponse>;

@@ -15,11 +15,12 @@ public class UpdateCompanyHandler : IRequestHandler<UpdateCompanyCommand, OMSRes
 
     public async Task<OMSResponse> Handle(UpdateCompanyCommand request, CancellationToken cancellationToken)
     {
-        var result = await _companyService.GetCompanyById(request.CompanyId);
+        var updateCompanyRequest = request.UpdateCompanyRequest;
+        var result = await _companyService.GetCompanyById(updateCompanyRequest.CompanyId);
         if (result.IsNull())
             return OMSResponse.CustomExistsResponse(result);
 
-        result = UpdateCompany(result, request.UpdateCompanyRequest);
+        result = UpdateCompany(result, updateCompanyRequest);
 
         if (!await _companyService.UpdateCompany(result))
             return OMSResponse.CustomResponse(false);

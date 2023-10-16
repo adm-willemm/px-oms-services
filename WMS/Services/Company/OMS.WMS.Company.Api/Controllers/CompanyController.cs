@@ -54,59 +54,59 @@ public class CompanyController : ControllerBase
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateCompanyStatus/{companyId}")]
-    public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest, Guid companyId)
+    [HttpPatch, Route("UpdateCompanyStatus")]
+    public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest)
     {
-        var response = await _mediator.Send(new DisableCompanyCommand(disableCompanyRequest, companyId));
+        var response = await _mediator.Send(new DisableCompanyCommand(disableCompanyRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [HttpPost, Route("CreateCompanyAddress/{companyId}")]
-    public async Task<IActionResult> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
+    [HttpPost, Route("CreateCompanyAddress")]
+    public async Task<IActionResult> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest)
     {
-        var response = await _mediator.Send(new CreateCompanyAddressCommand(createCompanyAddressRequest, companyId));
+        var response = await _mediator.Send(new CreateCompanyAddressCommand(createCompanyAddressRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateCompanyAddress/{companyId}")]
-    public async Task<IActionResult> UpdateCompanyAddress(UpdateCompanyAddressRequest updateCompanyAddressRequest, Guid companyId)
+    [HttpPatch, Route("UpdateCompanyAddress")]
+    public async Task<IActionResult> UpdateCompanyAddress(UpdateCompanyAddressRequest updateCompanyAddressRequest)
     {
-        var response = await _mediator.Send(new UpdateCompanyAddressCommand(updateCompanyAddressRequest, companyId));
+        var response = await _mediator.Send(new UpdateCompanyAddressCommand(updateCompanyAddressRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
 
     [Produces("application/json")]
-    [HttpPost, Route("CreateCompanyContactPerson/{companyId}")]
-    public async Task<IActionResult> CreateCompanyContactPerson(CreateCompanyContactPersonRequest createCompanyContactPersonRequest, Guid companyId)
+    [HttpPost, Route("CreateCompanyContactPerson")]
+    public async Task<IActionResult> CreateCompanyContactPerson(CreateCompanyContactPersonRequest createCompanyContactPersonRequest)
     {
-        var response = await _mediator.Send(new CreateCompanyContactPersonCommand(createCompanyContactPersonRequest, companyId));
+        var response = await _mediator.Send(new CreateCompanyContactPersonCommand(createCompanyContactPersonRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateCompanyContactPerson/{companyId}")]
-    public async Task<IActionResult> UpdateCompanyContactPerson(UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest, Guid companyId)
+    [HttpPatch, Route("UpdateCompanyContactPerson")]
+    public async Task<IActionResult> UpdateCompanyContactPerson(UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest)
     {
-        var response = await _mediator.Send(new UpdateCompanyContactPersonCommand(updateCompanyContactPersonRequest, companyId));
+        var response = await _mediator.Send(new UpdateCompanyContactPersonCommand(updateCompanyContactPersonRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateCompany/{companyId}")]
-    public async Task<IActionResult> UpdateCompany(UpdateCompanyRequest updateCompanyRequest, Guid companyId)
+    [HttpPatch, Route("UpdateCompany")]
+    public async Task<IActionResult> UpdateCompany(UpdateCompanyRequest updateCompanyRequest)
     {
-        var response = await _mediator.Send(new UpdateCompanyCommand(updateCompanyRequest, companyId));
+        var response = await _mediator.Send(new UpdateCompanyCommand(updateCompanyRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateCompanyBranch/{companyId}")]
-    public async Task<IActionResult> UpdateCompanyBranch(UpdateCompanyBranchRequest updateCompanyBranchRequest, Guid companyId)
+    [HttpPatch, Route("UpdateCompanyBranch")]
+    public async Task<IActionResult> UpdateCompanyBranch(UpdateCompanyBranchRequest updateCompanyBranchRequest)
     {
-        var response = await _mediator.Send(new UpdateCompanyBranchCommand(updateCompanyBranchRequest, companyId));
+        var response = await _mediator.Send(new UpdateCompanyBranchCommand(updateCompanyBranchRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 

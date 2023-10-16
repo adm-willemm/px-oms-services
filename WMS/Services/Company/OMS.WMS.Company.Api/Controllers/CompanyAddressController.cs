@@ -13,18 +13,18 @@ public class CompanyAddressController : ControllerBase
     public CompanyAddressController(IMediator mediator) => _mediator = mediator;
 
     [Produces("application/json")]
-    [HttpPost, Route("CreateCompanyAddress/{companyId}")]
-    public async Task<IActionResult> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
+    [HttpPost, Route("CreateCompanyAddress")]
+    public async Task<IActionResult> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest)
     {
-        var response = await _mediator.Send(new CreateCompanyAddressCommand(createCompanyAddressRequest, companyId));
+        var response = await _mediator.Send(new CreateCompanyAddressCommand(createCompanyAddressRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateCompanyAddress/{companyId}")]
-    public async Task<IActionResult> UpdateCompanyAddress(UpdateCompanyAddressRequest updateCompanyAddressRequest, Guid companyId)
+    [HttpPatch, Route("UpdateCompanyAddress")]
+    public async Task<IActionResult> UpdateCompanyAddress(UpdateCompanyAddressRequest updateCompanyAddressRequest)
     {
-        var response = await _mediator.Send(new UpdateCompanyAddressCommand(updateCompanyAddressRequest, companyId));
+        var response = await _mediator.Send(new UpdateCompanyAddressCommand(updateCompanyAddressRequest));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
