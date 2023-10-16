@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Company.Service.Command.Retailer;
 
-public record UpdateTerminalCommand(UpdateTerminalRequest UpdateTerminalRequest, Guid RetailerId) : IRequest<OMSResponse>;
+public record UpdateTerminalCommand(UpdateTerminalRequest UpdateTerminalRequest) : IRequest<OMSResponse>;

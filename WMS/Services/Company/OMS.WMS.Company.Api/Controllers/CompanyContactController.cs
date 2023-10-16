@@ -17,7 +17,7 @@ public class CompanyContactController : ControllerBase
     public async Task<IActionResult> CreateCompanyContactPerson(CreateCompanyContactPersonRequest createCompanyContactPersonRequest)
     {
         var response = await _mediator.Send(new CreateCompanyContactPersonCommand(createCompanyContactPersonRequest));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -25,13 +25,13 @@ public class CompanyContactController : ControllerBase
     public async Task<IActionResult> UpdateCompanyContactPerson(UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest)
     {
         var response = await _mediator.Send(new UpdateCompanyContactPersonCommand(updateCompanyContactPersonRequest));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [HttpGet, Route("GetAllCompanyContacts/{companyId}")]
     public async Task<IActionResult> GetAllCompanyContacts(Guid companyId)
     {
         var response = await _mediator.Send(new GetAllCompanyContactsQuery(companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 }

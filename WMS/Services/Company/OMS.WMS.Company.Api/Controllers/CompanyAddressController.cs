@@ -17,7 +17,7 @@ public class CompanyAddressController : ControllerBase
     public async Task<IActionResult> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest)
     {
         var response = await _mediator.Send(new CreateCompanyAddressCommand(createCompanyAddressRequest));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -25,13 +25,13 @@ public class CompanyAddressController : ControllerBase
     public async Task<IActionResult> UpdateCompanyAddress(UpdateCompanyAddressRequest updateCompanyAddressRequest)
     {
         var response = await _mediator.Send(new UpdateCompanyAddressCommand(updateCompanyAddressRequest));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [HttpGet, Route("GetAllCompanyAddressesByCompanyId/{companyId}")]
     public async Task<IActionResult> GetAllCompanyAddressesByCompanyId(Guid companyId)
     {
         var response = await _mediator.Send(new GetAllCompanyAddressesByCompanyIdQuery(companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 }

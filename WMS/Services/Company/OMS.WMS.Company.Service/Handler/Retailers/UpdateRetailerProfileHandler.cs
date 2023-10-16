@@ -15,7 +15,8 @@ public class UpdateRetailerProfileHandler : IRequestHandler<UpdateRetailerProfil
 
     public async Task<OMSResponse> Handle(UpdateRetailerProfileCommand request, CancellationToken cancellationToken)
     {
-        var response = await _retailerService.GetRetailerById(request.CompanyId);
+        var updateRetailerProfileRequest = request.UpdateRetailerProfileRequest;
+        var response = await _retailerService.GetRetailerById(updateRetailerProfileRequest.RetailerId);
         if (response.IsNull())
             return OMSResponse.CustomExistsResponse(response);
 

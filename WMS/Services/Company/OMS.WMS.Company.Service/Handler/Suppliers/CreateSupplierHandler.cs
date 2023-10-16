@@ -18,21 +18,21 @@ public class CreateSupplierHandler : IRequestHandler<CreateSupplierCommand, OMSR
     public async Task<OMSResponse> Handle(CreateSupplierCommand request, CancellationToken cancellationToken)
     {
         var supplierRequest = request.CreateSupplierRequest;
-        var supplier = await _supplierService.GetSupplierByCompanyId(request.CompanyId);
+        var supplier = await _supplierService.GetSupplierByCompanyId(supplierRequest.CompanyId);
         if (supplier.IsNotNull())
             return OMSResponse.CustomExistsResponse(supplier.Adapt<SupplierDto>());     
 
-        supplier = await _supplierService.CreateSupplier(ToSupplierDb(supplierRequest, request.CompanyId));
+        supplier = await _supplierService.CreateSupplier(ToSupplierDb(supplierRequest));
         if (supplier.IsNull())
             return OMSResponse.CustomResponse(false);
         return OMSResponse.CustomExistsResponse(supplier.ToSupplierResponse());
     }
 
-    private static Supplier ToSupplierDb(CreateSupplierRequest supplierRequest, Guid companyId)
+    private static Supplier ToSupplierDb(CreateSupplierRequest supplierRequest)
         => new()
         {
             Code = supplierRequest.Code,
-            CompanyId = companyId,
+            CompanyId = supplierRequest.CompanyId,
             Description = supplierRequest.Description
         };
 }

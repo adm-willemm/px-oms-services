@@ -3,4 +3,5 @@
 public class UpdateRetailerStatusRequest
 {
     public int RetailerStatusId { get; set; }
+    public Guid RetailerId { get; set; }
 }

@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Company.Service.Command.Retailer;
 
-public record UpdateTellerCommand(UpdateTellerRequest UpdateTellerRequest, Guid TellerId, Guid RetailerId) : IRequest<OMSResponse>;
+public record UpdateTellerCommand(UpdateTellerRequest UpdateTellerRequest) : IRequest<OMSResponse>;

@@ -2,6 +2,7 @@
 
 public class CreateTellerRequest
 {
+    public Guid RetailerId { get; set; }
     public string TellerNumber { get; set; } = null!;
     public string TellerType { get; set; } = null!;
     public string TemplateName { get; set; } = null!;

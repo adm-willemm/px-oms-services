@@ -19,17 +19,18 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
 
     public async Task<OMSResponse> Handle(CreateTerminalCommand request, CancellationToken cancellationToken)
     {
+        var createTerminal = request.CreateTerminalRequest;
         var validationResult = ValidateRequest(request.CreateTerminalRequest);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var result = await _retailerService.GetTerminalByTerminalNumber(request.CreateTerminalRequest.TerminalNumber);
+        var result = await _retailerService.GetTerminalByTerminalNumber(createTerminal.TerminalNumber);
 
         if (result.IsNotNull())
             return OMSResponse.CustomObjectExistsResponse(result.Adapt<RetailerTerminalDto>());
 
      
-        var response = await _retailerService.CreateTerminal(request.CreateTerminalRequest.ToRetailerTerminalDto(request.RetailerId));
+        var response = await _retailerService.CreateTerminal(createTerminal.ToRetailerTerminalDto());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
 

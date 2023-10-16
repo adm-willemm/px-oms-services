@@ -2,6 +2,7 @@
 
 public class UpdateRetailerProfileRequest
 {
+    public Guid RetailerId { get; set; }
     public int RetailerTypeId { get; set; }
     public string OnlineType { get; set; } = null!;
     public string OnlinePriv { get; set; } = null!;

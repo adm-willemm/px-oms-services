@@ -19,15 +19,15 @@ public class AddressController : ControllerBase
     public async Task<IActionResult> CreateAddress(CreateAddressRequest createAddressRequest)
     {
         var response = await _mediator.Send(new CreateAddressCommand(createAddressRequest));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateAddress/{addressId}")]
-    public async Task<IActionResult> UpdateAddress(UpdateAddressRequest updateAddressRequest, Guid addressId)
+    [HttpPatch, Route("UpdateAddress")]
+    public async Task<IActionResult> UpdateAddress(UpdateAddressRequest updateAddressRequest)
     {
-        var response = await _mediator.Send(new UpdateAddressCommand(updateAddressRequest, addressId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        var response = await _mediator.Send(new UpdateAddressCommand(updateAddressRequest));
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -35,27 +35,27 @@ public class AddressController : ControllerBase
     public async Task<IActionResult> DeleteAddress(Guid addressId)
     {
         var response = await _mediator.Send(new DeleteAddressCommand(addressId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [HttpGet, Route("GetAddressById/{addressId}")]
     public async Task<IActionResult> GetAddressById(Guid addressId)
     {
         var response = await _mediator.Send(new GetAddressByIdQuery(addressId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [HttpGet, Route("GetAllAddresses")]
     public async Task<IActionResult> GetAllAddresses(int page = 1, int pageSize = 20)
     {
         var response = await _mediator.Send(new GetAllAddressesQuery(page, pageSize));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [HttpGet, Route("GetAddressTypes")]
     public async Task<IActionResult> GetAddressTypes()
     {
         var response = await _mediator.Send(new GetAddressTypesQuery());
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 }

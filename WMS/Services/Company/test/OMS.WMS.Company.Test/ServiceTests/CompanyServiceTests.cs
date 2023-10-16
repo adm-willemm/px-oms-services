@@ -144,7 +144,8 @@ public class CompanyServiceTests
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",
             IsVatRegistered = true,
-            VatRegNumber = "TINSED12342"
+            VatRegNumber = "TINSED12342",
+             ParentCompanyId = companyId,
         };
 
         var expectedCompanyProfile = new Company
@@ -161,7 +162,7 @@ public class CompanyServiceTests
             .ReturnsAsync(expectedCompanyProfile);
 
         // Act
-        var result = await _companyService.CreateCompanyBranch(request, companyId);
+        var result = await _companyService.CreateCompanyBranch(request);
 
         // Assert
         Assert.NotNull(result);

@@ -14,7 +14,7 @@ public class UpdateTellerHandler : IRequestHandler<UpdateTellerCommand, OMSRespo
     public async Task<OMSResponse> Handle(UpdateTellerCommand request, CancellationToken cancellationToken)
     {
         var tellerRequest = request.UpdateTellerRequest;
-        var tellerResponse = await _retailerService.GetTellerById(request.TellerId, request.RetailerId);
+        var tellerResponse = await _retailerService.GetTellerById(tellerRequest.TellerId, tellerRequest.RetailerId);
         if (tellerResponse.IsNull())
             return OMSResponse.CustomExistsResponse(tellerResponse);
 

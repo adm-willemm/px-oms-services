@@ -2,6 +2,7 @@
 
 public class CreateRetailerProfileRequest
 {
+    public Guid CompanyId { get; set; }
     public int RetailerTypeId { get; set; }
     public string RetailerId { get; set; } = null!;
     public string OnlineType { get; set; } = null!;

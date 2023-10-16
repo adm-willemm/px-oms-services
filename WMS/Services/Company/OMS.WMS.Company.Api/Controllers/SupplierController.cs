@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Data.Requests.Suppliers;
 using OMS.WMS.Company.Data.Responses.Supplier;
 using OMS.WMS.Company.Service.Command.Suppliers;
@@ -16,18 +15,18 @@ public class SupplierController : ControllerBase
 
     [Produces("application/json")]
     [HttpPost, Route("CreateSupplier")]
-    public async Task<IActionResult> CreateSupplier(CreateSupplierRequest createSupplierRequest, Guid companyId)
+    public async Task<IActionResult> CreateSupplier(CreateSupplierRequest createSupplierRequest)
     {
-        var response = await _mediator.Send(new CreateSupplierCommand(createSupplierRequest, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        var response = await _mediator.Send(new CreateSupplierCommand(createSupplierRequest));
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateSupplier")]
-    public async Task<IActionResult> UpdateSupplier(UpdateSupplierRequest updateSupplierRequest, Guid companyId)
+    public async Task<IActionResult> UpdateSupplier(UpdateSupplierRequest updateSupplierRequest)
     {
-        var response = await _mediator.Send(new UpdateSupplierCommand(updateSupplierRequest, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        var response = await _mediator.Send(new UpdateSupplierCommand(updateSupplierRequest));
+        return StatusCode(response.ResponseCode, response);
     }
 
     [HttpGet, Route("GetSupplierById/{id}")]
@@ -35,7 +34,7 @@ public class SupplierController : ControllerBase
     public async Task<IActionResult> GetSupplierById(Guid id)
     {
         var response = await _mediator.Send(new GetSupplierByCompanyIdQuery(id));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [HttpGet, Route("GetAllSuppliers")]
@@ -43,6 +42,6 @@ public class SupplierController : ControllerBase
     public async Task<IActionResult> GetAllSuppliers(int page = 1, int pageSize = 20)
     {
         var response = await _mediator.Send(new GetAllSuppliersQuery(page, pageSize));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 }
