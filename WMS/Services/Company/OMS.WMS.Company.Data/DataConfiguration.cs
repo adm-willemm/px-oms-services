@@ -1,19 +1,14 @@
-﻿using BuildingBlocks.Domain.Enums;
-using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.Company.Data.Requests.Address;
 using OMS.WMS.Company.Data.Requests.Companies;
 using OMS.WMS.Company.Data.Requests.Contact;
 using OMS.WMS.Company.Data.Requests.Retailer;
 using OMS.WMS.Company.Data.Requests.RetailerNotes;
-using OMS.WMS.Company.Data.Responses.Companies;
-using OMS.WMS.Company.Data.Responses.Courier;
 using OMS.WMS.Company.Data.Responses.Retailers;
-using OMS.WMS.Company.Data.Responses.Supplier;
 
 namespace OMS.WMS.Company.Data;
 using BuildingBlocks.Domain.Entities;
-using OMS.WMS.Company.Data.Responses.CompanyAddresses;
 
 public static class DataConfiguration
 {
@@ -293,98 +288,6 @@ public static class DataConfiguration
         BBBEEAffidavitExpiryDate = request.BBBEEAffidavitExpiryDate
     };
 
-    public static List<CompanyProfileResponse> ToCompanyListResponse(this List<Company> companies)   
-    {
-        var result = new List<CompanyProfileResponse>();
-        if (companies?.Count < 1)
-            return result;
-        
-        result.AddRange(companies.Select(companyResponse => new CompanyProfileResponse()
-        {
-            BBBEEAffidavit = companyResponse.BBBEEAffidavit,
-            BBBEECertificate = companyResponse.BBBEECertificate,
-            BillToParentCompanyId = companyResponse.BillToParentCompanyId,
-            BusinessCategory = companyResponse.BusinessCategory,
-            CKRegNo = companyResponse.CKRegNo,
-            Code = companyResponse.Code,
-            CompanyTypeId = companyResponse.CompanyTypeId,
-            EvoClientId = companyResponse.EvoClientId,
-            EvoIntegrated = companyResponse.EvoIntegrated,
-            HeadOfficeCompId = companyResponse.HeadOfficeCompId,
-            IsExported = companyResponse.IsExported,
-            IsVatRegistered = companyResponse.IsVatRegistered,
-            LibraryDir = companyResponse.LibraryDir,
-            MerchantId = companyResponse.MerchantId,
-            ParentCompanyId = companyResponse.ParentCompanyId,
-            RefCompanyId = companyResponse.RefCompanyId,
-            RegionId = companyResponse.RegionId,
-            SequenceNumber = companyResponse.SequenceNumber,
-            TaxName = companyResponse.TaxName,
-            TradingAs = companyResponse.TradingAs,
-            VatRegNumber = companyResponse.VatRegNumber,
-            CompanyContext = companyResponse.DetermineCompanyContext(),
-            RetailerProfile = companyResponse?.RetailerProfile.ToRetailerResponse(),
-            Supplier = companyResponse?.Supplier.ToSupplierResponse(),
-            Courier = companyResponse?.Courier.ToCourierResponse(),
-            CompanyId = companyResponse.Id,
-            IsActive = companyResponse.IsActive
-        }));
-        return result;
-    }
-
-    public static CompanyTypeEnum DetermineCompanyContext(this Company company)
-    {
-        if (company.RetailerProfile.IsNotNull())
-            return CompanyTypeEnum.Retailer;
-
-        if (company.Supplier.IsNotNull())
-            return CompanyTypeEnum.Supplier;
-
-        if (company.Courier.IsNotNull())
-            return CompanyTypeEnum.Courier;
-
-        return CompanyTypeEnum.None;
-    }
-
-    public static CompanyProfileResponse ToCompanyResponse(this Company company)    
-    {
-        CompanyProfileResponse response = null;
-        if (company.IsNull())
-            return response;
-
-        response = new CompanyProfileResponse
-        {
-            BBBEEAffidavit = company.BBBEEAffidavit,
-            BBBEECertificate = company.BBBEECertificate,
-            BillToParentCompanyId = company.BillToParentCompanyId,
-            BusinessCategory = company.BusinessCategory,
-            CKRegNo = company.CKRegNo,
-            Code = company.Code,
-            CompanyTypeId = company.CompanyTypeId,
-            EvoClientId = company.EvoClientId,
-            EvoIntegrated = company.EvoIntegrated,
-            HeadOfficeCompId = company.HeadOfficeCompId,
-            IsExported = company.IsExported,
-            IsVatRegistered = company.IsVatRegistered,
-            LibraryDir = company.LibraryDir,
-            MerchantId = company.MerchantId,
-            ParentCompanyId = company.ParentCompanyId,
-            RefCompanyId = company.RefCompanyId,
-            RegionId = company.RegionId,
-            SequenceNumber = company.SequenceNumber,
-            TaxName = company.TaxName,
-            TradingAs = company.TradingAs,
-            VatRegNumber = company.VatRegNumber,
-            CompanyContext = company.DetermineCompanyContext(),
-            RetailerProfile = company?.RetailerProfile.ToRetailerResponse(),
-            Supplier = company?.Supplier.ToSupplierResponse(),
-            Courier = company?.Courier.ToCourierResponse(),
-            CompanyId = company.Id,
-            IsActive = company.IsActive
-        };
-        return response;
-    }
-
     #endregion
 
     #region Address
@@ -450,51 +353,5 @@ public static class DataConfiguration
         Description = request.Description,
     };
 
-    #endregion
-
-    #region Supplier
-    public static SupplierResponse ToSupplierResponse(this Supplier supplier)
-    {
-        var response = new SupplierResponse();
-        if (supplier.IsNull())
-            return null;
-        
-        response.Code = supplier.Code;
-        response.Description = supplier.Description;
-        response.CompanyId = supplier.CompanyId;
-        return response;
-    }
-
-    public static IEnumerable<SupplierResponse> ToSupplierListResponse(this IEnumerable<Supplier> suppliers)
-    {
-        var result = new List<SupplierResponse>();
-        if (suppliers?.Count() < 1)
-            return result;
-
-        result.AddRange(suppliers.Select(supplier => new SupplierResponse()
-        {
-            Code = supplier.Code,
-            Description = supplier.Description,
-            CompanyId = supplier.CompanyId,
-            
-        }));
-        return result;
-    }
-
-    #endregion
-
-
-            #region Courier
-    public static CourierResponse ToCourierResponse(this Courier courier)    
-    {
-        var response = new CourierResponse();
-        if (courier.IsNull())
-            return null;
-
-        response.HasSLA = courier.HasSLA;
-        response.CompanyId = courier.CompanyId;
-        return response;
-    }
-
-    #endregion
+    #endregion    
 }

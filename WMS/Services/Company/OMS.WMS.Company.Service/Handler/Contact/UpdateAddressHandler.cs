@@ -1,5 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using Azure;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using FluentValidation.Results;
 using Mapster;
 using OMS.WMS.Company.Data.Requests.Contact;
@@ -32,7 +34,7 @@ public class UpdateAddressHandler : IRequestHandler<UpdateAddressCommand, OMSRes
         if (!await _contactService.UpdateAddress(address))
             return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.SuccessResponse(address.Adapt<AddressDto>());
+        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(address).Adapt<AddressDto>());
     }
 
     private static ValidationResult ValidateRequest(UpdateAddressRequest updateAddressRequest)

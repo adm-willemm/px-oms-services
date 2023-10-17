@@ -18,14 +18,11 @@ public class UpdateTellerStatusHandler : IRequestHandler<UpdateTellerStatusComma
         if (tellerResponse.IsNull())
             return OMSResponse.CustomExistsResponse(tellerResponse);
 
-        if (tellerRequest.IsActive)
-        {
+        if (!tellerRequest.IsActive)
             tellerResponse.IsDeleted = true;
-        }
         tellerResponse.IsActive = tellerRequest.IsActive;
 
-        if (!await _retailerService.UpdateTeller(tellerResponse))
-            return OMSResponse.CustomResponse(false, message: RetailerServiceCustomMessages.TellerNotUpdated);
-        return OMSResponse.SuccessResponse(tellerResponse);
+        var result = await _retailerService.UpdateTeller(tellerResponse);
+        return OMSResponse.CustomResponse(result);
     }
 }

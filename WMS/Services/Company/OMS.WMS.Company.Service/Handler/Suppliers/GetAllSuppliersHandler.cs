@@ -1,4 +1,6 @@
-﻿using OMS.WMS.Company.Data;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Helpers;
+using Mapster;
 using OMS.WMS.Company.Service.Query.Suppliers;
 
 namespace OMS.WMS.Company.Service.Handler.Suppliers;
@@ -13,10 +15,7 @@ public class GetAllSuppliersHandler : IRequestHandler<GetAllSuppliersQuery, OMSR
 
     public async Task<OMSResponse> Handle(GetAllSuppliersQuery request, CancellationToken cancellationToken)
     {
-        var suppliers = await _supplierService.GetAllSuppliers(request.Page, request.PageSize);
-        if (suppliers?.Count() < 1)
-            return OMSResponse.CustomExistsResponse(suppliers);
-
-        return OMSResponse.SuccessResponse(suppliers.ToSupplierListResponse());
+        var suppliers = await _supplierService.GetAllSuppliers(request.Page, request.PageSize);     
+        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(suppliers).Adapt<List<SupplierDto>>());
     }
 }

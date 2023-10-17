@@ -5,7 +5,7 @@ namespace OMS.WMS.Company.Service.Core.Interfaces;
 
 public interface IRetailerService
 {
-    Task<IEnumerable<RetailerProfile>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter);
+    Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter);
     Task<RetailerProfile> GetRetailerById(Guid id);
     Task<RetailerProfile> GetRetailerByRetailerId(string retailerId);
     Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest, Guid companyId);

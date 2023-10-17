@@ -6,6 +6,7 @@ using OMS.WMS.Company.Data.Requests.Retailer;
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
 using OMS.WMS.Company.Data;
+using BuildingBlocks.Infrastructure.Helpers;
 
 namespace OMS.WMS.Company.Service.Handler.Retailers;
 
@@ -27,14 +28,13 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
         var result = await _retailerService.GetTerminalByTerminalNumber(createTerminal.TerminalNumber);
 
         if (result.IsNotNull())
-            return OMSResponse.CustomObjectExistsResponse(result.Adapt<RetailerTerminalDto>());
-
+            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerTerminalDto>(), CustomResponseMessages.AlreadyExists("Terminal"));
      
         var response = await _retailerService.CreateTerminal(createTerminal.ToRetailerTerminalDto());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.SuccessResponse(response.Adapt<RetailerTerminalDto>());
+        return OMSResponse.CreatedResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerTerminalDto>());
     }
 
     private static ValidationResult ValidateRequest(CreateTerminalRequest createTerminalRequest)

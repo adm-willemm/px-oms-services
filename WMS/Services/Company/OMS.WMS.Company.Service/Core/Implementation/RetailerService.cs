@@ -25,7 +25,7 @@ public class RetailerService : IRetailerService
         _repositoryStatus = repositoryStatus;
     }
 
-    public async Task<IEnumerable<RetailerProfile>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter)
+    public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter)
     {
         var response = _context.RetailerProfiles.AsQueryable();
 
@@ -41,14 +41,18 @@ public class RetailerService : IRetailerService
                 response.Where(e => e.IsActive == getRetailerFilter.Status);
         }
 
+        var itemCount = await response.CountAsync();
+
         response.Include(e => e.RetailerType).Include(e => e.StoreTypeNavigation).Include(e => e.FinancialClass).Include(e => e.Company);
-        return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
+        var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+
+        return Tuple.Create(result, itemCount);
     }
 
-    public async Task<IEnumerable<RetailerTeller>> GetRetailerTellersByCompanyId(Guid companyId)
+    public async Task<IEnumerable<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId)
     {
         var response = _context.RetailerTellers.AsQueryable();
-        response.Where(x => x.CompanyId == companyId);
+        response.Where(x => x.CompanyId == retailerId);
         return await response.ToArrayAsync();
     }
 
@@ -73,8 +77,8 @@ public class RetailerService : IRetailerService
     public async Task<RetailerTeller> CreateTeller(CreateTellerRequest createTellerRequest, Guid retailerId)
     => await _repositoryTeller.InsertAsync(createTellerRequest.ToRetailerTellerDto(retailerId).Adapt<RetailerTeller>());
 
-    public async Task<RetailerTeller> GetTellerById(Guid id, Guid companyId)
-    => await _repositoryTeller.GetAsync(x => x.Id == id && x.CompanyId == companyId);
+    public async Task<RetailerTeller> GetTellerById(Guid id, Guid retailerId)
+    => await _repositoryTeller.GetAsync(x => x.Id == id && x.CompanyId == retailerId);
 
     public async Task<bool> UpdateTeller(RetailerTeller teller)
         => await _repositoryTeller.UpdateAsync(teller);
