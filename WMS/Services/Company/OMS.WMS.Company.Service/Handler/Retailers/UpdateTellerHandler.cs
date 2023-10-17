@@ -25,9 +25,7 @@ public class UpdateTellerHandler : IRequestHandler<UpdateTellerCommand, OMSRespo
         tellerResponse.FinancialClass = tellerRequest.FinancialClass;
         tellerResponse.IsSST = tellerRequest.IsSST;
 
-
-        if (!await _retailerService.UpdateTeller(tellerResponse))
-            return OMSResponse.CustomResponse(false, message: RetailerServiceCustomMessages.TellerNotUpdated);
-        return OMSResponse.SuccessResponse(tellerResponse);
+        var result = await _retailerService.UpdateTeller(tellerResponse);
+        return OMSResponse.CustomResponse(result);
     }
 }

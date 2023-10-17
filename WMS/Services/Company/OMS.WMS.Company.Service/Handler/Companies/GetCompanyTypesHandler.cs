@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Query.Company;
 
@@ -13,10 +14,10 @@ public class GetCompanyTypesHandler : IRequestHandler<GetCompanyTypesQuery, OMSR
     }
     public async Task<OMSResponse> Handle(GetCompanyTypesQuery request, CancellationToken cancellationToken)
     {
-        var response = await _companyService.GetCompanyTypes();
-        if (response?.Count() < 1)
-            return OMSResponse.CustomExistsResponse(response);
+        var result = await _companyService.GetCompanyTypes();
+        if (result?.Count() < 1)
+            return OMSResponse.CustomExistsResponse(result);
 
-        return OMSResponse.SuccessResponse(response.Adapt<IEnumerable<CompanyTypeDto>>());
+        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<List<CompanyTypeDto>>());
     }
 }

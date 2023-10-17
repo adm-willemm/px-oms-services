@@ -1,5 +1,4 @@
 ﻿using OMS.WMS.Data;
-using OMS.WMS.Company.Api.Controllers;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 using BuildingBlocks.Domain.Entities;
@@ -27,7 +26,7 @@ public class CompanyServiceTests
     public async Task CreateCompany_Success()
     {
         // Arrange
-        var request = new CreateCompanyRequest
+        var request = new Company
         {
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",
@@ -60,14 +59,14 @@ public class CompanyServiceTests
     public async Task CreateCompany_ErrorResponse()
     {
         // Arrange
-        var request = new CreateCompanyRequest
+        var request = new Company
         {
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",
             IsVatRegistered = true,
             VatRegNumber = "TINSED12342"
         };
-        
+
         _repositoryMock
             .Setup(repo => repo.InsertAsync(It.IsAny<Company>(), default))
             .ThrowsAsync(new Exception("Some error occurred."));
@@ -84,7 +83,7 @@ public class CompanyServiceTests
         int addressTypeId = 2;
         bool isPrimary = true;
         var addressId = Guid.NewGuid();
-        var createCompanyAddressRequest = new CreateCompanyAddressRequest
+        var createCompanyAddressRequest = new CompanyAddress
         {
             AddressTypeId = addressTypeId,
             IsPrimary = isPrimary,
@@ -104,7 +103,7 @@ public class CompanyServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _companyService.CreateCompanyAddress(createCompanyAddressRequest, companyId);
+        var result = await _companyService.CreateCompanyAddress(createCompanyAddressRequest);
 
         // Assert
         Assert.NotNull(result);
@@ -119,11 +118,12 @@ public class CompanyServiceTests
         int addressTypeId = 2;
         bool isPrimary = true;
         var addressId = Guid.NewGuid();
-        var createCompanyAddressRequest = new CreateCompanyAddressRequest
+        var createCompanyAddressRequest = new CompanyAddress
         {
             AddressTypeId = addressTypeId,
             IsPrimary = isPrimary,
-            AddressId = addressId
+            AddressId = addressId,
+            CompanyId= companyId
         };
 
         _companyAddressRepositoryMock
@@ -131,63 +131,10 @@ public class CompanyServiceTests
             .ThrowsAsync(new Exception("Some error occurred."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyAddress(createCompanyAddressRequest, companyId));
-    }
+        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyAddress(createCompanyAddressRequest));
+    }            
 
-    [Fact]
-    public async Task CreateCompanyBranch_Success()
-    {
-        // Arrange
-        var companyId = Guid.NewGuid();
-        var request = new CreateCompanyBranchRequest
-        {
-            TradingAs = "SovTech-Africa",
-            CKRegNo = "TSY12SOV",
-            IsVatRegistered = true,
-            VatRegNumber = "TINSED12342",
-             ParentCompanyId = companyId,
-        };
-
-        var expectedCompanyProfile = new Company
-        {
-            TradingAs = "SovTech-Africa",
-            CKRegNo = "TSY12SOV",
-            IsVatRegistered = true,
-            VatRegNumber = "TINSED12342",
-            Id = Guid.NewGuid()
-        };
-
-        _repositoryMock
-            .Setup(repo => repo.InsertAsync(It.IsAny<Company>(), default))
-            .ReturnsAsync(expectedCompanyProfile);
-
-        // Act
-        var result = await _companyService.CreateCompanyBranch(request);
-
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(expectedCompanyProfile, result);
-    }
-
-    [Fact]
-    public async Task CreateCompanyBranch_ErrorResponse()
-    {
-        // Arrange
-        var request = new CreateCompanyBranchRequest
-        {
-            TradingAs = "SovTech-Africa",
-            CKRegNo = "TSY12SOV",
-            IsVatRegistered = true,
-            VatRegNumber = "TINSED12342"
-        };
-
-        _repositoryMock
-            .Setup(repo => repo.InsertAsync(It.IsAny<Company>(), default))
-            .ThrowsAsync(new Exception("Some error occurred."));
-
-        // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompany(request));
-    }
+    
 
     [Fact]
     public async Task CreateCompanyContactPerson_Success()
@@ -197,11 +144,12 @@ public class CompanyServiceTests
         int contactTypeId = 2;
         var personId = Guid.NewGuid();
         bool isPrimary = true;
-        var createCompanyContactPersonRequest = new CreateCompanyContactPersonRequest
+        var createCompanyContactPersonRequest = new CompanyContactPerson
         {
             ContactTypeId = contactTypeId,
             IsPrimary = isPrimary,
-            PersonId = personId
+            PersonId = personId,
+            CompanyId = companyId
         };
 
         var expectedResult = new CompanyContactPerson
@@ -217,7 +165,7 @@ public class CompanyServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest, companyId);
+        var result = await _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest);
 
         // Assert
         Assert.NotNull(result);
@@ -232,11 +180,12 @@ public class CompanyServiceTests
         int contactTypeId = 2;
         var personId = Guid.NewGuid();
         bool isPrimary = true;
-        var createCompanyContactPersonRequest = new CreateCompanyContactPersonRequest
+        var createCompanyContactPersonRequest = new CompanyContactPerson
         {
             ContactTypeId = contactTypeId,
             IsPrimary = isPrimary,
-            PersonId = personId
+            PersonId = personId,
+            CompanyId = companyId
         };
 
         _companyContactRepositoryMock
@@ -244,7 +193,7 @@ public class CompanyServiceTests
             .ThrowsAsync(new Exception("Some error occurred."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest, companyId));
+        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest));
     }
 
     [Fact]

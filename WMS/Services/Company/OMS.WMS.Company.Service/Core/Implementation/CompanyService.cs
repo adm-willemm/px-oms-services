@@ -26,17 +26,14 @@ public class CompanyService : ICompanyService
         _companyTypeRepository = companyTypeRepository;
     }
 
-    public async Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest)
-    => await _repository.InsertAsync(createCompanyRequest.ToCompanyDto());
+    public async Task<Company> CreateCompany(Company company)
+    => await _repository.InsertAsync(company);
 
-    public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
-    => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.ToCompanyAddressDto(companyId).Adapt<CompanyAddress>());
+    public async Task<CompanyAddress> CreateCompanyAddress(CompanyAddress companyAddress)
+    => await _companyAddressRepository.InsertAsync(companyAddress);
 
-    public async Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
-    => await _repository.InsertAsync(createCompanyBranchRequest.ToCompanyDto());
-
-    public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId)
-    => await _companyContactRepository.InsertAsync(companyContactPersonRequest.ToCompanyContactPersonDto(companyId));
+    public async Task<CompanyContactPerson> CreateCompanyContactPerson(CompanyContactPerson companyContactPerson)
+    => await _companyContactRepository.InsertAsync(companyContactPerson);
 
     public async Task<bool> UpdateCompany(Company company)
     => await _repository.UpdateAsync(company);
@@ -76,7 +73,15 @@ public class CompanyService : ICompanyService
     => await _companyAddressRepository.GetAsync(x => x.CompanyId == companyId && x.AddressId == addressId && x.AddressTypeId == addressTypeId);
 
     public async Task<IEnumerable<CompanyAddress>> GetCompanyAddressesByCompanyId(Guid companyId)
-    => await _companyAddressRepository.GetAllAsync(x => x.CompanyId == companyId);
+    {
+        var query = _context.CompanyAddresses.AsQueryable();
+        query = query
+            .Where(x => x.CompanyId == companyId)
+            .Include(c => c.Company)
+            .Include(r => r.AddressType)
+            .Include(r => r.Address);
+        return await query.ToListAsync();
+    }
 
     public async Task<Company> GetCompanyById(Guid id)
     {

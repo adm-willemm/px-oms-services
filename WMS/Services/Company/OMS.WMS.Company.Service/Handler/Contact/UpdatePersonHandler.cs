@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using FluentValidation.Results;
 using Mapster;
 using OMS.WMS.Company.Data.Requests.Contact;
@@ -24,15 +25,14 @@ public class UpdatePersonHandler : IRequestHandler<UpdatePersonCommand, OMSRespo
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var person = await _contactService.GetPersonByPersonId(request.PersonId);
+        var person = await _contactService.GetPersonByPersonId(personRequest.PersonId);
         if (person.IsNull())
-            return OMSResponse.CustomExistsResponse(person);
+            return OMSResponse.CustomExistsResponse(person, CustomResponseMessages.NotFound("Person"));
 
         person = ToPerson(person, personRequest);
         if (!await _contactService.UpdatePerson(person))
             return OMSResponse.CustomResponse(false);
-
-        return OMSResponse.SuccessResponse(person.Adapt<PersonDto>());
+        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(person).Adapt<PersonDto>());
     }
 
     private static ValidationResult ValidateRequest(UpdatePersonRequest updatePersonRequest)

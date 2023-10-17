@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Command.Company;
 
@@ -20,25 +21,24 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
         var newCompanyContactRequest = request.CreateCompanyContactPersonRequest;
         var companyResult = await _companyService.GetCompanyById(newCompanyContactRequest.CompanyId);
         if (companyResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyResult);
+            return OMSResponse.CustomExistsResponse(companyResult, CompanyServiceCustomMessages.CompanyNotFound);
 
         var personResult = await _contactService.GetPersonByPersonId(newCompanyContactRequest.PersonId);
-
         if (personResult.IsNull())
-            return OMSResponse.CustomExistsResponse(personResult);
+            return OMSResponse.CustomExistsResponse(personResult, CustomResponseMessages.NotFound("Person"));
 
         var result = await _companyService.GetCompanyContactPerson(newCompanyContactRequest.CompanyId, newCompanyContactRequest.PersonId, newCompanyContactRequest.ContactTypeId);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result);
+            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyContactPersonDto>());
 
         var contactType = await _contactService.GetContactTypeById(newCompanyContactRequest.ContactTypeId);
         if (contactType.IsNull())
             return OMSResponse.BadRequestResponse("Contact Type Does Not Exist");
 
-        var response = await _companyService.CreateCompanyContactPerson(newCompanyContactRequest, newCompanyContactRequest.CompanyId);
+        result = await _companyService.CreateCompanyContactPerson(newCompanyContactRequest.Adapt<CompanyContactPerson>());
 
-        if (response.IsNull())
+        if (result.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.Adapt<CompanyContactPersonDto>());
+        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyContactPersonDto>());
     }
 }

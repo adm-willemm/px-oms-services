@@ -35,6 +35,41 @@ public class RetailerController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
+    [HttpGet, Route("GetRetailerTerminalsByCompanyId/{companyId}")]
+    public async Task<IActionResult> GetRetailerTerminalByCompanyId(Guid companyId)
+    {
+        var response = await _mediator.Send(new GetRetailerTerminalsByCompanyIdQuery(companyId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetTerminalById/{terminalId}")]
+    public async Task<IActionResult> GetTerminalById(Guid terminalId)
+    {
+        var response = await _mediator.Send(new GetTerminalByIdQuery(terminalId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetRetailerTellersByRetailerId/{retailerId}")]
+    public async Task<IActionResult> GetRetailerTellersByRetailerId(Guid retailerId)
+    {
+        var response = await _mediator.Send(new GetRetailerTellersByRetailerIdQuery(retailerId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetRetailerTypes")]
+    public async Task<IActionResult> GetRetailerTypes()
+    {
+        var response = await _mediator.Send(new GetRetailerTypesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllRetailerStatus")]
+    public async Task<IActionResult> GetAllRetailerStatus()
+    {
+        var response = await _mediator.Send(new GetAllRetailerStatusQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
     [Produces("application/json")]
     [HttpPost, Route("CreateRetailer")]
     public async Task<IActionResult> CreateRetailer(CreateRetailerProfileRequest createRetailerProfileRequest)
@@ -52,18 +87,10 @@ public class RetailerController : ControllerBase
     }
 
     [Produces("application/json")]
-    [HttpDelete, Route("DeleteTeller/{retailerId}/{tellerId}")]
-    public async Task<IActionResult> DeleteTeller(Guid tellerId, Guid retailerId)
+    [HttpPost, Route("CreateTerminal")]
+    public async Task<IActionResult> CreateTerminal(CreateTerminalRequest createTerminalRequest)
     {
-        var response = await _mediator.Send(new DeleteTellerCommand(tellerId, retailerId));
-        return StatusCode(response.ResponseCode, response);
-    }
-
-    [Produces("application/json")]
-    [HttpDelete, Route("DeleteTerminal/{retailerId}/{tellerId}")]
-    public async Task<IActionResult> DeleteTerminal(Guid tellerId, Guid retailerId)
-    {
-        var response = await _mediator.Send(new DeleteTerminalCommand(retailerId, tellerId));
+        var response = await _mediator.Send(new CreateTerminalCommand(createTerminalRequest));
         return StatusCode(response.ResponseCode, response);
     }
 
@@ -80,28 +107,6 @@ public class RetailerController : ControllerBase
     public async Task<IActionResult> UpdateTeller(UpdateTellerRequest updateTellerRequest)
     {
         var response = await _mediator.Send(new UpdateTellerCommand(updateTellerRequest));
-        return StatusCode(response.ResponseCode, response);
-    }
-
-    [Produces("application/json")]
-    [HttpPost, Route("CreateTerminal")]
-    public async Task<IActionResult> CreateTerminal(CreateTerminalRequest createTerminalRequest)
-    {
-        var response = await _mediator.Send(new CreateTerminalCommand(createTerminalRequest));
-        return StatusCode(response.ResponseCode, response);
-    }
-
-    [HttpGet, Route("GetRetailerTerminalsByCompanyId/{companyId}")]
-    public async Task<IActionResult> GetRetailerTerminalByCompanyId(Guid companyId)
-    {
-        var response = await _mediator.Send(new GetRetailerTerminalsByCompanyIdQuery(companyId));
-        return StatusCode(response.ResponseCode, response);
-    }
-
-    [HttpGet, Route("GetTerminalById/{terminalId}")]
-    public async Task<IActionResult> GetTerminalById(Guid terminalId)
-    {
-        var response = await _mediator.Send(new GetTerminalByIdQuery(terminalId));
         return StatusCode(response.ResponseCode, response);
     }
 
@@ -129,17 +134,19 @@ public class RetailerController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
-    [HttpGet, Route("GetRetailerTellersByRetailerId/{retailerId}")]
-    public async Task<IActionResult> GetRetailerTellersByRetailerId(Guid retailerId)
+    [Produces("application/json")]
+    [HttpDelete, Route("DeleteTeller/{retailerId}/{tellerId}")]
+    public async Task<IActionResult> DeleteTeller(Guid tellerId, Guid retailerId)
     {
-        var response = await _mediator.Send(new GetRetailerTellersByRetailerIdQuery(retailerId));
+        var response = await _mediator.Send(new DeleteTellerCommand(tellerId, retailerId));
         return StatusCode(response.ResponseCode, response);
-    }     
+    }
 
-    [HttpGet, Route("GetRetailerTypes")]
-    public async Task<IActionResult> GetRetailerTypes()
+    [Produces("application/json")]
+    [HttpDelete, Route("DeleteTerminal/{retailerId}/{tellerId}")]
+    public async Task<IActionResult> DeleteTerminal(Guid tellerId, Guid retailerId)
     {
-        var response = await _mediator.Send(new GetRetailerTypesQuery());
+        var response = await _mediator.Send(new DeleteTerminalCommand(retailerId, tellerId));
         return StatusCode(response.ResponseCode, response);
-    }      
+    }       
 }

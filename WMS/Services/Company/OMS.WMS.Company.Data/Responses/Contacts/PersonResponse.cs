@@ -1,6 +1,6 @@
 ﻿namespace OMS.WMS.Company.Data.Responses.Contact;
 
-public class CreatePersonResponse
+public class PersonResponse
 {
     public Guid Id { get; set; }
     public Guid CompanyId { get; set; }

@@ -5,11 +5,11 @@ namespace OMS.WMS.Company.Service.Core.Interfaces;
 
 public interface IRetailerService
 {
-    Task<IEnumerable<RetailerProfile>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter);
+    Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter);
     Task<RetailerProfile> GetRetailerById(Guid id);
     Task<RetailerProfile> GetRetailerByRetailerId(string retailerId);
-    Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest, Guid companyId);
-    Task<RetailerTeller> CreateTeller(CreateTellerRequest createTellerRequest, Guid retailerId);
+    Task<RetailerProfile> CreateRetailerProfile(RetailerProfile retailerProfile);
+    Task<RetailerTeller> CreateTeller(RetailerTeller retailerTeller);
     Task<RetailerTeller> GetTellerById(Guid id, Guid retailerId);
     Task<RetailerTerminal> CreateTerminal(RetailerTerminal retailerTerminal);
     Task<RetailerTerminal> GetTerminalByRetailerTellerId(Guid tellerId);
@@ -22,4 +22,5 @@ public interface IRetailerService
     Task<bool> UpdateTeller(RetailerTeller teller);
     Task<IEnumerable<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId);
     Task<bool> UpdateTerminal(RetailerTerminal terminal);
+    Task<IEnumerable<RetailerStatus>> GetAllRetailerStatus();
 }
