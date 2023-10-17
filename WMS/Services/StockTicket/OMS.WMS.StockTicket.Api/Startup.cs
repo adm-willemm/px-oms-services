@@ -31,7 +31,10 @@ namespace OMS.WMS.StockTicket.Api
             services.RegisterDatabaseService(this.Configuration);
 
             services.AddScoped<Services.StockTicketService.IStockTicketService, Services.StockTicketService.StockTicketService>();
+            services.AddScoped<Services.StockTicketService.IWorkflowService, Services.StockTicketService.WorkflowService>();
+
         }
+
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             if (env.IsDevelopment())

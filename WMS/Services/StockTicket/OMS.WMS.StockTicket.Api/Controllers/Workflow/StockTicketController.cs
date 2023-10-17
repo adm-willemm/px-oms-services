@@ -1,4 +1,6 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure;
 using FluentValidation;
 using Mapster;
@@ -10,12 +12,12 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CRUDController : ControllerBase
+    public class StockTicketController : ControllerBase
     {
         private readonly AutoMapper.IMapper autoMapper;
         private readonly IWorkflowService repository;
 
-        public CRUDController(
+        public StockTicketController(
                         AutoMapper.IMapper mpr,
                         IWorkflowService iwhsvc)
         {
@@ -24,11 +26,17 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         }
 
         [HttpGet]
+
+
+        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get(CancellationToken token = default)
         {
             try
             {
                 var data = await repository.GetAllAsync(token);
+
+                ICollection<StockTicketWorkflow> stockTicket = data.FirstOrDefault().StockTicketWorkflows;
+
                 return await ResponseHandler.Success(data.Adapt<List<WorkflowDto>>());
             }
             catch (Exception ex)
