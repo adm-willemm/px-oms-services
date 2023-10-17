@@ -15,7 +15,7 @@ public class CreateRetailerNoteHandler : IRequestHandler<CreateRetailerNoteComma
     }
     public async Task<OMSResponse> Handle(CreateRetailerNoteCommand request, CancellationToken cancellationToken)
     {
-        var response = await _retailerNoteService.CreateRetailerNote(request.CreateRetailerNoteRequest.ToRetailerNotesDb());
+        var response = await _retailerNoteService.CreateRetailerNote(request.CreateRetailerNoteRequest.Adapt<RetailerNote>());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false, response, RetailerNoteServiceCustomMessages.RetailerNoteNotCreated);
 

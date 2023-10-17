@@ -1,4 +1,6 @@
-﻿using OMS.WMS.Company.Data;
+﻿using BuildingBlocks.Domain.Models;
+using Mapster;
+using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Service.Query.Retailer;
 
 namespace OMS.WMS.Company.Service.Handler.Retailers;
@@ -14,6 +16,6 @@ public class GetRetailerTerminalsByCompanyIdHandler : IRequestHandler<GetRetaile
     public async Task<OMSResponse> Handle(GetRetailerTerminalsByCompanyIdQuery request, CancellationToken cancellationToken)
     {
         var result = await _retailerService.GetRetailerTerminalsByCompanyId(request.CompanyId);
-        return OMSResponse.CustomExistsResponse(result.ToRetailerTerminalListResponse());
+        return OMSResponse.CustomExistsResponse(result.Adapt<List<RetailerTerminalDto>>());
     }
 }

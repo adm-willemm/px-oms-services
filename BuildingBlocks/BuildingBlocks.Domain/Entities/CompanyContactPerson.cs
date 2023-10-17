@@ -1,18 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using BuildingBlocks.Domain.Models;
 
-public partial class CompanyContactPerson
+namespace BuildingBlocks.Domain.Entities;
+
+public partial class CompanyContactPerson : CompanyContactPersonDto
 {
-    public Guid CompanyId { get; set; }
-
-    public Guid PersonId { get; set; }
-
-    public int ContactTypeId { get; set; }
-
-    public bool IsPrimary { get; set; }
-
-    public virtual Company Company { get; set; } = null!;
-
-    public virtual ContactType ContactType { get; set; } = null!;
-
-    public virtual Person Person { get; set; } = null!;
 }

@@ -1,6 +1,7 @@
-﻿namespace OMS.WMS.Company.Data.Responses.Retailers;
+﻿using BuildingBlocks.Domain.Models;
 
-public class CreateRetailerProfileResponse
+namespace OMS.WMS.Company.Data.Responses.Retailers;
+
+public class CreateRetailerProfileResponse : RetailerProfileDto
 {
-    public string RetailerId { get; set; }
 }

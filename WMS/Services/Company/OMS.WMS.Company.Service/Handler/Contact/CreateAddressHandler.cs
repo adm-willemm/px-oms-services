@@ -1,8 +1,9 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Domain = BuildingBlocks.Domain;
+
 using Mapster;
 using OMS.WMS.Company.Service.Command.Address;
-using OMS.WMS.Company.Data;
 
 namespace OMS.WMS.Company.Service.Handler.Address;
 
@@ -16,9 +17,9 @@ public class CreateAddressHandler : IRequestHandler<CreateAddressCommand, OMSRes
 
     public async Task<OMSResponse> Handle(CreateAddressCommand request, CancellationToken cancellationToken)
     {          
-        var result = await _addressService.CreateAddress(request.CreateAddressRequest.ToAddress());
+        var result = await _addressService.CreateAddress(request.CreateAddressRequest.Adapt<Domain.Entities.Address>());
         if (result.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(result.Adapt<AddressDto>());
+        return OMSResponse.SuccessResponse(result.Adapt<Domain.Models.AddressDto>());
     }
 }

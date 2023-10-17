@@ -17,6 +17,7 @@ public class CreatePersonHandler : IRequestHandler<CreatePersonCommand, OMSRespo
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result);
 
+        request.CreatePersonRequest.CompanyId = request.CompanyId;
         var response = await _contactService.CreatePerson(request.CreatePersonRequest, request.CompanyId);
 
         if (response.IsNull())

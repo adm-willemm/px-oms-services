@@ -23,6 +23,21 @@ public class CompanyProfileResponse : BuildingBlocks.Domain.Models.CompanyDto
             return CompanyTypeEnum.None;
         }
     }
+    public string CompanyContextDesc
+    {
+        get
+        {
+            if (this.RetailerProfile != null)
+                return "Retailer";
+            if (this.Supplier != null)
+                return "Supplier";
+            if (this.Courier != null)
+                return "Courier";
+
+            return string.Empty;
+        }
+    }
+
     public string RetailerId { get; set; }
     public string RetailerCode { get; set; }
     public string SupplierCode { get; set; }

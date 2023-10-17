@@ -1,4 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Service.Command.Suppliers;
 
@@ -24,6 +26,6 @@ public class UpdateSupplierHandler : IRequestHandler<UpdateSupplierCommand, OMSR
 
         if (await _supplierService.UpdateSupplier(supplier))
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.CustomExistsResponse(supplier.ToSupplierResponse());
+        return OMSResponse.CustomExistsResponse(supplier.Adapt<SupplierDto>());
     }
 }
