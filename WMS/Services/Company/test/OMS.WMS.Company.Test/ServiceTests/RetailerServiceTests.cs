@@ -238,7 +238,7 @@ public class RetailerServiceTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var request = new CreateRetailerProfileRequest
+        var request = new RetailerProfile
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
@@ -269,7 +269,7 @@ public class RetailerServiceTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var request = new CreateRetailerProfileRequest
+        var request = new RetailerProfile
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
@@ -290,7 +290,7 @@ public class RetailerServiceTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var createTellerRequest = new CreateTellerRequest
+        var createTellerRequest = new RetailerTeller
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
@@ -317,7 +317,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedResult);
   
         // Act
-        var result = await _retailerService.CreateTeller(createTellerRequest, companyId);
+        var result = await _retailerService.CreateTeller(createTellerRequest);
 
         // Assert
         Assert.NotNull(result);
@@ -328,7 +328,7 @@ public class RetailerServiceTests
     {
         // Arrange
         var retailerId = Guid.NewGuid();
-        var createTellerRequest = new CreateTellerRequest
+        var createTellerRequest = new RetailerTeller
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
@@ -343,7 +343,7 @@ public class RetailerServiceTests
             .ThrowsAsync(new Exception("Failed to insert retailer teller."));      
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTeller(createTellerRequest, retailerId));
+        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTeller(createTellerRequest));
     }
 
     [Fact]
@@ -353,7 +353,7 @@ public class RetailerServiceTests
         var activationDate = DateTime.Now;
         var retailerId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
-        var createTerminalRequest = new CreateTerminalRequest
+        var createTerminalRequest = new RetailerTerminal
         {
             TemplateName = "test",
             FinancialClass = "123TYS",
@@ -362,7 +362,7 @@ public class RetailerServiceTests
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
-             RetailerId = retailerId
+             CompanyId = retailerId
         };
 
         var expectedResult = new RetailerTerminal
@@ -381,7 +381,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _retailerService.CreateTerminal(createTerminalRequest.ToRetailerTerminalDto());
+        var result = await _retailerService.CreateTerminal(createTerminalRequest);
 
         // Assert
         Assert.Equal(expectedResult, result);

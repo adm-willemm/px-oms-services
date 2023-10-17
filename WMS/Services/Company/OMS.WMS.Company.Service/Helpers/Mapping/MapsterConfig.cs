@@ -9,8 +9,10 @@ using System.Reflection;
 namespace OMS.WMS.Company.Service.Helpers.Mapping;
 
 using BuildingBlocks.Domain.Entities;
+using OMS.WMS.Company.Data.Requests.Address;
 using OMS.WMS.Company.Data.Requests.Companies;
 using OMS.WMS.Company.Data.Requests.Retailer;
+using OMS.WMS.Company.Data.Requests.RetailerNotes;
 
 public static class MapsterConfig
 {
@@ -150,6 +152,24 @@ public static class MapsterConfig
                 .Map(dest => dest.TerminalTypeId, src => src.TerminalTypeId)
                 .Map(dest => dest.CompanyId, src => src.RetailerId)
                 .Map(dest => dest.RetailerTellerId, src => src.RetailerTellerId)
+                .Map(dest => dest.IsActive, src => src.IsActive)
+                .Map(dest => dest.IsDeleted, src => src.IsDeleted);
+        TypeAdapterConfig<CreateRetailerNoteRequest, RetailerNote>
+                .NewConfig()
+                .Map(dest => dest.RetailerId, src => src.RetailerId)
+                .Map(dest => dest.Description, src => src.Description)
+                .Map(dest => dest.IsActive, src => src.IsActive)
+                .Map(dest => dest.IsDeleted, src => src.IsDeleted);
+        TypeAdapterConfig<CreateAddressRequest, Address>
+                .NewConfig()
+                .Map(dest => dest.City, src => src.City)
+                .Map(dest => dest.GPSCoOrdinates, src => src.GPSCoOrdinates)
+                .Map(dest => dest.Line1, src => src.Line1)
+                .Map(dest => dest.Line2, src => src.Line2)
+                .Map(dest => dest.Line3, src => src.Line3)
+                .Map(dest => dest.Line4, src => src.Line4)
+                .Map(dest => dest.PostalCode, src => src.PostalCode)
+                .Map(dest => dest.RegionId, src => src.RegionId)
                 .Map(dest => dest.IsActive, src => src.IsActive)
                 .Map(dest => dest.IsDeleted, src => src.IsDeleted);
 

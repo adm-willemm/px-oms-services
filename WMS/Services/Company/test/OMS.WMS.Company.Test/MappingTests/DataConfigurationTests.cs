@@ -37,48 +37,9 @@ public class DataConfigurationTests
        // Act & Assert
        Assert.Throws<NullReferenceException>(() => createRequest.ToCompanyAddressDto(companyId));
     }
+   
 
-    [Fact]
-    public void ToAddressDto_ShouldMapPropertiesCorrectly()
-    {
-        // Arrange
-        var createAddressRequest = new CreateAddressRequest
-        {
-            AddressTypeId = 1,
-            City = "Test City",
-            GPSCoOrdinates = "123.456,789.012",
-            Line1 = "Test Address Line 1",
-            Line2 = "Test Address Line 2",
-            Line3 = "Test Address Line 3",
-            Line4 = "Test Address Line 4",
-            PostalCode = "12345",
-            RegionId = Guid.NewGuid()
-        };
-
-        // Act
-        var result = createAddressRequest.ToAddress();
-
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(createAddressRequest.City, result.City);
-        Assert.Equal(createAddressRequest.GPSCoOrdinates, result.GPSCoOrdinates);
-        Assert.Equal(createAddressRequest.Line1, result.Line1);
-        Assert.Equal(createAddressRequest.Line2, result.Line2);
-        Assert.Equal(createAddressRequest.Line3, result.Line3);
-        Assert.Equal(createAddressRequest.Line4, result.Line4);
-        Assert.Equal(createAddressRequest.PostalCode, result.PostalCode);
-        Assert.Equal(createAddressRequest.RegionId, result.RegionId);
-    }
-
-    [Fact]
-    public void ToAddressDto_With_NullCreateRequest_ThrowsNullReferenceException()
-    {
-        // Arrange
-        CreateAddressRequest createRequest = null;
-      
-        // Act & Assert
-        Assert.Throws<NullReferenceException>(() => createRequest.ToAddress());
-    }
+  
 
     [Fact]
     public void ToPersonDto_MapsPropertiesCorrectly()

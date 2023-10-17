@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities;
-
-namespace OMS.WMS.Company.Data.Requests.Retailer;
+﻿namespace OMS.WMS.Company.Data.Requests.Retailer;
 
 public class CreateTerminalRequest
 {       

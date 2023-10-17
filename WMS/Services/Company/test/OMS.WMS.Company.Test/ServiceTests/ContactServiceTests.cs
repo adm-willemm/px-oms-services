@@ -29,9 +29,8 @@ public class ContactServiceTests
         // Arrange
         var addressTypeId = 2;
         var regionId = Guid.NewGuid();
-        var createAddressRequest = new CreateAddressRequest
-        {
-            AddressTypeId = addressTypeId,
+        var createAddressRequest = new Address
+        {                 
             RegionId = regionId,
             City = "CapeTown",
             PostalCode = "ETY-1249"
@@ -47,7 +46,7 @@ public class ContactServiceTests
         _repositoryAddressMock.Setup(repo => repo.InsertAsync(It.IsAny<Address>(), default)).ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _contactService.CreateAddress(createAddressRequest.ToAddress());
+        var result = await _contactService.CreateAddress(createAddressRequest);
 
         // Assert
         Assert.NotNull(result);
@@ -60,9 +59,8 @@ public class ContactServiceTests
         // Arrange
         var addressTypeId = 2;
         var regionId = Guid.NewGuid();
-        var createAddressRequest = new CreateAddressRequest
+        var createAddressRequest = new Address
         {
-            AddressTypeId = addressTypeId,
             RegionId = regionId,
             City = "CapeTown",
             PostalCode = "ETY-1249"
@@ -71,7 +69,7 @@ public class ContactServiceTests
         _repositoryAddressMock.Setup(repo => repo.InsertAsync(It.IsAny<Address>(), default)).ThrowsAsync(new Exception("Repository error"));
 
         // Act and Assert
-        await Assert.ThrowsAsync<Exception>(async () => await _contactService.CreateAddress(createAddressRequest.ToAddress()));
+        await Assert.ThrowsAsync<Exception>(async () => await _contactService.CreateAddress(createAddressRequest));
     }
 
     [Fact]

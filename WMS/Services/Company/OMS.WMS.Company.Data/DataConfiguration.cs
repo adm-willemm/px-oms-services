@@ -1,8 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
-using OMS.WMS.Company.Data.Requests.Address;
 using OMS.WMS.Company.Data.Requests.Companies;
 using OMS.WMS.Company.Data.Requests.Contact;
-using OMS.WMS.Company.Data.Requests.RetailerNotes;
 
 namespace OMS.WMS.Company.Data;
 using BuildingBlocks.Domain.Entities;
@@ -18,20 +16,7 @@ public static class DataConfiguration
         AddressTypeId = createCompanyAddressRequest.AddressTypeId,
         IsPrimary = createCompanyAddressRequest.IsPrimary,
         CompanyId = companyId
-    };
-
-    public static Address ToAddress(this CreateAddressRequest createAddressRequest)
-    => new()
-    {           
-        City = createAddressRequest.City,
-        GPSCoOrdinates = createAddressRequest?.GPSCoOrdinates,
-        Line1 = createAddressRequest.Line1,
-        Line2 = createAddressRequest.Line2,
-        Line3 = createAddressRequest.Line3,
-        Line4 = createAddressRequest.Line4,
-        PostalCode = createAddressRequest.PostalCode,
-        RegionId = createAddressRequest.RegionId
-    };
+    };        
   
     #endregion
 
@@ -63,14 +48,4 @@ public static class DataConfiguration
     };
 
     #endregion
-
-    #region RetailerNotes
-    public static RetailerNote ToRetailerNotesDb(this CreateRetailerNoteRequest request)
-    => new()
-    {
-        RetailerId = request.RetailerId,
-        Description = request.Description,
-    };
-
-    #endregion    
 }

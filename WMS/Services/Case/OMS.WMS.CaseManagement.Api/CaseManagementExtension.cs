@@ -61,6 +61,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddScoped<ICrmAddonsService, CrmAddonsService>();
             services.AddScoped<ICrmTeamService, CrmTeamService>();
             services.AddScoped<IReportManager, ReportManager>();
+            services.AddScoped<IJobCardService, JobCardService>();
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
