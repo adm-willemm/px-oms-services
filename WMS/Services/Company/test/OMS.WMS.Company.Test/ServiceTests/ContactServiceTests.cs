@@ -27,7 +27,6 @@ public class ContactServiceTests
     public async Task CreateAddress_Success()
     {
         // Arrange
-        var addressTypeId = 2;
         var regionId = Guid.NewGuid();
         var createAddressRequest = new Address
         {                 
@@ -57,7 +56,6 @@ public class ContactServiceTests
     public async Task CreateAddress_Error()
     {
         // Arrange
-        var addressTypeId = 2;
         var regionId = Guid.NewGuid();
         var createAddressRequest = new Address
         {
@@ -151,7 +149,6 @@ public class ContactServiceTests
     public async Task GetAddressByLinkId_Success()
     {
         // Arrange
-        string validLinkId = "https://www.linkedmaps.com";
         var regionId = Guid.NewGuid();
         var expectedResult = new Address
         {
@@ -163,46 +160,34 @@ public class ContactServiceTests
         _repositoryAddressMock
             .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Address, bool>>>(), default))
             .ReturnsAsync(expectedResult);
-
-        // Act
-        throw new NotSupportedException("'linkid' has been removed");
-        //var result = await _contactService.GetAddressByLinkId(validLinkId);
-
-        //// Assert
-        //Assert.NotNull(result);
-        //Assert.Equal(expectedResult, result);
+   
+        throw new NotSupportedException("'linkid' has been removed");     
     }
 
     [Fact]
     public async Task GetAddressByLinkId_NotFound()
     {
         // Arrange
-        string invalidLinkId = "https://www.linkedmaps.com";
         _repositoryAddressMock
             .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Address, bool>>>(), default))
             .ReturnsAsync((Address)null);
 
         // Act
         throw new NotSupportedException("'linkid' has been removed");
-        //var result = await _contactService.GetAddressByLinkId(invalidLinkId);
-
-        //// Assert
-        //Assert.Null(result);
     }
+
 
     [Fact]
     public async Task GetAddressByLinkId_ErrorResponse()
     {
         // Arrange
-        string errorLinkId = "errorLinkId";
         var expectedException = new Exception("Some error occurred during repository query.");
         _repositoryAddressMock
             .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Address, bool>>>(), default))
             .ThrowsAsync(expectedException);
 
         // Act & Assert
-        throw new NotSupportedException("'linkid' has been removed");
-        //await Assert.ThrowsAsync<Exception>(() => _contactService.GetAddressByLinkId(errorLinkId));
+        throw new NotSupportedException("'linkid' has been removed"); 
     }
 
     [Fact]
