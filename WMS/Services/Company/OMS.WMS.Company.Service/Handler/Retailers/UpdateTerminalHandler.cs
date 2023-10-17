@@ -1,7 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using FluentValidation.Results;
-using Mapster;
 using OMS.WMS.Company.Data.Requests.Retailers;
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
@@ -28,10 +26,9 @@ public class UpdateTerminalHandler : IRequestHandler<UpdateTerminalCommand, OMSR
             return OMSResponse.CustomExistsResponse(result);
 
         result = ToRetailerTerminal(result, terminalRequest);
-        if (!await _retailerService.UpdateTerminal(result))
-            return OMSResponse.CustomResponse(false);
-
-        return OMSResponse.SuccessResponse(result.Adapt<RetailerTerminalDto>());
+   
+        var response = await _retailerService.UpdateTerminal(result);
+        return OMSResponse.CustomResponse(response);
     }
 
     private static ValidationResult ValidateRequest(UpdateTerminalRequest updateTerminalRequest)

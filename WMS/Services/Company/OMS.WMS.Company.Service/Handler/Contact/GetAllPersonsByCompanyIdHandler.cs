@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Query.Contacts;
 
@@ -15,9 +16,6 @@ public class GetAllPersonsByCompanyIdHandler : IRequestHandler<GetAllPersonsByCo
     public async Task<OMSResponse> Handle(GetAllPersonsByCompanyIdQuery request, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetAllPersonsByCompanyId(request.CompanyId, request.Page, request.PageSize);
-        if (response?.Count() < 1)
-            return OMSResponse.CustomExistsResponse(response);
-
-        return OMSResponse.SuccessResponse(response.Adapt<IEnumerable<PersonDto>>());
+        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<PersonDto>>());
     }
 }

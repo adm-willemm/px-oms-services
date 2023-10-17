@@ -1,4 +1,6 @@
-﻿using OMS.WMS.Company.Data;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Helpers;
+using Mapster;
 using OMS.WMS.Company.Data.Responses.Companies;
 using OMS.WMS.Company.Service.Query.Company;
 
@@ -14,8 +16,8 @@ public class GetAllCompaniesHandler : IRequestHandler<GetAllCompaniesQuery, OMSR
 
     public async Task<OMSResponse> Handle(GetAllCompaniesQuery request, CancellationToken cancellationToken)
     {
-        var response = await _companyService.GetAllCompanies(request.Page, request.PageSize, request.Filter);
-        return OMSResponse.CustomExistsResponse(new CompanyProfileListResponse { CompanyProfileResponse = response.Item1?.ToCompanyListResponse(), CurrentPage = request.Page, PageSize = request.PageSize,
+        var response = await _companyService.GetAllCompanies(request.Page, request.PageSize, request.Filter);      
+        return OMSResponse.CustomExistsResponse(new CompanyProfileListResponse {  Companies = JsonConverterExtension.ReformedJson(response.Item1).Adapt<List<CompanyDto>>(), CurrentPage = request.Page, PageSize = request.PageSize,
          TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)});
     }
 }

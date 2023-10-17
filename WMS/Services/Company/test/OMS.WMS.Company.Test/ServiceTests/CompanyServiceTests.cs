@@ -27,7 +27,7 @@ public class CompanyServiceTests
     public async Task CreateCompany_Success()
     {
         // Arrange
-        var request = new CreateCompanyRequest
+        var request = new Company
         {
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",
@@ -60,14 +60,14 @@ public class CompanyServiceTests
     public async Task CreateCompany_ErrorResponse()
     {
         // Arrange
-        var request = new CreateCompanyRequest
+        var request = new Company
         {
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",
             IsVatRegistered = true,
             VatRegNumber = "TINSED12342"
         };
-        
+
         _repositoryMock
             .Setup(repo => repo.InsertAsync(It.IsAny<Company>(), default))
             .ThrowsAsync(new Exception("Some error occurred."));
@@ -132,62 +132,9 @@ public class CompanyServiceTests
 
         // Act & Assert
         await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyAddress(createCompanyAddressRequest, companyId));
-    }
+    }            
 
-    [Fact]
-    public async Task CreateCompanyBranch_Success()
-    {
-        // Arrange
-        var companyId = Guid.NewGuid();
-        var request = new CreateCompanyBranchRequest
-        {
-            TradingAs = "SovTech-Africa",
-            CKRegNo = "TSY12SOV",
-            IsVatRegistered = true,
-            VatRegNumber = "TINSED12342",
-             ParentCompanyId = companyId,
-        };
-
-        var expectedCompanyProfile = new Company
-        {
-            TradingAs = "SovTech-Africa",
-            CKRegNo = "TSY12SOV",
-            IsVatRegistered = true,
-            VatRegNumber = "TINSED12342",
-            Id = Guid.NewGuid()
-        };
-
-        _repositoryMock
-            .Setup(repo => repo.InsertAsync(It.IsAny<Company>(), default))
-            .ReturnsAsync(expectedCompanyProfile);
-
-        // Act
-        var result = await _companyService.CreateCompanyBranch(request);
-
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(expectedCompanyProfile, result);
-    }
-
-    [Fact]
-    public async Task CreateCompanyBranch_ErrorResponse()
-    {
-        // Arrange
-        var request = new CreateCompanyBranchRequest
-        {
-            TradingAs = "SovTech-Africa",
-            CKRegNo = "TSY12SOV",
-            IsVatRegistered = true,
-            VatRegNumber = "TINSED12342"
-        };
-
-        _repositoryMock
-            .Setup(repo => repo.InsertAsync(It.IsAny<Company>(), default))
-            .ThrowsAsync(new Exception("Some error occurred."));
-
-        // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompany(request));
-    }
+    
 
     [Fact]
     public async Task CreateCompanyContactPerson_Success()

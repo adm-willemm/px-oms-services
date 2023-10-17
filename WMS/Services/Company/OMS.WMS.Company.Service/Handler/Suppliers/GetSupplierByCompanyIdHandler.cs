@@ -1,5 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using OMS.WMS.Company.Data;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Helpers;
+using Mapster;
 using OMS.WMS.Company.Service.Query.Suppliers;
 
 namespace OMS.WMS.Company.Service.Handler.Suppliers;
@@ -15,8 +16,6 @@ public class GetSupplierByCompanyIdHandler : IRequestHandler<GetSupplierByCompan
     public async Task<OMSResponse> Handle(GetSupplierByCompanyIdQuery request, CancellationToken cancellationToken)
     {
         var supplier = await _supplierService.GetSupplierByCompanyId(request.CompanyId);
-       if(supplier.IsNull())
-            return OMSResponse.CustomExistsResponse(supplier);
-        return OMSResponse.SuccessResponse(supplier.ToSupplierResponse());
+        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(supplier).Adapt<SupplierDto>());
     }
 }

@@ -15,13 +15,12 @@ public class DeleteTellerHandler : IRequestHandler<DeleteTellerCommand, OMSRespo
     {
         var tellerResponse = await _retailerService.GetTellerById(request.TellerId, request.RetailerId);
         if (tellerResponse.IsNull())
-            return OMSResponse.CustomExistsResponse(data: "Company/Teller Does not Exist");
+            return OMSResponse.CustomExistsResponse(tellerResponse, CustomResponseMessages.NotFound("Teller"));
 
         tellerResponse.IsDeleted = true;
         tellerResponse.IsActive = false;
 
-        if (!await _retailerService.UpdateTeller(tellerResponse))
-            return OMSResponse.CustomResponse(false, message: RetailerServiceCustomMessages.TellerNotUpdated);
-        return OMSResponse.SuccessResponse(tellerResponse);
+        var result = await _retailerService.UpdateTeller(tellerResponse);
+        return OMSResponse.CustomResponse(result);
     }
 }

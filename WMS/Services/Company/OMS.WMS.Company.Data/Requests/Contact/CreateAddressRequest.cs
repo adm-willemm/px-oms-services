@@ -17,4 +17,19 @@ public class CreateAddressRequest
     public string City { get; set; }
 
     public string GPSCoOrdinates { get; set; } = null!;
+    private readonly bool isActive;
+    public bool IsActive
+    {
+        get { return isActive; }
+    }
+    private readonly bool isDeleted;
+    public bool IsDeleted
+    {
+        get { return isDeleted; }
+    }
+    public CreateAddressRequest()
+    {
+        isActive = true;
+        isDeleted = false;
+    }
 }

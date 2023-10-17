@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Query.RetailerUtilities;
 
@@ -15,9 +16,6 @@ public class GetRetailerTypesHandler : IRequestHandler<GetRetailerTypesQuery, OM
     public async Task<OMSResponse> Handle(GetRetailerTypesQuery request, CancellationToken cancellationToken)
     {
         var response = await _retailerUtilityService.GetRetailerTypes();
-        if (response?.Count() < 1)
-            return OMSResponse.CustomExistsResponse(response);
-
-        return OMSResponse.SuccessResponse(response.Adapt<IEnumerable<RetailerTypeDto>>());
+        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<RetailerTypeDto>>());
     }
 }

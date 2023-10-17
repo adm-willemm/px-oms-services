@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Data.Requests.Companies;
 using OMS.WMS.Company.Service.Command.Company;
@@ -20,11 +21,11 @@ public class UpdateCompanyContactPersonHandler : IRequestHandler<UpdateCompanyCo
         var companyContactRequest = request.UpdateCompanyContactPersonRequest;
         var result = await _companyService.GetCompanyById(companyContactRequest.CompanyId);
         if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result);
+            return OMSResponse.CustomExistsResponse(result, CompanyServiceCustomMessages.CompanyNotFound);
 
         var companyContactResult = await _companyService.GetCompanyContactPerson(companyContactRequest.CompanyId, companyContactRequest.PersonId, companyContactRequest.ContactTypeId);
         if (companyContactResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyContactResult);
+            return OMSResponse.CustomExistsResponse(companyContactResult, CompanyContactServiceCustomMessages.CompanyContactNotFound);
 
         var contactType = await _contactService.GetContactTypeById(companyContactRequest.ContactTypeId);
         if (contactType.IsNull())
@@ -33,7 +34,7 @@ public class UpdateCompanyContactPersonHandler : IRequestHandler<UpdateCompanyCo
         companyContactResult = UpdateCompanyContact(companyContactResult, companyContactRequest);
         if (!await _companyService.UpdateCompanyContact(companyContactResult))
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(companyContactResult.Adapt<CompanyContactPersonDto>());
+        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(companyContactResult).Adapt<CompanyContactPersonDto>());
     }
 
     private static CompanyContactPerson UpdateCompanyContact(CompanyContactPerson company, UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest)

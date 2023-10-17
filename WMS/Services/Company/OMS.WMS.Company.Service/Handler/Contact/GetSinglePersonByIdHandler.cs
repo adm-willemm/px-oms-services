@@ -1,5 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Query.Contacts;
 
@@ -16,9 +16,6 @@ public class GetSinglePersonByIdHandler : IRequestHandler<GetSinglePersonByIdQue
     public async Task<OMSResponse> Handle(GetSinglePersonByIdQuery request, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetPersonByPersonId(request.PersonId);
-        if (response.IsNull())
-            return OMSResponse.CustomExistsResponse(response);
-
-        return OMSResponse.SuccessResponse(response.Adapt<PersonDto>());
+        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<PersonDto>());
     }
 }
