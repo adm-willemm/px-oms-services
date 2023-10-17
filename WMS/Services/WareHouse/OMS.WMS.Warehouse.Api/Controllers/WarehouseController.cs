@@ -42,6 +42,15 @@ public class WarehouseController : ControllerBase
     }
 
     [Produces("application/json")]
+    [HttpPatch, Route("UpdateWarehouse/{companyId}/{warehouseId}")]
+    public async Task<IActionResult> UpdateWarehouse(UpdateWarehouseRequest updateWarehouseRequest, Guid companyId , Guid warehouseId)
+    {
+        var response = await _mediator.Send(new UpdateWarehouseCommand(updateWarehouseRequest, companyId, warehouseId));
+        return StatusCode(response.ResponseCode, response.ResponseData);
+    }
+
+
+    [Produces("application/json")]
     [HttpDelete, Route("DeleteWarehouse/{companyId}/{warehouseId}")]
     public async Task<IActionResult> DeleteWarehouse(Guid warehouseId, Guid companyId)
     {

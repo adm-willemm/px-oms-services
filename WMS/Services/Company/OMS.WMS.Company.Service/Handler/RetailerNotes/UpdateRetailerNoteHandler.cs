@@ -16,7 +16,7 @@ public class UpdateRetailerNoteHandler : IRequestHandler<UpdateRetailerNoteComma
     public async Task<OMSResponse> Handle(UpdateRetailerNoteCommand request, CancellationToken cancellationToken)
     {
         var notesRequest = request.UpdateRetailerNoteRequest;
-        var response = await _noteService.GetRetailerNote(notesRequest.RetailerNoteId, request.RetailerId);
+        var response = await _noteService.GetRetailerNote(notesRequest.RetailerNoteId, notesRequest.RetailerId);
 
         if (response.IsNull())
             return OMSResponse.CustomExistsResponse(response);

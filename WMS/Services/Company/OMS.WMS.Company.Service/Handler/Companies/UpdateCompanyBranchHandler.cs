@@ -17,11 +17,12 @@ public class UpdateCompanyBranchHandler : IRequestHandler<UpdateCompanyBranchCom
 
     public async Task<OMSResponse> Handle(UpdateCompanyBranchCommand request, CancellationToken cancellationToken)
     {
-        var result = await _companyService.GetCompanyById(request.CompanyId);
+        var updateCompanyRequest = request.UpdateCompanyBranchRequest;
+        var result = await _companyService.GetCompanyById(updateCompanyRequest.CompanyId);
         if (result.IsNull())
             return OMSResponse.CustomExistsResponse(result.Adapt<List<CompanyProfileResponse>>());
 
-        result = UpdateCompanyBranch(result, request.UpdateCompanyBranchRequest);
+        result = UpdateCompanyBranch(result, updateCompanyRequest);
 
         if (!await _companyService.UpdateCompany(result))
             return OMSResponse.CustomResponse(false);

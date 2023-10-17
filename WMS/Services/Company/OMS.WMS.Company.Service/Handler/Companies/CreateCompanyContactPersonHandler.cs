@@ -18,7 +18,7 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
     public async Task<OMSResponse> Handle(CreateCompanyContactPersonCommand request, CancellationToken cancellationToken)
     {
         var newCompanyContactRequest = request.CreateCompanyContactPersonRequest;
-        var companyResult = await _companyService.GetCompanyById(request.CompanyId);
+        var companyResult = await _companyService.GetCompanyById(newCompanyContactRequest.CompanyId);
         if (companyResult.IsNull())
             return OMSResponse.CustomExistsResponse(companyResult);
 
@@ -27,7 +27,7 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
         if (personResult.IsNull())
             return OMSResponse.CustomExistsResponse(personResult);
 
-        var result = await _companyService.GetCompanyContactPerson(request.CompanyId, newCompanyContactRequest.PersonId, newCompanyContactRequest.ContactTypeId);
+        var result = await _companyService.GetCompanyContactPerson(newCompanyContactRequest.CompanyId, newCompanyContactRequest.PersonId, newCompanyContactRequest.ContactTypeId);
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result);
 
@@ -35,7 +35,7 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
         if (contactType.IsNull())
             return OMSResponse.BadRequestResponse("Contact Type Does Not Exist");
 
-        var response = await _companyService.CreateCompanyContactPerson(newCompanyContactRequest, request.CompanyId);
+        var response = await _companyService.CreateCompanyContactPerson(newCompanyContactRequest, newCompanyContactRequest.CompanyId);
 
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);

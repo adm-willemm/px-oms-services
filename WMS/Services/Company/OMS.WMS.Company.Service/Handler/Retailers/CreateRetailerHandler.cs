@@ -17,14 +17,15 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSR
 
     public async Task<OMSResponse> Handle(CreateRetailerCommand request, CancellationToken cancellationToken)
     {
-        var validationResult = ValidateRequest(request.CreateRetailerProfileRequest);
+        var createRetailerRequest = request.CreateRetailerProfileRequest;
+        var validationResult = ValidateRequest(createRetailerRequest);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var result = await _retailerService.GetRetailerById(request.CompanyId);
+        var result = await _retailerService.GetRetailerById(createRetailerRequest.CompanyId);
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result);
-        var response = await _retailerService.CreateRetailerProfile(request.CreateRetailerProfileRequest, request.CompanyId);
+        var response = await _retailerService.CreateRetailerProfile(createRetailerRequest, createRetailerRequest.CompanyId);
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
         return OMSResponse.SuccessResponse(response.ToRetailerResponse());

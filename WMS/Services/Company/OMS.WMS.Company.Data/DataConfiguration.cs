@@ -32,7 +32,7 @@ public static class DataConfiguration
         IsSST = request.IsSST
     };
 
-    public static RetailerTerminal ToRetailerTerminalDto(this CreateTerminalRequest request, Guid companyId)
+    public static RetailerTerminal ToRetailerTerminalDto(this CreateTerminalRequest request)
 
     => new()
     {
@@ -42,7 +42,7 @@ public static class DataConfiguration
         CommisionClass = request.CommisionClass,
         ActivationDate = request.ActivationDate,
         TerminalTypeId = request.TerminalTypeId,
-        CompanyId = companyId,
+        CompanyId = request.RetailerId,
         RetailerTellerId = request.RetailerTellerId
     };
 
@@ -223,10 +223,10 @@ public static class DataConfiguration
     #endregion
 
     #region RetailerNotes
-    public static RetailerNote ToRetailerNotesDb(this CreateRetailerNoteRequest request, Guid retailerId)
+    public static RetailerNote ToRetailerNotesDb(this CreateRetailerNoteRequest request)
     => new()
     {
-        RetailerId = retailerId,
+        RetailerId = request.RetailerId,
         Description = request.Description,
     };
 

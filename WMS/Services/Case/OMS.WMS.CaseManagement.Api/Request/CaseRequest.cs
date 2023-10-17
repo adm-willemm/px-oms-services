@@ -80,3 +80,9 @@ public record UpdateCaseRequest
 
     public Guid? ReferenceCRMCaseId { get; set; }
 }
+
+public record DeleteCaseRequest
+{
+    public Guid? CaseId { get; set; }
+}
+

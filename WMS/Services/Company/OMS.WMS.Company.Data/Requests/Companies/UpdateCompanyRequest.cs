@@ -2,6 +2,7 @@
 
 public class UpdateCompanyRequest
 {
+    public Guid CompanyId { get; set; }
     public int CompanyTypeId { get; set; }
     public string CKRegNo { get; set; } = null!;
     public string Code { get; set; } = null!;

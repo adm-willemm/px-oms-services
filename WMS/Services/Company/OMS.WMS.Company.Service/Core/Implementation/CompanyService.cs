@@ -1,10 +1,9 @@
 ﻿using BuildingBlocks.Domain.Enums;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Data;
 using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Data.Requests.Companies;
-using System.Drawing.Printing;
+using OMS.WMS.Data;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 using BuildingBlocks.Domain.Entities;
@@ -33,7 +32,7 @@ public class CompanyService : ICompanyService
     public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
     => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.Adapt<CompanyAddress>());
 
-    public async Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest, Guid companyId)
+    public async Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
     => await _repository.InsertAsync(createCompanyBranchRequest.Adapt<Company>());
 
     public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId)
@@ -43,7 +42,7 @@ public class CompanyService : ICompanyService
     => await _repository.UpdateAsync(company);
 
     public async Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress)
-    => await _companyAddressRepository.UpdateAsync(companyAddress);
+    => await _companyAddressRepository.UpdateAsync(companyAddress);      
 
     public async Task<List<Company>> GetAllCompanies(GetCompanyFilter filter)
     {
@@ -92,13 +91,8 @@ public class CompanyService : ICompanyService
         if (filter.CompanyContext == CompanyTypeEnum.Supplier)
             response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
 
-        if (filter.CompanyContext == CompanyTypeEnum.None)
-            response = response.Where(x => x.RetailerProfile == null).Include(e => e.Supplier).Include(e => e.Courier);
-
         if (filter.Status.HasValue)
-        {
             response = response.Where(e => e.IsActive == filter.Status);
-        }
 
         return response;
     }
@@ -113,7 +107,7 @@ public class CompanyService : ICompanyService
     => await _companyAddressRepository.GetAllAsync(x => x.CompanyId == companyId);
 
     public async Task<Company> GetCompanyById(Guid id)
-    => await _repository.GetAsync(x => x.Id == id && !x.IsDeleted);
+    => await _repository.GetAsync(x => x.Id == id);
 
     public async Task<Company> GetCompanyByRegistrationId(string regId)
     => await _repository.GetAsync(x => x.CKRegNo == regId);

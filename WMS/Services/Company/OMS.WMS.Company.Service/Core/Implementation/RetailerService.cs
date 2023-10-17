@@ -33,13 +33,11 @@ public class RetailerService : IRetailerService
             if (!string.IsNullOrEmpty(getRetailerFilter.RetailerId))
                 response.Where(e => e.RetailerId == getRetailerFilter.RetailerId);
 
-            if (getRetailerFilter.RetailerStatusId > 0)
-                response.Where(e => e.RetailerStatusId == getRetailerFilter.RetailerStatusId);
-
             if (getRetailerFilter.RetailerTypeId > 0)
                 response.Where(e => e.RetailerTypeId == getRetailerFilter.RetailerTypeId);
-
-           response.Where(e => e.IsActive == getRetailerFilter.Status);
+            
+            if (getRetailerFilter.Status.HasValue)
+                response.Where(e => e.IsActive == getRetailerFilter.Status);
         }
 
         response.Include(e => e.RetailerType).Include(e => e.StoreTypeNavigation).Include(e => e.FinancialClass).Include(e => e.Company);

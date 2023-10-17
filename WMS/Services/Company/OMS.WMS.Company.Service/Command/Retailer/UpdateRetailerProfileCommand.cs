@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Company.Service.Command.Retailer;
 
-public record UpdateRetailerProfileCommand(UpdateRetailerProfileRequest UpdateRetailerProfileRequest, Guid CompanyId) : IRequest<OMSResponse>;
+public record UpdateRetailerProfileCommand(UpdateRetailerProfileRequest UpdateRetailerProfileRequest) : IRequest<OMSResponse>;

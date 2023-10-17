@@ -2,5 +2,7 @@
 
 public class UpdateTellerStatusRequest
 {
-    public bool IsActive { get; set; }
+    public bool IsActive { get; set; } = true;
+    public Guid TellerId { get; set; }
+    public Guid RetailerId { get; set; }
 }

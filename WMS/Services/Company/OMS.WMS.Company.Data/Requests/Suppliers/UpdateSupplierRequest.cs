@@ -8,4 +8,5 @@ public class UpdateSupplierRequest
     public string Code { get; set; }
     [Required]
     public string Description { get; set; }
+    public Guid CompanyId { get; set; }
 }
