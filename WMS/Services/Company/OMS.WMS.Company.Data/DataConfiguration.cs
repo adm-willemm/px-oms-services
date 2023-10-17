@@ -13,7 +13,7 @@ using OMS.WMS.Company.Data.Responses.Supplier;
 
 namespace OMS.WMS.Company.Data;
 using BuildingBlocks.Domain.Entities;
-
+using OMS.WMS.Company.Data.Responses.CompanyAddresses;
 
 public static class DataConfiguration
 {
@@ -410,6 +410,12 @@ public static class DataConfiguration
         PostalCode = createAddressRequest.PostalCode,
         RegionId = createAddressRequest.RegionId
     };
+
+    private static CompanyAddressesResponse ToAddressResponse(this CompanyAddress companyAddress)
+        => new()
+        {
+
+        };
     #endregion
 
     #region Person

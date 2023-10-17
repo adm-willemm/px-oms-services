@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Command.Company;
 
@@ -16,12 +17,11 @@ public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCom
     {
         var result = await _companyService.GetCompanyByCompanyName(request.CreateCompanyBranchRequest.TradingAs);
         if (result.IsNotNull())
-            return OMSResponse.CustomObjectExistsResponse(result.Adapt<CompanyDto>());
+            return OMSResponse.CustomObjectExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>());  
 
-        var response = await _companyService.CreateCompanyBranch(request.CreateCompanyBranchRequest);
-
-        if (response.IsNull())
+        result = await _companyService.CreateCompanyBranch(request.CreateCompanyBranchRequest);
+        if (result.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.Adapt<CompanyDto>());
+        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>());
     }
 }
