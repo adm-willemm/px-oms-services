@@ -2,6 +2,7 @@
 
 public class CreatePersonRequest
 {
+    public Guid CompanyId { get; set; }
     public int TitleId { get; set; }
 
     public int GenderId { get; set; }
@@ -23,4 +24,19 @@ public class CreatePersonRequest
     public string EmployeeNumber { get; set; }
 
     public string Department { get; set; }
+    private readonly bool isActive;
+    public bool IsActive
+    {
+        get { return isActive; }
+    }
+    private readonly bool isDeleted;
+    public bool IsDeleted
+    {
+        get { return isDeleted; }
+    }
+    public CreatePersonRequest()
+    {
+        isActive = true;
+        isDeleted = false;
+    }
 }

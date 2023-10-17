@@ -1,5 +1,4 @@
 ﻿using OMS.WMS.Data;
-using OMS.WMS.Company.Api.Controllers;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 using BuildingBlocks.Domain.Entities;
@@ -84,7 +83,7 @@ public class CompanyServiceTests
         int addressTypeId = 2;
         bool isPrimary = true;
         var addressId = Guid.NewGuid();
-        var createCompanyAddressRequest = new CreateCompanyAddressRequest
+        var createCompanyAddressRequest = new CompanyAddress
         {
             AddressTypeId = addressTypeId,
             IsPrimary = isPrimary,
@@ -104,7 +103,7 @@ public class CompanyServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _companyService.CreateCompanyAddress(createCompanyAddressRequest, companyId);
+        var result = await _companyService.CreateCompanyAddress(createCompanyAddressRequest);
 
         // Assert
         Assert.NotNull(result);
@@ -119,7 +118,7 @@ public class CompanyServiceTests
         int addressTypeId = 2;
         bool isPrimary = true;
         var addressId = Guid.NewGuid();
-        var createCompanyAddressRequest = new CreateCompanyAddressRequest
+        var createCompanyAddressRequest = new CompanyAddress
         {
             AddressTypeId = addressTypeId,
             IsPrimary = isPrimary,
@@ -131,7 +130,7 @@ public class CompanyServiceTests
             .ThrowsAsync(new Exception("Some error occurred."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyAddress(createCompanyAddressRequest, companyId));
+        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyAddress(createCompanyAddressRequest));
     }            
 
     

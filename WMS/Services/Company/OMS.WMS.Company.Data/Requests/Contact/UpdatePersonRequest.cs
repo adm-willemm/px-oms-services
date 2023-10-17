@@ -3,6 +3,7 @@
 public class UpdatePersonRequest
 {
     public int TitleId { get; set; }
+    public Guid PersonId { get; set; }
 
     public int GenderId { get; set; }
 

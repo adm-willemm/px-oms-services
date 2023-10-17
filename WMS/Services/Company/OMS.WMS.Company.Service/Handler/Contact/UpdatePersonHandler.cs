@@ -25,14 +25,13 @@ public class UpdatePersonHandler : IRequestHandler<UpdatePersonCommand, OMSRespo
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var person = await _contactService.GetPersonByPersonId(request.PersonId);
+        var person = await _contactService.GetPersonByPersonId(personRequest.PersonId);
         if (person.IsNull())
-            return OMSResponse.CustomExistsResponse(person);
+            return OMSResponse.CustomExistsResponse(person, CustomResponseMessages.NotFound("Person"));
 
         person = ToPerson(person, personRequest);
         if (!await _contactService.UpdatePerson(person))
             return OMSResponse.CustomResponse(false);
-
         return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(person).Adapt<PersonDto>());
     }
 
