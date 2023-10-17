@@ -1,12 +1,11 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using FluentValidation.Results;
 using Mapster;
 using OMS.WMS.Company.Data.Requests.Retailer;
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
-using OMS.WMS.Company.Data;
-using BuildingBlocks.Infrastructure.Helpers;
 
 namespace OMS.WMS.Company.Service.Handler.Retailers;
 
@@ -30,10 +29,9 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerTerminalDto>(), CustomResponseMessages.AlreadyExists("Terminal"));
      
-        var response = await _retailerService.CreateTerminal(createTerminal.ToRetailerTerminalDto());
+        var response = await _retailerService.CreateTerminal(createTerminal.Adapt<RetailerTerminal>());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
-
         return OMSResponse.CreatedResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerTerminalDto>());
     }
 

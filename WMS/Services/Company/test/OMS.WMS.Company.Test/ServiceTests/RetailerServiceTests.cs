@@ -395,7 +395,7 @@ public class RetailerServiceTests
         var retailerId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
 
-        var createTerminalRequest = new CreateTerminalRequest
+        var createTerminalRequest = new RetailerTerminal
         {
             TemplateName = "test",
             FinancialClass = "123TYS",
@@ -404,14 +404,14 @@ public class RetailerServiceTests
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
-             RetailerId = retailerId
+            CompanyId = retailerId
         };
 
         _repositoryTerminalMock.Setup(repo => repo.InsertAsync(It.IsAny<RetailerTerminal>(), default))
           .ThrowsAsync(new Exception("Failed to insert retailer teller."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTerminal(createTerminalRequest.ToRetailerTerminalDto()));
+        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTerminal(createTerminalRequest));
     }
 
     [Fact]

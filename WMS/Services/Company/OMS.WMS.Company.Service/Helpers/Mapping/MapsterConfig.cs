@@ -10,11 +10,13 @@ namespace OMS.WMS.Company.Service.Helpers.Mapping;
 
 using BuildingBlocks.Domain.Entities;
 using OMS.WMS.Company.Data.Requests.Companies;
+using OMS.WMS.Company.Data.Requests.Retailer;
 
 public static class MapsterConfig
 {
     public static void AddMapster(this IServiceCollection services)
-    {
+    { 
+        TypeAdapterConfig<string, List<TerminalTypeDto>>.NewConfig().MapWith(str => JsonConvert.DeserializeObject<List<TerminalTypeDto>>(str));
         TypeAdapterConfig<string, List<CompanyDto>>.NewConfig().MapWith(str => JsonConvert.DeserializeObject<List<CompanyDto>>(str));
         TypeAdapterConfig<string, List<CompanyAddressDto>>.NewConfig().MapWith(str => JsonConvert.DeserializeObject<List<CompanyAddressDto>>(str));
         TypeAdapterConfig<string, CompanyAddressDto>.NewConfig().MapWith(str => JsonConvert.DeserializeObject<CompanyAddressDto>(str));
@@ -105,6 +107,51 @@ public static class MapsterConfig
                 .Map(dest => dest.BBBEECertificateExpiryDate, src => src.BBBEECertificateExpiryDate)
                 .Map(dest => dest.BBBEEAffidavitDate, src => src.BBBEEAffidavitDate)
                 .Map(dest => dest.BBBEEAffidavitExpiryDate, src => src.BBBEEAffidavitExpiryDate);
+        TypeAdapterConfig<CreateRetailerProfileRequest, RetailerProfile>
+                .NewConfig()
+                .Map(dest => dest.CompanyId, src => src.CompanyId)
+                .Map(dest => dest.RetailerTypeId, src => src.RetailerTypeId)
+                .Map(dest => dest.FinancialClassId, src => src.FinancialClassId)
+                .Map(dest => dest.ApprovedBy, src => src.ApprovedBy)
+                .Map(dest => dest.Code, src => src.Code)
+                .Map(dest => dest.CashingType, src => src.CashingType)
+                .Map(dest => dest.CommissionClass, src => src.CommissionClass)
+                .Map(dest => dest.DepositAmount, src => src.DepositAmount)
+                .Map(dest => dest.IsAutoCash, src => src.IsAutoCash)
+                .Map(dest => dest.ITCRiskScore, src => src.ITCRiskScore)
+                .Map(dest => dest.ITCRiskType, src => src.ITCRiskType)
+                .Map(dest => dest.MagisterialDistrict, src => src.MagisterialDistrict)
+                .Map(dest => dest.OnlinePriv, src => src.OnlinePriv)
+                .Map(dest => dest.OnlineType, src => src.OnlineType)
+                .Map(dest => dest.RetailerStatusId, src => src.RetailerStatusId)
+                .Map(dest => dest.RetailerId, src => src.RetailerId)
+                .Map(dest => dest.StoreTypeId, src => src.StoreTypeId)
+                .Map(dest => dest.StoreType, src => src.StoreType)
+                .Map(dest => dest.IsActive, src => src.IsActive)
+                .Map(dest => dest.IsDeleted, src => src.IsDeleted);
+        TypeAdapterConfig<CreateTellerRequest, RetailerTeller>
+                .NewConfig()
+                .Map(dest => dest.DefaultLangCode, src => src.DefaultLangCode)
+                .Map(dest => dest.FinancialClass, src => src.FinancialClass)
+                .Map(dest => dest.TellerType, src => src.TellerType)
+                .Map(dest => dest.TellerNumber, src => src.TellerNumber)
+                .Map(dest => dest.TemplateName, src => src.TemplateName)
+                .Map(dest => dest.CompanyId, src => src.RetailerId)
+                .Map(dest => dest.IsSST, src => src.IsSST)
+                .Map(dest => dest.IsActive, src => src.IsActive)
+                .Map(dest => dest.IsDeleted, src => src.IsDeleted);
+        TypeAdapterConfig<CreateTerminalRequest, RetailerTerminal>
+                .NewConfig()
+                .Map(dest => dest.TemplateName, src => src.TemplateName)
+                .Map(dest => dest.TerminalNumber, src => src.TerminalNumber)
+                .Map(dest => dest.FinancialClass, src => src.FinancialClass)
+                .Map(dest => dest.CommisionClass, src => src.CommisionClass)
+                .Map(dest => dest.ActivationDate, src => src.ActivationDate)
+                .Map(dest => dest.TerminalTypeId, src => src.TerminalTypeId)
+                .Map(dest => dest.CompanyId, src => src.RetailerId)
+                .Map(dest => dest.RetailerTellerId, src => src.RetailerTellerId)
+                .Map(dest => dest.IsActive, src => src.IsActive)
+                .Map(dest => dest.IsDeleted, src => src.IsDeleted);
 
         TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
         TypeAdapterConfig.GlobalSettings.EnableJsonMapping();

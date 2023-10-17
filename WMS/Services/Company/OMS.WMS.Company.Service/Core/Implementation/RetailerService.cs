@@ -71,11 +71,11 @@ public class RetailerService : IRetailerService
     public async Task<RetailerTerminal> GetTerminalById(Guid terminalId)
     => await _repositoryTerminal.GetAsync(x => x.Id == terminalId);
 
-    public async Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest)
-    => await _repository.InsertAsync(createRetailerProfileRequest.ToRetailerDb());
+    public async Task<RetailerProfile> CreateRetailerProfile(RetailerProfile retailerProfile)
+    => await _repository.InsertAsync(retailerProfile);
 
-    public async Task<RetailerTeller> CreateTeller(CreateTellerRequest createTellerRequest, Guid retailerId)
-    => await _repositoryTeller.InsertAsync(createTellerRequest.ToRetailerTellerDto().Adapt<RetailerTeller>());
+    public async Task<RetailerTeller> CreateTeller(RetailerTeller retailerTeller)
+    => await _repositoryTeller.InsertAsync(retailerTeller);
 
     public async Task<RetailerTeller> GetTellerById(Guid id, Guid retailerId)
     => await _repositoryTeller.GetAsync(x => x.Id == id && x.CompanyId == retailerId);

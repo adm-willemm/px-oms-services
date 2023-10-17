@@ -25,7 +25,7 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerTellerDto>(), CustomResponseMessages.AlreadyExists("Teller"));
         
-        var response = await _retailerService.CreateTeller(createTellerRequest, createTellerRequest.RetailerId);
+        var response = await _retailerService.CreateTeller(createTellerRequest.Adapt<RetailerTeller>());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
 
