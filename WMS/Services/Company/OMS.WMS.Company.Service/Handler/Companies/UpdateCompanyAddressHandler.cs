@@ -20,11 +20,11 @@ public class UpdateCompanyAddressHandler : IRequestHandler<UpdateCompanyAddressC
         var companyAddressRequest = request.UpdateCompanyAddressRequest;
         var result = await _companyService.GetCompanyById(companyAddressRequest.CompanyId);
         if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result, CompanyServiceCustomMessages.CompanyNotFound);
+            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
 
         var companyAddressResult = await _companyService.GetCompanyAddress(companyAddressRequest.CompanyId, companyAddressRequest.AddressId, companyAddressRequest.AddressTypeId);
         if (companyAddressResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyAddressResult, AddressServiceCustomMessages.AddressNotFound);
+            return OMSResponse.CustomExistsResponse(companyAddressResult, CustomResponseMessages.NotFound("Address"));
 
         companyAddressResult = UpdateCompanyAddress(companyAddressResult, companyAddressRequest);
         if (!await _companyService.UpdateCompanyAddress(companyAddressResult))

@@ -21,7 +21,7 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
         var newCompanyContactRequest = request.CreateCompanyContactPersonRequest;
         var companyResult = await _companyService.GetCompanyById(newCompanyContactRequest.CompanyId);
         if (companyResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyResult, CompanyServiceCustomMessages.CompanyNotFound);
+            return OMSResponse.CustomExistsResponse(companyResult, CustomResponseMessages.NotFound("Company"));
 
         var personResult = await _contactService.GetPersonByPersonId(newCompanyContactRequest.PersonId);
         if (personResult.IsNull())
@@ -33,7 +33,7 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
 
         var contactType = await _contactService.GetContactTypeById(newCompanyContactRequest.ContactTypeId);
         if (contactType.IsNull())
-            return OMSResponse.BadRequestResponse("Contact Type Does Not Exist");
+            return OMSResponse.CustomExistsResponse(contactType, CustomResponseMessages.NotFound("Contact Type"));
 
         result = await _companyService.CreateCompanyContactPerson(newCompanyContactRequest.Adapt<CompanyContactPerson>());
 

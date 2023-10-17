@@ -3,7 +3,7 @@ using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Query.Contacts;
 
-namespace OMS.WMS.Company.Service.Handler.Contact;
+namespace OMS.WMS.Company.Service.Handler.Addresses;
 
 public class GetAddressByIdHandler : IRequestHandler<GetAddressByIdQuery, OMSResponse>
 {
@@ -16,6 +16,6 @@ public class GetAddressByIdHandler : IRequestHandler<GetAddressByIdQuery, OMSRes
     public async Task<OMSResponse> Handle(GetAddressByIdQuery request, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetAddressById(request.AddressId);
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<AddressDto>());
+        return OMSResponse.CustomExistsResponse(response.ReformedJson().Adapt<AddressDto>());
     }
 }
