@@ -53,6 +53,7 @@ try
     builder.Services.AddTransient<ICompanyUtilityService, CompanyUtilityService>();
     builder.Services.AddTransient<IRetailerNoteService, RetailerNoteService>();
     builder.Services.AddTransient<ISupplierService, SupplierService>();
+    builder.Services.AddTransient<IRegionService, RegionService>();
     builder.Services.AddTransient<IReportManager, ReportManager>();
 
 

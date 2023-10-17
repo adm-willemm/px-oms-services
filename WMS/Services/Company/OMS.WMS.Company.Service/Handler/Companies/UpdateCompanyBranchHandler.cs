@@ -20,7 +20,7 @@ public class UpdateCompanyBranchHandler : IRequestHandler<UpdateCompanyBranchCom
         var updateCompanyRequest = request.UpdateCompanyBranchRequest;
         var result = await _companyService.GetCompanyById(updateCompanyRequest.CompanyId);
         if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result, CompanyServiceCustomMessages.CompanyNotFound);
+            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
 
         result = UpdateCompanyBranch(result, updateCompanyRequest);
 

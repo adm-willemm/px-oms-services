@@ -19,7 +19,7 @@ public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, OMSRes
     {
         var result = await _companyService.GetCompanyByCompanyName(request.CreateCompanyRequest.TradingAs);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>(), CompanyServiceCustomMessages.CompanyAlreadyExists);
+            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>(), CustomResponseMessages.AlreadyExists("Company"));
 
         result = await _companyService.CreateCompany(request.CreateCompanyRequest.Adapt<Company>());
         if (result.IsNull())

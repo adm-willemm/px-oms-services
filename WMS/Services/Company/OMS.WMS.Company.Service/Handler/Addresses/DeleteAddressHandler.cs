@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.Company.Service.Command.Contacts;
 
-namespace OMS.WMS.Company.Service.Handler.Contact;
+namespace OMS.WMS.Company.Service.Handler.Addresses;
 
 public class DeleteAddressHandler : IRequestHandler<DeleteAddressCommand, OMSResponse>
 {

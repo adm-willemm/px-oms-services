@@ -21,15 +21,15 @@ public class UpdateCompanyContactPersonHandler : IRequestHandler<UpdateCompanyCo
         var companyContactRequest = request.UpdateCompanyContactPersonRequest;
         var result = await _companyService.GetCompanyById(companyContactRequest.CompanyId);
         if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result, CompanyServiceCustomMessages.CompanyNotFound);
+            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
 
         var companyContactResult = await _companyService.GetCompanyContactPerson(companyContactRequest.CompanyId, companyContactRequest.PersonId, companyContactRequest.ContactTypeId);
         if (companyContactResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyContactResult, CompanyContactServiceCustomMessages.CompanyContactNotFound);
+            return OMSResponse.CustomExistsResponse(companyContactResult, CustomResponseMessages.NotFound("Company Contact Person"));
 
         var contactType = await _contactService.GetContactTypeById(companyContactRequest.ContactTypeId);
         if (contactType.IsNull())
-            return OMSResponse.BadRequestResponse("Contact Type Does Not Exist");
+            return OMSResponse.CustomExistsResponse(contactType, CustomResponseMessages.NotFound("Contact Type"));
 
         companyContactResult = UpdateCompanyContact(companyContactResult, companyContactRequest);
         if (!await _companyService.UpdateCompanyContact(companyContactResult))
