@@ -8,6 +8,9 @@ using System.Reflection;
 
 namespace OMS.WMS.Company.Service.Helpers.Mapping;
 
+using BuildingBlocks.Domain.Entities;
+using OMS.WMS.Company.Data.Requests.Companies;
+
 public static class MapsterConfig
 {
     public static void AddMapster(this IServiceCollection services)
@@ -45,7 +48,64 @@ public static class MapsterConfig
         TypeAdapterConfig<string, List<RetailerTellerDto>>.NewConfig().MapWith(str => JsonConvert.DeserializeObject<List<RetailerTellerDto>>(str));
         TypeAdapterConfig<string, RetailerTerminalDto>.NewConfig().MapWith(str => JsonConvert.DeserializeObject<RetailerTerminalDto>(str));
         TypeAdapterConfig<string, List<RetailerTerminalDto>>.NewConfig().MapWith(str => JsonConvert.DeserializeObject<List<RetailerTerminalDto>>(str));
-        //AddressDto
+        TypeAdapterConfig<CreateCompanyRequest, Company>
+                .NewConfig()
+                .Map(dest => dest.BBBEEAffidavit, src => src.BBBEEAffidavit)
+                .Map(dest => dest.BBBEECertificate, src => src.BBBEECertificate)
+                .Map(dest => dest.BusinessCategory, src => src.BusinessCategory)
+                .Map(dest => dest.CKRegNo, src => src.CKRegNo)
+                .Map(dest => dest.Code, src => src.Code)
+                .Map(dest => dest.RefCompanyId, src => src.RefCompanyId)
+                .Map(dest => dest.CompanyTypeId, src => src.CompanyTypeId)
+                .Map(dest => dest.EvoClientId, src => src.EvoClientId)
+                .Map(dest => dest.EvoIntegrated, src => src.EvoIntegrated)
+                .Map(dest => dest.IsVatRegistered, src => src.IsVatRegistered)
+                .Map(dest => dest.LibraryDir, src => src.LibraryDir)
+                .Map(dest => dest.MerchantId, src => src.MerchantId)
+                .Map(dest => dest.RegionId, src => src.RegionId)
+                .Map(dest => dest.CompanyName, src => src.CompanyName)
+                .Map(dest => dest.SequenceNumber, src => src.SequenceNumber)
+                .Map(dest => dest.TaxName, src => src.TaxName)
+                .Map(dest => dest.TradingAs, src => src.TradingAs)
+                .Map(dest => dest.VatRegNumber, src => src.VatRegNumber)
+                .Map(dest => dest.IsActive, src => src.IsActive)
+                .Map(dest => dest.IsDeleted, src => src.IsDeleted)
+                .Map(dest => dest.RouteId, src => src.RouteId)
+                .Map(dest => dest.BBBEECertificateDate, src => src.BBBEECertificateDate)
+                .Map(dest => dest.BBBEECertificateExpiryDate, src => src.BBBEECertificateExpiryDate)
+                .Map(dest => dest.BBBEEAffidavitDate, src => src.BBBEEAffidavitDate)
+                .Map(dest => dest.BBBEEAffidavitExpiryDate, src => src.BBBEEAffidavitExpiryDate);
+        TypeAdapterConfig<CreateCompanyBranchRequest, Company>
+                .NewConfig()
+                .Map(dest => dest.BBBEEAffidavit, src => src.BBBEEAffidavit)
+                .Map(dest => dest.BBBEECertificate, src => src.BBBEECertificate)
+                .Map(dest => dest.BusinessCategory, src => src.BusinessCategory)
+                .Map(dest => dest.CKRegNo, src => src.CKRegNo)
+                .Map(dest => dest.Code, src => src.Code)
+                .Map(dest => dest.RefCompanyId, src => src.RefCompanyId)
+                .Map(dest => dest.CompanyTypeId, src => src.CompanyTypeId)
+                .Map(dest => dest.EvoClientId, src => src.EvoClientId)
+                .Map(dest => dest.EvoIntegrated, src => src.EvoIntegrated)
+                .Map(dest => dest.IsVatRegistered, src => src.IsVatRegistered)
+                .Map(dest => dest.LibraryDir, src => src.LibraryDir)
+                .Map(dest => dest.MerchantId, src => src.MerchantId)
+                .Map(dest => dest.RegionId, src => src.RegionId)
+                .Map(dest => dest.CompanyName, src => src.CompanyName)
+                .Map(dest => dest.SequenceNumber, src => src.SequenceNumber)
+                .Map(dest => dest.TaxName, src => src.TaxName)
+                .Map(dest => dest.TradingAs, src => src.TradingAs)
+                .Map(dest => dest.VatRegNumber, src => src.VatRegNumber)
+                .Map(dest => dest.BillToParentCompanyId, src => src.ParentCompanyId)
+                .Map(dest => dest.ParentCompanyId, src => src.ParentCompanyId)
+                .Map(dest => dest.HeadOfficeCompId, src => src.ParentCompanyId)
+                .Map(dest => dest.IsActive, src => src.IsActive)
+                .Map(dest => dest.IsDeleted, src => src.IsDeleted)
+                .Map(dest => dest.RouteId, src => src.RouteId)  
+                .Map(dest => dest.BBBEECertificateDate, src => src.BBBEECertificateDate)
+                .Map(dest => dest.BBBEECertificateExpiryDate, src => src.BBBEECertificateExpiryDate)
+                .Map(dest => dest.BBBEEAffidavitDate, src => src.BBBEEAffidavitDate)
+                .Map(dest => dest.BBBEEAffidavitExpiryDate, src => src.BBBEEAffidavitExpiryDate);
+
         TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
         TypeAdapterConfig.GlobalSettings.EnableJsonMapping();
         TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

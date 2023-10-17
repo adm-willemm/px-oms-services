@@ -6,6 +6,8 @@ using OMS.WMS.Company.Service.Command.Company;
 
 namespace OMS.WMS.Company.Service.Handler.Company;
 
+using BuildingBlocks.Domain.Entities;
+
 public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCommand, OMSResponse>
 {
     private readonly ICompanyService _companyService;
@@ -19,7 +21,7 @@ public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCom
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>(), CompanyServiceCustomMessages.CompanyAlreadyExists);  
 
-        result = await _companyService.CreateCompanyBranch(request.CreateCompanyBranchRequest);
+        result = await _companyService.CreateCompany(request.CreateCompanyBranchRequest.Adapt<Company>());
         if (result.IsNull())
             return OMSResponse.CustomResponse(false);
         return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>());

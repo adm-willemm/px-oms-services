@@ -8,8 +8,7 @@ public interface ICompanyService
     Task<Company> GetCompanyById(Guid id);
     Task<Company> GetCompanyByRegistrationId(string regId);
     Task<Company> GetCompanyByCompanyName(string companyName);
-    Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest);
-    Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest);
+    Task<Company> CreateCompany(Company company);
     Task<Tuple<List<Company>, int>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter);
     Task<bool> UpdateCompany(Company company);
     Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress);

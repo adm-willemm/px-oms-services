@@ -14,10 +14,10 @@ public static class DataConfiguration
 {
 
     #region Retailer
-    public static RetailerProfile ToRetailerDb(this CreateRetailerProfileRequest request, Guid companyId)
+    public static RetailerProfile ToRetailerDb(this CreateRetailerProfileRequest request)
     => new()
     {
-        CompanyId = companyId,
+        CompanyId = request.CompanyId,
         RetailerTypeId = request.RetailerTypeId,
         FinancialClassId = request.FinancialClassId,
         A3Frame = request.A3Frame,
@@ -64,7 +64,7 @@ public static class DataConfiguration
         WallMount = request.WallMount
     };
 
-    public static RetailerTellerDto ToRetailerTellerDto(this CreateTellerRequest request, Guid companyId)
+    public static RetailerTellerDto ToRetailerTellerDto(this CreateTellerRequest request)
     => new()
     {
         DefaultLangCode = request.DefaultLangCode,
@@ -72,7 +72,7 @@ public static class DataConfiguration
         TellerType = request.TellerType,
         TellerNumber = request.TellerNumber,
         TemplateName = request.TemplateName,
-        CompanyId = companyId,
+        CompanyId = request.RetailerId,
         IsSST = request.IsSST
     };
 
@@ -219,76 +219,7 @@ public static class DataConfiguration
         }));
         return result;
     }
-    #endregion
-
-    #region Company
-    public static Company ToCompanyDto(this CreateCompanyRequest request)
-    => new()
-    {
-        BBBEEAffidavit = request.BBBEEAffidavit,
-        BBBEECertificate = request.BBBEECertificate,
-        BusinessCategory = request.BusinessCategory,
-        CKRegNo = request.CKRegNo,
-        Code = request.Code,
-        RefCompanyId = request.RefCompanyId,
-        CompanyTypeId = request.CompanyTypeId,
-        EvoClientId = request.EvoClientId,
-        EvoIntegrated = request.EvoIntegrated,
-        IsExported = request.IsExported,
-        IsVatRegistered = request.IsVatRegistered,
-        LibraryDir = request.LibraryDir,
-        MerchantId = request.MerchantId,
-        RegionId = request.RegionId,
-        CompanyName = request.CompanyName,
-        SequenceNumber = request.SequenceNumber,
-        TaxName = request.TaxName,
-        TradingAs = request.TradingAs,
-        VatRegNumber = request.VatRegNumber,
-        RouteId = request.RouteId,
-        IsActive = true,
-        IsDeleted = false,
-        BBBEECertificateDate = request.BBBEECertificateDate,
-        BBBEECertificateExpiryDate = request.BBBEECertificateExpiryDate,
-        BBBEEAffidavitDate = request.BBBEEAffidavitDate,
-        BBBEEAffidavitExpiryDate = request.BBBEEAffidavitExpiryDate
-
-    };
-
-    public static Company ToCompanyDto(this CreateCompanyBranchRequest request)
-    => new()
-    {
-        BBBEEAffidavit = request.BBBEEAffidavit,
-        BBBEECertificate = request.BBBEECertificate,
-        BusinessCategory = request.BusinessCategory,
-        CKRegNo = request.CKRegNo,
-        Code = request.Code,
-        CompanyTypeId = request.CompanyTypeId,
-        EvoClientId = request.EvoClientId,
-        EvoIntegrated = request.EvoIntegrated,
-        IsExported = request.IsExported,
-        IsVatRegistered = request.IsVatRegistered,
-        LibraryDir = request.LibraryDir,
-        MerchantId = request.MerchantId,
-        RegionId = request.RegionId,
-        CompanyName = request.CompanyName,
-        SequenceNumber = request.SequenceNumber,
-        TaxName = request.TaxName,
-        TradingAs = request.TradingAs,
-        VatRegNumber = request.VatRegNumber,
-        BillToParentCompanyId = request.ParentCompanyId,
-        ParentCompanyId = request.ParentCompanyId,
-        RefCompanyId = request.RefCompanyId,
-        HeadOfficeCompId = request.HeadOfficeCompId,
-        RouteId = request.RouteId,
-        IsActive = true,
-        IsDeleted = false,
-        BBBEECertificateDate = request.BBBEECertificateDate,
-        BBBEECertificateExpiryDate = request.BBBEECertificateExpiryDate,
-        BBBEEAffidavitDate = request.BBBEEAffidavitDate,
-        BBBEEAffidavitExpiryDate = request.BBBEEAffidavitExpiryDate
-    };
-
-    #endregion
+    #endregion   
 
     #region Address
 

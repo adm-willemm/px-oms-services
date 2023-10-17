@@ -5,6 +5,7 @@ using Mapster;
 using OMS.WMS.Company.Service.Command.Company;
 
 namespace OMS.WMS.Company.Service.Handler.Companies;
+using BuildingBlocks.Domain.Entities;
 
 public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, OMSResponse>
 {
@@ -20,7 +21,7 @@ public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, OMSRes
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>(), CompanyServiceCustomMessages.CompanyAlreadyExists);
 
-        result = await _companyService.CreateCompany(request.CreateCompanyRequest);
+        result = await _companyService.CreateCompany(request.CreateCompanyRequest.Adapt<Company>());
         if (result.IsNull())
             return OMSResponse.CustomResponse(false);
         return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>());

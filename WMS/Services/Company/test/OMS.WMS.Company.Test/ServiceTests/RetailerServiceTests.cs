@@ -237,13 +237,15 @@ public class RetailerServiceTests
     public async Task CreateRetailerProfile_Success()
     {
         // Arrange
+        var companyId = Guid.NewGuid();
         var request = new CreateRetailerProfileRequest
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClass = "S234",
+            CompanyId = companyId
         };
-        var companyId = Guid.NewGuid();
+
         var expectedRetailerProfile = new RetailerProfile
         {
             A3Frame = 3,
@@ -256,7 +258,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedRetailerProfile);
 
         // Act
-        var result = await _retailerService.CreateRetailerProfile(request, companyId);
+        var result = await _retailerService.CreateRetailerProfile(request);
 
         // Assert
         Assert.Equal(expectedRetailerProfile, result);
@@ -266,19 +268,21 @@ public class RetailerServiceTests
     public async Task CreateRetailerProfile_ErrorResponse()
     {
         // Arrange
+        var companyId = Guid.NewGuid();
         var request = new CreateRetailerProfileRequest
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClass = "S234",
+            CompanyId = companyId
         };
-        var companyId = Guid.NewGuid();
+        
         _repositoryMock
             .Setup(repo => repo.InsertAsync(It.IsAny<RetailerProfile>(), default))
             .ThrowsAsync(new Exception("Some error occurred."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateRetailerProfile(request, companyId));
+        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateRetailerProfile(request));
     }
 
     [Fact]
