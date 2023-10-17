@@ -1,4 +1,6 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System.Text.Json.Serialization;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockTicketWorkflow
 {
@@ -42,12 +44,16 @@ public partial class StockTicketWorkflow
 
     public Guid? ModifiedBy { get; set; }
 
+    [JsonIgnore]
     public virtual StockTicketStatus? FromStatus { get; set; }
 
+    [JsonIgnore]
     public virtual StockTicketType NoteType { get; set; } = null!;
 
+    [JsonIgnore]
     public virtual StockTicketWorkflowAction? StockTicketWorkflowAction { get; set; }
 
+    [JsonIgnore]
     public virtual StockTicketStatus? ToStatus { get; set; }
 
     public virtual WarehouseType? WarehouseType { get; set; }

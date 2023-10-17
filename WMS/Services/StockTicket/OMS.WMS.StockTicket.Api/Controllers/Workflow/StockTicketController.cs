@@ -2,6 +2,7 @@
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure;
+using BuildingBlocks.Infrastructure.AttributesManager;
 using FluentValidation;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
@@ -25,9 +26,8 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
             repository = iwhsvc;
         }
 
+
         [HttpGet]
-
-
         [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get(CancellationToken token = default)
         {
@@ -35,22 +35,29 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
             {
                 var data = await repository.GetAllAsync(token);
 
-                ICollection<StockTicketWorkflow> stockTicket = data.FirstOrDefault().StockTicketWorkflows;
+                ICollection<StockTicketWorkflow> stockTickets = data.FirstOrDefault().StockTicketWorkflows;
 
-                return await ResponseHandler.Success(data.Adapt<List<WorkflowDto>>());
+                return await ResponseHandler.Success(stockTickets.Adapt<List<StockTicketWorkflow>>());
             }
             catch (Exception ex)
             {
                 return await ResponseHandler.BadRequest(ex);
             }
         }
+
+
+
         [HttpGet("{id}")]
+        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get(Guid id = default, CancellationToken token = default)
         {
             try
             {
                 var data = await repository.GetAsync(id, token);
-                return await ResponseHandler.Success(autoMapper.Map<WorkflowDto>(data));
+
+   
+                return await ResponseHandler.Success(autoMapper.Map<StockTicketWorkflow>(data));
+
             }
             catch (Exception ex)
             {
@@ -59,6 +66,13 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         }
 
         [HttpPost]
+        [ServiceFilter(typeof(ValidationFilter))]
+        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status201Created)]
         public async Task<IActionResult> Post([FromBody] WorkflowDto model, CancellationToken token = default)
         {
             try
@@ -78,6 +92,8 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
                 return await ResponseHandler.BadRequest(ex);
             }
         }
+
+
         [HttpPut("{id}")]
         public async Task<IActionResult> Put(int id, [FromBody] WorkflowDto model)
         {

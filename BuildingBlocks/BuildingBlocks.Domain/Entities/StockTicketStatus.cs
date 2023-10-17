@@ -1,4 +1,6 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System.Text.Json.Serialization;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockTicketStatus
 {
@@ -22,8 +24,10 @@ public partial class StockTicketStatus
 
     public virtual ICollection<StockTicketStatusChange> StockTicketStatusChanges { get; set; } = new List<StockTicketStatusChange>();
 
+    [JsonIgnore]
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowFromStatuses { get; set; } = new List<StockTicketWorkflow>();
 
+    [JsonIgnore]
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowToStatuses { get; set; } = new List<StockTicketWorkflow>();
 
     public virtual ICollection<StockTicket> StockTickets { get; set; } = new List<StockTicket>();

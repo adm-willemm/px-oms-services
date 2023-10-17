@@ -1,4 +1,6 @@
-﻿namespace BuildingBlocks.Domain.Models;
+﻿using Newtonsoft.Json;
+
+namespace BuildingBlocks.Domain.Models;
 
 public class AccountingPeriodDto : BaseDtoType<AccountingPeriodDto, Entities.AccountingPeriod>
 {
@@ -501,6 +503,7 @@ public partial class CRMCaseWorkflowDto : BaseDtoType<CRMCaseWorkflowDto, Entiti
     public int ToStatusId { get; set; }
     public bool RequireApproval { get; set; }
 
+    [JsonIgnore]
     public WorkflowDto Workflow { get; set; } = null!;
 }
 public class CRMTeamDto : BaseDtoType<CRMTeamDto, Entities.CRMTeam>
@@ -1269,11 +1272,24 @@ public class StockTicketWorkflowDto : BaseDtoType<StockTicketWorkflowDto, Entiti
     public string Description { get; set; } = null!;
     public int SortId { get; set; }
 
+
+    [JsonIgnore]
     public StockTicketStatusDto? FromStatus { get; set; }
+
+    [JsonIgnore]
     public StockTicketTypeDto NoteType { get; set; } = null!;
+
+
+    [JsonIgnore]
     public StockTicketWorkflowActionDto? StockTicketWorkflowAction { get; set; }
+
+    [JsonIgnore]
     public StockTicketStatusDto? ToStatus { get; set; }
+
+    [JsonIgnore]
     public WarehouseTypeDto? WarehouseType { get; set; }
+
+    [JsonIgnore]
     public WorkflowDto Workflow { get; set; } = null!;
 }
 public partial class StockTicketWorkflowActionDto : BaseDtoReferenceType<StockTicketWorkflowActionDto, Entities.StockTicketWorkflowAction>
@@ -1371,20 +1387,61 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     public bool AllowBinLocations { get; set; }
     public int? mig_wh_id { get; set; }
 
+    [JsonIgnore]
     public IList<ApprovalHeaderDto> ApprovalHeaders { get; set; } = new List<ApprovalHeaderDto>();
+
+
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
+
+    [JsonIgnore]
     public IList<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
+
+
+    [JsonIgnore]
     public IList<WarehouseDto> InverseParentWarehouse { get; set; } = new List<WarehouseDto>();
+
+
+    [JsonIgnore]
     public IList<MobileWarehouseDto> MobileWarehouses { get; set; } = new List<MobileWarehouseDto>();
+
+
+    [JsonIgnore]
     public WarehouseDto? ParentWarehouse { get; set; }
+
+
+    [JsonIgnore]
     public RegionDto Region { get; set; } = null!;
+
+
+    [JsonIgnore]
     public IList<StockTakeDto> StockTakes { get; set; } = new List<StockTakeDto>();
+
+
+    [JsonIgnore]
     public IList<StockTicketDto> StockTicketFromWarehouses { get; set; } = new List<StockTicketDto>();
+
+    [JsonIgnore]
     public IList<StockTicketDto> StockTicketToWarehouses { get; set; } = new List<StockTicketDto>();
+
+
+    [JsonIgnore]
     public IList<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();
+
+
+    [JsonIgnore]
     public IList<WarehouseBarcodeDto> WarehouseBarcodes { get; set; } = new List<WarehouseBarcodeDto>();
+
+
+    [JsonIgnore]
     public IList<WarehouseCertificateDto> WarehouseCertificates { get; set; } = new List<WarehouseCertificateDto>();
+
+
+    [JsonIgnore]
     public IList<WarehouseLocationDto> WarehouseLocations { get; set; } = new List<WarehouseLocationDto>();
+
+
+    [JsonIgnore]
     public WarehouseTypeDto WarehouseType { get; set; } = null!;
 }
 public class WarehouseBarcodeDto : BaseDtoType<WarehouseBarcodeDto, Entities.WarehouseBarcode>
@@ -1438,17 +1495,28 @@ public class WarehouseTypeDto : BaseDtoReferenceType<WarehouseTypeDto, Entities.
 {
     public bool IsOperational { get; set; }
 
+    [JsonIgnore]
     public IList<StockTicketWorkflowDto> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflowDto>();
+
+    [JsonIgnore]
     public List<WarehouseDto> Warehouses { get; set; } = new List<WarehouseDto>();
 }
 public class WorkflowDto : BaseDtoType<WorkflowDto, Entities.Workflow>
 {
     public int WorkflowTypeId { get; set; }
 
+    [JsonIgnore]
     public IList<StockTicketWorkflowDto> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflowDto>();
+
+    [JsonIgnore]
     public IList<CRMCaseWorkflowDto> CRMCaseWorkflow { get; set; } = new List<CRMCaseWorkflowDto>();
+
+    [JsonIgnore]
     public WorkflowTypeDto WorkflowType { get; set; } = null!;
 }
+    
+
+
 public class WorkflowTypeDto : BaseDtoReferenceType<WorkflowTypeDto, Entities.WorkflowType>
 {
     public List<WorkflowDto> Workflows { get; set; } = new List<WorkflowDto>();
