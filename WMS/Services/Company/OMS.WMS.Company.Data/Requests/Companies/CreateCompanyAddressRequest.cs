@@ -1,8 +1,7 @@
-﻿namespace OMS.WMS.Company.Data.Requests.Companies;
+﻿using BuildingBlocks.Domain.Models;
 
-public class CreateCompanyAddressRequest
+namespace OMS.WMS.Company.Data.Requests.Companies;
+
+public class CreateCompanyAddressRequest : CompanyAddressDto
 {
-    public Guid AddressId { get; set; }
-    public int AddressTypeId { get; set; }
-    public bool IsPrimary { get; set; } = false;
 }

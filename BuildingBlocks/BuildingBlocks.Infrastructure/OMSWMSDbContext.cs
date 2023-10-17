@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace OMS.WMS.Data;
 
@@ -292,8 +293,34 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
 
+    protected void ApplyGlobalIsDeleted(ModelBuilder modelBuilder)
+    {
+        var entityTypes = modelBuilder.Model.GetEntityTypes();
+
+        foreach (var entityType in entityTypes)
+        {
+            // Check if the entity has an "IsDeleted" property
+            var isDeletedProperty = entityType.FindProperty("IsDeleted");
+
+            if (isDeletedProperty != null && isDeletedProperty.ClrType == typeof(bool))
+            {
+                // Apply the global query filter for "IsDeleted" on entities with the property
+                var parameter = Expression.Parameter(entityType.ClrType);
+                var body = Expression.Not(Expression.Property(parameter, isDeletedProperty.PropertyInfo));
+                var lambda = Expression.Lambda(body, parameter);
+
+                modelBuilder.Entity(entityType.ClrType).HasQueryFilter(lambda);
+            }
+            else
+            {
+            }
+        }
+
+    }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        ApplyGlobalIsDeleted(modelBuilder);
+
         modelBuilder.Entity<AccountingPeriod>(entity =>
         {
             entity.ToTable("AccountingPeriod", "wms");

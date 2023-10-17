@@ -28,16 +28,16 @@ public class CompanyService : ICompanyService
     }
 
     public async Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest)
-    => await _repository.InsertAsync(createCompanyRequest.ToCompanyDto());
+    => await _repository.InsertAsync(createCompanyRequest.Adapt<Company>());
 
     public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
-    => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.ToCompanyAddressDto(companyId).Adapt<CompanyAddress>());
+    => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.Adapt<CompanyAddress>());
 
     public async Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest, Guid companyId)
-    => await _repository.InsertAsync(createCompanyBranchRequest.ToCompanyDto(companyId));
+    => await _repository.InsertAsync(createCompanyBranchRequest.Adapt<Company>());
 
     public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId)
-    => await _companyContactRepository.InsertAsync(companyContactPersonRequest.ToCompanyContactPersonDto(companyId));
+    => await _companyContactRepository.InsertAsync(companyContactPersonRequest.Adapt<CompanyContactPerson>());
 
     public async Task<bool> UpdateCompany(Company company)
     => await _repository.UpdateAsync(company);
@@ -68,10 +68,26 @@ public class CompanyService : ICompanyService
 
     public async Task<Tuple<List<Company>, int>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter)
     {
-        var response = _context.Companies.AsQueryable();
+        var response = _context.Companies
+                                    .Include(c => c.CompanyType)
+                                    .Include(c => c.RetailerProfile)
+                                    .Include(c => c.Supplier)
+                                    .Include(c => c.Courier)
+                                    .Include(c => c.ParentCompany)
+                                    .Include(c => c.BillToParentCompany)
+                                    .Include(c => c.Region.Province)
+                                    .Include(c => c.Warehouses)
+                                    .Include(c => c.Route)
+                                    .Include(c => c.ContactDetails)
+                                    .Include(c => c.CompanyContactPeople)
+                                    .Include(c => c.CompanyAddresses)
+                                    .Include(c => c.CompanyBankDetails)
+                                    .Where(c => !c.IsDeleted)
+                                    .AsQueryable();
 
-        if (filter.CompanyContext == CompanyTypeEnum.All)
-            response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
+        //  NB! ALL companies means dont include ANY relationships in the query!
+        //if (filter.CompanyContext == CompanyTypeEnum.All)
+        //    response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
 
         if (filter.CompanyContext == CompanyTypeEnum.Courier)
             response = response.Where(x => x.Courier != null).Include(e => e.Courier);
@@ -106,7 +122,7 @@ public class CompanyService : ICompanyService
     => await _companyAddressRepository.GetAllAsync(x => x.CompanyId == companyId);
 
     public async Task<Company> GetCompanyById(Guid id)
-    => await _repository.GetAsync(x => x.Id == id);
+    => await _repository.GetAsync(x => x.Id == id && !x.IsDeleted);
 
     public async Task<Company> GetCompanyByRegistrationId(string regId)
     => await _repository.GetAsync(x => x.CKRegNo == regId);

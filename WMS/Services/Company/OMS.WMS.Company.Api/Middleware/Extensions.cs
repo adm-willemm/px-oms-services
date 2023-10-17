@@ -15,6 +15,7 @@ public static class Extensions
                 Description = "Ithuba API Services"
             });
             c.CustomSchemaIds(x => x.FullName);
+            c.DocumentFilter<BuildingBlocks.Domain.Models.Filters.SwaggerDocExcludeFilter>();
             c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
         });
         return services;

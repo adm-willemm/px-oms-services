@@ -2,6 +2,8 @@
 
 namespace OMS.WMS.Company.Test.MappingTests;
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
+using Mapster;
 
 public class DataConfigurationTests
 {
@@ -17,7 +19,7 @@ public class DataConfigurationTests
         Guid companyId = Guid.NewGuid();
 
         // Act
-        var result = request.ToRetailerDb(companyId);
+        var result = request.Adapt<RetailerProfile>();
 
         // Assert
         Assert.NotNull(result);
@@ -34,7 +36,7 @@ public class DataConfigurationTests
         var retailerProfileId = Guid.NewGuid();
 
         // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.ToRetailerDb(retailerProfileId));
+        Assert.Throws<NullReferenceException>(() => request.Adapt<RetailerProfile>());
     }
 
     [Fact]
@@ -147,7 +149,7 @@ public class DataConfigurationTests
         };
 
         // Act
-        var result = request.ToCompanyDto();
+        var result = request.Adapt<CompanyDto>();
 
         // Assert
         Assert.Equal(request.BBBEEAffidavit, result.BBBEEAffidavit);
@@ -177,7 +179,7 @@ public class DataConfigurationTests
         CreateCompanyRequest request = null;         
 
         // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.ToCompanyDto());
+        Assert.Throws<NullReferenceException>(() => request.Adapt<CompanyDto>());
     }
 
     [Fact]
@@ -207,7 +209,7 @@ public class DataConfigurationTests
         };
 
         // Act
-        var result = request.ToCompanyDto();
+        var result = request.Adapt<CompanyDto>();
 
         // Assert
         Assert.Equal(request.BBBEEAffidavit, result.BBBEEAffidavit);
@@ -237,7 +239,7 @@ public class DataConfigurationTests
         CreateCompanyBranchRequest request = null;
 
         // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.ToCompanyDto());
+        Assert.Throws<NullReferenceException>(() => request.Adapt<CompanyDto>());
     }
 
     [Fact]
@@ -254,7 +256,7 @@ public class DataConfigurationTests
         var companyId = Guid.NewGuid();
 
         // Act
-        var result = createRequest.ToCompanyAddressDto(companyId);
+        var result = createRequest.Adapt<CompanyAddressDto>();
 
         // Assert
         Assert.NotNull(result);
@@ -272,7 +274,7 @@ public class DataConfigurationTests
         var companyId = Guid.NewGuid();
 
        // Act & Assert
-       Assert.Throws<NullReferenceException>(() => createRequest.ToCompanyAddressDto(companyId));
+       Assert.Throws<NullReferenceException>(() => createRequest.Adapt<CompanyAddressDto>());
     }
 
     [Fact]

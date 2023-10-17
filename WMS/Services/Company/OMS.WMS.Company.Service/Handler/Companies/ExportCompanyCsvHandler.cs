@@ -1,10 +1,11 @@
-﻿using BuildingBlocks.Infrastructure.Report;
-using OMS.WMS.Company.Data;
-using OMS.WMS.Company.Service.Query.Company;
-
+﻿
 namespace OMS.WMS.Company.Service.Handler.Companies;
 
-public class ExportCompanyCsvHandler : IRequestHandler<ExportCompanyCsvQuery, ReportResponse>
+using Mapster;
+
+using BuildingBlocks.Infrastructure.Report;
+
+public class ExportCompanyCsvHandler : IRequestHandler<Query.Company.ExportCompanyCsvQuery, ReportResponse>
 {
     private readonly ICompanyService _companyService;
     private readonly IReportManager _reportManager;
@@ -14,9 +15,11 @@ public class ExportCompanyCsvHandler : IRequestHandler<ExportCompanyCsvQuery, Re
         _reportManager = reportManager;
     }
 
-    public async Task<ReportResponse> Handle(ExportCompanyCsvQuery request, CancellationToken cancellationToken)
+    public async Task<ReportResponse> Handle(Query.Company.ExportCompanyCsvQuery request, CancellationToken cancellationToken)
     {
         var result = await _companyService.GetAllCompanies(request.Page, request.PageSize, request.GetCompanyFilter);
-       return await _reportManager.GenerateCsvReportAsync(new BuildingBlocks.Domain.Models.Request.ReportRequest { ReportData = result.Item1.ToCompanyListResponse().Cast<object>().ToList() });       
+        var data = result.Item1?.Adapt<List<Data.Responses.Companies.CompanyProfileResponse>>();
+
+        return await _reportManager.GenerateCsvReportAsync(new BuildingBlocks.Domain.Models.Request.ReportRequest { ReportData = data.Cast<object>().ToList() });       
     }
 }

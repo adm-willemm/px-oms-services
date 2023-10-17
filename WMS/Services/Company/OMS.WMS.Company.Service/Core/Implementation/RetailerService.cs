@@ -5,6 +5,7 @@ using OMS.WMS.Data;
 using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Data.Requests.Retailer;
 using OMS.WMS.Company.Data.Requests.Retailers;
+using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -68,10 +69,10 @@ public class RetailerService : IRetailerService
     => await _repositoryTerminal.GetAsync(x => x.Id == terminalId);
 
     public async Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest, Guid companyId)
-    => await _repository.InsertAsync(createRetailerProfileRequest.ToRetailerDb(companyId));
+    => await _repository.InsertAsync(createRetailerProfileRequest.Adapt<RetailerProfile>());
 
     public async Task<RetailerTeller> CreateTeller(CreateTellerRequest createTellerRequest, Guid retailerId)
-    => await _repositoryTeller.InsertAsync(createTellerRequest.ToRetailerTellerDto(retailerId).Adapt<RetailerTeller>());
+    => await _repositoryTeller.InsertAsync(createTellerRequest.Adapt<RetailerTeller>());
 
     public async Task<RetailerTeller> GetTellerById(Guid id, Guid companyId)
     => await _repositoryTeller.GetAsync(x => x.Id == id && x.CompanyId == companyId);

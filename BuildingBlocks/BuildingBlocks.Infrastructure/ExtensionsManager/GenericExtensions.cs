@@ -44,12 +44,18 @@ public static class GenericTypeExtensions
             return default;
         }
         return JsonConvert.SerializeObject(json, Formatting.None,
-            new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+            new JsonSerializerSettings { 
+                        NullValueHandling = NullValueHandling.Ignore,
+                        ReferenceLoopHandling = ReferenceLoopHandling.Serialize
+            });
     }
     public static string SerializeValueJson<T>(this T json)
     {
         return JsonConvert.SerializeObject(json, Formatting.None,
-            new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
+            new JsonSerializerSettings { 
+                        NullValueHandling = NullValueHandling.Ignore,
+                        ReferenceLoopHandling = ReferenceLoopHandling.Serialize
+            });
     }
 
     public static T BindConfigSection<T>(this IConfiguration configuration) where T : new()

@@ -1,5 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.Company.Data;
+using OMS.WMS.Company.Data.Responses.Companies;
 using OMS.WMS.Company.Service.Command.Company;
 
 namespace OMS.WMS.Company.Service.Handler.Companies;
@@ -16,11 +18,12 @@ public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, OMSRes
     {
         var result = await _companyService.GetCompanyByCompanyName(request.CreateCompanyRequest.TradingAs);
         if (result.IsNotNull())
-            return OMSResponse.CustomObjectExistsResponse(result.ToCompanyResponse());
+            return OMSResponse.CustomObjectExistsResponse(result.Adapt<List<CompanyProfileResponse>>());
 
         var response = await _companyService.CreateCompany(request.CreateCompanyRequest);
-        if (response.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.ToCompanyResponse());
+        if (response.IsNotNull())
+            return OMSResponse.SuccessResponse(response.Adapt<List<CompanyProfileResponse>>());
+            
+        return OMSResponse.CustomResponse(false);
     }
 }
