@@ -18,15 +18,16 @@ public class CreatePersonHandler : IRequestHandler<CreatePersonCommand, OMSRespo
 
     public async Task<OMSResponse> Handle(CreatePersonCommand request, CancellationToken cancellationToken)
     {
-        var result = await _contactService.GetPersonByIdNumber(request.CreatePersonRequest.IDNumber);
+        var createPersonRequest = request.CreatePersonRequest;
+        var result = await _contactService.GetPersonByIdNumber(createPersonRequest.IDNumber);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.AlreadyExists("Person"));
+            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<PersonDto>(), CustomResponseMessages.AlreadyExists("Person"));
 
-        var company = await _companyService.GetCompanyById(request.CompanyId);
+        var company = await _companyService.GetCompanyById(createPersonRequest.CompanyId);
         if (company.IsNull())
             return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
 
-        var response = await _contactService.CreatePerson(request.CreatePersonRequest, request.CompanyId);
+        var response = await _contactService.CreatePerson(createPersonRequest.Adapt<Person>());
 
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);

@@ -11,6 +11,7 @@ namespace OMS.WMS.Company.Service.Helpers.Mapping;
 using BuildingBlocks.Domain.Entities;
 using OMS.WMS.Company.Data.Requests.Address;
 using OMS.WMS.Company.Data.Requests.Companies;
+using OMS.WMS.Company.Data.Requests.Contact;
 using OMS.WMS.Company.Data.Requests.Retailer;
 using OMS.WMS.Company.Data.Requests.RetailerNotes;
 
@@ -172,6 +173,32 @@ public static class MapsterConfig
                 .Map(dest => dest.RegionId, src => src.RegionId)
                 .Map(dest => dest.IsActive, src => src.IsActive)
                 .Map(dest => dest.IsDeleted, src => src.IsDeleted);
+        TypeAdapterConfig<CreateCompanyAddressRequest, CompanyAddress>
+                .NewConfig()
+                .Map(dest => dest.AddressId, src => src.AddressId)
+                .Map(dest => dest.AddressTypeId, src => src.AddressTypeId)
+                .Map(dest => dest.IsPrimary, src => src.IsPrimary)
+                .Map(dest => dest.CompanyId, src => src.CompanyId);
+        TypeAdapterConfig<CreatePersonRequest, Person>
+                .NewConfig()
+                .Map(dest => dest.CompanyId, src => src.CompanyId)
+                .Map(dest => dest.Department, src => src.Department)
+                .Map(dest => dest.DesignationId, src => src.DesignationId)
+                .Map(dest => dest.DOB, src => src.DOB)
+                .Map(dest => dest.EmployeeNumber, src => src.EmployeeNumber)
+                .Map(dest => dest.FirstName, src => src.FirstName)
+                .Map(dest => dest.GenderId, src => src.GenderId)
+                .Map(dest => dest.IDNumber, src => src.IDNumber)
+                .Map(dest => dest.OtherName, src => src.OtherName)
+                .Map(dest => dest.PassportNumber, src => src.PassportNumber)
+                .Map(dest => dest.Surname, src => src.Surname)
+                .Map(dest => dest.TitleId, src => src.TitleId);
+        TypeAdapterConfig<CreateCompanyContactPersonRequest, CompanyContactPerson>
+                .NewConfig()
+                .Map(dest => dest.CompanyId, src => src.CompanyId)
+                .Map(dest => dest.ContactTypeId, src => src.ContactTypeId)
+                .Map(dest => dest.PersonId, src => src.PersonId)
+                .Map(dest => dest.IsPrimary, src => src.IsPrimary);
 
         TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
         TypeAdapterConfig.GlobalSettings.EnableJsonMapping();

@@ -2,7 +2,6 @@
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
-using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Service.Command.Address;
 
 namespace OMS.WMS.Company.Service.Handler.Address;

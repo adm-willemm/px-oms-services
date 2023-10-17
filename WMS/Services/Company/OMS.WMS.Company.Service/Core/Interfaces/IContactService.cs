@@ -1,7 +1,4 @@
-﻿using OMS.WMS.Company.Data.Requests.Address;
-using OMS.WMS.Company.Data.Requests.Contact;
-
-namespace OMS.WMS.Company.Service.Core.Interfaces;
+﻿namespace OMS.WMS.Company.Service.Core.Interfaces;
 
 public interface IContactService
 {
@@ -11,7 +8,7 @@ public interface IContactService
     Task<IEnumerable<Address>> GetAddresses(int page, int pageSize);
     Task<bool> UpdateAddress(Address address);
     Task<bool> UpdatePerson(Person person);
-    Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId);
+    Task<Person> CreatePerson(Person person);
     Task<Person> GetPersonByIdNumber(string idNumber);
     Task<Person> GetPersonByPersonId(Guid personId);
     Task<IEnumerable<Person>> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize);

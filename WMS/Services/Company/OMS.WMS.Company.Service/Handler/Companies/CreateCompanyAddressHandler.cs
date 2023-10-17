@@ -19,8 +19,8 @@ public class CreateCompanyAddressHandler : IRequestHandler<CreateCompanyAddressC
         var newCompanyAddressRequest = request.CreateCompanyAddressRequest;
         var result = await _companyService.GetCompanyAddress(newCompanyAddressRequest.CompanyId, newCompanyAddressRequest.AddressId, newCompanyAddressRequest.AddressTypeId);
         if (result.IsNotNull())            
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyAddressDto>(), CompanyAddressServiceCustomMessages.CompanyAddressAlreadyExists);
-        result = await _companyService.CreateCompanyAddress(newCompanyAddressRequest, newCompanyAddressRequest.CompanyId);
+            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyAddressDto>(), CustomResponseMessages.AlreadyExists("Company Address"));
+        result = await _companyService.CreateCompanyAddress(newCompanyAddressRequest.Adapt<CompanyAddress>());
         if (result.IsNull())
             return OMSResponse.CustomResponse(false);
         return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyAddressDto>());

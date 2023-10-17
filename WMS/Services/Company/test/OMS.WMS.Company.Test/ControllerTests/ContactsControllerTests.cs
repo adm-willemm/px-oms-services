@@ -55,7 +55,7 @@ public class ContactsControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
 
         // Act
-        var result = await _contactsController.CreatePerson(createPersonRequest, companyId) as ObjectResult;
+        var result = await _contactsController.CreatePerson(createPersonRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -107,7 +107,7 @@ public class ContactsControllerTests
             .ReturnsAsync(OMSResponse.CustomObjectExistsResponse(expectedResult));
 
         // Act
-        var result = await _contactsController.CreatePerson(createPersonRequest, companyId) as ObjectResult;
+        var result = await _contactsController.CreatePerson(createPersonRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);
@@ -120,7 +120,6 @@ public class ContactsControllerTests
     public async Task CreatePerson_ErrorDuringCreation()
     {
         // Arrange
-        var companyId = Guid.NewGuid();
         var dob = DateTime.Now.AddYears(-18);
         var createPersonRequest = new CreatePersonRequest
         {
@@ -141,7 +140,7 @@ public class ContactsControllerTests
             .ReturnsAsync(OMSResponse.CustomResponse(false));
 
         // Act
-        var result = await _contactsController.CreatePerson(createPersonRequest, companyId) as ObjectResult;
+        var result = await _contactsController.CreatePerson(createPersonRequest) as ObjectResult;
 
         // Assert
         Assert.NotNull(result);

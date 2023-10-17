@@ -1,5 +1,4 @@
 ﻿using OMS.WMS.Data;
-using OMS.WMS.Company.Api.Controllers;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 using BuildingBlocks.Domain.Entities;
@@ -84,7 +83,7 @@ public class CompanyServiceTests
         int addressTypeId = 2;
         bool isPrimary = true;
         var addressId = Guid.NewGuid();
-        var createCompanyAddressRequest = new CreateCompanyAddressRequest
+        var createCompanyAddressRequest = new CompanyAddress
         {
             AddressTypeId = addressTypeId,
             IsPrimary = isPrimary,
@@ -104,7 +103,7 @@ public class CompanyServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _companyService.CreateCompanyAddress(createCompanyAddressRequest, companyId);
+        var result = await _companyService.CreateCompanyAddress(createCompanyAddressRequest);
 
         // Assert
         Assert.NotNull(result);
@@ -119,11 +118,12 @@ public class CompanyServiceTests
         int addressTypeId = 2;
         bool isPrimary = true;
         var addressId = Guid.NewGuid();
-        var createCompanyAddressRequest = new CreateCompanyAddressRequest
+        var createCompanyAddressRequest = new CompanyAddress
         {
             AddressTypeId = addressTypeId,
             IsPrimary = isPrimary,
-            AddressId = addressId
+            AddressId = addressId,
+            CompanyId= companyId
         };
 
         _companyAddressRepositoryMock
@@ -131,7 +131,7 @@ public class CompanyServiceTests
             .ThrowsAsync(new Exception("Some error occurred."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyAddress(createCompanyAddressRequest, companyId));
+        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyAddress(createCompanyAddressRequest));
     }            
 
     
@@ -144,11 +144,12 @@ public class CompanyServiceTests
         int contactTypeId = 2;
         var personId = Guid.NewGuid();
         bool isPrimary = true;
-        var createCompanyContactPersonRequest = new CreateCompanyContactPersonRequest
+        var createCompanyContactPersonRequest = new CompanyContactPerson
         {
             ContactTypeId = contactTypeId,
             IsPrimary = isPrimary,
-            PersonId = personId
+            PersonId = personId,
+            CompanyId = companyId
         };
 
         var expectedResult = new CompanyContactPerson
@@ -164,7 +165,7 @@ public class CompanyServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest, companyId);
+        var result = await _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest);
 
         // Assert
         Assert.NotNull(result);
@@ -179,11 +180,12 @@ public class CompanyServiceTests
         int contactTypeId = 2;
         var personId = Guid.NewGuid();
         bool isPrimary = true;
-        var createCompanyContactPersonRequest = new CreateCompanyContactPersonRequest
+        var createCompanyContactPersonRequest = new CompanyContactPerson
         {
             ContactTypeId = contactTypeId,
             IsPrimary = isPrimary,
-            PersonId = personId
+            PersonId = personId,
+            CompanyId = companyId
         };
 
         _companyContactRepositoryMock
@@ -191,7 +193,7 @@ public class CompanyServiceTests
             .ThrowsAsync(new Exception("Some error occurred."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest, companyId));
+        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest));
     }
 
     [Fact]

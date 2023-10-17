@@ -29,11 +29,11 @@ public class CompanyService : ICompanyService
     public async Task<Company> CreateCompany(Company company)
     => await _repository.InsertAsync(company);
 
-    public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
-    => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.ToCompanyAddressDto(companyId).Adapt<CompanyAddress>());
+    public async Task<CompanyAddress> CreateCompanyAddress(CompanyAddress companyAddress)
+    => await _companyAddressRepository.InsertAsync(companyAddress);
 
-    public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId)
-    => await _companyContactRepository.InsertAsync(companyContactPersonRequest.ToCompanyContactPersonDto(companyId));
+    public async Task<CompanyContactPerson> CreateCompanyContactPerson(CompanyContactPerson companyContactPerson)
+    => await _companyContactRepository.InsertAsync(companyContactPerson);
 
     public async Task<bool> UpdateCompany(Company company)
     => await _repository.UpdateAsync(company);
