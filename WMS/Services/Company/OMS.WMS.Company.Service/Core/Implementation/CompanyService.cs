@@ -47,26 +47,20 @@ public class CompanyService : ICompanyService
 
     public async Task<List<Company>> GetAllCompanies(GetCompanyFilter filter)
     {
-        var response = _context.Companies.AsQueryable();
-
-        if (filter.CompanyContext == CompanyTypeEnum.All)
-            response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
-
-        if (filter.CompanyContext == CompanyTypeEnum.Courier)
-            response = response.Where(x => x.Courier != null).Include(e => e.Courier);
-
-        if (filter.CompanyContext == CompanyTypeEnum.Retailer)
-            response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
-
-        if (filter.CompanyContext == CompanyTypeEnum.Supplier)
-            response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
-
-        response = response.Where(e => e.IsActive == filter.Status);
+        IQueryable<Company> response = GetCompaniesBaseQuery(filter);
 
         return await response.ToListAsync();
     }
-
     public async Task<Tuple<List<Company>, int>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter)
+    {
+        var response = GetCompaniesBaseQuery(filter);
+
+        var itemCount = await response.CountAsync();
+        var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+
+        return Tuple.Create(result, itemCount);
+    }
+    private IQueryable<Company> GetCompaniesBaseQuery(GetCompanyFilter filter)
     {
         var response = _context.Companies
                                     .Include(c => c.CompanyType)
@@ -82,8 +76,8 @@ public class CompanyService : ICompanyService
                                     .Include(c => c.CompanyContactPeople)
                                     .Include(c => c.CompanyAddresses)
                                     .Include(c => c.CompanyBankDetails)
-                                    .Where(c => !c.IsDeleted)
                                     .AsQueryable();
+
 
         //  NB! ALL companies means dont include ANY relationships in the query!
         //if (filter.CompanyContext == CompanyTypeEnum.All)
@@ -106,10 +100,7 @@ public class CompanyService : ICompanyService
             response = response.Where(e => e.IsActive == filter.Status);
         }
 
-        var itemCount = await response.CountAsync();
-        var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
-
-        return Tuple.Create(result, itemCount);
+        return response;
     }
 
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()
