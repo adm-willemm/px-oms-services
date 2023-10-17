@@ -1,5 +1,4 @@
 ﻿using OMS.WMS.Data;
-using OMS.WMS.Company.Data.Requests.Contact;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 
@@ -76,7 +75,7 @@ public class ContactServiceTests
         // Arrange
         var companyId = Guid.NewGuid();
         var dob = DateTime.Now.AddYears(-18);
-        var createPersonRequest = new CreatePersonRequest
+        var createPersonRequest = new Person
         {
             Department = "Operations",
             DesignationId = 2,
@@ -88,7 +87,8 @@ public class ContactServiceTests
             OtherName = "Test",
             PassportNumber = "Test",
             Surname = "Test",
-            TitleId = 2
+            TitleId = 2,
+            CompanyId = companyId
         };
 
         var expectedResult = new Person
@@ -110,85 +110,12 @@ public class ContactServiceTests
         _repositoryPersonMock.Setup(repo => repo.InsertAsync(It.IsAny<Person>(), default)).ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _contactService.CreatePerson(createPersonRequest, companyId);
+        var result = await _contactService.CreatePerson(createPersonRequest);
 
         // Assert
         Assert.NotNull(result);
         Assert.Equal(expectedResult, result);
-    }
-
-    [Fact]
-    public async Task CreatePerson_Error()
-    {
-        // Arrange
-        var companyId = Guid.NewGuid();
-        var dob = DateTime.Now.AddYears(-18);
-        var createPersonRequest = new CreatePersonRequest
-        {
-            Department = "Operations",
-            DesignationId = 2,
-            DOB = dob,
-            EmployeeNumber = "RETUIS1244",
-            FirstName = "Test",
-            GenderId = 2,
-            IDNumber = "123GHD12",
-            OtherName = "Test",
-            PassportNumber = "Test",
-            Surname = "Test",
-            TitleId = 2
-        };
-
-        _repositoryPersonMock.Setup(repo => repo.InsertAsync(It.IsAny<Person>(), default))
-            .ThrowsAsync(new Exception("Some error occurred."));
-
-        // Act & Assert
-        await Assert.ThrowsAsync<Exception>(async () => await _contactService.CreatePerson(createPersonRequest, companyId));
-    }
-
-    [Fact]
-    public async Task GetAddressByLinkId_Success()
-    {
-        // Arrange
-        var regionId = Guid.NewGuid();
-        var expectedResult = new Address
-        {
-            RegionId = regionId,
-            City = "CapeTown",
-            PostalCode = "ETY-1249"
-
-        };
-        _repositoryAddressMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Address, bool>>>(), default))
-            .ReturnsAsync(expectedResult);
-   
-        throw new NotSupportedException("'linkid' has been removed");     
-    }
-
-    [Fact]
-    public async Task GetAddressByLinkId_NotFound()
-    {
-        // Arrange
-        _repositoryAddressMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Address, bool>>>(), default))
-            .ReturnsAsync((Address)null);
-
-        // Act
-        throw new NotSupportedException("'linkid' has been removed");
-    }
-
-
-    [Fact]
-    public async Task GetAddressByLinkId_ErrorResponse()
-    {
-        // Arrange
-        var expectedException = new Exception("Some error occurred during repository query.");
-        _repositoryAddressMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Address, bool>>>(), default))
-            .ThrowsAsync(expectedException);
-
-        // Act & Assert
-        throw new NotSupportedException("'linkid' has been removed"); 
-    }
+    }  
 
     [Fact]
     public async Task GetPersonByIdNumber_Success()

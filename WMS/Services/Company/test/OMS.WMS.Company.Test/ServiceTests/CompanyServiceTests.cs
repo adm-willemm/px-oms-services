@@ -122,7 +122,8 @@ public class CompanyServiceTests
         {
             AddressTypeId = addressTypeId,
             IsPrimary = isPrimary,
-            AddressId = addressId
+            AddressId = addressId,
+            CompanyId= companyId
         };
 
         _companyAddressRepositoryMock
@@ -143,11 +144,12 @@ public class CompanyServiceTests
         int contactTypeId = 2;
         var personId = Guid.NewGuid();
         bool isPrimary = true;
-        var createCompanyContactPersonRequest = new CreateCompanyContactPersonRequest
+        var createCompanyContactPersonRequest = new CompanyContactPerson
         {
             ContactTypeId = contactTypeId,
             IsPrimary = isPrimary,
-            PersonId = personId
+            PersonId = personId,
+            CompanyId = companyId
         };
 
         var expectedResult = new CompanyContactPerson
@@ -163,7 +165,7 @@ public class CompanyServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest, companyId);
+        var result = await _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest);
 
         // Assert
         Assert.NotNull(result);
@@ -178,11 +180,12 @@ public class CompanyServiceTests
         int contactTypeId = 2;
         var personId = Guid.NewGuid();
         bool isPrimary = true;
-        var createCompanyContactPersonRequest = new CreateCompanyContactPersonRequest
+        var createCompanyContactPersonRequest = new CompanyContactPerson
         {
             ContactTypeId = contactTypeId,
             IsPrimary = isPrimary,
-            PersonId = personId
+            PersonId = personId,
+            CompanyId = companyId
         };
 
         _companyContactRepositoryMock
@@ -190,7 +193,7 @@ public class CompanyServiceTests
             .ThrowsAsync(new Exception("Some error occurred."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest, companyId));
+        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest));
     }
 
     [Fact]
