@@ -12,14 +12,10 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
     [ApiController]
     public class CRUDController : ControllerBase
     {
-        private readonly AutoMapper.IMapper autoMapper;
         private readonly IWorkflowService repository;
 
-        public CRUDController(
-                        AutoMapper.IMapper mpr,
-                        IWorkflowService iwhsvc)
+        public CRUDController(IWorkflowService iwhsvc)
         {
-            autoMapper = mpr;
             repository = iwhsvc;
         }
 
@@ -42,7 +38,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
             try
             {
                 var data = await repository.GetAsync(id, token);
-                return await ResponseHandler.Success(autoMapper.Map<WorkflowDto>(data));
+                return await ResponseHandler.Success(data?.Adapt<WorkflowDto>());
             }
             catch (Exception ex)
             {

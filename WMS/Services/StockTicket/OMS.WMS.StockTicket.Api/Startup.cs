@@ -16,7 +16,6 @@ namespace OMS.WMS.StockTicket.Api
             services.AddHttpContextAccessor();
 
             services.AddControllers();
-            services.AddAutoMapper(typeof(MappingProfile));
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
