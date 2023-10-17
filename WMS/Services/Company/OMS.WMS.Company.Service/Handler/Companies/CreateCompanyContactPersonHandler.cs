@@ -21,12 +21,11 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
         var newCompanyContactRequest = request.CreateCompanyContactPersonRequest;
         var companyResult = await _companyService.GetCompanyById(newCompanyContactRequest.CompanyId);
         if (companyResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyResult);
+            return OMSResponse.CustomExistsResponse(companyResult, CompanyServiceCustomMessages.CompanyNotFound);
 
         var personResult = await _contactService.GetPersonByPersonId(newCompanyContactRequest.PersonId);
-
         if (personResult.IsNull())
-            return OMSResponse.CustomExistsResponse(personResult);
+            return OMSResponse.CustomExistsResponse(personResult, CustomResponseMessages.NotFound("Person"));
 
         var result = await _companyService.GetCompanyContactPerson(newCompanyContactRequest.CompanyId, newCompanyContactRequest.PersonId, newCompanyContactRequest.ContactTypeId);
         if (result.IsNotNull())

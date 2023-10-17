@@ -17,7 +17,7 @@ public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCom
     {
         var result = await _companyService.GetCompanyByCompanyName(request.CreateCompanyBranchRequest.TradingAs);
         if (result.IsNotNull())
-            return OMSResponse.CustomObjectExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>());  
+            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>(), CompanyServiceCustomMessages.CompanyAlreadyExists);  
 
         result = await _companyService.CreateCompanyBranch(request.CreateCompanyBranchRequest);
         if (result.IsNull())

@@ -3,6 +3,8 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using OMS.WMS.Company.Service.Command.Address;
 using OMS.WMS.Company.Data;
+using Azure;
+using BuildingBlocks.Infrastructure.Helpers;
 
 namespace OMS.WMS.Company.Service.Handler.Address;
 
@@ -19,6 +21,6 @@ public class CreateAddressHandler : IRequestHandler<CreateAddressCommand, OMSRes
         var result = await _addressService.CreateAddress(request.CreateAddressRequest.ToAddress());
         if (result.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(result.Adapt<AddressDto>());
+        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<AddressDto>());
     }
 }

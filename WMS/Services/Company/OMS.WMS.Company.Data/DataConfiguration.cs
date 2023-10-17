@@ -410,12 +410,7 @@ public static class DataConfiguration
         PostalCode = createAddressRequest.PostalCode,
         RegionId = createAddressRequest.RegionId
     };
-
-    private static CompanyAddressesResponse ToAddressResponse(this CompanyAddress companyAddress)
-        => new()
-        {
-
-        };
+  
     #endregion
 
     #region Person

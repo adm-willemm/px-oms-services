@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Query.CompanyUtilities;
 
@@ -15,9 +16,6 @@ public class GetGenderHandler : IRequestHandler<GetGenderQuery, OMSResponse>
     public async Task<OMSResponse> Handle(GetGenderQuery request, CancellationToken cancellationToken)
     {
         var response = await _companyUtilityService.GetGender();
-        if (response?.Count() < 1)
-            return OMSResponse.CustomExistsResponse(response);
-
-        return OMSResponse.SuccessResponse(response.Adapt<IEnumerable<GenderDto>>());
+        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<GenderDto>>());
     }
 }
