@@ -24,7 +24,7 @@ public class UpdateAddressHandler : IRequestHandler<UpdateAddressCommand, OMSRes
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var address = await _contactService.GetAddressById(addressRequest.AddressId);
+        var address = await _contactService.GetAddressById(addressRequest.Id);
         if (address.IsNull())
             return OMSResponse.CustomExistsResponse(address);
 

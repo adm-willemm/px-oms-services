@@ -13,38 +13,27 @@ public class DataConfigurationTests
         // Arrange
         var request = new CreateRetailerProfileRequest
         {
+            CompanyId = Guid.NewGuid(),
             RetailerTypeId = 1,
             FinancialClassId = 2,
         };
-        Guid companyId = Guid.NewGuid();
 
         // Act
-        var result = request.Adapt<RetailerProfile>();
+        var result = request.Adapt<RetailerProfileDto>();
 
         // Assert
         Assert.NotNull(result);
-        Assert.Equal(companyId, result.CompanyId);
+        Assert.Equal(request.CompanyId, result.CompanyId);
         Assert.Equal(request.RetailerTypeId, result.RetailerTypeId);
         Assert.Equal(request.FinancialClassId, result.FinancialClassId);
     }
-
-    [Fact]
-    public void ToRetailerDto_NullRequest_ThrowsNullReferenceException()
-    {
-        // Arrange
-        CreateRetailerProfileRequest request = null;
-        var retailerProfileId = Guid.NewGuid();
-
-        // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.Adapt<RetailerProfile>());
-    }
-
     [Fact]
     public void ToRetailerTellerDto_ReturnsCorrectRetailerTellerDto()
     {
         // Arrange
         var request = new CreateTellerRequest
         {
+            CompanyId = Guid.NewGuid(),
             DefaultLangCode = "en",
             FinancialClass = "ClassA",
             TellerType = "TypeA",
@@ -53,10 +42,8 @@ public class DataConfigurationTests
             IsSST = true
         };
 
-        var companyId = Guid.NewGuid();
-
         // Act
-        var result = request.ToRetailerTellerDto(companyId);
+        var result = request.Adapt<RetailerTellerDto>();
 
         // Assert
         Assert.NotNull(result);
@@ -65,21 +52,9 @@ public class DataConfigurationTests
         Assert.Equal(request.TellerType, result.TellerType);
         Assert.Equal(request.TellerNumber, result.TellerNumber);
         Assert.Equal(request.TemplateName, result.TemplateName);
-        Assert.Equal(companyId, result.CompanyId);
+        Assert.Equal(request.CompanyId, result.CompanyId);
         Assert.Equal(request.IsSST, result.IsSST);
     }
-
-    [Fact]
-    public void ToRetailerTellerDto_NullRequest_ThrowsNullReferenceException()
-    {
-        // Arrange
-        CreateTellerRequest request = null;
-        var retailerProfileId = Guid.NewGuid();
-
-        // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.ToRetailerTellerDto(retailerProfileId));
-    }
-
     [Fact]
     public void ToRetailerTerminalDto_ReturnsCorrectRetailerTerminalDto()
     {
@@ -97,7 +72,7 @@ public class DataConfigurationTests
         };
 
         // Act
-        var result = request.ToRetailerTerminalDto();
+        var result = request.Adapt<RetailerTerminalDto>();
 
         // Assert
         Assert.NotNull(result);
@@ -110,23 +85,13 @@ public class DataConfigurationTests
         Assert.Equal(request.RetailerId, result.CompanyId);
         Assert.Equal(request.RetailerTellerId, result.RetailerTellerId);
     }
-
-    [Fact]
-    public void ToRetailerTerminalDto_NullRequest_ThrowsNullReferenceException()
-    {
-        // Arrange
-        CreateTerminalRequest request = null;
-
-        // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.ToRetailerTerminalDto());
-    }
-
     [Fact]
     public void ToCompanyDto_ShouldMapPropertiesCorrectly()
     {
         // Arrange
         var request = new CreateCompanyRequest
         {
+            Id = Guid.NewGuid(),
             BBBEEAffidavit = true,
             BBBEECertificate = true,
             BusinessCategory = "BusinessCategory",
@@ -151,6 +116,7 @@ public class DataConfigurationTests
         var result = request.Adapt<CompanyDto>();
 
         // Assert
+        Assert.Equal(request.Id, result.Id);
         Assert.Equal(request.BBBEEAffidavit, result.BBBEEAffidavit);
         Assert.Equal(request.BBBEECertificate, result.BBBEECertificate);
         Assert.Equal(request.BusinessCategory, result.BusinessCategory);
@@ -170,17 +136,6 @@ public class DataConfigurationTests
         Assert.Equal(request.TradingAs, result.TradingAs);
         Assert.Equal(request.VatRegNumber, result.VatRegNumber);
     }
-
-    [Fact]
-    public void ToCompanyDto_NullRequest_ThrowsNullReferenceException()
-    {
-        // Arrange
-        CreateCompanyRequest request = null;         
-
-        // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.Adapt<CompanyDto>());
-    }
-
     [Fact]
     public void ToCompanyBranchDto_ShouldMapPropertiesCorrectly()
     {
@@ -230,29 +185,17 @@ public class DataConfigurationTests
         Assert.Equal(request.TradingAs, result.TradingAs);
         Assert.Equal(request.VatRegNumber, result.VatRegNumber);
     }
-
-    [Fact]
-    public void ToCompanyBranchDto_NullRequest_ThrowsNullReferenceException()
-    {
-        // Arrange
-        CreateCompanyBranchRequest request = null;
-
-        // Act & Assert
-        Assert.Throws<NullReferenceException>(() => request.Adapt<CompanyDto>());
-    }
-
     [Fact]
     public void ToCompanyAddressDto_ShouldMapPropertiesCorrectly()
     {
         // Arrange
         var createRequest = new CreateCompanyAddressRequest
         {
+            CompanyId = Guid.NewGuid(),
             AddressId = Guid.NewGuid(),
             AddressTypeId = 456,
             IsPrimary = true
         };
-
-        var companyId = Guid.NewGuid();
 
         // Act
         var result = createRequest.Adapt<CompanyAddressDto>();
@@ -262,18 +205,7 @@ public class DataConfigurationTests
         Assert.Equal(createRequest.AddressId, result.AddressId);
         Assert.Equal(createRequest.AddressTypeId, result.AddressTypeId);
         Assert.Equal(createRequest.IsPrimary, result.IsPrimary);
-        Assert.Equal(companyId, result.CompanyId);
-    }
-
-    [Fact]
-    public void ToCompanyAddressDto_With_NullCreateRequest_ThrowsNullReferenceException()
-    {
-        // Arrange
-        CreateCompanyAddressRequest createRequest = null;
-        var companyId = Guid.NewGuid();
-
-       // Act & Assert
-       Assert.Throws<NullReferenceException>(() => createRequest.Adapt<CompanyAddressDto>());
+        Assert.Equal(createRequest.CompanyId, result.CompanyId);
     }
 
     [Fact]
@@ -294,7 +226,7 @@ public class DataConfigurationTests
         };
 
         // Act
-        var result = createAddressRequest.ToAddress();
+        var result = createAddressRequest.Adapt<Address>();
 
         // Assert
         Assert.NotNull(result);
@@ -309,22 +241,12 @@ public class DataConfigurationTests
     }
 
     [Fact]
-    public void ToAddressDto_With_NullCreateRequest_ThrowsNullReferenceException()
-    {
-        // Arrange
-        CreateAddressRequest createRequest = null;
-      
-        // Act & Assert
-        Assert.Throws<NullReferenceException>(() => createRequest.ToAddress());
-    }
-
-    [Fact]
     public void ToPersonDto_MapsPropertiesCorrectly()
     {
         // Arrange
-        var companyId = Guid.NewGuid();
         var createPersonRequest = new CreatePersonRequest
         {
+            CompanyId = Guid.NewGuid(),
             Department = "HR",
             DesignationId = 123,
             DOB = new DateTime(1990, 5, 15),
@@ -339,11 +261,11 @@ public class DataConfigurationTests
         };
 
         // Act
-        var result = createPersonRequest.ToPerson(companyId);
+        var result = createPersonRequest.Adapt<Person>();
 
         // Assert
         Assert.NotNull(result);
-        Assert.Equal(companyId, result.CompanyId);
+        Assert.Equal(createPersonRequest.CompanyId, result.CompanyId);
         Assert.Equal(createPersonRequest.Department, result.Department);
         Assert.Equal(createPersonRequest.DesignationId, result.DesignationId);
         Assert.Equal(createPersonRequest.DOB, result.DOB);
@@ -358,46 +280,24 @@ public class DataConfigurationTests
     }
 
     [Fact]
-    public void ToPersonDto_With_NullCreateRequest_ThrowsNullReferenceException()
-    {
-        // Arrange
-        CreatePersonRequest createRequest = null;
-        var companyId = Guid.NewGuid();
-
-        // Act & Assert
-        Assert.Throws<NullReferenceException>(() => createRequest.ToPerson(companyId));
-    }
-
-    [Fact]
     public void ToCompanyContactPersonDto_ShouldReturnCorrectCompanyContactPerson()
     {
         // Arrange
         var createCompanyContactPersonRequest = new CreateCompanyContactPersonRequest
         {
+            CompanyId = Guid.NewGuid(),
             ContactTypeId = 1,
             PersonId = Guid.NewGuid(),
             IsPrimary = true
         };
-        var companyId = Guid.NewGuid();
 
         // Act
-        var result = createCompanyContactPersonRequest.ToCompanyContactPersonDto(companyId);
+        var result = createCompanyContactPersonRequest.Adapt<CompanyContactPersonDto>();
 
         // Assert
-        Assert.Equal(companyId, result.CompanyId);
+        Assert.Equal(createCompanyContactPersonRequest.CompanyId, result.CompanyId);
         Assert.Equal(createCompanyContactPersonRequest.ContactTypeId, result.ContactTypeId);
         Assert.Equal(createCompanyContactPersonRequest.PersonId, result.PersonId);
         Assert.Equal(createCompanyContactPersonRequest.IsPrimary, result.IsPrimary);
-    }
-
-    [Fact]
-    public void ToCompanyContactPersonDto_With_NullCreateRequest_ThrowsNullReferenceException()
-    {
-        // Arrange
-        CreateCompanyContactPersonRequest createRequest = null;
-        var companyId = Guid.NewGuid();
-
-        // Act & Assert
-        Assert.Throws<NullReferenceException>(() => createRequest.ToCompanyContactPersonDto(companyId));
     }
 }

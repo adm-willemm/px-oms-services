@@ -1,7 +1,7 @@
 ﻿using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
 
-namespace BuildingBlocks.Domain.Models.Filters;
+namespace BuildingBlocks.Infrastructure.Middleware;
 
 /// <summary>
 /// modify built-in swagger handling of schema mappings being pushed to the swagger document

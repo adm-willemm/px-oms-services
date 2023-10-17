@@ -18,7 +18,7 @@ public class UpdateCompanyHandler : IRequestHandler<UpdateCompanyCommand, OMSRes
     public async Task<OMSResponse> Handle(UpdateCompanyCommand request, CancellationToken cancellationToken)
     {
         var updateCompanyRequest = request.UpdateCompanyRequest;
-        var result = await _companyService.GetCompanyById(updateCompanyRequest.CompanyId);
+        var result = await _companyService.GetCompanyById(updateCompanyRequest.Id);
         if (result.IsNull())
             return OMSResponse.CustomExistsResponse(result.Adapt<CompanyProfileResponse>());
 

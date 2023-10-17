@@ -18,7 +18,7 @@ public class UpdateCompanyBranchHandler : IRequestHandler<UpdateCompanyBranchCom
     public async Task<OMSResponse> Handle(UpdateCompanyBranchCommand request, CancellationToken cancellationToken)
     {
         var updateCompanyRequest = request.UpdateCompanyBranchRequest;
-        var result = await _companyService.GetCompanyById(updateCompanyRequest.CompanyId);
+        var result = await _companyService.GetCompanyById(updateCompanyRequest.Id);
         if (result.IsNull())
             return OMSResponse.CustomExistsResponse(result.Adapt<List<CompanyProfileResponse>>());
 
