@@ -28,16 +28,14 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
 
 
         [HttpGet]
-        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get(CancellationToken token = default)
         {
             try
             {
                 var data = await repository.GetAllAsync(token);
 
-                ICollection<StockTicketWorkflow> stockTickets = data.FirstOrDefault().StockTicketWorkflows;
-
-                return await ResponseHandler.Success(stockTickets.Adapt<List<StockTicketWorkflow>>());
+                return await ResponseHandler.Success(data.Adapt<List<BuildingBlocks.Domain.Entities.Workflow>>());
             }
             catch (Exception ex)
             {
@@ -48,15 +46,14 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
 
 
         [HttpGet("{id}")]
-        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get(Guid id = default, CancellationToken token = default)
         {
             try
             {
                 var data = await repository.GetAsync(id, token);
 
-   
-                return await ResponseHandler.Success(autoMapper.Map<StockTicketWorkflow>(data));
+                return await ResponseHandler.Success(autoMapper.Map<BuildingBlocks.Domain.Entities.Workflow> (data));
 
             }
             catch (Exception ex)
@@ -66,22 +63,21 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         }
 
         [HttpPost]
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status409Conflict)]
-        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status500InternalServerError)]
-        [ProducesResponseType(typeof(StockTicketWorkflow), StatusCodes.Status201Created)]
+        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status201Created)]
         public async Task<IActionResult> Post([FromBody] WorkflowDto model, CancellationToken token = default)
         {
             try
             {
-                await new WorkflowValidator().ValidateAndThrowAsync(model);
+               // await new WorkflowValidator().ValidateAndThrowAsync(model);
                 var newId = await repository.InsertAsync(model.Adapt<BuildingBlocks.Domain.Entities.Workflow>(), token);
                 if (!newId.Equals(Guid.Empty))
                 {
-                    var data = await repository.GetAsync(newId);
+                    BuildingBlocks.Domain.Entities.Workflow? data = await repository.GetAsync(newId);
                     return await ResponseHandler.Accepted($"/Get/{newId}", data);
                 }
 

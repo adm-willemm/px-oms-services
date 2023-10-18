@@ -1,4 +1,6 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System.Text.Json.Serialization;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Workflow
 {
@@ -18,9 +20,13 @@ public partial class Workflow
 
     public Guid? ModifiedBy { get; set; }
 
+
+    [JsonIgnore]
     public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflows { get; set; } = new List<CRMCaseWorkflow>();
 
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflow>();
 
+
+    [JsonIgnore]
     public virtual WorkflowType WorkflowType { get; set; } = null!;
 }

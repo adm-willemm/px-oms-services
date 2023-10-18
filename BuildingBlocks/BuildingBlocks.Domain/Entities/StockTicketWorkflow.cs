@@ -56,7 +56,9 @@ public partial class StockTicketWorkflow
     [JsonIgnore]
     public virtual StockTicketStatus? ToStatus { get; set; }
 
+    [JsonIgnore]
     public virtual WarehouseType? WarehouseType { get; set; }
 
+    [JsonIgnore]
     public virtual Workflow Workflow { get; set; } = null!;
 }

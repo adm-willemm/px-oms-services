@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using Microsoft.AspNetCore.Mvc;
+using System.Text.Json.Serialization;
 
 namespace BuildingBlocks.Domain.Models;
 
@@ -1185,15 +1186,25 @@ public class StockTicketDto : BaseDtoType<StockTicketDto, Entities.StockTicket>
     public string Notes { get; set; } = null!;
     public Guid? ParentId { get; set; }
 
+    [JsonIgnore]
     public WarehouseDto FromWarehouse { get; set; } = null!;
+    [JsonIgnore]
     public WarehouseDto ToWarehouse { get; set; } = null!;
+    [JsonIgnore]
     public List<StockTicketApprovalDto> StockTicketApprovals { get; set; } = new List<StockTicketApprovalDto>();
+    [JsonIgnore]
     public List<StockTicketItemDto> StockTicketItems { get; set; } = new List<StockTicketItemDto>();
+    [JsonIgnore]
     public StockTicketStatusDto StockTicketStatus { get; set; } = null!;
+    [JsonIgnore]
     public List<StockTicketStatusChangeDto> StockTicketStatusChanges { get; set; } = new List<StockTicketStatusChangeDto>();
+    [JsonIgnore]
     public StockTicketTypeDto StockTicketType { get; set; } = null!;
+    [JsonIgnore]
     public List<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();
+    [JsonIgnore]
     public List<JobCardDto> JobCards { get; set; } = new List<JobCardDto>();
+    [JsonIgnore]
     public List<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
 }
 public class StockTicketApprovalDto : BaseDtoType<StockTicketApprovalDto, Entities.StockTicketApproval>
@@ -1272,21 +1283,17 @@ public class StockTicketWorkflowDto : BaseDtoType<StockTicketWorkflowDto, Entiti
     public string Description { get; set; } = null!;
     public int SortId { get; set; }
 
-
     [JsonIgnore]
     public StockTicketStatusDto? FromStatus { get; set; }
-
     [JsonIgnore]
     public StockTicketTypeDto NoteType { get; set; } = null!;
-
-
     [JsonIgnore]
     public StockTicketWorkflowActionDto? StockTicketWorkflowAction { get; set; }
 
     [JsonIgnore]
     public StockTicketStatusDto? ToStatus { get; set; }
 
-    [JsonIgnore]
+  
     public WarehouseTypeDto? WarehouseType { get; set; }
 
     [JsonIgnore]
@@ -1495,23 +1502,25 @@ public class WarehouseTypeDto : BaseDtoReferenceType<WarehouseTypeDto, Entities.
 {
     public bool IsOperational { get; set; }
 
+
     [JsonIgnore]
     public IList<StockTicketWorkflowDto> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflowDto>();
 
     [JsonIgnore]
     public List<WarehouseDto> Warehouses { get; set; } = new List<WarehouseDto>();
 }
+
+
 public class WorkflowDto : BaseDtoType<WorkflowDto, Entities.Workflow>
 {
     public int WorkflowTypeId { get; set; }
 
-    [JsonIgnore]
     public IList<StockTicketWorkflowDto> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflowDto>();
 
     [JsonIgnore]
     public IList<CRMCaseWorkflowDto> CRMCaseWorkflow { get; set; } = new List<CRMCaseWorkflowDto>();
 
-    [JsonIgnore]
+ 
     public WorkflowTypeDto WorkflowType { get; set; } = null!;
 }
     
