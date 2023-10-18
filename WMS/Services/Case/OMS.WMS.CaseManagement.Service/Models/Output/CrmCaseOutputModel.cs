@@ -275,7 +275,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
     {
         public Guid Id { get; set; }
 
-        public Guid RegionId { get; set; }
+        public Guid? RegionId { get; set; }
 
         public string Line1 { get; set; } = null!;
 

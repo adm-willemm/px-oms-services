@@ -14,14 +14,15 @@ public class GetJobCardsFilterCommandHandler : IRequestHandler<GetJobCardsFilter
     {
         var crmPaginatedData = new JobCardOutputPaginatedData();
         var data = await _jobCardService.GetJobCardsByFilterAsync(query.JobCardFilterRequest);
-        var mappedData = data.Adapt(crmPaginatedData.JobCardData);
+        var mappedData = data.EntityData.Adapt(crmPaginatedData.JobCardData);
 
         JobCardOutputPaginatedData pagedData = new()
         {
+            TotalJobCards = data.TotalCount,
             JobCardData = mappedData
         };
 
-        var details = PagedList<JobCardOutputModel>.Create(mappedData!, query.JobCardFilterRequest.PageNumber, query.JobCardFilterRequest.PageSize);
+        var details = PagedList<JobCardOutputModel>.Create(mappedData!, query.JobCardFilterRequest.PageNumber, query.JobCardFilterRequest.PageSize, pagedData.TotalJobCards);
 
         if (details.IsNull())
         {

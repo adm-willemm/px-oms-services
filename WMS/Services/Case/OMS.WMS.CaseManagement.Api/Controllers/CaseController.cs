@@ -152,6 +152,11 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
                     var data = await _mediator.Send(new GetCaseByIdQuery(request.CaseId.ToGuid()));
                     CrmCaseOutputModel? crmCase = data.ResponseData as CrmCaseOutputModel;
                     var model = crmCase?.Adapt<CreateJobCardInputModel>();
+
+                    if (model.IsNotNull())
+                    {
+                        model.JobCardCaseDetail = crmCase?.Adapt<CrmJobCardCaseDetail>();
+                    }
                     await _mediator.Send(new CreateJobCardCommand(model!));
                 }
             });
