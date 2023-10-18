@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Command.Retailer;
 
@@ -18,15 +19,16 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
         var createTellerRequest = request.CreateTellerRequest;
         var retailer = await _retailerService.GetRetailerById(createTellerRequest.CompanyId);
         if (retailer.IsNull())
-            return OMSResponse.CustomExistsResponse(retailer);
+            return OMSResponse.CustomExistsResponse(retailer, CustomResponseMessages.NotFound("Retailer Profile"));
+        
         var result = await _retailerService.GetTellerByTellerNumber(createTellerRequest.TellerNumber);
-
         if (result.IsNotNull())
-            return OMSResponse.CustomObjectExistsResponse(result.Adapt<RetailerTellerDto>());
-        var response = await _retailerService.CreateTeller(createTellerRequest, createTellerRequest.CompanyId);
+            return OMSResponse.CustomExistsResponse(result.Adapt<RetailerTellerDto>(), CustomResponseMessages.AlreadyExists("Teller"));
+        
+        var response = await _retailerService.CreateTeller(createTellerRequest.Adapt<RetailerTeller>());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.SuccessResponse(response.Adapt<RetailerTellerDto>());
+        return OMSResponse.CreatedResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerTellerDto>());
     }
 }

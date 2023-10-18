@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.Company.Service.Command.Contacts;
 
-namespace OMS.WMS.Company.Service.Handler.Contact;
+namespace OMS.WMS.Company.Service.Handler.Addresses;
 
 public class DeleteAddressHandler : IRequestHandler<DeleteAddressCommand, OMSResponse>
 {
@@ -15,13 +15,12 @@ public class DeleteAddressHandler : IRequestHandler<DeleteAddressCommand, OMSRes
     {
         var address = await _contactService.GetAddressById(request.AddressId);
         if (address.IsNull())
-            return OMSResponse.CustomExistsResponse(address);
+            return OMSResponse.CustomExistsResponse(address, CustomResponseMessages.NotFound("Address"));
 
         address.IsActive = false;
         address.IsDeleted = true;
 
-        if (!await _contactService.UpdateAddress(address))
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(address);
+        var result = await _contactService.UpdateAddress(address);
+        return OMSResponse.CustomResponse(result);
     }
 }

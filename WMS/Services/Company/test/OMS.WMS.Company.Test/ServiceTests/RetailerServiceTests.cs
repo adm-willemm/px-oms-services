@@ -10,6 +10,7 @@ public class RetailerServiceTests
     private readonly Mock<IRepositoryService<RetailerProfile>> _repositoryMock;
     private readonly Mock<IRepositoryService<RetailerTeller>> _repositoryTellerMock;
     private readonly Mock<IRepositoryService<RetailerTerminal>> _repositoryTerminalMock;
+    private readonly Mock<IRepositoryService<RetailerStatus>> _repositoryStatusMock;
     private readonly IRetailerService _retailerService;
     private readonly Mock<OMSWMSDbContext> _contextMock;
 
@@ -18,8 +19,10 @@ public class RetailerServiceTests
         _repositoryMock = new Mock<IRepositoryService<RetailerProfile>>();
         _repositoryTellerMock = new Mock<IRepositoryService<RetailerTeller>>();
         _repositoryTerminalMock = new Mock<IRepositoryService<RetailerTerminal>>();
+        _repositoryStatusMock = new Mock<IRepositoryService<RetailerStatus>>();
         _contextMock = new Mock<OMSWMSDbContext>();
-        _retailerService = new RetailerService(_repositoryMock.Object, _repositoryTellerMock.Object, _repositoryTerminalMock.Object, _contextMock.Object);
+        _retailerService = new RetailerService(_repositoryMock.Object, _repositoryTellerMock.Object, _repositoryTerminalMock.Object, _contextMock.Object,
+                                                _repositoryStatusMock.Object);
     }
 
     [Fact]
@@ -237,13 +240,15 @@ public class RetailerServiceTests
     public async Task CreateRetailerProfile_Success()
     {
         // Arrange
-        var request = new CreateRetailerProfileRequest
+        var companyId = Guid.NewGuid();
+        var request = new RetailerProfile
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClass = "S234",
+            CompanyId = companyId
         };
-        var companyId = Guid.NewGuid();
+
         var expectedRetailerProfile = new RetailerProfile
         {
             A3Frame = 3,
@@ -256,7 +261,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedRetailerProfile);
 
         // Act
-        var result = await _retailerService.CreateRetailerProfile(request, companyId);
+        var result = await _retailerService.CreateRetailerProfile(request);
 
         // Assert
         Assert.Equal(expectedRetailerProfile, result);
@@ -266,19 +271,21 @@ public class RetailerServiceTests
     public async Task CreateRetailerProfile_ErrorResponse()
     {
         // Arrange
-        var request = new CreateRetailerProfileRequest
+        var companyId = Guid.NewGuid();
+        var request = new RetailerProfile
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClass = "S234",
+            CompanyId = companyId
         };
-        var companyId = Guid.NewGuid();
+        
         _repositoryMock
             .Setup(repo => repo.InsertAsync(It.IsAny<RetailerProfile>(), default))
             .ThrowsAsync(new Exception("Some error occurred."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateRetailerProfile(request, companyId));
+        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateRetailerProfile(request));
     }
 
     [Fact]
@@ -286,7 +293,7 @@ public class RetailerServiceTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var createTellerRequest = new CreateTellerRequest
+        var createTellerRequest = new RetailerTeller
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
@@ -313,7 +320,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedResult);
   
         // Act
-        var result = await _retailerService.CreateTeller(createTellerRequest, companyId);
+        var result = await _retailerService.CreateTeller(createTellerRequest);
 
         // Assert
         Assert.NotNull(result);
@@ -324,7 +331,7 @@ public class RetailerServiceTests
     {
         // Arrange
         var retailerId = Guid.NewGuid();
-        var createTellerRequest = new CreateTellerRequest
+        var createTellerRequest = new RetailerTeller
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
@@ -339,7 +346,7 @@ public class RetailerServiceTests
             .ThrowsAsync(new Exception("Failed to insert retailer teller."));      
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTeller(createTellerRequest, retailerId));
+        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTeller(createTellerRequest));
     }
 
     [Fact]
@@ -349,7 +356,7 @@ public class RetailerServiceTests
         var activationDate = DateTime.Now;
         var retailerId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
-        var createTerminalRequest = new CreateTerminalRequest
+        var createTerminalRequest = new RetailerTerminal
         {
             TemplateName = "test",
             FinancialClass = "123TYS",
@@ -358,7 +365,7 @@ public class RetailerServiceTests
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
-             RetailerId = retailerId
+             CompanyId = retailerId
         };
 
         var expectedResult = new RetailerTerminal
@@ -391,7 +398,7 @@ public class RetailerServiceTests
         var retailerId = Guid.NewGuid();
         var tellerId = Guid.NewGuid();
 
-        var createTerminalRequest = new CreateTerminalRequest
+        var createTerminalRequest = new RetailerTerminal
         {
             TemplateName = "test",
             FinancialClass = "123TYS",
@@ -400,7 +407,7 @@ public class RetailerServiceTests
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
-             RetailerId = retailerId
+            CompanyId = retailerId
         };
 
         _repositoryTerminalMock.Setup(repo => repo.InsertAsync(It.IsAny<RetailerTerminal>(), default))

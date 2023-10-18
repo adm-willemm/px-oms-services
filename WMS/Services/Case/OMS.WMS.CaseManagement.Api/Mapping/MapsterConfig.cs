@@ -1,4 +1,6 @@
-﻿using OMS.WMS.CaseManagement.Service.Models.Input;
+﻿using BuildingBlocks.Domain.Enums;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
 using System.Reflection;
 
@@ -64,6 +66,38 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                  .Map(dest => dest.Id, src => src.Id)
                  .Map(dest => dest.CRMCasePriority, src => src.CRMCasePriority)
                  .Map(dest => dest.CRMCaseProblemType, src => src.CRMCaseProblemType);
+
+            TypeAdapterConfig<CrmCaseOutputModel, CreateJobCardInputModel>
+                 .NewConfig()
+                 .Map(dest => dest.CRMCaseId, src => src.Id)
+                 .Map(dest => dest.JobCardTypeId, src => JobCardTypeEnum.ServiceCall)
+                 .Map(dest => dest.CurrentStatusId, src => JobCardStatusEnum.Assigned)
+                 .Map(dest => dest.AssignedToId, src => src.CRMCaseAssignedToUser!.PersonId);
+
+            TypeAdapterConfig<CrmCaseOutputModel, CrmJobCardCaseDetail>
+                .NewConfig()
+                .Map(dest => dest.JobCardId, src => src.Id) // assuming Id is a nullable int
+                .Map(dest => dest.RetailerId, src => src.CompanyId)
+                .Map(dest => dest.RouteNumber, src => "")
+                .Map(dest => dest.Description, src => src.ProblemDetail ?? "")
+                .Map(dest => dest.ProblemDetail, src => src.ProblemDetail ?? "")
+                .Map(dest => dest.SalesRegionName, src => src.ProblemDetail ?? "")
+                .Map(dest => dest.TeamName, src => src.CRMCaseAssignedToTeam.IsNotNull() ? src.CRMCaseAssignedToTeam.CRMTeam.Description : null)
+                .Map(dest => dest.ProblemShortDescription, src => src.CRMCaseProblemReasonOther ?? "")
+                .Map(dest => dest.ProblemTypeId, src => src.CRMCaseProblemTypeId)
+                .Map(dest => dest.ProblemDescription, src => src.ProblemDetail ?? "")
+                .Map(dest => dest.CompanyName, src => src.Company.IsNotNull() ? src.Company.CompanyName : "")
+                .Map(dest => dest.ContactName, src => src.CompanyContactPerson != null ? $"{src.CompanyContactPerson.FirstName} {src.CompanyContactPerson.Surname} {src.CompanyContactPerson.OtherName}".Trim() : "")
+                .Map(dest => dest.ContactNumber, src => src.CompanyContactPerson.IsNotNull() ? src.CompanyContactPerson.EmployeeNumber : "")
+                .Map(dest => dest.AddressRegionId, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.RegionId : null)
+                .Map(dest => dest.AddressLine1, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.Line1 : "")
+                .Map(dest => dest.AddressLine2, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.Line2 : "")
+                .Map(dest => dest.AddressLine3, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.Line3 : "")
+                .Map(dest => dest.AddressLine4, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.Line4 : "")
+                .Map(dest => dest.AddressPostalCode, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.PostalCode : "")
+                .Map(dest => dest.AddressCity, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.City : "")
+                .Map(dest => dest.GPSCoOrdinates, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.GPSCoOrdinates : "");
+
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

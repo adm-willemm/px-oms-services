@@ -12,6 +12,7 @@ public sealed class CrmAddonsService : ICrmAddonsService
     private readonly IRepositoryService<CRMCaseResolutionType> _caseResolutionTypeRepository;
     private readonly IRepositoryService<CRMCaseServiceType> _caseServiceTypeRepository;
     private readonly IRepositoryService<CRMCaseType> _caseTypeRepository;
+    private readonly IRepositoryService<JobCardType> _jobCardTypeRepository;
 
     public CrmAddonsService(
         IRepositoryService<CRMCaseCategory> caseCatRepository,
@@ -21,7 +22,8 @@ public sealed class CrmAddonsService : ICrmAddonsService
         IRepositoryService<CRMCaseRequestType> caseRequestTypeRepository,
         IRepositoryService<CRMCaseResolutionType> caseResolutionTypeRepository,
         IRepositoryService<CRMCaseServiceType> caseServiceTypeRepository,
-        IRepositoryService<CRMCaseType> caseTypeRepository)
+        IRepositoryService<CRMCaseType> caseTypeRepository,
+        IRepositoryService<JobCardType> jobCardTypeRepository)
     {
         _caseCatRepository = caseCatRepository;
         _casePriorityRepository = casePriorityRepository;
@@ -31,6 +33,7 @@ public sealed class CrmAddonsService : ICrmAddonsService
         _caseResolutionTypeRepository = caseResolutionTypeRepository;
         _caseServiceTypeRepository = caseServiceTypeRepository;
         _caseTypeRepository = caseTypeRepository;
+        _jobCardTypeRepository = jobCardTypeRepository;
     }
 
     public async Task<IEnumerable<CRMCaseCategory>> GetAllCaseCategoriesAsync()
@@ -78,5 +81,11 @@ public sealed class CrmAddonsService : ICrmAddonsService
     {
         var data = await _caseTypeRepository.GetAllAsync(x => x.IsActive);
         return data;
+    }
+    
+    public async Task<IEnumerable<JobCardType>> GetAllJobCardTypesAsync()
+    {
+        var data = await _jobCardTypeRepository.GetAllAsync(x => x.IsActive);
+        return data; 
     }
 }

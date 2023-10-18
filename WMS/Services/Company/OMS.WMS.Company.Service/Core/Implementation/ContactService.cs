@@ -1,9 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
-using OMS.WMS.Company.Data;
-using OMS.WMS.Company.Data.Requests.Contact;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -11,17 +8,15 @@ public class ContactService : IContactService
 {
     private readonly IRepositoryService<Address> _addressRepository;
     private readonly IRepositoryService<Person> _personRepository;
-    private readonly IRepositoryService<Region> _regionRepository;
     private readonly IRepositoryService<ContactType> _contactTypeRepository;
     private readonly IRepositoryService<AddressType> _addressTypeRepository;
     private readonly OMSWMSDbContext _context;
     public ContactService(IRepositoryService<Address> addressRepository, IRepositoryService<Person> personRepository, 
-                          IRepositoryService<Region> regionRepository, IRepositoryService<AddressType> addressTypeRepository,
-                          IRepositoryService<ContactType> contactTypeRepository, OMSWMSDbContext dbContext)
+                          IRepositoryService<AddressType> addressTypeRepository, IRepositoryService<ContactType> contactTypeRepository, 
+                          OMSWMSDbContext dbContext)
     {
         _addressRepository = addressRepository;
         _personRepository = personRepository;
-        _regionRepository = regionRepository;
         _addressTypeRepository = addressTypeRepository;
         _contactTypeRepository = contactTypeRepository;
         _context = dbContext;
@@ -79,9 +74,6 @@ public class ContactService : IContactService
     
     public async Task<Person> GetPersonByIdNumber(string idNumber)
     => await _personRepository.GetAsync(x => x.IDNumber == idNumber);
-
-    public async Task<IEnumerable<Region>> GetRegions()
-    => await _regionRepository.GetAllAsync(x => x.IsActive);
 
     public async Task<IEnumerable<AddressType>> GetAddressTypes()
     => await _addressTypeRepository.GetAllAsync(x => x.IsActive);

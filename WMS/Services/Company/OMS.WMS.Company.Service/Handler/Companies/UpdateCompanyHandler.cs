@@ -1,4 +1,7 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
+using Mapster;
 using OMS.WMS.Company.Data.Requests.Companies;
 using OMS.WMS.Company.Service.Command.Company;
 using OMS.WMS.Company.Data;
@@ -20,7 +23,7 @@ public class UpdateCompanyHandler : IRequestHandler<UpdateCompanyCommand, OMSRes
         var updateCompanyRequest = request.UpdateCompanyRequest;
         var result = await _companyService.GetCompanyById(updateCompanyRequest.Id);
         if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result.Adapt<CompanyProfileResponse>());
+            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
 
         result = UpdateCompany(result, updateCompanyRequest);
 

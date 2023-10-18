@@ -15,6 +15,6 @@ public class GetCompanyByRegistrationIdHandler : IRequestHandler<GetCompanyByReg
     public async Task<OMSResponse> Handle(GetCompanyByRegistrationIdQuery request, CancellationToken cancellationToken)
     {
         var response = await _companyService.GetCompanyByRegistrationId(request.RegistrationId);
-            return OMSResponse.CustomExistsResponse(response.Adapt<List<CompanyProfileResponse>>());
+            return OMSResponse.CustomExistsResponse(response.Adapt<CompanyProfileResponse>());
     }
 }

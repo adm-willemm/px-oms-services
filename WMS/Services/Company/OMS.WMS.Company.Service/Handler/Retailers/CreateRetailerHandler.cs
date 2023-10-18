@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using FluentValidation.Results;
 using Mapster;
 using OMS.WMS.Company.Data;
@@ -26,8 +27,9 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSR
 
         var result = await _retailerService.GetRetailerById(createRetailerRequest.CompanyId);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result);
-        var response = await _retailerService.CreateRetailerProfile(createRetailerRequest, createRetailerRequest.CompanyId);
+            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerProfileDto>(), CustomResponseMessages.AlreadyExists("Retailer"));
+
+        var response = await _retailerService.CreateRetailerProfile(createRetailerRequest.Adapt<RetailerProfile>());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
         return OMSResponse.SuccessResponse(response.Adapt<RetailerProfileDto>());

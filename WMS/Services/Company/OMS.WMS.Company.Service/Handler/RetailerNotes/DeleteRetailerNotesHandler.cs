@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using Mapster;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.Company.Service.Command.RetailerNotes;
 
 namespace OMS.WMS.Company.Service.Handler.RetailerNotes;
@@ -17,15 +15,12 @@ public class DeleteRetailerNotesHandler : IRequestHandler<DeleteRetailerNotesCom
     {
         var response = await _noteService.GetRetailerNote(request.RetailerNoteId, request.RetailerId);
         if (response.IsNull())
-            return OMSResponse.CustomExistsResponse(response);
+            return OMSResponse.CustomExistsResponse(response, CustomResponseMessages.NotFound("Retailer Note"));
 
         response.IsDeleted = true;
         response.IsActive = false;
 
         var result = await _noteService.UpdateRetailerNote(response);
-        if (!result)
-            return OMSResponse.CustomResponse(false, message: RetailerNoteServiceCustomMessages.RetailerNoteNotDeleted);
-
-        return OMSResponse.SuccessResponse(response.Adapt<RetailerNoteDto>());
+            return OMSResponse.CustomResponse(result);
     }
 }

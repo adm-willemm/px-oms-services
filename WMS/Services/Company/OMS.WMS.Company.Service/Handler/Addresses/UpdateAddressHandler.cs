@@ -1,12 +1,14 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using Azure;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using FluentValidation.Results;
 using Mapster;
 using OMS.WMS.Company.Data.Requests.Contact;
 using OMS.WMS.Company.Data.Validators.Contacts;
 using OMS.WMS.Company.Service.Command.Contacts;
 
-namespace OMS.WMS.Company.Service.Handler.Contact;
+namespace OMS.WMS.Company.Service.Handler.Addresses;
 
 public class UpdateAddressHandler : IRequestHandler<UpdateAddressCommand, OMSResponse>
 {
@@ -32,13 +34,13 @@ public class UpdateAddressHandler : IRequestHandler<UpdateAddressCommand, OMSRes
         if (!await _contactService.UpdateAddress(address))
             return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.SuccessResponse(address.Adapt<AddressDto>());
+        return OMSResponse.SuccessResponse(address.ReformedJson().Adapt<AddressDto>());
     }
 
     private static ValidationResult ValidateRequest(UpdateAddressRequest updateAddressRequest)
     => new UpdateAddressRequestValidator().Validate(updateAddressRequest);
 
-    private static BuildingBlocks.Domain.Entities.Address ToAddress(BuildingBlocks.Domain.Entities.Address address, UpdateAddressRequest updateAddressRequest)
+    private static Address ToAddress(Address address, UpdateAddressRequest updateAddressRequest)
     {
         address.RegionId = updateAddressRequest.RegionId;
         address.Line1 = updateAddressRequest.Line1;

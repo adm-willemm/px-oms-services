@@ -17,8 +17,6 @@ public class GetSupplierByCompanyIdHandler : IRequestHandler<GetSupplierByCompan
     public async Task<OMSResponse> Handle(GetSupplierByCompanyIdQuery request, CancellationToken cancellationToken)
     {
         var supplier = await _supplierService.GetSupplierByCompanyId(request.CompanyId);
-       if(supplier.IsNull())
-            return OMSResponse.CustomExistsResponse(supplier);
-        return OMSResponse.SuccessResponse(supplier.Adapt<SupplierDto>());
+        return OMSResponse.CustomExistsResponse(supplier.Adapt<SupplierDto>());
     }
 }

@@ -16,6 +16,6 @@ public class GetRetailerByRetailerIdHandler : IRequestHandler<GetRetailerByRetai
     public async Task<OMSResponse> Handle(GetRetailerByRetailerIdQuery request, CancellationToken cancellationToken)
     {
         var response = await _retailerService.GetRetailerByRetailerId(request.RetailerId);
-      return OMSResponse.CustomExistsResponse(response.Adapt<RetailerProfileDto>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<RetailerProfileDto>());
     }
 }

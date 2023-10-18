@@ -52,6 +52,7 @@ namespace OMS.WMS.Inventory.Service.Models.Input
     public record ProductsFiltersInputModel : BasePaginationRequest
     {
         public string? ProductStatusIds { get; set; } 
+        public string? ProductClassIds { get; set; }  
         public string? CategoryIds { get; set; }
         public string? ProductTypeIds { get; set; }
         public string? Search { get; set; }

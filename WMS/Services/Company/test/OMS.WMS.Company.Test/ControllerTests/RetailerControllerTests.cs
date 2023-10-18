@@ -144,8 +144,6 @@ public partial class RetailerControllerTests
         var companyId = Guid.NewGuid();
         var createRetailerRequest = new CreateRetailerProfileRequest
         {
-            A3Frame = 3,
-            AgeComplianceSticker = 2, 
             CommissionClass = "S234",
             CompanyId = companyId,
         };
@@ -180,8 +178,6 @@ public partial class RetailerControllerTests
         var companyId = Guid.NewGuid();
         var createRetailerRequest = new CreateRetailerProfileRequest
         {
-            A3Frame = 3,
-            AgeComplianceSticker = 2,
             CommissionClass = "S234",
             CompanyId = companyId
         };
@@ -216,8 +212,6 @@ public partial class RetailerControllerTests
         var companyId = Guid.NewGuid();
         var createRetailerRequest = new CreateRetailerProfileRequest
         {
-            A3Frame = 3,
-            AgeComplianceSticker = 2,
             CommissionClass = "S234",
             CompanyId = companyId
         };

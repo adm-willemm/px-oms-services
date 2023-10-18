@@ -19,13 +19,12 @@ public class UpdateSupplierHandler : IRequestHandler<UpdateSupplierCommand, OMSR
         var supplierRequest = request.UpdateSupplierRequest;
         var supplier = await _supplierService.GetSupplierByCompanyId(supplierRequest.CompanyId);
         if (supplier.IsNull())
-            return OMSResponse.CustomExistsResponse(data: "Supplier Does not Exist");  
+            return OMSResponse.CustomExistsResponse(supplier, CustomResponseMessages.NotFound("Supplier"));  
         
         supplier.Code = supplierRequest.Code;
         supplier.Description = supplierRequest.Description;
 
-        if (await _supplierService.UpdateSupplier(supplier))
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.CustomExistsResponse(supplier.Adapt<SupplierDto>());
+        var result = await _supplierService.UpdateSupplier(supplier);
+        return OMSResponse.CustomResponse(supplier.Adapt<SupplierDto>());
     }
 }

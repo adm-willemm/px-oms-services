@@ -104,7 +104,15 @@ public class CompanyService : ICompanyService
     => await _companyAddressRepository.GetAsync(x => x.CompanyId == companyId && x.AddressId == addressId && x.AddressTypeId == addressTypeId);
 
     public async Task<IEnumerable<CompanyAddress>> GetCompanyAddressesByCompanyId(Guid companyId)
-    => await _companyAddressRepository.GetAllAsync(x => x.CompanyId == companyId);
+    {
+        var query = _context.CompanyAddresses.AsQueryable();
+        query = query
+            .Where(x => x.CompanyId == companyId)
+            .Include(c => c.Company)
+            .Include(r => r.AddressType)
+            .Include(r => r.Address);
+        return await query.ToListAsync();
+    }
 
     public async Task<Company> GetCompanyById(Guid id)
     => await _repository.GetAsync(x => x.Id == id);

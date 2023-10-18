@@ -12,17 +12,15 @@ public class CreateRetailerProfileRequestValidator : AbstractValidator<CreateRet
         RuleFor(x => x.OnlineType).NotEmpty();
         RuleFor(x => x.OnlinePriv).NotEmpty();
         RuleFor(x => x.ITCRiskType).NotEmpty();
+        RuleFor(x => x.ITCRiskScore).GreaterThan(0);
         RuleFor(x => x.DepositAmount).NotEmpty();
-        RuleFor(x => x.DDRID).NotEmpty();
-        RuleFor(x => x.RouteNumber).NotEmpty();
         RuleFor(x => x.CommissionClass).NotEmpty();
         RuleFor(x => x.CashingType).NotEmpty();
         RuleFor(x => x.StoreTypeId).GreaterThan(0);
         RuleFor(x => x.StoreType).NotEmpty();
-        RuleFor(x => x.B2BChannelId).NotEmpty();
         RuleFor(x => x.PaymentTypeId).GreaterThan(0);
         RuleFor(x => x.MagisterialDistrict).NotEmpty();
-        RuleFor(x => x.SalesClass).NotEmpty();
-        RuleFor(x => x.APPC).NotEmpty();
+        RuleFor(x => x.Code).NotEmpty();
+        RuleFor(x => x.CompanyId).NotEmpty();        
     }
 }

@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
-using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Data.Requests.Suppliers;
 using OMS.WMS.Company.Service.Command.Suppliers;
 
@@ -20,8 +20,8 @@ public class CreateSupplierHandler : IRequestHandler<CreateSupplierCommand, OMSR
         var supplierRequest = request.CreateSupplierRequest;
         var supplier = await _supplierService.GetSupplierByCompanyId(supplierRequest.CompanyId);
         if (supplier.IsNotNull())
-            return OMSResponse.CustomExistsResponse(supplier.Adapt<SupplierDto>());     
-
+            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(supplier).Adapt<SupplierDto>(), CustomResponseMessages.AlreadyExists("Supplier"));
+        
         supplier = await _supplierService.CreateSupplier(ToSupplierDb(supplierRequest));
         if (supplier.IsNull())
             return OMSResponse.CustomResponse(false);

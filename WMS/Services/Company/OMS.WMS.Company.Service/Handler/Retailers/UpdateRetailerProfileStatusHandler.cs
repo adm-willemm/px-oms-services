@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
-using OMS.WMS.Company.Data;
+using BuildingBlocks.Infrastructure.Helpers;
+using Mapster;
 using OMS.WMS.Company.Service.Command.Retailer;
 
 using Mapster;
@@ -24,8 +25,6 @@ public class UpdateRetailerProfileStatusHandler : IRequestHandler<UpdateRetailer
 
         response.RetailerStatusId = retailerStatusRequest.RetailerStatusId;
         response.IsActive = false;
-        if (!await _retailerService.UpdateRetailerProfile(response))
-            return OMSResponse.CustomResponse(false);
 
         return OMSResponse.SuccessResponse(response.Adapt<RetailerProfileDto>());
     }

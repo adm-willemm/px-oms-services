@@ -20,13 +20,11 @@ public class UpdateRetailerProfileHandler : IRequestHandler<UpdateRetailerProfil
         var updateRetailerProfileRequest = request.UpdateRetailerProfileRequest;
         var response = await _retailerService.GetRetailerById(updateRetailerProfileRequest.RetailerId);
         if (response.IsNull())
-            return OMSResponse.CustomExistsResponse(response);
+            return OMSResponse.CustomExistsResponse(response, CustomResponseMessages.NotFound("Retailer Profile"));
 
         response = UpdateRetailerProfile(response, request.UpdateRetailerProfileRequest);
-        if (!await _retailerService.UpdateRetailerProfile(response))
-            return OMSResponse.CustomResponse(false);
-
-        return OMSResponse.SuccessResponse(response.Adapt<RetailerProfileDto>());
+        var result = await _retailerService.UpdateRetailerProfile(response);
+        return OMSResponse.CustomResponse(result);
     }
 
     private static RetailerProfile UpdateRetailerProfile(RetailerProfile retailerProfile, UpdateRetailerProfileRequest updateRetailerProfileRequest)

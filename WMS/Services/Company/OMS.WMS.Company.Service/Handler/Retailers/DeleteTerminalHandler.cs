@@ -15,14 +15,12 @@ public class DeleteTerminalHandler : IRequestHandler<DeleteTerminalCommand, OMSR
     {
         var terminal = await _retailerService.GetTerminalByRetailerId(request.TellerId, request.RetailerId);
         if (terminal.IsNull())
-            return OMSResponse.CustomExistsResponse(terminal);
+            return OMSResponse.CustomExistsResponse(terminal, CustomResponseMessages.NotFound("Terminal"));
 
         terminal.IsActive = false;
         terminal.IsDeleted = false;
 
-        if (!await _retailerService.UpdateTerminal(terminal))
-            return OMSResponse.CustomResponse(false);
-
-        return OMSResponse.SuccessResponse(terminal);
+        var result = await _retailerService.UpdateTerminal(terminal);
+        return OMSResponse.CustomResponse(result);
     }
 }

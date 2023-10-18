@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Command.Company;
 
@@ -17,13 +18,11 @@ public class CreateCompanyAddressHandler : IRequestHandler<CreateCompanyAddressC
     {
         var newCompanyAddressRequest = request.CreateCompanyAddressRequest;
         var result = await _companyService.GetCompanyAddress(newCompanyAddressRequest.CompanyId, newCompanyAddressRequest.AddressId, newCompanyAddressRequest.AddressTypeId);
-        if (result.IsNotNull())
-            return OMSResponse.CustomObjectExistsResponse(result);
-
-        var response = await _companyService.CreateCompanyAddress(newCompanyAddressRequest, newCompanyAddressRequest.CompanyId);
-
-        if (response.IsNull())
+        if (result.IsNotNull())            
+            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyAddressDto>(), CustomResponseMessages.AlreadyExists("Company Address"));
+        result = await _companyService.CreateCompanyAddress(newCompanyAddressRequest.Adapt<CompanyAddress>());
+        if (result.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.Adapt<CompanyAddressDto>());
+        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyAddressDto>());
     }
 }

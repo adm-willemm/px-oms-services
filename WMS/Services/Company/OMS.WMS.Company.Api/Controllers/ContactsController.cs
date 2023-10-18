@@ -17,18 +17,18 @@ public class ContactsController : ControllerBase
     }   
 
     [Produces("application/json")]
-    [HttpPost, Route("CreatePerson/{companyId}")]
-    public async Task<IActionResult> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId)
+    [HttpPost, Route("CreatePerson")]
+    public async Task<IActionResult> CreatePerson(CreatePersonRequest createPersonRequest)
     {
-        var response = await _mediator.Send(new CreatePersonCommand(createPersonRequest, companyId));
+        var response = await _mediator.Send(new CreatePersonCommand(createPersonRequest));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdatePerson/{personId}")]
-    public async Task<IActionResult> UpdatePerson(UpdatePersonRequest updatePersonRequest, Guid personId)
+    [HttpPatch, Route("UpdatePerson")]
+    public async Task<IActionResult> UpdatePerson(UpdatePersonRequest updatePersonRequest)
     {
-        var response = await _mediator.Send(new UpdatePersonCommand(updatePersonRequest, personId));
+        var response = await _mediator.Send(new UpdatePersonCommand(updatePersonRequest));
         return StatusCode(response.ResponseCode, response);
     }
 

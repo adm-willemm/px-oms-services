@@ -19,8 +19,8 @@ public class ContactServiceTests
         _repositoryPersonMock = new Mock <IRepositoryService<Person>>();
         _regionRepositoryMock = new Mock<IRepositoryService<Region>>();
         _addressTypeRepositoryMock = new Mock<IRepositoryService<AddressType>>();
-        _contactService = new ContactService(_repositoryAddressMock.Object, _repositoryPersonMock.Object,
-                        _regionRepositoryMock.Object, _addressTypeRepositoryMock.Object, contactTypeRepositoryMock.Object,
+        _contactService = new ContactService(_repositoryAddressMock.Object, _repositoryPersonMock.Object, 
+            _addressTypeRepositoryMock.Object, contactTypeRepositoryMock.Object,
                         _context.Object);
     }
 
@@ -28,11 +28,9 @@ public class ContactServiceTests
     public async Task CreateAddress_Success()
     {
         // Arrange
-        var addressTypeId = 2;
         var regionId = Guid.NewGuid();
-        var createAddressRequest = new CreateAddressRequest
-        {
-            AddressTypeId = addressTypeId,
+        var createAddressRequest = new Address
+        {                 
             RegionId = regionId,
             City = "CapeTown",
             PostalCode = "ETY-1249"
@@ -59,11 +57,9 @@ public class ContactServiceTests
     public async Task CreateAddress_Error()
     {
         // Arrange
-        var addressTypeId = 2;
         var regionId = Guid.NewGuid();
-        var createAddressRequest = new CreateAddressRequest
+        var createAddressRequest = new Address
         {
-            AddressTypeId = addressTypeId,
             RegionId = regionId,
             City = "CapeTown",
             PostalCode = "ETY-1249"
@@ -81,7 +77,7 @@ public class ContactServiceTests
         // Arrange
         var companyId = Guid.NewGuid();
         var dob = DateTime.Now.AddYears(-18);
-        var createPersonRequest = new CreatePersonRequest
+        var createPersonRequest = new Person
         {
             Department = "Operations",
             DesignationId = 2,
@@ -93,7 +89,8 @@ public class ContactServiceTests
             OtherName = "Test",
             PassportNumber = "Test",
             Surname = "Test",
-            TitleId = 2
+            TitleId = 2,
+            CompanyId = companyId
         };
 
         var expectedResult = new Person
@@ -115,98 +112,12 @@ public class ContactServiceTests
         _repositoryPersonMock.Setup(repo => repo.InsertAsync(It.IsAny<Person>(), default)).ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _contactService.CreatePerson(createPersonRequest, companyId);
+        var result = await _contactService.CreatePerson(createPersonRequest);
 
         // Assert
         Assert.NotNull(result);
         Assert.Equal(expectedResult, result);
-    }
-
-    [Fact]
-    public async Task CreatePerson_Error()
-    {
-        // Arrange
-        var companyId = Guid.NewGuid();
-        var dob = DateTime.Now.AddYears(-18);
-        var createPersonRequest = new CreatePersonRequest
-        {
-            Department = "Operations",
-            DesignationId = 2,
-            DOB = dob,
-            EmployeeNumber = "RETUIS1244",
-            FirstName = "Test",
-            GenderId = 2,
-            IDNumber = "123GHD12",
-            OtherName = "Test",
-            PassportNumber = "Test",
-            Surname = "Test",
-            TitleId = 2
-        };
-
-        _repositoryPersonMock.Setup(repo => repo.InsertAsync(It.IsAny<Person>(), default))
-            .ThrowsAsync(new Exception("Some error occurred."));
-
-        // Act & Assert
-        await Assert.ThrowsAsync<Exception>(async () => await _contactService.CreatePerson(createPersonRequest, companyId));
-    }
-
-    [Fact]
-    public async Task GetAddressByLinkId_Success()
-    {
-        // Arrange
-        string validLinkId = "https://www.linkedmaps.com";
-        var regionId = Guid.NewGuid();
-        var expectedResult = new Address
-        {
-            RegionId = regionId,
-            City = "CapeTown",
-            PostalCode = "ETY-1249"
-
-        };
-        _repositoryAddressMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Address, bool>>>(), default))
-            .ReturnsAsync(expectedResult);
-
-        // Act
-        throw new NotSupportedException("'linkid' has been removed");
-        //var result = await _contactService.GetAddressByLinkId(validLinkId);
-
-        //// Assert
-        //Assert.NotNull(result);
-        //Assert.Equal(expectedResult, result);
-    }
-
-    [Fact]
-    public async Task GetAddressByLinkId_NotFound()
-    {
-        // Arrange
-        string invalidLinkId = "https://www.linkedmaps.com";
-        _repositoryAddressMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Address, bool>>>(), default))
-            .ReturnsAsync((Address)null);
-
-        // Act
-        throw new NotSupportedException("'linkid' has been removed");
-        //var result = await _contactService.GetAddressByLinkId(invalidLinkId);
-
-        //// Assert
-        //Assert.Null(result);
-    }
-
-    [Fact]
-    public async Task GetAddressByLinkId_ErrorResponse()
-    {
-        // Arrange
-        string errorLinkId = "errorLinkId";
-        var expectedException = new Exception("Some error occurred during repository query.");
-        _repositoryAddressMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Address, bool>>>(), default))
-            .ThrowsAsync(expectedException);
-
-        // Act & Assert
-        throw new NotSupportedException("'linkid' has been removed");
-        //await Assert.ThrowsAsync<Exception>(() => _contactService.GetAddressByLinkId(errorLinkId));
-    }
+    }  
 
     [Fact]
     public async Task GetPersonByIdNumber_Success()

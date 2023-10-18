@@ -1,6 +1,4 @@
-﻿using BuildingBlocks.Domain.Models.Response;
-
-namespace OMS.WMS.CaseManagement.Service.Service;
+﻿namespace OMS.WMS.CaseManagement.Service.Service;
 
 public sealed class JobCardService : IJobCardService   
 {
@@ -38,7 +36,7 @@ public sealed class JobCardService : IJobCardService
         // Include related entities in the query
         var crmCase = await _jobCardRepository.GetByIdAsync(
             filter,
-            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company"
+            includeProperties: "CRMCase,CurrentStatus,JobCardCaseDetail,JobCardType,JobCardStatusChanges"
         );
         return crmCase;
     }
@@ -47,29 +45,73 @@ public sealed class JobCardService : IJobCardService
     {
         Expression<Func<JobCard, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
-        if (!string.IsNullOrWhiteSpace(filters.JobCardTypeIds))
+        if (filters.CurrentStatusIds.IsNotNullOrEmpty())
+        {
+            var jobCardStatusIdsArray = filters.CurrentStatusIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => jobCardStatusIdsArray.Contains(p.CurrentStatusId)); 
+        }
+        
+        if (filters.JobCardTypeIds.IsNotNullOrEmpty())
         {
             var jobCardTypeIdsArray = filters.JobCardTypeIds.Split(',').Select(int.Parse);
             filter = filter.And(p => jobCardTypeIdsArray.Contains(p.JobCardTypeId)); 
         }
 
-        //if (!string.IsNullOrWhiteSpace(filters.Search))
-        //{
-        //    filter = filter.And(p => p.JobCardOperatingTimes.Contains(filters.Search));
-        //}
+        if (filters.AssignedToId.IsNotNullOrEmpty())
+        {
+            filter = filter.And(p => p.AssignedToId == filters.AssignedToId);
+        }
+
+        if (filters.Search.IsNotNullOrEmpty())
+        {
+            filter = filter.And(p => p.Id.ToString().Contains(filters.Search));
+        }
 
         // Include related entities in the query
         var jobCards = await _jobCardRepository.GetFilteredAndPagedAsync(
             filter,
             filters.PageNumber,
             filters.PageSize,
-            includeProperties: "",
+            includeProperties: "CRMCase,CurrentStatus,JobCardCaseDetail,JobCardType,JobCardStatusChanges",
             "Created"
         );
 
         return jobCards;
     }
-     
+
+    public async Task<PageData<JobCard>> GetJobCardsForExportByFilterAsync(JobCardCsvExportInputModel filters) 
+    {
+        Expression<Func<JobCard, bool>> filter = p => (!p.IsDeleted && p.IsActive);
+
+        if (filters.CurrentStatusIds.IsNotNullOrEmpty())
+        {
+            var jobCardStatusIdsArray = filters.CurrentStatusIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => jobCardStatusIdsArray.Contains(p.CurrentStatusId));
+        }
+
+        if (filters.JobCardTypeIds.IsNotNullOrEmpty())
+        {
+            var jobCardTypeIdsArray = filters.JobCardTypeIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => jobCardTypeIdsArray.Contains(p.JobCardTypeId));
+        }
+
+        if (filters.IsActive.IsNotNull())
+        {
+            filter = filter.And(p => p.IsActive == filters.IsActive);
+        }
+
+        // Include related entities in the query
+        var jobCards = await _jobCardRepository.GetFilteredAndPagedAsync(
+            filter,
+            filters.PageNumber,
+            filters.PageSize,
+            includeProperties: "CRMCase,CurrentStatus,JobCardCaseDetail,JobCardType",
+            "Created"
+        );
+
+        return jobCards;
+    }
+
     #endregion
 
 }

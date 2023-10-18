@@ -16,7 +16,7 @@ public class DisableCompanyHandler : IRequestHandler<DisableCompanyCommand, OMSR
         var disableCompanyRequest = request.DisableCompanyRequest;
         var result = await _companyService.GetCompanyById(disableCompanyRequest.CompanyId);
         if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result);
+            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
 
         if(request.DisableCompanyRequest.IsActive)
         {
