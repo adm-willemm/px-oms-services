@@ -25,10 +25,13 @@ public class ContactService : IContactService
     public async Task<Address> CreateAddress(Address address)
     => await _addressRepository.InsertAsync(address);
 
-    public async Task<IEnumerable<Address>> GetAddresses(int page, int pageSize)
+    public async Task<Tuple<List<Address>, int>> GetAddresses(int page, int pageSize)
     {
         var response = _context.Addresses.AsQueryable();
-        return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
+        response.Where(e => e.IsActive);                 
+        var itemCount = await response.CountAsync();
+        var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        return Tuple.Create(result, itemCount);
     }
 
     public async Task<Person> GetPersonByCompanyId(Guid personId, Guid companyId)

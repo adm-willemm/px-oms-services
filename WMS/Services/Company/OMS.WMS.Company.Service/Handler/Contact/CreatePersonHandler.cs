@@ -21,7 +21,7 @@ public class CreatePersonHandler : IRequestHandler<CreatePersonCommand, OMSRespo
         var createPersonRequest = request.CreatePersonRequest;
         var result = await _contactService.GetPersonByIdNumber(createPersonRequest.IDNumber);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<PersonDto>(), CustomResponseMessages.AlreadyExists("Person"));
+            return OMSResponse.CustomExistsResponse(result.ReformedJson().Adapt<PersonDto>(), CustomResponseMessages.AlreadyExists("Person"));
 
         var company = await _companyService.GetCompanyById(createPersonRequest.CompanyId);
         if (company.IsNull())
@@ -31,6 +31,6 @@ public class CreatePersonHandler : IRequestHandler<CreatePersonCommand, OMSRespo
 
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<PersonDto>());
+        return OMSResponse.SuccessResponse(result.ReformedJson().Adapt<PersonDto>());
     }
 }

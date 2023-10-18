@@ -19,7 +19,7 @@ public class GetAllRetailerProfilesHandler : IRequestHandler<GetAllRetailerProfi
         var response = await _retailerService.GetAllRetailerProfiles(request.Page, request.PageSize, request.GetRetailerFilter);
         return OMSResponse.CustomExistsResponse(new RetailerProfileListResponse
         {
-            RetailerProfiles = JsonConverterExtension.ReformedJson(response.Item1).Adapt<List<RetailerProfileDto>>(),
+            RetailerProfiles = response.Item1.ReformedJson().Adapt<List<RetailerProfileDto>>(),
             CurrentPage = request.Page,
             PageSize = request.PageSize,
             TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)
