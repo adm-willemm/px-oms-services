@@ -1,12 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using BuildingBlocks.Domain.Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace OMS.WMS.Company.Data.Requests.Suppliers;
 
-public class UpdateSupplierRequest
+public class UpdateSupplierRequest : SupplierDto
 {
-    [Required]
-    public string Code { get; set; }
-    [Required]
-    public string Description { get; set; }
-    public Guid CompanyId { get; set; }
 }

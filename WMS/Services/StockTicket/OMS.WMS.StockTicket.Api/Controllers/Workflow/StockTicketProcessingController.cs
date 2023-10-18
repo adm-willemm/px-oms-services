@@ -11,14 +11,10 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
     [ApiController]
     public class StockTicketProcessingController : ControllerBase
     {
-        private readonly AutoMapper.IMapper autoMapper;
         private readonly IWorkflowService repository;
 
-        public StockTicketProcessingController(
-                        AutoMapper.IMapper mpr,
-                        IWorkflowService iwhsvc)
+        public StockTicketProcessingController(IWorkflowService iwhsvc)
         {
-            autoMapper = mpr;
             repository = iwhsvc;
         }
 

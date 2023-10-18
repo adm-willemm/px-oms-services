@@ -1,4 +1,7 @@
 ﻿using OMS.WMS.Data;
+using OMS.WMS.Company.Service;
+using Mapster;
+using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 
@@ -381,7 +384,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _retailerService.CreateTerminal(createTerminalRequest);
+        var result = await _retailerService.CreateTerminal(createTerminalRequest.Adapt<RetailerTerminal>());
 
         // Assert
         Assert.Equal(expectedResult, result);
@@ -411,7 +414,7 @@ public class RetailerServiceTests
           .ThrowsAsync(new Exception("Failed to insert retailer teller."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTerminal(createTerminalRequest));
+        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTerminal(createTerminalRequest.Adapt<RetailerTerminal>()));
     }
 
     [Fact]

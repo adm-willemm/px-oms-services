@@ -1,4 +1,5 @@
 using BuildingBlocks.Infrastructure;
+using BuildingBlocks.Infrastructure.MappingManager;
 using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
@@ -7,6 +8,7 @@ using FluentValidation.AspNetCore;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
+using Newtonsoft.Json;
 using OMS.WMS.Company.Api.Middleware;
 using OMS.WMS.Company.Service.Core.Implementation;
 using OMS.WMS.Company.Service.Core.Interfaces;
@@ -56,7 +58,6 @@ try
     builder.Services.AddTransient<IRegionService, RegionService>();
     builder.Services.AddTransient<IReportManager, ReportManager>();
 
-
     builder.Services.AddAuthorization();
 
     builder.Services.AddFluentValidationAutoValidation();
@@ -69,7 +70,14 @@ try
     // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerService();
+    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
 
+    JsonSerializerSettings settings = new JsonSerializerSettings
+    {
+        NullValueHandling = NullValueHandling.Ignore,
+        ReferenceLoopHandling = ReferenceLoopHandling.Serialize
+    };
+    JsonConvert.DefaultSettings = () => settings;
 
     var app = builder.Build();
 

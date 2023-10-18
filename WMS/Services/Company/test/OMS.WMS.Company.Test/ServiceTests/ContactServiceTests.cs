@@ -1,4 +1,6 @@
 ﻿using OMS.WMS.Data;
+using OMS.WMS.Company.Data.Requests.Contact;
+using Mapster;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 
@@ -42,7 +44,7 @@ public class ContactServiceTests
         _repositoryAddressMock.Setup(repo => repo.InsertAsync(It.IsAny<Address>(), default)).ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _contactService.CreateAddress(createAddressRequest);
+        var result = await _contactService.CreateAddress(createAddressRequest.Adapt<Address>());
 
         // Assert
         Assert.NotNull(result);
@@ -64,7 +66,7 @@ public class ContactServiceTests
         _repositoryAddressMock.Setup(repo => repo.InsertAsync(It.IsAny<Address>(), default)).ThrowsAsync(new Exception("Repository error"));
 
         // Act and Assert
-        await Assert.ThrowsAsync<Exception>(async () => await _contactService.CreateAddress(createAddressRequest));
+        await Assert.ThrowsAsync<Exception>(async () => await _contactService.CreateAddress(createAddressRequest.Adapt<Address>()));
     }
 
     [Fact]

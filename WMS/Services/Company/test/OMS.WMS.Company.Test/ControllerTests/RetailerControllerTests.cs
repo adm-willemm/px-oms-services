@@ -242,7 +242,7 @@ public partial class RetailerControllerTests
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
             TemplateName = "Ind",
-            RetailerId = companyId
+            CompanyId = companyId
         };
 
         var expectedResult = new RetailerTellerDto
@@ -284,7 +284,7 @@ public partial class RetailerControllerTests
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
             TemplateName = "Ind",
-            RetailerId = companyId
+            CompanyId = companyId
         };
 
         var expectedResult = new RetailerTellerDto
@@ -325,7 +325,7 @@ public partial class RetailerControllerTests
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
             TemplateName = "Ind",
-            RetailerId = retailerId
+            CompanyId = retailerId
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateTellerCommand>(), default))

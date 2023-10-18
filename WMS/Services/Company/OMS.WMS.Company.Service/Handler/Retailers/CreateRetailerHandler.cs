@@ -32,7 +32,7 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSR
         var response = await _retailerService.CreateRetailerProfile(createRetailerRequest.Adapt<RetailerProfile>());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.CreatedResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerProfileDto>());
+        return OMSResponse.SuccessResponse(response.Adapt<RetailerProfileDto>());
     }
 
     private static ValidationResult ValidateRequest(CreateRetailerProfileRequest createRetailerProfileRequest)

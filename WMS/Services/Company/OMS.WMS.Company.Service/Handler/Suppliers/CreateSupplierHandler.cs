@@ -25,7 +25,7 @@ public class CreateSupplierHandler : IRequestHandler<CreateSupplierCommand, OMSR
         supplier = await _supplierService.CreateSupplier(ToSupplierDb(supplierRequest));
         if (supplier.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.CreatedResponse(JsonConverterExtension.ReformedJson(supplier).Adapt<SupplierDto>());
+        return OMSResponse.CustomExistsResponse(supplier.Adapt<SupplierDto>());
     }
 
     private static Supplier ToSupplierDb(CreateSupplierRequest supplierRequest)

@@ -1,4 +1,7 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
+using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Data.Requests.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
 

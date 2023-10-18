@@ -17,12 +17,7 @@ public class CreateRetailerNoteHandler : IRequestHandler<CreateRetailerNoteComma
     }
     public async Task<OMSResponse> Handle(CreateRetailerNoteCommand request, CancellationToken cancellationToken)
     {
-        var retailerNoteRequest = request.CreateRetailerNoteRequest;
-        var retailer = await _retailerService.GetRetailerById(retailerNoteRequest.RetailerId);
-        if (retailer.IsNull())
-            return OMSResponse.CustomExistsResponse(retailer, CustomResponseMessages.NotFound("Retailer Profile"));
-        
-        var response = await _retailerNoteService.CreateRetailerNote(retailerNoteRequest.Adapt<RetailerNote>());
+        var response = await _retailerNoteService.CreateRetailerNote(request.CreateRetailerNoteRequest.Adapt<RetailerNote>());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
         return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(response).Adapt<RetailerNoteDto>());

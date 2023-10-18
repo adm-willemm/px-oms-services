@@ -1,7 +1,7 @@
-﻿namespace OMS.WMS.Company.Data.Responses.Courier;
+﻿using BuildingBlocks.Domain.Models;
 
-public class CourierResponse
+namespace OMS.WMS.Company.Data.Responses.Courier;
+
+public class CourierResponse : CourierDto
 {
-    public Guid CompanyId { get; set; }
-    public bool HasSLA { get; set; }
 }

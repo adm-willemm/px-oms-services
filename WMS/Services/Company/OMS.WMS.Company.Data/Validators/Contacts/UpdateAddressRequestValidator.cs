@@ -14,6 +14,5 @@ public class UpdateAddressRequestValidator : AbstractValidator<UpdateAddressRequ
         RuleFor(x => x.Line2).NotEmpty();
         RuleFor(x => x.Line3).NotEmpty();
         RuleFor(x => x.Line4).NotEmpty();
-        RuleFor(x => x.LinkId).NotEmpty();
     }
 }

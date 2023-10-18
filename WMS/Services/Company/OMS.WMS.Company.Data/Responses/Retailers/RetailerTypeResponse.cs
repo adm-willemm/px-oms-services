@@ -1,8 +1,7 @@
-﻿namespace OMS.WMS.Company.Data.Responses.Retailers;
+﻿using BuildingBlocks.Domain.Models;
 
-public class RetailerTypeResponse
+namespace OMS.WMS.Company.Data.Responses.Retailers;
+
+public class RetailerTypeResponse : RetailerTypeDto
 {
-    public int Id { get; set; }
-    public string Code { get; set; } = null!;
-    public string Description { get; set; }
 }

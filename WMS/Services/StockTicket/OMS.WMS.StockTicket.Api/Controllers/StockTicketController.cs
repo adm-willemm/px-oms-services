@@ -9,14 +9,11 @@ namespace OMS.WMS.StockTicket.Api.Controllers;
 [ApiController]
 public class StockTicketController : ControllerBase
 {
-    private readonly AutoMapper.IMapper autoMapper;
     private readonly Services.StockTicketService.IStockTicketService repository;
 
     public StockTicketController(
-                        AutoMapper.IMapper mpr,
                         Services.StockTicketService.IStockTicketService stktsvc)
     {
-        this.autoMapper = mpr;
         this.repository = stktsvc;
     }
 
