@@ -84,5 +84,15 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var data = await _mediator.Send(new GetCrmCaseRequestTypeQuery());
             return StatusCode(data.ResponseCode, data);
         }
+
+        [HttpGet("GetAllJobCardType")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(JobCardTypeOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetAllJobCardType() 
+        {
+            var data = await _mediator.Send(new GetJobCardTypesQuery());
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }
