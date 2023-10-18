@@ -311,9 +311,6 @@ public partial class OMSWMSDbContext : DbContext
 
                 modelBuilder.Entity(entityType.ClrType).HasQueryFilter(lambda);
             }
-            else
-            {
-            }
         }
 
     }
