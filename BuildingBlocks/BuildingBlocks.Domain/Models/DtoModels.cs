@@ -1018,14 +1018,14 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
     public string DepositAmount { get; set; } = null!;
     public DateTime? DepositPaid { get; set; }
     public string? DDRID { get; set; }
-    public int RouteNumber { get; set; }
+    public int? RouteNumber { get; set; }
     public bool IsAutoCash { get; set; }
     public DateTimeOffset? ContractExpiryDate { get; set; }
     public string CommissionClass { get; set; } = null!;
     public string CashingType { get; set; } = null!;
     public int? StoreTypeId { get; set; }
     public string StoreType { get; set; } = null!;
-    public string B2BChannelId { get; set; } = null!;
+    public string? B2BChannelId { get; set; } = null!;
     public string ApprovedBy { get; set; } = null!;
     public string MagisterialDistrict { get; set; } = null!;
     public string? SalesClass { get; set; }

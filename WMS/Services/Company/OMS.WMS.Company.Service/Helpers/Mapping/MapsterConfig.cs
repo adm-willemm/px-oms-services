@@ -205,7 +205,7 @@ public static class MapsterConfig
         TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
     }
 
-    private static CompanyTypeEnum DetermineCompanyContext(BuildingBlocks.Domain.Entities.Company company)
+    private static CompanyTypeEnum DetermineCompanyContext(Company company)
     {
         if (company.RetailerProfile.IsNotNull())
             return CompanyTypeEnum.Retailer;

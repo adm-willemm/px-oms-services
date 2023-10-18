@@ -5,7 +5,7 @@ public interface IContactService
     Task<Address> CreateAddress(Address address);
     Task<Address> GetAddressById(Guid addressId);
     Task<Person> GetPersonByCompanyId(Guid personId, Guid companyId);
-    Task<IEnumerable<Address>> GetAddresses(int page, int pageSize);
+    Task<Tuple<List<Address>, int>> GetAddresses(int page, int pageSize);
     Task<bool> UpdateAddress(Address address);
     Task<bool> UpdatePerson(Person person);
     Task<Person> CreatePerson(Person person);

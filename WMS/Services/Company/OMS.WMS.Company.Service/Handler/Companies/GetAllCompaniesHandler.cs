@@ -30,5 +30,6 @@ public class GetAllCompaniesHandler : IRequestHandler<GetAllCompaniesQuery, OMSR
                             PageSize = request.PageSize,
                             TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)
                         });
+       
     }
 }
