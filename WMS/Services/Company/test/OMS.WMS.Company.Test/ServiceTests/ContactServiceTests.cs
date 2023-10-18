@@ -17,8 +17,8 @@ public class ContactServiceTests
         _repositoryPersonMock = new Mock <IRepositoryService<Person>>();
         _regionRepositoryMock = new Mock<IRepositoryService<Region>>();
         _addressTypeRepositoryMock = new Mock<IRepositoryService<AddressType>>();
-        _contactService = new ContactService(_repositoryAddressMock.Object, _repositoryPersonMock.Object,
-                        _regionRepositoryMock.Object, _addressTypeRepositoryMock.Object, contactTypeRepositoryMock.Object,
+        _contactService = new ContactService(_repositoryAddressMock.Object, _repositoryPersonMock.Object, 
+            _addressTypeRepositoryMock.Object, contactTypeRepositoryMock.Object,
                         _context.Object);
     }
 
