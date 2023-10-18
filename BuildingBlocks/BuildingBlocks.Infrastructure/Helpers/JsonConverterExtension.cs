@@ -7,7 +7,7 @@ public static class JsonConverterExtension
     public static string ReformedJson<T>(this T input)
     {
         var settings = new JsonSerializerSettings() { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
-       return JsonConvert.SerializeObject(input, Formatting.Indented, settings);
+        return JsonConvert.SerializeObject(input, Formatting.Indented, settings);
     }
 
     public static string ReformedJson<T>(this List<T> input)
@@ -21,5 +21,4 @@ public static class JsonConverterExtension
         var settings = new JsonSerializerSettings() { ReferenceLoopHandling = ReferenceLoopHandling.Ignore };
         return JsonConvert.SerializeObject(input, Formatting.Indented, settings);
     }
-
 }

@@ -6,19 +6,17 @@ public class ContactServiceTests
 {
     private readonly Mock<IRepositoryService<Address>> _repositoryAddressMock;
     private readonly Mock<IRepositoryService<Person>> _repositoryPersonMock;
-    private readonly Mock<IRepositoryService<Region>> _regionRepositoryMock;
     private readonly Mock<IRepositoryService<AddressType>> _addressTypeRepositoryMock;
-    private readonly Mock<IRepositoryService<ContactType>> contactTypeRepositoryMock;
+    private readonly Mock<IRepositoryService<ContactType>> _contactTypeRepositoryMock;
     private readonly Mock<OMSWMSDbContext> _context;
     private readonly IContactService _contactService;
     public ContactServiceTests()
     {
         _repositoryAddressMock = new  Mock<IRepositoryService<Address>>();
         _repositoryPersonMock = new Mock <IRepositoryService<Person>>();
-        _regionRepositoryMock = new Mock<IRepositoryService<Region>>();
         _addressTypeRepositoryMock = new Mock<IRepositoryService<AddressType>>();
-        _contactService = new ContactService(_repositoryAddressMock.Object, _repositoryPersonMock.Object, 
-            _addressTypeRepositoryMock.Object, contactTypeRepositoryMock.Object,
+        _contactService = new ContactService(_repositoryAddressMock.Object, _repositoryPersonMock.Object,
+                       _addressTypeRepositoryMock.Object, _contactTypeRepositoryMock.Object,
                         _context.Object);
     }
 

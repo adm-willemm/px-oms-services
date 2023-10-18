@@ -16,6 +16,6 @@ public class GetContactTypesHandler : IRequestHandler<GetContactTypesQuery, OMSR
     public async Task<OMSResponse> Handle(GetContactTypesQuery request, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetContactTypes();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<ContactTypeDto>>());
+        return OMSResponse.CustomExistsResponse(response.ReformedJson().Adapt<List<ContactTypeDto>>());
     }
 }
