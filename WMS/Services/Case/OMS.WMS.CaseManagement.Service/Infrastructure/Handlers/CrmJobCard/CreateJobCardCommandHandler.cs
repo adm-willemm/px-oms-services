@@ -13,7 +13,8 @@ public class CreateJobCardCommandHandler : IRequestHandler<CreateJobCardCommand,
 
     public async Task<OMSResponse> Handle(CreateJobCardCommand command, CancellationToken cancellationToken)
     {
-        var operation = await _jobCardService.CreateJobCardAsync(command.Model.Adapt<JobCard>());
+        var data = command.Model.Adapt<JobCard>();
+        var operation = await _jobCardService.CreateJobCardAsync(data);
         return OMSResponse.CreateResponse(operation);
     }
 }

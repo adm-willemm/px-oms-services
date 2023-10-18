@@ -38,7 +38,7 @@ public sealed class CrmCaseService : ICrmCaseService
         // Include related entities in the query
         var crmCase = await _caseRepository.GetByIdAsync(
             filter,
-            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company"
+            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company,CompanyAddress,CompanyContactPerson"
         );
         return crmCase;
     }
@@ -69,7 +69,7 @@ public sealed class CrmCaseService : ICrmCaseService
             filter,
             filters.PageNumber,
             filters.PageSize,
-            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company",
+            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company,CompanyAddress,CompanyContactPerson",
             "Created"
         );
 

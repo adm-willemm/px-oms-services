@@ -54,8 +54,8 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         //public ICollection<CaseStatusChange> CRMCaseStatusChanges { get; set; } = new List<CaseStatusChange>();
         public CaseType CRMCaseType { get; set; } = null!;
         public CaseCompany? Company { get; set; }
-
-        //public virtual Address? CompanyAddress { get; set; }
+        public CaseAddress? CompanyAddress { get; set; }
+        public CrmPerson? CompanyContactPerson { get; set; }
 
         //public virtual Person? CompanyContactPerson { get; set; }
 
@@ -253,6 +253,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         //public ICollection<CaseStatusChange> CRMCaseStatusChanges { get; set; } = new List<CaseStatusChange>();
         public CaseType CRMCaseType { get; set; } = null!;
         public CaseCompany? Company { get; set; }
+        public CrmPerson? CompanyContactPerson { get; set; } 
 
         //public virtual Address? CompanyAddress { get; set; }
 
@@ -270,12 +271,35 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
     }
 
 
+    public record CaseAddress 
+    {
+        public Guid Id { get; set; }
 
+        public Guid? RegionId { get; set; }
 
+        public string Line1 { get; set; } = null!;
 
+        public string Line2 { get; set; } = null!;
 
+        public string Line3 { get; set; } = null!;
 
+        public string Line4 { get; set; } = null!;
 
+        public string PostalCode { get; set; } = null!;
+
+        public string? City { get; set; }
+
+        public int? ProvinceId { get; set; }
+
+        public string GPSCoOrdinates { get; set; } = null!;
+
+        public string SalesArea { get; set; } = null!;
+
+        public bool IsDeleted { get; set; }
+
+        public bool IsActive { get; set; }
+
+    }
 
 
 
