@@ -1,5 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Company.Data.Requests.Contact;
 using OMS.WMS.Data;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
@@ -63,7 +65,7 @@ public class ContactService : IContactService
         return result;
     }
 
-    public async Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId)
+    public async Task<Person> CreatePerson(CreatePersonRequest createPersonRequest)
     => await _personRepository.InsertAsync(createPersonRequest.Adapt<Person>());
 
     public async Task<Person> GetPersonByPersonId(Guid personId)
@@ -72,6 +74,7 @@ public class ContactService : IContactService
     public async Task<IEnumerable<Person>> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize)
     {
         var response = _context.People.AsQueryable();
+        response = response.Where(x => x.CompanyId == companyId);
         return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
     

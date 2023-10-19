@@ -25,6 +25,6 @@ public class UpdateSupplierHandler : IRequestHandler<UpdateSupplierCommand, OMSR
         supplier.Description = supplierRequest.Description;
 
         var result = await _supplierService.UpdateSupplier(supplier);
-        return OMSResponse.CustomResponse(supplier.Adapt<SupplierDto>());
+        return OMSResponse.CustomResponse(result, supplier.Adapt<SupplierDto>());
     }
 }

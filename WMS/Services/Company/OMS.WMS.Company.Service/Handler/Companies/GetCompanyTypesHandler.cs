@@ -18,6 +18,6 @@ public class GetCompanyTypesHandler : IRequestHandler<GetCompanyTypesQuery, OMSR
         if (result?.Count() < 1)
             return OMSResponse.CustomExistsResponse(result);
 
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<List<CompanyTypeDto>>());
+        return OMSResponse.SuccessResponse(result.Adapt<List<CompanyTypeDto>>());
     }
 }

@@ -32,7 +32,7 @@ public class UpdateCompanyHandler : IRequestHandler<UpdateCompanyCommand, OMSRes
         return OMSResponse.SuccessResponse(result.Adapt<CompanyProfileResponse>());
     }
 
-    private static BuildingBlocks.Domain.Entities.Company UpdateCompany(BuildingBlocks.Domain.Entities.Company company, UpdateCompanyRequest updateCompanyRequest)
+    private static BuildingBlocks.Domain.Entities.Company UpdateCompany(BuildingBlocks.Domain.Entities.Company company, Data.Requests.Companies.Company updateCompanyRequest)
     {
         company.CompanyTypeId = updateCompanyRequest.CompanyTypeId;
         company.CKRegNo = updateCompanyRequest.CKRegNo;

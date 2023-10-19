@@ -16,6 +16,6 @@ public class GetAllCompanyAddressesByCompanyIdHandler : IRequestHandler<GetAllCo
     public async Task<OMSResponse> Handle(GetAllCompanyAddressesByCompanyIdQuery request, CancellationToken cancellationToken)
     {
         var result = await _companyService.GetCompanyAddressesByCompanyId(request.CompanyId);
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<List<CompanyAddressDto>>());
+        return OMSResponse.CustomExistsResponse(result.Adapt<List<CompanyAddressDto>>());
     }
 }

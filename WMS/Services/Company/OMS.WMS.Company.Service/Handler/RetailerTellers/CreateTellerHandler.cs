@@ -4,7 +4,7 @@ using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Command.Retailer;
 
-namespace OMS.WMS.Company.Service.Handler.Retailers;
+namespace OMS.WMS.Company.Service.Handler.RetailerTellers;
 
 public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSResponse>
 {
@@ -20,15 +20,15 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
         var retailer = await _retailerService.GetRetailerById(createTellerRequest.CompanyId);
         if (retailer.IsNull())
             return OMSResponse.CustomExistsResponse(retailer, CustomResponseMessages.NotFound("Retailer Profile"));
-        
+
         var result = await _retailerService.GetTellerByTellerNumber(createTellerRequest.TellerNumber);
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result.Adapt<RetailerTellerDto>(), CustomResponseMessages.AlreadyExists("Teller"));
-        
-        var response = await _retailerService.CreateTeller(createTellerRequest.Adapt<RetailerTeller>());
+
+        var response = await _retailerService.CreateTeller(createTellerRequest);
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.CreatedResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerTellerDto>());
+        return OMSResponse.CreatedResponse(response.Adapt<RetailerTellerDto>());
     }
 }

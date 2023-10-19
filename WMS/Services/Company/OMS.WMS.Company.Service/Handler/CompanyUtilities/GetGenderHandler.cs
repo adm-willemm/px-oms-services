@@ -16,6 +16,6 @@ public class GetGenderHandler : IRequestHandler<GetGenderQuery, OMSResponse>
     public async Task<OMSResponse> Handle(GetGenderQuery request, CancellationToken cancellationToken)
     {
         var response = await _companyUtilityService.GetGender();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<GenderDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<GenderDto>>());
     }
 }

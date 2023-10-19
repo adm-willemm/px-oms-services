@@ -1,7 +1,6 @@
 ﻿using BuildingBlocks.Domain.Enums;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Data.Requests.Companies;
 using OMS.WMS.Data;
 
@@ -26,17 +25,17 @@ public class CompanyService : ICompanyService
         _companyTypeRepository = companyTypeRepository;
     }
 
-    public async Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest)
-    => await _repository.InsertAsync(createCompanyRequest.Adapt<Company>());
+    public async Task<Company> CreateCompany(CreateCompanyRequest company)
+    => await _repository.InsertAsync(company.Adapt<Company>());
 
-    public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
-    => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.Adapt<CompanyAddress>());
+    public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest companyAddress)
+    => await _companyAddressRepository.InsertAsync(companyAddress.Adapt<CompanyAddress>());
 
     public async Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
     => await _repository.InsertAsync(createCompanyBranchRequest.Adapt<Company>());
 
-    public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId)
-    => await _companyContactRepository.InsertAsync(companyContactPersonRequest.Adapt<CompanyContactPerson>());
+    public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPerson)
+    => await _companyContactRepository.InsertAsync(companyContactPerson.Adapt<CompanyContactPerson>());
 
     public async Task<bool> UpdateCompany(Company company)
     => await _repository.UpdateAsync(company);
@@ -76,11 +75,6 @@ public class CompanyService : ICompanyService
                                     .Include(c => c.CompanyAddresses)
                                     .Include(c => c.CompanyBankDetails)
                                     .AsQueryable();
-
-
-        //  NB! ALL companies means dont include ANY relationships in the query!
-        //if (filter.CompanyContext == CompanyTypeEnum.All)
-        //    response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
 
         if (filter.CompanyContext == CompanyTypeEnum.Courier)
             response = response.Where(x => x.Courier != null).Include(e => e.Courier);

@@ -27,9 +27,9 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSR
 
         var result = await _retailerService.GetRetailerById(createRetailerRequest.CompanyId);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerProfileDto>(), CustomResponseMessages.AlreadyExists("Retailer"));
+            return OMSResponse.CustomExistsResponse(result.Adapt<RetailerProfileDto>(), CustomResponseMessages.AlreadyExists("Retailer"));
 
-        var response = await _retailerService.CreateRetailerProfile(createRetailerRequest.Adapt<RetailerProfile>());
+        var response = await _retailerService.CreateRetailerProfile(createRetailerRequest);
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
         return OMSResponse.SuccessResponse(response.Adapt<RetailerProfileDto>());

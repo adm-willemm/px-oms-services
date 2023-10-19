@@ -59,7 +59,7 @@ public class CompanyController : ControllerBase
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateCompany")]
-    public async Task<IActionResult> UpdateCompany(UpdateCompanyRequest updateCompanyRequest)
+    public async Task<IActionResult> UpdateCompany(Data.Requests.Companies.Company updateCompanyRequest)
     {
         var response = await _mediator.Send(new UpdateCompanyCommand(updateCompanyRequest));
         return StatusCode(response.ResponseCode, response);
