@@ -20,7 +20,7 @@ public class GetRegionsHandler : IRequestHandler<GetRegionsQuery, OMSResponse>
         var response = await _regionService.GetRegions(request.Page, request.PageSize);        
         return OMSResponse.CustomExistsResponse(new RegionListResponse
         {
-             Regions = response.Item1.ReformedJson().Adapt<List<RegionDto>>(),
+             Regions = response.Item1.Adapt<List<RegionDto>>(),
              CurrentPage = request.Page,
              PageSize = request.PageSize,
              TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)

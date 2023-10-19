@@ -16,6 +16,6 @@ public class GetFinancialClassesHandler : IRequestHandler<GetFinancialClassesQue
     public async Task<OMSResponse> Handle(GetFinancialClassesQuery request, CancellationToken cancellationToken)
     {
         var response = await _retailerUtilityService.GetFinancialClasses();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<FinancialClassDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<FinancialClassDto>>());
     }
 }

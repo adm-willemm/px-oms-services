@@ -13,7 +13,6 @@ using OMS.WMS.Company.Api.Middleware;
 using OMS.WMS.Company.Service.Core.Implementation;
 using OMS.WMS.Company.Service.Core.Interfaces;
 using OMS.WMS.Company.Service.Handler.Retailers;
-using OMS.WMS.Company.Service.Helpers.Mapping;
 using Serilog;
 using System.Globalization;
 
@@ -46,7 +45,7 @@ try
     });
     builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetRetailerByIdHandler>());
     builder.Services.RegisterDatabaseService(builder.Configuration);
-    builder.Services.AddMapster();
+    //builder.Services.AddMapster();
     builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
     builder.Services.AddTransient<IRetailerService, RetailerService>();
     builder.Services.AddTransient<ICompanyService, CompanyService>();

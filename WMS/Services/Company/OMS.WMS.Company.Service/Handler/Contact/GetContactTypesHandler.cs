@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Query.Contacts;
 
@@ -16,6 +15,6 @@ public class GetContactTypesHandler : IRequestHandler<GetContactTypesQuery, OMSR
     public async Task<OMSResponse> Handle(GetContactTypesQuery request, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetContactTypes();
-        return OMSResponse.CustomExistsResponse(response.ReformedJson().Adapt<List<ContactTypeDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<ContactTypeDto>>());
     }
 }

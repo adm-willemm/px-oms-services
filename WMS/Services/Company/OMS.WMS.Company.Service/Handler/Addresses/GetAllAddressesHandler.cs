@@ -20,7 +20,7 @@ public class GetAllAddressesHandler : IRequestHandler<GetAllAddressesQuery, OMSR
         var response = await _contactService.GetAddresses(request.Page, request.PageSize);
         return OMSResponse.CustomExistsResponse(new AddressListResponse
         {
-            Addresses = response.Item1.ReformedJson().Adapt<List<AddressDto>>(),
+            Addresses = response.Item1.Adapt<List<AddressDto>>(),
             CurrentPage = request.Page,
             PageSize = request.PageSize,
             TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)

@@ -1,6 +1,6 @@
-﻿using OMS.WMS.Data;
+﻿using Mapster;
 using OMS.WMS.Company.Data.Requests.Contact;
-using Mapster;
+using OMS.WMS.Data;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 
@@ -75,7 +75,7 @@ public class ContactServiceTests
         // Arrange
         var companyId = Guid.NewGuid();
         var dob = DateTime.Now.AddYears(-18);
-        var createPersonRequest = new Person
+        var createPersonRequest = new CreatePersonRequest
         {
             Department = "Operations",
             DesignationId = 2,

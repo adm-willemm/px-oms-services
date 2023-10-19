@@ -18,6 +18,6 @@ public class GetAllCompanyContactsHandler : IRequestHandler<GetAllCompanyContact
         var result = await _companyService.GetAllCompanyContacts(request.CompanyId);
         if (result?.Count() < 1)
             return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company Contacts"));
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<List<CompanyContactPersonDto>>());
+        return OMSResponse.SuccessResponse(result.Adapt<List<CompanyContactPersonDto>>());
     }
 }

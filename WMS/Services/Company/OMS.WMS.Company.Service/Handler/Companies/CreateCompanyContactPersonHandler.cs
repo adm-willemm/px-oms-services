@@ -29,16 +29,16 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
 
         var result = await _companyService.GetCompanyContactPerson(newCompanyContactRequest.CompanyId, newCompanyContactRequest.PersonId, newCompanyContactRequest.ContactTypeId);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyContactPersonDto>());
+            return OMSResponse.CustomExistsResponse(result.Adapt<CompanyContactPersonDto>());
 
         var contactType = await _contactService.GetContactTypeById(newCompanyContactRequest.ContactTypeId);
         if (contactType.IsNull())
             return OMSResponse.CustomExistsResponse(contactType, CustomResponseMessages.NotFound("Contact Type"));
 
-        result = await _companyService.CreateCompanyContactPerson(newCompanyContactRequest.Adapt<CompanyContactPerson>());
+        result = await _companyService.CreateCompanyContactPerson(newCompanyContactRequest);
 
         if (result.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyContactPersonDto>());
+        return OMSResponse.SuccessResponse(result.Adapt<CompanyContactPersonDto>());
     }
 }

@@ -133,7 +133,7 @@ public partial class CompanyControllerTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var updateCompanyRequest = new UpdateCompanyRequest
+        var updateCompanyRequest = new UpdateCompanyBranchRequest
         {
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",
@@ -172,7 +172,7 @@ public partial class CompanyControllerTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var updateCompanyRequest = new UpdateCompanyRequest
+        var updateCompanyRequest = new Data.Requests.Companies.Company
         {
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",

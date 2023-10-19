@@ -16,6 +16,6 @@ public class GetAllRetailerStatusHandler : IRequestHandler<GetAllRetailerStatusQ
     public async Task<OMSResponse> Handle(GetAllRetailerStatusQuery request, CancellationToken cancellationToken)
     {
         var response = await _retailerService.GetAllRetailerStatus();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<RetailerStatusDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<RetailerStatusDto>>());
     }
 }

@@ -21,17 +21,16 @@ public class CreatePersonHandler : IRequestHandler<CreatePersonCommand, OMSRespo
         var createPersonRequest = request.CreatePersonRequest;
         var result = await _contactService.GetPersonByIdNumber(createPersonRequest.IDNumber);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result.ReformedJson().Adapt<PersonDto>(), CustomResponseMessages.AlreadyExists("Person"));
+            return OMSResponse.CustomExistsResponse(result.Adapt<PersonDto>(), CustomResponseMessages.AlreadyExists("Person"));
 
         var company = await _companyService.GetCompanyById(createPersonRequest.CompanyId);
         if (company.IsNull())
             return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
 
-        request.CreatePersonRequest.CompanyId = request.CompanyId;
-        var response = await _contactService.CreatePerson(request.CreatePersonRequest, request.CompanyId);
+        var response = await _contactService.CreatePerson(createPersonRequest);
 
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(result.ReformedJson().Adapt<PersonDto>());
+        return OMSResponse.SuccessResponse(result.Adapt<PersonDto>());
     }
 }

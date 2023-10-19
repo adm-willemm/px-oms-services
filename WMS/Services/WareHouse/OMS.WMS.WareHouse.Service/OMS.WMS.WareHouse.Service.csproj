@@ -16,8 +16,16 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Helpers\Mapping\MapsterConfig.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
     <ProjectReference Include="..\OMS.WMS.Warehouse.Data\OMS.WMS.Warehouse.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Helpers\Mapping\" />
   </ItemGroup>
 
 </Project>

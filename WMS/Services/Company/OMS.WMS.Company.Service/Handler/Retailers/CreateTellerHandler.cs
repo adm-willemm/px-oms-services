@@ -25,10 +25,10 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result.Adapt<RetailerTellerDto>(), CustomResponseMessages.AlreadyExists("Teller"));
         
-        var response = await _retailerService.CreateTeller(createTellerRequest.Adapt<RetailerTeller>());
+        var response = await _retailerService.CreateTeller(createTellerRequest);
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.CreatedResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerTellerDto>());
+        return OMSResponse.CreatedResponse(response.Adapt<RetailerTellerDto>());
     }
 }

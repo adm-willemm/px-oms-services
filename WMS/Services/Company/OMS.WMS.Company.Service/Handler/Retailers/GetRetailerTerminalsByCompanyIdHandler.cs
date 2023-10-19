@@ -1,6 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
 using Mapster;
-using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Service.Query.Retailer;
 
 namespace OMS.WMS.Company.Service.Handler.Retailers;

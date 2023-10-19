@@ -16,6 +16,6 @@ public class GetAllPersonsByCompanyIdHandler : IRequestHandler<GetAllPersonsByCo
     public async Task<OMSResponse> Handle(GetAllPersonsByCompanyIdQuery request, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetAllPersonsByCompanyId(request.CompanyId, request.Page, request.PageSize);
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<PersonDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<PersonDto>>());
     }
 }

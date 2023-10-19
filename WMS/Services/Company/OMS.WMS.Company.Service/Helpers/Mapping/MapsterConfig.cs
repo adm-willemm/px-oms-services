@@ -139,7 +139,7 @@ public static class MapsterConfig
                 .Map(dest => dest.TellerType, src => src.TellerType)
                 .Map(dest => dest.TellerNumber, src => src.TellerNumber)
                 .Map(dest => dest.TemplateName, src => src.TemplateName)
-                .Map(dest => dest.CompanyId, src => src.RetailerId)
+                .Map(dest => dest.CompanyId, src => src.CompanyId)
                 .Map(dest => dest.IsSST, src => src.IsSST)
                 .Map(dest => dest.IsActive, src => src.IsActive)
                 .Map(dest => dest.IsDeleted, src => src.IsDeleted);

@@ -34,7 +34,7 @@ public class UpdateAddressHandler : IRequestHandler<UpdateAddressCommand, OMSRes
         if (!await _contactService.UpdateAddress(address))
             return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.SuccessResponse(address.ReformedJson().Adapt<AddressDto>());
+        return OMSResponse.SuccessResponse(address.Adapt<AddressDto>());
     }
 
     private static ValidationResult ValidateRequest(UpdateAddressRequest updateAddressRequest)

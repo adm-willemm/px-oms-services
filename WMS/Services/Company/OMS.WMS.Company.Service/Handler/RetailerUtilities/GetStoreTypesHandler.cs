@@ -16,6 +16,6 @@ public class GetStoreTypesHandler : IRequestHandler<GetStoreTypesQuery, OMSRespo
     public async Task<OMSResponse> Handle(GetStoreTypesQuery request, CancellationToken cancellationToken)
     {
         var response = await _retailerUtilityService.GetStoreTypes();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<StoreTypeDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<StoreTypeDto>>());
     }
 }

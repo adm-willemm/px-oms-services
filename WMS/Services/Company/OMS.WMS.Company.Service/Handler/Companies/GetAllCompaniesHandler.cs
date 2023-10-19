@@ -25,7 +25,7 @@ public class GetAllCompaniesHandler : IRequestHandler<GetAllCompaniesQuery, OMSR
         return OMSResponse.CustomExistsResponse(
                     new CompanyProfileListResponse
                         {
-                            CompanyProfileResponse = data,
+                            Companies = data,
                             CurrentPage = request.Page,
                             PageSize = request.PageSize,
                             TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)

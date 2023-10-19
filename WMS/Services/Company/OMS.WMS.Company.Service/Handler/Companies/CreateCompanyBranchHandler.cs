@@ -5,9 +5,6 @@ using Mapster;
 using OMS.WMS.Company.Service.Command.Company;
 
 namespace OMS.WMS.Company.Service.Handler.Company;
-
-using BuildingBlocks.Domain.Entities;
-
 public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCommand, OMSResponse>
 {
     private readonly ICompanyService _companyService;
@@ -17,13 +14,14 @@ public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCom
     }
     public async Task<OMSResponse> Handle(CreateCompanyBranchCommand request, CancellationToken cancellationToken)
     {
-        var result = await _companyService.GetCompanyByCompanyName(request.CreateCompanyBranchRequest.TradingAs);
+        var companyBranchRequest = request.CreateCompanyBranchRequest;
+        var result = await _companyService.GetCompanyByCompanyName(companyBranchRequest.TradingAs);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>(), CustomResponseMessages.AlreadyExists("Company"));  
+            return OMSResponse.CustomExistsResponse(result.Adapt<CompanyDto>(), CustomResponseMessages.AlreadyExists("Company"));  
 
-        result = await _companyService.CreateCompany(request.CreateCompanyBranchRequest.Adapt<Company>());
+        result = await _companyService.CreateCompany(companyBranchRequest);
         if (result.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>());
+        return OMSResponse.SuccessResponse(result.Adapt<CompanyDto>());
     }
 }
