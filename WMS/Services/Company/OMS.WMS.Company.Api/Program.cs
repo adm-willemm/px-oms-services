@@ -45,7 +45,6 @@ try
     });
     builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetRetailerByIdHandler>());
     builder.Services.RegisterDatabaseService(builder.Configuration);
-    //builder.Services.AddMapster();
     builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
     builder.Services.AddTransient<IRetailerService, RetailerService>();
     builder.Services.AddTransient<ICompanyService, CompanyService>();
@@ -71,7 +70,7 @@ try
     builder.Services.AddSwaggerService();
     builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
 
-    JsonSerializerSettings settings = new JsonSerializerSettings
+    JsonSerializerSettings settings = new()
     {
         NullValueHandling = NullValueHandling.Ignore,
         ReferenceLoopHandling = ReferenceLoopHandling.Serialize
