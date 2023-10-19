@@ -13,9 +13,9 @@ public class GetAddressByIdHandler : IRequestHandler<GetAddressByIdQuery, OMSRes
         _contactService = contactService;
     }
 
-    public async Task<OMSResponse> Handle(GetAddressByIdQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetAddressByIdQuery query, CancellationToken cancellationToken)
     {
-        var response = await _contactService.GetAddressById(request.AddressId);
-        return OMSResponse.CustomExistsResponse(response.ReformedJson().Adapt<AddressDto>());
+        var response = await _contactService.GetAddressById(query.AddressId);
+        return OMSResponse.CustomExistsResponse(response.Adapt<AddressDto>());
     }
 }

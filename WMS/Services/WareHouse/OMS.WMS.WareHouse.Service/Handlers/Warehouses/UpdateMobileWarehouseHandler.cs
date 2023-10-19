@@ -29,7 +29,7 @@ public class UpdateMobileWarehouseHandler : IRequestHandler<UpdateMobileWarehous
     {
         var wareHouseRequest = request.UpdateMobileWarehouseRequest;
 
-        var validationResult = ValidateRequest(wareHouseRequest);
+        var validationResult = new UpdateMobileWarehouseRequestValidator().Validate(wareHouseRequest);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
@@ -58,7 +58,4 @@ public class UpdateMobileWarehouseHandler : IRequestHandler<UpdateMobileWarehous
         var updateWarehouseResponse = await _warehouseService.UpdateMobileWarehouse(mobileWarehouseExists);
         return OMSResponse.UpdateResponse(mobileWarehouseExists.IsNotNull().GetSpUpdateResponse<MobileWarehouse>());
     }
-
-    private static ValidationResult ValidateRequest(UpdateMobileWarehouseRequest updateMobileWarehouseRequest)
-    => new UpdateMobileWarehouseRequestValidator().Validate(updateMobileWarehouseRequest);
 }

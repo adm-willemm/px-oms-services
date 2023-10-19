@@ -1,9 +1,9 @@
-﻿using FluentValidation;
-using OMS.WMS.Company.Data.Requests.Retailers;
+﻿using BuildingBlocks.Domain.Models;
+using FluentValidation;
 
 namespace OMS.WMS.Company.Data.Validators.Retailers;
 
-public class UpdateTerminalRequestValidator : AbstractValidator<UpdateTerminalRequest>
+public class UpdateTerminalRequestValidator : AbstractValidator<RetailerTerminalDto>
 {
     public UpdateTerminalRequestValidator()
     {

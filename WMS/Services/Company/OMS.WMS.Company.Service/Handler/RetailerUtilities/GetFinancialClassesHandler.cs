@@ -13,9 +13,9 @@ public class GetFinancialClassesHandler : IRequestHandler<GetFinancialClassesQue
         _retailerUtilityService = retailerUtilityService;
     }
 
-    public async Task<OMSResponse> Handle(GetFinancialClassesQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetFinancialClassesQuery query, CancellationToken cancellationToken)
     {
         var response = await _retailerUtilityService.GetFinancialClasses();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<FinancialClassDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<FinancialClassDto>>());
     }
 }

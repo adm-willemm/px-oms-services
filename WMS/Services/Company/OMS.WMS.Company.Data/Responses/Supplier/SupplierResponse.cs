@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿//using BuildingBlocks.Domain.Models;
 
-namespace OMS.WMS.Company.Data.Responses.Supplier;
+//namespace OMS.WMS.Company.Data.Responses.Supplier;
 
-public class SupplierResponse : SupplierDto
-{
-}
+////public class SupplierResponse : SupplierDto
+////{
+////}

@@ -7,6 +7,7 @@ using OMS.WMS.Data;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 
 public class CompanyService : ICompanyService
 {
@@ -26,23 +27,23 @@ public class CompanyService : ICompanyService
         _companyTypeRepository = companyTypeRepository;
     }
 
-    public async Task<Company> CreateCompany(CreateCompanyRequest createCompanyRequest)
-    => await _repository.InsertAsync(createCompanyRequest.Adapt<Company>());
+    public async Task<Company> CreateCompany(Company model)
+        => await _repository.InsertAsync(model);
 
-    public async Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest, Guid companyId)
-    => await _companyAddressRepository.InsertAsync(createCompanyAddressRequest.Adapt<CompanyAddress>());
+    public async Task<CompanyAddress> CreateCompanyAddress(CompanyAddress model)
+        => await _companyAddressRepository.InsertAsync(model);
 
-    public async Task<Company> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
-    => await _repository.InsertAsync(createCompanyBranchRequest.Adapt<Company>());
+    public async Task<Company> CreateCompanyBranch(Company model) 
+        => await _repository.InsertAsync(model);
 
-    public async Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPersonRequest, Guid companyId)
-    => await _companyContactRepository.InsertAsync(companyContactPersonRequest.Adapt<CompanyContactPerson>());
+    public async Task<CompanyContactPerson> CreateCompanyContactPerson(CompanyContactPerson model)
+        => await _companyContactRepository.InsertAsync(model);
 
     public async Task<bool> UpdateCompany(Company company)
-    => await _repository.UpdateAsync(company);
+        => await _repository.UpdateAsync(company);
 
-    public async Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress)
-    => await _companyAddressRepository.UpdateAsync(companyAddress);      
+    public async Task<bool> UpdateCompanyAddress(CompanyAddress model) 
+        => await _companyAddressRepository.UpdateAsync(model);      
 
     public async Task<List<Company>> GetAllCompanies(GetCompanyFilter filter)
     {
@@ -79,16 +80,16 @@ public class CompanyService : ICompanyService
 
 
         //  NB! ALL companies means dont include ANY relationships in the query!
-        //if (filter.CompanyContext == CompanyTypeEnum.All)
+        //if (filter.CompanyContext == CompanyContextTypeFilter.All)
         //    response = response.Include(e => e.Courier).Include(e => e.RetailerProfile).Include(e => e.Supplier);
 
-        if (filter.CompanyContext == CompanyTypeEnum.Courier)
+        if (filter.CompanyContext == CompanyContextTypeFilter.Courier)
             response = response.Where(x => x.Courier != null).Include(e => e.Courier);
 
-        if (filter.CompanyContext == CompanyTypeEnum.Retailer)
+        if (filter.CompanyContext == CompanyContextTypeFilter.Retailer)
             response = response.Where(x => x.RetailerProfile != null).Include(e => e.RetailerProfile);
 
-        if (filter.CompanyContext == CompanyTypeEnum.Supplier)
+        if (filter.CompanyContext == CompanyContextTypeFilter.Supplier)
             response = response.Where(x => x.Supplier != null).Include(e => e.Supplier);
 
         if (filter.Status.HasValue)
@@ -98,7 +99,7 @@ public class CompanyService : ICompanyService
     }
 
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()
-    => await _companyTypeRepository.GetAllAsync(x => x.IsActive);
+        => await _companyTypeRepository.GetAllAsync(x => x.IsActive);
 
     public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)
     => await _companyAddressRepository.GetAsync(x => x.CompanyId == companyId && x.AddressId == addressId && x.AddressTypeId == addressTypeId);
@@ -115,19 +116,19 @@ public class CompanyService : ICompanyService
     }
 
     public async Task<Company> GetCompanyById(Guid id)
-    => await _repository.GetAsync(x => x.Id == id);
+        => await _repository.GetAsync(x => x.Id == id);
 
-    public async Task<Company> GetCompanyByRegistrationId(string regId)
-    => await _repository.GetAsync(x => x.CKRegNo == regId);
+    public async Task<Company> GetCompanyByCKRegNo(string regId)
+        => await _repository.GetAsync(x => x.CKRegNo == regId);
 
     public async Task<Company> GetCompanyByCompanyName(string companyName)
-    => await _repository.GetAsync(x => x.TradingAs == companyName);
+        => await _repository.GetAsync(x => x.TradingAs == companyName);
 
     public async Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId)
-    => await _companyContactRepository.GetAsync(x => x.CompanyId == companyId && x.PersonId == personId && x.ContactTypeId == contactTypeId);
+        => await _companyContactRepository.GetAsync(x => x.CompanyId == companyId && x.PersonId == personId && x.ContactTypeId == contactTypeId);
 
-    public async Task<bool> UpdateCompanyContact(CompanyContactPerson companyContactPerson)
-    => await _companyContactRepository.UpdateAsync(companyContactPerson);
+    public async Task<bool> UpdateCompanyContact(CompanyContactPerson model)
+        => await _companyContactRepository.UpdateAsync(model);
 
     public async Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId)
     {

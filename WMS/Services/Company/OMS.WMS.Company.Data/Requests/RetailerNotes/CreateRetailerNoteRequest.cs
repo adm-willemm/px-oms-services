@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿//using BuildingBlocks.Domain.Models;
 
-namespace OMS.WMS.Company.Data.Requests.RetailerNotes;
+//namespace OMS.WMS.Company.Data.Requests.RetailerNotes;
 
-public class CreateRetailerNoteRequest : RetailerNoteDto
-{
-}
+//public class CreateRetailerNoteRequest : RetailerNoteDto
+//{
+//}

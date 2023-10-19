@@ -1,10 +1,4 @@
-﻿using Azure;
-using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.Helpers;
-using FluentValidation.Results;
-using Mapster;
-using OMS.WMS.Company.Data.Requests.Contact;
+﻿using Mapster;
 using OMS.WMS.Company.Data.Validators.Contacts;
 using OMS.WMS.Company.Service.Command.Contacts;
 
@@ -18,38 +12,18 @@ public class UpdateAddressHandler : IRequestHandler<UpdateAddressCommand, OMSRes
         _contactService = contactService;
     }
 
-    public async Task<OMSResponse> Handle(UpdateAddressCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(UpdateAddressCommand command, CancellationToken cancellationToken)
     {
-        var addressRequest = request.UpdateAddressRequest;
-
-        var validationResult = ValidateRequest(addressRequest);
+        var validationResult = new UpdateAddressRequestValidator().Validate(command.model);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var address = await _contactService.GetAddressById(addressRequest.Id);
-        if (address.IsNull())
-            return OMSResponse.CustomExistsResponse(address);
+        if(await _contactService.GetAddressById(command.model.Id) == null)
+            return OMSResponse.CustomExistsResponse(command.model, "Could not find Address record to update!");
 
-        address = ToAddress(address, addressRequest);
-        if (!await _contactService.UpdateAddress(address))
-            return OMSResponse.CustomResponse(false);
+        if (!await _contactService.UpdateAddress(command.model.Adapt<Address>()))
+            return OMSResponse.SuccessResponse(command.model);
 
-        return OMSResponse.SuccessResponse(address.ReformedJson().Adapt<AddressDto>());
-    }
-
-    private static ValidationResult ValidateRequest(UpdateAddressRequest updateAddressRequest)
-    => new UpdateAddressRequestValidator().Validate(updateAddressRequest);
-
-    private static Address ToAddress(Address address, UpdateAddressRequest updateAddressRequest)
-    {
-        address.RegionId = updateAddressRequest.RegionId;
-        address.Line1 = updateAddressRequest.Line1;
-        address.Line2 = updateAddressRequest.Line2;
-        address.Line3 = updateAddressRequest.Line3;
-        address.Line4 = updateAddressRequest.Line4;
-        address.PostalCode = updateAddressRequest.PostalCode;
-        address.City = updateAddressRequest.City;
-        address.GPSCoOrdinates = updateAddressRequest.GPSCoOrdinates;
-        return address;
+        return OMSResponse.CustomResponse(false);
     }
 }

@@ -14,10 +14,10 @@ public class SupplierService : ISupplierService
         _context = context;
     }
 
-    public async Task<Supplier> CreateSupplier(Supplier supplier)
+    public async Task<Supplier> CreateSupplier(Supplier model)
     {
        Supplier supplierDb = null;
-       var result = await _repositoryService.InsertAsync(supplier);
+       var result = await _repositoryService.InsertAsync(model);
         if (result.IsNull())
             return supplierDb;
         return result;
@@ -38,6 +38,6 @@ public class SupplierService : ISupplierService
         return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
 
-    public async Task<bool> UpdateSupplier(Supplier supplier)
-        => await _repositoryService.UpdateAsync(supplier);
+    public async Task<bool> UpdateSupplier(Supplier model)
+        => await _repositoryService.UpdateAsync(model);
 }

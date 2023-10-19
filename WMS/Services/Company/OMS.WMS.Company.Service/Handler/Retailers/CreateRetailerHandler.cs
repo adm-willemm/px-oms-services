@@ -1,10 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.Helpers;
-using FluentValidation.Results;
 using Mapster;
-using OMS.WMS.Company.Data;
-using OMS.WMS.Company.Data.Requests.Retailer;
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
 
@@ -18,23 +13,20 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSR
         _retailerService = retailerService;
     }
 
-    public async Task<OMSResponse> Handle(CreateRetailerCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateRetailerCommand command, CancellationToken cancellationToken)
     {
-        var createRetailerRequest = request.CreateRetailerProfileRequest;
-        var validationResult = ValidateRequest(createRetailerRequest);
+        var validationResult = new CreateRetailerProfileRequestValidator().Validate(command.model);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var result = await _retailerService.GetRetailerById(createRetailerRequest.CompanyId);
-        if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerProfileDto>(), CustomResponseMessages.AlreadyExists("Retailer"));
+        var instance = await _retailerService.GetRetailerProfileById(command.model.CompanyId);
+        if (instance != null)
+            return OMSResponse.RecordExistsConflictResponse(command.model.Adapt<RetailerProfileDto>(), "Retailer Profile already exists!");
 
-        var response = await _retailerService.CreateRetailerProfile(createRetailerRequest.Adapt<RetailerProfile>());
-        if (response.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.Adapt<RetailerProfileDto>());
+        instance = await _retailerService.CreateRetailerProfile(command.model.Adapt<RetailerProfile>());
+        if (instance != null)
+            return OMSResponse.SuccessResponse(instance.Adapt<RetailerProfileDto>());
+
+        return OMSResponse.CustomResponse(false);
     }
-
-    private static ValidationResult ValidateRequest(CreateRetailerProfileRequest createRetailerProfileRequest)
-     => new CreateRetailerProfileRequestValidator().Validate(createRetailerProfileRequest);
 }

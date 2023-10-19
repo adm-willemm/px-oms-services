@@ -8,14 +8,15 @@ namespace OMS.WMS.Company.Service.Handler.Retailers;
 public class GetAllRetailerStatusHandler : IRequestHandler<GetAllRetailerStatusQuery, OMSResponse>
 {
     private readonly IRetailerService _retailerService;
+
     public GetAllRetailerStatusHandler(IRetailerService retailerService)
     {
         _retailerService = retailerService;
     }
 
-    public async Task<OMSResponse> Handle(GetAllRetailerStatusQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetAllRetailerStatusQuery query, CancellationToken cancellationToken)
     {
-        var response = await _retailerService.GetAllRetailerStatus();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<RetailerStatusDto>>());
+        var response = await _retailerService.GetRetailerProfileStatuses();
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<RetailerStatusDto>>());
     }
 }

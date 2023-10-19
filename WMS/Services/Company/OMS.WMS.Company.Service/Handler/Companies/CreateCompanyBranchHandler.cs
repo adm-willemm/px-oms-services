@@ -15,15 +15,16 @@ public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCom
     {
         _companyService = companyService;
     }
-    public async Task<OMSResponse> Handle(CreateCompanyBranchCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateCompanyBranchCommand command, CancellationToken cancellationToken)
     {
-        var result = await _companyService.GetCompanyByCompanyName(request.CreateCompanyBranchRequest.TradingAs);
-        if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>(), CustomResponseMessages.AlreadyExists("Company"));  
+        var instance = await _companyService.GetCompanyByCompanyName(command.model.TradingAs);
+        if (instance != null)
+            return OMSResponse.RecordExistsConflictResponse(instance.Adapt<CompanyDto>(), $"Company name already exists: {command.model.TradingAs}");
 
-        result = await _companyService.CreateCompany(request.CreateCompanyBranchRequest.Adapt<Company>());
-        if (result.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyDto>());
+        instance = await _companyService.CreateCompany(command.model.Adapt<Company>());
+        if (instance != null)
+            return OMSResponse.SuccessResponse(instance.Adapt<CompanyDto>());
+        
+        return OMSResponse.CustomResponse(false);
     }
 }

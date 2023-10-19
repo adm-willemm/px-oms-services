@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿//using BuildingBlocks.Domain.Models;
 
-namespace OMS.WMS.Company.Data.Responses.Regions;
+//namespace OMS.WMS.Company.Data.Responses.Regions;
 
-public class RegionResponse : RegionDto
-{
-}
+//public class RegionResponse : RegionDto
+//{
+//}

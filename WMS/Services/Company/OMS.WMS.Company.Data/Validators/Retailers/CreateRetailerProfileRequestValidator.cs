@@ -1,9 +1,8 @@
 ﻿using FluentValidation;
-using OMS.WMS.Company.Data.Requests.Retailer;
 
 namespace OMS.WMS.Company.Data.Validators.Retailers;
 
-public class CreateRetailerProfileRequestValidator : AbstractValidator<CreateRetailerProfileRequest>
+public class CreateRetailerProfileRequestValidator : AbstractValidator<BuildingBlocks.Domain.Models.RetailerProfileDto>
 {
     public CreateRetailerProfileRequestValidator()
     {

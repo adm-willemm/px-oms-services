@@ -36,7 +36,7 @@ public class RetailerServiceTests
             .ReturnsAsync(retailerProfile);
 
         // Act
-        var result = await _retailerService.GetRetailerByRetailerId(retailerId);
+        var result = await _retailerService.GetRetailerProfileByRetailerId(retailerId);
 
         // Assert
         Assert.NotNull(result);
@@ -54,7 +54,7 @@ public class RetailerServiceTests
             .ReturnsAsync((RetailerProfile)null);
 
         // Act
-        var result = await _retailerService.GetRetailerByRetailerId(retailerId);
+        var result = await _retailerService.GetRetailerProfileByRetailerId(retailerId);
 
         // Assert
         Assert.Null(result);
@@ -70,7 +70,7 @@ public class RetailerServiceTests
             .ThrowsAsync(new Exception("Some error occurred"));
 
         // Act and Assert
-        await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetRetailerByRetailerId(retailerId));
+        await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetRetailerProfileByRetailerId(retailerId));
     }
 
     [Fact]
@@ -85,7 +85,7 @@ public class RetailerServiceTests
             .ReturnsAsync(retailerProfile);
 
         // Act
-        var result = await _retailerService.GetRetailerById(id);
+        var result = await _retailerService.GetRetailerProfileById(id);
 
         // Assert
         Assert.NotNull(result);
@@ -103,7 +103,7 @@ public class RetailerServiceTests
             .ReturnsAsync((RetailerProfile)null);
 
         // Act
-        var result = await _retailerService.GetRetailerById(id);
+        var result = await _retailerService.GetRetailerProfileById(id);
 
         // Assert
         Assert.Null(result);
@@ -119,7 +119,7 @@ public class RetailerServiceTests
             .ThrowsAsync(new Exception("Some error occurred"));
 
         // Act and Assert
-        await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetRetailerById(id));
+        await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetRetailerProfileById(id));
     }
 
     [Fact]
@@ -142,7 +142,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedTeller);      
 
         // Act
-        var result = await _retailerService.GetTellerByTellerNumber(tellerNumber);
+        var result = await _retailerService.GetRetailerTellerByTellerNumber(tellerNumber);
 
         // Assert
         Assert.NotNull(result);
@@ -159,7 +159,7 @@ public class RetailerServiceTests
             .ReturnsAsync((RetailerTeller)null);
 
         //Act
-        var result = await _retailerService.GetTellerByTellerNumber(tellerNumber);
+        var result = await _retailerService.GetRetailerTellerByTellerNumber(tellerNumber);
 
         // Assert
         Assert.Null(result);
@@ -175,7 +175,7 @@ public class RetailerServiceTests
               .ThrowsAsync(new Exception("Some error occurred."));
 
         // Act and Assert
-        await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetTellerByTellerNumber(tellerNumber));
+        await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetRetailerTellerByTellerNumber(tellerNumber));
     }
 
     [Fact]
@@ -197,7 +197,7 @@ public class RetailerServiceTests
                               .ReturnsAsync(terminalResponse);         
 
         // Act
-        var result = await _retailerService.GetTerminalByTerminalNumber(terminalNumber);
+        var result = await _retailerService.GetRetailerTerminalByTerminalNumber(terminalNumber);
 
         // Assert
         Assert.NotNull(result);
@@ -216,7 +216,7 @@ public class RetailerServiceTests
                              .ReturnsAsync(terminalMock);
 
         // Act
-        var result = await _retailerService.GetTerminalByTerminalNumber(terminalNumber);
+        var result = await _retailerService.GetRetailerTerminalByTerminalNumber(terminalNumber);
 
         // Assert
         Assert.Null(result);
@@ -233,7 +233,7 @@ public class RetailerServiceTests
                             .ThrowsAsync(new Exception(errorMessage));
 
         // Act and Assert
-        await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetTerminalByTerminalNumber(terminalNumber));
+        await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetRetailerTerminalByTerminalNumber(terminalNumber));
     }
 
     [Fact]
@@ -320,7 +320,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedResult);
   
         // Act
-        var result = await _retailerService.CreateTeller(createTellerRequest);
+        var result = await _retailerService.CreateRetailerTeller(createTellerRequest);
 
         // Assert
         Assert.NotNull(result);
@@ -346,7 +346,7 @@ public class RetailerServiceTests
             .ThrowsAsync(new Exception("Failed to insert retailer teller."));      
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTeller(createTellerRequest));
+        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateRetailerTeller(createTellerRequest));
     }
 
     [Fact]
@@ -384,7 +384,7 @@ public class RetailerServiceTests
             .ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _retailerService.CreateTerminal(createTerminalRequest.Adapt<RetailerTerminal>());
+        var result = await _retailerService.CreateRetailerTerminal(createTerminalRequest.Adapt<RetailerTerminal>());
 
         // Assert
         Assert.Equal(expectedResult, result);
@@ -414,7 +414,7 @@ public class RetailerServiceTests
           .ThrowsAsync(new Exception("Failed to insert retailer teller."));
 
         // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateTerminal(createTerminalRequest.Adapt<RetailerTerminal>()));
+        await Assert.ThrowsAsync<Exception>(() => _retailerService.CreateRetailerTerminal(createTerminalRequest.Adapt<RetailerTerminal>()));
     }
 
     [Fact]

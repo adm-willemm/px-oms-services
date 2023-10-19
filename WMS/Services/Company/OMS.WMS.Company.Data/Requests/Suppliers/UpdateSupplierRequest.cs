@@ -1,8 +1,8 @@
-﻿using BuildingBlocks.Domain.Models;
-using System.ComponentModel.DataAnnotations;
+﻿//using BuildingBlocks.Domain.Models;
+//using System.ComponentModel.DataAnnotations;
 
-namespace OMS.WMS.Company.Data.Requests.Suppliers;
+//namespace OMS.WMS.Company.Data.Requests.Suppliers;
 
-public class UpdateSupplierRequest : SupplierDto
-{
-}
+//public class UpdateSupplierRequest : SupplierDto
+//{
+//}

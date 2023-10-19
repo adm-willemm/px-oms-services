@@ -9,8 +9,8 @@ public class RegionService : IRegionService
     }
 
     public async Task<Region> GetRegionById(Guid regionId)
-    => await _regionRepository.GetAsync(x => x.Id == regionId);
+        => await _regionRepository.GetAsync(x => x.Id == regionId);
 
     public async Task<List<Region>> GetRegions()
-    => await _regionRepository.GetAllAsync(x => x.IsActive);
+        => await _regionRepository.GetAllAsync(x => x.IsActive);
 }

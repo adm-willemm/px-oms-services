@@ -12,15 +12,15 @@ public class GetAllRetailerProfilesHandler : IRequestHandler<GetAllRetailerProfi
         _retailerService = retailerService;
     }
 
-    public async Task<OMSResponse> Handle(GetAllRetailerProfilesQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetAllRetailerProfilesQuery query, CancellationToken cancellationToken)
     {
-        var response = await _retailerService.GetAllRetailerProfiles(request.Page, request.PageSize, request.GetRetailerFilter);
-        return OMSResponse.CustomExistsResponse(new RetailerProfileListResponse
-        {
-            RetailerProfiles = response.Item1.Adapt<List<RetailerProfileDto>>(),
-            CurrentPage = request.Page,
-            PageSize = request.PageSize,
-            TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)
-        });
+        var response = await _retailerService.GetAllRetailerProfiles(query.Page, query.PageSize, query.GetRetailerFilter);
+        return OMSResponse.CustomExistsResponse(new 
+                    {
+                        RetailerProfiles = response.Item1.Adapt<List<RetailerProfileDto>>(),
+                        CurrentPage = query.Page,
+                        PageSize = query.PageSize,
+                        TotalPages = (int)Math.Ceiling(response.Item2 / (double)query.PageSize)
+                    });
     }
 }

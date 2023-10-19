@@ -17,16 +17,12 @@ public class CreateAddressHandler : IRequestHandler<CreateAddressCommand, OMSRes
         _regionService = regionService;
     }
 
-    public async Task<OMSResponse> Handle(CreateAddressCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateAddressCommand command, CancellationToken cancellationToken)
     {
-        var createAddressRequest = request.CreateAddressRequest;
-        var region = await _regionService.GetRegionById(createAddressRequest.RegionId);
-        if (region.IsNull())
-            return OMSResponse.CustomExistsResponse(region, CustomResponseMessages.NotFound("Region"));
+        var instance = await _addressService.CreateAddress(command.model.Adapt<Address>());
+        if (instance.IsNull())
+            return OMSResponse.SuccessResponse(instance.Adapt<AddressDto>());
 
-        var result = await _addressService.CreateAddress(createAddressRequest.Adapt<Address>());
-        if (result.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(result.ReformedJson().Adapt<AddressDto>());
+        return OMSResponse.CustomResponse(false);
     }
 }

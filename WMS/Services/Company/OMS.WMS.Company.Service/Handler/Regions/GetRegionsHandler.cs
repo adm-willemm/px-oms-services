@@ -12,9 +12,9 @@ public class GetRegionsHandler : IRequestHandler<GetRegionsQuery, OMSResponse>
     {
         _regionService = regionService;
     }
-    public async Task<OMSResponse> Handle(GetRegionsQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetRegionsQuery query, CancellationToken cancellationToken)
     {
-        var response = await _regionService.GetRegions();
-        return OMSResponse.CustomExistsResponse(response.ReformedJson().Adapt<List<RegionDto>>());
+        var instance = await _regionService.GetRegions();
+        return OMSResponse.CustomExistsResponse(instance.Adapt<List<RegionDto>>());
     }
 }

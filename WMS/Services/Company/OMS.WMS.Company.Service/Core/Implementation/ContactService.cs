@@ -22,8 +22,8 @@ public class ContactService : IContactService
         _context = dbContext;
     }
 
-    public async Task<Address> CreateAddress(Address address)
-    => await _addressRepository.InsertAsync(address);
+    public async Task<Address> CreateAddress(Address model)
+        => await _addressRepository.InsertAsync(model);
 
     public async Task<IEnumerable<Address>> GetAddresses(int page, int pageSize)
     {
@@ -60,30 +60,33 @@ public class ContactService : IContactService
         return result;
     }
 
-    public async Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId)
-    => await _personRepository.InsertAsync(createPersonRequest.Adapt<Person>());
+    public async Task<Person> CreatePerson(Person model)
+        => await _personRepository.InsertAsync(model);
 
     public async Task<Person> GetPersonByPersonId(Guid personId)
-    => await _personRepository.GetAsync(x => x.Id == personId);
+        => await _personRepository.GetAsync(x => x.Id == personId);
 
     public async Task<IEnumerable<Person>> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize)
     {
         var response = _context.People.AsQueryable();
         return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
-    
+
     public async Task<Person> GetPersonByIdNumber(string idNumber)
     => await _personRepository.GetAsync(x => x.IDNumber == idNumber);
 
+    public async Task<Person> GetPersonByCompanyAndIdNumber(Guid companyId, string idNumber)
+        => await _personRepository.GetAsync(x => x.CompanyId == companyId && x.IDNumber == idNumber);
+
     public async Task<IEnumerable<AddressType>> GetAddressTypes()
-    => await _addressTypeRepository.GetAllAsync(x => x.IsActive);
+        => await _addressTypeRepository.GetAllAsync(x => x.IsActive);
 
     public async Task<IEnumerable<ContactType>> GetContactTypes()
-    => await _contactTypeRepository.GetAllAsync(x => x.IsActive);
+        => await _contactTypeRepository.GetAllAsync(x => x.IsActive);
 
-    public async Task<bool> UpdateAddress(Address address)
-    => await _addressRepository.UpdateAsync(address);
+    public async Task<bool> UpdateAddress(Address model)
+        => await _addressRepository.UpdateAsync(model);
 
-    public async Task<bool> UpdatePerson(Person person)
-    => await _personRepository.UpdateAsync(person);
+    public async Task<bool> UpdatePerson(Person model)
+        => await _personRepository.UpdateAsync(model);
 }

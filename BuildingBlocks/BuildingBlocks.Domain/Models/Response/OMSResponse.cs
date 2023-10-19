@@ -92,6 +92,16 @@ public class OMSResponse
         return OMSResponse.ErrorResponse(string.IsNullOrWhiteSpace(message) ? "Operation Failed" : message);
     }
 
+    public static OMSResponse RecordExistsConflictResponse(object data, string msg = "")
+    {
+        return new OMSResponse
+        {
+            Status = false,
+            ResponseCode = ApiStatusConstants.Conflict,
+            ResponseMessage = !string.IsNullOrEmpty(msg) ? msg : "Information Already Exists",
+            ResponseData = data
+        };
+    }
     public static OMSResponse CustomObjectExistsResponse(object data)
     {
         return new OMSResponse

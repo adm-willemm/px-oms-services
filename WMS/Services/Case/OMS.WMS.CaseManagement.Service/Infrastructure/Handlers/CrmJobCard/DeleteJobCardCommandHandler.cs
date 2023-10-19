@@ -22,7 +22,6 @@ public class DeleteJobCardCommandHandler : IRequestHandler<DeleteJobCardCommand,
         {
             var crmJobCard = (JobCard)existingJobCard;
             crmJobCard.IsDeleted = true;
-            crmJobCard.IsActive = false;
             operation = await _JobCardService.DeleteJobCardAsync(crmJobCard);
         }
         return OMSResponse.DeleteResponse(operation);

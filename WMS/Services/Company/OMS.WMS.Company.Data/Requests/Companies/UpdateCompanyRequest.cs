@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿//using BuildingBlocks.Domain.Models;
 
-namespace OMS.WMS.Company.Data.Requests.Companies;
+//namespace OMS.WMS.Company.Data.Requests.Companies;
 
-public class UpdateCompanyRequest : CompanyDto
-{
-}
+//public class UpdateCompanyRequest : CompanyDto
+//{
+//}

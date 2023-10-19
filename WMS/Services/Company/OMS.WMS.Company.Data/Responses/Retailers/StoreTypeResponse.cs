@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿//using BuildingBlocks.Domain.Models;
 
-namespace OMS.WMS.Company.Data.Responses.Retailers;
+//namespace OMS.WMS.Company.Data.Responses.Retailers;
 
-public class StoreTypeResponse : StoreTypeDto
-{
-}
+//public class StoreTypeResponse : StoreTypeDto
+//{
+//}

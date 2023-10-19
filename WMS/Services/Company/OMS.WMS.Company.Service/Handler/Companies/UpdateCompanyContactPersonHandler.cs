@@ -11,36 +11,21 @@ public class UpdateCompanyContactPersonHandler : IRequestHandler<UpdateCompanyCo
 {
     private readonly ICompanyService _companyService;
     private readonly IContactService _contactService;
+
     public UpdateCompanyContactPersonHandler(ICompanyService companyService, IContactService contactService)
     {
         _companyService = companyService;
         _contactService = contactService;
     }
-    public async Task<OMSResponse> Handle(UpdateCompanyContactPersonCommand request, CancellationToken cancellationToken)
+
+    public async Task<OMSResponse> Handle(UpdateCompanyContactPersonCommand command, CancellationToken cancellationToken)
     {
-        var companyContactRequest = request.UpdateCompanyContactPersonRequest;
-        var result = await _companyService.GetCompanyById(companyContactRequest.CompanyId);
-        if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
+        if (await _companyService.GetCompanyContactPerson(command.model.CompanyId, command.model.PersonId, command.model.ContactTypeId) == null)
+            return OMSResponse.CustomExistsResponse(command.model, "Could not find a Company Contact Person record to update!");
 
-        var companyContactResult = await _companyService.GetCompanyContactPerson(companyContactRequest.CompanyId, companyContactRequest.PersonId, companyContactRequest.ContactTypeId);
-        if (companyContactResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyContactResult, CustomResponseMessages.NotFound("Company Contact Person"));
+        if (await _companyService.UpdateCompanyContact(command.model.Adapt<CompanyContactPerson>()))
+            return OMSResponse.SuccessResponse(command.model);
 
-        var contactType = await _contactService.GetContactTypeById(companyContactRequest.ContactTypeId);
-        if (contactType.IsNull())
-            return OMSResponse.CustomExistsResponse(contactType, CustomResponseMessages.NotFound("Contact Type"));
-
-        companyContactResult = UpdateCompanyContact(companyContactResult, companyContactRequest);
-        if (!await _companyService.UpdateCompanyContact(companyContactResult))
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(companyContactResult).Adapt<CompanyContactPersonDto>());
-    }
-
-    private static CompanyContactPerson UpdateCompanyContact(CompanyContactPerson company, UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest)
-    {
-        company.ContactTypeId = updateCompanyContactPersonRequest.ContactTypeId;
-        company.IsPrimary = updateCompanyContactPersonRequest.IsPrimary;
-        return company;
+        return OMSResponse.CustomResponse(false);
     }
 }

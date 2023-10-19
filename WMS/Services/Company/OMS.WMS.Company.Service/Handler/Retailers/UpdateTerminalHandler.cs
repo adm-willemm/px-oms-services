@@ -1,5 +1,7 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using FluentValidation.Results;
+using Mapster;
 using OMS.WMS.Company.Data.Requests.Retailers;
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
@@ -14,33 +16,18 @@ public class UpdateTerminalHandler : IRequestHandler<UpdateTerminalCommand, OMSR
         _retailerService = retailerService; 
     }
 
-    public async Task<OMSResponse> Handle(UpdateTerminalCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(UpdateTerminalCommand command, CancellationToken cancellationToken)
     {
-        var terminalRequest = request.UpdateTerminalRequest;
-        var validationResult = ValidateRequest(terminalRequest);
+        var validationResult = new UpdateTerminalRequestValidator().Validate(command.model);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var result =  await _retailerService.GetTerminalByRetailerTellerId(terminalRequest.RetailerTellerId);
-        if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result);
+        if (await _retailerService.GetRetailerTerminalById(command.model.Id) == null)
+            return OMSResponse.CustomExistsResponse(command.model, "Could not find Retailer Terminal record to update!");
 
-        result = ToRetailerTerminal(result, terminalRequest);
-   
-        var response = await _retailerService.UpdateTerminal(result);
-        return OMSResponse.CustomResponse(response);
-    }
+        if(await _retailerService.UpdateRetailerTerminal(command.model.Adapt<RetailerTerminal>()))
+            return OMSResponse.SuccessResponse(command.model);
 
-    private static ValidationResult ValidateRequest(UpdateTerminalRequest updateTerminalRequest)
-    => new UpdateTerminalRequestValidator().Validate(updateTerminalRequest);
-
-    private RetailerTerminal ToRetailerTerminal(RetailerTerminal retailerTerminal, UpdateTerminalRequest updateTerminalRequest)
-    {
-        retailerTerminal.TerminalTypeId = updateTerminalRequest.TerminalTypeId;
-        retailerTerminal.TerminalNumber = updateTerminalRequest.TerminalNumber;
-        retailerTerminal.TemplateName = updateTerminalRequest.TemplateName;
-        retailerTerminal.FinancialClass = updateTerminalRequest.FinancialClass;
-        retailerTerminal.CommisionClass = updateTerminalRequest.CommisionClass;
-        return retailerTerminal;
+        return OMSResponse.CustomResponse(false);
     }
 }

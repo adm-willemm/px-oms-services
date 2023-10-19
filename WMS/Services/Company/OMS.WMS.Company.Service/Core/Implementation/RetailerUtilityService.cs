@@ -18,17 +18,17 @@ public class RetailerUtilityService : IRetailerUtilityService
         _repositoryTerminalType = repositoryTerminalType;
     }
     public async Task<IEnumerable<FinancialClass>> GetFinancialClasses()
-   => await _repositoryFinancialClass.GetAllAsync(x => x.IsActive);
+        => await _repositoryFinancialClass.GetAllAsync(x => x.IsActive);
 
     public async Task<IEnumerable<PaymentMethod>> GetPaymentMethods()
-    => await _repositoryPaymentMethod.GetAllAsync(x => x.IsActive);
+        => await _repositoryPaymentMethod.GetAllAsync(x => x.IsActive);
 
     public async Task<IEnumerable<RetailerType>> GetRetailerTypes()
-    => await _repositoryRetailerType.GetAllAsync(x => x.IsActive);
+        => await _repositoryRetailerType.GetAllAsync(x => x.IsActive);
 
     public async Task<IEnumerable<StoreType>> GetStoreTypes()
-    => await _repositoryStoreType.GetAllAsync(x => x.IsActive);
+        => await _repositoryStoreType.GetAllAsync(x => x.IsActive);
 
     public async Task<IEnumerable<TerminalType>> GetTerminalTypes()
-    => await _repositoryTerminalType.GetAllAsync(x => x.IsActive);
+        => await _repositoryTerminalType.GetAllAsync(x => x.IsActive);
 }

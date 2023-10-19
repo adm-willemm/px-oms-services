@@ -1,5 +1,4 @@
-﻿using OMS.WMS.Company.Data.Requests.Companies;
-
+﻿
 namespace OMS.WMS.Company.Service.Command.Company;
 
-public record UpdateCompanyCommand(UpdateCompanyRequest UpdateCompanyRequest) : IRequest<OMSResponse>;
+public record UpdateCompanyCommand(BuildingBlocks.Domain.Models.CompanyDto model) : IRequest<OMSResponse>;

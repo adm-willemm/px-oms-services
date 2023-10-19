@@ -1,3 +1,3 @@
-﻿namespace OMS.WMS.Company.Data.Requests.Companies;
+﻿//namespace OMS.WMS.Company.Data.Requests.Companies;
 
-public class UpdateCompanyContactPersonRequest : CreateCompanyContactPersonRequest { }
+////public class UpdateCompanyContactPersonRequest : CreateCompanyContactPersonRequest { }

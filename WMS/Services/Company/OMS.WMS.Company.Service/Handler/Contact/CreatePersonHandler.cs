@@ -16,22 +16,16 @@ public class CreatePersonHandler : IRequestHandler<CreatePersonCommand, OMSRespo
         _companyService = companyService;
     }
 
-    public async Task<OMSResponse> Handle(CreatePersonCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreatePersonCommand command, CancellationToken cancellationToken)
     {
-        var createPersonRequest = request.CreatePersonRequest;
-        var result = await _contactService.GetPersonByIdNumber(createPersonRequest.IDNumber);
-        if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<PersonDto>(), CustomResponseMessages.AlreadyExists("Person"));
+        var instance = await _contactService.GetPersonByCompanyAndIdNumber(command.model.CompanyId, command.model.IDNumber);
+        if (instance != null)
+            return OMSResponse.RecordExistsConflictResponse(command.model.Adapt<PersonDto>(), "Person record already exists!");
 
-        var company = await _companyService.GetCompanyById(createPersonRequest.CompanyId);
-        if (company.IsNull())
-            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
+        instance = await _contactService.CreatePerson(command.model.Adapt<Person>());
+        if (instance != null)
+            return OMSResponse.SuccessResponse(instance.Adapt<PersonDto>());
 
-        request.CreatePersonRequest.CompanyId = request.CompanyId;
-        var response = await _contactService.CreatePerson(request.CreatePersonRequest, request.CompanyId);
-
-        if (response.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<PersonDto>());
+        return OMSResponse.CustomResponse(false);
     }
 }

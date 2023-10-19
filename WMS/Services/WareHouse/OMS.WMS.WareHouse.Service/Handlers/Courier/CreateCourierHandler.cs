@@ -20,11 +20,11 @@ public class CreateCourierHandler : IRequestHandler<CreateCourierCommand, OMSRes
         var courierRequest = request.CreateCourierRequest;
         var result = await _courierService.GetCourierByCompanyId(request.CompanyId);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result.ReformedJson().Adapt<CourierDto>(), CustomResponseMessages.AlreadyExists("Courier"));
+            return OMSResponse.CustomExistsResponse(result.Adapt<CourierDto>(), CustomResponseMessages.AlreadyExists("Courier"));
 
         result = await _courierService.CreateCourier(courierRequest.ToCourierDb(request.CompanyId));
         if (result.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(result.ReformedJson().Adapt<CourierDto>());
+        return OMSResponse.SuccessResponse(result.Adapt<CourierDto>());
     }
 }

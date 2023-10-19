@@ -19,10 +19,10 @@ public class CompanyController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
    
-    [HttpGet, Route("GetCompanyByRegistrationId/{registrationId}")]
-    public async Task<IActionResult> GetCompanyByRegistrationId(string registrationId)
+    [HttpGet, Route("GetCompanyByCKRegNo/{ckRegNo}")]
+    public async Task<IActionResult> GetCompanyByCKRegNo(string ckRegNo)
     {
-        var response = await _mediator.Send(new GetCompanyByRegistrationIdQuery(registrationId));
+        var response = await _mediator.Send(new GetCompanyByCKRegNoQuery(ckRegNo));
         return StatusCode(response.ResponseCode, response);
     }
     
@@ -35,41 +35,41 @@ public class CompanyController : ControllerBase
 
     [Produces("application/json")] 
     [HttpPost, Route("CreateCompany")]
-    public async Task<IActionResult> CreateCompany(CreateCompanyRequest createCompanyRequest)
+    public async Task<IActionResult> CreateCompany(BuildingBlocks.Domain.Models.CompanyDto model)
     {
-        var response = await _mediator.Send(new CreateCompanyCommand(createCompanyRequest));
+        var response = await _mediator.Send(new CreateCompanyCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpPost, Route("CreateCompanyBranch")]
-    public async Task<IActionResult> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
+    public async Task<IActionResult> CreateCompanyBranch(BuildingBlocks.Domain.Models.CompanyDto model)
     {
-        var response = await _mediator.Send(new CreateCompanyBranchCommand(createCompanyBranchRequest));
+        var response = await _mediator.Send(new CreateCompanyBranchCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
-    [Produces("application/json")]
-    [HttpPatch, Route("UpdateCompanyStatus")]
-    public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest)
-    {
-        var response = await _mediator.Send(new DisableCompanyCommand(disableCompanyRequest));
-        return StatusCode(response.ResponseCode, response);
-    }          
+    //[Produces("application/json")]
+    //[HttpPatch, Route("UpdateCompanyStatus")]
+    //public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest)
+    //{
+    //    var response = await _mediator.Send(new DisableCompanyCommand(disableCompanyRequest));
+    //    return StatusCode(response.ResponseCode, response);
+    //}          
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateCompany")]
-    public async Task<IActionResult> UpdateCompany(UpdateCompanyRequest updateCompanyRequest)
+    public async Task<IActionResult> UpdateCompany(BuildingBlocks.Domain.Models.CompanyDto model)
     {
-        var response = await _mediator.Send(new UpdateCompanyCommand(updateCompanyRequest));
+        var response = await _mediator.Send(new UpdateCompanyCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateCompanyBranch")]
-    public async Task<IActionResult> UpdateCompanyBranch(UpdateCompanyBranchRequest updateCompanyBranchRequest)
+    public async Task<IActionResult> UpdateCompanyBranch(BuildingBlocks.Domain.Models.CompanyDto model)
     {
-        var response = await _mediator.Send(new UpdateCompanyBranchCommand(updateCompanyBranchRequest));
+        var response = await _mediator.Send(new UpdateCompanyBranchCommand(model));
         return StatusCode(response.ResponseCode, response);
     }    
 

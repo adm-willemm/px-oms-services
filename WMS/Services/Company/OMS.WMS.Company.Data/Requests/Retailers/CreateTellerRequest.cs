@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿////using BuildingBlocks.Domain.Models;
 
-namespace OMS.WMS.Company.Data.Requests.Retailer;
+////namespace OMS.WMS.Company.Data.Requests.Retailer;
 
-public class CreateTellerRequest : RetailerTellerDto
-{
-}
+//////public class CreateTellerRequest : RetailerTellerDto
+//////{
+//////}

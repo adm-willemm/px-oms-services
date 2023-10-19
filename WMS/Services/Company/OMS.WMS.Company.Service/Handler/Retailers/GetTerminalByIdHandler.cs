@@ -14,9 +14,9 @@ public class GetTerminalByIdHandler : IRequestHandler<GetTerminalByIdQuery, OMSR
         _retailerService = railerService;
     }
 
-    public async Task<OMSResponse> Handle(GetTerminalByIdQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetTerminalByIdQuery query, CancellationToken cancellationToken)
     {
-        var result = await _retailerService.GetTerminalById(request.RetailerTerminalId);
+        var result = await _retailerService.GetRetailerTerminalById(query.RetailerTerminalId);
         return OMSResponse.CustomExistsResponse(result.Adapt<List<RetailerTerminalDto>>());
     }
 }

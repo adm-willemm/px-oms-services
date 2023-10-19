@@ -138,6 +138,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 {
     public Guid? ParentCompanyId { get; set; }
     public Guid? BillToParentCompanyId { get; set; }
+    public int ContextId { get; set; } = 0;
     public int CompanyTypeId { get; set; }
     public string CKRegNo { get; set; } = null!;
     public string Code { get; set; } = null!;
@@ -166,7 +167,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public string? EvoIntegrated { get; set; }
     public int? mig_comp_id { get; set; }
     public bool IsExported { get; set; }
-    public CompanyTypeEnum CompanyContext { get; set; } = CompanyTypeEnum.All;
+
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
     public IList<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
     public IList<CompanyBankDetailDto> CompanyBankDetails { get; set; } = new List<CompanyBankDetailDto>();

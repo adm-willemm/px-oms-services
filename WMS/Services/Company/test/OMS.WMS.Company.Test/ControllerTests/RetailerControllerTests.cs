@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using OMS.WMS.Company.Api.Controllers;
+using OMS.WMS.Company.Data.Requests.Retailers;
 
 namespace OMS.WMS.Company.Test.ControllerTests;
 
@@ -142,7 +143,7 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var createRetailerRequest = new CreateRetailerProfileRequest
+        var createRetailerRequest = new RetailerProfileDto
         {
             CommissionClass = "S234",
             CompanyId = companyId,
@@ -176,7 +177,7 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var createRetailerRequest = new CreateRetailerProfileRequest
+        var createRetailerRequest = new RetailerProfileDto
         {
             CommissionClass = "S234",
             CompanyId = companyId
@@ -210,7 +211,7 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var createRetailerRequest = new CreateRetailerProfileRequest
+        var createRetailerRequest = new RetailerProfileDto
         {
             CommissionClass = "S234",
             CompanyId = companyId
@@ -234,7 +235,7 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var createTellerRequest = new CreateTellerRequest
+        var createTellerRequest = new RetailerTellerDto
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
@@ -276,7 +277,7 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var companyId = Guid.NewGuid();
-        var createTellerRequest = new CreateTellerRequest
+        var createTellerRequest = new RetailerTellerDto
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
@@ -317,7 +318,7 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var retailerId = Guid.NewGuid();
-        var createTellerRequest = new CreateTellerRequest
+        var createTellerRequest = new RetailerTellerDto
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",

@@ -14,15 +14,15 @@ public class CompanyContactController : ControllerBase
 
     [Produces("application/json")]
     [HttpPost, Route("CreateCompanyContactPerson")]
-    public async Task<IActionResult> CreateCompanyContactPerson(CreateCompanyContactPersonRequest createCompanyContactPersonRequest)
+    public async Task<IActionResult> CreateCompanyContactPerson(BuildingBlocks.Domain.Models.CompanyContactPersonDto model)
     {
-        var response = await _mediator.Send(new CreateCompanyContactPersonCommand(createCompanyContactPersonRequest));
+        var response = await _mediator.Send(new CreateCompanyContactPersonCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateCompanyContactPerson")]
-    public async Task<IActionResult> UpdateCompanyContactPerson(UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest)
+    public async Task<IActionResult> UpdateCompanyContactPerson(BuildingBlocks.Domain.Models.CompanyContactPersonDto updateCompanyContactPersonRequest)
     {
         var response = await _mediator.Send(new UpdateCompanyContactPersonCommand(updateCompanyContactPersonRequest));
         return StatusCode(response.ResponseCode, response);

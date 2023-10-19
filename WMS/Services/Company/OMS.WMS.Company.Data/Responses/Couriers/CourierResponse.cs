@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿//using BuildingBlocks.Domain.Models;
 
-namespace OMS.WMS.Company.Data.Responses.Courier;
+//namespace OMS.WMS.Company.Data.Responses.Courier;
 
-public class CourierResponse : CourierDto
-{
-}
+//public class CourierResponse : CourierDto
+//{
+//}

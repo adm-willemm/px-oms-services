@@ -13,9 +13,9 @@ public class GetRetailerTellersByRetailerIdHandler : IRequestHandler<GetRetailer
         _retailerService = retailerService;
     }
 
-    public async Task<OMSResponse> Handle(GetRetailerTellersByRetailerIdQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetRetailerTellersByRetailerIdQuery query, CancellationToken cancellationToken)
     {
-        var response = await _retailerService.GetRetailerTellersByCompanyId(request.RetailerId);
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<RetailerTellerDto>>());
+        var response = await _retailerService.GetRetailerTellersByCompanyId(query.RetailerId);
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<RetailerTellerDto>>());
     }
 }

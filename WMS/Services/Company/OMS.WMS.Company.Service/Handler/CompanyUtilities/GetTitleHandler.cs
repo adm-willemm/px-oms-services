@@ -13,9 +13,9 @@ public class GetTitleHandler : IRequestHandler<GetTitleQuery, OMSResponse>
         _companyUtilityService = companyUtilityService;
     }
 
-    public async Task<OMSResponse> Handle(GetTitleQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetTitleQuery query, CancellationToken cancellationToken)
     {
         var response = await _companyUtilityService.GetTitle();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<TitleDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<TitleDto>>());
     }
 }

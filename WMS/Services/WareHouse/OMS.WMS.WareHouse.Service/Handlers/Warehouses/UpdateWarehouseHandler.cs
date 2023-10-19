@@ -25,7 +25,7 @@ public class UpdateWarehouseHandler : IRequestHandler<UpdateWarehouseCommand, OM
     {
         var wareHouseRequest = request.UpdateWarehouseRequest;
 
-        var validationResult = ValidateRequest(wareHouseRequest);
+        var validationResult = new UpdateWarehouseRequestValidator().Validate(wareHouseRequest);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
@@ -44,10 +44,6 @@ public class UpdateWarehouseHandler : IRequestHandler<UpdateWarehouseCommand, OM
 
         return OMSResponse.SuccessResponse(result.Adapt<WarehouseDto>());
     }
-
-    private static ValidationResult ValidateRequest(UpdateWarehouseRequest updateWarehouseRequest)
-     => new UpdateWarehouseRequestValidator().Validate(updateWarehouseRequest);
-
 
     private static BuildingBlocks.Domain.Entities.Warehouse UpdateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse, UpdateWarehouseRequest updateWarehouseRequest)
     {

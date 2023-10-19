@@ -1,4 +1,3 @@
-global using BuildingBlocks.Domain;
 global using BuildingBlocks.Domain.Entities;
 global using BuildingBlocks.Domain.Models.Response;
 global using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
@@ -6,12 +5,7 @@ global using MediatR;
 global using Microsoft.AspNetCore.Mvc;
 global using Moq;
 global using OMS.WMS.Company.Api.Controllers;
-global using OMS.WMS.Company.Data;
-global using OMS.WMS.Company.Data.Requests.Address;
 global using OMS.WMS.Company.Data.Requests.Companies;
-global using OMS.WMS.Company.Data.Requests.Retailer;
-global using OMS.WMS.Company.Data.Requests.Retailers;
-global using OMS.WMS.Company.Service.Command.Address;
 global using OMS.WMS.Company.Service.Command.Company;
 global using OMS.WMS.Company.Service.Command.Retailer;
 global using OMS.WMS.Company.Service.Core.Implementation;

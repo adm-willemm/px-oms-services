@@ -11,16 +11,15 @@ public class DeletePersonHandler : IRequestHandler<DeletePersonCommand, OMSRespo
         _contactService = contactService; 
     }
 
-    public async Task<OMSResponse> Handle(DeletePersonCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(DeletePersonCommand command, CancellationToken cancellationToken)
     {
-        var person = await _contactService.GetPersonByCompanyId(request.PersonId, request.CompanyId);
-        if (person.IsNull())
-            return OMSResponse.CustomExistsResponse(person, CustomResponseMessages.NotFound("Person"));
+        var instance = await _contactService.GetPersonByCompanyId(command.PersonId, command.CompanyId);
+        if (instance.IsNull())
+            return OMSResponse.CustomExistsResponse(instance, CustomResponseMessages.NotFound("Person"));
 
-        person.IsActive = false;
-        person.IsDeleted = true;
+        instance.IsDeleted = true;
+        var result = await _contactService.UpdatePerson(instance);
 
-        var result = await _contactService.UpdatePerson(person);
         return OMSResponse.CustomResponse(result);
     }
 }

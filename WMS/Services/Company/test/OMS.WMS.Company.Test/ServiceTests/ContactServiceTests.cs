@@ -1,5 +1,4 @@
 ﻿using OMS.WMS.Data;
-using OMS.WMS.Company.Data.Requests.Contact;
 using Mapster;
 
 namespace OMS.WMS.Company.Test.ServiceTests;

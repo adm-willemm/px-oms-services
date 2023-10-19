@@ -14,15 +14,16 @@ public class CreateCompanyAddressHandler : IRequestHandler<CreateCompanyAddressC
         _companyService = companyService;
     }
 
-    public async Task<OMSResponse> Handle(CreateCompanyAddressCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateCompanyAddressCommand command, CancellationToken cancellationToken)
     {
-        var newCompanyAddressRequest = request.CreateCompanyAddressRequest;
-        var result = await _companyService.GetCompanyAddress(newCompanyAddressRequest.CompanyId, newCompanyAddressRequest.AddressId, newCompanyAddressRequest.AddressTypeId);
-        if (result.IsNotNull())            
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyAddressDto>(), CustomResponseMessages.AlreadyExists("Company Address"));
-        result = await _companyService.CreateCompanyAddress(newCompanyAddressRequest.Adapt<CompanyAddress>());
-        if (result.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyAddressDto>());
+        var instance = await _companyService.GetCompanyAddress(command.model.CompanyId, command.model.AddressId, command.model.AddressTypeId);
+        if (instance != null)
+            return OMSResponse.RecordExistsConflictResponse(instance.Adapt<CompanyAddressDto>(), "Company Address already exists!");
+
+        instance = await _companyService.CreateCompanyAddress(command.model.Adapt<CompanyAddress>());
+        if (instance != null)
+            return OMSResponse.SuccessResponse(instance.Adapt<CompanyAddressDto>());
+        
+        return OMSResponse.CustomResponse(false);
     }
 }

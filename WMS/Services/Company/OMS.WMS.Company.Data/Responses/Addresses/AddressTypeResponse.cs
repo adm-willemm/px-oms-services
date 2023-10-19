@@ -1,9 +1,9 @@
-namespace OMS.WMS.Company.Data.Responses.Addresses;
-public class AddressTypeResponse
-{
-    public int Id { get; set; }
+//namespace OMS.WMS.Company.Data.Responses.Addresses;
+//public class AddressTypeResponse
+//{
+//    public int Id { get; set; }
 
-    public string Code { get; set; } = null!;
+//    public string Code { get; set; } = null!;
 
-    public string Description { get; set; } = null!;
-}
+//    public string Description { get; set; } = null!;
+//}

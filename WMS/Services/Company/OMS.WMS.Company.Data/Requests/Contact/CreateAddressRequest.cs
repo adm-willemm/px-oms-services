@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿//using BuildingBlocks.Domain.Models;
 
-namespace OMS.WMS.Company.Data.Requests.Address;
+//namespace OMS.WMS.Company.Data.Requests.Address;
 
-public class CreateAddressRequest : AddressDto
-{
-}
+////public class CreateAddressRequest : AddressDto
+////{
+////}

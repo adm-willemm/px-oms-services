@@ -1,5 +1,4 @@
-﻿using OMS.WMS.Company.Data.Requests.Retailers;
-
+﻿
 namespace OMS.WMS.Company.Service.Command.Retailer;
 
-public record UpdateRetailerProfileCommand(UpdateRetailerProfileRequest UpdateRetailerProfileRequest) : IRequest<OMSResponse>;
+public record UpdateRetailerProfileCommand(BuildingBlocks.Domain.Models.RetailerProfileDto model) : IRequest<OMSResponse>;

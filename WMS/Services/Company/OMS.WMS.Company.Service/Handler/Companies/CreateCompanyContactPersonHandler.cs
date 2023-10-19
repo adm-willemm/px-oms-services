@@ -16,29 +16,16 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
         _contactService = contactService;
     }
 
-    public async Task<OMSResponse> Handle(CreateCompanyContactPersonCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateCompanyContactPersonCommand command, CancellationToken cancellationToken)
     {
-        var newCompanyContactRequest = request.CreateCompanyContactPersonRequest;
-        var companyResult = await _companyService.GetCompanyById(newCompanyContactRequest.CompanyId);
-        if (companyResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyResult, CustomResponseMessages.NotFound("Company"));
+        var instance = await _companyService.GetCompanyContactPerson(command.model.CompanyId, command.model.PersonId, command.model.ContactTypeId);
+        if (instance != null)
+            return OMSResponse.RecordExistsConflictResponse(instance.Adapt<CompanyContactPersonDto>(), "Company Contact Person already exists!");
 
-        var personResult = await _contactService.GetPersonByPersonId(newCompanyContactRequest.PersonId);
-        if (personResult.IsNull())
-            return OMSResponse.CustomExistsResponse(personResult, CustomResponseMessages.NotFound("Person"));
+        instance = await _companyService.CreateCompanyContactPerson(command.model.Adapt<CompanyContactPerson>());
+        if (instance != null)
+            return OMSResponse.SuccessResponse(instance.Adapt<CompanyContactPersonDto>());
 
-        var result = await _companyService.GetCompanyContactPerson(newCompanyContactRequest.CompanyId, newCompanyContactRequest.PersonId, newCompanyContactRequest.ContactTypeId);
-        if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyContactPersonDto>());
-
-        var contactType = await _contactService.GetContactTypeById(newCompanyContactRequest.ContactTypeId);
-        if (contactType.IsNull())
-            return OMSResponse.CustomExistsResponse(contactType, CustomResponseMessages.NotFound("Contact Type"));
-
-        result = await _companyService.CreateCompanyContactPerson(newCompanyContactRequest.Adapt<CompanyContactPerson>());
-
-        if (result.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(result).Adapt<CompanyContactPersonDto>());
+        return OMSResponse.CustomResponse(false);
     }
 }

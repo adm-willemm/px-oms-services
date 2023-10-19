@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿//using BuildingBlocks.Domain.Models;
 
-namespace OMS.WMS.Company.Data.Responses.FinancialClasses;
+//namespace OMS.WMS.Company.Data.Responses.FinancialClasses;
 
-public class FinancialClassResponse : FinancialClassDto
-{
-}
+//public class FinancialClassResponse : FinancialClassDto
+//{
+//}

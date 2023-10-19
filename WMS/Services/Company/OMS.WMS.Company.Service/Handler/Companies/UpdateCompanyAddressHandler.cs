@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using Azure.Core;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
@@ -10,33 +11,20 @@ namespace OMS.WMS.Company.Service.Handler.Companies;
 public class UpdateCompanyAddressHandler : IRequestHandler<UpdateCompanyAddressCommand, OMSResponse>
 {
     private readonly ICompanyService _companyService;
+
     public UpdateCompanyAddressHandler(ICompanyService companyService)
     {
         _companyService = companyService;
     }
 
-    public async Task<OMSResponse> Handle(UpdateCompanyAddressCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(UpdateCompanyAddressCommand command, CancellationToken cancellationToken)
     {
-        var companyAddressRequest = request.UpdateCompanyAddressRequest;
-        var result = await _companyService.GetCompanyById(companyAddressRequest.CompanyId);
-        if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
+        if (await _companyService.GetCompanyAddress(command.model.CompanyId, command.model.AddressId, command.model.AddressTypeId) == null)
+            return OMSResponse.CustomExistsResponse(command.model, "Could not find a Company Address record to update!");
 
-        var companyAddressResult = await _companyService.GetCompanyAddress(companyAddressRequest.CompanyId, companyAddressRequest.AddressId, companyAddressRequest.AddressTypeId);
-        if (companyAddressResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyAddressResult, CustomResponseMessages.NotFound("Address"));
+        if (await _companyService.UpdateCompanyAddress(command.model.Adapt<CompanyAddress>()))
+            return OMSResponse.SuccessResponse(command.model);
 
-        companyAddressResult = UpdateCompanyAddress(companyAddressResult, companyAddressRequest);
-        if (!await _companyService.UpdateCompanyAddress(companyAddressResult))
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(companyAddressResult).Adapt<CompanyAddressDto>());
-    }
-
-    private static CompanyAddress UpdateCompanyAddress(CompanyAddress company, UpdateCompanyAddressRequest updateCompanyAddressRequest)
-    {
-        company.AddressId = updateCompanyAddressRequest.AddressId;
-        company.AddressTypeId = updateCompanyAddressRequest.AddressTypeId;
-        company.IsPrimary = updateCompanyAddressRequest.IsPrimary;
-        return company;
+        return OMSResponse.CustomResponse(false);
     }
 }

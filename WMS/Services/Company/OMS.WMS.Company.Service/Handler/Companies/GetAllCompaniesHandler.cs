@@ -2,13 +2,8 @@
 namespace OMS.WMS.Company.Service.Handler.Company;
 
 using Mapster;
-using BuildingBlocks.Domain.Models;
 
-//using Data;
-using Data.Responses.Companies;
-using Query.Company;
-
-public class GetAllCompaniesHandler : IRequestHandler<GetAllCompaniesQuery, OMSResponse>
+public class GetAllCompaniesHandler : IRequestHandler<Query.Company.GetAllCompaniesQuery, OMSResponse>
 {
     private readonly ICompanyService _companyService;
 
@@ -17,18 +12,18 @@ public class GetAllCompaniesHandler : IRequestHandler<GetAllCompaniesQuery, OMSR
         _companyService = companyService;
     }
 
-    public async Task<OMSResponse> Handle(GetAllCompaniesQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(Query.Company.GetAllCompaniesQuery query, CancellationToken cancellationToken)
     {
-        var response = await _companyService.GetAllCompanies(request.Page, request.PageSize, request.Filter);
-        var data = response.Item1?.Adapt<List<CompanyProfileResponse>>();
+        var response = await _companyService.GetAllCompanies(query.Page, query.PageSize, query.Filter);
+        var data = response.Item1?.Adapt<List<BuildingBlocks.Domain.Models.CompanyDto>>();
 
         return OMSResponse.CustomExistsResponse(
-                    new CompanyProfileListResponse
+                    new
                         {
-                            CompanyProfileResponse = data,
-                            CurrentPage = request.Page,
-                            PageSize = request.PageSize,
-                            TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)
+                            Companies = data,
+                            CurrentPage = query.Page,
+                            PageSize = query.PageSize,
+                            TotalPages = (int)Math.Ceiling(response.Item2 / (double)query.PageSize)
                         });
     }
 }
