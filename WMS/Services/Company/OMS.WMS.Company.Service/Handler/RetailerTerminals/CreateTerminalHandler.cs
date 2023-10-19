@@ -7,7 +7,7 @@ using OMS.WMS.Company.Data.Requests.Retailer;
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
 
-namespace OMS.WMS.Company.Service.Handler.Retailers;
+namespace OMS.WMS.Company.Service.Handler.RetailerTerminals;
 
 public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSResponse>
 {
@@ -28,7 +28,7 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
 
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result.Adapt<RetailerTerminalDto>(), CustomResponseMessages.AlreadyExists("Terminal"));
-     
+
         var response = await _retailerService.CreateTerminal(createTerminal.Adapt<RetailerTerminal>());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
