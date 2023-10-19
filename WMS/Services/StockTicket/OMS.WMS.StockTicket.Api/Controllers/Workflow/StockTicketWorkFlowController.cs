@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure;
 using FluentValidation;
 using Mapster;
@@ -10,16 +11,19 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class CRUDController : ControllerBase
+    public class StockTicketWorkFlowController : ControllerBase
     {
         private readonly IWorkflowService repository;
 
-        public CRUDController(IWorkflowService iwhsvc)
+        public StockTicketWorkFlowController(IWorkflowService iwhsvc)
         {
             repository = iwhsvc;
         }
 
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(WorkflowDto))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(WorkflowDto))]
+        [ProducesResponseType(typeof(WorkflowDto), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get(CancellationToken token = default)
         {
             try
@@ -32,7 +36,11 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
                 return await ResponseHandler.BadRequest(ex);
             }
         }
+
         [HttpGet("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(WorkflowDto))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(WorkflowDto))]
+        [ProducesResponseType(typeof(WorkflowDto), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get(Guid id = default, CancellationToken token = default)
         {
             try
@@ -47,6 +55,9 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         }
 
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(WorkflowDto))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(WorkflowDto))]
+        [ProducesResponseType(typeof(WorkflowDto), StatusCodes.Status201Created)]
         public async Task<IActionResult> Post([FromBody] WorkflowDto model, CancellationToken token = default)
         {
             try
@@ -66,7 +77,12 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
                 return await ResponseHandler.BadRequest(ex);
             }
         }
+
+
         [HttpPut("{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(WorkflowDto))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(WorkflowDto))]
+        [ProducesResponseType(typeof(WorkflowDto), StatusCodes.Status201Created)]
         public async Task<IActionResult> Put(int id, [FromBody] WorkflowDto model)
         {
             try
@@ -85,6 +101,11 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
                 return await ResponseHandler.BadRequest(ex);
             }
         }
+
+
+        [ProducesResponseType(StatusCodes.Status202Accepted)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
