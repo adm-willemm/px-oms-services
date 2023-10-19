@@ -13,13 +13,13 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class StockTicketController : ControllerBase
+    public class StockTicketWorkFlowController : ControllerBase
     {
         private readonly AutoMapper.IMapper autoMapper;
         private readonly IWorkflowService repository;
 
-        public StockTicketController(
-                        AutoMapper.IMapper mpr,
+        public StockTicketWorkFlowController(
+             AutoMapper.IMapper mpr,
                         IWorkflowService iwhsvc)
         {
             autoMapper = mpr;
@@ -44,7 +44,6 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         }
 
 
-
         [HttpGet("{id}")]
         [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get(Guid id = default, CancellationToken token = default)
@@ -53,7 +52,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
             {
                 var data = await repository.GetAsync(id, token);
 
-                return await ResponseHandler.Success(autoMapper.Map<BuildingBlocks.Domain.Entities.Workflow> (data));
+                return await ResponseHandler.Success(autoMapper.Map<BuildingBlocks.Domain.Entities.StockTicket> (data));
 
             }
             catch (Exception ex)
@@ -69,7 +68,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status409Conflict)]
         [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status500InternalServerError)]
         [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status201Created)]
-        public async Task<IActionResult> Post([FromBody] WorkflowDto model, CancellationToken token = default)
+        public async Task<IActionResult> Post([FromBody] BuildingBlocks.Domain.Entities.StockTicket model, CancellationToken token = default)
         {
             try
             {

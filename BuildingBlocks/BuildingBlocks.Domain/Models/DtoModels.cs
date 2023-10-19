@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Enums;
+using System.Text.Json.Serialization;
 
 namespace BuildingBlocks.Domain.Models;
 
@@ -503,6 +504,7 @@ public partial class CRMCaseWorkflowDto : BaseDtoType<CRMCaseWorkflowDto, Entiti
     public int ToStatusId { get; set; }
     public bool RequireApproval { get; set; }
 
+    [JsonIgnore]
     public WorkflowDto Workflow { get; set; } = null!;
 }
 public class CRMTeamDto : BaseDtoType<CRMTeamDto, Entities.CRMTeam>
@@ -1271,11 +1273,22 @@ public class StockTicketWorkflowDto : BaseDtoType<StockTicketWorkflowDto, Entiti
     public string Description { get; set; } = null!;
     public int SortId { get; set; }
 
+    [JsonIgnore]
     public StockTicketStatusDto? FromStatus { get; set; }
+
+    [JsonIgnore]
     public StockTicketTypeDto NoteType { get; set; } = null!;
+
+    [JsonIgnore]
     public StockTicketWorkflowActionDto? StockTicketWorkflowAction { get; set; }
+
+    [JsonIgnore]
     public StockTicketStatusDto? ToStatus { get; set; }
+
+    [JsonIgnore]
     public WarehouseTypeDto? WarehouseType { get; set; }
+
+    [JsonIgnore]
     public WorkflowDto Workflow { get; set; } = null!;
 }
 public partial class StockTicketWorkflowActionDto : BaseDtoReferenceType<StockTicketWorkflowActionDto, Entities.StockTicketWorkflowAction>
@@ -1449,6 +1462,8 @@ public class WorkflowDto : BaseDtoType<WorkflowDto, Entities.Workflow>
 
     public IList<StockTicketWorkflowDto> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflowDto>();
     public IList<CRMCaseWorkflowDto> CRMCaseWorkflow { get; set; } = new List<CRMCaseWorkflowDto>();
+
+   
     public WorkflowTypeDto WorkflowType { get; set; } = null!;
 }
 public class WorkflowTypeDto : BaseDtoReferenceType<WorkflowTypeDto, Entities.WorkflowType>
