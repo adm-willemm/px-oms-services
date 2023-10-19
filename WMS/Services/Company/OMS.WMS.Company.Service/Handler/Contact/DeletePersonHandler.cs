@@ -15,13 +15,12 @@ public class DeletePersonHandler : IRequestHandler<DeletePersonCommand, OMSRespo
     {
         var person = await _contactService.GetPersonByCompanyId(request.PersonId, request.CompanyId);
         if (person.IsNull())
-            return OMSResponse.CustomExistsResponse(person);
+            return OMSResponse.CustomExistsResponse(person, CustomResponseMessages.NotFound("Person"));
 
         person.IsActive = false;
         person.IsDeleted = true;
 
-        if (!await _contactService.UpdatePerson(person))
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(person);
+        var result = await _contactService.UpdatePerson(person);
+        return OMSResponse.CustomResponse(result);
     }
 }

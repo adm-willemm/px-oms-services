@@ -1,6 +1,9 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Data.Requests.Companies;
+using OMS.WMS.Company.Data.Responses.Companies;
 using OMS.WMS.Company.Service.Command.Company;
 
 namespace OMS.WMS.Company.Service.Handler.Companies;
@@ -16,15 +19,15 @@ public class UpdateCompanyBranchHandler : IRequestHandler<UpdateCompanyBranchCom
     public async Task<OMSResponse> Handle(UpdateCompanyBranchCommand request, CancellationToken cancellationToken)
     {
         var updateCompanyRequest = request.UpdateCompanyBranchRequest;
-        var result = await _companyService.GetCompanyById(updateCompanyRequest.CompanyId);
+        var result = await _companyService.GetCompanyById(updateCompanyRequest.Id);
         if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result);
+            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
 
         result = UpdateCompanyBranch(result, updateCompanyRequest);
 
         if (!await _companyService.UpdateCompany(result))
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(result.ToCompanyResponse());
+        return OMSResponse.SuccessResponse(result.Adapt<CompanyProfileResponse>());
     }
 
     private static BuildingBlocks.Domain.Entities.Company UpdateCompanyBranch(BuildingBlocks.Domain.Entities.Company company, UpdateCompanyBranchRequest updateCompanyBranchRequest)

@@ -1,4 +1,5 @@
 using BuildingBlocks.Infrastructure;
+using BuildingBlocks.Infrastructure.MappingManager;
 using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
@@ -7,10 +8,12 @@ using FluentValidation.AspNetCore;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
+using Newtonsoft.Json;
 using OMS.WMS.Company.Api.Middleware;
 using OMS.WMS.Company.Service.Core.Implementation;
 using OMS.WMS.Company.Service.Core.Interfaces;
 using OMS.WMS.Company.Service.Handler.Retailers;
+using OMS.WMS.Company.Service.Helpers.Mapping;
 using Serilog;
 using System.Globalization;
 
@@ -43,6 +46,7 @@ try
     });
     builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetRetailerByIdHandler>());
     builder.Services.RegisterDatabaseService(builder.Configuration);
+    builder.Services.AddMapster();
     builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
     builder.Services.AddTransient<IRetailerService, RetailerService>();
     builder.Services.AddTransient<ICompanyService, CompanyService>();
@@ -51,8 +55,8 @@ try
     builder.Services.AddTransient<ICompanyUtilityService, CompanyUtilityService>();
     builder.Services.AddTransient<IRetailerNoteService, RetailerNoteService>();
     builder.Services.AddTransient<ISupplierService, SupplierService>();
+    builder.Services.AddTransient<IRegionService, RegionService>();
     builder.Services.AddTransient<IReportManager, ReportManager>();
-
 
     builder.Services.AddAuthorization();
 
@@ -66,7 +70,14 @@ try
     // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerService();
+    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
 
+    JsonSerializerSettings settings = new JsonSerializerSettings
+    {
+        NullValueHandling = NullValueHandling.Ignore,
+        ReferenceLoopHandling = ReferenceLoopHandling.Serialize
+    };
+    JsonConvert.DefaultSettings = () => settings;
 
     var app = builder.Build();
 

@@ -26,20 +26,18 @@ namespace BuildingBlocks.Domain.Models.Response
             return new PagedList<T>(items, count, pageNumber, pageSize);
         }
         public static PagedList<T>? Create(IEnumerable<T> source, int pageNumber,
-            int pageSize, int? totalCount = null)
+            int pageSize, int totalCount)
         {
-            int count = 0;
             List<T> items = new();
             if (source?.Count() > 0)
             {
-                count = totalCount ?? source.Count();
                 items = source.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
             }
             if (items.Count < 1)
             {
                 return null;
             }
-            return new PagedList<T>(items, count, pageNumber, pageSize);
+            return new PagedList<T>(items, totalCount, pageNumber, pageSize);
         }
     }
 }

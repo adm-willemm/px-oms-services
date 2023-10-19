@@ -1,9 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
-using OMS.WMS.Company.Data;
-using OMS.WMS.Company.Data.Requests.Contact;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -11,17 +8,15 @@ public class ContactService : IContactService
 {
     private readonly IRepositoryService<Address> _addressRepository;
     private readonly IRepositoryService<Person> _personRepository;
-    private readonly IRepositoryService<Region> _regionRepository;
     private readonly IRepositoryService<ContactType> _contactTypeRepository;
     private readonly IRepositoryService<AddressType> _addressTypeRepository;
     private readonly OMSWMSDbContext _context;
     public ContactService(IRepositoryService<Address> addressRepository, IRepositoryService<Person> personRepository, 
-                          IRepositoryService<Region> regionRepository, IRepositoryService<AddressType> addressTypeRepository,
-                          IRepositoryService<ContactType> contactTypeRepository, OMSWMSDbContext dbContext)
+                          IRepositoryService<AddressType> addressTypeRepository, IRepositoryService<ContactType> contactTypeRepository, 
+                          OMSWMSDbContext dbContext)
     {
         _addressRepository = addressRepository;
         _personRepository = personRepository;
-        _regionRepository = regionRepository;
         _addressTypeRepository = addressTypeRepository;
         _contactTypeRepository = contactTypeRepository;
         _context = dbContext;
@@ -30,10 +25,13 @@ public class ContactService : IContactService
     public async Task<Address> CreateAddress(Address address)
     => await _addressRepository.InsertAsync(address);
 
-    public async Task<IEnumerable<Address>> GetAddresses(int page, int pageSize)
+    public async Task<Tuple<List<Address>, int>> GetAddresses(int page, int pageSize)
     {
         var response = _context.Addresses.AsQueryable();
-        return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
+        response.Where(e => e.IsActive);                 
+        var itemCount = await response.CountAsync();
+        var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        return Tuple.Create(result, itemCount);
     }
 
     public async Task<Person> GetPersonByCompanyId(Guid personId, Guid companyId)
@@ -66,7 +64,7 @@ public class ContactService : IContactService
     }
 
     public async Task<Person> CreatePerson(CreatePersonRequest createPersonRequest, Guid companyId)
-    => await _personRepository.InsertAsync(createPersonRequest.ToPerson(companyId));
+    => await _personRepository.InsertAsync(createPersonRequest.Adapt<Person>());
 
     public async Task<Person> GetPersonByPersonId(Guid personId)
     => await _personRepository.GetAsync(x => x.Id == personId);
@@ -79,9 +77,6 @@ public class ContactService : IContactService
     
     public async Task<Person> GetPersonByIdNumber(string idNumber)
     => await _personRepository.GetAsync(x => x.IDNumber == idNumber);
-
-    public async Task<IEnumerable<Region>> GetRegions()
-    => await _regionRepository.GetAllAsync(x => x.IsActive);
 
     public async Task<IEnumerable<AddressType>> GetAddressTypes()
     => await _addressTypeRepository.GetAllAsync(x => x.IsActive);

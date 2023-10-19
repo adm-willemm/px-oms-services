@@ -1,9 +1,7 @@
-﻿namespace OMS.WMS.Company.Data.Requests.Companies;
+﻿using BuildingBlocks.Domain.Models;
 
-public class CreateCompanyContactPersonRequest
+namespace OMS.WMS.Company.Data.Requests.Companies;
+
+public class CreateCompanyContactPersonRequest : CompanyContactPersonDto
 {
-    public Guid PersonId { get; set; }
-    public int ContactTypeId { get; set; }
-    public bool IsPrimary { get; set; }
-    public Guid CompanyId { get; set; }
 }

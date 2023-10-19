@@ -53,6 +53,12 @@ public class ProductService : IProductService
             var productStatusIdsArray = filters.ProductStatusIds.Split(',').Select(int.Parse);
             filter = filter.And(p => productStatusIdsArray.Contains(p.ProductStatusId)); 
         }
+                
+        if (!string.IsNullOrWhiteSpace(filters.ProductClassIds))
+        {
+            var productStatusIdsArray = filters.ProductClassIds.Split(',').Select(int.Parse);
+            filter = filter.And(p => productStatusIdsArray.Contains(p.ProductClassId)); 
+        }
         
         if (!string.IsNullOrWhiteSpace(filters.ProductTypeIds))
         {

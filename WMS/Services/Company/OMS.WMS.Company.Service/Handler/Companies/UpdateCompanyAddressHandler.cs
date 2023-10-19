@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Data.Requests.Companies;
 using OMS.WMS.Company.Service.Command.Company;
@@ -19,16 +20,16 @@ public class UpdateCompanyAddressHandler : IRequestHandler<UpdateCompanyAddressC
         var companyAddressRequest = request.UpdateCompanyAddressRequest;
         var result = await _companyService.GetCompanyById(companyAddressRequest.CompanyId);
         if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result);
+            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.NotFound("Company"));
 
         var companyAddressResult = await _companyService.GetCompanyAddress(companyAddressRequest.CompanyId, companyAddressRequest.AddressId, companyAddressRequest.AddressTypeId);
         if (companyAddressResult.IsNull())
-            return OMSResponse.CustomExistsResponse(companyAddressResult);
+            return OMSResponse.CustomExistsResponse(companyAddressResult, CustomResponseMessages.NotFound("Address"));
 
         companyAddressResult = UpdateCompanyAddress(companyAddressResult, companyAddressRequest);
         if (!await _companyService.UpdateCompanyAddress(companyAddressResult))
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(companyAddressResult.Adapt<CompanyAddressDto>());
+        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(companyAddressResult).Adapt<CompanyAddressDto>());
     }
 
     private static CompanyAddress UpdateCompanyAddress(CompanyAddress company, UpdateCompanyAddressRequest updateCompanyAddressRequest)

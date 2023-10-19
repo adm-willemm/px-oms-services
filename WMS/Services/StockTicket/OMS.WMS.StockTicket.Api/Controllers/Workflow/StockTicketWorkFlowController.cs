@@ -1,8 +1,5 @@
-﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Domain.Models.Response;
+﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure;
-using BuildingBlocks.Infrastructure.AttributesManager;
 using FluentValidation;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
@@ -13,47 +10,35 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class StockTicketWorkFlowController : ControllerBase
+    public class CRUDController : ControllerBase
     {
-        private readonly AutoMapper.IMapper autoMapper;
         private readonly IWorkflowService repository;
 
-        public StockTicketWorkFlowController(
-             AutoMapper.IMapper mpr,
-                        IWorkflowService iwhsvc)
+        public CRUDController(IWorkflowService iwhsvc)
         {
-            autoMapper = mpr;
             repository = iwhsvc;
         }
 
-
         [HttpGet]
-        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get(CancellationToken token = default)
         {
             try
             {
                 var data = await repository.GetAllAsync(token);
-
-                return await ResponseHandler.Success(data.Adapt<List<BuildingBlocks.Domain.Entities.Workflow>>());
+                return await ResponseHandler.Success(data.Adapt<List<WorkflowDto>>());
             }
             catch (Exception ex)
             {
                 return await ResponseHandler.BadRequest(ex);
             }
         }
-
-
         [HttpGet("{id}")]
-        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get(Guid id = default, CancellationToken token = default)
         {
             try
             {
                 var data = await repository.GetAsync(id, token);
-
-                return await ResponseHandler.Success(autoMapper.Map<BuildingBlocks.Domain.Entities.StockTicket> (data));
-
+                return await ResponseHandler.Success(data?.Adapt<WorkflowDto>());
             }
             catch (Exception ex)
             {
@@ -62,21 +47,15 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         }
 
         [HttpPost]
-        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status409Conflict)]
-        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status500InternalServerError)]
-        [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.Workflow), StatusCodes.Status201Created)]
-        public async Task<IActionResult> Post([FromBody] BuildingBlocks.Domain.Entities.StockTicket model, CancellationToken token = default)
+        public async Task<IActionResult> Post([FromBody] WorkflowDto model, CancellationToken token = default)
         {
             try
             {
-               // await new WorkflowValidator().ValidateAndThrowAsync(model);
+                await new WorkflowValidator().ValidateAndThrowAsync(model);
                 var newId = await repository.InsertAsync(model.Adapt<BuildingBlocks.Domain.Entities.Workflow>(), token);
                 if (!newId.Equals(Guid.Empty))
                 {
-                    BuildingBlocks.Domain.Entities.Workflow? data = await repository.GetAsync(newId);
+                    var data = await repository.GetAsync(newId);
                     return await ResponseHandler.Accepted($"/Get/{newId}", data);
                 }
 
@@ -87,8 +66,6 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
                 return await ResponseHandler.BadRequest(ex);
             }
         }
-
-
         [HttpPut("{id}")]
         public async Task<IActionResult> Put(int id, [FromBody] WorkflowDto model)
         {

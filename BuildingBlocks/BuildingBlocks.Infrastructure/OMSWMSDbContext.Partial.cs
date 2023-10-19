@@ -10,6 +10,11 @@ public partial class OMSWMSDbContext
         return await this.Set<T>().FirstOrDefaultAsync(filter);
     }
 
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        optionsBuilder.UseLazyLoadingProxies(false);
+    }
+
     public async Task<List<T>> GetAllAsync<T>(Expression<Func<T, bool>>? filter, CancellationToken token = default) where T : class
     {
         IQueryable<T> query = this.Set<T>();

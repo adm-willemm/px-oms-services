@@ -1,4 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Data.Requests.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
@@ -18,13 +20,11 @@ public class UpdateRetailerProfileHandler : IRequestHandler<UpdateRetailerProfil
         var updateRetailerProfileRequest = request.UpdateRetailerProfileRequest;
         var response = await _retailerService.GetRetailerById(updateRetailerProfileRequest.RetailerId);
         if (response.IsNull())
-            return OMSResponse.CustomExistsResponse(response);
+            return OMSResponse.CustomExistsResponse(response, CustomResponseMessages.NotFound("Retailer Profile"));
 
         response = UpdateRetailerProfile(response, request.UpdateRetailerProfileRequest);
-        if (!await _retailerService.UpdateRetailerProfile(response))
-            return OMSResponse.CustomResponse(false);
-
-        return OMSResponse.SuccessResponse(response.ToRetailerResponse());
+        var result = await _retailerService.UpdateRetailerProfile(response);
+        return OMSResponse.CustomResponse(result);
     }
 
     private static RetailerProfile UpdateRetailerProfile(RetailerProfile retailerProfile, UpdateRetailerProfileRequest updateRetailerProfileRequest)

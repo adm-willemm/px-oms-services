@@ -1,8 +1,7 @@
-﻿namespace OMS.WMS.Company.Data.Requests.RetailerNotes;
+﻿using BuildingBlocks.Domain.Models;
 
-public class UpdateRetailerNoteRequest
+namespace OMS.WMS.Company.Data.Requests.RetailerNotes;
+
+public class UpdateRetailerNoteRequest : RetailerNoteDto
 {
-    public Guid RetailerNoteId { get; set; }
-    public string Description { get; set; }
-    public Guid RetailerId { get; set; }
 }

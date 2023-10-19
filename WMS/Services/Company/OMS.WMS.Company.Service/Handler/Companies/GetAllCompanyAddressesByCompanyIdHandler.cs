@@ -1,6 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
-using OMS.WMS.Company.Data.Responses.Companies;
 using OMS.WMS.Company.Service.Query.Company;
 
 namespace OMS.WMS.Company.Service.Handler.Company;
@@ -15,8 +15,7 @@ public class GetAllCompanyAddressesByCompanyIdHandler : IRequestHandler<GetAllCo
 
     public async Task<OMSResponse> Handle(GetAllCompanyAddressesByCompanyIdQuery request, CancellationToken cancellationToken)
     {
-        var response = (await _companyService.GetCompanyAddressesByCompanyId(request.CompanyId)).ToList();
-        var adaptedResponse = response.IsNotNullOrEmpty() ? response.Adapt<List<CompanyAddressesResponse>>() : null;
-        return OMSResponse.CustomExistsResponse(adaptedResponse);
+        var result = await _companyService.GetCompanyAddressesByCompanyId(request.CompanyId);
+        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<List<CompanyAddressDto>>());
     }
 }

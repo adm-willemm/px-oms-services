@@ -32,7 +32,7 @@ public partial class RetailerProfile
 
     public string? DDRID { get; set; }
 
-    public int RouteNumber { get; set; }
+    public int? RouteNumber { get; set; }
 
     public bool IsAutoCash { get; set; }
 
@@ -46,7 +46,7 @@ public partial class RetailerProfile
 
     public string StoreType { get; set; } = null!;
 
-    public string B2BChannelId { get; set; } = null!;
+    public string? B2BChannelId { get; set; } = null!;
 
     public string ApprovedBy { get; set; } = null!;
 

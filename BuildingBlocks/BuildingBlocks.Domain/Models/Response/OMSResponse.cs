@@ -11,17 +11,7 @@ public class OMSResponse
     public string? ResponseMessage { get; set; }
     public object? ResponseData { get; set; }
 
-    public override string ToString() => JsonSerializer.Serialize(this);
-
-    public static OMSResponse BadRequestResponse(object data)
-    {
-        return new OMSResponse
-        {
-            Status = false,
-            ResponseData = data,
-            ResponseCode = ApiStatusConstants.BadRequest
-        };
-    }
+    public override string ToString() => JsonSerializer.Serialize(this);       
 
     public static OMSResponse SuccessResponse(object? data)
     {
@@ -31,7 +21,17 @@ public class OMSResponse
             ResponseData = data,
             ResponseCode = ApiStatusConstants.OK
         };
-    }   
+    }
+
+    public static OMSResponse CreatedResponse(object? data)
+    {
+        return new OMSResponse
+        {
+            Status = true,
+            ResponseData = data,
+            ResponseCode = ApiStatusConstants.Created
+        };
+    }
 
     public static OMSResponse ErrorResponse(string errorMessage)
     {
@@ -60,6 +60,16 @@ public class OMSResponse
             Status = false,
             ResponseCode = ApiStatusConstants.BadRequest,
             ResponseMessage = errorMessage ?? ApiResponseMessages.DefaultMessages[ApiStatusConstants.BadRequest]
+        };
+    }
+
+    public static OMSResponse BadRequestResponse(object data)
+    {
+        return new OMSResponse
+        {
+            Status = false,
+            ResponseData = data,
+            ResponseCode = ApiStatusConstants.BadRequest
         };
     }
 
@@ -107,9 +117,9 @@ public class OMSResponse
             ResponseData = data,
         };
     }
+
     public static OMSResponse CustomExistsResponse<T>(ICollection<T>? data)
     {
-
         bool isSuccess = data?.Count > 0;
         int statusCode = isSuccess ? ApiStatusConstants.OK : ApiStatusConstants.NotFound;
 
@@ -121,7 +131,6 @@ public class OMSResponse
             ResponseData = data,
         };
     }
-
 
     public static OMSResponse CustomExistsResponse<T>(T? data)
     {
@@ -149,6 +158,12 @@ public class OMSResponse
             ResponseMessage = string.IsNullOrEmpty(errMessage) ? isSuccess ? "Record(s) Found" : "No record(s) found" : errMessage,
             ResponseData = data,
         };
+    }
+
+    public static OMSResponse CustomExistsResponse<T>(List<T>? data)
+    {
+        bool isSuccess = data.Count > 0;
+        return GetFoundResponse(data, isSuccess);
     }
 
     public static OMSResponse CustomExistsResponse<T>(IEnumerable<T>? data)

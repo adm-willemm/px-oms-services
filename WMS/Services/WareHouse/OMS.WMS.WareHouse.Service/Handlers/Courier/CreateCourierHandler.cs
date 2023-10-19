@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Warehouse.Data.Models.Requests.Couriers;
 using OMS.WMS.WareHouse.Service.Commands.Courier;
@@ -19,11 +20,11 @@ public class CreateCourierHandler : IRequestHandler<CreateCourierCommand, OMSRes
         var courierRequest = request.CreateCourierRequest;
         var result = await _courierService.GetCourierByCompanyId(request.CompanyId);
         if (result.IsNotNull())
-            return OMSResponse.CustomObjectExistsResponse(result.Adapt<CourierDto>());
+            return OMSResponse.CustomExistsResponse(result.ReformedJson().Adapt<CourierDto>(), CustomResponseMessages.AlreadyExists("Courier"));
 
-        var response = await _courierService.CreateCourier(courierRequest.ToCourierDb(request.CompanyId));
-        if (response.IsNull())
+        result = await _courierService.CreateCourier(courierRequest.ToCourierDb(request.CompanyId));
+        if (result.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.Adapt<CourierDto>());
+        return OMSResponse.SuccessResponse(result.ReformedJson().Adapt<CourierDto>());
     }
 }

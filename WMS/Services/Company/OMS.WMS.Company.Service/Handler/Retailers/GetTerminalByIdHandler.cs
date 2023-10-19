@@ -1,4 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.Company.Data;
 using OMS.WMS.Company.Service.Query.Retailer;
 
@@ -15,8 +17,6 @@ public class GetTerminalByIdHandler : IRequestHandler<GetTerminalByIdQuery, OMSR
     public async Task<OMSResponse> Handle(GetTerminalByIdQuery request, CancellationToken cancellationToken)
     {
         var result = await _retailerService.GetTerminalById(request.RetailerTerminalId);
-        if (result.IsNull())
-            return OMSResponse.CustomExistsResponse(result);
-        return OMSResponse.CustomExistsResponse(result.ToRetailerTerminalResponse());
+        return OMSResponse.CustomExistsResponse(result.Adapt<List<RetailerTerminalDto>>());
     }
 }

@@ -139,7 +139,7 @@ public partial class CompanyControllerTests
             CKRegNo = "TSY12SOV",
             IsVatRegistered = true,
             VatRegNumber = "TINSED12342",
-            CompanyId = companyId,
+            Id = companyId,
         };
 
         var expectedResult = new CompanyDto
@@ -178,7 +178,7 @@ public partial class CompanyControllerTests
             CKRegNo = "TSY12SOV",
             IsVatRegistered = true,
             VatRegNumber = "TINSED12342",
-            CompanyId = companyId,
+            Id = companyId,
         };
 
         CompanyDto expectedResult = null;
@@ -209,7 +209,7 @@ public partial class CompanyControllerTests
             IsVatRegistered = true,
             VatRegNumber = "TINSED12342",
             BillToParentCompanyId = parentCompanyId,
-             CompanyId = companyId
+             Id = companyId
         };
 
         var expectedResult = new CompanyDto
@@ -250,7 +250,7 @@ public partial class CompanyControllerTests
             IsVatRegistered = true,
             VatRegNumber = "TINSED12342",
             BillToParentCompanyId = parentCompanyId,
-            CompanyId = companyId
+            Id = companyId
         };
 
         CompanyDto expectedResult = null;

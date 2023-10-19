@@ -2,6 +2,6 @@
 
 public class CreateCompanyBranchRequest : CreateCompanyRequest
 {
-    public string HeadOfficeCompId { get; set; }
-    public Guid ParentCompanyId { get; set; }
+    public new string HeadOfficeCompId { get; set; }
+    public new Guid ParentCompanyId { get; set; }
 }

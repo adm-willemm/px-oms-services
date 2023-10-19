@@ -144,8 +144,6 @@ public partial class RetailerControllerTests
         var companyId = Guid.NewGuid();
         var createRetailerRequest = new CreateRetailerProfileRequest
         {
-            A3Frame = 3,
-            AgeComplianceSticker = 2, 
             CommissionClass = "S234",
             CompanyId = companyId,
         };
@@ -180,8 +178,6 @@ public partial class RetailerControllerTests
         var companyId = Guid.NewGuid();
         var createRetailerRequest = new CreateRetailerProfileRequest
         {
-            A3Frame = 3,
-            AgeComplianceSticker = 2,
             CommissionClass = "S234",
             CompanyId = companyId
         };
@@ -216,8 +212,6 @@ public partial class RetailerControllerTests
         var companyId = Guid.NewGuid();
         var createRetailerRequest = new CreateRetailerProfileRequest
         {
-            A3Frame = 3,
-            AgeComplianceSticker = 2,
             CommissionClass = "S234",
             CompanyId = companyId
         };
@@ -248,7 +242,7 @@ public partial class RetailerControllerTests
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
             TemplateName = "Ind",
-            RetailerId = companyId
+            CompanyId = companyId
         };
 
         var expectedResult = new RetailerTellerDto
@@ -290,7 +284,7 @@ public partial class RetailerControllerTests
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
             TemplateName = "Ind",
-            RetailerId = companyId
+            CompanyId = companyId
         };
 
         var expectedResult = new RetailerTellerDto
@@ -331,7 +325,7 @@ public partial class RetailerControllerTests
             TellerNumber = "GHS1233",
             TellerType = "ClAS12",
             TemplateName = "Ind",
-            RetailerId = retailerId
+            CompanyId = retailerId
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateTellerCommand>(), default))
