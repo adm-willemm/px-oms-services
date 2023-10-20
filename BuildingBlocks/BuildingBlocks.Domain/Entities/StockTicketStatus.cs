@@ -23,11 +23,9 @@ public partial class StockTicketStatus
     public Guid? ModifiedBy { get; set; }
 
     public virtual ICollection<StockTicketStatusChange> StockTicketStatusChanges { get; set; } = new List<StockTicketStatusChange>();
-
     
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowFromStatuses { get; set; } = new List<StockTicketWorkflow>();
 
-    
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowToStatuses { get; set; } = new List<StockTicketWorkflow>();
 
     public virtual ICollection<StockTicket> StockTickets { get; set; } = new List<StockTicket>();

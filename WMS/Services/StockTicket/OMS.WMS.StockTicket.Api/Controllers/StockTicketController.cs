@@ -36,7 +36,6 @@ public class StockTicketController : ControllerBase
         }
     }
 
-
     [HttpGet("{id}")]
     [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(StockTicketDto))]
     [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
@@ -53,7 +52,6 @@ public class StockTicketController : ControllerBase
             return await ResponseHandler.BadRequest(ex);
         }
     }
-
 
     [HttpPost]
     [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(StockTicketDto))]
@@ -77,7 +75,6 @@ public class StockTicketController : ControllerBase
             return await ResponseHandler.BadRequest(ex);
         }
     }
-
 
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status202Accepted, Type = typeof(StockTicketDto))]

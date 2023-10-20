@@ -20,13 +20,9 @@ public partial class Workflow
 
     public Guid? ModifiedBy { get; set; }
 
-
-    
     public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflows { get; set; } = new List<CRMCaseWorkflow>();
 
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflow>();
 
-
-    
     public virtual WorkflowType WorkflowType { get; set; } = null!;
 }
