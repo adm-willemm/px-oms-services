@@ -1,4 +1,4 @@
-﻿ 
+﻿
 using BuildingBlocks.Domain.Models;
 using MapsterMapper;
 using MediatR;
@@ -20,15 +20,14 @@ public partial class StockTicketControllerTests
     public StockTicketControllerTests()
     {
         _serviceMock = new Mock<IStockTicketService>();
-       _stockTicketController = new StockTicketController(_serviceMock.Object);
-
+        _stockTicketController = new StockTicketController(_serviceMock.Object);
     }
 
     [Fact]
     public async Task GetStockTicket_Successful()
     {
-     
-        var request = new BuildingBlocks.Domain.Entities.StockTicket
+
+        var returnType = new  BuildingBlocks.Domain.Entities.StockTicket()
         {
             Id = Guid.NewGuid(),
             StockTicketTypeId = 1,
@@ -45,7 +44,7 @@ public partial class StockTicketControllerTests
             IsActive = true,
             Created = DateTimeOffset.Now,
             CreatedBy = Guid.NewGuid(),
-            Modified = DateTimeOffset.Now.AddMinutes(30), 
+            Modified = DateTimeOffset.Now.AddMinutes(30),
             ModifiedBy = Guid.NewGuid()
         };
 
@@ -53,16 +52,15 @@ public partial class StockTicketControllerTests
         _serviceMock.Setup(m => m.GetAsync(It.IsAny<Guid>(), default(CancellationToken)))
             .ReturnsAsync((Guid id, CancellationToken token) =>
             {
-                return request;
+                return returnType;
             });
 
         // Act
         var result = await _stockTicketController.GetAll(default);
 
-
         // Assert
         Assert.NotNull(result);
-      
+
     }
 
 
@@ -70,7 +68,7 @@ public partial class StockTicketControllerTests
     public async Task PostStockTicket_Successful()
     {
         // Arrange
-        var request = new BuildingBlocks.Domain.Entities.StockTicket
+        StockTicketDto request = new StockTicketDto
         {
             Id = Guid.NewGuid(),
             StockTicketTypeId = 1,
@@ -96,21 +94,21 @@ public partial class StockTicketControllerTests
           .ReturnsAsync((Guid id, CancellationToken token) =>
           {
               return true;
-          });  
+          });
 
         // Act
         var result = await _stockTicketController.Post(request, default);
 
         // Assert
         Assert.NotNull(result);
-  
+
     }
 
     [Fact]
     public async Task PutStockTicket_Successful()
     {
         // Arrange
-        var request = new  BuildingBlocks.Domain.Entities.StockTicket
+        StockTicketDto request = new StockTicketDto
         {
             Id = Guid.NewGuid(),
             StockTicketTypeId = 1,
@@ -135,7 +133,7 @@ public partial class StockTicketControllerTests
             .ReturnsAsync((Guid id, CancellationToken token) =>
             {
                 return true;
-            });   
+            });
 
         // Act
         var result = await _stockTicketController.Put(request.Id, request);
@@ -155,7 +153,7 @@ public partial class StockTicketControllerTests
           .ReturnsAsync((Guid id, CancellationToken token) =>
           {
               return true;
-          });  
+          });
         // Act
         var result = await _stockTicketController.Delete(stockTicketId);
 

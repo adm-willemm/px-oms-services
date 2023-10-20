@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure;
 using Mapster;
@@ -20,14 +21,14 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpGet]
-    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
-    [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.StockTicket), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll(CancellationToken token = default)
     {
         try
         {
             var data = await this.repository.GetAllAsync(token);
-            return await ResponseHandler.Success(data.Adapt<List<BuildingBlocks.Domain.Entities.StockTicket>>());
+            return await ResponseHandler.Success(data.Adapt<List<StockTicketDto>>());
         }
         catch (Exception ex)
         {
@@ -37,15 +38,15 @@ public class StockTicketController : ControllerBase
 
 
     [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
-    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
-    [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.StockTicket), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(StockTicketDto))]
+    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> Get(Guid id, CancellationToken token = default)
     {
         try
         {
             var data = await this.repository.GetAsync(id, token);
-            return await ResponseHandler.Success(data?.Adapt<BuildingBlocks.Domain.Entities.StockTicket>());
+            return await ResponseHandler.Success(data?.Adapt<StockTicketDto>());
         }
         catch (Exception ex)
         {
@@ -55,10 +56,10 @@ public class StockTicketController : ControllerBase
 
 
     [HttpPost]
-    [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
-    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
-    [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.StockTicket), StatusCodes.Status201Created)]
-    public async Task<IActionResult> Post([FromBody] BuildingBlocks.Domain.Entities.StockTicket model, CancellationToken token = default)
+    [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(StockTicketDto))]
+    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status201Created)]
+    public async Task<IActionResult> Post([FromBody] StockTicketDto model, CancellationToken token = default)
     {
         try
         {
@@ -79,9 +80,9 @@ public class StockTicketController : ControllerBase
 
 
     [HttpPut("{id}")]
-    [ProducesResponseType(StatusCodes.Status202Accepted, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
-    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
-    public async Task<IActionResult> Put(Guid id, [FromBody] BuildingBlocks.Domain.Entities.StockTicket model)
+    [ProducesResponseType(StatusCodes.Status202Accepted, Type = typeof(StockTicketDto))]
+    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
+    public async Task<IActionResult> Put(Guid id, [FromBody] StockTicketDto model)
     {
         try
         {
