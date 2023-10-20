@@ -25,8 +25,7 @@ namespace OMS.WMS.StockTicket.Api
             {
                 options.DocumentFilter<SwaggerDocExcludeFilter>();
             });
-            services.AddMapster(maxDepth: 2, withPreserve: true);
-
+      
 
             services.RegisterDatabaseService(this.Configuration);
 

@@ -20,10 +20,9 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpGet]
-    [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
     [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
     [ProducesResponseType(typeof(BuildingBlocks.Domain.Entities.StockTicket), StatusCodes.Status200OK)]
-    public async Task<IActionResult> Get(CancellationToken token = default)
+    public async Task<IActionResult> GetAll(CancellationToken token = default)
     {
         try
         {
@@ -82,7 +81,7 @@ public class StockTicketController : ControllerBase
     [HttpPut("{id}")]
     [ProducesResponseType(StatusCodes.Status202Accepted, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
     [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(BuildingBlocks.Domain.Entities.StockTicket))]
-    public async Task<IActionResult> Put(int id, [FromBody] StockTicketDto model)
+    public async Task<IActionResult> Put(Guid id, [FromBody] BuildingBlocks.Domain.Entities.StockTicket model)
     {
         try
         {

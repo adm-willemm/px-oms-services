@@ -1,5 +1,6 @@
-﻿using AutoMapper;
+﻿ 
 using BuildingBlocks.Domain.Models;
+using MapsterMapper;
 using MediatR;
 using Moq;
 using OMS.WMS.Data;
@@ -19,14 +20,12 @@ public partial class StockTicketControllerTests
     public StockTicketControllerTests()
     {
         _serviceMock = new Mock<IStockTicketService>();
-        
-  
-       _stockTicketController = new StockTicketController(_mapper,_serviceMock.Object);
+       _stockTicketController = new StockTicketController(_serviceMock.Object);
 
     }
 
     [Fact]
-    public async Task CreateCompanyBranch_Successful()
+    public async Task GetStockTicket_Successful()
     {
      
         var request = new BuildingBlocks.Domain.Entities.StockTicket
@@ -51,11 +50,12 @@ public partial class StockTicketControllerTests
         };
 
 
+        _serviceMock.Setup(m => m.GetAsync(It.IsAny<Guid>(), default(CancellationToken)))
+            .ReturnsAsync((Guid id, CancellationToken token) =>
+            {
+                return request;
+            });
 
-       // _serviceMock.Setup(m => m.GetAllAsync(default))
-        //    .ReturnsAsync(request);
-
-        // Act
         // Act
         var result = await _stockTicketController.GetAll(default);
 
@@ -63,8 +63,104 @@ public partial class StockTicketControllerTests
         // Assert
         Assert.NotNull(result);
       
- 
     }
- 
- 
+
+
+    [Fact]
+    public async Task PostStockTicket_Successful()
+    {
+        // Arrange
+        var request = new BuildingBlocks.Domain.Entities.StockTicket
+        {
+            Id = Guid.NewGuid(),
+            StockTicketTypeId = 1,
+            StockTicketStatusId = 2,
+            Description = "Test Description",
+            TrackingNo = "123456789",
+            TicketNo = "TICKET-001",
+            HashId = "ABC123",
+            FromWarehouseId = Guid.NewGuid(),
+            ToWarehouseId = Guid.NewGuid(),
+            Notes = "Some notes for testing",
+            ParentId = Guid.NewGuid(),
+            IsDeleted = false,
+            IsActive = true,
+            Created = DateTimeOffset.Now,
+            CreatedBy = Guid.NewGuid(),
+            Modified = DateTimeOffset.Now.AddMinutes(30),
+            ModifiedBy = Guid.NewGuid()
+        };
+
+
+        _serviceMock.Setup(m => m.UpdateAsync(It.IsAny<BuildingBlocks.Domain.Entities.StockTicket>(), default(CancellationToken)))
+          .ReturnsAsync((Guid id, CancellationToken token) =>
+          {
+              return true;
+          });  
+
+        // Act
+        var result = await _stockTicketController.Post(request, default);
+
+        // Assert
+        Assert.NotNull(result);
+  
+    }
+
+    [Fact]
+    public async Task PutStockTicket_Successful()
+    {
+        // Arrange
+        var request = new  BuildingBlocks.Domain.Entities.StockTicket
+        {
+            Id = Guid.NewGuid(),
+            StockTicketTypeId = 1,
+            StockTicketStatusId = 2,
+            Description = "Test Description",
+            TrackingNo = "123456789",
+            TicketNo = "TICKET-001",
+            HashId = "ABC123",
+            FromWarehouseId = Guid.NewGuid(),
+            ToWarehouseId = Guid.NewGuid(),
+            Notes = "Some notes for testing",
+            ParentId = Guid.NewGuid(),
+            IsDeleted = false,
+            IsActive = true,
+            Created = DateTimeOffset.Now,
+            CreatedBy = Guid.NewGuid(),
+            Modified = DateTimeOffset.Now.AddMinutes(30),
+            ModifiedBy = Guid.NewGuid()
+        };
+
+        _serviceMock.Setup(m => m.UpdateAsync(It.IsAny<BuildingBlocks.Domain.Entities.StockTicket>(), default(CancellationToken)))
+            .ReturnsAsync((Guid id, CancellationToken token) =>
+            {
+                return true;
+            });   
+
+        // Act
+        var result = await _stockTicketController.Put(request.Id, request);
+
+        // Assert
+        Assert.NotNull(result);
+        // Add more assertions based on the expected behavior.
+    }
+
+    [Fact]
+    public async Task DeleteStockTicket_Successful()
+    {
+        // Arrange
+        var stockTicketId = Guid.NewGuid(); // Replace with a valid stock ticket ID.
+
+        _serviceMock.Setup(m => m.DeleteAsync(It.IsAny<Guid>(), default(CancellationToken)))
+          .ReturnsAsync((Guid id, CancellationToken token) =>
+          {
+              return true;
+          });  
+        // Act
+        var result = await _stockTicketController.Delete(stockTicketId);
+
+        // Assert
+        Assert.NotNull(result);
+        // Add more assertions based on the expected behavior.
+    }
 }
