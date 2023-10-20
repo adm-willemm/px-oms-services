@@ -44,21 +44,15 @@ public partial class StockTicketWorkflow
 
     public Guid? ModifiedBy { get; set; }
 
-    [JsonIgnore]
-    public virtual StockTicketStatus? FromStatus { get; set; }
-
-    [JsonIgnore]
+    public virtual StockTicketStatus? FromStatus { get; set; } 
+    
     public virtual StockTicketType NoteType { get; set; } = null!;
 
-    [JsonIgnore]
     public virtual StockTicketWorkflowAction? StockTicketWorkflowAction { get; set; }
 
-    [JsonIgnore]
     public virtual StockTicketStatus? ToStatus { get; set; }
 
-    [JsonIgnore]
     public virtual WarehouseType? WarehouseType { get; set; }
 
-    [JsonIgnore]
     public virtual Workflow Workflow { get; set; } = null!;
 }
