@@ -1,41 +1,43 @@
 ﻿
 namespace OMS.WMS.Company.Data.Responses.Companies;
 
-using BuildingBlocks.Domain;
 using BuildingBlocks.Domain.Enums;
-using BuildingBlocks.Domain.Models;
 
 public class CompanyProfileResponse : BuildingBlocks.Domain.Models.CompanyDto
 {
     public Guid CompanyId => base.Id;
 
-    public CompanyTypeEnum CompanyContextId
-    {
+    private CompanyTypeEnum CompanyTypeEnum;
+    public CompanyTypeEnum CompanyContext
+    {         
         get
         {
             if (this.RetailerProfile != null)
-                return CompanyTypeEnum.Retailer;
+                CompanyTypeEnum = CompanyTypeEnum.Retailer;
             if (this.Supplier != null)
-                return CompanyTypeEnum.Supplier;
+                CompanyTypeEnum = CompanyTypeEnum.Supplier;
             if (this.Courier != null)
-                return CompanyTypeEnum.Courier;
+                CompanyTypeEnum = CompanyTypeEnum.Courier;
 
-            return CompanyTypeEnum.None;
+            return CompanyTypeEnum;
         }
+        set { CompanyTypeEnum = value; }
     }
+    private string CompanyContextDesc_;
     public string CompanyContextDesc
     {
         get
         {
             if (this.RetailerProfile != null)
-                return "Retailer";
+                CompanyContextDesc_ = "Retailer";
             if (this.Supplier != null)
-                return "Supplier";
+                CompanyContextDesc_ = "Supplier";
             if (this.Courier != null)
-                return "Courier";
+                CompanyContextDesc_ = "Courier";
 
-            return string.Empty;
+            return CompanyContextDesc_;
         }
+        set { CompanyContextDesc_ = value;}
     }
 
     public string RetailerId { get; set; }

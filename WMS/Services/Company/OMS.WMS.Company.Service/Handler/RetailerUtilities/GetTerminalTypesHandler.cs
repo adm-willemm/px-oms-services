@@ -16,6 +16,6 @@ public class GetTerminalTypesHandler : IRequestHandler<GetTerminalTypesQuery, OM
     public async Task<OMSResponse> Handle(GetTerminalTypesQuery request, CancellationToken cancellationToken)
     {
         var response = await _retailerUtilityService.GetTerminalTypes();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<TerminalTypeDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<TerminalTypeDto>>());
     }
 }

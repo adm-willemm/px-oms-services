@@ -2,4 +2,4 @@
 
 namespace OMS.WMS.Company.Service.Command.Company;
 
-public record UpdateCompanyCommand(UpdateCompanyRequest UpdateCompanyRequest) : IRequest<OMSResponse>;
+public record UpdateCompanyCommand(Data.Requests.Companies.Company UpdateCompanyRequest) : IRequest<OMSResponse>;

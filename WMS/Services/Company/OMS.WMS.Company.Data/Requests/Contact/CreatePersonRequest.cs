@@ -2,6 +2,4 @@
 
 namespace OMS.WMS.Company.Data.Requests.Contact;
 
-public class CreatePersonRequest : PersonDto
-{
-}
+public class CreatePersonRequest : PersonDto { }

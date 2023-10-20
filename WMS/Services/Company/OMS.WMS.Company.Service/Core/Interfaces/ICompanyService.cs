@@ -8,15 +8,15 @@ public interface ICompanyService
     Task<Company> GetCompanyById(Guid id);
     Task<Company> GetCompanyByRegistrationId(string regId);
     Task<Company> GetCompanyByCompanyName(string companyName);
-    Task<Company> CreateCompany(Company company);
+    Task<Company> CreateCompany(CreateCompanyRequest company);
     Task<Tuple<List<Company>, int>> GetAllCompanies(int page, int pageSize, GetCompanyFilter filter);
     Task<bool> UpdateCompany(Company company);
     Task<bool> UpdateCompanyAddress(CompanyAddress companyAddress);
     Task<bool> UpdateCompanyContact(CompanyContactPerson companyContactPerson);
-    Task<CompanyAddress> CreateCompanyAddress(CompanyAddress companyAddress);
+    Task<CompanyAddress> CreateCompanyAddress(CreateCompanyAddressRequest companyAddress);
     Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId);
     Task<IEnumerable<CompanyAddress>> GetCompanyAddressesByCompanyId(Guid companyId);
-    Task<CompanyContactPerson> CreateCompanyContactPerson(CompanyContactPerson companyContactPerson);
+    Task<CompanyContactPerson> CreateCompanyContactPerson(CreateCompanyContactPersonRequest companyContactPerson);
     Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId);
     Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId);
     Task<IEnumerable<CompanyType>> GetCompanyTypes();

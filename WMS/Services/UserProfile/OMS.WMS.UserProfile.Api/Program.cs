@@ -22,11 +22,6 @@ try
 
     var app = builder.Build();
 
-    // Configure the HTTP request pipeline.
-    if (app.Environment.IsDevelopment())
-    {
-        app.UseDeveloperExceptionPage();
-    }
     app.ConfigureAppBuilder(builder.Environment);
 
     app.UseEndpoints(endpoints =>
@@ -39,7 +34,6 @@ try
         });
         endpoints.MapControllers();
     });
-
     app.Run();
 }
 

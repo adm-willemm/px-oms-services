@@ -20,6 +20,6 @@ public class CreateRetailerNoteHandler : IRequestHandler<CreateRetailerNoteComma
         var response = await _retailerNoteService.CreateRetailerNote(request.CreateRetailerNoteRequest.Adapt<RetailerNote>());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(response).Adapt<RetailerNoteDto>());
+        return OMSResponse.SuccessResponse(response.Adapt<RetailerNoteDto>());
     }
 }

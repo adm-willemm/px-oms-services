@@ -44,6 +44,9 @@ namespace BuildingBlocks.Infrastructure.Middleware
                         Array.Empty<string>()
                     }
                 });
+
+                //c.DocumentFilter<BuildingBlocks.Infrastructure.Middleware.SwaggerDocExcludeFilter>();
+
             });
         }
 

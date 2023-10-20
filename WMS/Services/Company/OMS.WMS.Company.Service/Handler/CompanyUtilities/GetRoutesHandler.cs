@@ -16,6 +16,6 @@ public class GetRoutesHandler : IRequestHandler<GetRoutesQuery, OMSResponse>
     public async Task<OMSResponse> Handle(GetRoutesQuery request, CancellationToken cancellationToken)
     {
         var response = await _companyUtilityService.GetRoutes();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<RouteDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<RouteDto>>());
     }
 }

@@ -29,7 +29,7 @@ public class UpdateCompanyAddressHandler : IRequestHandler<UpdateCompanyAddressC
         companyAddressResult = UpdateCompanyAddress(companyAddressResult, companyAddressRequest);
         if (!await _companyService.UpdateCompanyAddress(companyAddressResult))
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(companyAddressResult).Adapt<CompanyAddressDto>());
+        return OMSResponse.SuccessResponse(companyAddressResult.Adapt<CompanyAddressDto>());
     }
 
     private static CompanyAddress UpdateCompanyAddress(CompanyAddress company, UpdateCompanyAddressRequest updateCompanyAddressRequest)

@@ -1,4 +1,5 @@
 using BuildingBlocks.Infrastructure;
+using BuildingBlocks.Infrastructure.MappingManager;
 using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using FluentValidation;
@@ -6,11 +7,11 @@ using FluentValidation.AspNetCore;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
+using Newtonsoft.Json;
 using OMS.WMS.Warehouse.Api.Middleware;
 using OMS.WMS.WareHouse.Service.Core.Implementation;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using OMS.WMS.WareHouse.Service.Handlers.Courier;
-using OMS.WMS.WareHouse.Service.Helpers.Mappings;
 using Serilog;
 using System.Globalization;
 
@@ -43,7 +44,7 @@ try
     });
     builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreateCourierHandler>());
     builder.Services.RegisterDatabaseService(builder.Configuration);
-    builder.Services.AddMapster();
+    
     builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
     builder.Services.AddTransient<ICourierDriverService, CourierDriverService>();
     builder.Services.AddTransient<ICourierService, CourierService>();
@@ -55,7 +56,6 @@ try
     builder.Services.AddTransient<IRegionService, RegionService>();
     builder.Services.AddTransient<ICompanyService, CompanyService>();
     builder.Services.AddAuthorization();
-
     builder.Services.AddFluentValidationAutoValidation();
     builder.Services.AddFluentValidationClientsideAdapters();
     builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
@@ -66,6 +66,14 @@ try
     // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerService();
+    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
+
+    JsonSerializerSettings settings = new()
+    {
+        NullValueHandling = NullValueHandling.Ignore,
+        ReferenceLoopHandling = ReferenceLoopHandling.Serialize
+    };
+    JsonConvert.DefaultSettings = () => settings;
 
 
     var app = builder.Build();

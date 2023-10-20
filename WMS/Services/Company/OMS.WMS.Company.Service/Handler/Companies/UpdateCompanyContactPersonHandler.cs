@@ -34,7 +34,7 @@ public class UpdateCompanyContactPersonHandler : IRequestHandler<UpdateCompanyCo
         companyContactResult = UpdateCompanyContact(companyContactResult, companyContactRequest);
         if (!await _companyService.UpdateCompanyContact(companyContactResult))
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(JsonConverterExtension.ReformedJson(companyContactResult).Adapt<CompanyContactPersonDto>());
+        return OMSResponse.SuccessResponse(companyContactResult.Adapt<CompanyContactPersonDto>());
     }
 
     private static CompanyContactPerson UpdateCompanyContact(CompanyContactPerson company, UpdateCompanyContactPersonRequest updateCompanyContactPersonRequest)

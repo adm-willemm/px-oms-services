@@ -16,6 +16,6 @@ public class GetRetailerTypesHandler : IRequestHandler<GetRetailerTypesQuery, OM
     public async Task<OMSResponse> Handle(GetRetailerTypesQuery request, CancellationToken cancellationToken)
     {
         var response = await _retailerUtilityService.GetRetailerTypes();
-        return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(response).Adapt<List<RetailerTypeDto>>());
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<RetailerTypeDto>>());
     }
 }
