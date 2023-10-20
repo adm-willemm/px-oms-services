@@ -12,7 +12,6 @@ namespace OMS.WMS.StockTicket.Test.ControllerTests;
 
 public partial class StockTicketControllerTests
 {
-
     private readonly Mock<IStockTicketService> _serviceMock;
     private readonly StockTicketController _stockTicketController;
     private readonly IMapper _mapper;
@@ -26,7 +25,6 @@ public partial class StockTicketControllerTests
     [Fact]
     public async Task GetStockTicket_Successful()
     {
-
         var returnType = new  BuildingBlocks.Domain.Entities.StockTicket()
         {
             Id = Guid.NewGuid(),
@@ -48,7 +46,6 @@ public partial class StockTicketControllerTests
             ModifiedBy = Guid.NewGuid()
         };
 
-
         _serviceMock.Setup(m => m.GetAsync(It.IsAny<Guid>(), default(CancellationToken)))
             .ReturnsAsync((Guid id, CancellationToken token) =>
             {
@@ -60,9 +57,7 @@ public partial class StockTicketControllerTests
 
         // Assert
         Assert.NotNull(result);
-
     }
-
 
     [Fact]
     public async Task PostStockTicket_Successful()
@@ -89,7 +84,6 @@ public partial class StockTicketControllerTests
             ModifiedBy = Guid.NewGuid()
         };
 
-
         _serviceMock.Setup(m => m.UpdateAsync(It.IsAny<BuildingBlocks.Domain.Entities.StockTicket>(), default(CancellationToken)))
           .ReturnsAsync((Guid id, CancellationToken token) =>
           {
@@ -101,7 +95,6 @@ public partial class StockTicketControllerTests
 
         // Assert
         Assert.NotNull(result);
-
     }
 
     [Fact]
