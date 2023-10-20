@@ -24,9 +24,9 @@ public partial class WarehouseType
 
     public Guid? ModifiedBy { get; set; }
 
-    [JsonIgnore]
+    
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflow>();
 
-    [JsonIgnore]
+    
     public virtual ICollection<Warehouse> Warehouses { get; set; } = new List<Warehouse>();
 }
