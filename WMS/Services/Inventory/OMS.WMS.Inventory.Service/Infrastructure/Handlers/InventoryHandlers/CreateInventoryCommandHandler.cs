@@ -15,7 +15,6 @@ public class CreateInventoryCommandHandler : IRequestHandler<CreateInventoryComm
     public async Task<OMSResponse> Handle(CreateInventoryCommand command, CancellationToken cancellationToken)
     {
         var operation = await _inventoryService.CreateInventoryAsync(command.CreateInventoryInputModel.Adapt<Inventory>());
-
         return OMSResponse.CreateResponse(operation);
     }
 }
