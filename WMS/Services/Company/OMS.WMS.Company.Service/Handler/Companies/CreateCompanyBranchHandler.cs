@@ -5,9 +5,6 @@ using Mapster;
 using OMS.WMS.Company.Service.Command.Company;
 
 namespace OMS.WMS.Company.Service.Handler.Company;
-
-using BuildingBlocks.Domain.Entities;
-
 public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCommand, OMSResponse>
 {
     private readonly ICompanyService _companyService;

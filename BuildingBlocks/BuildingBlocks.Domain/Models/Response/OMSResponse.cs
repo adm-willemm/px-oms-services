@@ -170,6 +170,12 @@ public class OMSResponse
         };
     }
 
+    public static OMSResponse CustomExistsResponse<T>(List<T>? data)
+    {
+        bool isSuccess = data.Count > 0;
+        return GetFoundResponse(data, isSuccess);
+    }
+
     public static OMSResponse CustomExistsResponse<T>(IEnumerable<T>? data)
     {
         var newData = data?.ToList();

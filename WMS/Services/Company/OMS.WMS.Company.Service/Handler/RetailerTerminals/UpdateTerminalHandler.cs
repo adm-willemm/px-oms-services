@@ -2,14 +2,14 @@
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
 
-namespace OMS.WMS.Company.Service.Handler.Retailers;
+namespace OMS.WMS.Company.Service.Handler.RetailerTerminals;
 
 public class UpdateTerminalHandler : IRequestHandler<UpdateTerminalCommand, OMSResponse>
 {
     private readonly IRetailerService _retailerService;
     public UpdateTerminalHandler(IRetailerService retailerService)
     {
-        _retailerService = retailerService; 
+        _retailerService = retailerService;
     }
 
     public async Task<OMSResponse> Handle(UpdateTerminalCommand command, CancellationToken cancellationToken)

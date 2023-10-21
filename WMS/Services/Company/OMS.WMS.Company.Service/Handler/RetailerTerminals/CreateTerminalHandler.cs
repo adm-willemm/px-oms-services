@@ -3,7 +3,7 @@ using Mapster;
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
 
-namespace OMS.WMS.Company.Service.Handler.Retailers;
+namespace OMS.WMS.Company.Service.Handler.RetailerTerminals;
 
 public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSResponse>
 {

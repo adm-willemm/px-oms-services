@@ -4,7 +4,7 @@ using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Command.Retailer;
 
-namespace OMS.WMS.Company.Service.Handler.Retailers;
+namespace OMS.WMS.Company.Service.Handler.RetailerTellers;
 
 public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSResponse>
 {

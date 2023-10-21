@@ -35,9 +35,9 @@ public class RetailerController : ControllerBase
     }
 
     [HttpGet, Route("GetRetailerTerminalsByCompanyId/{companyId}")]
-    public async Task<IActionResult> GetRetailerTerminalByCompanyId(Guid companyId)
+    public async Task<IActionResult> GetRetailerTerminalByCompanyId(Guid companyId, int page = 1, int pageSize = 20)
     {
-        var response = await _mediator.Send(new GetRetailerTerminalsByCompanyIdQuery(companyId));
+        var response = await _mediator.Send(new GetRetailerTerminalsByCompanyIdQuery(companyId, page, pageSize));
         return StatusCode(response.ResponseCode, response);
     }
 
@@ -49,9 +49,9 @@ public class RetailerController : ControllerBase
     }
 
     [HttpGet, Route("GetRetailerTellersByRetailerId/{retailerId}")]
-    public async Task<IActionResult> GetRetailerTellersByRetailerId(Guid retailerId)
+    public async Task<IActionResult> GetRetailerTellersByRetailerId(Guid retailerId, int page = 1, int pageSize = 20)
     {
-        var response = await _mediator.Send(new GetRetailerTellersByRetailerIdQuery(retailerId));
+        var response = await _mediator.Send(new GetRetailerTellersByRetailerIdQuery(retailerId, page, pageSize));
         return StatusCode(response.ResponseCode, response);
     }
 

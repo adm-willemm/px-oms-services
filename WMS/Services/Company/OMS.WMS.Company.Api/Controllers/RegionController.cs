@@ -11,9 +11,9 @@ public class RegionController : ControllerBase
     public RegionController(IMediator mediator) => _mediator = mediator;
 
     [HttpGet, Route("GetRegions")]
-    public async Task<IActionResult> GetRegions()
+    public async Task<IActionResult> GetRegions(int page = 1, int pageSize = 20)
     {
-        var response = await _mediator.Send(new GetRegionsQuery());
+        var response = await _mediator.Send(new GetRegionsQuery(page, pageSize));
         return StatusCode(response.ResponseCode, response);
     }
 }

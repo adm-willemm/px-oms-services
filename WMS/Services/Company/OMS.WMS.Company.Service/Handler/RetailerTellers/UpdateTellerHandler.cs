@@ -3,7 +3,7 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using OMS.WMS.Company.Service.Command.Retailer;
 
-namespace OMS.WMS.Company.Service.Handler.Retailers;
+namespace OMS.WMS.Company.Service.Handler.RetailerTellers;
 
 public class UpdateTellerHandler : IRequestHandler<UpdateTellerCommand, OMSResponse>
 {

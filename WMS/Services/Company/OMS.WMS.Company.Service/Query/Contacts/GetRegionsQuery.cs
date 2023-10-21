@@ -1,3 +1,3 @@
 ﻿namespace OMS.WMS.Company.Service.Query.General;
 
-public record GetRegionsQuery : IRequest<OMSResponse>;
+public record GetRegionsQuery(int Page, int PageSize) : IRequest<OMSResponse>;

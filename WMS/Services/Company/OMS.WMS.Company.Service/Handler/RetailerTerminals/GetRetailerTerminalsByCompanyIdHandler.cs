@@ -1,9 +1,10 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using Azure;
+using BuildingBlocks.Domain.Models;
 using Mapster;
-using OMS.WMS.Company.Data;
+using OMS.WMS.Company.Data.Responses.Retailers;
 using OMS.WMS.Company.Service.Query.Retailer;
 
-namespace OMS.WMS.Company.Service.Handler.Retailers;
+namespace OMS.WMS.Company.Service.Handler.RetailerTerminals;
 
 public class GetRetailerTerminalsByCompanyIdHandler : IRequestHandler<GetRetailerTerminalsByCompanyIdQuery, OMSResponse>
 {

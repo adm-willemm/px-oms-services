@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.Company.Service.Core.Interfaces;
+﻿using OMS.WMS.Company.Data.Requests.Contact;
+
+namespace OMS.WMS.Company.Service.Core.Interfaces;
 
 public interface IContactService
 {

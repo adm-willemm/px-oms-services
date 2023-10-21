@@ -3,14 +3,14 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using OMS.WMS.Company.Service.Command.Retailer;
 
-namespace OMS.WMS.Company.Service.Handler.Retailers;
+namespace OMS.WMS.Company.Service.Handler.RetailerTerminals;
 
 public class DeleteTerminalHandler : IRequestHandler<DeleteTerminalCommand, OMSResponse>
 {
     private readonly IRetailerService _retailerService;
     public DeleteTerminalHandler(IRetailerService retailerService)
     {
-        _retailerService = retailerService; 
+        _retailerService = retailerService;
     }
 
     public async Task<OMSResponse> Handle(DeleteTerminalCommand command, CancellationToken cancellationToken)

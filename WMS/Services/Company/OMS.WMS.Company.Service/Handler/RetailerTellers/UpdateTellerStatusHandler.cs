@@ -1,7 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.Company.Service.Command.Retailer;
 
-namespace OMS.WMS.Company.Service.Handler.Retailers;
+namespace OMS.WMS.Company.Service.Handler.RetailerTellers;
 
 //public class UpdateTellerStatusHandler : IRequestHandler<UpdateTellerStatusCommand, OMSResponse>
 //{

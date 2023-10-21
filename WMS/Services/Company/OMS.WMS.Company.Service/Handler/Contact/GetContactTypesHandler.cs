@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
 using OMS.WMS.Company.Service.Query.Contacts;
 

@@ -3,5 +3,5 @@
 public interface IRegionService
 {
     Task<Region> GetRegionById(Guid regionId);
-    Task<List<Region>> GetRegions();
+    Task<Tuple<List<Region>, int>> GetRegions(int page, int pageSize);
 }

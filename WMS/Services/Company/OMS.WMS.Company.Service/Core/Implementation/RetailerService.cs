@@ -47,11 +47,16 @@ public class RetailerService : IRetailerService
         return Tuple.Create(result, itemCount);
     }
 
-    public async Task<IEnumerable<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId)
+    public async Task<Tuple<List<RetailerTeller>, int>> GetRetailerTellersByCompanyId(Guid retailerId, int page, int pageSize)
     {
         var response = _context.RetailerTellers.AsQueryable();
-        response.Where(x => x.CompanyId == retailerId);
-        return await response.ToArrayAsync();
+        response = response.Where(x => x.CompanyId == retailerId);
+
+        var itemCount = await response.CountAsync();
+       
+        var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+
+        return Tuple.Create(result, itemCount);
     }
 
     public async Task<RetailerProfile> GetRetailerProfileByRetailerId(string retailerId)
@@ -87,11 +92,15 @@ public class RetailerService : IRetailerService
     public async Task<RetailerTerminal> CreateRetailerTerminal(RetailerTerminal model)
         => await _repositoryTerminal.InsertAsync(model);
 
-    public async Task<IEnumerable<RetailerTerminal>> GetRetailerTerminalsByCompanyId(Guid companyId)
+    public async Task<Tuple<List<RetailerTerminal>, int>> GetRetailerTerminalsByCompanyId(Guid companyId, int page, int pageSize)
     {
         var response = _context.RetailerTerminals.AsQueryable();
-        response.Where(x => x.CompanyId == companyId && x.IsActive);
-        return await response.ToArrayAsync();
+        response = response.Where(x => x.CompanyId == companyId);
+        var itemCount = await response.CountAsync();
+
+        var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+
+        return Tuple.Create(result, itemCount);
     }
     public async Task<RetailerTerminal> GetRetailerTerminalByRetailerTellerId(Guid tellerId)
     {

@@ -47,7 +47,7 @@ public class ContactsController : ControllerBase
     }
 
     [HttpGet, Route("GetAllPersonsByCompanyId/{companyId}")]
-    public async Task<IActionResult> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize)
+    public async Task<IActionResult> GetAllPersonsByCompanyId(Guid companyId, int page = 1, int pageSize = 20)
     {
         var response = await _mediator.Send(new GetAllPersonsByCompanyIdQuery(companyId, page, pageSize));
         return StatusCode(response.ResponseCode, response);
