@@ -14,7 +14,7 @@ public class GetAllRetailerProfilesHandler : IRequestHandler<GetAllRetailerProfi
 
     public async Task<OMSResponse> Handle(GetAllRetailerProfilesQuery query, CancellationToken cancellationToken)
     {
-        var response = await _retailerService.GetAllRetailerProfiles(query.Page, query.PageSize, query.GetRetailerFilter);
+        var response = await _retailerService.GetAllRetailerProfiles(query.Page, query.PageSize, query.filter);
         return OMSResponse.CustomExistsResponse(new 
                     {
                         RetailerProfiles = response.Item1.Adapt<List<RetailerProfileDto>>(),

@@ -5,7 +5,6 @@ global using MediatR;
 global using Microsoft.AspNetCore.Mvc;
 global using Moq;
 global using OMS.WMS.Company.Api.Controllers;
-global using OMS.WMS.Company.Data.Requests.Companies;
 global using OMS.WMS.Company.Service.Command.Company;
 global using OMS.WMS.Company.Service.Command.Retailer;
 global using OMS.WMS.Company.Service.Core.Implementation;

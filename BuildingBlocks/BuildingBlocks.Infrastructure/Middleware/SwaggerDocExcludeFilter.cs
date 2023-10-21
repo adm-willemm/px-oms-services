@@ -18,7 +18,7 @@ public class SwaggerDocExcludeFilter : IDocumentFilter
 
     public void Apply(OpenApiDocument swaggerDoc, DocumentFilterContext context)
     {
-        LimitSchemaDepth(swaggerDoc.Components.Schemas, 0);
+        LimitSchemaDepth(swaggerDoc.Components.Schemas, 3);
     }
 
     private void LimitSchemaDepth(IDictionary<string, OpenApiSchema> schemas, int depth)

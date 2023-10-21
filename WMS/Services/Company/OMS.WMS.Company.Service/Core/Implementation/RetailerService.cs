@@ -2,7 +2,7 @@
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
-using OMS.WMS.Company.Data.Requests.Retailers;
+using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -23,20 +23,20 @@ public class RetailerService : IRetailerService
         _repositoryStatus = repositoryStatus;
     }
 
-    public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter)
+    public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter)
     {
         var response = _context.RetailerProfiles.AsQueryable();
 
-        if (getRetailerFilter.IsNotNull())
+        if (filter.IsNotNull())
         {
-            if (!string.IsNullOrEmpty(getRetailerFilter.RetailerId))
-                response.Where(e => e.RetailerId == getRetailerFilter.RetailerId);
+            if (!string.IsNullOrEmpty(filter.RetailerId))
+                response.Where(e => e.RetailerId == filter.RetailerId);
 
-            if (getRetailerFilter.RetailerTypeId > 0)
-                response.Where(e => e.RetailerTypeId == getRetailerFilter.RetailerTypeId);
+            if (filter.RetailerTypeId > 0)
+                response.Where(e => e.RetailerTypeId == filter.RetailerTypeId);
             
-            if (getRetailerFilter.Status.HasValue)
-                response.Where(e => e.IsActive == getRetailerFilter.Status);
+            if (filter.Status.HasValue)
+                response.Where(e => e.IsActive == filter.Status);
         }
 
         var itemCount = await response.CountAsync();
@@ -55,19 +55,19 @@ public class RetailerService : IRetailerService
     }
 
     public async Task<RetailerProfile> GetRetailerProfileByRetailerId(string retailerId)
-        => await _repository.GetAsync(x => x.RetailerId == retailerId);
+        => await _repository.GetSingleAsync(filter: x => x.RetailerId == retailerId);
 
     public async Task<RetailerProfile> GetRetailerProfileById(Guid id)
-        => await _repository.GetAsync(x => x.CompanyId == id);
+        => await _repository.GetSingleAsync(filter: x => x.CompanyId == id);
 
     public async Task<RetailerTeller> GetRetailerTellerByTellerNumber(string tellerNumber)
-        => await _repositoryTeller.GetAsync(x => x.TellerNumber == tellerNumber);
+        => await _repositoryTeller.GetSingleAsync(filter: x => x.TellerNumber == tellerNumber);
 
     public async Task<RetailerTerminal> GetRetailerTerminalByTerminalNumber(string terminalNumber)
-        => await _repositoryTerminal.GetAsync(x => x.TerminalNumber == terminalNumber);
+        => await _repositoryTerminal.GetSingleAsync(filter: x => x.TerminalNumber == terminalNumber);
 
     public async Task<RetailerTerminal> GetRetailerTerminalById(Guid terminalId)
-        => await _repositoryTerminal.GetAsync(x => x.Id == terminalId);
+        => await _repositoryTerminal.GetSingleAsync(filter: x => x.Id == terminalId);
 
     public async Task<RetailerProfile> CreateRetailerProfile(RetailerProfile model)
         => await _repository.InsertAsync(model);
@@ -76,7 +76,7 @@ public class RetailerService : IRetailerService
         => await _repositoryTeller.InsertAsync(model);
 
     public async Task<RetailerTeller> GetRetailerTellerById(Guid id, Guid retailerId)
-        => await _repositoryTeller.GetAsync(x => x.Id == id && x.CompanyId == retailerId);
+        => await _repositoryTeller.GetSingleAsync(filter: x => x.Id == id && x.CompanyId == retailerId);
 
     public async Task<bool> UpdateRetailerTeller(RetailerTeller model)
         => await _repositoryTeller.UpdateAsync(model);
@@ -96,7 +96,7 @@ public class RetailerService : IRetailerService
     public async Task<RetailerTerminal> GetRetailerTerminalByRetailerTellerId(Guid tellerId)
     {
         RetailerTerminal retailerTerminal = null;
-        var terminal = await _repositoryTerminal.GetAsync(x => x.RetailerTellerId == tellerId);
+        var terminal = await _repositoryTerminal.GetSingleAsync(filter: x => x.RetailerTellerId == tellerId);
         if (terminal.IsNull())
             return retailerTerminal;
         return terminal;
@@ -104,7 +104,7 @@ public class RetailerService : IRetailerService
     public async Task<RetailerTerminal> GetRetailerTerminalByRetailerId(Guid tellerId, Guid retailerId)
     {
         RetailerTerminal retailerTerminal = null;
-        var terminal = await _repositoryTerminal.GetAsync(x => x.RetailerTellerId == tellerId && x.CompanyId == retailerId);
+        var terminal = await _repositoryTerminal.GetSingleAsync(filter: x => x.RetailerTellerId == tellerId && x.CompanyId == retailerId);
         if (terminal.IsNull())
             return retailerTerminal;
         return terminal;
@@ -114,5 +114,5 @@ public class RetailerService : IRetailerService
         => await _repository.UpdateAsync(model);
 
     public async Task<IEnumerable<RetailerStatus>> GetRetailerProfileStatuses()
-        => await _repositoryStatus.GetAllAsync(x => x.IsActive);
+        => await _repositoryStatus.GetAsync(filter: x => x.IsActive);
 }

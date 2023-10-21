@@ -14,6 +14,7 @@ using OMS.WMS.UserProfile.Service.Contract;
 using OMS.WMS.UserProfile.Service.Service;
 using System.Globalization;
 using System.Reflection;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.UserProfile.Api
 {
@@ -102,9 +103,10 @@ namespace OMS.WMS.UserProfile.Api
 
 
             services.AddAuthorization();
-            services.AddControllers().AddNewtonsoftJson(options =>
+            services.AddControllers().AddJsonOptions(options =>
             {
-                options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+                options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.Preserve;
             });
 
             services.AddRouting(opt => opt.LowercaseUrls = true);

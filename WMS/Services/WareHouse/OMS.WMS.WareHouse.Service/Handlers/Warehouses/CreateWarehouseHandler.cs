@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using FluentValidation.Results;
 using OMS.WMS.Warehouse.Data.Models;
 using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
 using OMS.WMS.Warehouse.Data.Validators.Warehouses;

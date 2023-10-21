@@ -1,6 +1,6 @@
 ﻿namespace BuildingBlocks.Domain.Enums;
 
-public enum CompanyContextTypeFilter
+public enum CompanyContextIdFilter
 {
     None,
     Courier,

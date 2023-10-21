@@ -2,6 +2,8 @@
 using OMS.WMS.Company.Service;
 using Mapster;
 using BuildingBlocks.Domain.Models;
+using Moq;
+using BuildingBlocks.Domain.Entities;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 
@@ -31,9 +33,20 @@ public class RetailerServiceTests
         // Arrange
         string retailerId = "123";
         var retailerProfile = new RetailerProfile { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClass = "S234" };
+
+        //_repositoryMock.Setup(repo => repo.GetAsync(
+        //                                    It.IsAny<Expression<Func<RetailerProfile, bool>>>(),
+        //                                    It.IsAny<Func<IQueryable<RetailerProfile>, IQueryable<RetailerProfile>>>(),
+        //                                    It.IsAny<Expression<Func<RetailerProfile, object>>>()
+        //                                ))
+        //                            .ReturnsAsync(retailerProfile);
         _repositoryMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<RetailerProfile, bool>>>(), default))
-            .ReturnsAsync(retailerProfile);
+                .Setup(repo => repo.GetSingleAsync(
+                    It.IsAny<Expression<Func<RetailerProfile, bool>>>(),
+                    It.IsAny<bool>(),
+                    It.IsAny<Func<IQueryable<RetailerProfile>, IQueryable<RetailerProfile>>>()
+                ))
+                .ReturnsAsync(retailerProfile);
 
         // Act
         var result = await _retailerService.GetRetailerProfileByRetailerId(retailerId);
@@ -50,8 +63,12 @@ public class RetailerServiceTests
         // Arrange
         string retailerId = "456";
         _repositoryMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<RetailerProfile, bool>>>(), default))
-            .ReturnsAsync((RetailerProfile)null);
+                .Setup(repo => repo.GetSingleAsync(
+                    It.IsAny<Expression<Func<RetailerProfile, bool>>>(),
+                    It.IsAny<bool>(),
+                    It.IsAny<Func<IQueryable<RetailerProfile>, IQueryable<RetailerProfile>>>()
+                ))
+                .ReturnsAsync((RetailerProfile)null);
 
         // Act
         var result = await _retailerService.GetRetailerProfileByRetailerId(retailerId);
@@ -65,12 +82,15 @@ public class RetailerServiceTests
     {
         // Arrange
         string retailerId = "789";
-        _repositoryMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<RetailerProfile, bool>>>(), default))
-            .ThrowsAsync(new Exception("Some error occurred"));
 
-        // Act and Assert
-        await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetRetailerProfileByRetailerId(retailerId));
+        _repositoryMock.Setup(repo => repo
+                        .GetSingleAsync(
+                            It.IsAny<Expression<Func<RetailerProfile, bool>>>(), 
+                            It.IsAny<bool>(), default))
+                        .ThrowsAsync(new Exception("Some error occurred"));
+
+    // Act and Assert
+    await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetRetailerProfileByRetailerId(retailerId));
     }
 
     [Fact]
@@ -80,9 +100,13 @@ public class RetailerServiceTests
         string retailerId = "123";
         var id = Guid.NewGuid();
         var retailerProfile = new RetailerProfile { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = id, AgeComplianceSticker = 2, CommissionClass = "S234" };
-        _repositoryMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<RetailerProfile, bool>>>(), default))
-            .ReturnsAsync(retailerProfile);
+
+        _repositoryMock.Setup(repo =>
+                        repo.GetSingleAsync(
+                            It.IsAny<Expression<Func<RetailerProfile, bool>>>(),
+                            It.IsAny<bool>(),
+                            It.IsAny<Func<IQueryable<RetailerProfile>, IQueryable<RetailerProfile>>>()))
+                .ReturnsAsync((RetailerProfile)null);
 
         // Act
         var result = await _retailerService.GetRetailerProfileById(id);
@@ -98,8 +122,12 @@ public class RetailerServiceTests
     {
         // Arrange
         var id = Guid.NewGuid();
+
         _repositoryMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<RetailerProfile, bool>>>(), default))
+            .Setup(repo => repo
+                        .GetSingleAsync(
+                            It.IsAny<Expression<Func<RetailerProfile, bool>>>(),
+                            It.IsAny<bool>(), default))
             .ReturnsAsync((RetailerProfile)null);
 
         // Act
@@ -114,8 +142,12 @@ public class RetailerServiceTests
     {
         // Arrange
         var id = Guid.NewGuid();
+
         _repositoryMock
-            .Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<RetailerProfile, bool>>>(), default))
+            .Setup(repo => repo
+                        .GetSingleAsync(
+                            It.IsAny<Expression<Func<RetailerProfile, bool>>>(),
+                            It.IsAny<bool>(), default))
             .ThrowsAsync(new Exception("Some error occurred"));
 
         // Act and Assert
@@ -138,8 +170,12 @@ public class RetailerServiceTests
             CompanyId = Guid.NewGuid()
         };
 
-        _repositoryTellerMock.Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<RetailerTeller, bool>>>(), default))
-            .ReturnsAsync(expectedTeller);      
+        _repositoryTellerMock.Setup(repo =>
+                    repo.GetSingleAsync(
+                        It.IsAny<Expression<Func<RetailerTeller, bool>>>(),
+                        It.IsAny<bool>(),
+                        It.IsAny<Func<IQueryable<RetailerTeller>, IQueryable<RetailerTeller>>>()))
+            .ReturnsAsync((RetailerTeller)null);
 
         // Act
         var result = await _retailerService.GetRetailerTellerByTellerNumber(tellerNumber);
@@ -155,7 +191,11 @@ public class RetailerServiceTests
         // Arrange
         var tellerNumber = "234";
 
-        _repositoryTellerMock.Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<RetailerTeller, bool>>>(), default))
+        _repositoryTellerMock.Setup(repo =>
+                    repo.GetSingleAsync(
+                        It.IsAny<Expression<Func<RetailerTeller, bool>>>(),
+                        It.IsAny<bool>(),
+                        It.IsAny<Func<IQueryable<RetailerTeller>, IQueryable<RetailerTeller>>?>()))
             .ReturnsAsync((RetailerTeller)null);
 
         //Act
@@ -171,8 +211,12 @@ public class RetailerServiceTests
         // Arrange
         var tellerNumber = "12345";
 
-        _repositoryTellerMock.Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<RetailerTeller, bool>>>(), default))
-              .ThrowsAsync(new Exception("Some error occurred."));
+        _repositoryMock
+            .Setup(repo => repo
+                        .GetSingleAsync(
+                            It.IsAny<Expression<Func<RetailerProfile, bool>>>(),
+                            It.IsAny<bool>(), default))
+            .ThrowsAsync(new Exception("Some error occurred"));
 
         // Act and Assert
         await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetRetailerTellerByTellerNumber(tellerNumber));
@@ -192,9 +236,13 @@ public class RetailerServiceTests
             TerminalTypeId = 3,
             CompanyId = Guid.NewGuid()
         };
-     
-        _repositoryTerminalMock.Setup(x => x.GetAsync(It.IsAny<Expression<Func<RetailerTerminal, bool>>>(), default))
-                              .ReturnsAsync(terminalResponse);         
+
+        _repositoryTerminalMock.Setup(repo =>
+                    repo.GetSingleAsync(
+                        It.IsAny<Expression<Func<RetailerTerminal, bool>>>(),
+                        It.IsAny<bool>(),
+                        It.IsAny<Func<IQueryable<RetailerTerminal>, IQueryable<RetailerTerminal>>>()))
+            .ReturnsAsync((RetailerTerminal)null);
 
         // Act
         var result = await _retailerService.GetRetailerTerminalByTerminalNumber(terminalNumber);
@@ -212,8 +260,12 @@ public class RetailerServiceTests
         string terminalNumber = "TER-ER2344";
         RetailerTerminal terminalMock = null; // Terminal not found
 
-        _repositoryTerminalMock.Setup(x => x.GetAsync(It.IsAny<Expression<Func<RetailerTerminal, bool>>>(), default))
-                             .ReturnsAsync(terminalMock);
+        _repositoryTerminalMock.Setup(repo =>
+                        repo.GetSingleAsync(
+                            It.IsAny<Expression<Func<RetailerTerminal, bool>>>(),
+                            It.IsAny<bool>(),
+                            It.IsAny<Func<IQueryable<RetailerTerminal>, IQueryable<RetailerTerminal>>>()))
+                .ReturnsAsync(terminalMock);
 
         // Act
         var result = await _retailerService.GetRetailerTerminalByTerminalNumber(terminalNumber);
@@ -227,10 +279,13 @@ public class RetailerServiceTests
     {
         // Arrange
         string terminalNumber = "TER-ER2344";
-        var errorMessage = "Error retrieving terminal";
 
-        _repositoryTerminalMock.Setup(x => x.GetAsync(It.IsAny<Expression<Func<RetailerTerminal, bool>>>(), default))
-                            .ThrowsAsync(new Exception(errorMessage));
+        _repositoryMock
+            .Setup(repo => repo
+                        .GetSingleAsync(
+                            It.IsAny<Expression<Func<RetailerProfile, bool>>>(),
+                            It.IsAny<bool>(), default))
+            .ThrowsAsync(new Exception("Error retrieving terminal"));
 
         // Act and Assert
         await Assert.ThrowsAsync<Exception>(async () => await _retailerService.GetRetailerTerminalByTerminalNumber(terminalNumber));

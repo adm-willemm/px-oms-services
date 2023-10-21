@@ -1,8 +1,4 @@
-﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using FluentValidation.Results;
-using Mapster;
-using OMS.WMS.Company.Data.Requests.Retailers;
+﻿using Mapster;
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
 

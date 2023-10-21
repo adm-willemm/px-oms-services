@@ -17,14 +17,14 @@ public class CompanyUtilityService : ICompanyUtilityService
     }
 
     public async Task<IEnumerable<Designation>> GetDesignation()
-        => await _designationRepositoryService.GetAllAsync(x => x.IsActive);
+        => await _designationRepositoryService.GetAsync(filter: x => x.IsActive);
 
     public async Task<IEnumerable<Gender>> GetGender()
-        => await _genderRepositoryService.GetAllAsync(x => x.IsActive);
+        => await _genderRepositoryService.GetAsync(filter: x => x.IsActive);
 
     public async Task<IEnumerable<Route>> GetRoutes()
-        => await _routeRepositoryService.GetAllAsync(x => x.IsActive);
+        => await _routeRepositoryService.GetAsync(filter: x => x.IsActive);
 
     public async Task<IEnumerable<Title>> GetTitle()
-        => await _titleRepositoryService.GetAllAsync(x => x.IsActive);
+        => await _titleRepositoryService.GetAsync(filter: x => x.IsActive);
 }

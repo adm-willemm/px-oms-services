@@ -1,6 +1,4 @@
 ﻿using BuildingBlocks.Domain.Models;
-using OMS.WMS.Company.Api.Controllers;
-using OMS.WMS.Company.Data.Requests.Retailers;
 
 namespace OMS.WMS.Company.Test.ControllerTests;
 
@@ -30,7 +28,7 @@ public partial class RetailerControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(retailers));
 
         // Act        
-        var result = await _retailerController.GetAllRetailerProfiles(It.IsAny<GetRetailerFilter>(), It.IsAny<int>(), It.IsAny<int>());
+        var result = await _retailerController.GetAllRetailerProfiles(It.IsAny<GetRetailerProfileFilter>(), It.IsAny<int>(), It.IsAny<int>());
 
         // Assert
         Assert.NotNull(result);
@@ -50,7 +48,7 @@ public partial class RetailerControllerTests
                     .ReturnsAsync(OMSResponse.CustomExistsResponse(emptyList));
 
         // Act
-        var result = await _retailerController.GetAllRetailerProfiles(It.IsAny<GetRetailerFilter>(), It.IsAny<int>(), It.IsAny<int>());
+        var result = await _retailerController.GetAllRetailerProfiles(It.IsAny<GetRetailerProfileFilter>(), It.IsAny<int>(), It.IsAny<int>());
 
         // Assert
         var okResult = Assert.IsType<ObjectResult>(result);

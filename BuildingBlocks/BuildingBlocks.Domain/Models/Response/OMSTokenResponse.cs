@@ -1,10 +1,10 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json.Serialization;
 
 namespace BuildingBlocks.Domain.Models.Response
 {
     public class RefreshTokenResponse
     {
-        [JsonProperty("id_token")]
+        [JsonPropertyName("id_token")]
         public string? IdToken { get; set; }
     }
 
@@ -17,55 +17,55 @@ namespace BuildingBlocks.Domain.Models.Response
 
     public partial class TokenClaims
     {
-        [JsonProperty("claims")]
+        [JsonPropertyName("claims")]
         public Claims? Claims { get; set; }
     }
 
     public partial class Claims
     {
-        [JsonProperty("iss")]
+        [JsonPropertyName("iss")]
         public Uri? Iss { get; set; }
 
-        [JsonProperty("nbf")]
+        [JsonPropertyName("nbf")]
         public long Nbf { get; set; }
 
-        [JsonProperty("iat")]
+        [JsonPropertyName("iat")]
         public long Iat { get; set; }
 
-        [JsonProperty("exp")]
+        [JsonPropertyName("exp")]
         public long Exp { get; set; }
 
-        [JsonProperty("aud")]
+        [JsonPropertyName("aud")]
         public string[]? Aud { get; set; }
 
-        [JsonProperty("amr")]
+        [JsonPropertyName("amr")]
         public string? Amr { get; set; }
 
-        [JsonProperty("client_id")]
+        [JsonPropertyName("client_id")]
         public string? ClientId { get; set; }
 
-        [JsonProperty("sub")]
+        [JsonPropertyName("sub")]
         public Guid Sub { get; set; }
 
-        [JsonProperty("auth_time")]
+        [JsonPropertyName("auth_time")]
         public long AuthTime { get; set; }
 
-        [JsonProperty("idp")]
+        [JsonPropertyName("idp")]
         public string? Idp { get; set; }
 
-        [JsonProperty("email")]
+        [JsonPropertyName("email")]
         public string? Email { get; set; }
 
-        [JsonProperty("role")]
+        [JsonPropertyName("role")]
         public string? Role { get; set; }
 
-        [JsonProperty("jti")]
+        [JsonPropertyName("jti")]
         public string? Jti { get; set; }
 
-        [JsonProperty("active")]
+        [JsonPropertyName("active")]
         public bool Active { get; set; }
 
-        [JsonProperty("scope")]
+        [JsonPropertyName("scope")]
         public string Scope { get; set; }
     }
     #endregion
@@ -73,16 +73,16 @@ namespace BuildingBlocks.Domain.Models.Response
 
     public class ClientTokenResponse
     {
-        [JsonProperty("access_token")]
+        [JsonPropertyName("access_token")]
         public string? AccessToken { get; set; }
 
-        [JsonProperty("expires_in")]
+        [JsonPropertyName("expires_in")]
         public int ExpiresIn { get; set; }
 
-        [JsonProperty("token_type")]
+        [JsonPropertyName("token_type")]
         public string? TokenType { get; set; }
 
-        [JsonProperty("scope")]
+        [JsonPropertyName("scope")]
         public string? Scope { get; set; }
     }
 

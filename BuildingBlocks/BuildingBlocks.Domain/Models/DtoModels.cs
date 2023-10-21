@@ -2,6 +2,26 @@
 
 namespace BuildingBlocks.Domain.Models;
 
+public class PaginationModel
+{
+    private int page;
+
+    public int Page { get => ((page - 1) * PageSize); set => page = value; }
+    public int PageSize { get; set; }
+}
+public class GetCompaniesFilter
+{
+    public bool? IsActive { get; set; }
+    public bool? Status { get; set; }
+    public CompanyContextIdFilter CompanyContextId { get; set; } = CompanyContextIdFilter.None;
+}
+public class GetRetailerProfileFilter
+{
+    public string RetailerId { get; set; }
+    public bool? Status { get; set; }
+    public int RetailerTypeId { get; set; }
+}
+
 public class AccountingPeriodDto : BaseDtoType<AccountingPeriodDto, Entities.AccountingPeriod>
 {
     public int Year { get; set; }
@@ -136,6 +156,7 @@ public class BarcodeTypeDto : BaseDtoReferenceType<BarcodeTypeDto, Entities.Barc
 }
 public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 {
+    public new bool? IsActive { get; set; }
     public Guid? ParentCompanyId { get; set; }
     public Guid? BillToParentCompanyId { get; set; }
     public int ContextId { get; set; } = 0;

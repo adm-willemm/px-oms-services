@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Company.Data.Requests.Companies;
 using OMS.WMS.Company.Service.Command.Company;
 using OMS.WMS.Company.Service.Query.Company;
 

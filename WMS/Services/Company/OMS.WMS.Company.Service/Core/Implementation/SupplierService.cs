@@ -26,7 +26,7 @@ public class SupplierService : ISupplierService
     public async Task<Supplier> GetSupplierByCompanyId(Guid id)
     {
         Supplier supplierDb = null;
-        var result = await _repositoryService.GetAsync(x => x.CompanyId == id);
+        var result = await _repositoryService.GetSingleAsync(filter: x => x.CompanyId == id);
         if (result.IsNull())
             return supplierDb;
         return result;

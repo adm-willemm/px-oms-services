@@ -1,5 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Company.Data.Requests.Companies;
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Service.Command.Company;
 using OMS.WMS.Company.Service.Query.Company;
 
@@ -13,9 +13,9 @@ public class CompanyController : ControllerBase
     public CompanyController(IMediator mediator) => _mediator = mediator;
     
     [HttpGet, Route("GetCompanies")]
-    public async Task<IActionResult> GetCompanies([FromQuery] GetCompanyFilter filters, int page = 1, int pageSize = 20)
+    public async Task<IActionResult> GetCompanies([FromQuery] GetCompaniesFilter filter, int page = 1, int pageSize = 20)
     {
-        var response = await _mediator.Send(new GetAllCompaniesQuery(page, pageSize, filters));
+        var response = await _mediator.Send(new GetAllCompaniesQuery(new PaginationModel { Page = page, PageSize = pageSize }, filter));
         return StatusCode(response.ResponseCode, response);
     }
    
@@ -81,9 +81,9 @@ public class CompanyController : ControllerBase
     }
    
     [HttpGet, Route("ExportCompany")]
-    public async Task<IActionResult> ExportCompany([FromQuery]GetCompanyFilter getCompanyFilter, int page = 1, int pageSize = 20)
+    public async Task<IActionResult> ExportCompany([FromQuery]GetCompaniesFilter filter, int page = 1, int pageSize = 20)
     {
-        var response = await _mediator.Send(new ExportCompanyCsvQuery(page, pageSize, getCompanyFilter));
+        var response = await _mediator.Send(new ExportCompanyCsvQuery(new PaginationModel { Page = page, PageSize = pageSize }, filter));
         return File(response.Content, response.ContentType, response.FileName);
     }
 }

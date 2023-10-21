@@ -16,6 +16,6 @@ public class GetAllCompanyAddressesByCompanyIdHandler : IRequestHandler<GetAllCo
 
     public async Task<OMSResponse> Handle(GetAllCompanyAddressesByCompanyIdQuery query, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse(await _companyService.GetCompanyAddressesByCompanyId(query.CompanyId), "No Company Address record/s found!");
+        return OMSResponse.CustomExistsResponse(await _companyService.GetCompanyAddresses(query.CompanyId), "No Company Address record/s found!");
     }
 }

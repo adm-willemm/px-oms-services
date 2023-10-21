@@ -8,13 +8,14 @@ using FluentValidation.AspNetCore;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
-using Newtonsoft.Json;
+using System.Text.Json;
 using OMS.WMS.Company.Api.Middleware;
 using OMS.WMS.Company.Service.Core.Implementation;
 using OMS.WMS.Company.Service.Core.Interfaces;
 using OMS.WMS.Company.Service.Handler.Retailers;
 using Serilog;
 using System.Globalization;
+using System.Text.Json.Serialization;
 
 Log.Logger = new LoggerConfiguration()
 .WriteTo.Console()
@@ -64,18 +65,16 @@ try
     builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
     builder.Services.AddRouting(opt => opt.LowercaseUrls = true);
     builder.Services.AddHealthChecks();
-    builder.Services.AddControllers();
+    builder.Services.AddControllers().AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.Preserve;
+    });
+
 
     // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerService();
-
-    JsonSerializerSettings settings = new JsonSerializerSettings
-    {
-        NullValueHandling = NullValueHandling.Ignore,
-        ReferenceLoopHandling = ReferenceLoopHandling.Ignore
-    };
-    JsonConvert.DefaultSettings = () => settings;
 
     var app = builder.Build();
 

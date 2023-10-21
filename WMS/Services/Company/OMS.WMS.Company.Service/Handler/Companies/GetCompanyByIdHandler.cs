@@ -13,6 +13,7 @@ public class GetCompanyByIdHandler : IRequestHandler<GetCompanyByIdQuery, OMSRes
 
     public async Task<OMSResponse> Handle(GetCompanyByIdQuery query, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse(await _companyService.GetCompanyById(query.Id), "No Company record/s found!");
+        var data = await _companyService.GetCompanyById(query.Id);
+        return OMSResponse.CustomExistsResponse(data);
     }
 }

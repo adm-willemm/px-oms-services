@@ -34,26 +34,28 @@ public class ContactService : IContactService
     public async Task<Person> GetPersonByCompanyId(Guid personId, Guid companyId)
     {
         Person personResponse = new();
-        var result = await _personRepository.GetAsync(x => x.Id == personId && x.CompanyId == companyId);
+        var result = await _personRepository.GetSingleAsync(filter: x => x.Id == personId && x.CompanyId == companyId);
 
         if (result.IsNull())
             return personResponse;
+
         return result;
     }
 
     public async Task<ContactType> GetContactTypeById(int id)
     {
         ContactType contactTypeResponse = null;
-        var result = await _contactTypeRepository.GetAsync(x => x.Id == id);
+        var result = await _contactTypeRepository.GetSingleAsync(filter: x => x.Id == id);
         if (result.IsNull())
             return contactTypeResponse;
+
         return result;
     }
 
     public async Task<Address> GetAddressById(Guid addressId)
     {
         Address addressResponse = new();
-        var result = await _addressRepository.GetAsync(x => x.Id == addressId);
+        var result = await _addressRepository.GetSingleAsync(filter: x => x.Id == addressId);
 
         if (result.IsNull())
             return addressResponse;
@@ -64,7 +66,7 @@ public class ContactService : IContactService
         => await _personRepository.InsertAsync(model);
 
     public async Task<Person> GetPersonByPersonId(Guid personId)
-        => await _personRepository.GetAsync(x => x.Id == personId);
+        => await _personRepository.GetSingleAsync(filter: x => x.Id == personId);
 
     public async Task<IEnumerable<Person>> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize)
     {
@@ -73,16 +75,16 @@ public class ContactService : IContactService
     }
 
     public async Task<Person> GetPersonByIdNumber(string idNumber)
-    => await _personRepository.GetAsync(x => x.IDNumber == idNumber);
+    => await _personRepository.GetSingleAsync(filter: x => x.IDNumber == idNumber);
 
     public async Task<Person> GetPersonByCompanyAndIdNumber(Guid companyId, string idNumber)
-        => await _personRepository.GetAsync(x => x.CompanyId == companyId && x.IDNumber == idNumber);
+        => await _personRepository.GetSingleAsync(filter: x => x.CompanyId == companyId && x.IDNumber == idNumber);
 
     public async Task<IEnumerable<AddressType>> GetAddressTypes()
-        => await _addressTypeRepository.GetAllAsync(x => x.IsActive);
+        => await _addressTypeRepository.GetAsync(filter: x => x.IsActive);
 
     public async Task<IEnumerable<ContactType>> GetContactTypes()
-        => await _contactTypeRepository.GetAllAsync(x => x.IsActive);
+        => await _contactTypeRepository.GetAsync(filter: x => x.IsActive);
 
     public async Task<bool> UpdateAddress(Address model)
         => await _addressRepository.UpdateAsync(model);

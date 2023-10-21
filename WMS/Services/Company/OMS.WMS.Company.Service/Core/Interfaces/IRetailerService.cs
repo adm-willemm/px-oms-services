@@ -1,10 +1,10 @@
-﻿using OMS.WMS.Company.Data.Requests.Retailers;
+﻿using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.Company.Service.Core.Interfaces;
 
 public interface IRetailerService
 {
-    Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter);
+    Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter);
     Task<RetailerProfile> GetRetailerProfileById(Guid id);
     Task<RetailerProfile> GetRetailerProfileByRetailerId(string retailerId);
     Task<RetailerProfile> CreateRetailerProfile(RetailerProfile model);

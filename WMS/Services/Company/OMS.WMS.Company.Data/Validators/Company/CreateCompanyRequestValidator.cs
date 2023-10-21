@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using OMS.WMS.Company.Data.Requests.Companies;
 
 namespace OMS.WMS.Company.Data.Validators.Company;
 

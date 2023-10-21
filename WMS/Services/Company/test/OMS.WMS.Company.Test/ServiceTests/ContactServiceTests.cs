@@ -1,5 +1,6 @@
 ﻿using OMS.WMS.Data;
 using Mapster;
+using Moq;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 
@@ -142,8 +143,12 @@ public class ContactServiceTests
             CompanyId = companyId
         };
 
-        _repositoryPersonMock.Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Person, bool>>>(), default))
-            .ReturnsAsync(expectedResult);
+        _repositoryPersonMock.Setup(repo =>
+                        repo.GetSingleAsync(
+                            It.IsAny<Expression<Func<Person, bool>>>(),
+                            It.IsAny<bool>(),
+                            It.IsAny<Func<IQueryable<Person>, IQueryable<Person>>>()))
+                .ReturnsAsync(expectedResult);
 
 
         // Act
@@ -160,8 +165,12 @@ public class ContactServiceTests
         // Arrange
         var idNumber = "123456789";
 
-        _repositoryPersonMock.Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Person, bool>>>(), default))
-             .ReturnsAsync((Person)null);
+        _repositoryPersonMock.Setup(repo =>
+                    repo.GetSingleAsync(
+                        It.IsAny<Expression<Func<Person, bool>>>(),
+                        It.IsAny<bool>(),
+                        It.IsAny<Func<IQueryable<Person>, IQueryable<Person>>>()))
+            .ReturnsAsync((Person)null);
 
         // Act
         var result = await _contactService.GetPersonByIdNumber(idNumber);
@@ -175,11 +184,14 @@ public class ContactServiceTests
     {
         // Arrange
         var idNumber = "123456789";
+        _repositoryPersonMock
+                    .Setup(repo => repo.GetSingleAsync(
+                        It.IsAny<Expression<Func<Person, bool>>>(),
+                        It.IsAny<bool>(),
+                        It.IsAny<Func<IQueryable<Person>, IQueryable<Person>>>()))
+                    .ThrowsAsync(new Exception("Error occurred while fetching data."));
 
-        _repositoryPersonMock.Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Person, bool>>>(), default))
-             .ThrowsAsync(new Exception("Error occurred while fetching data."));
-
-       // Act & Assert
-       await Assert.ThrowsAsync<Exception>(() => _contactService.GetPersonByIdNumber(idNumber));
+        // Act & Assert
+        await Assert.ThrowsAsync<Exception>(() => _contactService.GetPersonByIdNumber(idNumber));
     }
 }

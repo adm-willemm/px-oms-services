@@ -1,5 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Company.Data.Requests.Retailers;
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Service.Command.Retailer;
 using OMS.WMS.Company.Service.Query.Retailer;
 using OMS.WMS.Company.Service.Query.RetailerUtilities;
@@ -14,9 +14,9 @@ public class RetailerController : ControllerBase
     public RetailerController(IMediator mediator) => _mediator = mediator;
 
     [HttpGet, Route("GetRetailers")]
-    public async Task<IActionResult> GetAllRetailerProfiles([FromQuery] GetRetailerFilter getRetailerFilter, int page = 1, int pageSize = 20)
+    public async Task<IActionResult> GetAllRetailerProfiles([FromQuery] GetRetailerProfileFilter filter, int page = 1, int pageSize = 20)
     {
-        var response = await _mediator.Send(new GetAllRetailerProfilesQuery(page, pageSize, getRetailerFilter));
+        var response = await _mediator.Send(new GetAllRetailerProfilesQuery(page, pageSize, filter));
         return StatusCode(response.ResponseCode, response);
     }
    

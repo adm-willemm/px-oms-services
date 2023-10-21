@@ -14,6 +14,7 @@ using OMS.WMS.CaseManagement.Api.Mapping;
 using OMS.WMS.CaseManagement.Api.Validators;
 using System.Globalization;
 using System.Reflection;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.CaseManagement.Api
 {
@@ -116,9 +117,10 @@ namespace OMS.WMS.CaseManagement.Api
 
 
             services.AddAuthorization();
-            services.AddControllers().AddNewtonsoftJson(options =>
+            services.AddControllers().AddJsonOptions(options =>
             {
-                options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+                options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.Preserve;
             });
 
             services.AddRouting(opt => opt.LowercaseUrls = true);

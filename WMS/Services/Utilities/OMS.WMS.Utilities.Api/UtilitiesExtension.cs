@@ -11,6 +11,7 @@ using OMS.WMS.Utilities.Api.Validators;
 using OMS.WMS.Utilities.Service.Config;
 using OMS.WMS.Utilities.Service.Service;
 using System.Globalization;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.Utilities.Api
 {
@@ -52,7 +53,11 @@ namespace OMS.WMS.Utilities.Api
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
             services.AddScoped<IDocumentManagementService, DocumentManagementService>();
 
-            services.AddControllers().AddNewtonsoftJson();
+            services.AddControllers().AddJsonOptions(options =>
+            {
+                options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.Preserve;
+            });
 
             services.AddControllers();
 
@@ -102,8 +107,6 @@ namespace OMS.WMS.Utilities.Api
 
 
             services.AddAuthorization();
-            services.AddControllers().AddNewtonsoftJson();
-
             services.AddRouting(opt => opt.LowercaseUrls = true);
             services.AddHealthChecks();
         }
