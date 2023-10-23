@@ -26,9 +26,20 @@ public class UomService : IUomService
         return data;
     }
 
-    public async Task<UOM?> GetUomAsync(int uomId) 
+    public async Task<UOM?> GetUomAsync(int uomId)  
     {
         Expression<Func<UOM, bool>> filter = p => (p.IsActive && p.Id == uomId);
+
+        // Include related entities in the query
+        var uom = await _uomRepository.GetByIdAsync(
+            filter,
+            includeProperties: "UOMCategory"
+        );
+        return uom;
+    }
+    public async Task<UOM?> GetUomByCategoryIdAsync(int categoryId)   
+    {
+        Expression<Func<UOM, bool>> filter = p => (p.IsActive && p.UOMCategoryId == categoryId);
 
         // Include related entities in the query
         var uom = await _uomRepository.GetByIdAsync(

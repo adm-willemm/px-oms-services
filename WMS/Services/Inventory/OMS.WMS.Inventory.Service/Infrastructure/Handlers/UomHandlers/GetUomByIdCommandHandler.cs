@@ -14,7 +14,7 @@ public class GetUomByIdCommandHandler : IRequestHandler<GetUomByIdQuery, OMSResp
 
     public async Task<OMSResponse> Handle(GetUomByIdQuery query, CancellationToken cancellationToken)
     {
-        var data = await _uomService.GetUomByIdAsync(query.UomId);
+        var data = await _uomService.GetUomAsync(query.UomId);
         var mappedData = data?.Adapt<UomOutputModel>();
         return OMSResponse.CustomExistsResponse(mappedData);
     }

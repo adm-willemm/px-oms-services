@@ -4,6 +4,8 @@ using System.Reflection;
 namespace OMS.WMS.Inventory.Api.Mapping
 {
     using BuildingBlocks.Domain.Entities;
+    using BuildingBlocks.Domain.Models;
+    using OMS.WMS.Uom.Api.Request;
 
     public static class MapsterConfig
     {
@@ -23,7 +25,11 @@ namespace OMS.WMS.Inventory.Api.Mapping
 
             TypeAdapterConfig<Inventory, InventoryStatusInputModel>
                 .NewConfig()
-                .Map(dest => dest.InventoryId, src => src.Id); 
+                .Map(dest => dest.InventoryId, src => src.Id);
+
+            TypeAdapterConfig<UpdateUomRequest, UOMDto>
+                .NewConfig()
+                .Map(dest => dest.Id, src => src.UomId);
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

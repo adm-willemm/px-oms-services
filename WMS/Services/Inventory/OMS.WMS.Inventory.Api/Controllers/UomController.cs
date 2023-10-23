@@ -79,5 +79,20 @@ namespace OMS.WMS.Uom.Api.Controllers
             var data = await _mediator.Send(new GetUomByIdQuery(Id));
             return StatusCode(data.ResponseCode, data);
         }
+
+        /// <summary>
+        /// Get a Uom by its Category ID.
+        /// </summary>
+        /// <param name="CategoryId">The Category ID of the Uom.</param>
+        /// <returns>The Uom.</returns>
+        [HttpGet("GetUomByCategoryId")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(typeof(UomOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetUomByCategoryId([FromQuery] int Id)
+        {
+            var data = await _mediator.Send(new GetUomByCategoryIdQuery(Id));
+            return StatusCode(data.ResponseCode, data); 
+        }
     }
 }
