@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.Company.Service.Command.RetailerNotes;
 
 namespace OMS.WMS.Company.Service.Handler.RetailerNotes;
@@ -11,17 +12,14 @@ public class UpdateRetailerNoteHandler : IRequestHandler<UpdateRetailerNoteComma
         _noteService = noteService;
     }
 
-    public async Task<OMSResponse> Handle(UpdateRetailerNoteCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(UpdateRetailerNoteCommand command, CancellationToken cancellationToken)
     {
-        var notesRequest = request.UpdateRetailerNoteRequest;
-        var response = await _noteService.GetRetailerNote(notesRequest.Id, notesRequest.RetailerId);
+        if(await _noteService.GetRetailerNote(command.model.Id, command.model.RetailerId) == null)
+            return OMSResponse.CustomExistsResponse(command.model, "Could not find Retailer Note record to update!");
 
-        if (response.IsNull())
-            return OMSResponse.CustomExistsResponse(response, CustomResponseMessages.NotFound("Retailer Note"));
+        if(await _noteService.UpdateRetailerNote(command.model.Adapt<RetailerNote>()))
+            return OMSResponse.SuccessResponse(command.model);
 
-        response.Description = notesRequest.Description;
-
-        var result = await _noteService.UpdateRetailerNote(response);
-        return OMSResponse.CustomResponse(result);
+        return OMSResponse.CustomResponse(false);
     }
 }

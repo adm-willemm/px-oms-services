@@ -8,13 +8,14 @@ using FluentValidation.AspNetCore;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
-using Newtonsoft.Json;
+using System.Text.Json;
 using OMS.WMS.Company.Api.Middleware;
 using OMS.WMS.Company.Service.Core.Implementation;
 using OMS.WMS.Company.Service.Core.Interfaces;
 using OMS.WMS.Company.Service.Handler.Retailers;
 using Serilog;
 using System.Globalization;
+using System.Text.Json.Serialization;
 
 Log.Logger = new LoggerConfiguration()
 .WriteTo.Console()
@@ -45,6 +46,7 @@ try
     });
     builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetRetailerByIdHandler>());
     builder.Services.RegisterDatabaseService(builder.Configuration);
+    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
     builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
     builder.Services.AddTransient<IRetailerService, RetailerService>();
     builder.Services.AddTransient<ICompanyService, CompanyService>();
@@ -63,19 +65,16 @@ try
     builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
     builder.Services.AddRouting(opt => opt.LowercaseUrls = true);
     builder.Services.AddHealthChecks();
-    builder.Services.AddControllers();
+    builder.Services.AddControllers().AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+    });
+
 
     // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerService();
-    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
-
-    JsonSerializerSettings settings = new()
-    {
-        NullValueHandling = NullValueHandling.Ignore,
-        ReferenceLoopHandling = ReferenceLoopHandling.Serialize
-    };
-    JsonConvert.DefaultSettings = () => settings;
 
     var app = builder.Build();
 

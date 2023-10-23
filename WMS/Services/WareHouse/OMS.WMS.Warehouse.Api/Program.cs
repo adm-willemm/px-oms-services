@@ -12,6 +12,7 @@ using OMS.WMS.Warehouse.Api.Middleware;
 using OMS.WMS.WareHouse.Service.Core.Implementation;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using OMS.WMS.WareHouse.Service.Handlers.Courier;
+
 using Serilog;
 using System.Globalization;
 
@@ -44,7 +45,7 @@ try
     });
     builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreateCourierHandler>());
     builder.Services.RegisterDatabaseService(builder.Configuration);
-    
+    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
     builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
     builder.Services.AddTransient<ICourierDriverService, CourierDriverService>();
     builder.Services.AddTransient<ICourierService, CourierService>();

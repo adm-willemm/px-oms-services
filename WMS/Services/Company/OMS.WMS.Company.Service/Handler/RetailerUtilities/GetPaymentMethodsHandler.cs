@@ -13,7 +13,7 @@ public class GetPaymentMethodsHandler : IRequestHandler<GetPaymentMethodsQuery, 
         _retailerUtilityService = retailerUtilityService;
     }
 
-    public async Task<OMSResponse> Handle(GetPaymentMethodsQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetPaymentMethodsQuery query, CancellationToken cancellationToken)
     {
         var response = await _retailerUtilityService.GetPaymentMethods();
         return OMSResponse.CustomExistsResponse(response.Adapt<List<PaymentMethodDto>>());

@@ -21,6 +21,7 @@ using OMS.WMS.Inventory.Service.Contract;
 using OMS.WMS.Inventory.Service.Service;
 using System.Globalization;
 using System.Reflection;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.Inventory.Api
 {
@@ -120,7 +121,11 @@ namespace OMS.WMS.Inventory.Api
 
 
             services.AddAuthorization();
-            services.AddControllers().AddNewtonsoftJson();
+            services.AddControllers().AddJsonOptions(options =>
+            {
+                options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+            });
 
             services.AddRouting(opt => opt.LowercaseUrls = true);
             services.AddHealthChecks();

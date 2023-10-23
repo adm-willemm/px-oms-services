@@ -38,54 +38,54 @@ public sealed class CrmAddonsService : ICrmAddonsService
 
     public async Task<IEnumerable<CRMCaseCategory>> GetAllCaseCategoriesAsync()
     {
-        var data = await _caseCatRepository.GetAllAsync(x => x.IsActive);
+        var data = await _caseCatRepository.GetAsync(filter: x => x.IsActive);
         return data;
     }
 
     public async Task<IEnumerable<CRMCasePriority>> GetAllCasePrioritiesAsync()
     {
-        var data = await _casePriorityRepository.GetAllAsync(x => x.IsActive);
+        var data = await _casePriorityRepository.GetAsync(filter: x => x.IsActive);
         return data;
     }
 
     public async Task<IEnumerable<CRMCaseProblemReason>> GetAllCaseProblemReasonsAsync()
     {
-        var data = await _caseProblemReasonRepository.GetAllAsync(x => x.IsActive);
+        var data = await _caseProblemReasonRepository.GetAsync(filter: x => x.IsActive);
         return data;
     }
 
     public async Task<IEnumerable<CRMCaseProblemType>> GetAllCaseProblemTypesAsync()
     {
-        var data = await _caseProblemTypeRepository.GetAllAsync(x => x.IsActive);
+        var data = await _caseProblemTypeRepository.GetAsync(filter: x => x.IsActive);
         return data;
     }
 
     public async Task<IEnumerable<CRMCaseRequestType>> GetAllCaseRequestTypesAsync()
     {
-        var data = await _caseRequestTypeRepository.GetAllAsync(x => x.IsActive);
+        var data = await _caseRequestTypeRepository.GetAsync(filter: x => x.IsActive);
         return data;
     }
     public async Task<IEnumerable<CRMCaseResolutionType>> GetAllCaseResolutionTypesAsync()
     {
-        var data = await _caseResolutionTypeRepository.GetAllAsync(x => x.IsActive);
+        var data = await _caseResolutionTypeRepository.GetAsync(filter: x => x.IsActive);
         return data;
     }
 
     public async Task<IEnumerable<CRMCaseServiceType>> GetAllCaseServiceTypesAsync()
     {
-        var data = await _caseServiceTypeRepository.GetAllAsync(x => x.IsActive);
+        var data = await _caseServiceTypeRepository.GetAsync(filter: x => x.IsActive);
         return data;
     }
 
     public async Task<IEnumerable<CRMCaseType>> GetAllCaseTypesAsync()
     {
-        var data = await _caseTypeRepository.GetAllAsync(x => x.IsActive);
+        var data = await _caseTypeRepository.GetAsync(filter: x => x.IsActive);
         return data;
     }
     
     public async Task<IEnumerable<JobCardType>> GetAllJobCardTypesAsync()
     {
-        var data = await _jobCardTypeRepository.GetAllAsync(x => x.IsActive);
+        var data = await _jobCardTypeRepository.GetAsync(filter: x => x.IsActive);
         return data; 
     }
 }

@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.CaseManagement.Service.Models.Output
 {
@@ -6,7 +7,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
     {
         public int TotalJobCards { get; set; } = 0;  
 
-        [JsonProperty(Order = 2)]
+        [JsonPropertyOrder(2)]
         public List<JobCardOutputModel>? JobCardData { get; set; }
     }
 

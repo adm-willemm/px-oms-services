@@ -1,5 +1,4 @@
-﻿using OMS.WMS.Company.Data.Requests.Retailer;
-
+﻿
 namespace OMS.WMS.Company.Service.Command.Retailer;
 
-public record CreateTerminalCommand(CreateTerminalRequest CreateTerminalRequest) : IRequest<OMSResponse> { }
+public record CreateTerminalCommand(BuildingBlocks.Domain.Models.RetailerTerminalDto model) : IRequest<OMSResponse> { }

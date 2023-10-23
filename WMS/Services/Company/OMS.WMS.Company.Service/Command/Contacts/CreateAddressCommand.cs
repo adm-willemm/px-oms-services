@@ -1,5 +1,4 @@
-﻿using OMS.WMS.Company.Data.Requests.Address;
-
+﻿
 namespace OMS.WMS.Company.Service.Command.Address;
 
-public record CreateAddressCommand(CreateAddressRequest CreateAddressRequest) : IRequest<OMSResponse>;
+public record CreateAddressCommand(BuildingBlocks.Domain.Models.AddressDto model) : IRequest<OMSResponse>;

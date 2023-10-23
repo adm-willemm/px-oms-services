@@ -20,7 +20,7 @@ public class CourierService : ICourierService
     => await _repositoryService.InsertAsync(courier);
 
     public async Task<Courier> GetCourierByCompanyId(Guid companyId)
-    => await _repositoryService.GetAsync(x => x.CompanyId == companyId);
+    => await _repositoryService.GetSingleAsync(filter: x => x.CompanyId == companyId);
 
     public async Task<bool> UpdateCourier(Courier courier)
     => await _repositoryService.UpdateAsync(courier);

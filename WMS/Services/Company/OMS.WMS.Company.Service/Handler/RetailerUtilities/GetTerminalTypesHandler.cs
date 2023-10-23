@@ -13,7 +13,7 @@ public class GetTerminalTypesHandler : IRequestHandler<GetTerminalTypesQuery, OM
         _retailerUtilityService = retailerUtilityService;  
     }
 
-    public async Task<OMSResponse> Handle(GetTerminalTypesQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetTerminalTypesQuery query, CancellationToken cancellationToken)
     {
         var response = await _retailerUtilityService.GetTerminalTypes();
         return OMSResponse.CustomExistsResponse(response.Adapt<List<TerminalTypeDto>>());

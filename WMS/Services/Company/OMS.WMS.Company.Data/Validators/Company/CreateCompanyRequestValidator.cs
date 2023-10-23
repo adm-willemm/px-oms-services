@@ -1,9 +1,8 @@
 ﻿using FluentValidation;
-using OMS.WMS.Company.Data.Requests.Companies;
 
 namespace OMS.WMS.Company.Data.Validators.Company;
 
-public class CreateCompanyRequestValidator : AbstractValidator<CreateCompanyRequest>
+public class CreateCompanyRequestValidator : AbstractValidator<BuildingBlocks.Domain.Models.CompanyDto>
 {
     public CreateCompanyRequestValidator()
     {           

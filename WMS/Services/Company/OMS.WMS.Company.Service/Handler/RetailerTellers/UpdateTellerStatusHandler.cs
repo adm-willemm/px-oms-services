@@ -3,26 +3,26 @@ using OMS.WMS.Company.Service.Command.Retailer;
 
 namespace OMS.WMS.Company.Service.Handler.RetailerTellers;
 
-public class UpdateTellerStatusHandler : IRequestHandler<UpdateTellerStatusCommand, OMSResponse>
-{
-    private readonly IRetailerService _retailerService;
-    public UpdateTellerStatusHandler(IRetailerService retailerService)
-    {
-        _retailerService = retailerService;
-    }
+//public class UpdateTellerStatusHandler : IRequestHandler<UpdateTellerStatusCommand, OMSResponse>
+//{
+//    private readonly IRetailerService _retailerService;
+//    public UpdateTellerStatusHandler(IRetailerService retailerService)
+//    {
+//        _retailerService = retailerService;
+//    }
 
-    public async Task<OMSResponse> Handle(UpdateTellerStatusCommand request, CancellationToken cancellationToken)
-    {
-        var tellerRequest = request.UpdateTellerStatusRequest;
-        var tellerResponse = await _retailerService.GetTellerById(tellerRequest.TellerId, tellerRequest.RetailerId);
-        if (tellerResponse.IsNull())
-            return OMSResponse.CustomExistsResponse(tellerResponse);
+//    public async Task<OMSResponse> Handle(UpdateTellerStatusCommand request, CancellationToken cancellationToken)
+//    {
+//        var tellerRequest = request.UpdateTellerStatusRequest;
+//        var tellerResponse = await _retailerService.GetRetailerTellerById(tellerRequest.TellerId, tellerRequest.RetailerId);
+//        if (tellerResponse.IsNull())
+//            return OMSResponse.CustomExistsResponse(tellerResponse);
 
-        if (!tellerRequest.IsActive)
-            tellerResponse.IsDeleted = true;
-        tellerResponse.IsActive = tellerRequest.IsActive;
+//        if (!tellerRequest.IsActive)
+//            tellerResponse.IsDeleted = true;
+//        tellerResponse.IsActive = tellerRequest.IsActive;
 
-        var result = await _retailerService.UpdateTeller(tellerResponse);
-        return OMSResponse.CustomResponse(result);
-    }
-}
+//        var result = await _retailerService.UpdateRetailerTeller(tellerResponse);
+//        return OMSResponse.CustomResponse(result);
+//    }
+//}

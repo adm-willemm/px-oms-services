@@ -50,7 +50,7 @@ public class WarehouseService : IWarehouseService
     public async Task<Warehouse> GetWarehouse(Guid id, Guid companyId)
     {
         Warehouse? warehouse = null;
-        var result = await _repositoryService.GetAsync(x => x.Id == id && x.CompanyId == companyId);
+        var result = await _repositoryService.GetSingleAsync(filter: x => x.Id == id && x.CompanyId == companyId);
         if (result.IsNull())
             return warehouse;
         return result;
@@ -70,7 +70,7 @@ public class WarehouseService : IWarehouseService
     public async Task<Warehouse> GetWarehouseByGps(string gpsLocation, Guid companyId)
     {
         Warehouse warehouse = null;
-        var result = await _repositoryService.GetAsync(x => x.GPSLocation == gpsLocation && x.CompanyId == companyId);
+        var result = await _repositoryService.GetSingleAsync(filter: x => x.GPSLocation == gpsLocation && x.CompanyId == companyId);
         if (result.IsNull())
             return warehouse;
         return result;
@@ -91,7 +91,7 @@ public class WarehouseService : IWarehouseService
     public async Task<MobileWarehouse> GetMobileWarehouse(Guid warehouseId, string registrationNo)
     {
         MobileWarehouse? mobileWarehouse = null;
-        var result = await _mobileRepositoryService.GetAsync(x => x.WarehouseId == warehouseId && x.RegistrationNo == registrationNo);
+        var result = await _mobileRepositoryService.GetSingleAsync(filter: x => x.WarehouseId == warehouseId && x.RegistrationNo == registrationNo);
         if (result.IsNull())
             return mobileWarehouse;
         return result;
@@ -103,7 +103,7 @@ public class WarehouseService : IWarehouseService
     public async Task<Warehouse> GetWarehouseById(Guid id)
     {
         Warehouse? warehouse = null;
-        var result = await _repositoryService.GetAsync(x => x.Id == id);
+        var result = await _repositoryService.GetSingleAsync(filter: x => x.Id == id);
         if (result.IsNull())
             return warehouse;
         return result;
