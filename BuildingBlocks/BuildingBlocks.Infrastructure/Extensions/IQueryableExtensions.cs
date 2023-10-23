@@ -3,6 +3,7 @@ using BuildingBlocks.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Drawing.Printing;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
@@ -37,8 +38,8 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <param name="query">source query being modified</param>
         /// <param name="model">pagination details</param>
         /// <returns>modified query</returns>
-        public static IQueryable<T> ExtendPagination<T>(this IQueryable<T> query, PaginationModel? model) 
-            => model == null ? query : query.Skip(model.Page * model.PageSize).Take(model.PageSize);
+        public static IQueryable<T> ExtendPagination<T>(this IQueryable<T> query, PaginationModel? model)
+            => model == null ? query : query.Skip((model.Page - 1) * model.PageSize).Take(model.PageSize);
         /// <summary>
         /// apply order by clause asc|desc
         /// </summary>

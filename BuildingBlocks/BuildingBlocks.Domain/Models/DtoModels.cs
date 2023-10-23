@@ -4,9 +4,7 @@ namespace BuildingBlocks.Domain.Models;
 
 public class PaginationModel
 {
-    private int page;
-
-    public int Page { get => ((page - 1) * PageSize); set => page = value; }
+    public int Page {get;set; } = 0;
     public int PageSize { get; set; }
 }
 public class GetCompaniesFilter
