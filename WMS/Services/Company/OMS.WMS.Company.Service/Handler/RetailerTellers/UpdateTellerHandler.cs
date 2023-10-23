@@ -1,4 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.Company.Service.Command.Retailer;
 
 namespace OMS.WMS.Company.Service.Handler.RetailerTellers;
@@ -11,21 +13,14 @@ public class UpdateTellerHandler : IRequestHandler<UpdateTellerCommand, OMSRespo
         _retailerService = retailerService;
     }
 
-    public async Task<OMSResponse> Handle(UpdateTellerCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(UpdateTellerCommand command, CancellationToken cancellationToken)
     {
-        var tellerRequest = request.UpdateTellerRequest;
-        var tellerResponse = await _retailerService.GetTellerById(tellerRequest.TellerId, tellerRequest.RetailerId);
-        if (tellerResponse.IsNull())
-            return OMSResponse.CustomExistsResponse(tellerResponse);
+        if (await _retailerService.GetRetailerTellerById(command.model.Id, command.model.CompanyId) == null)
+            return OMSResponse.CustomExistsResponse(command.model, "Could not find Retailer Teller record to update!");
 
-        tellerResponse.TellerNumber = tellerRequest.TellerNumber;
-        tellerResponse.TellerType = tellerRequest.TellerType;
-        tellerResponse.TemplateName = tellerRequest.TemplateName;
-        tellerResponse.DefaultLangCode = tellerRequest.DefaultLangCode;
-        tellerResponse.FinancialClass = tellerRequest.FinancialClass;
-        tellerResponse.IsSST = tellerRequest.IsSST;
+        if (await _retailerService.UpdateRetailerTeller(command.model.Adapt<RetailerTeller>()))
+            return OMSResponse.SuccessResponse(command.model);
 
-        var result = await _retailerService.UpdateTeller(tellerResponse);
-        return OMSResponse.CustomResponse(result);
+        return OMSResponse.CustomResponse(false);
     }
 }

@@ -12,7 +12,7 @@ public class GetContactTypesHandler : IRequestHandler<GetContactTypesQuery, OMSR
         _contactService = contactService;
     }
 
-    public async Task<OMSResponse> Handle(GetContactTypesQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetContactTypesQuery query, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetContactTypes();
         return OMSResponse.CustomExistsResponse(response.Adapt<List<ContactTypeDto>>());

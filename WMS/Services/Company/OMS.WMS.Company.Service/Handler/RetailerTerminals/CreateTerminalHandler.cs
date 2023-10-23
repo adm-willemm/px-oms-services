@@ -1,9 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.Helpers;
-using FluentValidation.Results;
 using Mapster;
-using OMS.WMS.Company.Data.Requests.Retailer;
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
 
@@ -17,24 +13,20 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
         _retailerService = retailerService;
     }
 
-    public async Task<OMSResponse> Handle(CreateTerminalCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateTerminalCommand command, CancellationToken cancellationToken)
     {
-        var createTerminal = request.CreateTerminalRequest;
-        var validationResult = ValidateRequest(request.CreateTerminalRequest);
+        var validationResult = new CreateTerminalRequestValidator().Validate(command.model);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var result = await _retailerService.GetTerminalByTerminalNumber(createTerminal.TerminalNumber);
+        var instance = await _retailerService.GetRetailerTerminalByTerminalNumber(command.model.TerminalNumber);
+        if (instance != null)
+            return OMSResponse.CustomExistsResponse(instance.Adapt<RetailerTerminalDto>(), CustomResponseMessages.AlreadyExists("Terminal"));
 
-        if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result.Adapt<RetailerTerminalDto>(), CustomResponseMessages.AlreadyExists("Terminal"));
+        instance = await _retailerService.CreateRetailerTerminal(command.model.Adapt<RetailerTerminal>());
+        if (instance != null)
+            return OMSResponse.SuccessResponse(instance.Adapt<RetailerTerminalDto>());
 
-        var response = await _retailerService.CreateTerminal(createTerminal.Adapt<RetailerTerminal>());
-        if (response.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.CreatedResponse(result.Adapt<RetailerTerminalDto>());
+        return OMSResponse.CustomResponse(false);
     }
-
-    private static ValidationResult ValidateRequest(CreateTerminalRequest createTerminalRequest)
-   => new CreateTerminalRequestValidator().Validate(createTerminalRequest);
 }

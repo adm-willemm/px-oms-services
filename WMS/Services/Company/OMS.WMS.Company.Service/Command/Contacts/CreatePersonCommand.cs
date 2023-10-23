@@ -1,5 +1,4 @@
-﻿using OMS.WMS.Company.Data.Requests.Contact;
-
+﻿
 namespace OMS.WMS.Company.Service.Command.Contacts;
 
-public record CreatePersonCommand(CreatePersonRequest CreatePersonRequest) : IRequest<OMSResponse>;
+public record CreatePersonCommand(BuildingBlocks.Domain.Models.PersonDto model) : IRequest<OMSResponse>;

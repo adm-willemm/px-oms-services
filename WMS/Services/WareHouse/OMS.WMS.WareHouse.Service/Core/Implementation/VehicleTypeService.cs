@@ -14,12 +14,12 @@ public class VehicleTypeService : IVehicleTypeService
     }
 
     public async Task<List<VehicleType>> GetVehicleTypes()
-    => await _repositoryService.GetAllAsync(x => x.IsActive);
+    => await _repositoryService.GetAsync(filter: x => x.IsActive);
 
     public async Task<VehicleType> GetVehicleTypeById(int vehicleTypeId)
     {
         VehicleType vehicleType = new();
-        var vehicle = await _repositoryService.GetAsync(x => x.Id == vehicleTypeId);
+        var vehicle = await _repositoryService.GetSingleAsync(filter: x => x.Id == vehicleTypeId);
         if (vehicle.IsNull())
             return vehicleType;
         return vehicle;

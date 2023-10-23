@@ -80,8 +80,12 @@ public class CrmCaseNoteServiceTests
     [Fact]
     public async Task GetCaseNotesByCaseIdAsync_ShouldReturnListOfCRMCaseNote()
     {
-        _mockCaseNoteRepository.Setup(repo => repo.GetAllAsync(It.IsAny<Expression<Func<CRMCaseNote, bool>>>(), default))
-                               .ReturnsAsync(new List<CRMCaseNote> { /* mock your data here */ });
+        _mockCaseNoteRepository.Setup(repo => repo.GetAsync(
+                                                    It.IsAny<Expression<Func<CRMCaseNote, bool>>>(),
+                                                    It.IsAny<Func<IQueryable<CRMCaseNote>, IQueryable<CRMCaseNote>>>(),
+                                                    It.IsAny<Expression<Func<CRMCaseNote, object>>>()
+                                                ))
+                .ReturnsAsync(new List<CRMCaseNote> { /* mock your data here */ });
 
         // Act
         var result = await _crmCaseNoteService.GetCaseNotesByCaseIdAsync(Guid.NewGuid());

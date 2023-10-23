@@ -28,12 +28,12 @@ public class DeviceService : IDeviceService
 
     public async Task<Device> GetDeviceById(Guid deviceId)
     {
-        return await _deviceRepository.GetAsync(x => x.Id == deviceId);
+        return await _deviceRepository.GetSingleAsync(filter: x => x.Id == deviceId);
     }
 
     public async Task<Device> GetDeviceByImei(string Imei_1, string Imei_2)
     {
-        return await _deviceRepository.GetAsync(x => x.IMEI_1 == Imei_1 || x.IMEI_2 == Imei_2);
+        return await _deviceRepository.GetSingleAsync(filter: x => x.IMEI_1 == Imei_1 || x.IMEI_2 == Imei_2);
     }
 
     public async Task<bool> UpdateDevice(Device device)

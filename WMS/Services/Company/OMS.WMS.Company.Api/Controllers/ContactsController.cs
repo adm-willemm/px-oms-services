@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Company.Data.Requests.Contact;
 using OMS.WMS.Company.Service.Command.Contacts;
 using OMS.WMS.Company.Service.Query.CompanyUtilities;
 using OMS.WMS.Company.Service.Query.Contacts;
@@ -18,17 +17,17 @@ public class ContactsController : ControllerBase
 
     [Produces("application/json")]
     [HttpPost, Route("CreatePerson")]
-    public async Task<IActionResult> CreatePerson(CreatePersonRequest createPersonRequest)
+    public async Task<IActionResult> CreatePerson(BuildingBlocks.Domain.Models.PersonDto model)
     {
-        var response = await _mediator.Send(new CreatePersonCommand(createPersonRequest));
+        var response = await _mediator.Send(new CreatePersonCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdatePerson")]
-    public async Task<IActionResult> UpdatePerson(UpdatePersonRequest updatePersonRequest)
+    public async Task<IActionResult> UpdatePerson(BuildingBlocks.Domain.Models.PersonDto model)
     {
-        var response = await _mediator.Send(new UpdatePersonCommand(updatePersonRequest));
+        var response = await _mediator.Send(new UpdatePersonCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 

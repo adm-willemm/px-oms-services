@@ -1,4 +1,6 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
 using OMS.WMS.Company.Service.Command.Retailer;
 
 namespace OMS.WMS.Company.Service.Handler.RetailerTellers;
@@ -11,16 +13,15 @@ public class DeleteTellerHandler : IRequestHandler<DeleteTellerCommand, OMSRespo
         _retailerService = retailerService;
     }
 
-    public async Task<OMSResponse> Handle(DeleteTellerCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(DeleteTellerCommand command, CancellationToken cancellationToken)
     {
-        var tellerResponse = await _retailerService.GetTellerById(request.TellerId, request.RetailerId);
-        if (tellerResponse.IsNull())
-            return OMSResponse.CustomExistsResponse(tellerResponse, CustomResponseMessages.NotFound("Teller"));
+        var instance = await _retailerService.GetRetailerTellerById(command.TellerId, command.RetailerId);
+        if (instance == null)
+            return OMSResponse.CustomExistsResponse(instance.Adapt<RetailerTellerDto>(), "Retailer Teller record not found!");
 
-        tellerResponse.IsDeleted = true;
-        tellerResponse.IsActive = false;
-
-        var result = await _retailerService.UpdateTeller(tellerResponse);
+        instance.IsDeleted = true;
+        var result = await _retailerService.UpdateRetailerTeller(instance);
+        
         return OMSResponse.CustomResponse(result);
     }
 }

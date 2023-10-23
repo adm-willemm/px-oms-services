@@ -1,5 +1,4 @@
-﻿using OMS.WMS.Company.Data.Requests.Contact;
-
+﻿
 namespace OMS.WMS.Company.Service.Command.Contacts;
 
-public record UpdateAddressCommand(UpdateAddressRequest UpdateAddressRequest) : IRequest<OMSResponse>;
+public record UpdateAddressCommand(BuildingBlocks.Domain.Models.AddressDto model) : IRequest<OMSResponse>;

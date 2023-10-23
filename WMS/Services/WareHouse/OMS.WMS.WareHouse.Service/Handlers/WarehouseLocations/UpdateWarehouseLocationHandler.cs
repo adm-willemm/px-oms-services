@@ -20,14 +20,14 @@ public class UpdateWarehouseLocationHandler : IRequestHandler<UpdateWarehouseLoc
 
     public async Task<OMSResponse> Handle(UpdateWarehouseLocationCommand request, CancellationToken cancellationToken)
     {
+        var wareHouseRequest = request.UpdateWarehouseLocationRequest;
+        var validationResult = new UpdateWarehouseLocationRequestValidator().Validate(wareHouseRequest);
+        if (!validationResult.IsValid)
+            return OMSResponse.BadRequestResponse(validationResult.Errors);
+
         var wareHouse = await _warehouseLocationService.GetWareHouseLocation(request.WarehouseLocationId,request.WarehouseId);
         if (wareHouse.IsNull())
             return OMSResponse.ErrorResponse("Warehouse Location does not Exist");
-
-        var wareHouseRequest = request.UpdateWarehouseLocationRequest;
-        var validationResult = ValidateRequest(wareHouseRequest);
-        if (!validationResult.IsValid)
-            return OMSResponse.BadRequestResponse(validationResult.Errors);
 
         wareHouse = UpdateWarehouseLocation(wareHouse, wareHouseRequest);
 
@@ -36,9 +36,6 @@ public class UpdateWarehouseLocationHandler : IRequestHandler<UpdateWarehouseLoc
 
         return OMSResponse.SuccessResponse(wareHouse.Adapt<WarehouseLocationDto>());
     }
-
-    private static ValidationResult ValidateRequest(UpdateWarehouseLocationRequest updateWarehouseLocationRequest)
-     => new UpdateWarehouseLocationRequestValidator().Validate(updateWarehouseLocationRequest);
 
     private static WarehouseLocation UpdateWarehouseLocation(WarehouseLocation warehouseLocation, UpdateWarehouseLocationRequest updateWarehouseLocationRequest)
     {

@@ -22,7 +22,6 @@ public class DeleteWarehouseHandler : IRequestHandler<DeleteWarehouseCommand, OM
 
         
         result.IsDeleted = true;
-        result.IsActive = false;
 
         if (!await _warehouseService.UpdateWarehouse(result))
             return OMSResponse.CustomResponse(false);

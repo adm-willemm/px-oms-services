@@ -1,5 +1,4 @@
-﻿using OMS.WMS.Company.Data.Requests.RetailerNotes;
-
+﻿
 namespace OMS.WMS.Company.Service.Command.RetailerNotes;
 
-public record CreateRetailerNoteCommand(CreateRetailerNoteRequest CreateRetailerNoteRequest) : IRequest<OMSResponse>;
+public record CreateRetailerNoteCommand(BuildingBlocks.Domain.Models.RetailerNoteDto model) : IRequest<OMSResponse>;
