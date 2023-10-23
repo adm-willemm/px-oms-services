@@ -14,12 +14,12 @@ public interface IRetailerService
     Task<RetailerTerminal> GetRetailerTerminalByRetailerTellerId(Guid tellerId);
     Task<RetailerTerminal> GetRetailerTerminalByRetailerId(Guid tellerId, Guid retailerId);
     Task<RetailerTeller> GetRetailerTellerByTellerNumber(string tellerNumber);
-    Task<IEnumerable<RetailerTerminal>> GetRetailerTerminalsByCompanyId(Guid companyId);
+    Task<PageData<RetailerTerminal>> GetRetailerTerminalsByCompanyId(Guid companyId, int page, int pageSize);
     Task<RetailerTerminal> GetRetailerTerminalByTerminalNumber(string terminalNumber);
     Task<RetailerTerminal> GetRetailerTerminalById(Guid terminalId);
     Task<bool> UpdateRetailerProfile(RetailerProfile model);
     Task<bool> UpdateRetailerTeller(RetailerTeller model);
-    Task<IEnumerable<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId);
+    Task<PageData<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId, int page, int pageSize);
     Task<bool> UpdateRetailerTerminal(RetailerTerminal model);
     Task<IEnumerable<RetailerStatus>> GetRetailerProfileStatuses();
 }

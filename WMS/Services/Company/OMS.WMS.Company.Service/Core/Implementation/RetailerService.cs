@@ -3,6 +3,7 @@ using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -47,7 +48,7 @@ public class RetailerService : IRetailerService
         return Tuple.Create(result, itemCount);
     }
 
-    public async Task<Tuple<List<RetailerTeller>, int>> GetRetailerTellersByCompanyId(Guid retailerId, int page, int pageSize)
+    public async Task<PageData<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId, int page, int pageSize)
     {
         var response = _context.RetailerTellers.AsQueryable();
         response = response.Where(x => x.CompanyId == retailerId);
@@ -56,7 +57,7 @@ public class RetailerService : IRetailerService
        
         var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
 
-        return Tuple.Create(result, itemCount);
+        return new PageData<RetailerTeller> { TotalCount = itemCount, EntityData = result };
     }
 
     public async Task<RetailerProfile> GetRetailerProfileByRetailerId(string retailerId)
@@ -92,7 +93,7 @@ public class RetailerService : IRetailerService
     public async Task<RetailerTerminal> CreateRetailerTerminal(RetailerTerminal model)
         => await _repositoryTerminal.InsertAsync(model);
 
-    public async Task<Tuple<List<RetailerTerminal>, int>> GetRetailerTerminalsByCompanyId(Guid companyId, int page, int pageSize)
+    public async Task<PageData<RetailerTerminal>> GetRetailerTerminalsByCompanyId(Guid companyId, int page, int pageSize)
     {
         var response = _context.RetailerTerminals.AsQueryable();
         response = response.Where(x => x.CompanyId == companyId);
@@ -100,7 +101,7 @@ public class RetailerService : IRetailerService
 
         var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
 
-        return Tuple.Create(result, itemCount);
+        return new PageData<RetailerTerminal> { TotalCount = itemCount, EntityData = result };
     }
     public async Task<RetailerTerminal> GetRetailerTerminalByRetailerTellerId(Guid tellerId)
     {

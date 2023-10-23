@@ -106,7 +106,7 @@ public class CompanyService : ICompanyService
     }
     public async Task<Company> GetCompanyById(Guid id)
         => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendCompanyIncludes());
-    public async Task<Company> GetCompanyByCKRegNo(string ckRegNo)
+    public async Task<Company> GetCompanyByCKRegNo(string ckRegNo)  
         => await _repositoryService.GetByKeyAsync(filter: e => e.CKRegNo == ckRegNo);
     public async Task<Company> GetCompanyByCompanyName(string companyName)
         => await _repositoryService.GetByKeyAsync(filter: e => e.TradingAs == companyName);

@@ -19,9 +19,9 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSR
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var result = await _retailerService.GetRetailerById(createRetailerRequest.CompanyId);
-        if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(JsonConverterExtension.ReformedJson(result).Adapt<RetailerProfileDto>(), CustomResponseMessages.AlreadyExists("Retailer"));
+        var result = await _retailerService.GetRetailerProfileById(command.model.CompanyId);
+        if (result != null)
+            return OMSResponse.CustomExistsResponse(result.Adapt<RetailerProfileDto>(), CustomResponseMessages.AlreadyExists("Retailer"));
 
         return OMSResponse.CustomResponse(false);
     }

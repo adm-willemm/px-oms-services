@@ -1,7 +1,6 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Company.Data.Requests.Contact;
 using OMS.WMS.Data;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;

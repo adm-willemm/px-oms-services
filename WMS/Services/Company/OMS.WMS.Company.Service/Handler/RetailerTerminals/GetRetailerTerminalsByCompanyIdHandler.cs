@@ -16,7 +16,7 @@ public class GetRetailerTerminalsByCompanyIdHandler : IRequestHandler<GetRetaile
 
     public async Task<OMSResponse> Handle(GetRetailerTerminalsByCompanyIdQuery query, CancellationToken cancellationToken)
     {
-        var result = await _retailerService.GetRetailerTerminalsByCompanyId(query.CompanyId);
+        var result = await _retailerService.GetRetailerTerminalsByCompanyId(query.CompanyId, query.Page, query.PageSize);
         return OMSResponse.CustomExistsResponse(result.Adapt<List<RetailerTerminalDto>>());
     }
 }

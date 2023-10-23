@@ -1,6 +1,8 @@
 ﻿using OMS.WMS.Data;
 using Mapster;
 using Moq;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 
@@ -75,7 +77,7 @@ public class ContactServiceTests
         // Arrange
         var companyId = Guid.NewGuid();
         var dob = DateTime.Now.AddYears(-18);
-        var createPersonRequest = new CreatePersonRequest
+        var createPersonRequest = new PersonDto
         {
             Department = "Operations",
             DesignationId = 2,
@@ -110,7 +112,7 @@ public class ContactServiceTests
         _repositoryPersonMock.Setup(repo => repo.InsertAsync(It.IsAny<Person>(), default)).ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _contactService.CreatePerson(createPersonRequest);
+        var result = await _contactService.CreatePerson(createPersonRequest.Adapt<Person>());
 
         // Assert
         Assert.NotNull(result);

@@ -15,7 +15,7 @@ public class GetRetailerTellersByRetailerIdHandler : IRequestHandler<GetRetailer
 
     public async Task<OMSResponse> Handle(GetRetailerTellersByRetailerIdQuery query, CancellationToken cancellationToken)
     {
-        var response = await _retailerService.GetRetailerTellersByCompanyId(query.RetailerId);
+        var response = await _retailerService.GetRetailerTellersByCompanyId(query.RetailerId, query.Page, query.PageSize);
         return OMSResponse.CustomExistsResponse(response.Adapt<List<RetailerTellerDto>>());
     }
 }
