@@ -21,34 +21,34 @@ namespace OMS.WMS.Uom.Api.Controllers
             _mediator = mediator;
         }
 
-        [HttpPost("CreateUom")]
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)] 
-        public async Task<IActionResult> CreateUom(CreateUomRequest request)
-        {
-            var productInput = request.Adapt<UOMDto>();
-            var data = await _mediator.Send(new CreateUomCommand(productInput));
-            return StatusCode(data.ResponseCode, data);
-        }
+        //[HttpPost("CreateUom")]
+        //[ServiceFilter(typeof(ValidationFilter))]
+        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
+        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)] 
+        //public async Task<IActionResult> CreateUom(CreateUomRequest request)
+        //{
+        //    var productInput = request.Adapt<UOMDto>();
+        //    var data = await _mediator.Send(new CreateUomCommand(productInput));
+        //    return StatusCode(data.ResponseCode, data);
+        //}
 
-        [HttpPut("UpdateUom")]
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ServiceFilter(typeof(ValidateUomExistsFilter))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        public async Task<IActionResult> UpdateUom(UpdateUomRequest request)
-        {
-            var productInput = request.Adapt<UOMDto>();
-            var data = await _mediator.Send(new UpdateUomCommand(productInput));
-            return StatusCode(data.ResponseCode, data);
-        }
+        //[HttpPut("UpdateUom")]
+        //[ServiceFilter(typeof(ValidationFilter))]
+        //[ServiceFilter(typeof(ValidateUomExistsFilter))]
+        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        //public async Task<IActionResult> UpdateUom(UpdateUomRequest request)
+        //{
+        //    var productInput = request.Adapt<UOMDto>();
+        //    var data = await _mediator.Send(new UpdateUomCommand(productInput));
+        //    return StatusCode(data.ResponseCode, data);
+        //}
 
         /// <summary>
         /// Get Uoms by filters.
