@@ -20,10 +20,10 @@ public class StockTicketController : ControllerBase
         this.repository = stktsvc;
     }
 
-    [HttpGet]
+    [HttpGet, Route("GetAllStockTickets")]
     [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
     [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAll(CancellationToken token = default)
+    public async Task<IActionResult> GetAllStockTickets(CancellationToken token = default)
     {
         try
         {
@@ -36,11 +36,10 @@ public class StockTicketController : ControllerBase
         }
     }
 
-    [HttpGet("{id}")]
-    [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(StockTicketDto))]
+    [HttpGet, Route("GetStockTicketById/{id}")]
     [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
     [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
-    public async Task<IActionResult> Get(Guid id, CancellationToken token = default)
+    public async Task<IActionResult> GetStockTicketById(Guid id, CancellationToken token = default)
     {
         try
         {
@@ -53,11 +52,11 @@ public class StockTicketController : ControllerBase
         }
     }
 
-    [HttpPost]
+    [HttpPost, Route("CreateStockTicket")]
     [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(StockTicketDto))]
     [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
     [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status201Created)]
-    public async Task<IActionResult> Post([FromBody] StockTicketDto model, CancellationToken token = default)
+    public async Task<IActionResult> CreateStockTicket([FromBody] StockTicketDto model, CancellationToken token = default)
     {
         try
         {
@@ -76,10 +75,10 @@ public class StockTicketController : ControllerBase
         }
     }
 
-    [HttpPut("{id}")]
+    [HttpPut, Route("UpdateStockTicket")]
     [ProducesResponseType(StatusCodes.Status202Accepted, Type = typeof(StockTicketDto))]
     [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
-    public async Task<IActionResult> Put(Guid id, [FromBody] StockTicketDto model)
+    public async Task<IActionResult> UpdateStockTicket(Guid id, [FromBody] StockTicketDto model)
     {
         try
         {
@@ -98,11 +97,11 @@ public class StockTicketController : ControllerBase
         }
     }
 
-    [HttpDelete("{id}")]
+    [HttpDelete, Route("DeleteStockTicketById/{id}")]
     [ProducesResponseType(StatusCodes.Status202Accepted)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
-    public async Task<IActionResult> Delete(Guid id)
+    public async Task<IActionResult> DeleteStockTicketById(Guid id)
     {
         try
         {

@@ -15,6 +15,7 @@ using OMS.WMS.Company.Service.Core.Interfaces;
 using OMS.WMS.Company.Service.Handler.Retailers;
 using Serilog;
 using System.Globalization;
+using System.Text.Json.Serialization;
 
 Log.Logger = new LoggerConfiguration()
 .WriteTo.Console()
@@ -68,14 +69,14 @@ try
     // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerService();
-    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
-
-    JsonSerializerSettings settings = new()
+    builder.Services.AddControllers().AddJsonOptions(options =>
     {
-        NullValueHandling = NullValueHandling.Ignore,
-        ReferenceLoopHandling = ReferenceLoopHandling.Serialize
-    };
-    JsonConvert.DefaultSettings = () => settings;
+        options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+        options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+    });
+
+    builder.Services.AddSwaggerService();
+    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
 
     var app = builder.Build();
 
