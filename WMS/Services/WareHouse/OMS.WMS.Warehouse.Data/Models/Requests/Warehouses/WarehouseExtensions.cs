@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using OMS.WMS.Warehouse.Data.Models.Requests.MobileWarehouse;
 
 namespace OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
 

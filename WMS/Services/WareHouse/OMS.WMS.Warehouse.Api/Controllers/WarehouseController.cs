@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Warehouse.Data.Models.Requests.MobileWarehouse;
 using OMS.WMS.Warehouse.Data.Models.Requests.WarehouseLocations;
 using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
 using OMS.WMS.WareHouse.Service.Commands.WarehouseLocations;

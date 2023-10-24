@@ -5,7 +5,7 @@ using FluentValidation.Results;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
-using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
+using OMS.WMS.Warehouse.Data.Models.Requests.MobileWarehouse;
 using OMS.WMS.Warehouse.Data.Validators.Warehouses;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;

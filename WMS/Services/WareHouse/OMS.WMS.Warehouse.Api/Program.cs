@@ -1,6 +1,7 @@
 using BuildingBlocks.Infrastructure;
 using BuildingBlocks.Infrastructure.MappingManager;
 using BuildingBlocks.Infrastructure.Middleware;
+using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using FluentValidation;
 using FluentValidation.AspNetCore;
@@ -55,6 +56,7 @@ try
     builder.Services.AddTransient<IWarehouseLocationService, WarehouseLocationService>();
     builder.Services.AddTransient<IRegionService, RegionService>();
     builder.Services.AddTransient<ICompanyService, CompanyService>();
+    builder.Services.AddTransient<IReportManager, ReportManager>();
     builder.Services.AddAuthorization();
     builder.Services.AddFluentValidationAutoValidation();
     builder.Services.AddFluentValidationClientsideAdapters();
