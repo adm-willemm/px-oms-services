@@ -3,7 +3,7 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace OMS.WMS.Uom.Api.Filters
+namespace OMS.WMS.Inventory.Api.Filters 
 {
     using BuildingBlocks.Domain.Entities;
     using OMS.WMS.Inventory.Service.Contract;

@@ -54,6 +54,7 @@ namespace OMS.WMS.Inventory.Api
             services.AddScoped<AuthenticationFilter>();
             services.AddScoped<ValidateProductExistsFilter>();
             services.AddScoped<ValidateInventoryExistsFilter>(); 
+            services.AddScoped<ValidateUomExistsFilter>(); 
 
             services.AddValidationService<CreateProductRequest, CreateProductValidator>();
             services.AddValidationService<UpdateProductRequest, UpdateProductValidator>();

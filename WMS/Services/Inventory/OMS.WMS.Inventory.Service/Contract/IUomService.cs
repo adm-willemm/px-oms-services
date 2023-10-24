@@ -9,5 +9,5 @@ public interface IUomService
     Task<PageData<UOM>> GetUomsByFilterAsync(UomFiltersInputModel filters); 
     Task<UOM?> GetUomAsync(int uomId);  
     Task<UOM?> GetUomByIdAsync(int uomId);
-    Task<UOM?> GetUomByCategoryIdAsync(int categoryId);
+    Task<List<UOM>?> GetUomsByCategoryIdAsync(int uomCategoryId);
 }

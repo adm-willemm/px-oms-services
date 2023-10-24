@@ -2,6 +2,7 @@
 
 namespace OMS.WMS.Inventory.Service.Service;
 using BuildingBlocks.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Inventory.Service.Models.Input;
 
 public class UomService : IUomService
@@ -28,30 +29,22 @@ public class UomService : IUomService
 
     public async Task<UOM?> GetUomAsync(int uomId)  
     {
-        Expression<Func<UOM, bool>> filter = p => (p.IsActive && p.Id == uomId);
-
-        // Include related entities in the query
-        var uom = await _uomRepository.GetByIdAsync(
-            filter,
-            includeProperties: "UOMCategory"
+        var uom = await _uomRepository.GetByKeyAsync(
+                        filter => filter.IsActive && filter.Id == uomId,
+                        includeFunc: query => query.Include(e => e.UOMCategory)
         );
         return uom;
     }
-    public async Task<UOM?> GetUomByCategoryIdAsync(int categoryId)   
+    public async Task<List<UOM>?> GetUomsByCategoryIdAsync(int uomCategoryId)    
     {
-        Expression<Func<UOM, bool>> filter = p => (p.IsActive && p.UOMCategoryId == categoryId);
-
-        // Include related entities in the query
-        var uom = await _uomRepository.GetByIdAsync(
-            filter,
-            includeProperties: "UOMCategory"
-        );
-        return uom;
+        return await _uomRepository.GetAsync(
+                        filter => filter.IsActive && filter.UOMCategoryId == uomCategoryId,
+                        includeFunc: query => query.Include(e => e.UOMCategory));
     }
 
     public async Task<PageData<UOM>> GetUomsByFilterAsync(UomFiltersInputModel filters)  
     {
-        Expression<Func<UOM, bool>> filter = p => (p.IsActive);
+        Expression<Func<UOM, bool>> filter = p => p.IsActive;
 
         if (!string.IsNullOrWhiteSpace(filters.Search))
         { 
@@ -59,13 +52,10 @@ public class UomService : IUomService
         }
 
         // Include related entities in the query
-        var uoms = await _uomRepository.GetFilteredAndPagedAsync(
-            filter,
-            filters.PageNumber,
-            filters.PageSize,
-            includeProperties: "UOMCategory",
-            "Created"
-        );
+        var uoms = await _uomRepository.GetAsync(
+                            pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
+                            filter: filter,
+                            includeFunc: query => query.Include(e => e.UOMCategory));
 
         return uoms;
     }

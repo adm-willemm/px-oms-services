@@ -1,10 +1,10 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.AttributesManager;
+using OMS.WMS.Inventory.Api.Filters;
 using OMS.WMS.Inventory.Service.Infrastructure.Commands.UomCommands;
 using OMS.WMS.Inventory.Service.Infrastructure.Queries.UomQueries;
 using OMS.WMS.Inventory.Service.Models.Input;
 using OMS.WMS.Inventory.Service.Models.Output;
-using OMS.WMS.Uom.Api.Filters;
 using OMS.WMS.Uom.Api.Request;
 
 namespace OMS.WMS.Uom.Api.Controllers
@@ -91,7 +91,7 @@ namespace OMS.WMS.Uom.Api.Controllers
         [ProducesResponseType(typeof(UomOutputModel), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetUomByCategoryId([FromQuery] int Id)
         {
-            var data = await _mediator.Send(new GetUomByCategoryIdQuery(Id));
+            var data = await _mediator.Send(new GetUomsByCategoryIdQuery(Id));
             return StatusCode(data.ResponseCode, data); 
         }
     }

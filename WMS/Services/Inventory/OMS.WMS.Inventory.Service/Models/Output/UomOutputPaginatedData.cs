@@ -11,5 +11,12 @@ namespace OMS.WMS.Inventory.Service.Models.Output
         public List<UomOutputModel>? UomData { get; set; }
     }
 
-    public record UomOutputModel : BaseOutputModel { public int UOMCategoryId { get; set; } }
+    public record UomOutputModel : BaseOutputModel
+    {
+        public UomCategoryOutputModel? UOMCategory { get; set; }
+    }
+
+    public record UomCategoryOutputModel : BaseOutputModel
+    {
+    }
 }

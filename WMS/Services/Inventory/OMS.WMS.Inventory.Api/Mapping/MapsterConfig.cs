@@ -31,6 +31,10 @@ namespace OMS.WMS.Inventory.Api.Mapping
                 .NewConfig()
                 .Map(dest => dest.Id, src => src.UomId);
 
+            TypeAdapterConfig<CreateUomRequest, UOMDto>
+                .NewConfig()
+                .Map(dest => dest.IsActive, src => true);
+
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
         }
