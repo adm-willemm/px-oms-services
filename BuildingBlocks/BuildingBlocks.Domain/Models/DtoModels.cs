@@ -1357,7 +1357,7 @@ public partial class TitleDto : BaseDtoReferenceType<TitleDto, Entities.Title>
 }
 public class UOMDto : BaseDtoReferenceType<UOMDto, Entities.UOM>
 {
-    public int UOMCategoryId { get; set; }
+    public int? UOMCategoryId { get; set; }
     public List<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
     public UOMCategoryDto UOMCategory { get; set; } = null!;
 }

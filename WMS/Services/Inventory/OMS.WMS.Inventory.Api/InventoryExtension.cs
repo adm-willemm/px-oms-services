@@ -8,8 +8,6 @@ using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.Token;
 using BuildingBlocks.Infrastructure.Validation;
-using HealthChecks.UI.Client;
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
@@ -19,6 +17,8 @@ using OMS.WMS.Inventory.Api.Request;
 using OMS.WMS.Inventory.Api.Validators;
 using OMS.WMS.Inventory.Service.Contract;
 using OMS.WMS.Inventory.Service.Service;
+using OMS.WMS.Uom.Api.Request;
+using OMS.WMS.Uom.Api.Validators;
 using System.Globalization;
 using System.Reflection;
 using System.Text.Json.Serialization;
@@ -45,6 +45,7 @@ namespace OMS.WMS.Inventory.Api
             services.AddScoped<IAddonsService, AddonsService>();
             services.AddScoped<IProductService, ProductService>();
             services.AddScoped<IInventoryService, InventoryService>();
+            services.AddScoped<IUomService, UomService>();
 
             services.AddTransient<IGetQuery, BaseQuery>();
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IAddonsService))!));
@@ -53,6 +54,7 @@ namespace OMS.WMS.Inventory.Api
             services.AddScoped<AuthenticationFilter>();
             services.AddScoped<ValidateProductExistsFilter>();
             services.AddScoped<ValidateInventoryExistsFilter>(); 
+            services.AddScoped<ValidateUomExistsFilter>(); 
 
             services.AddValidationService<CreateProductRequest, CreateProductValidator>();
             services.AddValidationService<UpdateProductRequest, UpdateProductValidator>();
@@ -61,7 +63,9 @@ namespace OMS.WMS.Inventory.Api
             services.AddValidationService<CreateInventoryRequest, CreateInventoryValidator>();
             services.AddValidationService<UpdateInventoryRequest, UpdateInventoryValidator>();
             services.AddValidationService<DeleteInventoryRequest, DeleteInventoryValidator>();
-
+            services.AddValidationService<CreateUomRequest, CreateUomValidator>();
+            services.AddValidationService<UpdateUomRequest, UpdateUomValidator>();
+             
             services.AddSingleton<IReportManager, ReportManager>();
 
             services.AddValidationServiceFactory();

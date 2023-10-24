@@ -98,7 +98,6 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                 .Map(dest => dest.AddressCity, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.City : "")
                 .Map(dest => dest.GPSCoOrdinates, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.GPSCoOrdinates : "");
 
-
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
         }
