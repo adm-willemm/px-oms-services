@@ -2,6 +2,7 @@
 using BuildingBlocks.Infrastructure.MappingManager;
 using BuildingBlocks.Infrastructure.Middleware;
 using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.StockTicket.Api
 {
@@ -21,11 +22,17 @@ namespace OMS.WMS.StockTicket.Api
             services.AddControllers();
           
             services.AddEndpointsApiExplorer();
-            services.AddSwaggerGen(options=>
+            services.AddMapster(maxDepth: 2, withPreserve: false);
+            services.AddControllers().AddJsonOptions(options =>
             {
-                options.DocumentFilter<SwaggerDocExcludeFilter>();
+                options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
             });
-      
+
+
+            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            services.AddEndpointsApiExplorer();
+            
 
             services.RegisterDatabaseService(this.Configuration);
 
