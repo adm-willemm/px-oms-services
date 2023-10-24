@@ -39,7 +39,8 @@ public sealed class JobCardService : IJobCardService
                                                 .Include(e => e.CurrentStatus)
                                                 .Include(e => e.JobCardCaseDetail)
                                                 .Include(e => e.JobCardType)
-                                                .Include(e => e.JobCardStatusChanges));
+                                                .Include(e => e.JobCardStatusChanges)
+                                                .Include(e => e.JobCardOperatingTimes));
 
     public async Task<PageData<JobCard>> GetJobCardsByFilterAsync(GetJobCardByFiltersInputModel filters) 
     {
@@ -72,7 +73,8 @@ public sealed class JobCardService : IJobCardService
                                     .Include(e => e.CurrentStatus)
                                     .Include(e => e.JobCardCaseDetail)
                                     .Include(e => e.JobCardType)
-                                    .Include(e => e.JobCardStatusChanges),
+                                    .Include(e => e.JobCardStatusChanges)
+                                    .Include(e => e.JobCardOperatingTimes),
             orderBy: orderby => orderby.Created);
     }
 
