@@ -1,67 +1,39 @@
-﻿using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using FluentValidation.Results;
+﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Data;
-using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
 using OMS.WMS.Warehouse.Data.Validators.Warehouses;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.WareHouse.Service.Handlers.Warehouses;
+using BuildingBlocks.Domain.Entities;
 
 public class UpdateWarehouseHandler : IRequestHandler<UpdateWarehouseCommand, OMSResponse>
 {
     private readonly IWarehouseService _warehouseService;
-    private readonly OMSWMSDbContext _dbContext;
-    public UpdateWarehouseHandler(IWarehouseService warehouseService, OMSWMSDbContext oMSWMSDbContext)
+    private readonly IRegionService _regionService;
+    public UpdateWarehouseHandler(IWarehouseService warehouseService, IRegionService regionService)
     {
         _warehouseService = warehouseService;
-        _dbContext = oMSWMSDbContext;
+        _regionService = regionService;
     }
 
     public async Task<OMSResponse> Handle(UpdateWarehouseCommand request, CancellationToken cancellationToken)
     {
-        var wareHouseRequest = request.UpdateWarehouseRequest;
-
-        var validationResult = new UpdateWarehouseRequestValidator().Validate(wareHouseRequest);
+        var validationResult = new UpdateWarehouseRequestValidator().Validate(request.WarehouseDto);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var result = await _warehouseService.GetWarehouse(request.WarehouseId, request.CompanyId);
+        var result = await _warehouseService.GetWarehouse(request.WarehouseDto.Id, request.WarehouseDto.CompanyId);
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result);
 
-        var regionExists = await _dbContext.Regions.FirstOrDefaultAsync(x => x.Id == wareHouseRequest.RegionId, cancellationToken: cancellationToken);
+        var regionExists = await _regionService.GetRegionById(request.WarehouseDto.RegionId);
         if (regionExists.IsNull())
-            return OMSResponse.ErrorResponse("Region does not Exist");
+            return OMSResponse.ErrorResponse(CustomResponseMessages.NotFound("Region"));
 
-        result = UpdateWarehouse(result, wareHouseRequest);
-
-        if (!await _warehouseService.UpdateWarehouse(result))
+        if (!await _warehouseService.UpdateWarehouse(request.WarehouseDto.Adapt<Warehouse>()))
             return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.SuccessResponse(result.Adapt<WarehouseDto>());
-    }
-
-    private static BuildingBlocks.Domain.Entities.Warehouse UpdateWarehouse(BuildingBlocks.Domain.Entities.Warehouse warehouse, UpdateWarehouseRequest updateWarehouseRequest)
-    {
-        warehouse.RegionId = updateWarehouseRequest.RegionId;
-        warehouse.WarehouseTypeId = updateWarehouseRequest.WarehouseTypeId;
-        warehouse.ParentWarehouseId = updateWarehouseRequest.ParentWarehouseId;
-        warehouse.Code = updateWarehouseRequest.Code;
-        warehouse.Description = updateWarehouseRequest.Description;
-        warehouse.GPSLocation = updateWarehouseRequest.GPSLocation;
-        warehouse.Notes = updateWarehouseRequest.Notes;
-        warehouse.SageEvoTypeId = updateWarehouseRequest.SageEvoTypeId;
-        warehouse.CanReceive = updateWarehouseRequest.CanReceive;
-        warehouse.CanReceivePR = updateWarehouseRequest.CanReceivePR;
-        warehouse.CanDispatch = updateWarehouseRequest.CanDispatch;
-        warehouse.AllowBuyInto = updateWarehouseRequest.AllowBuyInto;
-        warehouse.AllowSellFrom = updateWarehouseRequest.AllowSellFrom;
-        warehouse.AllowNegativeStock = updateWarehouseRequest.AllowNegativeStock;
-        warehouse.AllowBinLocations = updateWarehouseRequest.AllowBinLocations;
-        return warehouse;
+        return OMSResponse.SuccessResponse(request.WarehouseDto);
     }
 }

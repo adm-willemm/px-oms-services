@@ -19,7 +19,7 @@ public class WarehouseLocationService : IWarehouseLocationService
 
     public async Task<WarehouseLocation> CreateWareHouseLocation(WarehouseLocation warehouseLocation)
     {
-        WarehouseLocation warehouse = new();
+        WarehouseLocation warehouse = null;
         var result = await _repositoryService.InsertAsync(warehouse);
         if (result.IsNull())
             return warehouse;
@@ -36,26 +36,26 @@ public class WarehouseLocationService : IWarehouseLocationService
 
     public async Task<WarehouseLocation> GetWareHouseLocationById(Guid id)
     {
-        WarehouseLocation warehouse = new();
+        WarehouseLocation warehouse = null;
         var result = await _repositoryService.GetSingleAsync(filter: x => x.Id == id);
         if (result.IsNull())
             return warehouse;
         return result;
     }
 
-    public async Task<WarehouseLocation> GetWarehouseLocationByBinNumber(string binNumber)
+    public async Task<WarehouseLocation> GetWarehouseLocationByBinNumber(Guid warehouseId, string binNumber)
     {
-        WarehouseLocation warehouse = new();
-        var result = await _repositoryService.GetSingleAsync(filter: x => x.BinNumber == binNumber);
+        WarehouseLocation warehouse = null;
+        var result = await _repositoryService.GetSingleAsync(filter: x => x.BinNumber == binNumber && x.WarehouseId == warehouseId);
         if (result.IsNull())
             return warehouse;
         return result;
     }
 
-    public async Task<WarehouseLocation> GetWarehouseLocationByStore(string store)
+    public async Task<WarehouseLocation> GetWarehouseLocationByStore(Guid warehouseId, string store)
     {
-        WarehouseLocation warehouse = new();
-        var result = await _repositoryService.GetSingleAsync(filter: x => x.Store == store);
+        WarehouseLocation warehouse = null;
+        var result = await _repositoryService.GetSingleAsync(filter: x => x.Store == store && x.WarehouseId == warehouseId);
         if (result.IsNull())
             return warehouse;
         return result;
@@ -75,7 +75,7 @@ public class WarehouseLocationService : IWarehouseLocationService
 
     public async Task<WarehouseLocation> GetWareHouseLocation(Guid id, Guid wareHouseId)
     {
-        WarehouseLocation warehouse = new();
+        WarehouseLocation warehouse = null;
         var result = await _repositoryService.GetSingleAsync(filter: x => x.Id == id && x.WarehouseId == wareHouseId);
         if (result.IsNull())
             return warehouse;

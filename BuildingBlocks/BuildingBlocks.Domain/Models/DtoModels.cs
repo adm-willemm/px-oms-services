@@ -4,14 +4,19 @@ namespace BuildingBlocks.Domain.Models;
 
 public class PaginationModel
 {
-    public int Page {get;set; } = 0;
-    public int PageSize { get; set; }
+    public int Page {get;set; } = 1;
+    public int PageSize { get; set; } = 20;
 }
 public class GetCompaniesFilter
 {
     public bool? IsActive { get; set; }
     public bool? Status { get; set; }
     public CompanyContextIdFilter CompanyContextId { get; set; } = CompanyContextIdFilter.None;
+}
+
+public class GetWarehousesFilter
+{
+    public bool? IsActive { get; set; }
 }
 public class GetRetailerProfileFilter
 {

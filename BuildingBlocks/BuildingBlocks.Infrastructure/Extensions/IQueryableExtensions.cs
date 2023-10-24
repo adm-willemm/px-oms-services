@@ -74,6 +74,33 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
                         .Include(c => c.CompanyBankDetails);
         }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Warehouse> ExtendWarehouseIncludes(this IQueryable<Warehouse> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Company)
+                        .Include(c => c.Inventories)
+                        .Include(c => c.StockTransactions)
+                        .Include(c => c.InverseParentWarehouse)
+                        .Include(c => c.MobileWarehouses)
+                        .Include(c => c.ParentWarehouse)
+                        .Include(c => c.Region).ThenInclude(c => c.Province)
+                        .Include(c => c.StockTakes)
+                        .Include(c => c.StockTicketFromWarehouses)
+                        .Include(c => c.StockTicketToWarehouses)
+                        .Include(c => c.WarehouseBarcodes)
+                        .Include(c => c.WarehouseCertificates)
+                        .Include(c => c.WarehouseLocations)
+                        .Include(c => c.WarehouseType);
+        }
+
+
         /// <summary>
         /// similarly.... see <see cref="ExtendCompanyIncludes(IQueryable{Company})"/>
         /// </summary>

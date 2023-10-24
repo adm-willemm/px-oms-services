@@ -1,13 +1,10 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
-using FluentValidation.Results;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
-using OMS.WMS.Warehouse.Data.Models.Requests.MobileWarehouse;
-using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
-using OMS.WMS.Warehouse.Data.Validators.Warehouses;
+using OMS.WMS.Warehouse.Data.Validators.MobileWarehouses;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
@@ -28,9 +25,7 @@ public class CreateMobileWarehouseHandler : IRequestHandler<CreateMobileWarehous
 
     public async Task<OMSResponse> Handle(CreateMobileWarehouseCommand request, CancellationToken cancellationToken)
     {
-        var wareHouseRequest = request.CreateMobileWarehouseRequest;
-
-        var validationResult = new CreateMobileWarehouseRequestValidator().Validate(wareHouseRequest);
+        var validationResult = new CreateMobileWarehouseRequestValidator().Validate(request.MobileWarehouseDto);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
@@ -46,8 +41,11 @@ public class CreateMobileWarehouseHandler : IRequestHandler<CreateMobileWarehous
         if (vehicleTypeExist.IsNull())
             return OMSResponse.CustomExistsResponse(vehicleTypeExist, "Vehicle Type Does Not Exist");
 
-        var createWareHouseResponse = await _warehouseService.CreateMobileWarehouse(wareHouseRequest.ToMobileWarehouseDb(request.CreateMobileWarehouseRequest.WarehouseId));
-        return OMSResponse.CreateResponse(createWareHouseResponse.IsNotNull().GetSpCreateResponse<MobileWarehouse>());
+        var createWareHouseResponse = await _warehouseService.CreateMobileWarehouse(request.MobileWarehouseDto.Adapt<MobileWarehouse>());
+
+        if (createWareHouseResponse.IsNull())
+            return OMSResponse.CustomResponse(false, CustomResponseMessages.NotCreated("Mobile Warehouse"));
+        return OMSResponse.CreatedResponse(createWareHouseResponse.Adapt<MobileWarehouseDto>());
     }
 
 }

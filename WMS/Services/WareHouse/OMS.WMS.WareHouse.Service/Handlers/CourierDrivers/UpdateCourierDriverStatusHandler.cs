@@ -1,7 +1,6 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.Warehouse.Data.Models.Requests.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Commands.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
@@ -16,15 +15,13 @@ public class UpdateCourierDriverStatusHandler : IRequestHandler<UpdateCourierDri
     }
     public async Task<OMSResponse> Handle(UpdateCourierDriverStatusCommand request, CancellationToken cancellationToken)
     {
-        var courierDriverRequest = request.UpdateCourierDriverStatusRequest;
-        var result = await _courierDriverService.GetCourierDriver(courierDriverRequest.CourierId, courierDriverRequest.PersonId);
+        var result = await _courierDriverService.GetCourierDriver(request.CourierDriverDto.CourierId, request.CourierDriverDto.PersonId);
         if (result.IsNull())
             return OMSResponse.CustomObjectExistsResponse(result);
 
-        result.IsActive = courierDriverRequest.IsActive;
-        if (!await _courierDriverService.UpdateCourierDriver(result))
-            return OMSResponse.CustomResponse(false, message: CourierDriverCustomMessages.CourierDrivertatusNotUpdated);
+        if (!await _courierDriverService.UpdateCourierDriver(request.CourierDriverDto.Adapt<CourierDriver>()))
+           return OMSResponse.CustomResponse(false, CustomResponseMessages.NotUpdated("Courier Driver"));
 
-        return OMSResponse.SuccessResponse(result.Adapt<CourierDriverDto>());
+        return OMSResponse.SuccessResponse(request.CourierDriverDto);
     }
 }
