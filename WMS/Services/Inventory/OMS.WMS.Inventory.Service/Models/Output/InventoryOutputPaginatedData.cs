@@ -1,14 +1,15 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json.Serialization;
 
 namespace OMS.WMS.Inventory.Service.Models.Output
 {
 
     public record InventoryOutputPaginatedData : PageDetails
     {
-        public int TotalInventories { get; set; } = 0;  
+        public int TotalInventories { get; set; } = 0;
 
-        [JsonProperty(Order = 2)]
+        [JsonPropertyOrder(2)]
         public List<InventoryOutputModel>? InventoryData { get; set; }
+
     }
 
     public record InventoryOutputModel 

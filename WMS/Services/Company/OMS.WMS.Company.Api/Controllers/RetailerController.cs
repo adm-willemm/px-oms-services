@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Company.Data.Requests.Retailer;
-using OMS.WMS.Company.Data.Requests.Retailers;
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Service.Command.Retailer;
 using OMS.WMS.Company.Service.Query.Retailer;
 using OMS.WMS.Company.Service.Query.RetailerUtilities;
@@ -15,20 +14,20 @@ public class RetailerController : ControllerBase
     public RetailerController(IMediator mediator) => _mediator = mediator;
 
     [HttpGet, Route("GetRetailers")]
-    public async Task<IActionResult> GetAllRetailerProfiles([FromQuery] GetRetailerFilter getRetailerFilter, int page = 1, int pageSize = 20)
+    public async Task<IActionResult> GetAllRetailerProfiles([FromQuery] GetRetailerProfileFilter filter, int page = 1, int pageSize = 20)
     {
-        var response = await _mediator.Send(new GetAllRetailerProfilesQuery(page, pageSize, getRetailerFilter));
+        var response = await _mediator.Send(new GetAllRetailerProfilesQuery(page, pageSize, filter));
         return StatusCode(response.ResponseCode, response);
     }
    
-    [HttpGet, Route("GetRetailerByRetailerId/{retailerId}")]
+    [HttpGet, Route("GetRetailerProfileByRetailerId/{retailerId}")]
     public async Task<IActionResult> GetRetailerByRetailerId(string retailerId)
     {
         var response = await _mediator.Send(new GetRetailerByRetailerIdQuery(retailerId));
         return StatusCode(response.ResponseCode, response);
     }
   
-    [HttpGet, Route("GetRetailerById/{id}")]
+    [HttpGet, Route("GetRetailerProfileById/{id}")]
     public async Task<IActionResult> GetRetailerById(Guid id)
     {
         var response = await _mediator.Send(new GetRetailerByIdQuery(id));
@@ -42,7 +41,7 @@ public class RetailerController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
-    [HttpGet, Route("GetTerminalById/{terminalId}")]
+    [HttpGet, Route("GetRetailerTerminalById/{terminalId}")]
     public async Task<IActionResult> GetTerminalById(Guid terminalId)
     {
         var response = await _mediator.Send(new GetTerminalByIdQuery(terminalId));
@@ -63,7 +62,7 @@ public class RetailerController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
-    [HttpGet, Route("GetAllRetailerStatus")]
+    [HttpGet, Route("GetRetailerProfileStatuses")]
     public async Task<IActionResult> GetAllRetailerStatus()
     {
         var response = await _mediator.Send(new GetAllRetailerStatusQuery());
@@ -72,65 +71,65 @@ public class RetailerController : ControllerBase
 
     [Produces("application/json")]
     [HttpPost, Route("CreateRetailer")]
-    public async Task<IActionResult> CreateRetailer(CreateRetailerProfileRequest createRetailerProfileRequest)
+    public async Task<IActionResult> CreateRetailer(BuildingBlocks.Domain.Models.RetailerProfileDto model)
     {
-        var response = await _mediator.Send(new CreateRetailerCommand(createRetailerProfileRequest));
+        var response = await _mediator.Send(new CreateRetailerCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
-    [HttpPost, Route("CreateTeller")]
-    public async Task<IActionResult> CreateTeller(CreateTellerRequest createTellerRequest)
+    [HttpPost, Route("CreateRetailerTeller")]
+    public async Task<IActionResult> CreateTeller(BuildingBlocks.Domain.Models.RetailerTellerDto model)
     {
-        var response = await _mediator.Send(new CreateTellerCommand(createTellerRequest));
+        var response = await _mediator.Send(new CreateTellerCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
-    [HttpPost, Route("CreateTerminal")]
-    public async Task<IActionResult> CreateTerminal(CreateTerminalRequest createTerminalRequest)
+    [HttpPost, Route("CreateRetailerTerminal")]
+    public async Task<IActionResult> CreateTerminal(BuildingBlocks.Domain.Models.RetailerTerminalDto model)
     {
-        var response = await _mediator.Send(new CreateTerminalCommand(createTerminalRequest));
+        var response = await _mediator.Send(new CreateTerminalCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    //[Produces("application/json")]
+    //[HttpPatch, Route("UpdateTellerStatus")]
+    //public async Task<IActionResult> UpdateTellerStatus(UpdateTellerStatusRequest updateTellerStatusRequest)
+    //{
+    //    var response = await _mediator.Send(new UpdateTellerStatusCommand(updateTellerStatusRequest));
+    //    return StatusCode(response.ResponseCode, response);
+    //}
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateRetailerTeller")]
+    public async Task<IActionResult> UpdateTeller(BuildingBlocks.Domain.Models.RetailerTellerDto model)
+    {
+        var response = await _mediator.Send(new UpdateTellerCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateTellerStatus")]
-    public async Task<IActionResult> UpdateTellerStatus(UpdateTellerStatusRequest updateTellerStatusRequest)
+    [HttpPatch, Route("UpdateRetailerTerminal")]
+    public async Task<IActionResult> UpdateTerminal(BuildingBlocks.Domain.Models.RetailerTerminalDto model)
     {
-        var response = await _mediator.Send(new UpdateTellerStatusCommand(updateTellerStatusRequest));
+        var response = await _mediator.Send(new UpdateTerminalCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
-    [Produces("application/json")]
-    [HttpPatch, Route("UpdateTeller")]
-    public async Task<IActionResult> UpdateTeller(UpdateTellerRequest updateTellerRequest)
-    {
-        var response = await _mediator.Send(new UpdateTellerCommand(updateTellerRequest));
-        return StatusCode(response.ResponseCode, response);
-    }
-
-    [Produces("application/json")]
-    [HttpPatch, Route("UpdateTerminal")]
-    public async Task<IActionResult> UpdateTerminal(UpdateTerminalRequest terminalRequest)
-    {
-        var response = await _mediator.Send(new UpdateTerminalCommand(terminalRequest));
-        return StatusCode(response.ResponseCode, response);
-    }
-
-    [Produces("application/json")]
-    [HttpPatch, Route("UpdateRetailerStatus")]
-    public async Task<IActionResult> UpdateRetailerStatus(UpdateRetailerStatusRequest updateRetailerStatusRequest)
-    {
-        var response = await _mediator.Send(new UpdateRetailerProfileStatusCommand(updateRetailerStatusRequest));
-        return StatusCode(response.ResponseCode, response);
-    }
+    //[Produces("application/json")]
+    //[HttpPatch, Route("UpdateRetailerStatus")]
+    //public async Task<IActionResult> UpdateRetailerStatus(UpdateRetailerStatusRequest updateRetailerStatusRequest)
+    //{
+    //    var response = await _mediator.Send(new UpdateRetailerProfileStatusCommand(updateRetailerStatusRequest));
+    //    return StatusCode(response.ResponseCode, response);
+    //}
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateRetailerProfile")]
-    public async Task<IActionResult> UpdateRetailerProfile(UpdateRetailerProfileRequest updateRetailerProfileRequest)
+    public async Task<IActionResult> UpdateRetailerProfile(BuildingBlocks.Domain.Models.RetailerProfileDto model)
     {
-        var response = await _mediator.Send(new UpdateRetailerProfileCommand(updateRetailerProfileRequest));
+        var response = await _mediator.Send(new UpdateRetailerProfileCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 

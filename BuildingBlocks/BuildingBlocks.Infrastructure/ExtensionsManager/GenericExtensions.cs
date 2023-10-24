@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.Configuration;
-using Newtonsoft.Json;
+using System.Text.Json;
 using System.Diagnostics.CodeAnalysis;
 
 namespace BuildingBlocks.Infrastructure.ExtensionsManager;
@@ -34,7 +34,7 @@ public static class GenericTypeExtensions
         {
             return default;
         }
-        return JsonConvert.DeserializeObject<T>(json);
+        return JsonSerializer.Deserialize<T>(json);
     }
 
     public static string? SerializeJson<T>(this T json)
@@ -43,19 +43,11 @@ public static class GenericTypeExtensions
         {
             return default;
         }
-        return JsonConvert.SerializeObject(json, Formatting.None,
-            new JsonSerializerSettings { 
-                        NullValueHandling = NullValueHandling.Ignore,
-                        ReferenceLoopHandling = ReferenceLoopHandling.Serialize
-            });
+        return JsonSerializer.Serialize(json, new JsonSerializerOptions { WriteIndented = false });
     }
     public static string SerializeValueJson<T>(this T json)
     {
-        return JsonConvert.SerializeObject(json, Formatting.None,
-            new JsonSerializerSettings { 
-                        NullValueHandling = NullValueHandling.Ignore,
-                        ReferenceLoopHandling = ReferenceLoopHandling.Serialize
-            });
+        return JsonSerializer.Serialize(json, new JsonSerializerOptions { WriteIndented = false });
     }
 
     public static T BindConfigSection<T>(this IConfiguration configuration) where T : new()

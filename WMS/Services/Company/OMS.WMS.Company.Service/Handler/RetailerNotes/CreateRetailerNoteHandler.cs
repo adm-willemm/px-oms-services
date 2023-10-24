@@ -15,11 +15,12 @@ public class CreateRetailerNoteHandler : IRequestHandler<CreateRetailerNoteComma
         _retailerNoteService = retailerNoteService;
         _retailerService = retailerService;
     }
-    public async Task<OMSResponse> Handle(CreateRetailerNoteCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateRetailerNoteCommand command, CancellationToken cancellationToken)
     {
-        var response = await _retailerNoteService.CreateRetailerNote(request.CreateRetailerNoteRequest.Adapt<RetailerNote>());
-        if (response.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.Adapt<RetailerNoteDto>());
+        var instance = await _retailerNoteService.CreateRetailerNote(command.model.Adapt<RetailerNote>());
+        if (instance.IsNull())
+            return OMSResponse.SuccessResponse(instance.Adapt<RetailerNoteDto>());
+
+        return OMSResponse.CustomResponse(false);
     }
 }

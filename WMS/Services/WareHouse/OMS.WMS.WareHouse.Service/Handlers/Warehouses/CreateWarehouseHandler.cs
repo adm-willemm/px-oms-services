@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
-using FluentValidation.Results;
 using OMS.WMS.Warehouse.Data.Models;
 using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
 using OMS.WMS.Warehouse.Data.Validators.Warehouses;
@@ -28,7 +27,7 @@ public class CreateWarehouseHandler : IRequestHandler<CreateWarehouseCommand, OM
     {
         var wareHouseRequest = request.CreateWarehouseRequest;
 
-        var validationResult = ValidateRequest(wareHouseRequest);
+        var validationResult = new CreateWarehouseRequestValidator().Validate(wareHouseRequest);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
@@ -52,6 +51,4 @@ public class CreateWarehouseHandler : IRequestHandler<CreateWarehouseCommand, OM
         return OMSResponse.CreatedResponse(createWareHouseResponse.ToWarehouseResponse());
     }
 
-    private static ValidationResult ValidateRequest(CreateWarehouseRequest createWarehouseRequest)
-     => new CreateWarehouseRequestValidator().Validate(createWarehouseRequest);
 }

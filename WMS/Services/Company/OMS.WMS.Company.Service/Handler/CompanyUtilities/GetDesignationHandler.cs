@@ -13,7 +13,7 @@ public class GetDesignationHandler : IRequestHandler<GetDesignationQuery, OMSRes
         _companyUtilityService = companyUtilityService;
     }
 
-    public async Task<OMSResponse> Handle(GetDesignationQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetDesignationQuery query, CancellationToken cancellationToken)
     {
         var response = await _companyUtilityService.GetDesignation();
         return OMSResponse.CustomExistsResponse(response.Adapt<List<DesignationDto>>());

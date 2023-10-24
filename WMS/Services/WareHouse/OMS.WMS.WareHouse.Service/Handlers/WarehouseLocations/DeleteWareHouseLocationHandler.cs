@@ -21,7 +21,6 @@ public class DeleteWareHouseLocationHandler : IRequestHandler<DeleteWareHouseLoc
           return OMSResponse.ErrorResponse("Warehouse Location does not Exist");
 
         wareHouseLocation.IsDeleted = true;
-        wareHouseLocation.IsActive = false;
 
         if (!await _warehouseLocationService.UpdateWareHouseLocation(wareHouseLocation))
             return OMSResponse.CustomResponse(false);

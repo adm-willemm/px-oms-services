@@ -1,3 +1,3 @@
 ﻿namespace OMS.WMS.Company.Service.Query.RetailerNotes;
 
-public record GetRetailerNotesQuery(Guid RetailerId) : IRequest<OMSResponse>;
+public record GetRetailerNotesQuery(Guid CompanyId) : IRequest<OMSResponse>;

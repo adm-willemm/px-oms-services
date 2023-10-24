@@ -1,5 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Company.Data.Requests.Companies;
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Service.Command.Company;
 using OMS.WMS.Company.Service.Query.Company;
 
@@ -14,17 +14,17 @@ public class CompanyAddressController : ControllerBase
 
     [Produces("application/json")]
     [HttpPost, Route("CreateCompanyAddress")]
-    public async Task<IActionResult> CreateCompanyAddress(CreateCompanyAddressRequest createCompanyAddressRequest)
+    public async Task<IActionResult> CreateCompanyAddress(CompanyAddressDto model)
     {
-        var response = await _mediator.Send(new CreateCompanyAddressCommand(createCompanyAddressRequest));
+        var response = await _mediator.Send(new CreateCompanyAddressCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateCompanyAddress")]
-    public async Task<IActionResult> UpdateCompanyAddress(UpdateCompanyAddressRequest updateCompanyAddressRequest)
+    public async Task<IActionResult> UpdateCompanyAddress(CompanyAddressDto model)
     {
-        var response = await _mediator.Send(new UpdateCompanyAddressCommand(updateCompanyAddressRequest));
+        var response = await _mediator.Send(new UpdateCompanyAddressCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 

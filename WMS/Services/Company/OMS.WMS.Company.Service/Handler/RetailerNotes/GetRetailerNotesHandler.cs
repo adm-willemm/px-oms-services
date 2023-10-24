@@ -13,9 +13,9 @@ public class GetRetailerNotesHandler : IRequestHandler<GetRetailerNotesQuery, OM
         _retailerNoteService = retailerNoteService;
     }
 
-    public async Task<OMSResponse> Handle(GetRetailerNotesQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetRetailerNotesQuery query, CancellationToken cancellationToken)
     {
-        var response = await _retailerNoteService.GetRetailerNotesByRetailerId(request.RetailerId);
+        var response = await _retailerNoteService.GetRetailerNotesByRetailerId(query.CompanyId);
         return OMSResponse.CustomExistsResponse(response.Adapt<List<RetailerNoteDto>>());
     }
 }

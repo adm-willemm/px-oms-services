@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Enums;
+using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Inventory.Service.Models.Input;
 using System.Linq.Expressions;
 
@@ -32,17 +33,14 @@ public class ProductService : IProductService
         return data;
     }
 
-    public async Task<Product?> GetProductAsync(Guid productId)
-    {
-        Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.Id == productId);
-
-        // Include related entities in the query
-        var product = await _productRepository.GetByIdAsync(
-            filter,
-            includeProperties: "ProductCategory,ProductClass,ProductStatus,ProductType,Supplier"
-        );
-        return product;
-    }
+    public async Task<Product?> GetProductAsync(Guid productId) 
+        => await _productRepository.GetByKeyAsync(
+                                    filter: filter => filter.IsActive && filter.Id == productId,
+                                    includeFunc: query => query.Include(e => e.ProductCategory)
+                                                            .Include(e => e.ProductClass)
+                                                            .Include(e => e.ProductStatus)
+                                                            .Include(e => e.ProductType)
+                                                            .Include(e => e.Supplier));
 
     public async Task<PageData<Product>> GetProductsByFilterAsync(ProductsFiltersInputModel filters)
     {
@@ -51,43 +49,39 @@ public class ProductService : IProductService
         if (!string.IsNullOrWhiteSpace(filters.ProductStatusIds))
         {
             var productStatusIdsArray = filters.ProductStatusIds.Split(',').Select(int.Parse);
-            filter = filter.And(p => productStatusIdsArray.Contains(p.ProductStatusId)); 
+            filter = filter.And(p => productStatusIdsArray.Contains(p.ProductStatusId));
         }
-                
         if (!string.IsNullOrWhiteSpace(filters.ProductClassIds))
         {
             var productStatusIdsArray = filters.ProductClassIds.Split(',').Select(int.Parse);
-            filter = filter.And(p => productStatusIdsArray.Contains(p.ProductClassId)); 
+            filter = filter.And(p => productStatusIdsArray.Contains(p.ProductClassId));
         }
-        
         if (!string.IsNullOrWhiteSpace(filters.ProductTypeIds))
         {
             var productTypeIdsArray = filters.ProductTypeIds.Split(',').Select(int.Parse);
             filter = filter.And(p => productTypeIdsArray.Contains(p.ProductTypeId));
         }
-
         if (!string.IsNullOrWhiteSpace(filters.CategoryIds))
         {
             var categoryIdsArray = filters.CategoryIds.Split(',').Select(int.Parse);
             filter = filter.And(p => categoryIdsArray.Contains(p.ProductCategoryId));
         }
-
         if (!string.IsNullOrWhiteSpace(filters.Search))
         {
             filter = filter.And(p => p.Description.Contains(filters.Search));
         }
 
         // Include related entities in the query
-        var crmCases = await _productRepository.GetFilteredAndPagedAsync(
-            filter,
-            filters.PageNumber,
-            filters.PageSize,
-            includeProperties: "ProductCategory,ProductClass,ProductStatus,ProductType,Supplier",
-            "Created"
-        );
-
-        return crmCases;
-    } 
+        return await _productRepository.GetAsync(
+                            pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
+                            filter: filter,
+                            includeFunc: query => query.Include(e => e.ProductCategory)
+                                                    .Include(e => e.ProductClass)
+                                                    .Include(e => e.ProductStatus)
+                                                    .Include(e => e.ProductType)
+                                                    .Include(e => e.Supplier),
+                            orderBy: orderby => orderby.Created);
+    }
     
     public async Task<PageData<Product>> GetProductsForExportByFilterAsync(ProductCsvExportInputModel filters)
     {
@@ -98,34 +92,31 @@ public class ProductService : IProductService
             var productStatusIdsArray = filters.ProductStatusIds.Split(',').Select(int.Parse);
             filter = filter.And(p => productStatusIdsArray.Contains(p.ProductStatusId)); 
         }
-        
         if (filters.ProductTypeIds.IsNotNullOrEmpty())
         {
             var productTypeIdsArray = filters.ProductTypeIds.Split(',').Select(int.Parse);
             filter = filter.And(p => productTypeIdsArray.Contains(p.ProductTypeId));
         }
-
         if (filters.CategoryIds.IsNotNullOrEmpty())
         {
             var categoryIdsArray = filters.CategoryIds.Split(',').Select(int.Parse);
             filter = filter.And(p => categoryIdsArray.Contains(p.ProductCategoryId));
         }
-
         if (filters.IsActive.IsNotNull())
         {
             filter = filter.And(p => p.IsActive == filters.IsActive);
         }
 
         // Include related entities in the query
-        var crmCases = await _productRepository.GetFilteredAndPagedAsync(
-            filter,
-            filters.PageNumber,
-            filters.PageSize,
-            includeProperties: "ProductCategory,ProductClass,ProductStatus,ProductType,Supplier",
-            "Created"
-        );
-
-        return crmCases;
+        return await _productRepository.GetAsync(
+                                pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
+                                filter: filter,
+                                includeFunc: query => query.Include(e => e.ProductCategory)
+                                                        .Include(e => e.ProductClass)
+                                                        .Include(e => e.ProductStatus)
+                                                        .Include(e => e.ProductType)
+                                                        .Include(e => e.Supplier),
+                                orderBy: orderby => orderby.Created);
     }
 
     public async Task<SpResponse> UpdateProductAsync(Product product)

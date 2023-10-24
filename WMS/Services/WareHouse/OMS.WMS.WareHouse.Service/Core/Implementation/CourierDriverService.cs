@@ -20,10 +20,10 @@ public class CourierDriverService : ICourierDriverService
     => await _repositoryService.InsertAsync(courierDriver);
 
     public async Task<CourierDriver> GetCourierDriver(Guid courierId, Guid personId)
-    => await _repositoryService.GetAsync(x => x.CourierId == courierId && x.PersonId == personId);
+    => await _repositoryService.GetSingleAsync(filter: x => x.CourierId == courierId && x.PersonId == personId);
 
     public async Task<CourierDriver> GetCourierDriverByPersonId(Guid personId)
-    => await _repositoryService.GetAsync(x => x.PersonId == personId);
+    => await _repositoryService.GetSingleAsync(filter: x => x.PersonId == personId);
 
     public async Task<IEnumerable<CourierDriver>> GetCourierDriverByCompanyId(Guid companyId)
     {

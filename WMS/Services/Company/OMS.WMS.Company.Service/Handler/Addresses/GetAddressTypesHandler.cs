@@ -12,7 +12,7 @@ public class GetAddressTypesHandler : IRequestHandler<GetAddressTypesQuery, OMSR
     {
         _contactService = contactService;
     }
-    public async Task<OMSResponse> Handle(GetAddressTypesQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetAddressTypesQuery query, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetAddressTypes();
         return OMSResponse.CustomExistsResponse(response.Adapt<List<AddressTypeDto>>());

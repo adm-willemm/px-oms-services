@@ -10,10 +10,11 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using OMS.WMS.UserProfile.Api.Mapping;
-using OMS.WMS.UserProfile.Service.Contract;
-using OMS.WMS.UserProfile.Service.Service;
+using OMS.WMS.UserProfile.Api.Request;
+using OMS.WMS.UserProfile.Api.Validators;
 using System.Globalization;
 using System.Reflection;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.UserProfile.Api
 {
@@ -31,14 +32,15 @@ namespace OMS.WMS.UserProfile.Api
 
             services.Configure<IdentityConfig>(config);
             services.AddHttpContextAccessor();
+
             services.AddHttpClient();
 
-            services.AddTransient<ICreateUpdateQuery, BaseQuery>();
             services.AddTransient<IGetQuery, BaseQuery>();
-
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IPersonService))!));
 
             services.AddScoped<ValidationFilter>();
+
+            services.AddValidationService<CreateDeviceUserRequest, CreateDeviceUserValidator>();
 
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();
@@ -47,30 +49,30 @@ namespace OMS.WMS.UserProfile.Api
 
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
             services.AddScoped<IPersonService, PersonService>();
+            services.AddScoped<IDeviceUserService, DeviceUserService>();
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
 
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
-            services.AddScoped<ITokenManager, TokenManager>();
+            services.AddTransient<ITokenManager, TokenManager>();
 
             services.RegisterDatabaseService(Configuration);
-            services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
+            services.AddTransient(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
             services.AddCors(options =>
             {
-                options.AddPolicy(name: "AllowAllReq",
-                                 policy =>
-                                 {
-                                     policy.AllowAnyOrigin()
-                                           .AllowAnyHeader()
-                                           .AllowAnyMethod();
-                                 });
+                options.AddPolicy("AllowAllOriginsPolicy", policy =>
+                {
+                    policy.AllowAnyOrigin()
+                           .AllowAnyMethod()
+                           .AllowAnyHeader();
+                });
             });
 
             services.AddResponseCaching();
 
-            services.ConfigureSwaggerUI("User Profile API", "v1", "OMS User Profile API Services.", new OpenApiContact
+            services.ConfigureSwaggerUI("User Profile API", "v1", "User Profile API Services.", new OpenApiContact
             {
                 Name = "iThuba."
             });
@@ -102,9 +104,10 @@ namespace OMS.WMS.UserProfile.Api
 
 
             services.AddAuthorization();
-            services.AddControllers().AddNewtonsoftJson(options =>
+            services.AddControllers().AddJsonOptions(options =>
             {
-                options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+                options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
             });
 
             services.AddRouting(opt => opt.LowercaseUrls = true);
@@ -115,7 +118,11 @@ namespace OMS.WMS.UserProfile.Api
         {
             HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
 
-            var myAllowedOrigins = "_myAllowedOrigins";
+            // Configure the HTTP request pipeline.
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
 
             // Configure the HTTP request pipeline.
             app.BuildSwagger();
@@ -129,12 +136,12 @@ namespace OMS.WMS.UserProfile.Api
                 SupportedUICultures = supportedCultures,
             });
 
+            app.UseCors("AllowAllOriginsPolicy");
             app.UseRouting();
-            app.UseCors(myAllowedOrigins);
+
             app.UseHttpsRedirection();
             app.UseResponseCaching();
 
-            //app.UseMiddleware<AuthorizationMiddleware>();
             app.UseAuthentication();
             app.UseAuthorization();
         }

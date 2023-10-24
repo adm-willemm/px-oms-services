@@ -21,14 +21,14 @@ public class CreateWareHouseLocationHandler : IRequestHandler<CreateWareHouseLoc
 
     public async Task<OMSResponse> Handle(CreateWareHouseLocationCommand request, CancellationToken cancellationToken)
     {
+        var wareHouseRequest = request.CreateWarehouseLocationRequest;
+        var validationResult = new CreateWarehouseLocationRequestValidator().Validate(wareHouseRequest);
+        if (!validationResult.IsValid)
+            return OMSResponse.BadRequestResponse(validationResult.Errors);
+
         var wareHouse = await _warehouseService.GetWarehouseById(request.WarehouseId);
         if (wareHouse.IsNull())
             return OMSResponse.ErrorResponse("Warehouse does not Exist");
-
-        var wareHouseRequest = request.CreateWarehouseLocationRequest;
-        var validationResult = ValidateRequest(wareHouseRequest);
-        if (!validationResult.IsValid)
-            return OMSResponse.BadRequestResponse(validationResult.Errors);
 
         var wareHouseLocation = await _locationService.GetWarehouseLocationByBinNumber(wareHouseRequest.BinNumber);
         if (wareHouseLocation.IsNotNull())
@@ -43,7 +43,4 @@ public class CreateWareHouseLocationHandler : IRequestHandler<CreateWareHouseLoc
             return OMSResponse.CustomResponse(false, data: "We Could Not Create The Warehouse Location at This time. Please try again later.");
         return OMSResponse.SuccessResponse(createWareHouseResponse.Adapt<WarehouseLocationDto>());
     }
-
-    private static ValidationResult ValidateRequest(CreateWarehouseLocationRequest createWarehouseRequest)
-     => new CreateWarehouseLocationRequestValidator().Validate(createWarehouseRequest);
 }

@@ -13,14 +13,13 @@ public class DeleteAddressHandler : IRequestHandler<DeleteAddressCommand, OMSRes
 
     public async Task<OMSResponse> Handle(DeleteAddressCommand request, CancellationToken cancellationToken)
     {
-        var address = await _contactService.GetAddressById(request.AddressId);
-        if (address.IsNull())
-            return OMSResponse.CustomExistsResponse(address, CustomResponseMessages.NotFound("Address"));
+        var instance = await _contactService.GetAddressById(request.AddressId);
+        if (instance.IsNull())
+            return OMSResponse.CustomExistsResponse(instance, "Address record not found!");
 
-        address.IsActive = false;
-        address.IsDeleted = true;
+        instance.IsDeleted = true;
+        var result = await _contactService.UpdateAddress(instance);
 
-        var result = await _contactService.UpdateAddress(address);
         return OMSResponse.CustomResponse(result);
     }
 }

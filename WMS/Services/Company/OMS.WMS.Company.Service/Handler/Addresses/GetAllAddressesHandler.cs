@@ -15,15 +15,9 @@ public class GetAllAddressesHandler : IRequestHandler<GetAllAddressesQuery, OMSR
         _contactService = contactService;
     }
 
-    public async Task<OMSResponse> Handle(GetAllAddressesQuery request, CancellationToken cancellationToken)
-    {   
-        var response = await _contactService.GetAddresses(request.Page, request.PageSize);
-        return OMSResponse.CustomExistsResponse(new AddressListResponse
-        {
-            Addresses = response.Item1.Adapt<List<AddressDto>>(),
-            CurrentPage = request.Page,
-            PageSize = request.PageSize,
-            TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)
-        });
+    public async Task<OMSResponse> Handle(GetAllAddressesQuery query, CancellationToken cancellationToken)
+    {
+        var response = await _contactService.GetAddresses(query.Page, query.PageSize);
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<AddressDto>>());
     }
 }

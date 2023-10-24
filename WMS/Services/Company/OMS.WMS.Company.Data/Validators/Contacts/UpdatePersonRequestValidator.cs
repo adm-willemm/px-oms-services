@@ -1,9 +1,9 @@
-﻿using FluentValidation;
-using OMS.WMS.Company.Data.Requests.Contact;
+﻿using BuildingBlocks.Domain.Models;
+using FluentValidation;
 
 namespace OMS.WMS.Company.Data.Validators.Contacts;
 
-public class UpdatePersonRequestValidator : AbstractValidator<UpdatePersonRequest>
+public class UpdatePersonRequestValidator : AbstractValidator<PersonDto>
 {
     public UpdatePersonRequestValidator()
     {

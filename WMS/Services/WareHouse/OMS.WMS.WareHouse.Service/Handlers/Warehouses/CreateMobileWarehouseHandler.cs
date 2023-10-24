@@ -30,7 +30,7 @@ public class CreateMobileWarehouseHandler : IRequestHandler<CreateMobileWarehous
     {
         var wareHouseRequest = request.CreateMobileWarehouseRequest;
 
-        var validationResult = ValidateRequest(wareHouseRequest);
+        var validationResult = new CreateMobileWarehouseRequestValidator().Validate(wareHouseRequest);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
@@ -50,6 +50,4 @@ public class CreateMobileWarehouseHandler : IRequestHandler<CreateMobileWarehous
         return OMSResponse.CreateResponse(createWareHouseResponse.IsNotNull().GetSpCreateResponse<MobileWarehouse>());
     }
 
-    private static ValidationResult ValidateRequest(CreateMobileWarehouseRequest createMobileWarehouseRequest)
-    => new CreateMobileWarehouseRequestValidator().Validate(createMobileWarehouseRequest);
 }

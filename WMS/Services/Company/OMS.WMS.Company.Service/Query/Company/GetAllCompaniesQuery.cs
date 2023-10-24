@@ -1,5 +1,5 @@
-﻿using OMS.WMS.Company.Data.Requests.Companies;
+﻿using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.Company.Service.Query.Company;
 
-public record GetAllCompaniesQuery(int Page, int PageSize, GetCompanyFilter Filter = null) : IRequest<OMSResponse> { }
+public record GetAllCompaniesQuery(PaginationModel pagination, GetCompaniesFilter Filter = null) : IRequest<OMSResponse> { }

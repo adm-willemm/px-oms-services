@@ -1,4 +1,7 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Service;
+﻿
+using Microsoft.EntityFrameworkCore;
+
+namespace OMS.WMS.CaseManagement.Service.Service;
 
 public sealed class CrmCaseService : ICrmCaseService
 {
@@ -31,49 +34,48 @@ public sealed class CrmCaseService : ICrmCaseService
         return result.GetSpDeleteResponse<CRMCase>();
     }
 
-    public async Task<CRMCase?> GetCaseByIdAsync(Guid caseId)
-    {
-        Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.Id == caseId);
-
-        // Include related entities in the query
-        var crmCase = await _caseRepository.GetByIdAsync(
-            filter,
-            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company,CompanyAddress,CompanyContactPerson"
-        );
-        return crmCase;
-    }
+    public async Task<CRMCase?> GetCaseByIdAsync(Guid caseId) 
+        => await _caseRepository.GetByKeyAsync(
+                        filter => filter.IsActive && filter.Id == caseId,
+                        includeFunc: query => query.Include(e => e.CRMCaseProblemType)
+                                                .Include(e => e.CRMCasePriority)
+                                                .Include(e => e.CRMCaseCategory)
+                                                .Include(e => e.CRMCaseRequestType)
+                                                .Include(e => e.CRMCaseType)
+                                                .Include(e => e.CRMCaseResolutionType)
+                                                .Include(e => e.CRMCaseServiceType)
+                                                .Include(e => e.CRMCaseProblemReason)
+                                                .Include(e => e.CRMCaseStatus)
+                                                .Include(e => e.Company)
+                                                .Include(e => e.CompanyAddress)
+                                                .Include(e => e.CompanyContactPerson));
 
     public async Task<PageData<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters)
     {
-        Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted && p.IsActive);
+        Expression<Func<CRMCase, bool>> filter = e => e.IsActive;
 
-        if (filters.CaseTypeIds.IsNotNullOrEmpty())
-        {
-            var caseTypeIdsArray = filters.CaseTypeIds.Split(',').Select(int.Parse);
-            filter = filter.And(p => caseTypeIdsArray.Contains(p.CRMCaseTypeId));
-        }
+        var typeIds = filters.CaseTypeIds.Split(',').Select(int.Parse);
+        filter = string.IsNullOrEmpty(filters.CaseTypeIds) ? filter : filter.And(p => typeIds.Contains(p.CRMCaseTypeId));
+        var statusIds = filters.CaseStatusIds.Split(',').Select(int.Parse);
+        filter = string.IsNullOrEmpty(filters.CaseStatusIds) ? filter : filter.And(p => statusIds.Contains(p.CRMCaseStatusId));
+        filter = string.IsNullOrEmpty(filters.Search) ? filter : filter.And(p => p.Description.Contains(filters.Search));
 
-        if (filters.CaseStatusIds.IsNotNullOrEmpty())
-        {
-            var caseStatusIdsArray = filters.CaseStatusIds.Split(',').Select(int.Parse);
-            filter = filter.And(p => caseStatusIdsArray.Contains(p.CRMCaseStatusId));
-        }
-
-        if (filters.Search.IsNotNullOrEmpty())
-        {
-            filter = filter.And(p => p.Description.Contains(filters.Search));
-        }
-
-        // Include related entities in the query
-        var crmCases = await _caseRepository.GetFilteredAndPagedAsync(
-            filter,
-            filters.PageNumber,
-            filters.PageSize,
-            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company,CompanyAddress,CompanyContactPerson",
-            "Created"
-        );
-
-        return crmCases;
+        return await _caseRepository.GetAsync(
+                            pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
+                            filter: filter,
+                            includeFunc: query => query.Include(e => e.CRMCaseProblemType)
+                                                    .Include(e => e.CRMCasePriority)
+                                                    .Include(e => e.CRMCaseCategory)
+                                                    .Include(e => e.CRMCaseRequestType)
+                                                    .Include(e => e.CRMCaseType)
+                                                    .Include(e => e.CRMCaseResolutionType)
+                                                    .Include(e => e.CRMCaseServiceType)
+                                                    .Include(e => e.CRMCaseProblemReason)
+                                                    .Include(e => e.CRMCaseStatus)
+                                                    .Include(e => e.Company)
+                                                    .Include(e => e.CompanyAddress)
+                                                    .Include(e => e.CompanyContactPerson),
+                            orderBy: orderby => orderby.Created);
     }
     public async Task<PageData<CRMCase>> GetCasesForExportByFilterAsync(CaseCsvExportInputModel filters)   
     {
@@ -84,28 +86,31 @@ public sealed class CrmCaseService : ICrmCaseService
             var caseTypeIdsArray = filters.CaseTypeIds.Split(',').Select(int.Parse);
             filter = filter.And(p => caseTypeIdsArray.Contains(p.CRMCaseTypeId));
         }
-
         if (filters.CaseStatusIds.IsNotNullOrEmpty())
         {
             var caseStatusIdsArray = filters.CaseStatusIds.Split(',').Select(int.Parse);
             filter = filter.And(p => caseStatusIdsArray.Contains(p.CRMCaseStatusId));
         }
-
         if (filters.IsActive.IsNotNull())
         {
             filter = filter.And(p => p.IsActive == filters.IsActive);
         }
 
         // Include related entities in the query
-        var crmCases = await _caseRepository.GetFilteredAndPagedAsync(
-            filter,
-            filters.PageNumber,
-            filters.PageSize,
-            includeProperties: "CRMCaseProblemType,CRMCasePriority,CRMCaseCategory,CRMCaseRequestType,CRMCaseType,CRMCaseResolutionType,CRMCaseServiceType,CRMCaseProblemReason,CRMCaseStatus,Company",
-            "Created"
-        );
-
-        return crmCases;
+        return await _caseRepository.GetAsync(
+                            pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
+                            filter: filter,
+                            includeFunc: query => query.Include(e => e.CRMCaseProblemType)
+                                                    .Include(e => e.CRMCasePriority)
+                                                    .Include(e => e.CRMCaseCategory)
+                                                    .Include(e => e.CRMCaseRequestType)
+                                                    .Include(e => e.CRMCaseType)
+                                                    .Include(e => e.CRMCaseResolutionType)
+                                                    .Include(e => e.CRMCaseServiceType)
+                                                    .Include(e => e.CRMCaseProblemReason)
+                                                    .Include(e => e.CRMCaseStatus)
+                                                    .Include(e => e.Company),
+                            orderBy: orderby => orderby.Created);
     }
 
     public async Task<SpResponse> AddCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam, CRMCase crmCase)
