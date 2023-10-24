@@ -1,11 +1,8 @@
-﻿using MediatR;
+﻿using BuildingBlocks.Domain.Models;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Warehouse.Data.Models.Requests.CourierDrivers;
-using OMS.WMS.Warehouse.Data.Models.Requests.Couriers;
 using OMS.WMS.WareHouse.Service.Commands.Courier;
-using OMS.WMS.WareHouse.Service.Commands.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Commands.Couriers;
-using OMS.WMS.WareHouse.Service.Query.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Query.Couriers;
 
 namespace OMS.WMS.Warehouse.Api.Controllers;
@@ -15,29 +12,26 @@ namespace OMS.WMS.Warehouse.Api.Controllers;
 public class CourierController : ControllerBase
 {
     private readonly IMediator _mediator;
-    public CourierController(IMediator mediator)
-    {
-        _mediator = mediator;
-    }
+    public CourierController(IMediator mediator) => _mediator = mediator;
 
     [Produces("application/json")]
-    [HttpPost, Route("CreateCourier/{companyId}")]
-    public async Task<IActionResult> CreateCourier(CreateCourierRequest createCourierRequest, Guid companyId)
+    [HttpPost, Route("CreateCourier")]
+    public async Task<IActionResult> CreateCourier(CourierDto courierDto)
     {
-        var response = await _mediator.Send(new CreateCourierCommand(createCourierRequest, companyId));
+        var response = await _mediator.Send(new CreateCourierCommand(courierDto));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateCourier/{companyId}")]
-    public async Task<IActionResult> UpdateCourier(UpdateCourierRequest updateCourierRequest, Guid companyId)
+    [HttpPatch, Route("UpdateCourier")]
+    public async Task<IActionResult> UpdateCourier(CourierDto courierDto)
     {
-        var response = await _mediator.Send(new UpdateCourierCommand(updateCourierRequest, companyId));
+        var response = await _mediator.Send(new UpdateCourierCommand(courierDto));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 
     [Produces("application/json")]
-    [HttpGet, Route("GetCourierByCompanyId/{companyId}")]
+    [HttpGet, Route("GetCourierByCompanyId")]
     public async Task<IActionResult> GetCourierByCompanyId(Guid companyId)
     {
         var response = await _mediator.Send(new GetCourierByCompanyIdQuery(companyId));
@@ -50,29 +44,5 @@ public class CourierController : ControllerBase
     {
         var response = await _mediator.Send(new GetAllCouriersQuery(page, pageSize));
         return StatusCode(response.ResponseCode, response.ResponseData);
-    }
-
-    [Produces("application/json")]
-    [HttpPost, Route("CreateCourierDriver/{companyId}")]
-    public async Task<IActionResult> CreateCourierDriver(CreateCourierDriverRequest createCourierDriverRequest, Guid companyId)
-    {
-        var response = await _mediator.Send(new CreateCourierDriverCommand(createCourierDriverRequest, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
-    }
-
-    [Produces("application/json")]
-    [HttpGet, Route("GetCourierDriversByCompanyId/{companyId}")]
-    public async Task<IActionResult> GetCourierDriversByCompanyId(Guid companyId)
-    {
-        var response = await _mediator.Send(new GetCourierDriverByCompanyIdQuery(companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
-    }
-
-    [Produces("application/json")]
-    [HttpPatch, Route("UpdateCourierDriverStatus/{companyId}")]
-    public async Task<IActionResult> UpdateCourierDriverStatus(UpdateCourierDriverStatusRequest updateCourierDriverStatusRequest, Guid companyId)
-    {
-        var response = await _mediator.Send(new UpdateCourierDriverStatusCommand(updateCourierDriverStatusRequest, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
-    }
+    }       
 }

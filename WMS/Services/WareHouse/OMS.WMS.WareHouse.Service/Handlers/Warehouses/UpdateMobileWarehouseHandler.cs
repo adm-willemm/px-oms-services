@@ -1,12 +1,7 @@
 ﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
-using FluentValidation.Results;
 using Mapster;
-using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Data;
-using OMS.WMS.Warehouse.Data.Models.Requests.MobileWarehouse;
-using OMS.WMS.Warehouse.Data.Validators.Warehouses;
+using OMS.WMS.Warehouse.Data.Validators.MobileWarehouses;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
@@ -14,48 +9,43 @@ namespace OMS.WMS.WareHouse.Service.Handlers.Warehouses;
 
 public class UpdateMobileWarehouseHandler : IRequestHandler<UpdateMobileWarehouseCommand, OMSResponse>
 {
+    private readonly IMobileWarehouseService _mobileWarehouseService;  
     private readonly IWarehouseService _warehouseService; 
     private readonly IVehicleTypeService _vehicleTypeService;
-    private readonly OMSWMSDbContext _dbContext;
-    public UpdateMobileWarehouseHandler(IWarehouseService warehouseService, OMSWMSDbContext dbContext,
-                                        IVehicleTypeService vehicleTypeService)
+    private readonly IPersonService _personService;
+    public UpdateMobileWarehouseHandler(IWarehouseService warehouseService, IVehicleTypeService vehicleTypeService,
+                                        IMobileWarehouseService mobileWarehouseService, IPersonService personService)
     {
         _warehouseService = warehouseService;
-        _dbContext = dbContext;
         _vehicleTypeService = vehicleTypeService;
+        _personService = personService;
+        _mobileWarehouseService = mobileWarehouseService;
     }
 
     public async Task<OMSResponse> Handle(UpdateMobileWarehouseCommand request, CancellationToken cancellationToken)
     {
-        var wareHouseRequest = request.UpdateMobileWarehouseRequest;
-
-        var validationResult = new UpdateMobileWarehouseRequestValidator().Validate(wareHouseRequest);
+        var validationResult = new UpdateMobileWarehouseRequestValidator().Validate(request.MobileWarehouseDto);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var wareHouseExist = await _warehouseService.GetWarehouse(request.UpdateMobileWarehouseRequest.WarehouseId, request.UpdateMobileWarehouseRequest.CompanyId);
-        if (wareHouseExist.IsNull())
-            return OMSResponse.CustomExistsResponse(wareHouseExist, "Warehouse Is Not Assigned To Company");
+        var warehouseExists = await _warehouseService.GetWarehouseById(request.MobileWarehouseDto.WarehouseId);
+        if (warehouseExists.IsNull())
+            return OMSResponse.CustomExistsResponse(warehouseExists, CustomResponseMessages.NotFound("Warehouse"));
 
-        var vehicleTypeExist = await _vehicleTypeService.GetVehicleTypeById(wareHouseRequest.VehicelTypeId);
-        if (vehicleTypeExist.IsNull())
-            return OMSResponse.CustomExistsResponse(vehicleTypeExist, "Vehicle Type Does Not Exist");
-
-        var mobileWarehouseExists = await _warehouseService.GetMobileWarehouse(request.UpdateMobileWarehouseRequest.WarehouseId, wareHouseRequest.RegistrationNo);
-        if (mobileWarehouseExists.IsNull())
-            return OMSResponse.CustomExistsResponse(mobileWarehouseExists, "Mobile Warehouse Does Not Exists");
-
-        var personExists = await _dbContext.People.FirstOrDefaultAsync(x => x.Id == wareHouseRequest.PersonId && x.CompanyId == request.UpdateMobileWarehouseRequest.CompanyId, cancellationToken: cancellationToken);
+        var personExists = await _personService.GetPersonById(request.MobileWarehouseDto.PersonId, warehouseExists.CompanyId);
         if (personExists.IsNull())
-            return OMSResponse.CustomExistsResponse(personExists, "Person Does Not Exist In Company");           
+            return OMSResponse.CustomExistsResponse(personExists, CustomResponseMessages.NotFound("Person"));          
 
+        var vehicleTypeExist = await _vehicleTypeService.GetVehicleTypeById(request.MobileWarehouseDto.VehicelTypeId);
+        if (vehicleTypeExist.IsNull())
+            return OMSResponse.CustomExistsResponse(vehicleTypeExist, CustomResponseMessages.NotFound("Vehicle Type"));
 
-        mobileWarehouseExists.PersonId = wareHouseRequest.PersonId;
-        mobileWarehouseExists.VehicelTypeId = wareHouseRequest.VehicelTypeId;
-        mobileWarehouseExists.MakeModel = wareHouseRequest.MakeModel;
-        mobileWarehouseExists.RegistrationNo = wareHouseRequest.RegistrationNo;
+        var wareHouseExist = await _mobileWarehouseService.GetMobileWarehouse(request.MobileWarehouseDto.WarehouseId, request.MobileWarehouseDto.PersonId);
+        if (wareHouseExist.IsNotNull())
+            return OMSResponse.CustomExistsResponse(wareHouseExist, CustomResponseMessages.AlreadyExists("Mobile Warehouse and Person"));
 
-        var updateWarehouseResponse = await _warehouseService.UpdateMobileWarehouse(mobileWarehouseExists);
-        return OMSResponse.UpdateResponse(mobileWarehouseExists.IsNotNull().GetSpUpdateResponse<MobileWarehouse>());
+        if (!await _mobileWarehouseService.UpdateMobileWarehouse(request.MobileWarehouseDto.Adapt<MobileWarehouse>()))
+            return OMSResponse.CustomResponse(false, CustomResponseMessages.NotUpdated("Mobile Warehouse"));
+        return OMSResponse.SuccessResponse(request.MobileWarehouseDto);
     }
 }

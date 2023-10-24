@@ -2,8 +2,6 @@
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Data;
 using OMS.WMS.Warehouse.Data.Validators.MobileWarehouses;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
@@ -12,15 +10,17 @@ namespace OMS.WMS.WareHouse.Service.Handlers.Warehouses;
 
 public class CreateMobileWarehouseHandler : IRequestHandler<CreateMobileWarehouseCommand, OMSResponse>
 {
+    private readonly IMobileWarehouseService _mobileWarehouseService;
     private readonly IWarehouseService _warehouseService;
     private readonly IVehicleTypeService _vehicleTypeService;
-    private readonly OMSWMSDbContext _dbContext;
-    public CreateMobileWarehouseHandler(IWarehouseService warehouseService, OMSWMSDbContext dbContext, 
-                                        IVehicleTypeService vehicleTypeService)
+    private readonly IPersonService _personService;
+    public CreateMobileWarehouseHandler(IMobileWarehouseService mobileWarehouseService, IVehicleTypeService vehicleTypeService, IPersonService personService,
+                                        IWarehouseService warehouseService)
     {
-        _warehouseService = warehouseService;
-        _dbContext = dbContext;
+        _mobileWarehouseService = mobileWarehouseService;
         _vehicleTypeService = vehicleTypeService;
+        _personService = personService;
+        _warehouseService = warehouseService;
     }
 
     public async Task<OMSResponse> Handle(CreateMobileWarehouseCommand request, CancellationToken cancellationToken)
@@ -29,19 +29,23 @@ public class CreateMobileWarehouseHandler : IRequestHandler<CreateMobileWarehous
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var personExists = await _dbContext.People.FirstOrDefaultAsync(x => x.Id == wareHouseRequest.PersonId && x.CompanyId == request.CreateMobileWarehouseRequest.CompanyId,cancellationToken: cancellationToken);
+        var warehouseExists = await _warehouseService.GetWarehouseById(request.MobileWarehouseDto.WarehouseId);
+        if (warehouseExists.IsNull())
+            return OMSResponse.CustomExistsResponse(warehouseExists, CustomResponseMessages.NotFound("Warehouse"));
+
+        var personExists = await _personService.GetPersonById(request.MobileWarehouseDto.PersonId, warehouseExists.CompanyId);
         if (personExists.IsNull())
-            return OMSResponse.CustomExistsResponse(personExists, "Person Does Not Exist In Company");
+            return OMSResponse.CustomExistsResponse(personExists, CustomResponseMessages.NotFound("Person"));
 
-        var wareHouseExist = await _warehouseService.GetWarehouse(request.CreateMobileWarehouseRequest.WarehouseId, request.CreateMobileWarehouseRequest.CompanyId);
-        if (wareHouseExist.IsNull())
-            return OMSResponse.CustomExistsResponse(wareHouseExist, "Warehouse Is Not Assigned To Company");
+        var wareHouseExist = await _mobileWarehouseService.GetMobileWarehouse(request.MobileWarehouseDto.WarehouseId, request.MobileWarehouseDto.PersonId);
+        if (wareHouseExist.IsNotNull())
+            return OMSResponse.CustomExistsResponse(wareHouseExist, CustomResponseMessages.AlreadyExists("Mobile Warehouse and Person"));
 
-        var vehicleTypeExist = await _vehicleTypeService.GetVehicleTypeById(wareHouseRequest.VehicleTypeId);
+        var vehicleTypeExist = await _vehicleTypeService.GetVehicleTypeById(request.MobileWarehouseDto.VehicelTypeId);
         if (vehicleTypeExist.IsNull())
-            return OMSResponse.CustomExistsResponse(vehicleTypeExist, "Vehicle Type Does Not Exist");
+            return OMSResponse.CustomExistsResponse(vehicleTypeExist, CustomResponseMessages.NotFound("Vehicle Type"));
 
-        var createWareHouseResponse = await _warehouseService.CreateMobileWarehouse(request.MobileWarehouseDto.Adapt<MobileWarehouse>());
+        var createWareHouseResponse = await _mobileWarehouseService.CreateMobileWarehouse(request.MobileWarehouseDto.Adapt<MobileWarehouse>());
 
         if (createWareHouseResponse.IsNull())
             return OMSResponse.CustomResponse(false, CustomResponseMessages.NotCreated("Mobile Warehouse"));

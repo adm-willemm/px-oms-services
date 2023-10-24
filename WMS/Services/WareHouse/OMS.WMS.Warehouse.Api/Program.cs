@@ -58,6 +58,8 @@ try
     builder.Services.AddTransient<IRegionService, RegionService>();
     builder.Services.AddTransient<ICompanyService, CompanyService>();
     builder.Services.AddTransient<IReportManager, ReportManager>();
+    builder.Services.AddTransient<IPersonService, PersonService>();
+    builder.Services.AddTransient<IMobileWarehouseService, MobileWarehouseService>();
     builder.Services.AddAuthorization();
     builder.Services.AddFluentValidationAutoValidation();
     builder.Services.AddFluentValidationClientsideAdapters();
