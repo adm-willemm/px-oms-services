@@ -11,7 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="7.0.3" />
-    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.17.0" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.18.1" />
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
   </ItemGroup>
 
@@ -20,11 +20,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\WareHouse\OMS.WMS.Warehouse.Api\OMS.WMS.Warehouse.Api.csproj" />
     <ProjectReference Include="..\OMS.WMS.Services.StockTicket\OMS.WMS.Services.StockTicket.csproj" />
   </ItemGroup>
 
 	<Target Name="SwaggerPostBuildTarget" AfterTargets="Build">
-		<Exec Command="dotnet tool restore"></Exec>		
+		<Exec Command="dotnet tool restore"></Exec>
 	</Target>
 
 </Project>
