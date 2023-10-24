@@ -1,8 +1,8 @@
 ﻿using BuildingBlocks.Domain.Models.Request;
 using BuildingBlocks.Infrastructure.Report;
-using OMS.WMS.JobCardManagement.Service.Infrastructure.Queries.CrmJobCard;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmJobCard;
 
-namespace OMS.WMS.JobCardManagement.Service.Infrastructure.Handlers.CrmJobCard;
+namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmJobCard;
 
 public class ExportJobCardToCsvHandler : IRequestHandler<GetJobCardsExportFilterQuery, ReportResponse>
 {

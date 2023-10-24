@@ -3,7 +3,7 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace OMS.WMS.JobCardManagement.Api.Filters
+namespace OMS.WMS.CaseManagement.Api.Filters
 {
     public class ValidateJobCardExistsFilter : IAsyncActionFilter
     {

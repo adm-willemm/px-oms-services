@@ -23,7 +23,19 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
         {
             var mappedJobCard = command.Model.Adapt((JobCard)existingJobCard);
 
-            operation = await _jobCardService.UpdateJobCardAsync(mappedJobCard);
+            if (mappedJobCard.CurrentStatusId != command.Model.CurrentStatusId)
+            {
+                var statusChange = new JobCardStatusChange
+                {
+                    IsActive = true,
+                    JobCardId = mappedJobCard.Id,
+                    JobCardStatusId = mappedJobCard.CurrentStatusId,
+                    CreatedBy = command.Model.ActionBy,
+                    Created = command.Model.ActionDate,
+                };
+                mappedJobCard.JobCardStatusChanges.Add(statusChange);
+                operation = await _jobCardService.UpdateJobCardAsync(mappedJobCard);
+            }
         }
         return OMSResponse.UpdateResponse(operation);
     }

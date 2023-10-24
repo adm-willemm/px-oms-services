@@ -21,8 +21,6 @@
         public int JobCardTypeId { get; set; }
         public int CurrentStatusId { get; set; }
         public Guid? AssignedToId { get; set; }
-        public DateTimeOffset? Modified { get; set; }
-        public Guid? ModifiedBy { get; set; }
         public CrmJobCardOperatingTime? JobCardOperatingTime { get; set; }
     }
 
