@@ -28,7 +28,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public virtual CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
         public virtual CrmJobCardType? JobCardType { get; set; }
         public virtual ICollection<CrmJobCardStatusChange>? JobCardStatusChanges { get; set; }
-        public virtual ICollection<JobCardOperatingTime>? JobCardOperatingTimes { get; set; } 
+        public virtual ICollection<CrmJobCardOperatingTime>? JobCardOperatingTimes { get; set; } 
     }
 
 
