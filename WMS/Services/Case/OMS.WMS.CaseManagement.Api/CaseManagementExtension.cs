@@ -41,6 +41,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddScoped<ValidationFilter>();
             services.AddScoped<ValidateCaseExistsFilter>();
             services.AddScoped<ValidateCaseNoteExistsFilter>();
+            services.AddScoped<ValidateJobCardExistsFilter>();
 
             services.AddValidationService<CreateCaseRequest, CreateCaseValidator>();
             services.AddValidationService<UpdateCaseRequest, UpdateCaseValidator>();
@@ -50,6 +51,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddValidationService<UpdateCaseNoteRequest, UpdateCaseNoteValidator>(); 
             services.AddValidationService<DeleteCaseNoteRequest, DeleteCaseNoteValidator>();
             services.AddValidationService<DeleteCaseRequest, DeleteCaseValidator>();
+            services.AddValidationService<UpdateJobCardRequest, UpdateJobCardValidator>();
 
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();
