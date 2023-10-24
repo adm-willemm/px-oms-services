@@ -21,8 +21,6 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpGet, Route("GetAllStockTickets")]
-    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllStockTickets(CancellationToken token = default)
     {
         try
@@ -37,8 +35,6 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpGet, Route("GetStockTicketById/{id}")]
-    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetStockTicketById(Guid id, CancellationToken token = default)
     {
         try
@@ -53,9 +49,6 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpPost, Route("CreateStockTicket")]
-    [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(StockTicketDto))]
-    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status201Created)]
     public async Task<IActionResult> CreateStockTicket([FromBody] StockTicketDto model, CancellationToken token = default)
     {
         try
@@ -76,8 +69,6 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpPut, Route("UpdateStockTicket")]
-    [ProducesResponseType(StatusCodes.Status202Accepted, Type = typeof(StockTicketDto))]
-    [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(StockTicketDto))]
     public async Task<IActionResult> UpdateStockTicket(Guid id, [FromBody] StockTicketDto model)
     {
         try
@@ -98,9 +89,6 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpDelete, Route("DeleteStockTicketById/{id}")]
-    [ProducesResponseType(StatusCodes.Status202Accepted)]
-    [ProducesResponseType(StatusCodes.Status204NoContent)]
-    [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<IActionResult> DeleteStockTicketById(Guid id)
     {
         try
