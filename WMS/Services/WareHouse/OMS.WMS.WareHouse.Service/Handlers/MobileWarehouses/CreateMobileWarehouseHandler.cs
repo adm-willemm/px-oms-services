@@ -6,7 +6,7 @@ using OMS.WMS.Warehouse.Data.Validators.MobileWarehouses;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
-namespace OMS.WMS.WareHouse.Service.Handlers.Warehouses;
+namespace OMS.WMS.WareHouse.Service.Handlers.MobileWarehouses;
 
 public class CreateMobileWarehouseHandler : IRequestHandler<CreateMobileWarehouseCommand, OMSResponse>
 {

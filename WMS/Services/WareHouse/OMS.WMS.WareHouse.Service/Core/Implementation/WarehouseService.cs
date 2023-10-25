@@ -62,10 +62,8 @@ public class WarehouseService : IWarehouseService
     }
 
     public async Task<bool> UpdateWarehouse(Warehouse warehouse)
-    => await _repositoryService.UpdateAsync(warehouse);
-
-  
-
+    => await _repositoryService.UpdateAsync(warehouse);       
+    
     public async Task<Warehouse> GetWarehouseById(Guid id)
     {
         Warehouse warehouse = null;

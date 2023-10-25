@@ -5,12 +5,12 @@ using OMS.WMS.Warehouse.Data.Validators.MobileWarehouses;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
-namespace OMS.WMS.WareHouse.Service.Handlers.Warehouses;
+namespace OMS.WMS.WareHouse.Service.Handlers.MobileWarehouses;
 
 public class UpdateMobileWarehouseHandler : IRequestHandler<UpdateMobileWarehouseCommand, OMSResponse>
 {
-    private readonly IMobileWarehouseService _mobileWarehouseService;  
-    private readonly IWarehouseService _warehouseService; 
+    private readonly IMobileWarehouseService _mobileWarehouseService;
+    private readonly IWarehouseService _warehouseService;
     private readonly IVehicleTypeService _vehicleTypeService;
     private readonly IPersonService _personService;
     public UpdateMobileWarehouseHandler(IWarehouseService warehouseService, IVehicleTypeService vehicleTypeService,
@@ -34,7 +34,7 @@ public class UpdateMobileWarehouseHandler : IRequestHandler<UpdateMobileWarehous
 
         var personExists = await _personService.GetPersonById(request.MobileWarehouseDto.PersonId, warehouseExists.CompanyId);
         if (personExists.IsNull())
-            return OMSResponse.CustomExistsResponse(personExists, CustomResponseMessages.NotFound("Person"));          
+            return OMSResponse.CustomExistsResponse(personExists, CustomResponseMessages.NotFound("Person"));
 
         var vehicleTypeExist = await _vehicleTypeService.GetVehicleTypeById(request.MobileWarehouseDto.VehicelTypeId);
         if (vehicleTypeExist.IsNull())

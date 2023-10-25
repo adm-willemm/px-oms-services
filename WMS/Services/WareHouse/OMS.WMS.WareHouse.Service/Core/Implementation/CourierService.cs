@@ -1,19 +1,18 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
-using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Data;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
+using System.Linq.Expressions;
 
 namespace OMS.WMS.WareHouse.Service.Core.Implementation;
 
 public class CourierService : ICourierService
 {
     private readonly IRepositoryService<Courier> _repositoryService;
-    private readonly OMSWMSDbContext _dbContext;
-    public CourierService(IRepositoryService<Courier> repositoryService, OMSWMSDbContext dbContext)
+    public CourierService(IRepositoryService<Courier> repositoryService)
     {
         _repositoryService = repositoryService;
-        _dbContext = dbContext;
     }
 
     public async Task<Courier> CreateCourier(Courier courier)
@@ -25,13 +24,9 @@ public class CourierService : ICourierService
     public async Task<bool> UpdateCourier(Courier courier)
     => await _repositoryService.UpdateAsync(courier);
 
-    public async Task<IEnumerable<Courier>> GetAllCouriers(int page, int pageSize)
+    public async Task<PageData<Courier>> GetAllCouriers(PaginationModel paginationModel)
     {
-        var response = _dbContext.Couriers.AsQueryable();
-
-        response.Skip((page - 1) * pageSize)
-        .Take(pageSize);
-
-        return await response.ToArrayAsync();
+        Expression<Func<Courier, bool>> query_filter = null;
+        return await _repositoryService.GetAsync(paginationModel, query_filter, query => query.ExtendCourierIncludes());
     }
 }

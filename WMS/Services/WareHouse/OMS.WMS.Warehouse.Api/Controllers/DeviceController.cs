@@ -16,9 +16,9 @@ public class DeviceController : ControllerBase
 
     [Produces("application/json")]
     [HttpGet, Route("GetDevicesByCompanyId/{companyId}")]
-    public async Task<IActionResult> GetDevicesByCompanyId(Guid companyId)
+    public async Task<IActionResult> GetDevicesByCompanyId([FromQuery]PaginationModel paginationModel,Guid companyId)
     {
-        var response = await _mediator.Send(new GetDeviceByCompanyIdQuery(companyId));
+        var response = await _mediator.Send(new GetDeviceByCompanyIdQuery(paginationModel, companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 

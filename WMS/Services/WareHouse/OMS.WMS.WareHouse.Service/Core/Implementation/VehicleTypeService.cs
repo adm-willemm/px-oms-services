@@ -18,7 +18,7 @@ public class VehicleTypeService : IVehicleTypeService
 
     public async Task<VehicleType> GetVehicleTypeById(int vehicleTypeId)
     {
-        VehicleType vehicleType = new();
+        VehicleType vehicleType = null;
         var vehicle = await _repositoryService.GetSingleAsync(filter: x => x.Id == vehicleTypeId);
         if (vehicle.IsNull())
             return vehicleType;

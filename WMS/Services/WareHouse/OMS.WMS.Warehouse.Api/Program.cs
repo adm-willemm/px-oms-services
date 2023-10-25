@@ -46,7 +46,6 @@ try
     });
     builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreateCourierHandler>());
     builder.Services.RegisterDatabaseService(builder.Configuration);
-    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
     builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
     builder.Services.AddTransient<ICourierDriverService, CourierDriverService>();
     builder.Services.AddTransient<ICourierService, CourierService>();
@@ -70,15 +69,17 @@ try
 
     // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();
-    builder.Services.AddSwaggerService();
+    
     builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
 
     JsonSerializerSettings settings = new()
     {
         NullValueHandling = NullValueHandling.Ignore,
-        ReferenceLoopHandling = ReferenceLoopHandling.Serialize
+        ReferenceLoopHandling = ReferenceLoopHandling.Ignore
     };
     JsonConvert.DefaultSettings = () => settings;
+
+    builder.Services.AddSwaggerService();
 
 
     var app = builder.Build();

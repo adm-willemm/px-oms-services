@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using Mapster;
+using OMS.WMS.Warehouse.Data.Models.Responses.Devices;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using OMS.WMS.WareHouse.Service.Query.Device;
 
@@ -15,9 +16,13 @@ public class GetDeviceByCompanyIdHandler : IRequestHandler<GetDeviceByCompanyIdQ
 
     public async Task<OMSResponse> Handle(GetDeviceByCompanyIdQuery request, CancellationToken cancellationToken)
     {
-        var response = await _deviceService.GetDeviceByCompanyId(request.CompanyId);
-        if (response?.Count() < 1)
-            return OMSResponse.CustomExistsResponse(response);
-        return OMSResponse.SuccessResponse(response.Adapt<IEnumerable<DeviceDto>>());
+        var response = await _deviceService.GetDeviceByCompanyId(request.PaginationModel, request.CompanyId);
+        return OMSResponse.CustomExistsResponse(new DeviceListResponse
+        {
+            Devices = response.EntityData?.Adapt<List<DeviceDto>>(),
+            CurrentPage = request.PaginationModel.Page,
+            PageSize = request.PaginationModel.PageSize,
+            TotalPages = (int)Math.Ceiling(response.TotalCount / (double)request.PaginationModel.PageSize)
+        });
     }
 }

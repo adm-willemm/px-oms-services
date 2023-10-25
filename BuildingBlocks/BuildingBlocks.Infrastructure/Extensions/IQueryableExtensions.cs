@@ -100,6 +100,43 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.WarehouseType);
         }
 
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Courier> ExtendCourierIncludes(this IQueryable<Courier> query)
+        {
+            return query.Include(c => c.Company)
+                        .Include(c => c.CourierDrivers);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Device> ExtendDeviceIncludes(this IQueryable<Device> query)
+        {
+            return query.Include(c => c.Company)
+                        .Include(c => c.DeviceStatus)
+                        .Include(c => c.DeviceType);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CourierDriver> ExtendCourierDriverIncludes(this IQueryable<CourierDriver> query)
+        {
+            return query.Include(c => c.Courier)
+                        .Include(c => c.Person);
+        }
+
 
         /// <summary>
         /// similarly.... see <see cref="ExtendCompanyIncludes(IQueryable{Company})"/>

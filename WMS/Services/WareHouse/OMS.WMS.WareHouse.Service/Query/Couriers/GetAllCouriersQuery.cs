@@ -1,3 +1,5 @@
-﻿namespace OMS.WMS.WareHouse.Service.Query.Couriers;
+﻿using BuildingBlocks.Domain.Models;
 
-public record GetAllCouriersQuery(int Page, int PageSize) : IRequest<OMSResponse>;
+namespace OMS.WMS.WareHouse.Service.Query.Couriers;
+
+public record GetAllCouriersQuery(PaginationModel PaginationModel) : IRequest<OMSResponse>;

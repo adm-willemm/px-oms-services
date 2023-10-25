@@ -1,9 +1,11 @@
 ﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.WareHouse.Service.Commands.Courier;
 using OMS.WMS.WareHouse.Service.Commands.Couriers;
 using OMS.WMS.WareHouse.Service.Query.Couriers;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace OMS.WMS.Warehouse.Api.Controllers;
 
@@ -15,8 +17,10 @@ public class CourierController : ControllerBase
     public CourierController(IMediator mediator) => _mediator = mediator;
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(201, type: typeof(OMSResponse))]
     [HttpPost, Route("CreateCourier")]
-    public async Task<IActionResult> CreateCourier(CourierDto courierDto)
+    public async Task<IActionResult> CreateCourier([FromBody, SwaggerParameter(Required = true)]CourierDto courierDto)
     {
         var response = await _mediator.Send(new CreateCourierCommand(courierDto));
         return StatusCode(response.ResponseCode, response.ResponseData);
@@ -40,9 +44,9 @@ public class CourierController : ControllerBase
 
     [Produces("application/json")]
     [HttpGet, Route("GetAllCouriers")]
-    public async Task<IActionResult> GetAllCouriers(int page = 1, int pageSize = 20)
+    public async Task<IActionResult> GetAllCouriers([FromQuery] PaginationModel paginationModel)
     {
-        var response = await _mediator.Send(new GetAllCouriersQuery(page, pageSize));
+        var response = await _mediator.Send(new GetAllCouriersQuery(paginationModel));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }       
 }

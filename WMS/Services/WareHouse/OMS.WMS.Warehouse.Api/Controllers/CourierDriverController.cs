@@ -23,9 +23,9 @@ public class CourierDriverController : ControllerBase
 
     [Produces("application/json")]
     [HttpGet, Route("GetCourierDriversByCompanyId/{companyId}")]
-    public async Task<IActionResult> GetCourierDriversByCompanyId(Guid companyId)
+    public async Task<IActionResult> GetCourierDriversByCompanyId([FromQuery] PaginationModel paginationModel, Guid companyId)
     {
-        var response = await _mediator.Send(new GetCourierDriverByCompanyIdQuery(companyId));
+        var response = await _mediator.Send(new GetCourierDriverByCompanyIdQuery(paginationModel, companyId));
         return StatusCode(response.ResponseCode, response.ResponseData);
     }
 }
