@@ -53,7 +53,7 @@ public partial class StockTicketControllerTests
             });
 
         // Act
-        var result = await _stockTicketController.GetAll(default);
+        var result = await _stockTicketController.GetAllStockTickets(default);
 
         // Assert
         Assert.NotNull(result);
@@ -91,7 +91,7 @@ public partial class StockTicketControllerTests
           });
 
         // Act
-        var result = await _stockTicketController.Post(request, default);
+        var result = await _stockTicketController.CreateStockTicket(request, default);
 
         // Assert
         Assert.NotNull(result);
@@ -129,7 +129,7 @@ public partial class StockTicketControllerTests
             });
 
         // Act
-        var result = await _stockTicketController.Put(request.Id, request);
+        var result = await _stockTicketController.UpdateStockTicket(request.Id, request);
 
         // Assert
         Assert.NotNull(result);
@@ -148,7 +148,7 @@ public partial class StockTicketControllerTests
               return true;
           });
         // Act
-        var result = await _stockTicketController.Delete(stockTicketId);
+        var result = await _stockTicketController.DeleteStockTicketById(stockTicketId);
 
         // Assert
         Assert.NotNull(result);

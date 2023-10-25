@@ -51,7 +51,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         }
 
         [HttpPost, Route("CreateWorkFlow")]
-        public async Task<IActionResult> Post([FromBody] WorkflowDto model, CancellationToken token = default)
+        public async Task<IActionResult> CreateWorkFlow([FromBody] WorkflowDto model, CancellationToken token = default)
         {
             try
             {
