@@ -10,6 +10,7 @@ using System.Linq.Expressions;
 using MongoDB.Driver.Core.Operations;
 using System.Threading;
 using System.Collections.Generic;
+using OMS.WMS.Company.Data.Filters;
 
 public class CompanyService : ICompanyService
 {
@@ -93,13 +94,13 @@ public class CompanyService : ICompanyService
         return await _context.SaveChangesAsync() > 0;
     }
 
-    public async Task<PageData<Company>> GetAllCompanies(GetCompaniesFilter filter, PaginationModel pagination, CancellationToken token = default)
+    public async Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter, CancellationToken token = default)
     {
         Expression<Func<Company, bool>> query_filter = BuildFilterParams(filter);
         return await _repositoryService.GetPagedAsync(
                                 pagination, query_filter,
                                 query => query.ExtendCompanyIncludes(),
-                                pagination?.SortBy, token);
+                                pagination.SortBy, token);
     }
     private static Expression<Func<Company, bool>> BuildFilterParams(GetCompaniesFilter filter)
     {
@@ -142,13 +143,8 @@ public class CompanyService : ICompanyService
 
         return query_filter;
     }
-
     public async Task<Company> GetCompanyById(Guid id)
         => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendCompanyIncludes());
-    public async Task<Company> GetCompanyByCKRegNo(string ckRegNo)  
-        => await _repositoryService.GetByKeyAsync(filter: e => e.CKRegNo == ckRegNo);
-    public async Task<Company> GetCompanyByCompanyName(string companyName)
-        => await _repositoryService.GetByKeyAsync(filter: e => e.TradingAs == companyName);
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()
         => await _companyTypeService.GetAsync(filter: e => e.IsActive);
     public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)

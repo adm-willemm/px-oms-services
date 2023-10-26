@@ -72,7 +72,7 @@ public class ProductService : IProductService
         }
 
         // Include related entities in the query
-        return await _productRepository.GetAsync(
+        return await _productRepository.GetPagedAsync(
                             pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
                             filter: filter,
                             includeFunc: query => query.Include(e => e.ProductCategory)
@@ -80,7 +80,7 @@ public class ProductService : IProductService
                                                     .Include(e => e.ProductStatus)
                                                     .Include(e => e.ProductType)
                                                     .Include(e => e.Supplier),
-                            orderBy: orderby => orderby.Created);
+                            orderBy: "Created");
     }
     
     public async Task<PageData<Product>> GetProductsForExportByFilterAsync(ProductCsvExportInputModel filters)
@@ -108,7 +108,7 @@ public class ProductService : IProductService
         }
 
         // Include related entities in the query
-        return await _productRepository.GetAsync(
+        return await _productRepository.GetPagedAsync(
                                 pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
                                 filter: filter,
                                 includeFunc: query => query.Include(e => e.ProductCategory)
@@ -116,7 +116,7 @@ public class ProductService : IProductService
                                                         .Include(e => e.ProductStatus)
                                                         .Include(e => e.ProductType)
                                                         .Include(e => e.Supplier),
-                                orderBy: orderby => orderby.Created);
+                                orderBy: "Created");
     }
 
     public async Task<SpResponse> UpdateProductAsync(Product product)

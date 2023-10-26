@@ -60,7 +60,7 @@ public sealed class CrmCaseService : ICrmCaseService
         filter = string.IsNullOrEmpty(filters.CaseStatusIds) ? filter : filter.And(p => statusIds.Contains(p.CRMCaseStatusId));
         filter = string.IsNullOrEmpty(filters.Search) ? filter : filter.And(p => p.Description.Contains(filters.Search));
 
-        return await _caseRepository.GetAsync(
+        return await _caseRepository.GetPagedAsync(
                             pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
                             filter: filter,
                             includeFunc: query => query.Include(e => e.CRMCaseProblemType)
@@ -75,7 +75,7 @@ public sealed class CrmCaseService : ICrmCaseService
                                                     .Include(e => e.Company)
                                                     .Include(e => e.CompanyAddress)
                                                     .Include(e => e.CompanyContactPerson),
-                            orderBy: orderby => orderby.Created);
+                            orderBy: "Created");
     }
     public async Task<PageData<CRMCase>> GetCasesForExportByFilterAsync(CaseCsvExportInputModel filters)   
     {
@@ -97,7 +97,7 @@ public sealed class CrmCaseService : ICrmCaseService
         }
 
         // Include related entities in the query
-        return await _caseRepository.GetAsync(
+        return await _caseRepository.GetPagedAsync(
                             pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
                             filter: filter,
                             includeFunc: query => query.Include(e => e.CRMCaseProblemType)
@@ -110,7 +110,7 @@ public sealed class CrmCaseService : ICrmCaseService
                                                     .Include(e => e.CRMCaseProblemReason)
                                                     .Include(e => e.CRMCaseStatus)
                                                     .Include(e => e.Company),
-                            orderBy: orderby => orderby.Created);
+                            orderBy: "Created");
     }
 
     public async Task<SpResponse> AddCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam, CRMCase crmCase)

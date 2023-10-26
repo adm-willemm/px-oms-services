@@ -25,7 +25,7 @@ public sealed class PersonService : IPersonService
                                                 .Include(e => e.Company));
 
     public async Task<PageData<Person>> GetAllCrmPersonsByFilterAsync(GetPersonsByFiltersInputModel filters) 
-        => await _personRepository.GetAsync(
+        => await _personRepository.GetPagedAsync(
                             pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
                             filter: filter => string.IsNullOrWhiteSpace(filters.Search) ? filter.IsActive : filter.IsActive && (filter.FirstName.Contains(filters.Search) || filter.Surname.Contains(filters.Search)),
                             includeFunc: query => query.Include(e => e.Gender)
@@ -33,6 +33,6 @@ public sealed class PersonService : IPersonService
                                                     .Include(e => e.Designation)
                                                     .Include(e => e.UserProfile)
                                                     .Include(e => e.Company),
-                            orderBy: ordered => ordered.Created);
+                            orderBy: "Created");
 
 }
