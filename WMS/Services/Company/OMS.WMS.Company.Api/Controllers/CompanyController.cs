@@ -23,8 +23,8 @@ public class CompanyController : ControllerBase
     {
         var response = await _mediator.Send(
                                 new GetAllCompaniesQuery(
-                                            new PaginationModel { Page = page, PageSize = count, SortBy = order }),
-                                            filter,
+                                            new PaginationModel { Page = page, PageSize = count, SortBy = order },
+                                            filter),
                                             token);
         return StatusCode(response.ResponseCode, response);
     }
