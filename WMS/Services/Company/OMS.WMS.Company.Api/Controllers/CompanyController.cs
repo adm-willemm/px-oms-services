@@ -11,14 +11,24 @@ public class CompanyController : ControllerBase
 {
     private readonly IMediator _mediator;
     public CompanyController(IMediator mediator) => _mediator = mediator;
-    
-    [HttpGet, Route("GetCompanies")]
-    public async Task<IActionResult> GetCompanies([FromQuery] GetCompaniesFilter filter, int page = 1, int pageSize = 20)
+
+    //[HttpGet, Route("GetCompanies")]
+    //public async Task<IActionResult> GetCompanies([FromQuery] GetCompaniesFilter filter, int page = 1, int pageSize = 20)
+    //{
+    //    var response = await _mediator.Send(new GetAllCompaniesQuery(new PaginationModel { Page = page, PageSize = pageSize }, filter));
+    //    return StatusCode(response.ResponseCode, response);
+    //}
+    [HttpGet, Route("GetCompanies/{page}/{count}/{order}")]
+    public async Task<IActionResult> GetCompanies([FromBody] GetCompaniesFilter filter, [FromQuery] int page = 1, [FromQuery] int count = 20, [FromQuery] string order = "", CancellationToken token = default)
     {
-        var response = await _mediator.Send(new GetAllCompaniesQuery(new PaginationModel { Page = page, PageSize = pageSize }, filter));
+        var response = await _mediator.Send(
+                                new GetAllCompaniesQuery(
+                                            new PaginationModel { Page = page, PageSize = count, SortBy = order }),
+                                            filter,
+                                            token);
         return StatusCode(response.ResponseCode, response);
     }
-   
+
     [HttpGet, Route("GetCompanyByCKRegNo/{ckRegNo}")]
     public async Task<IActionResult> GetCompanyByCKRegNo(string ckRegNo)
     {
