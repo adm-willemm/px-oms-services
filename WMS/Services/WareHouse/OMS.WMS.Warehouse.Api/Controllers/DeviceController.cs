@@ -19,7 +19,7 @@ public class DeviceController : ControllerBase
     public async Task<IActionResult> GetDevicesByCompanyId([FromQuery]PaginationModel paginationModel,Guid companyId)
     {
         var response = await _mediator.Send(new GetDeviceByCompanyIdQuery(paginationModel, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]

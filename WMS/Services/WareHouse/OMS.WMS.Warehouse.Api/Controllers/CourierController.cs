@@ -23,7 +23,7 @@ public class CourierController : ControllerBase
     public async Task<IActionResult> CreateCourier([FromBody, SwaggerParameter(Required = true)]CourierDto courierDto)
     {
         var response = await _mediator.Send(new CreateCourierCommand(courierDto));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -31,7 +31,7 @@ public class CourierController : ControllerBase
     public async Task<IActionResult> UpdateCourier(CourierDto courierDto)
     {
         var response = await _mediator.Send(new UpdateCourierCommand(courierDto));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -39,7 +39,7 @@ public class CourierController : ControllerBase
     public async Task<IActionResult> GetCourierByCompanyId(Guid companyId)
     {
         var response = await _mediator.Send(new GetCourierByCompanyIdQuery(companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -47,6 +47,6 @@ public class CourierController : ControllerBase
     public async Task<IActionResult> GetAllCouriers([FromQuery] PaginationModel paginationModel)
     {
         var response = await _mediator.Send(new GetAllCouriersQuery(paginationModel));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }       
 }

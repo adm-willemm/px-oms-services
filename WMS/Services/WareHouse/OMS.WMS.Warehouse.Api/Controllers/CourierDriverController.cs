@@ -18,7 +18,7 @@ public class CourierDriverController : ControllerBase
     public async Task<IActionResult> CreateCourierDriver(CourierDriverDto courierDriverDto)
     {
         var response = await _mediator.Send(new CreateCourierDriverCommand(courierDriverDto));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -26,6 +26,6 @@ public class CourierDriverController : ControllerBase
     public async Task<IActionResult> GetCourierDriversByCompanyId([FromQuery] PaginationModel paginationModel, Guid companyId)
     {
         var response = await _mediator.Send(new GetCourierDriverByCompanyIdQuery(paginationModel, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 }

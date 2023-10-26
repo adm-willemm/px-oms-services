@@ -17,7 +17,7 @@ public class UtilityController : ControllerBase
     public async Task<IActionResult> GetVehicleType()
     {
         var response = await _mediator.Send(new GetVehicleTypesQuery());
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -25,7 +25,7 @@ public class UtilityController : ControllerBase
     public async Task<IActionResult> GetVehicleTypeById(int vehicleType = 1)
     {
         var response = await _mediator.Send(new GetVehicleTypeByIdQuery(vehicleType));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -33,6 +33,6 @@ public class UtilityController : ControllerBase
     public async Task<IActionResult> GetWarehouseType()
     {
         var response = await _mediator.Send(new GetWarehouseTypesQuery());
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 }

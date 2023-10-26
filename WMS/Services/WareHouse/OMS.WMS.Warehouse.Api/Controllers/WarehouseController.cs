@@ -19,7 +19,7 @@ public class WarehouseController : ControllerBase
     public async Task<IActionResult> GetAllWarehouses([FromQuery] PaginationModel paginationModel, GetWarehousesFilter getWarehousesFilter)
     {
         var response = await _mediator.Send(new GetAllWarehousesQuery(paginationModel, getWarehousesFilter));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -27,7 +27,7 @@ public class WarehouseController : ControllerBase
     public async Task<IActionResult> GetWarehouseById(Guid warehouseId)
     {
         var response = await _mediator.Send(new GetWarehouseByIdQuery(warehouseId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -35,7 +35,7 @@ public class WarehouseController : ControllerBase
     public async Task<IActionResult> GetWarehousesByCompanyId([FromQuery] PaginationModel paginationModel, Guid companyId)
     {
         var response = await _mediator.Send(new GetWarehousesByCompanyIdQuery(paginationModel, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -43,7 +43,7 @@ public class WarehouseController : ControllerBase
     public async Task<IActionResult> UpdateWarehouse(WarehouseDto warehouseDto)
     {
         var response = await _mediator.Send(new UpdateWarehouseCommand(warehouseDto));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
 
@@ -52,7 +52,7 @@ public class WarehouseController : ControllerBase
     public async Task<IActionResult> DeleteWarehouse(Guid warehouseId, Guid companyId)
     {
         var response = await _mediator.Send(new DeleteWarehouseCommand(warehouseId, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
@@ -60,7 +60,7 @@ public class WarehouseController : ControllerBase
     public async Task<IActionResult> CreateWarehouse(WarehouseDto warehouseDto)
     {
         var response = await _mediator.Send(new CreateWarehouseCommand(warehouseDto));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        return StatusCode(response.ResponseCode, response);
     }
 
     [HttpGet, Route("ExportWarehouse")]
