@@ -8,14 +8,15 @@ public interface IRepositoryService<TEntity>
     where TEntity : class
 {
     Task<List<TEntity>> GetAsync(
-                            Expression<Func<TEntity, bool>> filter, 
-                            Func<IQueryable<TEntity>, IQueryable<TEntity>>? includeFunc = null,
-                            Expression<Func<TEntity, object>>? orderBy = null);
-    Task<PageData<TEntity>> GetAsync(
-                            Domain.Models.PaginationModel pagination,
                             Expression<Func<TEntity, bool>> filter,
                             Func<IQueryable<TEntity>, IQueryable<TEntity>>? includeFunc = null,
                             Expression<Func<TEntity, object>>? orderBy = null);
+    Task<PageData<TEntity>> GetPagedAsync(
+                            Domain.Models.PaginationModel pagination,
+                            Expression<Func<TEntity, bool>> filter,
+                            Func<IQueryable<TEntity>, IQueryable<TEntity>>? includeFunc = null,
+                            string orderBy = "",
+                            CancellationToken token = default);
     Task<TEntity?> GetSingleAsync(Expression<Func<TEntity, bool>> filter, bool trackChanges = false, Func<IQueryable<TEntity>, IQueryable<TEntity>>? includeFunc = null);
     Task<TEntity?> GetByKeyAsync(Expression<Func<TEntity, bool>> filter, Func<IQueryable<TEntity>, IQueryable<TEntity>>? includeFunc = null);
 

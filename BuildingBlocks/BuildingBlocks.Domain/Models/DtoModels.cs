@@ -5,7 +5,8 @@ namespace BuildingBlocks.Domain.Models;
 public class PaginationModel
 {
     public int Page {get;set; } = 0;
-    public int PageSize { get; set; }
+    public int PageSize { get; set; } = 20;
+    public string SortBy { get; set; } = "";
 }
 public class GetCompaniesFilter
 {

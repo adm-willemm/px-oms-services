@@ -102,7 +102,7 @@ public class CompanyService : ICompanyService
             query_filter = e => (!filter.IsActive.HasValue || (e.IsActive.HasValue && e.IsActive.Value == filter.IsActive.Value));
         }
 
-        return await _repositoryService.GetAsync(pagination, query_filter, query => query.ExtendCompanyIncludes());
+        return await _repositoryService.GetAsync(pagination, query_filter, pagination.SortBy, query => query.ExtendCompanyIncludes());
     }
 
     public async Task<PageData<Company>> GetAllCompanies(GetCompaniesFilter filter, PaginationModel pagination, CancellationToken token = default)
@@ -111,7 +111,7 @@ public class CompanyService : ICompanyService
         return await _repositoryService.GetPagedAsync(
                                 pagination: pagination, filter: query_filter,
                                 query => query.ExtendCompanyIncludes(),
-                                pagination, token);
+                                pagination.SortBy, token);
     }
 
     private static Expression<Func<Company, bool>> BuildFilterParams(GetCompaniesFilter filter)
