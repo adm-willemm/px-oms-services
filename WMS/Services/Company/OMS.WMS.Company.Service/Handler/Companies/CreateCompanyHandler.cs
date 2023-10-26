@@ -16,11 +16,7 @@ public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, OMSRes
 
     public async Task<OMSResponse> Handle(CreateCompanyCommand command, CancellationToken cancellationToken)
     {
-        var instance = await _companyService.GetCompanyByCompanyName(command.model.TradingAs);
-        if (instance != null)
-            return OMSResponse.RecordExistsConflictResponse(instance.Adapt<CompanyDto>(), "Company already exists!");
-
-        instance = await _companyService.CreateCompany(command.model.Adapt<Company>());
+        var instance = await _companyService.CreateCompany(command.model.Adapt<Company>());
         if (instance != null)
             return OMSResponse.SuccessResponse(instance.Adapt<CompanyDto>());
             

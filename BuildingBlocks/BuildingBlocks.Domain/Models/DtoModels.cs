@@ -4,22 +4,14 @@ namespace BuildingBlocks.Domain.Models;
 
 public class PaginationModel
 {
-    public int Page {get;set; } = 0;
-    public int PageSize { get; set; }
+    public int Page { get; set; } = 1;
+    public int PageSize { get; set; } = 20;
+    /// <summary>
+    /// order-by string specifier
+    /// comma-separated sorting instruction, format: {field}|{optional: asc/desc}, ... defaults to "asc" if sort-direction not specified
+    /// </summary>
+    public string SortBy { get; set; } = "";
 }
-public class GetCompaniesFilter
-{
-    public bool? IsActive { get; set; }
-    public bool? Status { get; set; }
-    public CompanyContextIdFilter CompanyContextId { get; set; } = CompanyContextIdFilter.None;
-}
-public class GetRetailerProfileFilter
-{
-    public string RetailerId { get; set; }
-    public bool? Status { get; set; }
-    public int RetailerTypeId { get; set; }
-}
-
 public class AccountingPeriodDto : BaseDtoType<AccountingPeriodDto, Entities.AccountingPeriod>
 {
     public int Year { get; set; }

@@ -52,7 +52,7 @@ public class UomService : IUomService
         }
 
         // Include related entities in the query
-        var uoms = await _uomRepository.GetAsync(
+        var uoms = await _uomRepository.GetPagedAsync(
                             pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
                             filter: filter,
                             includeFunc: query => query.Include(e => e.UOMCategory));

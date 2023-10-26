@@ -10,6 +10,7 @@ using System.Linq.Expressions;
 using MongoDB.Driver.Core.Operations;
 using System.Threading;
 using System.Collections.Generic;
+using OMS.WMS.Company.Data.Filters;
 
 public class CompanyService : ICompanyService
 {
@@ -93,23 +94,57 @@ public class CompanyService : ICompanyService
         return await _context.SaveChangesAsync() > 0;
     }
 
-    public async Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter)
+    public async Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<Company, bool>> query_filter = BuildFilterParams(filter);
+        return await _repositoryService.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendCompanyIncludes(),
+                                pagination.SortBy, token);
+    }
+    private static Expression<Func<Company, bool>> BuildFilterParams(GetCompaniesFilter filter)
     {
         Expression<Func<Company, bool>> query_filter = null;
+        if (filter == null)
+            return null;
+
+        if (!filter.CompanyId.Equals(Guid.Empty))
+        {
+            query_filter = e => e.Id == filter.CompanyId;
+        }
+        if (!string.IsNullOrEmpty(filter.BusinessCategory))
+        {
+            query_filter = e => e.BusinessCategory == filter.BusinessCategory;
+        }
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            query_filter = e => e.CompanyName.Contains(filter.CompanyName);
+        }
+        if (!string.IsNullOrEmpty(filter.TradingAs))
+        {
+            query_filter = e => e.TradingAs.Contains(filter.TradingAs);
+        }
+        if (!string.IsNullOrEmpty(filter.CKRegNo))
+        {
+            query_filter = e => e.CKRegNo.Contains(filter.CKRegNo);
+        }
+        if (!string.IsNullOrEmpty(filter.VatRegNo))
+        {
+            query_filter = e => e.CompanyName.Contains(filter.VatRegNo);
+        }
+        if (!string.IsNullOrEmpty(filter.RetailerId))
+        {
+            query_filter = e => e.CompanyName.Contains(filter.RetailerId);
+        }
         if (filter.IsActive.HasValue)
         {
-            //  todo:   add other filters here!
-            query_filter = e => (!filter.IsActive.HasValue || (e.IsActive.HasValue && e.IsActive.Value == filter.IsActive.Value));
+            query_filter = e => e.IsActive == filter.IsActive.Value;
         }
 
-        return await _repositoryService.GetAsync(pagination, query_filter, query => query.ExtendCompanyIncludes());
+        return query_filter;
     }
     public async Task<Company> GetCompanyById(Guid id)
         => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendCompanyIncludes());
-    public async Task<Company> GetCompanyByCKRegNo(string ckRegNo)  
-        => await _repositoryService.GetByKeyAsync(filter: e => e.CKRegNo == ckRegNo);
-    public async Task<Company> GetCompanyByCompanyName(string companyName)
-        => await _repositoryService.GetByKeyAsync(filter: e => e.TradingAs == companyName);
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()
         => await _companyTypeService.GetAsync(filter: e => e.IsActive);
     public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)

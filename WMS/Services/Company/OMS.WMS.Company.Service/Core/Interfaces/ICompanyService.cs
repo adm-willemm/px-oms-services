@@ -6,10 +6,8 @@ using BuildingBlocks.Domain.Models;
 public interface ICompanyService
 {
     Task<Company> GetCompanyById(Guid id);
-    Task<Company> GetCompanyByCKRegNo(string ckRegNo);
-    Task<Company> GetCompanyByCompanyName(string companyName);
     Task<Company> CreateCompany(Company company);
-    Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter);
+    Task<PageData<Company>> GetAllCompanies(PaginationModel Pagination, Data.Filters.GetCompaniesFilter filter, CancellationToken token = default);
     Task<bool> UpdateCompany(Company company);
     Task<bool> UpdateCompanyAddress(CompanyAddress model);
     Task<bool> UpdateCompanyContact(CompanyContactPerson model);

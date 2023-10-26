@@ -64,7 +64,7 @@ public class InventoryService : IInventoryService
         }
 
         // Include related entities in the query
-        return await _inventoryRepository.GetAsync(
+        return await _inventoryRepository.GetPagedAsync(
                                 pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
                                 filter: filter,
                                 includeFunc: query => query.Include(e => e.Product)
@@ -72,7 +72,7 @@ public class InventoryService : IInventoryService
                                                         .Include(e => e.UOM)
                                                         .Include(e => e.Warehouse)
                                                         .Include(e => e.WarehouseLocation),
-                                orderBy: orderby => orderby.Created);
+                                orderBy: "Created");
     }
 
     public async Task<SpResponse> UpdateInventoryAsync(Inventory inventory)

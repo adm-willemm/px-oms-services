@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Company.Data.Requests;
 using OMS.WMS.Company.Service.Command.Company;
 using OMS.WMS.Company.Service.Query.Company;
 
@@ -11,18 +12,11 @@ public class CompanyController : ControllerBase
 {
     private readonly IMediator _mediator;
     public CompanyController(IMediator mediator) => _mediator = mediator;
-    
-    [HttpGet, Route("GetCompanies")]
-    public async Task<IActionResult> GetCompanies([FromQuery] GetCompaniesFilter filter, int page = 1, int pageSize = 20)
+
+    [HttpPost, Route("GetCompanies")]
+    public async Task<IActionResult> GetCompanies([FromBody] GetCompaniesRequest request, CancellationToken token = default)
     {
-        var response = await _mediator.Send(new GetAllCompaniesQuery(new PaginationModel { Page = page, PageSize = pageSize }, filter));
-        return StatusCode(response.ResponseCode, response);
-    }
-   
-    [HttpGet, Route("GetCompanyByCKRegNo/{ckRegNo}")]
-    public async Task<IActionResult> GetCompanyByCKRegNo(string ckRegNo)
-    {
-        var response = await _mediator.Send(new GetCompanyByCKRegNoQuery(ckRegNo));
+        var response = await _mediator.Send(new GetAllCompaniesQuery(request.Pagination, request.Filter), token);
         return StatusCode(response.ResponseCode, response);
     }
     
@@ -49,14 +43,6 @@ public class CompanyController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
-    //[Produces("application/json")]
-    //[HttpPatch, Route("UpdateCompanyStatus")]
-    //public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest)
-    //{
-    //    var response = await _mediator.Send(new DisableCompanyCommand(disableCompanyRequest));
-    //    return StatusCode(response.ResponseCode, response);
-    //}          
-
     [Produces("application/json")]
     [HttpPatch, Route("UpdateCompany")]
     public async Task<IActionResult> UpdateCompany(BuildingBlocks.Domain.Models.CompanyDto model)
@@ -81,9 +67,9 @@ public class CompanyController : ControllerBase
     }
    
     [HttpGet, Route("ExportCompany")]
-    public async Task<IActionResult> ExportCompany([FromQuery]GetCompaniesFilter filter, int page = 1, int pageSize = 20)
+    public async Task<IActionResult> ExportCompany([FromQuery]GetCompaniesRequest request)
     {
-        var response = await _mediator.Send(new ExportCompanyCsvQuery(new PaginationModel { Page = page, PageSize = pageSize }, filter));
+        var response = await _mediator.Send(new ExportCompanyCsvQuery(request.Pagination, request.Filter));
         return File(response.Content, response.ContentType, response.FileName);
     }
 }

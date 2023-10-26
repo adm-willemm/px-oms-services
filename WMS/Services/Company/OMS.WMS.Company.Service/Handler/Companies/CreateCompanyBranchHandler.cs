@@ -15,11 +15,7 @@ public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCom
     }
     public async Task<OMSResponse> Handle(CreateCompanyBranchCommand command, CancellationToken cancellationToken)
     {
-        var instance = await _companyService.GetCompanyByCompanyName(command.model.TradingAs);
-        if (instance != null)
-            return OMSResponse.RecordExistsConflictResponse(instance.Adapt<Models.CompanyDto>(), $"Company name already exists: {command.model.TradingAs}");
-
-        instance = await _companyService.CreateCompany(command.model.Adapt<Entities.Company>());
+        var instance = await _companyService.CreateCompany(command.model.Adapt<Entities.Company>());
         if (instance != null)
             return OMSResponse.SuccessResponse(instance.Adapt<Models.CompanyDto>());
         

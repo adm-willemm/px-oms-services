@@ -20,7 +20,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <param name="query">source query being modified</param>
         /// <param name="filter">where clause details</param>
         /// <returns>modified query</returns>
-        public static IQueryable<T> ExtendWhere<T>(this IQueryable<T> query, Expression<Func<T, bool>>? filter) 
+        public static IQueryable<T> ExtendWhere<T>(this IQueryable<T> query, Expression<Func<T, bool>>? filter)
             => filter == null ? query : query.Where(filter);
         /// <summary>
         /// apply incldues list to source query
@@ -29,7 +29,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <param name="query">source query being modified</param>
         /// <param name="includeFunc">query modifier function</param>
         /// <returns>modified query</returns>
-        public static IQueryable<T> ExtendIncludes<T>(this IQueryable<T> query, Func<IQueryable<T>, IQueryable<T>>? includeFunc = null) 
+        public static IQueryable<T> ExtendIncludes<T>(this IQueryable<T> query, Func<IQueryable<T>, IQueryable<T>>? includeFunc = null)
             => includeFunc == null ? query : includeFunc(query);
         /// <summary>
         /// apply pagination model, if specified
@@ -39,7 +39,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <param name="model">pagination details</param>
         /// <returns>modified query</returns>
         public static IQueryable<T> ExtendPagination<T>(this IQueryable<T> query, PaginationModel? model)
-            => model == null ? query : query.Skip((model.Page - 1) * model.PageSize).Take(model.PageSize);
+            => model == null ? query : query.Skip((model.Page - 1) * model.Page).Take(model.PageSize);
         /// <summary>
         /// apply order by clause asc|desc
         /// </summary>
@@ -50,7 +50,45 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <returns>modified query</returns>
         public static IQueryable<T> ExtendOrderBy<T>(this IQueryable<T> query, Expression<Func<T, object>>? orderBy, bool ascending = true)
             => orderBy == null ? query : (ascending ? query.OrderBy(orderBy) : query.OrderByDescending(orderBy));
-        
+        /// <summary>
+        /// build order-by clause from string specifier
+        /// </summary>
+        /// <typeparam name="T">generic type specified at caller</typeparam>
+        /// <param name="query">source query being modified</param>
+        /// <param name="sortString">comma-separated sorting instructions in the format: {field}|{optional: asc/desc}, ...etc! defaulting to asc if sort-direction not specified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<T> ExtendOrderBy<T>(this IQueryable<T> query, string sortString)
+        {
+            //  parse sorting instruction
+            foreach (var sortInstruction in sortString.Split(','))
+            {
+                var parts = sortInstruction.Split('|');
+                string sort_field = parts[0].Trim(),
+                    sort_dir = parts.Length > 1 ? parts[1] : "asc";
+
+                var parameter = Expression.Parameter(typeof(T), "e");
+                var property = Expression.PropertyOrField(parameter, sort_field);
+                var conversion = Expression.Convert(property, typeof(object));
+                var lambda = Expression.Lambda<Func<T, object>>(conversion, parameter);
+
+                //  if we have an existing sort expression, apply then-by...
+                if (query.Expression.Type == typeof(IOrderedQueryable<T>))
+                {
+                    query = (sort_dir == "asc") ?
+                            Queryable.ThenBy((IOrderedQueryable<T>)query, lambda) :
+                            Queryable.ThenByDescending((IOrderedQueryable<T>)query, lambda);
+                }
+                else
+                {
+                    query = (sort_dir == "asc") ?
+                            Queryable.OrderBy((IQueryable<T>)query, lambda) :
+                            Queryable.OrderByDescending((IQueryable<T>)query, lambda);
+                }
+            }
+
+            //  return modified query
+            return query;
+        }
         /// <summary>
         /// apply includes list to source query
         /// NB! must only use for GET queries!

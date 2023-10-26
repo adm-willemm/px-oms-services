@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Company.Data.Filters;
 using OMS.WMS.Company.Service.Command.Retailer;
 using OMS.WMS.Company.Service.Query.Retailer;
 using OMS.WMS.Company.Service.Query.RetailerUtilities;
