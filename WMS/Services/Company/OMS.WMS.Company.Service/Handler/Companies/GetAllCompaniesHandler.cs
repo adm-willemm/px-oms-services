@@ -26,6 +26,5 @@ public class GetAllCompaniesHandler : IRequestHandler<Query.Company.GetAllCompan
                         OrderBy = query.pagination.SortBy,
                         TotalPages = (int)Math.Ceiling(response.TotalCount / (double)query.pagination.PageSize)
                     });
-
     }
 }

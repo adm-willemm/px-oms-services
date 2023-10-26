@@ -19,7 +19,6 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new GetAllCompaniesQuery(request.Pagination, request.Filter), token);
         return StatusCode(response.ResponseCode, response);
     }
-    
     [HttpGet, Route("GetCompanyById/{id}")]
     public async Task<IActionResult> GetCompanyById(Guid id)
     {

@@ -59,6 +59,9 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <returns>modified query</returns>
         public static IQueryable<T> ExtendOrderBy<T>(this IQueryable<T> query, string sortString)
         {
+            if(string.IsNullOrEmpty(sortString))
+                return query;
+
             //  parse sorting instruction
             foreach (var sortInstruction in sortString.Split(','))
             {

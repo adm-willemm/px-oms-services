@@ -39,10 +39,25 @@ try
     builder.Services.AddCors(options =>
     {
         options.AddPolicy(name: myAllowedOrigins,
-            builder =>
-            {
-                builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
-            });
+        builder =>
+        {
+            builder
+                .SetIsOriginAllowed(origin =>
+                {
+                    try
+                    {
+                        //  todo: implement cors policy
+                        return true;
+                    }
+                    catch (Exception ex)
+                    {
+                        return false;
+                    }
+                })
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .WithMethods("GET", "POST", "OPTIONS");
+        });
     });
     builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetRetailerByIdHandler>());
     builder.Services.RegisterDatabaseService(builder.Configuration);
@@ -95,7 +110,7 @@ try
 
     app.UseRouting();
     app.UseCors(myAllowedOrigins);
-    app.UseHttpsRedirection();
+    //app.UseHttpsRedirection();
     app.UseResponseCaching();
 
     app.UseAuthorization();
