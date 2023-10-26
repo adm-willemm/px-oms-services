@@ -8,8 +8,7 @@ public interface ICompanyService
     Task<Company> GetCompanyById(Guid id);
     Task<Company> GetCompanyByCKRegNo(string ckRegNo);
     Task<Company> GetCompanyByCompanyName(string companyName);
-    Task<Company> CreateCompany(Company company);
-    Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter);
+    Task<Company> CreateCompany(Company company); Task<PageData<Company>> GetAllCompanies(GetCompaniesFilter filter, PaginationModel pagination, CancellationToken token = default);
     Task<bool> UpdateCompany(Company company);
     Task<bool> UpdateCompanyAddress(CompanyAddress model);
     Task<bool> UpdateCompanyContact(CompanyContactPerson model);

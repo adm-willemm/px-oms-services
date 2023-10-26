@@ -93,27 +93,14 @@ public class CompanyService : ICompanyService
         return await _context.SaveChangesAsync() > 0;
     }
 
-    public async Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter)
-    {
-        Expression<Func<Company, bool>> query_filter = null;
-        if (filter.IsActive.HasValue)
-        {
-            //  todo:   add other filters here!
-            query_filter = e => (!filter.IsActive.HasValue || (e.IsActive.HasValue && e.IsActive.Value == filter.IsActive.Value));
-        }
-
-        return await _repositoryService.GetAsync(pagination, query_filter, pagination.SortBy, query => query.ExtendCompanyIncludes());
-    }
-
     public async Task<PageData<Company>> GetAllCompanies(GetCompaniesFilter filter, PaginationModel pagination, CancellationToken token = default)
     {
         Expression<Func<Company, bool>> query_filter = BuildFilterParams(filter);
         return await _repositoryService.GetPagedAsync(
-                                pagination: pagination, filter: query_filter,
+                                pagination, query_filter,
                                 query => query.ExtendCompanyIncludes(),
-                                pagination.SortBy, token);
+                                pagination?.SortBy, token);
     }
-
     private static Expression<Func<Company, bool>> BuildFilterParams(GetCompaniesFilter filter)
     {
         Expression<Func<Company, bool>> query_filter = null;
@@ -155,7 +142,6 @@ public class CompanyService : ICompanyService
 
         return query_filter;
     }
-
 
     public async Task<Company> GetCompanyById(Guid id)
         => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendCompanyIncludes());
