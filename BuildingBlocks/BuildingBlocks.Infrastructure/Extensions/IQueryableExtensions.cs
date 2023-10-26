@@ -39,7 +39,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <param name="model">pagination details</param>
         /// <returns>modified query</returns>
         public static IQueryable<T> ExtendPagination<T>(this IQueryable<T> query, PaginationModel? model)
-            => model == null ? query : query.Skip((model.Page - 1) * model.PageCount).Take(model.PageCount);
+            => model == null ? query : query.Skip((model.Page - 1) * model.Page).Take(model.PageSize);
         /// <summary>
         /// apply order by clause asc|desc
         /// </summary>
