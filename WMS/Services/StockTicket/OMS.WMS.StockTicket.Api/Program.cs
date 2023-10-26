@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Localization;
 using OMS.WMS.Services.StockTicketService;
 using OMS.WMS.StockTicket.Api.Middleware;
 using Serilog;
+using Swashbuckle.AspNetCore.SwaggerUI;
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -52,6 +53,7 @@ public class Program
             builder.Services.AddRouting(opt => opt.LowercaseUrls = true);
             builder.Services.AddHealthChecks();
             builder.Services.AddControllers();
+
             builder.Services.AddEndpointsApiExplorer();
 
             var options = new JsonSerializerOptions
@@ -61,7 +63,7 @@ public class Program
             };
 
             builder.Services.AddSwaggerService();
-
+             
             var app = builder.Build();
 
             if (app.Environment.IsDevelopment())
@@ -83,8 +85,13 @@ public class Program
             app.UseCors(myAllowedOrigins);
             app.UseHttpsRedirection();
             app.UseResponseCaching();
+            app.UseSwaggerUI(c =>
+            {
+                c.DefaultModelRendering(ModelRendering.Model);
+                c.DefaultModelExpandDepth(1);
+            });
             app.UseAuthorization();
-            
+      
             app.UseEndpoints(endpoints =>
             {
                 endpoints.MapHealthChecks("/health", new HealthCheckOptions

@@ -21,6 +21,7 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpGet, Route("GetAllStockTickets")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAllStockTickets(CancellationToken token = default)
     {
         try
@@ -35,6 +36,9 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpGet, Route("GetStockTicketById/{id}")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
+ 
+
     public async Task<IActionResult> GetStockTicketById(Guid id, CancellationToken token = default)
     {
         try
@@ -49,6 +53,8 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpPost, Route("CreateStockTicket")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status201Created)]
+
     public async Task<IActionResult> CreateStockTicket([FromBody] StockTicketDto model, CancellationToken token = default)
     {
         try
@@ -69,6 +75,7 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpPut, Route("UpdateStockTicket")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status202Accepted)]
     public async Task<IActionResult> UpdateStockTicket(Guid id, [FromBody] StockTicketDto model)
     {
         try
@@ -89,6 +96,8 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpDelete, Route("DeleteStockTicketById/{id}")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status202Accepted)]
     public async Task<IActionResult> DeleteStockTicketById(Guid id)
     {
         try

@@ -21,7 +21,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         }
 
         [HttpGet, Route("GetAllWorkflows")]
-
+        [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAllWorkflow(CancellationToken token = default)
         {
             try
@@ -36,7 +36,8 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         }
 
         [HttpGet, Route("GetWorkflowById/{id}")]
- 
+        [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
+
         public async Task<IActionResult> GetAllWorkflowById(Guid id = default, CancellationToken token = default)
         {
             try
@@ -51,6 +52,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
         }
 
         [HttpPost, Route("CreateWorkFlow")]
+        [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
         public async Task<IActionResult> CreateWorkFlow([FromBody] WorkflowDto model, CancellationToken token = default)
         {
             try
@@ -73,6 +75,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
 
 
         [HttpPut , Route("UpdateWorkFlow/{id}")]
+        [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status202Accepted)]
         public async Task<IActionResult> UpdateWorkFlow(int id, [FromBody] WorkflowDto model)
         {
             try
@@ -94,6 +97,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
 
  
         [HttpDelete, Route("DeleteWorkFlow/{id}")]
+        [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status202Accepted)]
         public async Task<IActionResult> Delete(Guid id)
         {
             try

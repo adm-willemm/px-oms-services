@@ -15,6 +15,7 @@ public static class Extensions
                 Description = "StockTicket API Services"
             });
             c.CustomSchemaIds(x => x.FullName);
+            c.SchemaFilter<DocumentFilter>();
             c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
         });
         return services;
