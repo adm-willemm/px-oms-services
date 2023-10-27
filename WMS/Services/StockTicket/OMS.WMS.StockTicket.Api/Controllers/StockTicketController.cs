@@ -52,6 +52,25 @@ public class StockTicketController : ControllerBase
         }
     }
 
+
+
+    [HttpGet, Route("GetStockTicketByJobCardId/{id}")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
+
+    public async Task<IActionResult> GetStockTicketByJobCardId(Guid id, CancellationToken token = default)
+    {
+        try
+        {
+            var data = await this.repository.GetStockTicketByJobCardId(id, token);
+            return await ResponseHandler.Success(data?.Adapt<StockTicketDto>());
+        }
+        catch (Exception ex)
+        {
+            return await ResponseHandler.BadRequest(ex);
+        }
+    }
+
+
     [HttpPost, Route("CreateStockTicket")]
     [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status201Created)]
 
