@@ -17,7 +17,7 @@ namespace OMS.WMS.CaseManagement.Api.Filters
         {
             string jobCardId = FilterHelper.GetContextArgumentToValidate(context, "JobCardId").ToString();
 
-            var jobCard = await _caseMgtSvc.GetJobCardByIdAsync(Guid.Parse(jobCardId));
+            var jobCard = await _caseMgtSvc.GetJobCardAsync(Guid.Parse(jobCardId));
             if (jobCard.IsNull())
             {
                 var response = new ObjectResult(new OMSResponse

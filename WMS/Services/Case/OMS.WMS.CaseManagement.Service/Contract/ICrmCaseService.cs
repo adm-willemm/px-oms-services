@@ -15,6 +15,8 @@ public interface ICrmCaseService
     Task<SpResponse> AddCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam, CRMCase crmCase);
     Task<SpResponse> AddCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase);
     Task<PageData<CRMCase>> GetCasesForExportByFilterAsync(CaseCsvExportInputModel filters);
+    Task<SpResponse> AddCaseStatusChangeAsync(CRMCaseStatusChange statusChange);
+    Task<CRMCase?> GetCaseAsync(Guid caseId);
 
     #endregion
 

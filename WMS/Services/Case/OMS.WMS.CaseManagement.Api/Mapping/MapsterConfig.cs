@@ -75,7 +75,9 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                  .Map(dest => dest.CurrentStatusId, src => JobCardStatusEnum.Assigned)
                  .Map(dest => dest.AssignedToId, src => src.CRMCaseAssignedToUser!.PersonId);
 
-
+            TypeAdapterConfig<CreateJobCardInputModel, JobCardOperatingTime>
+                 .NewConfig()
+                 .Map(dest => dest.RecordedAt, src => DateTimeOffset.UtcNow);
 
             TypeAdapterConfig<UpdateJobCardRequest, UpdateJobCardInputModel>
                  .NewConfig()

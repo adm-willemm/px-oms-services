@@ -32,6 +32,10 @@ public sealed class JobCardService : IJobCardService
         return result.GetSpDeleteResponse<JobCard>();
     }
 
+    public async Task<JobCard?> GetJobCardAsync(Guid jobCardId) 
+        => await _jobCardRepository.GetByKeyAsync(
+                                    filter => filter.IsActive && filter.Id == jobCardId);    
+    
     public async Task<JobCard?> GetJobCardByIdAsync(Guid jobCardId) 
         => await _jobCardRepository.GetByKeyAsync(
                                     filter => filter.IsActive && filter.Id == jobCardId,

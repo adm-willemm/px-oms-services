@@ -27,10 +27,6 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
             int oldStatusId = data.CurrentStatusId;
             var mappedJobCard = command.Model.Adapt(data);
 
-            mappedJobCard.JobCardStatusChanges = new List<JobCardStatusChange>();
-            mappedJobCard.JobCardType = null;
-            mappedJobCard.JobCardCaseDetail = null;
-            mappedJobCard.CRMCase = null;
             mappedJobCard.JobCardOperatingTimes = new List<JobCardOperatingTime>();
 
             if (newStatusId !=oldStatusId)
@@ -46,8 +42,8 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
 
                 var operatingTime = command.Model.JobCardOperatingTime.Adapt<JobCardOperatingTime>();
 
-                mappedJobCard.JobCardStatusChanges.Add(statusChange);
                 mappedJobCard.JobCardOperatingTimes.Add(operatingTime);
+                mappedJobCard.JobCardStatusChanges.Add(statusChange);
             }
 
             operation = await _jobCardService.UpdateJobCardAsync(mappedJobCard);
