@@ -33,7 +33,7 @@ public sealed class JobCardService : IJobCardService
     }
 
     public async Task<JobCard?> GetJobCardAsync(Guid jobCardId) 
-        => await _jobCardRepository.GetByKeyAsync(
+        => await _jobCardRepository.GetOneAsync(
                                     filter => filter.IsActive && filter.Id == jobCardId);    
     
     public async Task<JobCard?> GetJobCardByIdAsync(Guid jobCardId) 

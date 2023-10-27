@@ -37,7 +37,7 @@ public sealed class CrmCaseService : ICrmCaseService
     }
 
     public async Task<CRMCase?> GetCaseAsync(Guid caseId) 
-    => await _caseRepository.GetByKeyAsync(
+    => await _caseRepository.GetOneAsync(
                     filter => filter.IsActive && filter.Id == caseId);
 
 

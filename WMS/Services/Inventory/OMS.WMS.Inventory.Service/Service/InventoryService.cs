@@ -29,6 +29,12 @@ public class InventoryService : IInventoryService
         return result.GetSpDeleteResponse<Inventory>();
     }
 
+    public async Task<Inventory?> GetOneInventoryAsync(Guid inventoryId) 
+    {
+        var data = await _inventoryRepository.GetOneAsync(x => x.IsActive && !x.IsDeleted && x.Id == inventoryId);
+        return data;
+    }
+
     public async Task<Inventory?> GetInventoryByIdAsync(Guid inventoryId)
     {
         var data = await _inventoryRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == inventoryId, true);
