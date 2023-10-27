@@ -14,8 +14,7 @@ public class CreateMobileWarehouseHandler : IRequestHandler<CreateMobileWarehous
     private readonly IWarehouseService _warehouseService;
     private readonly IVehicleTypeService _vehicleTypeService;
     private readonly IPersonService _personService;
-    public CreateMobileWarehouseHandler(IMobileWarehouseService mobileWarehouseService, IVehicleTypeService vehicleTypeService, IPersonService personService,
-                                        IWarehouseService warehouseService)
+    public CreateMobileWarehouseHandler(IMobileWarehouseService mobileWarehouseService, IVehicleTypeService vehicleTypeService, IPersonService personService, IWarehouseService warehouseService)
     {
         _mobileWarehouseService = mobileWarehouseService;
         _vehicleTypeService = vehicleTypeService;
@@ -46,10 +45,8 @@ public class CreateMobileWarehouseHandler : IRequestHandler<CreateMobileWarehous
             return OMSResponse.CustomExistsResponse(vehicleTypeExist, CustomResponseMessages.NotFound("Vehicle Type"));
 
         var createWareHouseResponse = await _mobileWarehouseService.CreateMobileWarehouse(request.MobileWarehouseDto.Adapt<MobileWarehouse>());
-
         if (createWareHouseResponse.IsNull())
             return OMSResponse.CustomResponse(false, CustomResponseMessages.NotCreated("Mobile Warehouse"));
         return OMSResponse.CreatedResponse(createWareHouseResponse.Adapt<MobileWarehouseDto>());
     }
-
 }
