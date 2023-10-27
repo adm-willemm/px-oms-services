@@ -20,7 +20,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\WareHouse\OMS.WMS.Warehouse.Api\OMS.WMS.Warehouse.Api.csproj" />
     <ProjectReference Include="..\OMS.WMS.Services.StockTicket\OMS.WMS.Services.StockTicket.csproj" />
   </ItemGroup>
 

@@ -23,6 +23,43 @@ public partial class StockTicketControllerTests
     }
 
     [Fact]
+    public async Task GetStockTicketByJobCardId_Successful()
+    {
+        var returnType = new BuildingBlocks.Domain.Entities.StockTicket()
+        {
+            Id = Guid.NewGuid(),
+            StockTicketTypeId = 1,
+            StockTicketStatusId = 2,
+            Description = "Test Description",
+            TrackingNo = "123456789",
+            TicketNo = "TICKET-001",
+            HashId = "ABC123",
+            FromWarehouseId = Guid.NewGuid(),
+            ToWarehouseId = Guid.NewGuid(),
+            Notes = "Some notes for testing",
+            ParentId = Guid.NewGuid(),
+            IsDeleted = false,
+            IsActive = true,
+            Created = DateTimeOffset.Now,
+            CreatedBy = Guid.NewGuid(),
+            Modified = DateTimeOffset.Now.AddMinutes(30),
+            ModifiedBy = Guid.NewGuid()
+        };
+
+        _serviceMock.Setup(m => m.GetAsync(It.IsAny<Guid>(), default(CancellationToken)))
+            .ReturnsAsync((Guid id, CancellationToken token) =>
+            {
+                return returnType;
+            });
+
+        // Act
+        var result = await _stockTicketController.GetStockTicketByJobCardId(default);
+
+        // Assert
+        Assert.NotNull(result);
+    }
+
+    [Fact]
     public async Task GetStockTicket_Successful()
     {
         var returnType = new  BuildingBlocks.Domain.Entities.StockTicket()
