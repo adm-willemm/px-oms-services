@@ -2,7 +2,6 @@
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
-using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using System.Linq.Expressions;
@@ -32,7 +31,7 @@ public class CourierDriverService : ICourierDriverService
     {
         Expression<Func<CourierDriver, bool>> query_filter = null;
         query_filter = e => e.Courier.CompanyId == companyId;
-        return await _repositoryService.GetAsync(paginationModel, query_filter, query => query.ExtendCourierDriverIncludes());
+        return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendCourierDriverIncludes());
     }
 
     public async Task<bool> UpdateCourierDriver(CourierDriver courierDriver)

@@ -32,7 +32,7 @@ public class WarehouseService : IWarehouseService
         if (getWarehousesFilter.IsActive.HasValue)
              query_filter = e => e.IsActive == getWarehousesFilter.IsActive;       
 
-        return await _repositoryService.GetAsync(paginationModel, query_filter, query => query.ExtendWarehouseIncludes());
+        return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendWarehouseIncludes());
     }
 
     public async Task<Warehouse> GetWarehouse(Guid id, Guid companyId)
@@ -49,7 +49,7 @@ public class WarehouseService : IWarehouseService
         Expression<Func<Warehouse, bool>> query_filter = null;
         query_filter = e => e.CompanyId == companyId;
 
-        return await _repositoryService.GetAsync(paginationModel, query_filter, query => query.ExtendWarehouseIncludes());
+        return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendWarehouseIncludes());
     }
 
     public async Task<Warehouse> GetWarehouseByGps(string gpsLocation, Guid companyId)

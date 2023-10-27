@@ -12,22 +12,10 @@ public class PaginationModel
     /// </summary>
     public string SortBy { get; set; } = "";
 }
-public class GetCompaniesFilter
-{
-    public bool? IsActive { get; set; }
-    public bool? Status { get; set; }
-    public CompanyContextIdFilter CompanyContextId { get; set; } = CompanyContextIdFilter.None;
-}
 
 public class GetWarehousesFilter
 {
     public bool? IsActive { get; set; }
-}
-public class GetRetailerProfileFilter
-{
-    public string RetailerId { get; set; }
-    public bool? Status { get; set; }
-    public int RetailerTypeId { get; set; }
 }
 
 public class AccountingPeriodDto : BaseDtoType<AccountingPeriodDto, Entities.AccountingPeriod>

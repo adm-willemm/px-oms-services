@@ -27,6 +27,6 @@ public class CourierService : ICourierService
     public async Task<PageData<Courier>> GetAllCouriers(PaginationModel paginationModel)
     {
         Expression<Func<Courier, bool>> query_filter = null;
-        return await _repositoryService.GetAsync(paginationModel, query_filter, query => query.ExtendCourierIncludes());
+        return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendCourierIncludes());
     }
 }

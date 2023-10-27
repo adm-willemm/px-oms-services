@@ -24,7 +24,7 @@ public class DeviceService : IDeviceService
     {
         Expression<Func<Device, bool>> query_filter = null;
         query_filter = e => e.CompanyId == companyId;
-        return await _deviceRepository.GetAsync(paginationModel, query_filter, query => query.ExtendDeviceIncludes());
+        return await _deviceRepository.GetPagedAsync(paginationModel, query_filter, query => query.ExtendDeviceIncludes());
     }
 
     public async Task<Device> GetDeviceById(Guid deviceId)
