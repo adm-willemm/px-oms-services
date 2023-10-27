@@ -8,6 +8,7 @@ public class CrmCaseServiceTests
     private readonly Mock<IRepositoryService<CRMCase>> _mockCaseRepository;
     private readonly Mock<IRepositoryService<CRMCaseAssignedToTeam>> _mockCaseAssignedToTeamRepository;
     private readonly Mock<IRepositoryService<CRMCaseAssignedToUser>> _mockCaseAssignedToUserRepository;
+    private readonly Mock<IRepositoryService<CRMCaseStatusChange>> _mockCaseStatusChange;
     private readonly CrmCaseService _crmCaseService;
 
     public CrmCaseServiceTests()
@@ -15,11 +16,13 @@ public class CrmCaseServiceTests
         _mockCaseRepository = new Mock<IRepositoryService<CRMCase>>();
         _mockCaseAssignedToTeamRepository = new Mock<IRepositoryService<CRMCaseAssignedToTeam>>();
         _mockCaseAssignedToUserRepository = new Mock<IRepositoryService<CRMCaseAssignedToUser>>();
+        _mockCaseStatusChange = new Mock<IRepositoryService<CRMCaseStatusChange>>();
 
         _crmCaseService = new CrmCaseService(
             _mockCaseRepository.Object,
             _mockCaseAssignedToTeamRepository.Object,
-            _mockCaseAssignedToUserRepository.Object);
+            _mockCaseAssignedToUserRepository.Object,
+            _mockCaseStatusChange.Object);
     }
 
     [Fact]

@@ -8,12 +8,14 @@ public sealed class CrmCaseService : ICrmCaseService
     private readonly IRepositoryService<CRMCase> _caseRepository;
     private readonly IRepositoryService<CRMCaseAssignedToTeam> _caseAssignedToTeamRepository;
     private readonly IRepositoryService<CRMCaseAssignedToUser> _caseAssignedToUserRepository;
+    private readonly IRepositoryService<CRMCaseStatusChange> _caseStatusChangeRepository;
 
-    public CrmCaseService(IRepositoryService<CRMCase> caseRepository, IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, IRepositoryService<CRMCaseAssignedToUser> caseAssignedToUserRepository)
+    public CrmCaseService(IRepositoryService<CRMCase> caseRepository, IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, IRepositoryService<CRMCaseAssignedToUser> caseAssignedToUserRepository, IRepositoryService<CRMCaseStatusChange> caseStatusChangeRepository)
     {
         _caseRepository = caseRepository;
         _caseAssignedToTeamRepository = caseAssignedToTeamRepository;
         _caseAssignedToUserRepository = caseAssignedToUserRepository;
+        _caseStatusChangeRepository = caseStatusChangeRepository;
     }
 
     #region Case
@@ -33,6 +35,11 @@ public sealed class CrmCaseService : ICrmCaseService
         var result = await _caseRepository.UpdateEntityAsync(crmCase);
         return result.GetSpDeleteResponse<CRMCase>();
     }
+
+    public async Task<CRMCase?> GetCaseAsync(Guid caseId) 
+    => await _caseRepository.GetOneAsync(
+                    filter => filter.IsActive && filter.Id == caseId);
+
 
     public async Task<CRMCase?> GetCaseByIdAsync(Guid caseId) 
         => await _caseRepository.GetByKeyAsync(
@@ -139,6 +146,12 @@ public sealed class CrmCaseService : ICrmCaseService
     {
         var result = await _caseAssignedToUserRepository.UpdateEntityAsync(assignedToUser);
         return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.ToEnumString<CrmCaseStatusEnum>());
+    }
+
+    public async Task<SpResponse> AddCaseStatusChangeAsync(CRMCaseStatusChange statusChange) 
+    {
+        var result = await _caseStatusChangeRepository.CreateAsync(statusChange);
+        return result.GetSpCreateResponse<CRMCaseStatusChange>();
     }
 
     public async Task<CRMCaseAssignedToUser?> GetCaseAssignedToUserAsync(Guid caseId)

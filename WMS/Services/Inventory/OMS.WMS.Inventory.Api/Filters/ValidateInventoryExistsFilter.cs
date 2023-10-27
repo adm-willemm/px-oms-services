@@ -20,7 +20,7 @@ namespace OMS.WMS.Inventory.Api.Filters
         {
             string inventoryId = FilterHelper.GetContextArgumentToValidate(context, "InventoryId").ToString();
 
-            Inventory? inventory = await _inventorySvc.GetInventoryByIdAsync(Guid.Parse(inventoryId));
+            Inventory? inventory = await _inventorySvc.GetOneInventoryAsync(Guid.Parse(inventoryId));
 
             if (inventory.IsNull())
             {

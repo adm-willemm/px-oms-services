@@ -8,7 +8,11 @@
                 .NotEmpty()
                 .WithMessage("Invalid JobCard Id");
 
-            RuleFor(x => x.CurrentStatusId)
+            RuleFor(x => x.JobCardOperatingTime)
+                .NotNull()
+                .WithMessage("JobCardOperatingTime is required");
+
+            RuleFor(x => (int)x.CurrentStatusId)
                 .GreaterThan(0).WithMessage("CurrentStatusId must be greater than 0.");
         }
     }

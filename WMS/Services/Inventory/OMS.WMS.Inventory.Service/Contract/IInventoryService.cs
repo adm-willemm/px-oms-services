@@ -12,5 +12,5 @@ public interface IInventoryService
     Task<Inventory?> GetInventoryByIdAsync(Guid inventoryId);
     Task<List<Inventory>> GetInventoriesByWarehouseId(Guid warehouseId);
     Task<SpResponse> UpdateInventoryStatusAsync(Inventory inventory);
-
+    Task<Inventory?> GetOneInventoryAsync(Guid inventoryId);
 }

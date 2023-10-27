@@ -27,6 +27,12 @@ public class ProductService : IProductService
         return result.GetSpDeleteResponse<Product>();
     }
 
+    public async Task<Product?> GetOneProductAsync(Guid productId)  
+    {
+        var data = await _productRepository.GetOneAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId);
+        return data;
+    }    
+    
     public async Task<Product?> GetProductByIdAsync(Guid productId)
     {
         var data = await _productRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId, true);

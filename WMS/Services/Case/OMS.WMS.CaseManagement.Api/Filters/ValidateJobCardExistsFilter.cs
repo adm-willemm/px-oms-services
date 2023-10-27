@@ -15,16 +15,16 @@ namespace OMS.WMS.CaseManagement.Api.Filters
 
         public async Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
         {
-            string caseId = FilterHelper.GetContextArgumentToValidate(context, "JobCardId").ToString();
+            string jobCardId = FilterHelper.GetContextArgumentToValidate(context, "JobCardId").ToString();
 
-            var jobCard = await _caseMgtSvc.GetJobCardByIdAsync(Guid.Parse(caseId));
+            var jobCard = await _caseMgtSvc.GetJobCardAsync(Guid.Parse(jobCardId));
             if (jobCard.IsNull())
             {
                 var response = new ObjectResult(new OMSResponse
                 {
                     Status = false,
                     ResponseCode = ApiStatusConstants.UnprocessableEntity,
-                    ResponseMessage = $"JobCard with {nameof(caseId)}: {caseId} doesn't exist in the database.",
+                    ResponseMessage = $"JobCard with {nameof(jobCardId)}: {jobCardId} doesn't exist in the database.",
                     ResponseData = null
                 })
                 {
