@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using OMS.WMS.Company.Data.Filters;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 

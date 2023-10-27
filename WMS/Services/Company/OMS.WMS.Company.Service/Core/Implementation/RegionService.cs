@@ -18,5 +18,5 @@ public class RegionService : IRegionService
         => await _regionRepository.GetSingleAsync(filter: x => x.Id == regionId);
 
     public async Task<PageData<Region>> GetRegions(PaginationModel pagination)
-        => await _regionRepository.GetAsync(pagination: pagination, filter: x => x.IsActive);
+        => await _regionRepository.GetPagedAsync(pagination: pagination, filter: x => x.IsActive);
 }

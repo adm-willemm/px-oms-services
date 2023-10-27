@@ -21,21 +21,22 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
     private IQueryable<TEntity> QueryableBase => _context.Set<TEntity>().AsNoTracking().AsQueryable();
 
     public async Task<List<TEntity>> GetAsync(
-                                Expression<Func<TEntity, bool>> filter, 
-                                Func<IQueryable<TEntity>, IQueryable<TEntity>>? includeFunc = null, 
+                                Expression<Func<TEntity, bool>> filter,
+                                Func<IQueryable<TEntity>, IQueryable<TEntity>>? includeFunc = null,
                                 Expression<Func<TEntity, object>>? orderBy = null)
     {
         return await QueryableBase.ExtendIncludes(includeFunc).ExtendWhere(filter).ExtendOrderBy(orderBy).ToListAsync();
     }
-    public async Task<PageData<TEntity>> GetAsync(
-                                Domain.Models.PaginationModel pagination, 
+    public async Task<PageData<TEntity>> GetPagedAsync(
+                                Domain.Models.PaginationModel pagination,
                                 Expression<Func<TEntity, bool>> filter,
-                                Func<IQueryable<TEntity>, IQueryable<TEntity>>? includeFunc = null, 
-                                Expression<Func<TEntity, object>>? orderBy = null)
+                                Func<IQueryable<TEntity>, IQueryable<TEntity>>? includeFunc = null,
+                                string orderBy = "",
+                                CancellationToken token = default)
     {
         var query = QueryableBase.ExtendIncludes(includeFunc).ExtendWhere(filter);
         var count = await query.CountAsync();
-        var data = await query.ExtendOrderBy(orderBy).ExtendPagination(pagination).ToListAsync();
+        var data = await query.ExtendOrderBy(orderBy).ExtendPagination(pagination).ToListAsync(token);
 
         return new PageData<TEntity> { TotalCount = count, EntityData = data };
     }

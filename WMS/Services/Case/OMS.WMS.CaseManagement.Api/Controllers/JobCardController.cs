@@ -2,11 +2,8 @@
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmJobCard;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
-using OMS.WMS.JobCardManagement.Api.Filters;
-using OMS.WMS.JobCardManagement.Api.Request;
-using OMS.WMS.JobCardManagement.Service.Infrastructure.Queries.CrmJobCard;
 
-namespace OMS.WMS.JobCardManagement.Api.Controllers
+namespace OMS.WMS.CaseManagement.Api.Controllers
 {
     //[Authorize]
     [ApiController]
@@ -45,19 +42,19 @@ namespace OMS.WMS.JobCardManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing jobCard details.</param>
         /// <returns>The result of jobCard creation.</returns>
-        //[HttpPut("UpdateJobCard")]
-        //[ServiceFilter(typeof(ValidationFilter))]
-        //[ServiceFilter(typeof(ValidateJobCardExistsFilter))]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        //public async Task<IActionResult> UpdateJobCard([FromBody] UpdateJobCardRequest request)
-        //{
-        //    var jobCardDetailsInput = request.Adapt<UpdateJobCardInputModel>();
-        //    var data = await _mediator.Send(new UpdateJobCardCommand(jobCardDetailsInput));
-        //    return StatusCode(data.ResponseCode, data);
-        //}
+        [HttpPut("UpdateJobCard")]
+        [ServiceFilter(typeof(ValidationFilter))]
+        [ServiceFilter(typeof(ValidateJobCardExistsFilter))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> UpdateJobCard([FromBody] UpdateJobCardRequest request)
+        {
+            var jobCardDetailsInput = request.Adapt<UpdateJobCardInputModel>();
+            var data = await _mediator.Send(new UpdateJobCardCommand(jobCardDetailsInput));
+            return StatusCode(data.ResponseCode, data);
+        }
 
         /// <summary>
         /// Get a CRM jobCard by its ID.

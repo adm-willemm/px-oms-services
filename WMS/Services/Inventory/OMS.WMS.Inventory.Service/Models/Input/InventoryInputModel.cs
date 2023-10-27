@@ -35,10 +35,11 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public Guid? WarehouseLocationId { get; set; }
         public Guid? ProductId { get; set; }
         public int? UOMId { get; set; }
-        public string? SerialNumber { get; set; } = null!;
+        public int? InventoryStatusId { get; set; }
+        public string? SerialNumber { get; set; }
         public DateTimeOffset? DatePurchased { get; set; }
         public string? PONumber { get; set; }
-        public string? InvoiceNumber { get; set; } = null!;
+        public string? InvoiceNumber { get; set; }
         public double? InvoiceAmount { get; set; }
         public double? UnitPrice { get; set; }
         public int? QtyOnHand { get; set; }

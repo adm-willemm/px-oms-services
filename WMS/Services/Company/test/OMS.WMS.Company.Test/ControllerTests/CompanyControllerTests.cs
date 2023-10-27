@@ -1,5 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Constants;
+using OMS.WMS.Company.Data.Requests;
+
 namespace OMS.WMS.Company.Test.ControllerTests;
 
 public partial class CompanyControllerTests
@@ -29,7 +31,7 @@ public partial class CompanyControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(companies));
 
         // Act
-        var result = await _companyController.GetCompanies(It.IsAny<GetCompaniesFilter>(),It.IsAny<int>(), It.IsAny<int>());
+        var result = await _companyController.GetCompanies(It.IsAny<GetCompaniesRequest>());
 
         // Assert
         Assert.NotNull(result);
@@ -50,7 +52,7 @@ public partial class CompanyControllerTests
             .ReturnsAsync(OMSResponse.CustomExistsResponse(companiesList));
 
         // Act
-        var result = await _companyController.GetCompanies(It.IsAny<GetCompaniesFilter>(), It.IsAny<int>(), It.IsAny<int>());
+        var result = await _companyController.GetCompanies(It.IsAny<GetCompaniesRequest>());
 
         // Assert
         var noContentResult = Assert.IsType<ObjectResult>(result);
@@ -68,7 +70,7 @@ public partial class CompanyControllerTests
                     .ReturnsAsync(OMSResponse.CustomExistsResponse(emptyList));
 
         // Act
-        var result = await _companyController.GetCompanies(It.IsAny<GetCompaniesFilter>(), It.IsAny<int>(), It.IsAny<int>());
+        var result = await _companyController.GetCompanies(It.IsAny<GetCompaniesRequest>());
 
         // Assert
         var okResult = Assert.IsType<ObjectResult>(result);
@@ -115,45 +117,6 @@ public partial class CompanyControllerTests
         Assert.Equal(404, result.StatusCode);
 
         _mediatorMock.Verify(m => m.Send(It.IsAny<GetCompanyByIdQuery>(), default), Times.Once);
-    }
-    
-    [Fact]
-    public async Task GetCompanyByRegistrationId_Should_Return_OkResult_With_Company()
-    {
-        // Arrange
-        var companyId = "Comp12THS";
-        var company = new BuildingBlocks.Domain.Entities.Company { Id = Guid.NewGuid(), CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() };
-        _mediatorMock.Setup(m => m.Send(It.IsAny<GetCompanyByCKRegNoQuery>(), default))
-                    .ReturnsAsync(OMSResponse.SuccessResponse(company));
-
-        // Act
-        var result = await _companyController.GetCompanyByCKRegNo(companyId) as ObjectResult;
-
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(200, result.StatusCode);
-        Assert.Equal(company, result.Value);
-
-        _mediatorMock.Verify(m => m.Send(It.IsAny<GetCompanyByCKRegNoQuery>(), default), Times.Once);
-    }
-
-    [Fact]
-    public async Task GetCompanyByRegistrationId_Should_Return_NotFoundResult_When_Company_NotFound()
-    {
-        // Arrange
-        var companyId = "Comp12THS";
-        CompanyDto company = null;
-        _mediatorMock.Setup(m => m.Send(It.IsAny<GetCompanyByCKRegNoQuery>(), default))
-                    .ReturnsAsync(OMSResponse.CustomExistsResponse(company));
-
-        // Act
-        var result = await _companyController.GetCompanyByCKRegNo(companyId) as ObjectResult;
-
-        // Assert
-        Assert.Null(result.Value);
-        Assert.Equal(404, result.StatusCode);
-
-        _mediatorMock.Verify(m => m.Send(It.IsAny<GetCompanyByCKRegNoQuery>(), default), Times.Once);
     }
     
     [Fact]

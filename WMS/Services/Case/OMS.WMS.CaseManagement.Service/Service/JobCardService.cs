@@ -39,7 +39,8 @@ public sealed class JobCardService : IJobCardService
                                                 .Include(e => e.CurrentStatus)
                                                 .Include(e => e.JobCardCaseDetail)
                                                 .Include(e => e.JobCardType)
-                                                .Include(e => e.JobCardStatusChanges));
+                                                .Include(e => e.JobCardStatusChanges)
+                                                .Include(e => e.JobCardOperatingTimes));
 
     public async Task<PageData<JobCard>> GetJobCardsByFilterAsync(GetJobCardByFiltersInputModel filters) 
     {
@@ -65,15 +66,16 @@ public sealed class JobCardService : IJobCardService
         }
 
         // Include related entities in the query
-        return await _jobCardRepository.GetAsync(
+        return await _jobCardRepository.GetPagedAsync(
             pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
             filter,
             includeFunc: query => query.Include(e => e.CRMCase)
                                     .Include(e => e.CurrentStatus)
                                     .Include(e => e.JobCardCaseDetail)
                                     .Include(e => e.JobCardType)
-                                    .Include(e => e.JobCardStatusChanges),
-            orderBy: orderby => orderby.Created);
+                                    .Include(e => e.JobCardStatusChanges)
+                                    .Include(e => e.JobCardOperatingTimes),
+            orderBy: "Created");
     }
 
     public async Task<PageData<JobCard>> GetJobCardsForExportByFilterAsync(JobCardCsvExportInputModel filters)
@@ -95,14 +97,14 @@ public sealed class JobCardService : IJobCardService
             filter = filter.And(p => p.IsActive == filters.IsActive);
         }
 
-        return await _jobCardRepository.GetAsync(
+        return await _jobCardRepository.GetPagedAsync(
                                 new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
                                 filter: filter,
                                 includeFunc: query => query.Include(e => e.CRMCase)
                                                             .Include(e => e.CurrentStatus)
                                                             .Include(e => e.JobCardCaseDetail)
                                                             .Include(e => e.JobCardType),
-                                orderBy: orderby => orderby.Created);
+                                orderBy: "Created");
     }
 
     #endregion

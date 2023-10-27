@@ -28,6 +28,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public virtual CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
         public virtual CrmJobCardType? JobCardType { get; set; }
         public virtual ICollection<CrmJobCardStatusChange>? JobCardStatusChanges { get; set; }
+        public virtual ICollection<CrmJobCardOperatingTime>? JobCardOperatingTimes { get; set; } 
     }
 
 
@@ -46,7 +47,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public Guid CreatedBy { get; set; }
         public DateTimeOffset? Modified { get; set; }
         public Guid? ModifiedBy { get; set; }
-        public virtual CrmJobCardStatus? JobCardStatus { get; set; }
+        public CrmJobCardStatus? JobCardStatus { get; set; }
     }
 
     public record CrmJobCardCaseDetail 
@@ -96,6 +97,15 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public virtual CrmJobCardStatus? CurrentStatus { get; set; }
         public virtual CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
         public virtual CrmJobCardType? JobCardType { get; set; }
+    }
+
+    public record CrmJobCardOperatingTime
+    {
+        public Guid? JobCardId { get; set; }
+        public int? JobCardStatusId { get; set; }
+        public DateTimeOffset RecordedAt { get; set; }
+        public string? OdometerReading { get; set; }
+        public string? GPSCoOrdinates { get; set; }
     }
 
 }
