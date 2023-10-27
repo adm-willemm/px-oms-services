@@ -11,8 +11,6 @@ public class PaginationModel
     /// comma-separated sorting instruction, format: {field}|{optional: asc/desc}, ... defaults to "asc" if sort-direction not specified
     /// </summary>
     public string SortBy { get; set; } = "";
-    public int Page {get;set; } = 1;
-    public int PageSize { get; set; } = 20;
 }
 public class GetCompaniesFilter
 {
