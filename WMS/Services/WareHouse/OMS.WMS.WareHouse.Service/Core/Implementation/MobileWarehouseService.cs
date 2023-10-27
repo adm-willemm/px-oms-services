@@ -21,7 +21,6 @@ public class MobileWarehouseService : IMobileWarehouseService
     public async Task<MobileWarehouse> GetMobileWarehouse(Guid warehouseId, Guid personId)
     => await _mobileRepositoryService.GetSingleAsync(filter: x => x.WarehouseId == warehouseId && x.PersonId == personId);
     
-
     public async Task<bool> UpdateMobileWarehouse(MobileWarehouse warehouse)
     => await _mobileRepositoryService.UpdateAsync(warehouse);
 }

@@ -2,7 +2,6 @@
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
-using OMS.WMS.Data;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using System.Linq.Expressions;
 
@@ -11,11 +10,9 @@ namespace OMS.WMS.WareHouse.Service.Core.Implementation;
 public class CourierDriverService : ICourierDriverService
 {
     private readonly IRepositoryService<CourierDriver> _repositoryService;
-    private readonly OMSWMSDbContext _context;
-    public CourierDriverService(IRepositoryService<CourierDriver> repositoryService, OMSWMSDbContext context)
+    public CourierDriverService(IRepositoryService<CourierDriver> repositoryService)
     {
         _repositoryService = repositoryService;
-        _context = context;
     }
 
     public async Task<CourierDriver> CreateCourierDriver(CourierDriver courierDriver)

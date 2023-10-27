@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Infrastructure.Extensions;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
@@ -18,58 +17,32 @@ public class WarehouseService : IWarehouseService
     }
 
     public async Task<Warehouse> CreateWarehouse(Warehouse warehouse)
-    {
-        Warehouse warehouseResponse = null;
-        var result = await _repositoryService.InsertAsync(warehouse);
-        if (result.IsNull())
-            return warehouseResponse;
-        return result;
-    }
+       => await _repositoryService.InsertAsync(warehouse);
 
     public async Task<PageData<Warehouse>> GetAllWarehouses(PaginationModel paginationModel, GetWarehousesFilter getWarehousesFilter)
     {
         Expression<Func<Warehouse, bool>> query_filter = null;
         if (getWarehousesFilter.IsActive.HasValue)
-             query_filter = e => e.IsActive == getWarehousesFilter.IsActive;       
-
+             query_filter = e => e.IsActive == getWarehousesFilter.IsActive;    
         return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendWarehouseIncludes());
     }
 
     public async Task<Warehouse> GetWarehouse(Guid id, Guid companyId)
-    {
-        Warehouse warehouse = null;
-        var result = await _repositoryService.GetSingleAsync(filter: x => x.Id == id && x.CompanyId == companyId);
-        if (result.IsNull())
-            return warehouse;
-        return result;
-    }
+    => await _repositoryService.GetSingleAsync(filter: x => x.Id == id && x.CompanyId == companyId);
 
     public async Task<PageData<Warehouse>> GetWarehousesByCompanyId(PaginationModel paginationModel, Guid companyId)
     {
         Expression<Func<Warehouse, bool>> query_filter = null;
         query_filter = e => e.CompanyId == companyId;
-
         return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendWarehouseIncludes());
     }
 
     public async Task<Warehouse> GetWarehouseByGps(string gpsLocation, Guid companyId)
-    {
-        Warehouse warehouse = null;
-        var result = await _repositoryService.GetSingleAsync(filter: x => x.GPSLocation == gpsLocation && x.CompanyId == companyId);
-        if (result.IsNull())
-            return warehouse;
-        return result;
-    }
+    => await _repositoryService.GetSingleAsync(filter: x => x.GPSLocation == gpsLocation && x.CompanyId == companyId);
 
     public async Task<bool> UpdateWarehouse(Warehouse warehouse)
     => await _repositoryService.UpdateAsync(warehouse);       
     
-    public async Task<Warehouse> GetWarehouseById(Guid id)
-    {
-        Warehouse warehouse = null;
-        var result = await _repositoryService.GetSingleAsync(filter: x => x.Id == id);
-        if (result.IsNull())
-            return warehouse;
-        return result;
-    }
+    public async Task<Warehouse> GetWarehouseById(Guid id)      
+    => await _repositoryService.GetSingleAsync(filter: x => x.Id == id);
 }
