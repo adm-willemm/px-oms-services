@@ -1,4 +1,6 @@
-﻿using OMS.WMS.CaseManagement.Service.Models.Output;
+﻿using BuildingBlocks.Domain.Enums;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmJobCard;
+using OMS.WMS.CaseManagement.Service.Models.Output;
 
 namespace OMS.WMS.CaseManagement.Api.Request;
 
@@ -14,11 +16,15 @@ public record CreateJobCardRequest
 public record UpdateJobCardRequest
 {
     public Guid? JobCardId { get; set; } 
-    public int CurrentStatusId { get; set; }
-
-    //public CrmJobCardOperatingTime? JobCardOperatingTime { get; set; }
+    public JobCardStatusEnum CurrentStatusId { get; set; }
+    public CrmJobCardOperatingTimeRequest? JobCardOperatingTime { get; set; }
 }
 
+public record CrmJobCardOperatingTimeRequest 
+{
+    public string? OdometerReading { get; set; }
+    public string? GPSCoOrdinates { get; set; }
+}
 public record DeleteJobCardRequest
 {
     public Guid? JobCardIdId { get; set; } 

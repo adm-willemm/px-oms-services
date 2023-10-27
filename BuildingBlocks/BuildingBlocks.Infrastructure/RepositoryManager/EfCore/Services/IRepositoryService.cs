@@ -26,5 +26,7 @@ public interface IRepositoryService<TEntity>
     //Task<bool> DeleteAsync(Expression<Func<TEntity, bool>>? filter, CancellationToken token = default);
     Task<int> CreateAsync(TEntity model);
     Task<bool> UpdateEntityAsync(TEntity entity);
+
+    Task<TEntity?> GetOneAsync(Expression<Func<TEntity, bool>> filter);
     //Task<bool> DeleteAsync(Expression<Func<TEntity, bool>>? filter, CancellationToken token = default);
 }

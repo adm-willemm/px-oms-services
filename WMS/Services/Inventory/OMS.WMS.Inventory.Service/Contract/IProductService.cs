@@ -12,5 +12,5 @@ public interface IProductService
     Task<Product?> GetProductByIdAsync(Guid productId);
     Task<SpResponse> UpdateProductStatusAsync(Product product);
     Task<PageData<Product>> GetProductsForExportByFilterAsync(ProductCsvExportInputModel filters);
-
+    Task<Product?> GetOneProductAsync(Guid productId); 
 }
