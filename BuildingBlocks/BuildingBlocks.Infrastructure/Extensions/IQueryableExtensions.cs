@@ -1,13 +1,7 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Drawing.Printing;
-using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BuildingBlocks.Infrastructure.Extensions
 {
@@ -115,6 +109,64 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
                         .Include(c => c.CompanyBankDetails);
         }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Warehouse> ExtendWarehouseIncludes(this IQueryable<Warehouse> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.InverseParentWarehouse)
+                        .Include(c => c.MobileWarehouses)
+                        .Include(c => c.ParentWarehouse)
+                        .Include(c => c.Region).ThenInclude(c => c.Province)
+                        .Include(c => c.WarehouseBarcodes)
+                        .Include(c => c.WarehouseCertificates)
+                        .Include(c => c.WarehouseLocations)
+                        .Include(c => c.WarehouseType);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Courier> ExtendCourierIncludes(this IQueryable<Courier> query)
+        {
+            return query.Include(c => c.Company)
+                        .Include(c => c.CourierDrivers);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Device> ExtendDeviceIncludes(this IQueryable<Device> query)
+        {
+            return query.Include(c => c.Company)
+                        .Include(c => c.DeviceStatus)
+                        .Include(c => c.DeviceType);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CourierDriver> ExtendCourierDriverIncludes(this IQueryable<CourierDriver> query)
+        {
+            return query.Include(c => c.Courier)
+                        .Include(c => c.Person);
+        }
+
+
         /// <summary>
         /// similarly.... see <see cref="ExtendCompanyIncludes(IQueryable{Company})"/>
         /// </summary>

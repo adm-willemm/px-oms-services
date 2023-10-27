@@ -1,7 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.Warehouse.Data.Models.Requests.Devices;
 using OMS.WMS.WareHouse.Service.Commands.Device;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
@@ -17,13 +16,13 @@ public class CreateCompanyDeviceHandler : IRequestHandler<CreateCompanyDeviceCom
 
     public async Task<OMSResponse> Handle(CreateCompanyDeviceCommand request, CancellationToken cancellationToken)
     {
-        var deviceRequest = request.CreateDeviceRequest;
-        var result = await _deviceService.GetDeviceByImei(deviceRequest.IMEI_1, deviceRequest.IMEI_2);
+        var result = await _deviceService.GetDeviceByImei(request.DeviceDto.IMEI_1, request.DeviceDto.IMEI_2);
         if (result.IsNotNull())
-            return OMSResponse.CustomObjectExistsResponse(result.Adapt<DeviceDto>());
+            return OMSResponse.CustomExistsResponse(result.Adapt<DeviceDto>(), CustomResponseMessages.AlreadyExists("Company Device"));
 
-        var response = await _deviceService.CreateCompanyDevice(deviceRequest.ToDeviceDb(request.CompanyId));
-        var res = response.IsNotNull().GetSpCreateResponse<Device>();
-        return OMSResponse.CreateResponse(res);
+        var response = await _deviceService.CreateCompanyDevice(request.DeviceDto.Adapt<Device>());
+        if (response.IsNull())
+            return OMSResponse.CustomResponse(false, CustomResponseMessages.NotCreated("Company Device"));
+        return OMSResponse.CreatedResponse(response.Adapt<DeviceDto>());
     }
 }

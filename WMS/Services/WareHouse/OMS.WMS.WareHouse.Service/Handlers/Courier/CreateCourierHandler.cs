@@ -1,12 +1,11 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
-using OMS.WMS.Warehouse.Data.Models.Requests.Couriers;
 using OMS.WMS.WareHouse.Service.Commands.Courier;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.WareHouse.Service.Handlers.Courier;
+using BuildingBlocks.Domain.Entities;
 
 public class CreateCourierHandler : IRequestHandler<CreateCourierCommand, OMSResponse>
 {
@@ -17,14 +16,13 @@ public class CreateCourierHandler : IRequestHandler<CreateCourierCommand, OMSRes
     }
     public async Task<OMSResponse> Handle(CreateCourierCommand request, CancellationToken cancellationToken)
     {
-        var courierRequest = request.CreateCourierRequest;
-        var result = await _courierService.GetCourierByCompanyId(request.CompanyId);
+        var result = await _courierService.GetCourierByCompanyId(request.CourierDto.CompanyId);
         if (result.IsNotNull())
             return OMSResponse.CustomExistsResponse(result.Adapt<CourierDto>(), CustomResponseMessages.AlreadyExists("Courier"));
 
-        result = await _courierService.CreateCourier(courierRequest.ToCourierDb(request.CompanyId));
+        result = await _courierService.CreateCourier(request.CourierDto.Adapt<Courier>());
         if (result.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(result.Adapt<CourierDto>());
+        return OMSResponse.CreatedResponse(result.Adapt<CourierDto>());
     }
 }

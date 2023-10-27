@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Warehouse.Data.Models;
+﻿using BuildingBlocks.Domain.Models;
+using Mapster;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using OMS.WMS.WareHouse.Service.Query.Warehouses;
 
@@ -15,8 +16,6 @@ public class GetWarehouseByIdHandler : IRequestHandler<GetWarehouseByIdQuery, OM
     public async Task<OMSResponse> Handle(GetWarehouseByIdQuery request, CancellationToken cancellationToken)
     {
         var result = await _warehouseService.GetWarehouseById(request.WarehouseId);
-        if (result is null)
-            return OMSResponse.CustomExistsResponse(result);
-        return OMSResponse.SuccessResponse(result.ToWarehouseResponse());
+            return OMSResponse.CustomExistsResponse(result.Adapt<WarehouseDto>());
     }
 }

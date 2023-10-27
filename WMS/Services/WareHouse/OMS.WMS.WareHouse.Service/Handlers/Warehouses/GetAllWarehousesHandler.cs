@@ -1,6 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
 using Mapster;
-using OMS.WMS.Warehouse.Data.Models;
 using OMS.WMS.Warehouse.Data.Models.Responses.Warehouses;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using OMS.WMS.WareHouse.Service.Query.Warehouses;
@@ -17,13 +16,13 @@ public class GetAllWarehousesHandler : IRequestHandler<GetAllWarehousesQuery, OM
 
     public async Task<OMSResponse> Handle(GetAllWarehousesQuery request, CancellationToken cancellationToken)
     {
-        var response = await _warehouseService.GetAllWarehouses(request.Page, request.PageSize, request.WarehouseFilters);               
-        return OMSResponse.SuccessResponse(new WarehouseListResponse
+        var response = await _warehouseService.GetAllWarehouses(request.PaginationModel, request.GetWarehousesFilter);
+        return OMSResponse.CustomExistsResponse(new WarehouseListResponse
         {
-            Warehouses = response.Item1.ToWarehouseListResponse(),
-            CurrentPage = request.Page,
-            PageSize = request.PageSize,
-            TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)
+            Warehouses = response.EntityData?.Adapt<List<WarehouseDto>>(),
+            CurrentPage = request.PaginationModel.Page,
+            PageSize = request.PaginationModel.PageSize,
+            TotalPages = (int)Math.Ceiling(response.TotalCount / (double)request.PaginationModel.PageSize)
         });
     }
 }

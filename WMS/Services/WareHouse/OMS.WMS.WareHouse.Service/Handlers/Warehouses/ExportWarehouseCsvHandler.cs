@@ -1,7 +1,8 @@
-﻿using BuildingBlocks.Infrastructure.Report;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Report;
+using Mapster;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using OMS.WMS.WareHouse.Service.Query.Warehouses;
-using OMS.WMS.Warehouse.Data.Models;
 
 namespace OMS.WMS.WareHouse.Service.Handlers.Warehouses;
 
@@ -17,7 +18,7 @@ public class ExportWarehouseCsvHandler : IRequestHandler<ExportWarehouseCsvQuery
 
     public async Task<ReportResponse> Handle(ExportWarehouseCsvQuery request, CancellationToken cancellationToken)
     {
-        var result = await _warehouseService.GetAllWarehouses(request.Page, request.PageSize, request.WarehouseFilters);
-        return await _reportManager.GenerateCsvReportAsync(new BuildingBlocks.Domain.Models.Request.ReportRequest { ReportData = result.Item1.ToWarehouseListResponse().Cast<object>().ToList() });
+        var result = await _warehouseService.GetAllWarehouses(request.PaginationModel, request.GetWarehousesFilter);
+        return await _reportManager.GenerateCsvReportAsync(new BuildingBlocks.Domain.Models.Request.ReportRequest { ReportData = result.EntityData?.Adapt<IEnumerable<WarehouseDto>>().Cast<object>().ToList() });
     }
 }

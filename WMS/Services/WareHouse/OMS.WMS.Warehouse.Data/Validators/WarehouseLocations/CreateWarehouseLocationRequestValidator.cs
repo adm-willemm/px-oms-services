@@ -1,9 +1,9 @@
-﻿using FluentValidation;
-using OMS.WMS.Warehouse.Data.Models.Requests.WarehouseLocations;
+﻿using BuildingBlocks.Domain.Models;
+using FluentValidation;
 
 namespace OMS.WMS.Warehouse.Data.Validators.WarehouseLocations;
 
-public class CreateWarehouseLocationRequestValidator : AbstractValidator<CreateWarehouseLocationRequest>
+public class CreateWarehouseLocationRequestValidator : AbstractValidator<WarehouseLocationDto>
 {
     public CreateWarehouseLocationRequestValidator()
     {

@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using Mapster;
+using OMS.WMS.Warehouse.Data.Models.Responses.Couriers;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using OMS.WMS.WareHouse.Service.Query.Couriers;
 
@@ -15,10 +16,13 @@ public class GetAllCouriersHandler : IRequestHandler<GetAllCouriersQuery, OMSRes
 
     public async Task<OMSResponse> Handle(GetAllCouriersQuery request, CancellationToken cancellationToken)
     {
-        var couriers = await _courierService.GetAllCouriers(request.Page, request.PageSize);
-        if (couriers?.Count() < 1)
-            return OMSResponse.CustomExistsResponse(couriers);
-
-        return OMSResponse.SuccessResponse(couriers?.Adapt<IEnumerable<CourierDto>>());
+        var couriers = await _courierService.GetAllCouriers(request.PaginationModel);       
+        return OMSResponse.CustomExistsResponse(new CourierListResponse
+        {
+            Couriers = couriers.EntityData?.Adapt<List<CourierDto>>(),
+            CurrentPage = request.PaginationModel.Page,
+            PageSize = request.PaginationModel.PageSize,
+            TotalPages = (int)Math.Ceiling(couriers.TotalCount / (double)request.PaginationModel.PageSize)
+        });
     }
 }

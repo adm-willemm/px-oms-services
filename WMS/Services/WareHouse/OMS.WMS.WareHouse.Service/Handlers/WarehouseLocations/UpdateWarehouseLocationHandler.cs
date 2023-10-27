@@ -1,9 +1,6 @@
 ﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
-using FluentValidation.Results;
 using Mapster;
-using OMS.WMS.Warehouse.Data.Models.Requests.WarehouseLocations;
 using OMS.WMS.Warehouse.Data.Validators.WarehouseLocations;
 using OMS.WMS.WareHouse.Service.Commands.WarehouseLocations;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
@@ -20,29 +17,17 @@ public class UpdateWarehouseLocationHandler : IRequestHandler<UpdateWarehouseLoc
 
     public async Task<OMSResponse> Handle(UpdateWarehouseLocationCommand request, CancellationToken cancellationToken)
     {
-        var wareHouseRequest = request.UpdateWarehouseLocationRequest;
-        var validationResult = new UpdateWarehouseLocationRequestValidator().Validate(wareHouseRequest);
+        var validationResult = new UpdateWarehouseLocationRequestValidator().Validate(request.WarehouseLocationDto);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var wareHouse = await _warehouseLocationService.GetWareHouseLocation(request.WarehouseLocationId,request.WarehouseId);
+        var wareHouse = await _warehouseLocationService.GetWareHouseLocation(request.WarehouseLocationDto.Id, request.WarehouseLocationDto.WarehouseId);
         if (wareHouse.IsNull())
             return OMSResponse.ErrorResponse("Warehouse Location does not Exist");
 
-        wareHouse = UpdateWarehouseLocation(wareHouse, wareHouseRequest);
-
-        if (!await _warehouseLocationService.UpdateWareHouseLocation(wareHouse))
+        if (!await _warehouseLocationService.UpdateWareHouseLocation(request.WarehouseLocationDto.Adapt<WarehouseLocation>()))
             return OMSResponse.CustomResponse(false);
 
-        return OMSResponse.SuccessResponse(wareHouse.Adapt<WarehouseLocationDto>());
-    }
-
-    private static WarehouseLocation UpdateWarehouseLocation(WarehouseLocation warehouseLocation, UpdateWarehouseLocationRequest updateWarehouseLocationRequest)
-    {
-        warehouseLocation.Code = updateWarehouseLocationRequest.Code;
-        warehouseLocation.Description = updateWarehouseLocationRequest.Description;
-        warehouseLocation.Store = updateWarehouseLocationRequest.Store;
-        warehouseLocation.BinNumber = updateWarehouseLocationRequest.BinNumber;
-        return warehouseLocation;
+        return OMSResponse.SuccessResponse(request.WarehouseLocationDto);
     }
 }
