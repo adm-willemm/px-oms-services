@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Enums;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
@@ -73,6 +74,15 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                  .Map(dest => dest.JobCardTypeId, src => JobCardTypeEnum.ServiceCall)
                  .Map(dest => dest.CurrentStatusId, src => JobCardStatusEnum.Assigned)
                  .Map(dest => dest.AssignedToId, src => src.CRMCaseAssignedToUser!.PersonId);
+
+            TypeAdapterConfig<CreateJobCardInputModel, JobCardOperatingTime>
+                 .NewConfig()
+                 .Map(dest => dest.RecordedAt, src => DateTimeOffset.UtcNow);
+
+            TypeAdapterConfig<UpdateJobCardRequest, UpdateJobCardInputModel>
+                 .NewConfig()
+                 .Map(dest => dest.JobCardOperatingTime!.JobCardId, src => src.JobCardId)
+                 .Map(dest => dest.JobCardOperatingTime!.JobCardStatusId, src => src.CurrentStatusId);
 
             TypeAdapterConfig<CrmCaseOutputModel, CrmJobCardCaseDetail>
                 .NewConfig()

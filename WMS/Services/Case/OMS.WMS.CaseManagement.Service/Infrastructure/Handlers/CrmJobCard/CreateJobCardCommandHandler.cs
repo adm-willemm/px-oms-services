@@ -14,6 +14,8 @@ public class CreateJobCardCommandHandler : IRequestHandler<CreateJobCardCommand,
     public async Task<OMSResponse> Handle(CreateJobCardCommand command, CancellationToken cancellationToken)
     {
         var data = command.Model.Adapt<JobCard>();
+        var operatingTime = command.Model.Adapt<JobCardOperatingTime>();
+        data.JobCardOperatingTimes.Add(operatingTime);
         var operation = await _jobCardService.CreateJobCardAsync(data);
         return OMSResponse.CreateResponse(operation);
     }

@@ -20,6 +20,16 @@ public class RepositoryService<TEntity> : IRepositoryService<TEntity>
 
     private IQueryable<TEntity> QueryableBase => _context.Set<TEntity>().AsNoTracking().AsQueryable();
 
+    public async Task<TEntity?> GetOneAsync(Expression<Func<TEntity, bool>> filter)
+    {
+        IQueryable<TEntity> query = _context.Set<TEntity>();
+        if (filter.IsNotNull())
+        {
+            query = query.Where(filter);
+        }
+        return await query.FirstOrDefaultAsync();
+    } 
+    
     public async Task<List<TEntity>> GetAsync(
                                 Expression<Func<TEntity, bool>> filter,
                                 Func<IQueryable<TEntity>, IQueryable<TEntity>>? includeFunc = null,
