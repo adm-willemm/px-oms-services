@@ -1,3 +1,5 @@
-﻿namespace OMS.WMS.WareHouse.Service.Query.WarehouseLocations;
+﻿using BuildingBlocks.Domain.Models;
 
-public record GetWareHouseLocationsByWareHouseIdQuery(Guid WarehouseId, int Page, int PageSize) : IRequest<OMSResponse>;
+namespace OMS.WMS.WareHouse.Service.Query.WarehouseLocations;
+
+public record GetWareHouseLocationsByWareHouseIdQuery(PaginationModel PaginationModel, Guid WarehouseId) : IRequest<OMSResponse>;

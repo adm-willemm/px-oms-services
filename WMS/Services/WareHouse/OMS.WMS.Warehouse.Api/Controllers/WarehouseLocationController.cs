@@ -39,17 +39,17 @@ public class WarehouseLocationController : ControllerBase
 
     [Produces("application/json")]
     [HttpGet, Route("GetAllWarehouseLocations")]
-    public async Task<IActionResult> GetAllWarehouseLocations(int page = 1, int pageSize = 20)
+    public async Task<IActionResult> GetAllWarehouseLocations([FromQuery] PaginationModel paginationModel)
     {
-        var response = await _mediator.Send(new GetAllWareHouseLocationsQuery(page, pageSize));
+        var response = await _mediator.Send(new GetAllWareHouseLocationsQuery(paginationModel));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpGet, Route("GetAllWarehouseLocationsByWarehouseId/{warehouseId}")]
-    public async Task<IActionResult> GetAllWarehouseLocationsByWareHouseId(Guid warehouseId, int page = 1, int pageSize = 20)
+    public async Task<IActionResult> GetAllWarehouseLocationsByWareHouseId([FromQuery] PaginationModel paginationModel, Guid warehouseId)
     {
-        var response = await _mediator.Send(new GetWareHouseLocationsByWareHouseIdQuery(warehouseId, page, pageSize));
+        var response = await _mediator.Send(new GetWareHouseLocationsByWareHouseIdQuery(paginationModel, warehouseId));
         return StatusCode(response.ResponseCode, response);
     }
 

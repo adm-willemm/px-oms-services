@@ -16,7 +16,7 @@ public class WarehouseController : ControllerBase
 
     [Produces("application/json")]
     [HttpGet, Route("GetAllWarehouses")]
-    public async Task<IActionResult> GetAllWarehouses([FromQuery] PaginationModel paginationModel, GetWarehousesFilter getWarehousesFilter)
+    public async Task<IActionResult> GetAllWarehouses([FromQuery] PaginationModel paginationModel, [FromQuery] GetWarehousesFilter getWarehousesFilter)
     {
         var response = await _mediator.Send(new GetAllWarehousesQuery(paginationModel, getWarehousesFilter));
         return StatusCode(response.ResponseCode, response);
@@ -64,7 +64,7 @@ public class WarehouseController : ControllerBase
     }
 
     [HttpGet, Route("ExportWarehouse")]
-    public async Task<IActionResult> ExportWarehouse([FromQuery] PaginationModel paginationModel, GetWarehousesFilter getWarehousesFilter)
+    public async Task<IActionResult> ExportWarehouse([FromQuery] PaginationModel paginationModel, [FromQuery] GetWarehousesFilter getWarehousesFilter)
     {
         var response = await _mediator.Send(new ExportWarehouseCsvQuery(paginationModel, getWarehousesFilter));
         return File(response.Content, response.ContentType, response.FileName);
