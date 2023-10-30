@@ -4,6 +4,7 @@ using System.Linq.Expressions;
 
 namespace OMS.WMS.Inventory.Service.Service;
 using BuildingBlocks.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 
 public class InventoryService : IInventoryService
@@ -28,23 +29,26 @@ public class InventoryService : IInventoryService
         return result.GetSpDeleteResponse<Inventory>();
     }
 
+    public async Task<Inventory?> GetOneInventoryAsync(Guid inventoryId) 
+    {
+        var data = await _inventoryRepository.GetOneAsync(x => x.IsActive && !x.IsDeleted && x.Id == inventoryId);
+        return data;
+    }
+
     public async Task<Inventory?> GetInventoryByIdAsync(Guid inventoryId)
     {
         var data = await _inventoryRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == inventoryId, true);
         return data;
     }
 
-    public async Task<Inventory?> GetInventoryAsync(Guid inventoryId)
-    {
-        Expression<Func<Inventory, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.Id == inventoryId);
-
-        // Include related entities in the query
-        var inventory = await _inventoryRepository.GetByIdAsync(
-            filter,
-            includeProperties: "Product,InventoryStatus,UOM,Warehouse,WarehouseLocation"
-        );
-        return inventory;
-    }
+    public async Task<Inventory?> GetInventoryAsync(Guid inventoryId) 
+        => await _inventoryRepository.GetByKeyAsync(
+                                        filter: filter => filter.IsActive && filter.Id == inventoryId,
+                                        includeFunc: query => query.Include(e => e.Product)
+                                                                .Include(e => e.InventoryStatus)
+                                                                .Include(e => e.UOM)
+                                                                .Include(e => e.Warehouse)
+                                                                .Include(e => e.WarehouseLocation));
 
     public async Task<PageData<Inventory>> GetInventoriesByFilterAsync(InventoryFiltersInputModel filters)  
     {
@@ -55,28 +59,26 @@ public class InventoryService : IInventoryService
             var inventoryStatusIdsArray = filters.InventoryStatusIds.Split(',').Select(int.Parse); 
             filter = filter.And(p => inventoryStatusIdsArray.Contains(p.InventoryStatusId)); 
         }
-
         if (!string.IsNullOrWhiteSpace(filters.UOMIds)) 
         {
             var categoryIdsArray = filters.UOMIds.Split(',').Select(int.Parse);
             filter = filter.And(p => categoryIdsArray.Contains(p.UOMId));
         }
-
         if (!string.IsNullOrWhiteSpace(filters.Search))
         { 
             filter = filter.And(p => p.SerialNumber.Contains(filters.Search));
         }
 
         // Include related entities in the query
-        var crmCases = await _inventoryRepository.GetFilteredAndPagedAsync(
-            filter,
-            filters.PageNumber,
-            filters.PageSize,
-            includeProperties: "Product,InventoryStatus,UOM,Warehouse,WarehouseLocation",
-            "Created"
-        );
-
-        return crmCases;
+        return await _inventoryRepository.GetPagedAsync(
+                                pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
+                                filter: filter,
+                                includeFunc: query => query.Include(e => e.Product)
+                                                        .Include(e => e.InventoryStatus)
+                                                        .Include(e => e.UOM)
+                                                        .Include(e => e.Warehouse)
+                                                        .Include(e => e.WarehouseLocation),
+                                orderBy: "Created");
     }
 
     public async Task<SpResponse> UpdateInventoryAsync(Inventory inventory)
@@ -91,11 +93,8 @@ public class InventoryService : IInventoryService
         return result.GetSpStatusSetResponse<Inventory>(inventory.InventoryStatusId.ToEnumString<InventoryStatusEnum>());
     }
 
-    public async Task<List<Inventory?>> GetInventoriesByWarehouseId(Guid warehouseId)
+    public async Task<List<Inventory>> GetInventoriesByWarehouseId(Guid warehouseId)
     {
-        Expression<Func<Inventory, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.WarehouseId == warehouseId);
-     
-        List<Inventory> inventory = await _inventoryRepository.GetAllAsync(filter);
-        return inventory;
+        return await _inventoryRepository.GetAsync(filter: filter => filter.IsActive && filter.WarehouseId == warehouseId);
     }
 }

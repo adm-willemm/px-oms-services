@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
@@ -18,13 +17,7 @@ public class WarehouseLocationService : IWarehouseLocationService
     }
 
     public async Task<WarehouseLocation> CreateWareHouseLocation(WarehouseLocation warehouseLocation)
-    {
-        WarehouseLocation warehouse = new();
-        var result = await _repositoryService.InsertAsync(warehouse);
-        if (result.IsNull())
-            return warehouse;
-        return result;
-    }
+    => await _repositoryService.InsertAsync(warehouseLocation);         
 
     public async Task<IEnumerable<WarehouseLocation>> GetAllWareHouseLocations(int page, int pageSize)
     {
@@ -35,31 +28,13 @@ public class WarehouseLocationService : IWarehouseLocationService
     }
 
     public async Task<WarehouseLocation> GetWareHouseLocationById(Guid id)
-    {
-        WarehouseLocation warehouse = new();
-        var result = await _repositoryService.GetAsync(x => x.Id == id);
-        if (result.IsNull())
-            return warehouse;
-        return result;
-    }
+    => await _repositoryService.GetSingleAsync(filter: x => x.Id == id);      
 
-    public async Task<WarehouseLocation> GetWarehouseLocationByBinNumber(string binNumber)
-    {
-        WarehouseLocation warehouse = new();
-        var result = await _repositoryService.GetAsync(x => x.BinNumber == binNumber);
-        if (result.IsNull())
-            return warehouse;
-        return result;
-    }
+    public async Task<WarehouseLocation> GetWarehouseLocationByBinNumber(Guid warehouseId, string binNumber)
+    => await _repositoryService.GetSingleAsync(filter: x => x.BinNumber == binNumber && x.WarehouseId == warehouseId);    
 
-    public async Task<WarehouseLocation> GetWarehouseLocationByStore(string store)
-    {
-        WarehouseLocation warehouse = new();
-        var result = await _repositoryService.GetAsync(x => x.Store == store);
-        if (result.IsNull())
-            return warehouse;
-        return result;
-    }
+    public async Task<WarehouseLocation> GetWarehouseLocationByStore(Guid warehouseId, string store)
+    => await _repositoryService.GetSingleAsync(filter: x => x.Store == store && x.WarehouseId == warehouseId);       
 
     public async Task<IEnumerable<WarehouseLocation>> GetWarehouseLocationByWarehouseId(Guid warehouseId, int page, int pageSize)
     {
@@ -74,11 +49,5 @@ public class WarehouseLocationService : IWarehouseLocationService
     => await _repositoryService.UpdateAsync(warehouseLocation);
 
     public async Task<WarehouseLocation> GetWareHouseLocation(Guid id, Guid wareHouseId)
-    {
-        WarehouseLocation warehouse = new();
-        var result = await _repositoryService.GetAsync(x => x.Id == id && x.WarehouseId == wareHouseId);
-        if (result.IsNull())
-            return warehouse;
-        return result;
-    }
+    => await _repositoryService.GetSingleAsync(filter: x => x.Id == id && x.WarehouseId == wareHouseId);           
 }

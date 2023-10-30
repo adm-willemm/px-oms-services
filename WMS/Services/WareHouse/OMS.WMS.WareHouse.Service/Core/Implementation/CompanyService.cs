@@ -13,5 +13,5 @@ public class CompanyService : ICompanyService
     }
 
     public async Task<Company> GetCompanyById(Guid id)
-    => await _repository.GetAsync(x => x.Id == id);
+        => await _repository.GetSingleAsync(x => x.Id == id);
 }

@@ -1,14 +1,10 @@
 ﻿
 namespace OMS.WMS.Company.Service.Handler.Company;
 
-using Mapster;
 using BuildingBlocks.Domain.Models;
+using Mapster;
 
-//using Data;
-using Data.Responses.Companies;
-using Query.Company;
-
-public class GetAllCompaniesHandler : IRequestHandler<GetAllCompaniesQuery, OMSResponse>
+public class GetAllCompaniesHandler : IRequestHandler<Query.Company.GetAllCompaniesQuery, OMSResponse>
 {
     private readonly ICompanyService _companyService;
 
@@ -16,20 +12,19 @@ public class GetAllCompaniesHandler : IRequestHandler<GetAllCompaniesQuery, OMSR
     {
         _companyService = companyService;
     }
-
-    public async Task<OMSResponse> Handle(GetAllCompaniesQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(Query.Company.GetAllCompaniesQuery query, CancellationToken token = default)
     {
-        var response = await _companyService.GetAllCompanies(request.Page, request.PageSize, request.Filter);
-        var data = response.Item1?.Adapt<List<CompanyProfileResponse>>();
+        var response = await _companyService.GetAllCompanies(query.pagination, query.Filter, token);
+        var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.CompanyDto>>();
 
         return OMSResponse.CustomExistsResponse(
-                    new CompanyProfileListResponse
-                        {
-                            Companies = data,
-                            CurrentPage = request.Page,
-                            PageSize = request.PageSize,
-                            TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)
-                        });
-       
+                    new
+                    {
+                        Companies = data,
+                        CurrentPage = query.pagination.Page,
+                        PageSize = query.pagination.PageSize,
+                        OrderBy = query.pagination.SortBy,
+                        TotalPages = (int)Math.Ceiling(response.TotalCount / (double)query.pagination.PageSize)
+                    });
     }
 }

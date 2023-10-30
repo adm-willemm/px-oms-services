@@ -2,10 +2,9 @@
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
-using OMS.WMS.Company.Data;
-using OMS.WMS.Company.Data.Requests.Retailer;
-using OMS.WMS.Company.Data.Requests.Retailers;
 using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using OMS.WMS.Company.Data.Filters;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -26,20 +25,20 @@ public class RetailerService : IRetailerService
         _repositoryStatus = repositoryStatus;
     }
 
-    public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerFilter getRetailerFilter)
+    public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter)
     {
         var response = _context.RetailerProfiles.AsQueryable();
 
-        if (getRetailerFilter.IsNotNull())
+        if (filter.IsNotNull())
         {
-            if (!string.IsNullOrEmpty(getRetailerFilter.RetailerId))
-                response.Where(e => e.RetailerId == getRetailerFilter.RetailerId);
+            if (!string.IsNullOrEmpty(filter.RetailerId))
+                response.Where(e => e.RetailerId == filter.RetailerId);
 
-            if (getRetailerFilter.RetailerTypeId > 0)
-                response.Where(e => e.RetailerTypeId == getRetailerFilter.RetailerTypeId);
+            if (filter.RetailerTypeId > 0)
+                response.Where(e => e.RetailerTypeId == filter.RetailerTypeId);
             
-            if (getRetailerFilter.Status.HasValue)
-                response.Where(e => e.IsActive == getRetailerFilter.Status);
+            if (filter.Status.HasValue)
+                response.Where(e => e.IsActive == filter.Status);
         }
 
         var itemCount = await response.CountAsync();
@@ -50,7 +49,7 @@ public class RetailerService : IRetailerService
         return Tuple.Create(result, itemCount);
     }
 
-    public async Task<Tuple<List<RetailerTeller>, int>> GetRetailerTellersByCompanyId(Guid retailerId, int page, int pageSize)
+    public async Task<PageData<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId, int page, int pageSize)
     {
         var response = _context.RetailerTellers.AsQueryable();
         response = response.Where(x => x.CompanyId == retailerId);
@@ -59,43 +58,43 @@ public class RetailerService : IRetailerService
        
         var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
 
-        return Tuple.Create(result, itemCount);
+        return new PageData<RetailerTeller> { TotalCount = itemCount, EntityData = result };
     }
 
-    public async Task<RetailerProfile> GetRetailerByRetailerId(string retailerId)
-    => await _repository.GetAsync(x => x.RetailerId == retailerId);
+    public async Task<RetailerProfile> GetRetailerProfileByRetailerId(string retailerId)
+        => await _repository.GetSingleAsync(filter: x => x.RetailerId == retailerId);
 
-    public async Task<RetailerProfile> GetRetailerById(Guid id)
-    => await _repository.GetAsync(x => x.CompanyId == id);
+    public async Task<RetailerProfile> GetRetailerProfileById(Guid id)
+        => await _repository.GetSingleAsync(filter: x => x.CompanyId == id);
 
-    public async Task<RetailerTeller> GetTellerByTellerNumber(string tellerNumber)
-    => await _repositoryTeller.GetAsync(x => x.TellerNumber == tellerNumber);
+    public async Task<RetailerTeller> GetRetailerTellerByTellerNumber(string tellerNumber)
+        => await _repositoryTeller.GetSingleAsync(filter: x => x.TellerNumber == tellerNumber);
 
-    public async Task<RetailerTerminal> GetTerminalByTerminalNumber(string terminalNumber)
-    => await _repositoryTerminal.GetAsync(x => x.TerminalNumber == terminalNumber);
+    public async Task<RetailerTerminal> GetRetailerTerminalByTerminalNumber(string terminalNumber)
+        => await _repositoryTerminal.GetSingleAsync(filter: x => x.TerminalNumber == terminalNumber);
 
-    public async Task<RetailerTerminal> GetTerminalById(Guid terminalId)
-    => await _repositoryTerminal.GetAsync(x => x.Id == terminalId);
+    public async Task<RetailerTerminal> GetRetailerTerminalById(Guid terminalId)
+        => await _repositoryTerminal.GetSingleAsync(filter: x => x.Id == terminalId);
 
-    public async Task<RetailerProfile> CreateRetailerProfile(CreateRetailerProfileRequest createRetailerProfileRequest)
-    => await _repository.InsertAsync(createRetailerProfileRequest.Adapt<RetailerProfile>());
+    public async Task<RetailerProfile> CreateRetailerProfile(RetailerProfile model)
+        => await _repository.InsertAsync(model);
 
-    public async Task<RetailerTeller> CreateTeller(CreateTellerRequest createTellerRequest)
-    => await _repositoryTeller.InsertAsync(createTellerRequest.Adapt<RetailerTeller>());
+    public async Task<RetailerTeller> CreateRetailerTeller(RetailerTeller model)
+        => await _repositoryTeller.InsertAsync(model);
 
-    public async Task<RetailerTeller> GetTellerById(Guid id, Guid retailerId)
-    => await _repositoryTeller.GetAsync(x => x.Id == id && x.CompanyId == retailerId);
+    public async Task<RetailerTeller> GetRetailerTellerById(Guid id, Guid retailerId)
+        => await _repositoryTeller.GetSingleAsync(filter: x => x.Id == id && x.CompanyId == retailerId);
 
-    public async Task<bool> UpdateTeller(RetailerTeller teller)
-        => await _repositoryTeller.UpdateAsync(teller);
+    public async Task<bool> UpdateRetailerTeller(RetailerTeller model)
+        => await _repositoryTeller.UpdateAsync(model);
 
-    public async Task<bool> UpdateTerminal(RetailerTerminal terminal)
-    => await _repositoryTerminal.UpdateAsync(terminal);
+    public async Task<bool> UpdateRetailerTerminal(RetailerTerminal model)
+        => await _repositoryTerminal.UpdateAsync(model);
 
-    public async Task<RetailerTerminal> CreateTerminal(RetailerTerminal retailerTerminal)
-    => await _repositoryTerminal.InsertAsync(retailerTerminal);
+    public async Task<RetailerTerminal> CreateRetailerTerminal(RetailerTerminal model)
+        => await _repositoryTerminal.InsertAsync(model);
 
-    public async Task<Tuple<List<RetailerTerminal>, int>> GetRetailerTerminalsByCompanyId(Guid companyId, int page, int pageSize)
+    public async Task<PageData<RetailerTerminal>> GetRetailerTerminalsByCompanyId(Guid companyId, int page, int pageSize)
     {
         var response = _context.RetailerTerminals.AsQueryable();
         response = response.Where(x => x.CompanyId == companyId);
@@ -103,28 +102,28 @@ public class RetailerService : IRetailerService
 
         var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
 
-        return Tuple.Create(result, itemCount);
+        return new PageData<RetailerTerminal> { TotalCount = itemCount, EntityData = result };
     }
-    public async Task<RetailerTerminal> GetTerminalByRetailerTellerId(Guid tellerId)
+    public async Task<RetailerTerminal> GetRetailerTerminalByRetailerTellerId(Guid tellerId)
     {
         RetailerTerminal retailerTerminal = null;
-        var terminal = await _repositoryTerminal.GetAsync(x => x.RetailerTellerId == tellerId);
+        var terminal = await _repositoryTerminal.GetSingleAsync(filter: x => x.RetailerTellerId == tellerId);
         if (terminal.IsNull())
             return retailerTerminal;
         return terminal;
     }
-    public async Task<RetailerTerminal> GetTerminalByRetailerId(Guid tellerId, Guid retailerId)
+    public async Task<RetailerTerminal> GetRetailerTerminalByRetailerId(Guid tellerId, Guid retailerId)
     {
         RetailerTerminal retailerTerminal = null;
-        var terminal = await _repositoryTerminal.GetAsync(x => x.RetailerTellerId == tellerId && x.CompanyId == retailerId);
+        var terminal = await _repositoryTerminal.GetSingleAsync(filter: x => x.RetailerTellerId == tellerId && x.CompanyId == retailerId);
         if (terminal.IsNull())
             return retailerTerminal;
         return terminal;
     }
 
-    public async Task<bool> UpdateRetailerProfile(RetailerProfile retailerProfile)
-    => await _repository.UpdateAsync(retailerProfile);
+    public async Task<bool> UpdateRetailerProfile(RetailerProfile model)
+        => await _repository.UpdateAsync(model);
 
-    public async Task<IEnumerable<RetailerStatus>> GetAllRetailerStatus()
-    => await _repositoryStatus.GetAllAsync(x => x.IsActive);
+    public async Task<IEnumerable<RetailerStatus>> GetRetailerProfileStatuses()
+        => await _repositoryStatus.GetAsync(filter: x => x.IsActive);
 }

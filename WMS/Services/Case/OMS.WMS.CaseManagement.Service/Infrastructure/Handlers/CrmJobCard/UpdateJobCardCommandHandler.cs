@@ -2,6 +2,7 @@
 
 namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmJobCard;
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 
 public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand, OMSResponse>
 {
@@ -18,10 +19,32 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
         HttpContext context = HttpContextHelper.Current;
 
         var existingJobCard = context.Items["jobCard"];
+        int newStatusId = command.Model.CurrentStatusId;
 
         if (existingJobCard.IsNotNull())
         {
-            var mappedJobCard = command.Model.Adapt((JobCard)existingJobCard);
+            var data = (JobCard)existingJobCard;
+            int oldStatusId = data.CurrentStatusId;
+            var mappedJobCard = command.Model.Adapt(data);
+
+            mappedJobCard.JobCardOperatingTimes = new List<JobCardOperatingTime>();
+
+            if (newStatusId !=oldStatusId)
+            {
+                var statusChange = new JobCardStatusChange
+                {
+                    IsActive = true,
+                    JobCardId = mappedJobCard.Id,
+                    JobCardStatusId = mappedJobCard.CurrentStatusId,
+                    CreatedBy = command.Model.ActionBy,
+                    Created = command.Model.ActionDate,
+                };
+
+                var operatingTime = command.Model.JobCardOperatingTime.Adapt<JobCardOperatingTime>();
+
+                mappedJobCard.JobCardOperatingTimes.Add(operatingTime);
+                mappedJobCard.JobCardStatusChanges.Add(statusChange);
+            }
 
             operation = await _jobCardService.UpdateJobCardAsync(mappedJobCard);
         }

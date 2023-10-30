@@ -1,24 +1,9 @@
-﻿namespace OMS.WMS.Warehouse.Data.Models.Responses.Regions;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
 
-public class RegionResponse
+namespace OMS.WMS.Warehouse.Data.Models.Responses.Regions;
+
+public record RegionResponse : PageDetails
 {
-    public Guid Id { get; set; }
-
-    public int CountryId { get; set; }
-
-    public string Code { get; set; } = null!;
-
-    public string Description { get; set; } = null!;
-
-    public int ProvinceId { get; set; }
-
-    public string? SubDistrict { get; set; }
-
-    public string? MagisterialDistrict { get; set; }
-
-    public string? PostalCode { get; set; }
-
-    public int? mig_mag_district_id { get; set; }
-
-    public int? mig_district_id { get; set; }
+    public List<RegionDto> Regions { get; set; }
 }

@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using Models = BuildingBlocks.Domain.Models;
+using Entities = BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
@@ -12,16 +13,12 @@ public class CreateCompanyBranchHandler : IRequestHandler<CreateCompanyBranchCom
     {
         _companyService = companyService;
     }
-    public async Task<OMSResponse> Handle(CreateCompanyBranchCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateCompanyBranchCommand command, CancellationToken cancellationToken)
     {
-        var companyBranchRequest = request.CreateCompanyBranchRequest;
-        var result = await _companyService.GetCompanyByCompanyName(companyBranchRequest.TradingAs);
-        if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result.Adapt<CompanyDto>(), CustomResponseMessages.AlreadyExists("Company"));  
-
-        result = await _companyService.CreateCompany(companyBranchRequest);
-        if (result.IsNull())
-            return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(result.Adapt<CompanyDto>());
+        var instance = await _companyService.CreateCompany(command.model.Adapt<Entities.Company>());
+        if (instance != null)
+            return OMSResponse.SuccessResponse(instance.Adapt<Models.CompanyDto>());
+        
+        return OMSResponse.CustomResponse(false);
     }
 }

@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.Inventory.Service.Models.Output
 {
@@ -7,7 +8,7 @@ namespace OMS.WMS.Inventory.Service.Models.Output
     {
         public int TotalProducts { get; set; } = 0; 
 
-        [JsonProperty(Order = 2)]
+        [JsonPropertyOrder(2)]
         public List<ProductOutputModel>? ProductData { get; set; } 
     }
 

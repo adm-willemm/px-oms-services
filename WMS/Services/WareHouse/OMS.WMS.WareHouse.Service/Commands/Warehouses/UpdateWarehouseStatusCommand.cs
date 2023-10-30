@@ -1,5 +1,5 @@
-﻿using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
+﻿using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.WareHouse.Service.Commands.Warehouses;
 
-public record UpdateWarehouseStatusCommand(UpdateWarehouseStatusRequest UpdateWarehouseStatusRequest, Guid WarehouseId, Guid CompanyId) : IRequest<OMSResponse>;
+public record UpdateWarehouseStatusCommand(WarehouseDto WarehouseDto) : IRequest<OMSResponse>;

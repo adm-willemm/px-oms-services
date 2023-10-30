@@ -14,21 +14,16 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
         _retailerService = retailerService;
     }
 
-    public async Task<OMSResponse> Handle(CreateTellerCommand request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(CreateTellerCommand command, CancellationToken cancellationToken)
     {
-        var createTellerRequest = request.CreateTellerRequest;
-        var retailer = await _retailerService.GetRetailerById(createTellerRequest.CompanyId);
-        if (retailer.IsNull())
-            return OMSResponse.CustomExistsResponse(retailer, CustomResponseMessages.NotFound("Retailer Profile"));
+        var instance = await _retailerService.GetRetailerTellerByTellerNumber(command.model.TellerNumber);
+        if (instance != null)
+            return OMSResponse.RecordExistsConflictResponse(instance.Adapt<RetailerTellerDto>(), "Retailer Teller already exists!");
 
-        var result = await _retailerService.GetTellerByTellerNumber(createTellerRequest.TellerNumber);
-        if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result.Adapt<RetailerTellerDto>(), CustomResponseMessages.AlreadyExists("Teller"));
+        instance = await _retailerService.CreateRetailerTeller(command.model.Adapt<RetailerTeller>());
+        if (instance != null)
+            return OMSResponse.SuccessResponse(instance.Adapt<RetailerTellerDto>());
 
-        var response = await _retailerService.CreateTeller(createTellerRequest);
-        if (response.IsNull())
-            return OMSResponse.CustomResponse(false);
-
-        return OMSResponse.CreatedResponse(response.Adapt<RetailerTellerDto>());
+        return OMSResponse.CustomResponse(false);
     }
 }

@@ -1,5 +1,5 @@
-﻿using OMS.WMS.Warehouse.Data.Models.Requests.WarehouseLocations;
+﻿using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.WareHouse.Service.Commands.WarehouseLocations;
 
-public record UpdateWarehouseLocationCommand(UpdateWarehouseLocationRequest UpdateWarehouseLocationRequest, Guid WarehouseLocationId, Guid WarehouseId) : IRequest<OMSResponse>;
+public record UpdateWarehouseLocationCommand(WarehouseLocationDto WarehouseLocationDto) : IRequest<OMSResponse>;

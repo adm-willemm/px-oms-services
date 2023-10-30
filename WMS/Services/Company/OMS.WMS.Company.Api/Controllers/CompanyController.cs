@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Company.Data.Requests.Companies;
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Company.Data.Requests;
 using OMS.WMS.Company.Service.Command.Company;
 using OMS.WMS.Company.Service.Query.Company;
 
@@ -11,21 +12,13 @@ public class CompanyController : ControllerBase
 {
     private readonly IMediator _mediator;
     public CompanyController(IMediator mediator) => _mediator = mediator;
-    
-    [HttpGet, Route("GetCompanies")]
-    public async Task<IActionResult> GetCompanies([FromQuery] GetCompanyFilter filters, int page = 1, int pageSize = 20)
+
+    [HttpPost, Route("GetCompanies")]
+    public async Task<IActionResult> GetCompanies([FromBody] GetCompaniesRequest request, CancellationToken token = default)
     {
-        var response = await _mediator.Send(new GetAllCompaniesQuery(page, pageSize, filters));
+        var response = await _mediator.Send(new GetAllCompaniesQuery(request.Pagination, request.Filter), token);
         return StatusCode(response.ResponseCode, response);
     }
-   
-    [HttpGet, Route("GetCompanyByRegistrationId/{registrationId}")]
-    public async Task<IActionResult> GetCompanyByRegistrationId(string registrationId)
-    {
-        var response = await _mediator.Send(new GetCompanyByRegistrationIdQuery(registrationId));
-        return StatusCode(response.ResponseCode, response);
-    }
-    
     [HttpGet, Route("GetCompanyById/{id}")]
     public async Task<IActionResult> GetCompanyById(Guid id)
     {
@@ -35,41 +28,33 @@ public class CompanyController : ControllerBase
 
     [Produces("application/json")] 
     [HttpPost, Route("CreateCompany")]
-    public async Task<IActionResult> CreateCompany(CreateCompanyRequest createCompanyRequest)
+    public async Task<IActionResult> CreateCompany(BuildingBlocks.Domain.Models.CompanyDto model)
     {
-        var response = await _mediator.Send(new CreateCompanyCommand(createCompanyRequest));
+        var response = await _mediator.Send(new CreateCompanyCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpPost, Route("CreateCompanyBranch")]
-    public async Task<IActionResult> CreateCompanyBranch(CreateCompanyBranchRequest createCompanyBranchRequest)
+    public async Task<IActionResult> CreateCompanyBranch(BuildingBlocks.Domain.Models.CompanyDto model)
     {
-        var response = await _mediator.Send(new CreateCompanyBranchCommand(createCompanyBranchRequest));
+        var response = await _mediator.Send(new CreateCompanyBranchCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateCompanyStatus")]
-    public async Task<IActionResult> DisableCompany(DisableCompanyRequest disableCompanyRequest)
-    {
-        var response = await _mediator.Send(new DisableCompanyCommand(disableCompanyRequest));
-        return StatusCode(response.ResponseCode, response);
-    }          
-
-    [Produces("application/json")]
     [HttpPatch, Route("UpdateCompany")]
-    public async Task<IActionResult> UpdateCompany(Data.Requests.Companies.Company updateCompanyRequest)
+    public async Task<IActionResult> UpdateCompany(BuildingBlocks.Domain.Models.CompanyDto model)
     {
-        var response = await _mediator.Send(new UpdateCompanyCommand(updateCompanyRequest));
+        var response = await _mediator.Send(new UpdateCompanyCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateCompanyBranch")]
-    public async Task<IActionResult> UpdateCompanyBranch(UpdateCompanyBranchRequest updateCompanyBranchRequest)
+    public async Task<IActionResult> UpdateCompanyBranch(BuildingBlocks.Domain.Models.CompanyDto model)
     {
-        var response = await _mediator.Send(new UpdateCompanyBranchCommand(updateCompanyBranchRequest));
+        var response = await _mediator.Send(new UpdateCompanyBranchCommand(model));
         return StatusCode(response.ResponseCode, response);
     }    
 
@@ -81,9 +66,9 @@ public class CompanyController : ControllerBase
     }
    
     [HttpGet, Route("ExportCompany")]
-    public async Task<IActionResult> ExportCompany([FromQuery]GetCompanyFilter getCompanyFilter, int page = 1, int pageSize = 20)
+    public async Task<IActionResult> ExportCompany([FromQuery]GetCompaniesRequest request)
     {
-        var response = await _mediator.Send(new ExportCompanyCsvQuery(page, pageSize, getCompanyFilter));
+        var response = await _mediator.Send(new ExportCompanyCsvQuery(request.Pagination, request.Filter));
         return File(response.Content, response.ContentType, response.FileName);
     }
 }

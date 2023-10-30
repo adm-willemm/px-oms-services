@@ -13,5 +13,5 @@ public class WarehouseTypeService : IWarehouseTypeService
     }
 
     public async Task<IEnumerable<WarehouseType>> GetWarehouseTypes()
-    => await _repositoryService.GetAllAsync(x => x.IsActive);
+    => await _repositoryService.GetAsync(filter: x => x.IsActive);
 }

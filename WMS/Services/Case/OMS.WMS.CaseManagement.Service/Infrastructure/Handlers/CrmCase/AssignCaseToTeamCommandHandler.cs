@@ -44,13 +44,13 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
             {
                 if (castedCase.CRMCaseStatusId == (int)CrmCaseStatusEnum.ReAssign)
                 {
-                    castedCase.CRMCaseStatusChanges.Add(statusChange);
+                    _ = await _crmCaseService.AddCaseStatusChangeAsync(statusChange);
                     operation = await _crmCaseService.UpdateCaseAssignedToTeamAsync(caseAssgnInput.Adapt(existingAssgn), castedCase);
                 }
                 else
                 {
                     castedCase.CRMCaseStatusId = (int)CrmCaseStatusEnum.ReAssign;
-                    castedCase.CRMCaseStatusChanges.Add(statusChange);
+                    _ = await _crmCaseService.AddCaseStatusChangeAsync(statusChange);
                     castedCase.CurrentStatusId = castedCase.CRMCaseStatusId;
                     operation = await _crmCaseService.UpdateCaseAsync(castedCase);
                 }
@@ -58,7 +58,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
             else
             {
                 castedCase.CRMCaseStatusId = (int)CrmCaseStatusEnum.Assigned;
-                castedCase.CRMCaseStatusChanges.Add(statusChange);
+                _ = await _crmCaseService.AddCaseStatusChangeAsync(statusChange);
                 castedCase.CurrentStatusId = castedCase.CRMCaseStatusId;
                 operation = await _crmCaseService.UpdateCaseAsync(castedCase);
             }

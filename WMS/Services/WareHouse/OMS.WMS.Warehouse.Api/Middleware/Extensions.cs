@@ -1,4 +1,5 @@
 ﻿using Microsoft.OpenApi.Models;
+using System.Reflection;
 
 namespace OMS.WMS.Warehouse.Api.Middleware;
 
@@ -25,7 +26,7 @@ public static class Extensions
             });
             c.CustomSchemaIds(x => x.FullName);
             c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
-
+            c.EnableAnnotations();
         });
         return services;
     }
@@ -35,7 +36,7 @@ public static class Extensions
         app.UseSwagger(c => c.SerializeAsV2 = true);
         app.UseSwaggerUI(c =>
         {
-            c.SwaggerEndpoint("./v1/swagger.json", "Ithuba Warehouse Services API");
+            c.SwaggerEndpoint("../swagger/v1/swagger.json", "Ithuba Warehouse Services API");
         });
         return app;
     }

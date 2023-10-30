@@ -1,6 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Company.Data.Requests.Address;
-using OMS.WMS.Company.Data.Requests.Contact;
 using OMS.WMS.Company.Service.Command.Address;
 using OMS.WMS.Company.Service.Command.Contacts;
 using OMS.WMS.Company.Service.Query.Contacts;
@@ -16,17 +14,17 @@ public class AddressController : ControllerBase
 
     [Produces("application/json")]
     [HttpPost, Route("CreateAddress")]
-    public async Task<IActionResult> CreateAddress(CreateAddressRequest createAddressRequest)
+    public async Task<IActionResult> CreateAddress(BuildingBlocks.Domain.Models.AddressDto model)
     {
-        var response = await _mediator.Send(new CreateAddressCommand(createAddressRequest));
+        var response = await _mediator.Send(new CreateAddressCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateAddress")]
-    public async Task<IActionResult> UpdateAddress(UpdateAddressRequest updateAddressRequest)
+    public async Task<IActionResult> UpdateAddress(BuildingBlocks.Domain.Models.AddressDto model)
     {
-        var response = await _mediator.Send(new UpdateAddressCommand(updateAddressRequest));
+        var response = await _mediator.Send(new UpdateAddressCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 

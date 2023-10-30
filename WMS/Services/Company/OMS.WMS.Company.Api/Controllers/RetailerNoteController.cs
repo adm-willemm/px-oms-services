@@ -1,6 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Company.Data.Requests.RetailerNotes;
 using OMS.WMS.Company.Service.Command.RetailerNotes;
 using OMS.WMS.Company.Service.Query.RetailerNotes;
 
@@ -23,17 +22,17 @@ public class RetailerNoteController : ControllerBase
 
     [Produces("application/json")]
     [HttpPost, Route("CreateRetailerNote")]
-    public async Task<IActionResult> CreateRetailerNotes(CreateRetailerNoteRequest createRetailerNoteRequest)
+    public async Task<IActionResult> CreateRetailerNotes(BuildingBlocks.Domain.Models.RetailerNoteDto model)
     {
-        var response = await _mediator.Send(new CreateRetailerNoteCommand(createRetailerNoteRequest));
+        var response = await _mediator.Send(new CreateRetailerNoteCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateRetailerNote")]
-    public async Task<IActionResult> UpdateRetailerNotes(UpdateRetailerNoteRequest updateRetailerNoteRequest)
+    public async Task<IActionResult> UpdateRetailerNotes(BuildingBlocks.Domain.Models.RetailerNoteDto model)
     {
-        var response = await _mediator.Send(new UpdateRetailerNoteCommand(updateRetailerNoteRequest));
+        var response = await _mediator.Send(new UpdateRetailerNoteCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 

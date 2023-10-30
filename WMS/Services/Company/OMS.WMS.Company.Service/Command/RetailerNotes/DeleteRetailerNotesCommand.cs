@@ -1,3 +1,3 @@
 ﻿namespace OMS.WMS.Company.Service.Command.RetailerNotes;
 
-public record DeleteRetailerNotesCommand(Guid RetailerNoteId, Guid RetailerId) : IRequest<OMSResponse>;
+public record DeleteRetailerNotesCommand(Guid Id, Guid CompanyId) : IRequest<OMSResponse>;

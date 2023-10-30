@@ -1,4 +1,4 @@
-﻿namespace OMS.WMS.JobCardManagement.Service.Infrastructure.Queries.CrmJobCard;
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmJobCard;
 
 public record GetJobCardsExportFilterQuery : IRequest<ReportResponse>
 {

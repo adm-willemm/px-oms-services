@@ -15,15 +15,9 @@ public class GetRegionsHandler : IRequestHandler<GetRegionsQuery, OMSResponse>
     {
         _regionService = regionService;
     }
-    public async Task<OMSResponse> Handle(GetRegionsQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetRegionsQuery query, CancellationToken cancellationToken)
     {
-        var response = await _regionService.GetRegions(request.Page, request.PageSize);        
-        return OMSResponse.CustomExistsResponse(new RegionListResponse
-        {
-             Regions = response.Item1.Adapt<List<RegionDto>>(),
-             CurrentPage = request.Page,
-             PageSize = request.PageSize,
-             TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)
-        });
+        var instance = await _regionService.GetRegions(new PaginationModel { Page = query.Page, PageSize = query.PageSize });
+        return OMSResponse.CustomExistsResponse(instance.EntityData.Adapt<List<RegionDto>>());
     }
 }

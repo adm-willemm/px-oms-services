@@ -14,6 +14,7 @@ using OMS.WMS.CaseManagement.Api.Mapping;
 using OMS.WMS.CaseManagement.Api.Validators;
 using System.Globalization;
 using System.Reflection;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.CaseManagement.Api
 {
@@ -40,6 +41,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddScoped<ValidationFilter>();
             services.AddScoped<ValidateCaseExistsFilter>();
             services.AddScoped<ValidateCaseNoteExistsFilter>();
+            services.AddScoped<ValidateJobCardExistsFilter>();
 
             services.AddValidationService<CreateCaseRequest, CreateCaseValidator>();
             services.AddValidationService<UpdateCaseRequest, UpdateCaseValidator>();
@@ -49,6 +51,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddValidationService<UpdateCaseNoteRequest, UpdateCaseNoteValidator>(); 
             services.AddValidationService<DeleteCaseNoteRequest, DeleteCaseNoteValidator>();
             services.AddValidationService<DeleteCaseRequest, DeleteCaseValidator>();
+            services.AddValidationService<UpdateJobCardRequest, UpdateJobCardValidator>();
 
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();
@@ -116,9 +119,10 @@ namespace OMS.WMS.CaseManagement.Api
 
 
             services.AddAuthorization();
-            services.AddControllers().AddNewtonsoftJson(options =>
+            services.AddControllers().AddJsonOptions(options =>
             {
-                options.SerializerSettings.ReferenceLoopHandling = Newtonsoft.Json.ReferenceLoopHandling.Ignore;
+                options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
             });
 
             services.AddRouting(opt => opt.LowercaseUrls = true);

@@ -2,7 +2,6 @@
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
-using OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
@@ -125,6 +124,12 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         {
             var model = request.Adapt<AssignCaseToTeamInputModel>();
             var data = await _mediator.Send(new AssignCaseToTeamCommand(model));
+
+            HttpContext.Response.OnCompleted(async () =>
+            {
+                await CreateJobCard(request.CaseId.ToGuid()); 
+            });
+
             return StatusCode(data.ResponseCode, data);
         }
 
@@ -145,20 +150,9 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var model = request.Adapt<AssignCaseToUserInputModel>();
             var data = await _mediator.Send(new AssignCaseToUserCommand(model));
 
-            HttpContext.Response.OnCompleted( async () => 
+            HttpContext.Response.OnCompleted( async () =>
             {
-                if (HttpContext.Response.StatusCode == ApiStatusConstants.OK)
-                {
-                    var data = await _mediator.Send(new GetCaseByIdQuery(request.CaseId.ToGuid()));
-                    CrmCaseOutputModel? crmCase = data.ResponseData as CrmCaseOutputModel;
-                    var model = crmCase?.Adapt<CreateJobCardInputModel>();
-
-                    if (model.IsNotNull())
-                    {
-                        model.JobCardCaseDetail = crmCase?.Adapt<CrmJobCardCaseDetail>();
-                    }
-                    await _mediator.Send(new CreateJobCardCommand(model!));
-                }
+                await CreateJobCard(request.CaseId.ToGuid());
             });
 
             return StatusCode(data.ResponseCode, data);
@@ -172,23 +166,23 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return File(response.Content!, response.ContentType!, response.FileName); 
         }
 
-        /// <summary>
-        /// Assigns Case to team and user
-        /// </summary>
-        /// <param name="request">The request body containing case assign.</param>
-        /// <returns>The result of case assignment.</returns>
-        //[HttpPost("AssignCase")]
-        //[ServiceFilter(typeof(ValidationFilter))]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        //public async Task<IActionResult> AssignCase([FromBody] AssignCaseDto request)
-        //{
-        //    var model = request.Adapt<AssignCaseInputModel>();
-        //    var data = await _caseManagementService.AssignCaseAsync(model);
-        //    return StatusCode(data.ResponseCode, data);
-        //}
+        #region Private Methods
+        private async Task CreateJobCard(Guid caseId)
+        {
+            if (HttpContext.Response.StatusCode == ApiStatusConstants.OK)
+            {
+                var data = await _mediator.Send(new GetCaseByIdQuery(caseId));
+                CrmCaseOutputModel? crmCase = data.ResponseData as CrmCaseOutputModel;
+                var model = crmCase?.Adapt<CreateJobCardInputModel>();
+
+                if (model.IsNotNull())
+                {
+                    model.JobCardCaseDetail = crmCase?.Adapt<CrmJobCardCaseDetail>();
+                }
+                await _mediator.Send(new CreateJobCardCommand(model!));
+            }
+        } 
+        #endregion
 
         /// Get a CRM case Overview by its ID.
         /// </summary>

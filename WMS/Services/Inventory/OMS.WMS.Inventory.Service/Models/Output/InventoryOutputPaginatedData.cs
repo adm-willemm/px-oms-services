@@ -1,14 +1,15 @@
-﻿using Newtonsoft.Json;
+﻿using System.Text.Json.Serialization;
 
 namespace OMS.WMS.Inventory.Service.Models.Output
 {
 
     public record InventoryOutputPaginatedData : PageDetails
     {
-        public int TotalInventories { get; set; } = 0;  
+        public int TotalInventories { get; set; } = 0;
 
-        [JsonProperty(Order = 2)]
+        [JsonPropertyOrder(2)]
         public List<InventoryOutputModel>? InventoryData { get; set; }
+
     }
 
     public record InventoryOutputModel 
@@ -30,23 +31,13 @@ namespace OMS.WMS.Inventory.Service.Models.Output
         public int? MinStockLevel { get; set; }
         public int? MaxStockLevel { get; set; }
         public int? ReOrderLevel { get; set; }
-
         public bool IsDiscontinued { get; set; }
-
-        public int? mig_prod_id { get; set; }
-
         public bool IsDeleted { get; set; }
-
         public bool IsActive { get; set; }
-
         public DateTimeOffset Created { get; set; }
-
         public Guid CreatedBy { get; set; }
-
         public DateTimeOffset? Modified { get; set; }
-
         public Guid? ModifiedBy { get; set; }
-
         public UOMCategoryOutputModel? UOMCategory { get; set; } 
 
         //public InventoryClassOutputModel? InventoryClass { get; set; }

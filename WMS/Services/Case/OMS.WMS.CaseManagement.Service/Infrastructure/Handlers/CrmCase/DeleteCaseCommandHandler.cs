@@ -20,7 +20,6 @@ public class DeleteCaseCommandHandler : IRequestHandler<DeleteCaseCommand, OMSRe
         {
             var crmCase = (CRMCase)existingCase;
             crmCase.IsDeleted = true;
-            crmCase.IsActive = false;
             operation = await _crmCaseService.DeleteCaseAsync(crmCase);
         }
         return OMSResponse.DeleteResponse(operation);

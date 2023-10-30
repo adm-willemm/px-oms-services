@@ -1,5 +1,5 @@
-﻿using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
+﻿using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.WareHouse.Service.Commands.Warehouses;
 
-public record CreateWarehouseCommand(CreateWarehouseRequest CreateWarehouseRequest, Guid CompanyId) : IRequest<OMSResponse>;
+public record CreateWarehouseCommand(WarehouseDto WarehouseDto) : IRequest<OMSResponse>;

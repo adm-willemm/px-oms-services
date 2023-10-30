@@ -14,15 +14,9 @@ public class GetRetailerTerminalsByCompanyIdHandler : IRequestHandler<GetRetaile
         _retailerService = retailerService;
     }
 
-    public async Task<OMSResponse> Handle(GetRetailerTerminalsByCompanyIdQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetRetailerTerminalsByCompanyIdQuery query, CancellationToken cancellationToken)
     {
-        var result = await _retailerService.GetRetailerTerminalsByCompanyId(request.CompanyId, request.Page, request.PageSize);
-        return OMSResponse.CustomExistsResponse(new RetailerTerminalListResponse
-        {
-            Terminals = result.Item1.Adapt<List<RetailerTerminalDto>>(),
-            CurrentPage = request.Page,
-            PageSize = request.PageSize,
-            TotalPages = (int)Math.Ceiling(result.Item2 / (double)request.PageSize)
-        });
+        var result = await _retailerService.GetRetailerTerminalsByCompanyId(query.CompanyId, query.Page, query.PageSize);
+        return OMSResponse.CustomExistsResponse(result.Adapt<List<RetailerTerminalDto>>());
     }
 }

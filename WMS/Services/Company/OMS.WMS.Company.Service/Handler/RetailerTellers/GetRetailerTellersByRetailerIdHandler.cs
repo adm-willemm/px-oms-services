@@ -13,15 +13,9 @@ public class GetRetailerTellersByRetailerIdHandler : IRequestHandler<GetRetailer
         _retailerService = retailerService;
     }
 
-    public async Task<OMSResponse> Handle(GetRetailerTellersByRetailerIdQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetRetailerTellersByRetailerIdQuery query, CancellationToken cancellationToken)
     {
-        var response = await _retailerService.GetRetailerTellersByCompanyId(request.RetailerId, request.Page, request.PageSize);
-        return OMSResponse.CustomExistsResponse(new RetailerTellerListResponse
-        {
-            Tellers = response.Item1.Adapt<List<RetailerTellerDto>>(),
-            CurrentPage = request.Page,
-            PageSize = request.PageSize,
-            TotalPages = (int)Math.Ceiling(response.Item2 / (double)request.PageSize)
-        });
+        var response = await _retailerService.GetRetailerTellersByCompanyId(query.RetailerId, query.Page, query.PageSize);
+        return OMSResponse.CustomExistsResponse(response.Adapt<List<RetailerTellerDto>>());
     }
 }

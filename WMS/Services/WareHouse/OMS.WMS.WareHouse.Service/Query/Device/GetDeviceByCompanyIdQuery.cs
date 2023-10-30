@@ -1,3 +1,5 @@
-﻿namespace OMS.WMS.WareHouse.Service.Query.Device;
+﻿using BuildingBlocks.Domain.Models;
 
-public record GetDeviceByCompanyIdQuery(Guid CompanyId) : IRequest<OMSResponse>;
+namespace OMS.WMS.WareHouse.Service.Query.Device;
+
+public record GetDeviceByCompanyIdQuery(PaginationModel PaginationModel, Guid CompanyId) : IRequest<OMSResponse>;

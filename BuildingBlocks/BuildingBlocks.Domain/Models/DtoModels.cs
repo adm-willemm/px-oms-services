@@ -2,6 +2,22 @@
 
 namespace BuildingBlocks.Domain.Models;
 
+public class PaginationModel
+{
+    public int Page { get; set; } = 1;
+    public int PageSize { get; set; } = 20;
+    /// <summary>
+    /// order-by string specifier
+    /// comma-separated sorting instruction, format: {field}|{optional: asc/desc}, ... defaults to "asc" if sort-direction not specified
+    /// </summary>
+    public string SortBy { get; set; } = "";
+}
+
+public class GetWarehousesFilter
+{
+    public bool? IsActive { get; set; }
+}
+
 public class AccountingPeriodDto : BaseDtoType<AccountingPeriodDto, Entities.AccountingPeriod>
 {
     public int Year { get; set; }
@@ -136,8 +152,10 @@ public class BarcodeTypeDto : BaseDtoReferenceType<BarcodeTypeDto, Entities.Barc
 }
 public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 {
+    public new bool? IsActive { get; set; }
     public Guid? ParentCompanyId { get; set; }
     public Guid? BillToParentCompanyId { get; set; }
+    public int ContextId { get; set; } = 0;
     public int CompanyTypeId { get; set; }
     public string CKRegNo { get; set; } = null!;
     public string Code { get; set; } = null!;
@@ -166,6 +184,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public string? EvoIntegrated { get; set; }
     public int? mig_comp_id { get; set; }
     public bool IsExported { get; set; }
+
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
     public IList<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
     public IList<CompanyBankDetailDto> CompanyBankDetails { get; set; } = new List<CompanyBankDetailDto>();
@@ -1336,7 +1355,7 @@ public partial class TitleDto : BaseDtoReferenceType<TitleDto, Entities.Title>
 }
 public class UOMDto : BaseDtoReferenceType<UOMDto, Entities.UOM>
 {
-    public int UOMCategoryId { get; set; }
+    public int? UOMCategoryId { get; set; }
     public List<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
     public UOMCategoryDto UOMCategory { get; set; } = null!;
 }

@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Constants;
-using BuildingBlocks.Domain.Entities;
+using OMS.WMS.Company.Data.Requests;
+
 namespace OMS.WMS.Company.Test.ControllerTests;
 
 public partial class CompanyControllerTests
@@ -30,7 +31,7 @@ public partial class CompanyControllerTests
             .ReturnsAsync(OMSResponse.SuccessResponse(companies));
 
         // Act
-        var result = await _companyController.GetCompanies(It.IsAny<GetCompanyFilter>(),It.IsAny<int>(), It.IsAny<int>());
+        var result = await _companyController.GetCompanies(It.IsAny<GetCompaniesRequest>());
 
         // Assert
         Assert.NotNull(result);
@@ -51,7 +52,7 @@ public partial class CompanyControllerTests
             .ReturnsAsync(OMSResponse.CustomExistsResponse(companiesList));
 
         // Act
-        var result = await _companyController.GetCompanies(It.IsAny<GetCompanyFilter>(), It.IsAny<int>(), It.IsAny<int>());
+        var result = await _companyController.GetCompanies(It.IsAny<GetCompaniesRequest>());
 
         // Assert
         var noContentResult = Assert.IsType<ObjectResult>(result);
@@ -69,7 +70,7 @@ public partial class CompanyControllerTests
                     .ReturnsAsync(OMSResponse.CustomExistsResponse(emptyList));
 
         // Act
-        var result = await _companyController.GetCompanies(It.IsAny<GetCompanyFilter>(), It.IsAny<int>(), It.IsAny<int>());
+        var result = await _companyController.GetCompanies(It.IsAny<GetCompaniesRequest>());
 
         // Assert
         var okResult = Assert.IsType<ObjectResult>(result);
@@ -119,49 +120,10 @@ public partial class CompanyControllerTests
     }
     
     [Fact]
-    public async Task GetCompanyByRegistrationId_Should_Return_OkResult_With_Company()
-    {
-        // Arrange
-        var companyId = "Comp12THS";
-        var company = new BuildingBlocks.Domain.Entities.Company { Id = Guid.NewGuid(), CKRegNo = "12345TY", BBBEEAffidavit = true, BillToParentCompanyId = Guid.NewGuid() };
-        _mediatorMock.Setup(m => m.Send(It.IsAny<GetCompanyByRegistrationIdQuery>(), default))
-                    .ReturnsAsync(OMSResponse.SuccessResponse(company));
-
-        // Act
-        var result = await _companyController.GetCompanyByRegistrationId(companyId) as ObjectResult;
-
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(200, result.StatusCode);
-        Assert.Equal(company, result.Value);
-
-        _mediatorMock.Verify(m => m.Send(It.IsAny<GetCompanyByRegistrationIdQuery>(), default), Times.Once);
-    }
-
-    [Fact]
-    public async Task GetCompanyByRegistrationId_Should_Return_NotFoundResult_When_Company_NotFound()
-    {
-        // Arrange
-        var companyId = "Comp12THS";
-        CompanyDto company = null;
-        _mediatorMock.Setup(m => m.Send(It.IsAny<GetCompanyByRegistrationIdQuery>(), default))
-                    .ReturnsAsync(OMSResponse.CustomExistsResponse(company));
-
-        // Act
-        var result = await _companyController.GetCompanyByRegistrationId(companyId) as ObjectResult;
-
-        // Assert
-        Assert.Null(result.Value);
-        Assert.Equal(404, result.StatusCode);
-
-        _mediatorMock.Verify(m => m.Send(It.IsAny<GetCompanyByRegistrationIdQuery>(), default), Times.Once);
-    }
-    
-    [Fact]
     public async Task CreateCompany_Successful()
     {
         // Arrange
-        var createCompanyRequest = new CreateCompanyRequest
+        var createCompanyRequest = new CompanyDto
         {
              TradingAs = "SovTech-Africa",
              CKRegNo = "TSY12SOV",
@@ -196,7 +158,7 @@ public partial class CompanyControllerTests
     public async Task CreateCompany_AlreadyExists_ReturnsConflict()
     {
         // Arrange
-        var createCompanyRequest = new CreateCompanyRequest
+        var createCompanyRequest = new CompanyDto
         {
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",
@@ -231,7 +193,7 @@ public partial class CompanyControllerTests
     public async Task CreateCompany_ErrorDuringCreation()
     {
         // Arrange
-        var createCompanyRequest = new CreateCompanyRequest
+        var createCompanyRequest = new CompanyDto
         {
             TradingAs = "SovTech-Africa",
             CKRegNo = "TSY12SOV",

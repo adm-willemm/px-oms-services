@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Models;
-using OMS.WMS.Company.Data.Requests.Contact;
 using OMS.WMS.Company.Service.Command.Contacts;
 
 namespace OMS.WMS.Company.Test.ControllerTests;
@@ -20,7 +19,7 @@ public class ContactsControllerTests
         // Arrange
         var companyId = Guid.NewGuid();
         var dob = DateTime.Now.AddYears(-18);
-        var createPersonRequest = new CreatePersonRequest
+        var createPersonRequest = new PersonDto
         {
             Department = "Operations",
             DesignationId = 2,
@@ -71,7 +70,7 @@ public class ContactsControllerTests
         // Arrange
         var companyId = Guid.NewGuid();
         var dob = DateTime.Now.AddYears(-18);
-        var createPersonRequest = new CreatePersonRequest
+        var createPersonRequest = new PersonDto
         {
             Department = "Operations",
             DesignationId = 2,
@@ -121,7 +120,7 @@ public class ContactsControllerTests
     {
         // Arrange
         var dob = DateTime.Now.AddYears(-18);
-        var createPersonRequest = new CreatePersonRequest
+        var createPersonRequest = new PersonDto
         {
             Department = "Operations",
             DesignationId = 2,

@@ -8,7 +8,7 @@ using FluentValidation.AspNetCore;
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
-using Newtonsoft.Json;
+using System.Text.Json;
 using OMS.WMS.Company.Api.Middleware;
 using OMS.WMS.Company.Service.Core.Implementation;
 using OMS.WMS.Company.Service.Core.Interfaces;
@@ -39,13 +39,29 @@ try
     builder.Services.AddCors(options =>
     {
         options.AddPolicy(name: myAllowedOrigins,
-            builder =>
-            {
-                builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
-            });
+        builder =>
+        {
+            builder
+                .SetIsOriginAllowed(origin =>
+                {
+                    try
+                    {
+                        //  todo: implement cors policy
+                        return true;
+                    }
+                    catch (Exception ex)
+                    {
+                        return false;
+                    }
+                })
+                .AllowAnyMethod()
+                .AllowAnyHeader()
+                .WithMethods("GET", "POST", "OPTIONS");
+        });
     });
     builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetRetailerByIdHandler>());
     builder.Services.RegisterDatabaseService(builder.Configuration);
+    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
     builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
     builder.Services.AddTransient<IRetailerService, RetailerService>();
     builder.Services.AddTransient<ICompanyService, CompanyService>();
@@ -64,19 +80,16 @@ try
     builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
     builder.Services.AddRouting(opt => opt.LowercaseUrls = true);
     builder.Services.AddHealthChecks();
-    builder.Services.AddControllers();
-
-    // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-    builder.Services.AddEndpointsApiExplorer();
-    builder.Services.AddSwaggerService();
     builder.Services.AddControllers().AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
 
+
+    // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+    builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerService();
-    builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
 
     var app = builder.Build();
 
@@ -97,7 +110,7 @@ try
 
     app.UseRouting();
     app.UseCors(myAllowedOrigins);
-    app.UseHttpsRedirection();
+    //app.UseHttpsRedirection();
     app.UseResponseCaching();
 
     app.UseAuthorization();

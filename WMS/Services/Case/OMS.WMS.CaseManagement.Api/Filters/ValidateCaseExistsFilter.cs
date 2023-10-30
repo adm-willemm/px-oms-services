@@ -17,7 +17,7 @@ namespace OMS.WMS.CaseManagement.Api.Filters
         {
             string caseId = FilterHelper.GetContextArgumentToValidate(context, "CaseId").ToString();
 
-            var crmCase = await _caseMgtSvc.GetCaseByIdAsync(Guid.Parse(caseId));
+            var crmCase = await _caseMgtSvc.GetCaseAsync(Guid.Parse(caseId));
             if (crmCase.IsNull())
             {
                 var response = new ObjectResult(new OMSResponse

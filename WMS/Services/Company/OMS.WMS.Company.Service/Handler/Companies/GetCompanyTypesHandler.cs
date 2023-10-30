@@ -8,16 +8,14 @@ namespace OMS.WMS.Company.Service.Handler.Companies;
 public class GetCompanyTypesHandler : IRequestHandler<GetCompanyTypesQuery, OMSResponse>
 {
     private readonly ICompanyService _companyService;
+
     public GetCompanyTypesHandler(ICompanyService companyService)
     {
         _companyService = companyService;
     }
-    public async Task<OMSResponse> Handle(GetCompanyTypesQuery request, CancellationToken cancellationToken)
-    {
-        var result = await _companyService.GetCompanyTypes();
-        if (result?.Count() < 1)
-            return OMSResponse.CustomExistsResponse(result);
 
-        return OMSResponse.SuccessResponse(result.Adapt<List<CompanyTypeDto>>());
+    public async Task<OMSResponse> Handle(GetCompanyTypesQuery query, CancellationToken cancellationToken)
+    {
+        return OMSResponse.CustomExistsResponse(await _companyService.GetCompanyTypes(), "No Company Type record/s found!");
     }
 }

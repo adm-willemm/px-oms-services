@@ -4,8 +4,8 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
 {
     public record GetCaseByFiltersInputModel : BasePaginationRequest
     {
-        public string? CaseStatusIds { get; set; }
-        public string? CaseTypeIds { get; set; }
-        public string? Search { get; set; }
+        public string CaseStatusIds { get; set; } = string.Empty;
+        public string CaseTypeIds { get; set; } = string.Empty;
+        public string Search { get; set; } = string.Empty;
     }
 }

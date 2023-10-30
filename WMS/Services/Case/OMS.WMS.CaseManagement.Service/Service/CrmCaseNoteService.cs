@@ -32,13 +32,13 @@ public sealed class CrmCaseNoteService : ICrmCaseNoteService
 
     public async Task<CRMCaseNote?> GetCaseNoteByIdAsync(Guid noteId)
     {
-        var data = await _caseNoteRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == noteId, true);
+        var data = await _caseNoteRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == noteId);
         return data;
     }
 
     public async Task<IEnumerable<CRMCaseNote?>> GetCaseNotesByCaseIdAsync(Guid caseId)
     {
-        var data = await _caseNoteRepository.GetAllAsync(x => x.IsActive && !x.IsDeleted && x.CRMCaseId == caseId);
+        var data = await _caseNoteRepository.GetAsync(filter: x => x.IsActive && x.CRMCaseId == caseId);
         return data;
     }
 

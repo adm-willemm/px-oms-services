@@ -1,9 +1,9 @@
-﻿using FluentValidation;
-using OMS.WMS.Warehouse.Data.Models.Requests.Warehouses;
+﻿using BuildingBlocks.Domain.Models;
+using FluentValidation;
 
 namespace OMS.WMS.Warehouse.Data.Validators.Warehouses;
 
-public class UpdateWarehouseRequestValidator : AbstractValidator<UpdateWarehouseRequest>
+public class UpdateWarehouseRequestValidator : AbstractValidator<WarehouseDto>
 {
     public UpdateWarehouseRequestValidator()
     {

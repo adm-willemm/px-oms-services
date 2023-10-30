@@ -52,8 +52,6 @@ public class StockTicketController : ControllerBase
         }
     }
 
-
-
     [HttpGet, Route("GetStockTicketByJobCardId/{id}")]
     [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
 
@@ -69,7 +67,6 @@ public class StockTicketController : ControllerBase
             return await ResponseHandler.BadRequest(ex);
         }
     }
-
 
     [HttpPost, Route("CreateStockTicket")]
     [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status201Created)]

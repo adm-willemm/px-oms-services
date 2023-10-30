@@ -1,5 +1,8 @@
-﻿using OMS.WMS.UserProfile.Service.Models.Input;
+﻿using Microsoft.EntityFrameworkCore;
+using OMS.WMS.UserProfile.Service.Models.Input;
+using System.Drawing.Printing;
 using System.Linq.Expressions;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace OMS.WMS.UserProfile.Service.Service;
 
@@ -13,38 +16,23 @@ public sealed class PersonService : IPersonService
     }
 
     public async Task<Person?> GetPersonByIdAsync(Guid personId) 
-    {
-        Expression<Func<Person, bool>> filter = p => (!p.IsDeleted && p.IsActive && p.Id == personId);
+        => await _personRepository.GetByKeyAsync(
+                        filter: filter => filter.IsActive && filter.Id == personId,
+                        includeFunc: query => query.Include(e => e.Gender)
+                                                .Include(e => e.Title)
+                                                .Include(e => e.Designation)
+                                                .Include(e => e.UserProfile)
+                                                .Include(e => e.Company));
 
-        // Include related entities in the query
-        var crmCase = await _personRepository.GetByIdAsync(
-            filter,
-            includeProperties: "Gender,Title,Designation,UserProfile,Company"
-        );
-        return crmCase;
-    }
-
-    public async Task<PageData<Person>> GetAllCrmPersonsByFilterAsync(GetPersonsByFiltersInputModel filters)
-    {
-        Expression<Func<Person, bool>> filter = p => (!p.IsDeleted && p.IsActive);
-
-        //filter = filter.And(p => p.CompanyId == filters.CompanyId);
-
-        if (!string.IsNullOrWhiteSpace(filters.Search))
-        {
-            filter = filter.And(p => p.FirstName.Contains(filters.Search) || p.Surname.Contains(filters.Search));
-        }
-
-        // Include related entities in the query
-        var persons = await _personRepository.GetFilteredAndPagedAsync(
-            filter,
-            filters.PageNumber,
-            filters.PageSize,
-            includeProperties: "Gender,Title,Designation,UserProfile,Company",
-            "Created"
-        );
-
-        return persons;
-    }
+    public async Task<PageData<Person>> GetAllCrmPersonsByFilterAsync(GetPersonsByFiltersInputModel filters) 
+        => await _personRepository.GetPagedAsync(
+                            pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
+                            filter: filter => string.IsNullOrWhiteSpace(filters.Search) ? filter.IsActive : filter.IsActive && (filter.FirstName.Contains(filters.Search) || filter.Surname.Contains(filters.Search)),
+                            includeFunc: query => query.Include(e => e.Gender)
+                                                    .Include(e => e.Title)
+                                                    .Include(e => e.Designation)
+                                                    .Include(e => e.UserProfile)
+                                                    .Include(e => e.Company),
+                            orderBy: "Created");
 
 }

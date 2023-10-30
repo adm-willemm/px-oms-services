@@ -1,6 +1,8 @@
-﻿using Mapster;
-using OMS.WMS.Company.Data.Requests.Contact;
-using OMS.WMS.Data;
+﻿using OMS.WMS.Data;
+using Mapster;
+using Moq;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 
 namespace OMS.WMS.Company.Test.ServiceTests;
 
@@ -75,7 +77,7 @@ public class ContactServiceTests
         // Arrange
         var companyId = Guid.NewGuid();
         var dob = DateTime.Now.AddYears(-18);
-        var createPersonRequest = new CreatePersonRequest
+        var createPersonRequest = new PersonDto
         {
             Department = "Operations",
             DesignationId = 2,
@@ -110,7 +112,7 @@ public class ContactServiceTests
         _repositoryPersonMock.Setup(repo => repo.InsertAsync(It.IsAny<Person>(), default)).ReturnsAsync(expectedResult);
 
         // Act
-        var result = await _contactService.CreatePerson(createPersonRequest);
+        var result = await _contactService.CreatePerson(createPersonRequest.Adapt<Person>());
 
         // Assert
         Assert.NotNull(result);
@@ -141,8 +143,12 @@ public class ContactServiceTests
             CompanyId = companyId
         };
 
-        _repositoryPersonMock.Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Person, bool>>>(), default))
-            .ReturnsAsync(expectedResult);
+        _repositoryPersonMock.Setup(repo =>
+                        repo.GetSingleAsync(
+                            It.IsAny<Expression<Func<Person, bool>>>(),
+                            It.IsAny<bool>(),
+                            It.IsAny<Func<IQueryable<Person>, IQueryable<Person>>>()))
+                .ReturnsAsync(expectedResult);
 
 
         // Act
@@ -159,8 +165,12 @@ public class ContactServiceTests
         // Arrange
         var idNumber = "123456789";
 
-        _repositoryPersonMock.Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Person, bool>>>(), default))
-             .ReturnsAsync((Person)null);
+        _repositoryPersonMock.Setup(repo =>
+                    repo.GetSingleAsync(
+                        It.IsAny<Expression<Func<Person, bool>>>(),
+                        It.IsAny<bool>(),
+                        It.IsAny<Func<IQueryable<Person>, IQueryable<Person>>>()))
+            .ReturnsAsync((Person)null);
 
         // Act
         var result = await _contactService.GetPersonByIdNumber(idNumber);
@@ -174,11 +184,14 @@ public class ContactServiceTests
     {
         // Arrange
         var idNumber = "123456789";
+        _repositoryPersonMock
+                    .Setup(repo => repo.GetSingleAsync(
+                        It.IsAny<Expression<Func<Person, bool>>>(),
+                        It.IsAny<bool>(),
+                        It.IsAny<Func<IQueryable<Person>, IQueryable<Person>>>()))
+                    .ThrowsAsync(new Exception("Error occurred while fetching data."));
 
-        _repositoryPersonMock.Setup(repo => repo.GetAsync(It.IsAny<Expression<Func<Person, bool>>>(), default))
-             .ThrowsAsync(new Exception("Error occurred while fetching data."));
-
-       // Act & Assert
-       await Assert.ThrowsAsync<Exception>(() => _contactService.GetPersonByIdNumber(idNumber));
+        // Act & Assert
+        await Assert.ThrowsAsync<Exception>(() => _contactService.GetPersonByIdNumber(idNumber));
     }
 }

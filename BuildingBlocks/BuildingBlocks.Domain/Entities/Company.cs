@@ -64,7 +64,7 @@ public partial class Company
 
     public bool IsExported { get; set; }
 
-    public bool IsActive { get; set; }
+    public bool? IsActive { get; set; } = null;
 
     public DateTimeOffset Created { get; set; }
 

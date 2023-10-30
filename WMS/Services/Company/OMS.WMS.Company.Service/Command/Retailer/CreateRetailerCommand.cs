@@ -1,5 +1,4 @@
-﻿using OMS.WMS.Company.Data.Requests.Retailer;
-
+﻿
 namespace OMS.WMS.Company.Service.Command.Retailer;
 
-public record CreateRetailerCommand(CreateRetailerProfileRequest CreateRetailerProfileRequest) : IRequest<OMSResponse> { }
+public record CreateRetailerCommand(BuildingBlocks.Domain.Models.RetailerProfileDto model) : IRequest<OMSResponse> { }
