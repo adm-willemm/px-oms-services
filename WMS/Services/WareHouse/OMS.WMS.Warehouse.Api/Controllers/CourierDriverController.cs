@@ -1,8 +1,10 @@
 ﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.WareHouse.Service.Commands.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Query.CourierDrivers;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace OMS.WMS.Warehouse.Api.Controllers;
 
@@ -14,6 +16,10 @@ public class CourierDriverController : ControllerBase
     public CourierDriverController(IMediator mediator) => _mediator = mediator;
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(201, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
     [HttpPost, Route("CreateCourierDriver")]
     public async Task<IActionResult> CreateCourierDriver(CourierDriverDto courierDriverDto)
     {
@@ -22,6 +28,8 @@ public class CourierDriverController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
     [HttpGet, Route("GetCourierDriversByCompanyId/{companyId}")]
     public async Task<IActionResult> GetCourierDriversByCompanyId([FromQuery] PaginationModel paginationModel, Guid companyId)
     {

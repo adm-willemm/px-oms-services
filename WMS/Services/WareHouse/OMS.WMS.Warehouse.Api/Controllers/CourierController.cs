@@ -17,8 +17,9 @@ public class CourierController : ControllerBase
     public CourierController(IMediator mediator) => _mediator = mediator;
 
     [Produces("application/json")]
-    [SwaggerResponse(200, type: typeof(OMSResponse))]
     [SwaggerResponse(201, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
     [HttpPost, Route("CreateCourier")]
     public async Task<IActionResult> CreateCourier([FromBody, SwaggerParameter(Required = true)]CourierDto courierDto)
     {
@@ -27,6 +28,9 @@ public class CourierController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
     [HttpPatch, Route("UpdateCourier")]
     public async Task<IActionResult> UpdateCourier(CourierDto courierDto)
     {
@@ -35,6 +39,8 @@ public class CourierController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
     [HttpGet, Route("GetCourierByCompanyId")]
     public async Task<IActionResult> GetCourierByCompanyId(Guid companyId)
     {
@@ -43,6 +49,8 @@ public class CourierController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
     [HttpGet, Route("GetAllCouriers")]
     public async Task<IActionResult> GetAllCouriers([FromQuery] PaginationModel paginationModel)
     {

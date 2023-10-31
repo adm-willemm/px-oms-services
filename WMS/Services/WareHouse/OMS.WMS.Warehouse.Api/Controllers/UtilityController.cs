@@ -1,7 +1,9 @@
-﻿using MediatR;
+﻿using BuildingBlocks.Domain.Models.Response;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.WareHouse.Service.Query.VehicleTypes;
 using OMS.WMS.WareHouse.Service.Query.WarehouseTypes;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace OMS.WMS.Warehouse.Api.Controllers;
 
@@ -13,6 +15,8 @@ public class UtilityController : ControllerBase
     public UtilityController(IMediator mediator) => _mediator = mediator;
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
     [HttpGet, Route("GetVehicleType")]
     public async Task<IActionResult> GetVehicleType()
     {
@@ -21,6 +25,8 @@ public class UtilityController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
     [HttpGet, Route("GetVehicleTypeById/{vehicleType}")]
     public async Task<IActionResult> GetVehicleTypeById(int vehicleType = 1)
     {
@@ -29,6 +35,8 @@ public class UtilityController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
     [HttpGet, Route("GetWarehouseType")]
     public async Task<IActionResult> GetWarehouseType()
     {

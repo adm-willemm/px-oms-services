@@ -1,8 +1,10 @@
 ﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Query.Warehouses;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace OMS.WMS.Warehouse.Api.Controllers;
 
@@ -15,6 +17,8 @@ public class WarehouseController : ControllerBase
 
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
     [HttpGet, Route("GetAllWarehouses")]
     public async Task<IActionResult> GetAllWarehouses([FromQuery] PaginationModel paginationModel, [FromQuery] GetWarehousesFilter getWarehousesFilter)
     {
@@ -23,6 +27,8 @@ public class WarehouseController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
     [HttpGet, Route("GetWarehouseById/{warehouseId}")]
     public async Task<IActionResult> GetWarehouseById(Guid warehouseId)
     {
@@ -31,6 +37,8 @@ public class WarehouseController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
     [HttpGet, Route("GetWarehousesByCompanyId/{companyId}")]
     public async Task<IActionResult> GetWarehousesByCompanyId([FromQuery] PaginationModel paginationModel, Guid companyId)
     {
@@ -39,6 +47,9 @@ public class WarehouseController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
     [HttpPatch, Route("UpdateWarehouse")]
     public async Task<IActionResult> UpdateWarehouse(WarehouseDto warehouseDto)
     {
@@ -48,6 +59,9 @@ public class WarehouseController : ControllerBase
 
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
     [HttpDelete, Route("DeleteWarehouse/{companyId}/{warehouseId}")]
     public async Task<IActionResult> DeleteWarehouse(Guid warehouseId, Guid companyId)
     {
@@ -56,6 +70,9 @@ public class WarehouseController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(201, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
     [HttpPost, Route("CreateWarehouse")]
     public async Task<IActionResult> CreateWarehouse(WarehouseDto warehouseDto)
     {
