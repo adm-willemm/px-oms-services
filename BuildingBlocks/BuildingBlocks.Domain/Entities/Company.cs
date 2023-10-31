@@ -7,7 +7,7 @@ public partial class Company
     public Guid? ParentCompanyId { get; set; }
 
     public Guid? BillToParentCompanyId { get; set; }
-
+    public int ContextId { get; set; } = 0;
     public int CompanyTypeId { get; set; }
 
     public string CKRegNo { get; set; } = null!;
