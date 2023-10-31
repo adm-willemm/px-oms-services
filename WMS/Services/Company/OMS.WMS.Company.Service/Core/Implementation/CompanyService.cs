@@ -104,44 +104,28 @@ public class CompanyService : ICompanyService
     }
     private static Expression<Func<Company, bool>> BuildFilterParams(GetCompaniesFilter filter)
     {
-        Expression<Func<Company, bool>> query_filter = null;
         if (filter == null)
             return null;
 
+        //  first try match company-id if specified!
         if (!filter.CompanyId.Equals(Guid.Empty))
         {
-            query_filter = e => e.Id == filter.CompanyId;
-        }
-        if (!string.IsNullOrEmpty(filter.BusinessCategory))
-        {
-            query_filter = e => e.BusinessCategory == filter.BusinessCategory;
-        }
-        if (!string.IsNullOrEmpty(filter.CompanyName))
-        {
-            query_filter = e => e.CompanyName.Contains(filter.CompanyName);
-        }
-        if (!string.IsNullOrEmpty(filter.TradingAs))
-        {
-            query_filter = e => e.TradingAs.Contains(filter.TradingAs);
-        }
-        if (!string.IsNullOrEmpty(filter.CKRegNo))
-        {
-            query_filter = e => e.CKRegNo.Contains(filter.CKRegNo);
-        }
-        if (!string.IsNullOrEmpty(filter.VatRegNo))
-        {
-            query_filter = e => e.CompanyName.Contains(filter.VatRegNo);
-        }
-        if (!string.IsNullOrEmpty(filter.RetailerId))
-        {
-            query_filter = e => e.CompanyName.Contains(filter.RetailerId);
-        }
-        if (filter.IsActive.HasValue)
-        {
-            query_filter = e => e.IsActive == filter.IsActive.Value;
+            return e => e.Id == filter.CompanyId;
         }
 
-        return query_filter;
+        //  try match relevant string fields
+        if(!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            return e => 
+                        e.BusinessCategory.Contains(filter.TryMatch) ||
+                        e.CompanyName.Contains(filter.TryMatch) ||
+                        e.TradingAs.Contains(filter.TryMatch) ||
+                        e.CKRegNo.Contains(filter.TryMatch) ||
+                        e.VatRegNumber.Contains(filter.TryMatch) ||
+                        ((e.RetailerProfile != null) && (e.RetailerProfile.RetailerId == filter.TryMatch));
+        }
+
+        return null;
     }
     public async Task<Company> GetCompanyById(Guid id)
         => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendCompanyIncludes());
