@@ -1,7 +1,9 @@
 ﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace OMS.WMS.Warehouse.Api.Controllers;
 
@@ -14,6 +16,9 @@ public class MobileWarehouseController : ControllerBase
 
 
     [Produces("application/json")]
+    [SwaggerResponse(201, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
     [HttpPost, Route("CreateMobileWarehouse")]
     public async Task<IActionResult> CreateMobileWarehouse(MobileWarehouseDto mobileWarehouseDto)
     {
@@ -22,6 +27,9 @@ public class MobileWarehouseController : ControllerBase
     }
 
     [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
     [HttpPatch, Route("UpdateMobileWarehouse")]
     public async Task<IActionResult> UpdateMobileWarehouse(MobileWarehouseDto mobileWarehouseDto)
     {

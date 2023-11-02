@@ -17,6 +17,7 @@ public static class Extensions
             c.CustomSchemaIds(x => x.FullName);
             c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
         });
+        
         return services;
     }
 
