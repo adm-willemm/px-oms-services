@@ -1,4 +1,6 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System.Text.Json.Serialization;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockTicket
 {
@@ -35,9 +37,9 @@ public partial class StockTicket
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
-
+    
     public virtual Warehouse FromWarehouse { get; set; } = null!;
-
+ 
     public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; set; } = new List<StockTicketApproval>();
 
     public virtual ICollection<StockTicketItem> StockTicketItems { get; set; } = new List<StockTicketItem>();

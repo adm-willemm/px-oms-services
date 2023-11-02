@@ -1,4 +1,6 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System.Text.Json.Serialization;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class WarehouseType
 {
