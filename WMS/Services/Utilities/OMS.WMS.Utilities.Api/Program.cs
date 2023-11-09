@@ -1,5 +1,6 @@
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using OMS.WMS.Utilities.Api.Configuration;
 using Serilog;
 
 namespace OMS.WMS.Utilities.Api;
@@ -34,13 +35,13 @@ public class Program
 
 
             var app = builder.Build();
-
+            var adminApiConfiguration = builder.Configuration.GetSection(nameof(AdminApiConfiguration)).Get<AdminApiConfiguration>();
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
             }
-            app.ConfigureAppBuilder(builder.Environment);
+            app.ConfigureAppBuilder(builder.Environment, adminApiConfiguration);
 
             app.UseEndpoints(endpoints =>
             {

@@ -1,7 +1,10 @@
+using Microsoft.AspNetCore.Authorization;
+
 namespace OMS.WMS.Utilities.Api.Controllers.Document;
 
 [Route("api/document/[controller]")]
 [ApiController]
+[Authorize]
 public class UploadController : ControllerBase
 {
     private readonly string _tempFolderPath;
