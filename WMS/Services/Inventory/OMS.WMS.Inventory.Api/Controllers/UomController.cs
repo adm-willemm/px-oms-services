@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.AttributesManager;
+using Microsoft.AspNetCore.Authorization;
 using OMS.WMS.Inventory.Api.Filters;
 using OMS.WMS.Inventory.Service.Infrastructure.Commands.UomCommands;
 using OMS.WMS.Inventory.Service.Infrastructure.Queries.UomQueries;
@@ -12,6 +13,7 @@ namespace OMS.WMS.Uom.Api.Controllers
     //[Authorize]
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class UomController : ControllerBase
     {
         private readonly IMediator _mediator;

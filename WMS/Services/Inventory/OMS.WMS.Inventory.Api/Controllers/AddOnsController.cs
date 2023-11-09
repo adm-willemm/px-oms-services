@@ -7,6 +7,7 @@ namespace OMS.WMS.Inventory.Api.Controllers
     //[Authorize]
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class AddOnsController : ControllerBase
     {
         private readonly IMediator _mediator;
