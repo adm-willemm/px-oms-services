@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.WareHouse.Service.Commands;
 using OMS.WMS.WareHouse.Service.Commands.Device;
@@ -11,6 +12,7 @@ namespace OMS.WMS.Warehouse.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize]
 public class DeviceController : ControllerBase
 {
     private readonly IMediator _mediator;
