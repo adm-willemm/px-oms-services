@@ -3,6 +3,7 @@ using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure;
 using FluentValidation;
 using Mapster;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Services.StockTicketService;
 using OMS.WMS.StockTicket.Api.Validators;
@@ -11,6 +12,7 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class StockTicketWorkFlowController : ControllerBase
     {
         private readonly IWorkflowService repository;
