@@ -1,6 +1,7 @@
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using OMS.WMS.CaseManagement.Api;
+using OMS.WMS.CaseManagement.Api.Configuration;
 using Serilog;
 
 Log.Logger = new LoggerConfiguration()
@@ -19,10 +20,9 @@ try
 
     // Add services to the container.
     builder.Services.ConfigureServices(builder.Configuration);
-
     var app = builder.Build();
-
-    app.ConfigureAppBuilder(builder.Environment);
+    var adminApiConfiguration = builder.Configuration.GetSection(nameof(AdminApiConfiguration)).Get<AdminApiConfiguration>();
+    app.ConfigureAppBuilder(builder.Environment, adminApiConfiguration);
 
     app.UseEndpoints(endpoints =>
     {

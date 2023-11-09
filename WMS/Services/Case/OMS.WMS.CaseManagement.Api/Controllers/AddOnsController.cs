@@ -1,4 +1,5 @@
-﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmAddOns;
+﻿using Microsoft.AspNetCore.Authorization;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmAddOns;
 using OMS.WMS.CaseManagement.Service.Models.Output;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
@@ -6,6 +7,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
     //[Authorize]
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class AddOnsController : ControllerBase
     {
         private readonly IMediator _mediator;

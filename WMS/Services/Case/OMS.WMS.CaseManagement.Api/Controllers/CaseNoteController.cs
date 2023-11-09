@@ -1,4 +1,5 @@
-﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
+﻿using Microsoft.AspNetCore.Authorization;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
@@ -8,6 +9,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
     //[Authorize]
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
     public class CaseNoteController : ControllerBase
     {
         private readonly IMediator _mediator;
