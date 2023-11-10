@@ -2,7 +2,6 @@
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using Mapster;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using OMS.WMS.Data;
@@ -15,7 +14,6 @@ namespace OMS.WMS.Utilities.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class QueryController : ControllerBase
     {
         private readonly OMSWMSDbContext context;

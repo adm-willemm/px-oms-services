@@ -1,10 +1,7 @@
-﻿using Microsoft.AspNetCore.Authorization;
-
-namespace OMS.WMS.Utilities.Api.Controllers.Document
+﻿namespace OMS.WMS.Utilities.Api.Controllers.Document
 {
     [Route("api/document/[controller]")]
     [ApiController]
-    [Authorize]
     public class DownloadController : ControllerBase
     {
         private string _tempFolderPath;
