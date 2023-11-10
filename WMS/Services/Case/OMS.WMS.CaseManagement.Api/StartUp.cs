@@ -27,6 +27,7 @@ using BuildingBlocks.Infrastructure.Validation;
 using OMS.WMS.CaseManagement.Api.Mapping;
 using OMS.WMS.CaseManagement.Api.Validators;
 using Microsoft.IdentityModel.Tokens;
+using BuildingBlocks.Domain.Constants;
 
 public class StartUp
 {
@@ -144,7 +145,7 @@ public class StartUp
         //app.UseHttpsRedirection();
         app.UseResponseCaching();
         app.UseAuthorization();
-        app.UseCors();
+        app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapHealthChecks("/health", new HealthCheckOptions

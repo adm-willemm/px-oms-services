@@ -33,6 +33,7 @@ using OMS.WMS.Inventory.Api.Request;
 using OMS.WMS.Uom.Api.Request;
 using OMS.WMS.Uom.Api.Validators;
 using BuildingBlocks.Infrastructure.Token;
+using BuildingBlocks.Domain.Constants;
 
 public class StartUp
 {
@@ -156,7 +157,7 @@ public class StartUp
         //app.UseHttpsRedirection();
         app.UseResponseCaching();
         app.UseAuthorization();
-        app.UseCors();
+        app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapHealthChecks("/health", new HealthCheckOptions
