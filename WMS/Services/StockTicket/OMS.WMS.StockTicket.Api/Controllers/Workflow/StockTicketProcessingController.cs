@@ -1,6 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Services.StockTicketService;
 
@@ -10,7 +9,6 @@ namespace OMS.WMS.StockTicket.Api.Controllers.Workflow
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
     public class StockTicketProcessingController : ControllerBase
     {
         private readonly IWorkflowService repository;

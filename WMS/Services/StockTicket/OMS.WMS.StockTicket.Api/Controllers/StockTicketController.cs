@@ -3,7 +3,6 @@ using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure;
 using Mapster;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,7 +10,6 @@ namespace OMS.WMS.StockTicket.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize]
 public class StockTicketController : ControllerBase
 {
     private readonly Services.StockTicketService.IStockTicketService repository;
