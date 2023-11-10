@@ -1,7 +1,6 @@
 using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using OMS.WMS.Inventory.Api;
-using OMS.WMS.Inventory.Api.Configuration;
 using Serilog;
 
 Log.Logger = new LoggerConfiguration()
@@ -23,9 +22,7 @@ try
 
     var app = builder.Build();
 
-    var adminApiConfiguration = builder.Configuration.GetSection(nameof(AdminApiConfiguration)).Get<AdminApiConfiguration>();
-
-    app.ConfigureAppBuilder(builder.Environment, adminApiConfiguration);
+    app.ConfigureAppBuilder(builder.Environment);
 
     app.UseEndpoints(endpoints =>
     {
