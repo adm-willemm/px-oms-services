@@ -1,5 +1,3 @@
-using OMS.WMS.Approval.Api.Configuration;
-
 namespace OMS.WMS.Approval.Api
 {
     public class Program
@@ -9,10 +7,28 @@ namespace OMS.WMS.Approval.Api
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            builder.Services.ConfigureServices(builder.Configuration);
+
+            builder.Services.AddControllers();
+            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
+
             var app = builder.Build();
-            var adminApiConfiguration = builder.Configuration.GetSection(nameof(AdminApiConfiguration)).Get<AdminApiConfiguration>();
-            app.ConfigureAppBuilder(builder.Environment, adminApiConfiguration);
+
+            // Configure the HTTP request pipeline.
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseSwagger();
+                app.UseSwaggerUI();
+            }
+
+            app.UseHttpsRedirection();
+
+            app.UseAuthorization();
+
+
+            app.MapControllers();
+
             app.Run();
         }
     }
