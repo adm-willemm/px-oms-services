@@ -1,6 +1,5 @@
 ﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
-using Microsoft.AspNetCore.Authorization;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
@@ -12,7 +11,6 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
     //[Authorize]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize]
     public class CaseController : ControllerBase
     {
         private readonly IMediator _mediator;

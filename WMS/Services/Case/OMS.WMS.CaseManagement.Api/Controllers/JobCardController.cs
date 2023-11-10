@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
+﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmJobCard;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
@@ -9,7 +8,6 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
     //[Authorize]
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize]
     public class JobCardController : ControllerBase
     {
         private readonly IMediator _mediator;
