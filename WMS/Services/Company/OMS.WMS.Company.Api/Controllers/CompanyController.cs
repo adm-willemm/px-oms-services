@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Data.Requests;
 using OMS.WMS.Company.Service.Command.Company;
@@ -9,7 +8,6 @@ namespace OMS.WMS.Company.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize]
 public class CompanyController : ControllerBase
 {
     private readonly IMediator _mediator;

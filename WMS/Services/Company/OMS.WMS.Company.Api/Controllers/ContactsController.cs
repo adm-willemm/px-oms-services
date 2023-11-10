@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Service.Command.Contacts;
 using OMS.WMS.Company.Service.Query.CompanyUtilities;
 using OMS.WMS.Company.Service.Query.Contacts;
@@ -8,7 +7,6 @@ namespace OMS.WMS.Company.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize]
 public class ContactsController : ControllerBase
 {
     private readonly IMediator _mediator;

@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Data.Filters;
 using OMS.WMS.Company.Service.Command.Retailer;
@@ -10,7 +9,6 @@ namespace OMS.WMS.Company.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize]
 public class RetailerController : ControllerBase
 {
     private readonly IMediator _mediator;

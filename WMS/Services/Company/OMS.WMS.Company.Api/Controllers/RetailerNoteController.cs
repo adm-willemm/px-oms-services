@@ -1,5 +1,4 @@
 ﻿using BuildingBlocks.Domain.Models;
-using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Service.Command.RetailerNotes;
 using OMS.WMS.Company.Service.Query.RetailerNotes;
@@ -8,7 +7,6 @@ namespace OMS.WMS.Company.Api.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-[Authorize]
 public class RetailerNoteController : ControllerBase
 {
     private readonly IMediator _mediator;
