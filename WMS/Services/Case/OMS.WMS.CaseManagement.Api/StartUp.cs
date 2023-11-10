@@ -22,6 +22,11 @@ using System.Reflection;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
+using BuildingBlocks.Domain.Models.Configuration;
+using BuildingBlocks.Infrastructure.Validation;
+using OMS.WMS.CaseManagement.Api.Mapping;
+using OMS.WMS.CaseManagement.Api.Validators;
+using Microsoft.IdentityModel.Tokens;
 
 public class StartUp
 {
@@ -33,11 +38,38 @@ public class StartUp
     }
     public void ConfigureServices(IServiceCollection services)
     {
+        var config = _config.GetSection("IdentityConfig");
+        IdentityConfig readconfig = config.Get<IdentityConfig>();
+
+        services.Configure<IdentityConfig>(config);
         services.AddHttpContextAccessor();
         services.AddResponseCaching();
         services.AddDefaultCorsPolicy();
         services.AddTransient<IGetQuery, BaseQuery>();
         services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICrmCaseService))!));
+
+        services.AddScoped<ValidationFilter>();
+        services.AddScoped<ValidateCaseExistsFilter>();
+        services.AddScoped<ValidateCaseNoteExistsFilter>();
+        services.AddScoped<ValidateJobCardExistsFilter>();
+
+        services.AddValidationService<CreateCaseRequest, CreateCaseValidator>();
+        services.AddValidationService<UpdateCaseRequest, UpdateCaseValidator>();
+        services.AddValidationService<AssignCaseToTeamRequest, AssignCaseToTeamValidator>();
+        services.AddValidationService<AssignCaseToUserRequest, AssignCaseToUserValidator>();
+        services.AddValidationService<AddCaseNoteRequest, AddCaseNoteValidator>();
+        services.AddValidationService<UpdateCaseNoteRequest, UpdateCaseNoteValidator>();
+        services.AddValidationService<DeleteCaseNoteRequest, DeleteCaseNoteValidator>();
+        services.AddValidationService<DeleteCaseRequest, DeleteCaseValidator>();
+        services.AddValidationService<UpdateJobCardRequest, UpdateJobCardValidator>();
+
+        services.AddValidationServiceFactory();
+        services.AddValidationExceptionHandler();
+
+        services.RegisterMapsterConfiguration();
+
+        services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
+
         services.RegisterDatabaseService(_config);
         services.AddMapster(maxDepth: 2, withPreserve: false);
         services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
@@ -47,6 +79,32 @@ public class StartUp
         services.AddTransient<ICrmTeamService, CrmTeamService>();
         services.AddTransient<IJobCardService, JobCardService>();
         services.AddTransient<IReportManager, ReportManager>();
+
+
+        services.AddAuthentication("Bearer")
+                .AddJwtBearer("Bearer", options =>
+                {
+                    options.Authority = readconfig.DiscoveryUrl;
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                    };
+                })
+                .AddOpenIdConnect(options =>
+                {
+                    options.Authority = readconfig.DiscoveryUrl; // Replace with your Identity Server URL
+                    options.ClientId = readconfig.ClientId;
+                    options.ClientSecret = readconfig.ClientSecret;
+                    options.ResponseType = readconfig.ResponseType;
+                    options.Scope.Add(readconfig.ApiScope);
+                    options.Scope.Add("openid");
+                    options.Scope.Add("email");
+                    options.Scope.Add("profile");
+                    options.Scope.Add("roles");
+                    options.SaveTokens = readconfig.SaveTokens;
+                });
+
         services.AddAuthorization();
 
         services.AddFluentValidationAutoValidation();
