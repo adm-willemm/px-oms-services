@@ -37,7 +37,7 @@ namespace OMS.WMS.Utilities.Api
             var adminConfigSection = Configuration.BindConfigSection<AdminConfiguration>();
             if (adminConfigSection.UseCors)
             {
-                services.UseCors(adminConfigSection);
+                //services.UseCors(adminConfigSection);
             }
 
             //services.AddSingleton<ITempDataProvider, CookieTempDataProvider>();
