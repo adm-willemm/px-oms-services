@@ -64,9 +64,6 @@ public class StartUp
         services.AddScoped<IPersonService, PersonService>();
         services.AddScoped<IDeviceUserService, DeviceUserService>();
 
-        // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-        services.AddEndpointsApiExplorer();
-
         services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
         services.AddTransient<ITokenManager, TokenManager>();
 

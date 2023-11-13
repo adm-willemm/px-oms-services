@@ -34,6 +34,7 @@ using OMS.WMS.Uom.Api.Request;
 using OMS.WMS.Uom.Api.Validators;
 using BuildingBlocks.Infrastructure.Token;
 using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Infrastructure.Helpers;
 
 public class StartUp
 {
@@ -135,6 +136,7 @@ public class StartUp
     }
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
+        HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
         // Configure the HTTP request pipeline.
         if (env.IsDevelopment())
         {
