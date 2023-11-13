@@ -1,43 +1,99 @@
-﻿using BuildingBlocks.Domain.Constants;
+﻿using System.Globalization;
+using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Serilog;
+using HealthChecks.UI.Client;
+using FluentValidation;
+using FluentValidation.AspNetCore;
+
+using BuildingBlocks.Infrastructure;
+using BuildingBlocks.Infrastructure.Extensions;
+using BuildingBlocks.Infrastructure.Middleware;
+using BuildingBlocks.Infrastructure.Report;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using BuildingBlocks.Infrastructure.MappingManager;
+
+using OMS.WMS.Utilities.Service.Contract;
+using OMS.WMS.Utilities.Service.Service;
+using System.Reflection;
+using OMS.WMS.Utilities.Service.Infrastructure.Handlers;
+using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
+using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Domain.Models.Configuration;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Infrastructure.Helpers;
-using Microsoft.AspNetCore.Mvc;
+using BuildingBlocks.Infrastructure.Validation;
+using OMS.WMS.Utilities.Api.Request;
+using OMS.WMS.Utilities.Api.Validators;
+using Microsoft.IdentityModel.Tokens;
+using BuildingBlocks.Domain.Constants;
+using OMS.WMS.Utilities.Service.Config;
 using Microsoft.AspNetCore.ResponseCompression;
-using Microsoft.AspNetCore.StaticFiles;
 using System.IO.Compression;
 using System.Net;
+using Microsoft.AspNetCore.StaticFiles;
+using Newtonsoft.Json;
 
 namespace OMS.WMS.Utilities.Api
 {
-    public class Startup
+    public class StartUp
     {
-        public Startup(IConfiguration config)
+        protected readonly IConfiguration _config;
+        public StartUp(IConfiguration configuration)
         {
-            Configuration = config;
+            Log.Logger = new LoggerConfiguration().ReadFrom.Configuration(configuration).CreateLogger();
+            _config = configuration;
         }
 
         public IConfiguration Configuration { get; set; }
 
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddHttpContextAccessor();
+            var config = _config.GetSection("IdentityConfig");
 
-            services.AddControllers(options =>
+            services.Configure<IdentityConfig>(config);
+            services.AddHttpContextAccessor();
+            services.AddHttpClient();
+
+            services.AddResponseCaching();
+
+            IdentityConfig readconfig = config.Get<IdentityConfig>();
+
+
+            services.RegisterDatabaseService(_config);
+            services.AddMapster(maxDepth: 2, withPreserve: false);
+
+            services.AddSingleton<ICreateUpdateQuery, BaseQuery>();
+            services.AddSingleton<IGetQuery, BaseQuery>();
+            services.AddSingleton<IReportManager, ReportManager>();
+
+            services.AddScoped<ValidationFilter>();
+
+            services.AddValidationService<DocumentsUploadRequest, DocumentsUploadValidator>();
+            services.AddScoped<IFileProvider, PhysicalFileProvider>();
+
+            services.AddValidationServiceFactory();
+            services.AddValidationExceptionHandler();
+
+
+            services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
+            services.AddScoped<IDocumentManagementService, DocumentManagementService>();
+
+            services.AddControllers().AddJsonOptions(options =>
             {
-                options.CacheProfiles.Add(
-                            CacheConstants.DefaultCachePolicyName, new CacheProfile
-                            {
-                                Duration = 3600,
-                                Location = ResponseCacheLocation.Client,
-                                NoStore = false
-                            });
+                options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
             });
 
-            var adminConfigSection = Configuration.BindConfigSection<AdminConfiguration>();
+            services.AddControllers();
+
+            services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IDocumentManagementService))!));
+
+
+            
+            var adminConfigSection = _config.BindConfigSection<AdminConfiguration>();
             if (adminConfigSection.UseCors)
             {
-                //services.UseCors(adminConfigSection);
+                services.AddDefaultCorsPolicy();
             }
 
             //services.AddSingleton<ITempDataProvider, CookieTempDataProvider>();
@@ -56,9 +112,62 @@ namespace OMS.WMS.Utilities.Api
             services.Configure<BrotliCompressionProviderOptions>(options => options.Level = CompressionLevel.Optimal);
             services.Configure<GzipCompressionProviderOptions>(options => options.Level = CompressionLevel.Optimal);
 
-            services.AddEndpointsApiExplorer();
+
             services.AddSwaggerGen();
             services.AddMemoryCache(options => options.TrackStatistics = true);
+
+            JsonSerializerSettings settings = new()
+            {
+                NullValueHandling = NullValueHandling.Ignore,
+                ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+            };
+            JsonConvert.DefaultSettings = () => settings;
+
+            services.AddAuthentication("Bearer")
+                .AddJwtBearer("Bearer", options =>
+                {
+                    options.Authority = readconfig.DiscoveryUrl;
+                    options.TokenValidationParameters = new TokenValidationParameters
+                    {
+                        ValidateIssuer = true,
+                        ValidateAudience = true,
+                    };
+                })
+                .AddOpenIdConnect(options =>
+                {
+                    options.Authority = readconfig.DiscoveryUrl; // Replace with your Identity Server URL
+                    options.ClientId = readconfig.ClientId;
+                    options.ClientSecret = readconfig.ClientSecret;
+                    options.ResponseType = readconfig.ResponseType;
+                    options.Scope.Add(readconfig.ApiScope);
+                    options.Scope.Add("openid");
+                    options.Scope.Add("email");
+                    options.Scope.Add("profile");
+                    options.Scope.Add("roles");
+                    options.SaveTokens = readconfig.SaveTokens;
+                });
+
+            services.AddAuthorization();
+
+            services.AddFluentValidationAutoValidation();
+            services.AddFluentValidationClientsideAdapters();
+            services.AddValidatorsFromAssembly(typeof(Program).Assembly);
+            services.AddRouting(opt => opt.LowercaseUrls = true);
+            services.AddHealthChecks();
+            services.AddControllers(options =>
+            {
+                options.CacheProfiles.Add(
+                            CacheConstants.DefaultCachePolicyName, new CacheProfile
+                            {
+                                Duration = 3600,
+                                Location = ResponseCacheLocation.Client,
+                                NoStore = false
+                            });
+            });
+
+            services.AddEndpointsApiExplorer();
+            services.AddDefaultSwaggerGen("Ithuba Utilities Services", "Ithuba API Services");
+
         }
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
@@ -112,14 +221,26 @@ namespace OMS.WMS.Utilities.Api
 
             //});
 
-            app.UseRouting();
-            app.UseHttpsRedirection();
 
             if (Configuration.BindConfigSection<AdminConfiguration>().UseCors)
             {
-                app.UseCors();
+                app.UseCors(GlobalConstants.DefaultCorsPolicyName);
             }
 
+            app.UseDefaultSwaggerService("Ithuba Utilities Services API");
+            app.ConfigureExceptionHandler();
+            var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
+            app.UseRequestLocalization(new RequestLocalizationOptions
+            {
+                DefaultRequestCulture = new RequestCulture("en-GB"),
+                SupportedCultures = supportedCultures,
+                SupportedUICultures = supportedCultures,
+            });
+
+            app.UseRouting();
+            app.UseHttpsRedirection();
+            app.UseResponseCaching();
+            app.UseAuthentication();
             app.UseAuthorization();
             app.UseResponseCaching();
             app.Use(async (context, next) =>
@@ -185,7 +306,15 @@ namespace OMS.WMS.Utilities.Api
 
                     await context.Response.Body.WriteAsync(fileBytes, 0, fileBytes.Length);
                 });
+                endpoints.MapHealthChecks("/health", new HealthCheckOptions
+                {
+                    AllowCachingResponses = false,
+                    Predicate = _ => true,
+                    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
+                });
+                endpoints.MapControllers();
             });
+
 
             static bool TryGetLocalFilePath(HttpContext context, out string fullPath, out string contentType)
             {

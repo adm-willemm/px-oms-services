@@ -67,8 +67,6 @@ public class StartUp
         services.AddValidationServiceFactory();
         services.AddValidationExceptionHandler();
 
-        services.RegisterMapsterConfiguration();
-
         services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
 
         services.RegisterDatabaseService(_config);
