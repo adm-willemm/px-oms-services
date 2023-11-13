@@ -154,8 +154,9 @@ public class StartUp
         });
 
         app.UseRouting();
-        //app.UseHttpsRedirection();
+        app.UseHttpsRedirection();
         app.UseResponseCaching();
+        app.UseAuthentication();
         app.UseAuthorization();
         app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         app.UseEndpoints(endpoints =>
