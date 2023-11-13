@@ -13,7 +13,7 @@ using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.MappingManager;
-
+using BuildingBlocks.Domain.Constants;
 
 namespace OMS.WMS.Approval.Api
 {
@@ -30,6 +30,7 @@ namespace OMS.WMS.Approval.Api
 
         public void ConfigureServices(IServiceCollection services)
         {
+            services.AddDefaultCorsPolicy();
             services.AddControllers();
             services.AddHealthChecks();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
@@ -52,6 +53,8 @@ namespace OMS.WMS.Approval.Api
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
+
+            app.UseCors(GlobalConstants.DefaultCorsPolicyName);
 
             app.UseEndpoints(endpoints =>
             {
