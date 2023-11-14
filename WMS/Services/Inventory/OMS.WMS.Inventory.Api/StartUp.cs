@@ -35,6 +35,7 @@ using OMS.WMS.Uom.Api.Validators;
 using BuildingBlocks.Infrastructure.Token;
 using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Infrastructure.Helpers;
+using Microsoft.OpenApi.Models;
 
 public class StartUp
 {
@@ -50,14 +51,18 @@ public class StartUp
         IdentityConfig readconfig = config.Get<IdentityConfig>();
 
         services.Configure<IdentityConfig>(config);
-        services.AddHttpClient();
         services.AddHttpContextAccessor();
-        services.AddResponseCaching();
-        services.AddDefaultCorsPolicy();
-  
+        //services.AddTransient<HttpContextHelper>();
+        services.AddHttpClient();
+
+
+        services.AddScoped<IAddonsService, AddonsService>();
+        services.AddScoped<IProductService, ProductService>();
+        services.AddScoped<IInventoryService, InventoryService>();
+        services.AddScoped<IUomService, UomService>();
 
         services.AddTransient<IGetQuery, BaseQuery>();
-        services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IInventoryService))!));
+        services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IAddonsService))!));
 
         services.AddScoped<ValidationFilter>();
         services.AddScoped<AuthenticationFilter>();
@@ -80,70 +85,74 @@ public class StartUp
         services.AddValidationServiceFactory();
         services.AddValidationExceptionHandler();
 
+        services.RegisterMapsterConfiguration();
+
+        // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+        services.AddEndpointsApiExplorer();
+
         services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
         services.AddScoped<ITokenManager, TokenManager>();
 
         services.RegisterDatabaseService(_config);
-        services.AddMapster(maxDepth: 2, withPreserve: false);
-        services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
-        services.AddScoped<IAddonsService, AddonsService>();
-        services.AddScoped<IProductService, ProductService>();
-        services.AddScoped<IInventoryService, InventoryService>();
-        services.AddScoped<IUomService, UomService>();
-        services.AddTransient<IReportManager, ReportManager>();
+        services.AddTransient(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
+        services.AddDefaultCorsPolicy();
+
+        services.AddResponseCaching();
+
+        services.ConfigureSwaggerUI("Inventory Management API", "v1", "OMS Inventory Management API Services.", new OpenApiContact
+        {
+            Name = "iThuba."
+        });
 
         services.AddAuthentication("Bearer")
-                .AddJwtBearer("Bearer", options =>
+            .AddJwtBearer("Bearer", options =>
+            {
+                options.Authority = readconfig.Issuer;
+                options.TokenValidationParameters = new TokenValidationParameters
                 {
-                    options.Authority = readconfig.DiscoveryUrl;
-                    options.TokenValidationParameters = new TokenValidationParameters
-                    {
-                        ValidateIssuer = true,
-                        ValidateAudience = true,
-                    };
-                })
-                .AddOpenIdConnect(options =>
-                {
-                    options.Authority = readconfig.DiscoveryUrl; // Replace with your Identity Server URL
-                    options.ClientId = readconfig.ClientId;
-                    options.ClientSecret = readconfig.ClientSecret;
-                    options.ResponseType = readconfig.ResponseType;
-                    options.Scope.Add(readconfig.ApiScope);
-                    options.Scope.Add("openid");
-                    options.Scope.Add("email");
-                    options.Scope.Add("profile");
-                    options.Scope.Add("roles");
-                    options.SaveTokens = readconfig.SaveTokens;
-                });
+                    ValidateIssuer = true,
+                    ValidateAudience = false,
+                };
+            })
+            .AddOpenIdConnect(options =>
+            {
+                options.Authority = readconfig.Issuer;
+                options.ClientId = readconfig.ClientId;
+                options.ClientSecret = readconfig.ClientSecret;
+                options.ResponseType = readconfig.ResponseType;
+                options.Scope.Add(readconfig.ApiScope);
+                options.Scope.Add("openid");
+                options.Scope.Add("email");
+                options.Scope.Add("profile");
+                options.Scope.Add("roles");
+                options.SaveTokens = readconfig.SaveTokens;
+            });
+
 
         services.AddAuthorization();
-
-        services.AddFluentValidationAutoValidation();
-        services.AddFluentValidationClientsideAdapters();
-        services.AddValidatorsFromAssembly(typeof(Program).Assembly);
-        services.AddRouting(opt => opt.LowercaseUrls = true);
-        services.AddHealthChecks();
         services.AddControllers().AddJsonOptions(options =>
         {
             options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
             options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
         });
 
-        // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-        services.AddEndpointsApiExplorer();
-        services.AddDefaultSwaggerGen("Ithuba Inventory Services", "Ithuba API Services");
+        services.AddRouting(opt => opt.LowercaseUrls = true);
+        services.AddHealthChecks();
     }
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
         HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
+
         // Configure the HTTP request pipeline.
         if (env.IsDevelopment())
         {
             app.UseDeveloperExceptionPage();
         }
 
-        app.UseDefaultSwaggerService("Ithuba Inventory Services API");
+        // Configure the HTTP request pipeline.
+        app.BuildSwagger();
+
         app.ConfigureExceptionHandler();
         var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
         app.UseRequestLocalization(new RequestLocalizationOptions
@@ -153,12 +162,15 @@ public class StartUp
             SupportedUICultures = supportedCultures,
         });
 
+        app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         app.UseRouting();
+
         app.UseHttpsRedirection();
         app.UseResponseCaching();
+
+        //app.UseMiddleware<AuthorizationMiddleware>();
         app.UseAuthentication();
         app.UseAuthorization();
-        app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapHealthChecks("/health", new HealthCheckOptions
