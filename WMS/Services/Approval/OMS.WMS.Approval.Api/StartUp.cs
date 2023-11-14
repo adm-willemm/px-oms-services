@@ -32,38 +32,28 @@ namespace OMS.WMS.Approval.Api
         {
             services.AddDefaultCorsPolicy();
             services.AddControllers();
-            services.AddHealthChecks();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
-            services.AddEndpointsApiExplorer();
-            services.AddDefaultSwaggerGen("Ithuba Approval Services", "Ithuba API Services");
+            services.AddDefaultSwaggerGen("Ithuba Approval Services API", "Ithuba Approval API Services");
 
         }
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             if (env.IsDevelopment())
             {
-                app.UseDeveloperExceptionPage();
-                app.UseSwagger();
-                app.UseSwaggerUI();
+                app.UseDefaultSwaggerService("Ithuba Approval Services API");
             }
 
-            app.UseDefaultSwaggerService("Ithuba Approval Services API");
-
             app.UseHttpsRedirection();
+
+            app.UseRouting();
 
             app.UseAuthorization();
 
             app.UseCors(GlobalConstants.DefaultCorsPolicyName);
 
             app.UseEndpoints(endpoints =>
-            {
-                endpoints.MapHealthChecks("/health", new HealthCheckOptions
-                {
-                    AllowCachingResponses = false,
-                    Predicate = _ => true,
-                    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
-                });
+            { 
                 endpoints.MapControllers();
             });
 
