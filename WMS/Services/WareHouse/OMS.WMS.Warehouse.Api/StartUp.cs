@@ -50,20 +50,9 @@ public class StartUp
         services.AddHttpContextAccessor();
         services.AddResponseCaching();
         services.AddDefaultCorsPolicy();
-        services.AddTransient<IGetQuery, BaseQuery>();
-
-        services.AddScoped<ValidationFilter>();
-
-        services.AddValidationServiceFactory();
-        services.AddValidationExceptionHandler();
-
-
-        services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
-
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreateCourierHandler>());
         services.RegisterDatabaseService(_config);
         services.AddMapster(maxDepth: 2, withPreserve: false);
-        services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<CreateCourierHandler>());
         services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
         services.AddTransient<ICourierDriverService, CourierDriverService>();
         services.AddTransient<ICourierService, CourierService>();
@@ -79,63 +68,36 @@ public class StartUp
         services.AddTransient<IMobileWarehouseService, MobileWarehouseService>();
         services.AddTransient<IReportManager, ReportManager>();
 
-        JsonSerializerSettings settings = new()
-        {
-            NullValueHandling = NullValueHandling.Ignore,
-            ReferenceLoopHandling = ReferenceLoopHandling.Ignore
-        };
-        JsonConvert.DefaultSettings = () => settings;
-
-        services.AddAuthentication("Bearer")
-                .AddJwtBearer("Bearer", options =>
-                {
-                    options.Authority = readconfig.DiscoveryUrl;
-                    options.TokenValidationParameters = new TokenValidationParameters
-                    {
-                        ValidateIssuer = true,
-                        ValidateAudience = true,
-                    };
-                })
-                .AddOpenIdConnect(options =>
-                {
-                    options.Authority = readconfig.DiscoveryUrl; // Replace with your Identity Server URL
-                    options.ClientId = readconfig.ClientId;
-                    options.ClientSecret = readconfig.ClientSecret;
-                    options.ResponseType = readconfig.ResponseType;
-                    options.Scope.Add(readconfig.ApiScope);
-                    options.Scope.Add("openid");
-                    options.Scope.Add("email");
-                    options.Scope.Add("profile");
-                    options.Scope.Add("roles");
-                    options.SaveTokens = readconfig.SaveTokens;
-                });
-
         services.AddAuthorization();
-
         services.AddFluentValidationAutoValidation();
         services.AddFluentValidationClientsideAdapters();
         services.AddValidatorsFromAssembly(typeof(Program).Assembly);
         services.AddRouting(opt => opt.LowercaseUrls = true);
         services.AddHealthChecks();
-        services.AddControllers().AddJsonOptions(options =>
-        {
-            options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
-            options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
-        });
+        services.AddControllers();
 
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-        services.AddEndpointsApiExplorer();
-        services.AddDefaultSwaggerGen("Ithuba Warehouse Services", "Ithuba API Services");
+         services.AddEndpointsApiExplorer();
+         services.AddSwaggerService();
+
+        JsonSerializerSettings settings = new()
+        {
+            NullValueHandling = NullValueHandling.Ignore,
+            ReferenceLoopHandling = ReferenceLoopHandling.Serialize
+        };
+        JsonConvert.DefaultSettings = () => settings;
+
+
     }
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
         // Configure the HTTP request pipeline.
+
         if (env.IsDevelopment())
         {
             app.UseDeveloperExceptionPage();
         }
-
-        app.UseDefaultSwaggerService("Ithuba Warehouse Services API");
+        app.UseSwaggerService();
         app.ConfigureExceptionHandler();
         var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
         app.UseRequestLocalization(new RequestLocalizationOptions
@@ -146,11 +108,13 @@ public class StartUp
         });
 
         app.UseRouting();
+        app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         app.UseHttpsRedirection();
         app.UseResponseCaching();
-        app.UseAuthentication();
+
         app.UseAuthorization();
-        app.UseCors(GlobalConstants.DefaultCorsPolicyName);
+
+
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapHealthChecks("/health", new HealthCheckOptions
