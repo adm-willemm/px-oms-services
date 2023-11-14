@@ -19,6 +19,7 @@ using BuildingBlocks.Infrastructure.MappingManager;
 using Service.Handler.Retailers;
 using Service.Core.Implementation;
 using Service.Core.Interfaces;
+using BuildingBlocks.Domain.Constants;
 
 public class StartUp
 {
@@ -86,7 +87,7 @@ public class StartUp
         //app.UseHttpsRedirection();
         app.UseResponseCaching();
         app.UseAuthorization();
-        app.UseCors();
+        app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapHealthChecks("/health", new HealthCheckOptions
