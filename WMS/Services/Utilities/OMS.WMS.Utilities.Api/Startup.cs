@@ -89,12 +89,12 @@ namespace OMS.WMS.Utilities.Api
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IDocumentManagementService))!));
 
 
-            
-            var adminConfigSection = _config.BindConfigSection<AdminConfiguration>();
-            if (adminConfigSection.UseCors)
-            {
-                services.AddDefaultCorsPolicy();
-            }
+            services.AddDefaultCorsPolicy();
+            //var adminConfigSection = _config.BindConfigSection<AdminConfiguration>();
+            //if (adminConfigSection.UseCors)
+            //{
+            //    services.AddDefaultCorsPolicy();
+            //}
 
             //services.AddSingleton<ITempDataProvider, CookieTempDataProvider>();
             services.AddResponseCaching(
@@ -113,7 +113,7 @@ namespace OMS.WMS.Utilities.Api
             services.Configure<GzipCompressionProviderOptions>(options => options.Level = CompressionLevel.Optimal);
 
 
-            services.AddSwaggerGen();
+            services.AddDefaultSwaggerGen("Ithuba Utilities Services", "Ithuba API Services");
             services.AddMemoryCache(options => options.TrackStatistics = true);
 
             JsonSerializerSettings settings = new()
@@ -166,12 +166,12 @@ namespace OMS.WMS.Utilities.Api
             });
 
             services.AddEndpointsApiExplorer();
-            services.AddDefaultSwaggerGen("Ithuba Utilities Services", "Ithuba API Services");
+            
 
         }
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
-            var securityConfigSection = Configuration.BindConfigSection<SecurityConfiguration>();
+            //var securityConfigSection = Configuration.BindConfigSection<SecurityConfiguration>();
 
             app.UseCookiePolicy();
             app.AddForwardHeaders();
@@ -183,49 +183,16 @@ namespace OMS.WMS.Utilities.Api
                 app.UseSwaggerUI();
             }
 
-            if (securityConfigSection.UseHsts)
-            {
-                app.UseHsts();
-            }
-
-            //app.UseSecurityHeaders(securityConfigSection.CspTrustedDomains);
-
-            //app.UseStaticFiles();
-            //var options =
-            //    new StaticFileOptions
-            //    {
-            //        FileProvider = new PhysicalFileProvider(Path.Combine(env.ContentRootPath, "wwwroot", "oms-wms-web")),
-            //        RequestPath = "/oms-wms-web"
-            //    };
-
-            //app.UseStaticFiles(options);
-            //app.UseStaticFiles(new StaticFileOptions
+            //if (securityConfigSection.UseHsts)
             //{
-            //    HttpsCompression = HttpsCompressionMode.Compress,
-            //    ContentTypeProvider = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider(),
-            //    OnPrepareResponse = context =>
-            //    {
-            //        context.Context.Response.Headers.Append("Cache-Control", "public, max-age=60");
+                //app.UseHsts();
+            //}
 
-            //        if (context.Context.Request.Path.Value.EndsWith("menu.json"))
-            //        {
-            //            context.Context.Response.Headers.Append("Cache-Control", "public, max-age=60");
-            //        }
-            //    }
-            //});
-
-            //app.Use(async (context, next) =>
+            app.UseCors(GlobalConstants.DefaultCorsPolicyName);
+            //if (Configuration.BindConfigSection<AdminConfiguration>().UseCors)
             //{
-            //    context.Response.Headers.Add("Content-Security-Policy", "default-src 'self'; script-src 'self' http://localhost:4200 http://localhost:7225 https://localhost/oms.media; style-src 'self' http://localhost:4200 https://localhost:7225 https://localhost/oms.media https://fonts.googleapis.com https://fonts.gstatic.com 'unsafe-inline'; img-src 'self' http://localhost:4200 https://localhost:7225 https://localhost/oms.media https://fonts.googleapis.com https://fonts.gstatic.com; font-src 'self' http://localhost:4200 https://localhost:7225 https://localhost/oms.media https://fonts.googleapis.com https://fonts.gstatic.com");
-            //    await next();
-
-            //});
-
-
-            if (Configuration.BindConfigSection<AdminConfiguration>().UseCors)
-            {
-                app.UseCors(GlobalConstants.DefaultCorsPolicyName);
-            }
+            //    app.UseCors(GlobalConstants.DefaultCorsPolicyName);
+            //}
 
             app.UseDefaultSwaggerService("Ithuba Utilities Services API");
             app.ConfigureExceptionHandler();
@@ -242,7 +209,6 @@ namespace OMS.WMS.Utilities.Api
             app.UseResponseCaching();
             app.UseAuthentication();
             app.UseAuthorization();
-            app.UseResponseCaching();
             app.Use(async (context, next) =>
             {
                 context.Response.GetTypedHeaders().CacheControl =
