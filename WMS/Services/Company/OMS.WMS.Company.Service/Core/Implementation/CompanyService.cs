@@ -11,6 +11,7 @@ using MongoDB.Driver.Core.Operations;
 using System.Threading;
 using System.Collections.Generic;
 using OMS.WMS.Company.Data.Filters;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 
 public class CompanyService : ICompanyService
 {
@@ -104,28 +105,57 @@ public class CompanyService : ICompanyService
     }
     private static Expression<Func<Company, bool>> BuildFilterParams(GetCompaniesFilter filter)
     {
-        if (filter == null)
+        if (filter == null || !filter.MustApplyFilter())
             return null;
 
-        //  first try match company-id if specified!
-        if (!filter.CompanyId.Equals(Guid.Empty))
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<Company, bool>> predicate = e => true;
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
         {
-            return e => e.Id == filter.CompanyId;
+            predicate = predicate.And(e => e.Id == filter.CompanyId.Value);
         }
 
-        //  try match relevant string fields
-        if(!string.IsNullOrEmpty(filter.TryMatch))
+        if (!string.IsNullOrEmpty(filter.TryMatch))
         {
-            return e => 
-                        e.BusinessCategory.Contains(filter.TryMatch) ||
-                        e.CompanyName.Contains(filter.TryMatch) ||
-                        e.TradingAs.Contains(filter.TryMatch) ||
-                        e.CKRegNo.Contains(filter.TryMatch) ||
-                        e.VatRegNumber.Contains(filter.TryMatch) ||
-                        ((e.RetailerProfile != null) && (e.RetailerProfile.RetailerId == filter.TryMatch));
+            predicate = predicate.And(e =>
+                e.BusinessCategory.Contains(filter.TryMatch) ||
+                e.CompanyName.Contains(filter.TryMatch) ||
+                e.TradingAs.Contains(filter.TryMatch) ||
+                e.CKRegNo.Contains(filter.TryMatch) ||
+                e.VatRegNumber.Contains(filter.TryMatch) ||
+                (e.RetailerProfile != null && e.RetailerProfile.RetailerId == filter.TryMatch));
         }
 
-        return null;
+        if (!string.IsNullOrEmpty(filter.TradingAs))
+        {
+            predicate = predicate.And(e => e.TradingAs.Contains(filter.TradingAs));
+        }
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.CompanyName.Contains(filter.CompanyName));
+        }
+        if (!string.IsNullOrEmpty(filter.BusinessCategory))
+        {
+            predicate = predicate.And(e => e.BusinessCategory.Contains(filter.BusinessCategory));
+        }
+        if (!string.IsNullOrEmpty(filter.CKRegNo))
+        {
+            predicate = predicate.And(e => e.CKRegNo.Contains(filter.CKRegNo));
+        }
+        if (!string.IsNullOrEmpty(filter.VatRegNumber))
+        {
+            predicate = predicate.And(e => e.VatRegNumber.Contains(filter.VatRegNumber));
+        }
+        if (!string.IsNullOrEmpty(filter.RetailerId))
+        {
+            predicate = predicate.And(e => e.RetailerProfile != null && e.RetailerProfile.RetailerId.Contains(filter.RetailerId));
+        }
+
+
+        return predicate;
     }
     public async Task<Company> GetCompanyById(Guid id)
         => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendCompanyIncludes());
