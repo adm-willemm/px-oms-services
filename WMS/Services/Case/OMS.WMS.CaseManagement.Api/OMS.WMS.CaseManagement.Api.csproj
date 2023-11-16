@@ -14,6 +14,7 @@
   </ItemGroup>
 
 	<ItemGroup>
+	  <ProjectReference Include="..\..\Utilities\OMS.WMS.Utilities.Service\OMS.WMS.Utilities.Service.csproj" />
 	  <ProjectReference Include="..\OMS.WMS.CaseManagement.Service\OMS.WMS.CaseManagement.Service.csproj" />
 	</ItemGroup>
 

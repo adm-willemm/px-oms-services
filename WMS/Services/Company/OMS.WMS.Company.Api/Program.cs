@@ -62,6 +62,7 @@ try
     builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetRetailerByIdHandler>());
     builder.Services.RegisterDatabaseService(builder.Configuration);
     builder.Services.AddMapster(maxDepth: 2, withPreserve: false);
+    builder.Services.AddScoped<OMS.WMS.Utilities.Service.Services.IDocumentService, OMS.WMS.Utilities.Service.Services.DocumentService>();
     builder.Services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
     builder.Services.AddTransient<IRetailerService, RetailerService>();
     builder.Services.AddTransient<ICompanyService, CompanyService>();
@@ -85,7 +86,6 @@ try
         options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
         options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
     });
-
 
     // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();

@@ -1,5 +1,5 @@
 ﻿
-namespace OMS.WMS.Utilities.Api.Extensions;
+namespace OMS.WMS.Utilities.Service.Extensions;
 
 public static class Extensions
 {

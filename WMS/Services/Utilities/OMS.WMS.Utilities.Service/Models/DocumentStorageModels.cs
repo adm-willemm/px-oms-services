@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.Utilities.Service.Models;
 
@@ -10,7 +11,8 @@ public class DocumentStorageResponse
     /// </summary>
     public string StorageContext { get; set; } = "";
     public Guid ReferenceId { get; internal set; }
-    public bool HasErrors { get; internal set; } 
+    public bool HasErrors { get; internal set; }
+    [JsonIgnore]
     public Exception? Exception { get; set; } = null;
     public DocumentStorageItem[] DocumentStorageItems { get; set; } = new DocumentStorageItem[] { };
 }
@@ -40,6 +42,7 @@ public class DocumentStorageItem
     public string Comment { get; set; } = "";
     public Guid UploadedBy { get; set; } = Guid.Empty;
 
+    [JsonIgnore]
     public Exception? Exception { get; set; } = null;
     [Required(ErrorMessage = "Please provide a document.")]
     public IFormFile File { get; set; }

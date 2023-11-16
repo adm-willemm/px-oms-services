@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Enums;
+using System.Text.Json.Serialization;
 
 namespace BuildingBlocks.Domain.Models;
 
@@ -42,12 +43,15 @@ public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
     public string SalesArea { get; set; } = null!;
     public int? mig_addr_id { get; set; }
 
+    [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
+    [JsonIgnore]
     public IList<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
     public ProvinceDto? Province { get; set; }
 }
 public class AddressTypeDto : BaseDtoReferenceType<AddressTypeDto, Entities.AddressType>
 {
+    [JsonIgnore]
     public List<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
 }
 public class ApprovalEvidenceDto : BaseDtoType<ApprovalEvidenceDto, Entities.ApprovalEvidence>
@@ -123,10 +127,12 @@ public class ApprovalTypeDto : BaseDtoReferenceType<ApprovalTypeDto, Entities.Ap
 }
 public class BankDto : BaseDtoReferenceType<BankDto, Entities.Bank>
 {
+    [JsonIgnore]
     public IList<CompanyBankDetailDto> CompanyBankDetails { get; set; } = new List<CompanyBankDetailDto>();
 }
 public partial class BankAccountTypeDto : BaseDtoReferenceType<BankAccountTypeDto, Entities.BankAccountType>
 {
+    [JsonIgnore]
     public IList<CompanyBankDetailDto> CompanyBankDetails { get; set; } = new List<CompanyBankDetailDto>();
 }
 public partial class BankBranchDto : BaseDtoReferenceType<BankBranchDto, Entities.BankBranch>
@@ -185,20 +191,27 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public int? mig_comp_id { get; set; }
     public bool IsExported { get; set; }
 
+    [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
     public IList<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
     public IList<CompanyBankDetailDto> CompanyBankDetails { get; set; } = new List<CompanyBankDetailDto>();
     public IList<CompanyContactPersonDto> CompanyContactPeople { get; set; } = new List<CompanyContactPersonDto>();
+    [JsonIgnore]
     public IList<CompanyDocumentDto> CompanyDocuments { get; set; } = new List<CompanyDocumentDto>();
     public CompanyTypeDto CompanyType { get; set; } = null!;
+    [JsonIgnore]
     public CourierDto? Courier { get; set; }
     public IList<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
     public CompanyDto? BillToParentCompany { get; set; }
     public CompanyDto? ParentCompany { get; set; }
+    [JsonIgnore]
     public IList<CompanyDto> BillToParentOfCompanies { get; set; } = new CompanyDto[] { }.ToList();
+    [JsonIgnore]
     public IList<CompanyDto> ParentOfCompanies { get; set; } = new CompanyDto[] { }.ToList();
 
+    [JsonIgnore]
     public IList<PersonDto> PeopleNavigation { get; set; } = new List<PersonDto>();
+    [JsonIgnore]
     public RegionDto? Region { get; set; } = null!;
     public RetailerProfileDto? RetailerProfile { get; set; }
     public RouteDto Route { get; set; } = null!;
@@ -216,6 +229,7 @@ public class CompanyAddressDto : BaseDtoType<CompanyAddressDto, Entities.Company
 
     public AddressDto Address { get; set; } = null!;
     public AddressTypeDto AddressType { get; set; } = null!;
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
 }
 
@@ -239,6 +253,7 @@ public partial class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, En
     public BankDto Bank { get; set; } = null!;
     public BankAccountTypeDto BankAccountType { get; set; } = null!;
     public BankBranchDto BankBranch { get; set; } = null!;
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
 }
 public class CompanyContactPersonDto : BaseDtoType<CompanyContactPersonDto, Entities.CompanyContactPerson>
@@ -248,6 +263,7 @@ public class CompanyContactPersonDto : BaseDtoType<CompanyContactPersonDto, Enti
     public int ContactTypeId { get; set; }
     public bool IsPrimary { get; set; }
 
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
     public ContactTypeDto ContactType { get; set; } = null!;
     public PersonDto Person { get; set; } = null!;
@@ -258,11 +274,13 @@ public partial class CompanyDocumentDto : BaseDtoType<CompanyDocumentDto, Entiti
     public Guid DocumentId { get; set; }
     public Guid ReferenceNo { get; set; }
 
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
     public DocumentDto Document { get; set; } = null!;
 }
 public partial class CompanyTypeDto : BaseDtoReferenceType<CompanyTypeDto, Entities.CompanyType>
 {
+    [JsonIgnore]
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
 }
 public class CacheKeyDto : BaseDtoType<CacheKeyDto, Entities.CacheKey>
@@ -277,21 +295,26 @@ public class ContactDetailDto : BaseDtoType<ContactDetailDto, Entities.ContactDe
 
     public ContactDetailTypeDto ContactDetailType { get; set; } = null!;
     public IList<PersonContactDetailDto> PersonContactDetails { get; set; } = new List<PersonContactDetailDto>();
+    [JsonIgnore]
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
 }
 public class ContactDetailTypeDto : BaseDtoReferenceType<ContactDetailTypeDto, Entities.ContactDetailType>
 {
+    [JsonIgnore]
     public List<ContactDetailDto> ContactDetails { get; set; } = new List<ContactDetailDto>();
 }
 public class ContactTypeDto : BaseDtoReferenceType<ContactTypeDto, Entities.ContactType>
 {
+    [JsonIgnore]
     public IList<CompanyContactPersonDto> CompanyContactPeople { get; set; } = new List<CompanyContactPersonDto>();
 }
 public class CountryDto : BaseDtoReferenceType<CountryDto, Entities.Country>
 {
     public string CultureInfo { get; set; } = null!;
 
+    [JsonIgnore]
     public List<ProvinceDto> Provinces { get; set; } = new List<ProvinceDto>();
+    [JsonIgnore]
     public List<RegionDto> Regions { get; set; } = new List<RegionDto>();
 }
 public class CourierDto : BaseDtoType<CourierDto, Entities.Courier>
@@ -299,6 +322,7 @@ public class CourierDto : BaseDtoType<CourierDto, Entities.Courier>
     public Guid CompanyId { get; set; }
     public bool HasSLA { get; set; }
 
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
     public IList<CourierDriverDto> CourierDrivers { get; set; } = new List<CourierDriverDto>();
 }
@@ -415,6 +439,7 @@ public class CRMCaseAssignedToTeamDto
     public Guid CRMCaseId { get; set; }
     public Guid CRMTeamId { get; set; }
 
+    [JsonIgnore]
     public CRMCaseDto CRMCase { get; set; } = null!;
     public CRMTeamDto CRMTeam { get; set; } = null!;
 }
@@ -423,6 +448,7 @@ public class CRMCaseAssignedToUserDto
     public Guid CRMCaseId { get; set; }
     public Guid PersonId { get; set; }
 
+    [JsonIgnore]
     public CRMCaseDto CRMCase { get; set; } = null!;
     public PersonDto Person { get; set; } = null!;
 }
@@ -489,7 +515,9 @@ public partial class CRMCaseServiceTypeDto : BaseDtoReferenceType<CRMCaseService
 }
 public class CRMCaseStatusDto : BaseDtoReferenceType<CRMCaseStatusDto, Entities.CRMCaseStatus>
 {
+    [JsonIgnore]
     public List<CRMCaseStatusChangeDto> CRMCaseStatusChanges { get; set; } = new List<CRMCaseStatusChangeDto>();
+    [JsonIgnore]
     public List<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
 }
 public class CRMCaseStatusChangeDto : BaseDtoType<CRMCaseStatusChangeDto, Entities.CRMCaseStatusChange>
@@ -547,14 +575,18 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
     public string? AppVersion { get; set; }
     public string PlatformVersion { get; set; } = null!;
 
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
     public DeviceStatusDto DeviceStatus { get; set; } = null!;
     public DeviceTypeDto DeviceType { get; set; } = null!;
+    [JsonIgnore]
     public IList<DeviceUserDto> DeviceUsers { get; set; } = new List<DeviceUserDto>();
 }
 public class DeviceStatusDto : BaseDtoReferenceType<DeviceStatusDto, Entities.DeviceStatus>
 {
+    [JsonIgnore]
     public IList<DeviceUserDto> DeviceUsers { get; set; } = new List<DeviceUserDto>();
+    [JsonIgnore]
     public List<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
 }
 public class DeviceTypeDto : BaseDtoReferenceType<DeviceTypeDto, Entities.DeviceType>
@@ -585,7 +617,7 @@ public class DistrictDto : BaseDtoReferenceType<DistrictDto, Entities.District>
 }
 public class DocumentDto : BaseDtoType<DocumentDto, Entities.Document>
 {
-    public int DocumentCategoryId { get; set; }
+    public int? DocumentCategoryId { get; set; }
     public int DocumentTypeId { get; set; }
     public string Description { get; set; } = null!;
     public string? Comment { get; set; }
@@ -627,10 +659,12 @@ public class EventTypeDto : BaseDtoReferenceType<EventTypeDto, Entities.EventTyp
 }
 public class FinancialClassDto : BaseDtoReferenceType<FinancialClassDto, Entities.FinancialClass>
 {
+    [JsonIgnore]
     public IList<RetailerProfileDto> RetailerProfiles { get; set; } = new List<RetailerProfileDto>();
 }
 public class GenderDto : BaseDtoReferenceType<GenderDto, Entities.Gender>
 {
+    [JsonIgnore]
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
 public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
@@ -828,21 +862,34 @@ public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public string Department { get; set; } = null!;
     public int? mig_pers_id { get; set; }
 
+    [JsonIgnore]
     public IList<ApprovalRequiredAuthDto> ApprovalRequiredAuths { get; set; } = new List<ApprovalRequiredAuthDto>();
+    [JsonIgnore]
     public IList<CRMCaseAssignedToUserDto> CRMCaseAssignedToUsers { get; set; } = new List<CRMCaseAssignedToUserDto>();
+    [JsonIgnore]
     public IList<CRMCaseStatusChangeDto> CRMCaseStatusChanges { get; set; } = new List<CRMCaseStatusChangeDto>();
+    [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
+    [JsonIgnore]
     public IList<CompanyContactPersonDto> CompanyContactPeople { get; set; } = new List<CompanyContactPersonDto>();
+    [JsonIgnore]
     public IList<CourierDriverDto> CourierDrivers { get; set; } = new List<CourierDriverDto>();
+    [JsonIgnore]
     public DesignationDto Designation { get; set; } = null!;
+    [JsonIgnore]
     public IList<DeviceUserDto> DeviceUsers { get; set; } = new List<DeviceUserDto>();
     public GenderDto Gender { get; set; } = null!;
+    [JsonIgnore]
     public IList<MobileWarehouseDto> MobileWarehouses { get; set; } = new List<MobileWarehouseDto>();
+    [JsonIgnore]
     public IList<PersonContactDetailDto> PersonContactDetails { get; set; } = new List<PersonContactDetailDto>();
     public TitleDto Title { get; set; } = null!;
     public UserProfileDto? UserProfile { get; set; }
+    [JsonIgnore]
     public IList<CRMTeamDto> CRMTeams { get; set; } = new List<CRMTeamDto>();
+    [JsonIgnore]
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
 }
 public partial class PersonContactDetailDto : BaseDtoType<PersonContactDetailDto, Entities.PersonContactDetail>
@@ -891,14 +938,23 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     public bool IsDiscontinued { get; set; }
     public int? mig_prod_id { get; set; }
 
+    [JsonIgnore]
     public IList<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
+    [JsonIgnore]
     public ManufacturerDto? Manufacturer { get; set; }
+    [JsonIgnore]
     public ProductCategoryDto ProductCategory { get; set; } = null!;
+    [JsonIgnore]
     public ProductClassDto ProductClass { get; set; } = null!;
+    [JsonIgnore]
     public ProductStatusDto ProductStatus { get; set; } = null!;
+    [JsonIgnore]
     public ProductTypeDto ProductType { get; set; } = null!;
+    [JsonIgnore]
     public SupplierDto Supplier { get; set; } = null!;
+    [JsonIgnore]
     public IList<BarcodeDto> Barcodes { get; set; } = new List<BarcodeDto>();
+    [JsonIgnore]
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
 }
 public class ProductCategoryDto : BaseDtoReferenceType<ProductCategoryDto, Entities.ProductCategory>
@@ -921,9 +977,12 @@ public class ProvinceDto : BaseDtoReferenceType<ProvinceDto, Entities.Province>
 {
     public int CountryId { get; set; }
 
+    [JsonIgnore]
     public IList<AddressDto> Addresses { get; set; } = new List<AddressDto>();
     public CountryDto Country { get; set; } = null!;
+    [JsonIgnore]
     public List<RegionDto> Regions { get; set; } = new List<RegionDto>();
+    [JsonIgnore]
     public IList<SuburbDto> Suburbs { get; set; } = new List<SuburbDto>();
 }
 public class PushNotificationDto : BaseDtoType<PushNotificationDto, Entities.PushNotification>
@@ -1006,6 +1065,7 @@ public class RegionDto : BaseDtoType<RegionDto, Entities.Region>
     public int? mig_district_id { get; set; }
     public int SortId { get; set; }
 
+    [JsonIgnore]
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
     public CountryDto Country { get; set; } = null!;
     public ProvinceDto Province { get; set; } = null!;
@@ -1017,6 +1077,7 @@ public class RetailerNoteDto : BaseDtoType<RetailerNoteDto, Entities.RetailerNot
     public Guid RetailerId { get; set; }
     public string Description { get; set; } = null!;
 
+    [JsonIgnore]
     public RetailerProfileDto Retailer { get; set; } = null!;
 }
 public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.RetailerProfile>
@@ -1071,6 +1132,7 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
     public int? GidaniWallmountSign { get; set; }
     public int? AgeComplianceSticker { get; set; }
 
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
     public FinancialClassDto? FinancialClass { get; set; }
     public IList<RetailerNoteDto> RetailerNotes { get; set; } = new List<RetailerNoteDto>();
@@ -1082,6 +1144,7 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 }
 public class RetailerStatusDto : BaseDtoReferenceType<RetailerStatusDto, Entities.RetailerStatus>
 {
+    [JsonIgnore]
     public List<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
 }
 public class RetailerTellerDto : BaseDtoType<RetailerTellerDto, Entities.RetailerTeller>
@@ -1094,6 +1157,7 @@ public class RetailerTellerDto : BaseDtoType<RetailerTellerDto, Entities.Retaile
     public string FinancialClass { get; set; } = null!;
     public bool IsSST { get; set; }
 
+    [JsonIgnore]
     public RetailerProfileDto RetailerProfile { get; set; } = null!;
 }
 public class RetailerTerminalDto : BaseDtoType<RetailerTerminalDto, Entities.RetailerTerminal>
@@ -1107,15 +1171,18 @@ public class RetailerTerminalDto : BaseDtoType<RetailerTerminalDto, Entities.Ret
     public string CommisionClass { get; set; } = null!;
     public DateTimeOffset? ActivationDate { get; set; }
 
+    [JsonIgnore]
     public RetailerProfileDto RetailerProfile { get; set; } = null!;
     public TerminalTypeDto TerminalType { get; set; } = null!;
 }
 public partial class RetailerTypeDto : BaseDtoReferenceType<RetailerTypeDto, Entities.RetailerType>
 {
+    [JsonIgnore]
     public IList<RetailerProfileDto> RetailerProfiles { get; set; } = new List<RetailerProfileDto>();
 }
 public partial class RouteDto : BaseDtoReferenceType<RouteDto, Entities.Route>
 {
+    [JsonIgnore]
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
 }
 public class StockAdjustmentHeaderDto : BaseDtoType<StockAdjustmentHeaderDto, Entities.StockAdjustmentHeader>
@@ -1314,6 +1381,7 @@ public class StockTransactionDto : BaseDtoType<StockTransactionDto, Entities.Sto
 }
 public partial class StoreTypeDto : BaseDtoReferenceType<StoreTypeDto, Entities.StoreType>
 {
+    [JsonIgnore]
     public IList<RetailerProfileDto> RetailerProfiles { get; set; } = new List<RetailerProfileDto>();
 }
 public partial class SuburbDto : BaseDtoReferenceType<SuburbDto, Entities.Suburb>
@@ -1330,6 +1398,7 @@ public class SupplierDto : BaseDtoType<SupplierDto, Entities.Supplier>
     public string Code { get; set; } = null!;
     public string Description { get; set; } = null!;
 
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
     public IList<ProductDto> Products { get; set; } = new List<ProductDto>();
 }
@@ -1347,10 +1416,12 @@ public partial class TbldberrorLogDto
 }
 public partial class TerminalTypeDto : BaseDtoReferenceType<TerminalTypeDto, Entities.TerminalType>
 {
+    [JsonIgnore]
     public IList<RetailerTerminalDto> RetailerTerminals { get; set; } = new List<RetailerTerminalDto>();
 }
 public partial class TitleDto : BaseDtoReferenceType<TitleDto, Entities.Title>
 {
+    [JsonIgnore]
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
 public class UOMDto : BaseDtoReferenceType<UOMDto, Entities.UOM>
@@ -1365,6 +1436,7 @@ public partial class UOMCategoryDto : BaseDtoReferenceType<UOMCategoryDto, Entit
 }
 public partial class UserProfileDto : BaseDtoReferenceType<UserProfileDto, Entities.UserProfile>
 {
+    [JsonIgnore]
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
 public partial class VehicleTypeDto : BaseDtoReferenceType<VehicleTypeDto, Entities.VehicleType>
@@ -1391,20 +1463,35 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     public bool AllowBinLocations { get; set; }
     public int? mig_wh_id { get; set; }
 
+    [JsonIgnore]
     public IList<ApprovalHeaderDto> ApprovalHeaders { get; set; } = new List<ApprovalHeaderDto>();
+    [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
+    [JsonIgnore]
     public IList<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
+    [JsonIgnore]
     public IList<WarehouseDto> InverseParentWarehouse { get; set; } = new List<WarehouseDto>();
+    [JsonIgnore]
     public IList<MobileWarehouseDto> MobileWarehouses { get; set; } = new List<MobileWarehouseDto>();
+    [JsonIgnore]
     public WarehouseDto? ParentWarehouse { get; set; }
+    [JsonIgnore]
     public RegionDto Region { get; set; } = null!;
+    [JsonIgnore]
     public IList<StockTakeDto> StockTakes { get; set; } = new List<StockTakeDto>();
+    [JsonIgnore]
     public IList<StockTicketDto> StockTicketFromWarehouses { get; set; } = new List<StockTicketDto>();
+    [JsonIgnore]
     public IList<StockTicketDto> StockTicketToWarehouses { get; set; } = new List<StockTicketDto>();
+    [JsonIgnore]
     public IList<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();
+    [JsonIgnore]
     public IList<WarehouseBarcodeDto> WarehouseBarcodes { get; set; } = new List<WarehouseBarcodeDto>();
+    [JsonIgnore]
     public IList<WarehouseCertificateDto> WarehouseCertificates { get; set; } = new List<WarehouseCertificateDto>();
+    [JsonIgnore]
     public IList<WarehouseLocationDto> WarehouseLocations { get; set; } = new List<WarehouseLocationDto>();
+    [JsonIgnore]
     public WarehouseTypeDto WarehouseType { get; set; } = null!;
 }
 public class WarehouseBarcodeDto : BaseDtoType<WarehouseBarcodeDto, Entities.WarehouseBarcode>

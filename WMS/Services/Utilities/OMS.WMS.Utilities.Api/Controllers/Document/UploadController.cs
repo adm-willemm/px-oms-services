@@ -3,7 +3,7 @@ using MediatR;
 
 namespace OMS.WMS.Utilities.Api.Controllers.Document;
 
-using Extensions;
+using Service.Extensions;
 
 [Route("api/document/[controller]")]
 [ApiController]
