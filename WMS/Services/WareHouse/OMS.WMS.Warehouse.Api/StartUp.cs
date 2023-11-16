@@ -77,8 +77,8 @@ public class StartUp
         services.AddControllers();
 
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-         services.AddEndpointsApiExplorer();
-         services.AddSwaggerService();
+        services.AddEndpointsApiExplorer();
+        services.AddDefaultSwaggerGen("Ithuba Warehouse Services", "Ithuba API Services");
 
         JsonSerializerSettings settings = new()
         {
@@ -97,7 +97,7 @@ public class StartUp
         {
             app.UseDeveloperExceptionPage();
         }
-        app.UseSwaggerService();
+        app.UseDefaultSwaggerService("Ithuba Warehouse Services API");
         app.ConfigureExceptionHandler();
         var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
         app.UseRequestLocalization(new RequestLocalizationOptions
