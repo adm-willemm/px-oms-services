@@ -21,7 +21,7 @@ public class UploadController : ControllerBase
         _configuration = configuration;
     }
 
-    [HttpPost("Upload)]
+    [HttpPost("Upload")]
     public async Task<IActionResult> Upload([FromForm] Service.Models.DocumentStorageRequest request)
     {
         //  todo:   validate - reference-id is not empty & also storage-context to be one of the two supported types(dir-paths)!
