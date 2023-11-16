@@ -100,10 +100,7 @@ public class StartUp
 
         services.AddResponseCaching();
 
-        services.ConfigureSwaggerUI("Inventory Management API", "v1", "OMS Inventory Management API Services.", new OpenApiContact
-        {
-            Name = "iThuba."
-        });
+        services.AddDefaultSwaggerGen("Ithuba Inventory Services", "Ithuba API Services");
 
         services.AddAuthentication("Bearer")
             .AddJwtBearer("Bearer", options =>
@@ -151,7 +148,7 @@ public class StartUp
         }
 
         // Configure the HTTP request pipeline.
-        app.BuildSwagger();
+        app.UseDefaultSwaggerService("Ithuba Inventory Services API");
 
         app.ConfigureExceptionHandler();
         var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };

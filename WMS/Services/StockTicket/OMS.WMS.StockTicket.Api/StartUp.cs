@@ -75,7 +75,7 @@ public class StartUp
             app.UseDeveloperExceptionPage();
         }
 
-        app.UseSwaggerService();
+        app.UseDefaultSwaggerService("Ithuba Stock Ticket Services API");
         app.ConfigureExceptionHandler();
         var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
         app.UseRequestLocalization(new RequestLocalizationOptions

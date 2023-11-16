@@ -92,10 +92,7 @@ public class StartUp
 
         services.AddResponseCaching();
 
-        services.ConfigureSwaggerUI("Case Management API", "v1", "OMS Case Management API Services.", new OpenApiContact
-        {
-            Name = "iThuba."
-        });
+        services.AddDefaultSwaggerGen("Ithuba Case Management Services", "Ithuba API Services");
 
 
         services.AddAuthentication("Bearer")
@@ -143,7 +140,7 @@ public class StartUp
             app.UseDeveloperExceptionPage();
         }
 
-        app.BuildSwagger();
+        app.UseDefaultSwaggerService("Ithuba Case Management Services API");
 
         app.ConfigureExceptionHandler();
         var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };

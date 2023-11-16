@@ -80,10 +80,7 @@ public class StartUp
 
         services.AddResponseCaching();
 
-        services.ConfigureSwaggerUI("User Profile API", "v1", "User Profile API Services.", new OpenApiContact
-        {
-            Name = "iThuba."
-        });
+        services.AddDefaultSwaggerGen("Ithuba User Profile Services", "Ithuba API Services");
 
         services.AddAuthentication("Bearer")
             .AddJwtBearer("Bearer", options =>
@@ -131,7 +128,7 @@ public class StartUp
         }
 
         // Configure the HTTP request pipeline.
-        app.BuildSwagger();
+        app.UseDefaultSwaggerService("Ithuba User Profile Services API");
 
         app.ConfigureExceptionHandler();
         var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
