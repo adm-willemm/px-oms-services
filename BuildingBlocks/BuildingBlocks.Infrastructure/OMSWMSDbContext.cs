@@ -574,6 +574,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.MTTVRFY).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.ProblemDetail).HasMaxLength(150);
             entity.Property(e => e.ReferenceNo).HasMaxLength(50);
+            entity.Property(e => e.ReferenceCRMCaseId).IsRequired(false);
 
             entity.HasOne(d => d.CRMCaseCategory).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseCategoryId)
@@ -1777,6 +1778,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.OtherName).HasMaxLength(100);
             entity.Property(e => e.PassportNumber).HasMaxLength(50);
             entity.Property(e => e.Surname).HasMaxLength(100);
+            entity.Property(e => e.DesignationId).IsRequired(false);
 
             entity.HasOne(d => d.Company).WithMany(p => p.PeopleNavigation)
                 .HasForeignKey(d => d.CompanyId)

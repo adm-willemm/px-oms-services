@@ -851,7 +851,7 @@ public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public int? UserProfileId { get; set; }
     public int TitleId { get; set; }
     public int GenderId { get; set; }
-    public int DesignationId { get; set; }
+    public int? DesignationId { get; set; }
     public string FirstName { get; set; } = null!;
     public string Surname { get; set; } = null!;
     public string OtherName { get; set; } = null!;
