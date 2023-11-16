@@ -32,7 +32,7 @@ namespace OMS.WMS.Utilities.Api
 
             IdentityConfig readconfig = config.Get<IdentityConfig>();
 
-            services.RegisterMapsterConfiguration();
+            //services.RegisterMapsterConfiguration();
 
             services.AddSingleton<ICreateUpdateQuery, BaseQuery>();
             services.AddSingleton<IGetQuery, BaseQuery>();

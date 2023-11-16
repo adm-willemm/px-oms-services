@@ -1,0 +1,46 @@
+﻿using Microsoft.AspNetCore.Http;
+using System.ComponentModel.DataAnnotations;
+
+namespace OMS.WMS.Utilities.Service.Models;
+
+public class DocumentStorageResponse
+{
+    /// <summary>
+    /// companies or crm-cases storage directory
+    /// </summary>
+    public string StorageContext { get; set; } = "";
+    public Guid ReferenceId { get; internal set; }
+    public bool HasErrors { get; internal set; } 
+    public Exception? Exception { get; set; } = null;
+    public DocumentStorageItem[] DocumentStorageItems { get; set; } = new DocumentStorageItem[] { };
+}
+public class DocumentStorageRequest
+{
+    /// <summary>
+    /// companies or crm-cases storage directory
+    /// </summary>
+    public string StorageContext { get; set; } = "";
+    public string RootPath { get; set; } = "";
+    /// <summary>
+    /// company-id or crm-case-id
+    /// </summary>
+    public Guid ReferenceId { get; set; } = Guid.Empty;
+    public DocumentStorageItem[] DocumentStorageItems { get; set; } = new DocumentStorageItem[] { };
+}
+public class DocumentStorageItem
+{
+    public Guid? DocumentId { get; set; }
+    public Guid? ReferenceId { get; set; }
+    public string StorePath { get; internal set; } = string.Empty;
+
+    public string HashId { get; set; } = "";
+    public string FileName { get; set; } = "";
+    public int DocumentTypeId { get; set; } = 0;
+    public string Description { get; set; } = "";
+    public string Comment { get; set; } = "";
+    public Guid UploadedBy { get; set; } = Guid.Empty;
+
+    public Exception? Exception { get; set; } = null;
+    [Required(ErrorMessage = "Please provide a document.")]
+    public IFormFile File { get; set; }
+}
