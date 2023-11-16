@@ -10,6 +10,7 @@ using Microsoft.OpenApi.Models;
 using OMS.WMS.Utilities.Api.Validators;
 using OMS.WMS.Utilities.Service.Config;
 using OMS.WMS.Utilities.Service.Service;
+using OMS.WMS.Utilities.Service.Services;
 using System.Globalization;
 using System.Text.Json.Serialization;
 
@@ -32,13 +33,15 @@ namespace OMS.WMS.Utilities.Api
 
             IdentityConfig readconfig = config.Get<IdentityConfig>();
 
-            services.RegisterMapsterConfiguration();
+            //services.RegisterMapsterConfiguration();
 
             services.AddSingleton<ICreateUpdateQuery, BaseQuery>();
             services.AddSingleton<IGetQuery, BaseQuery>();
             services.AddSingleton<IReportManager, ReportManager>();
 
 
+            services.RegisterDatabaseService(Configuration);
+            services.AddScoped<IDocumentService, DocumentService>();
             //services.AddMediatR(c => c.RegisterServicesFromAssemblies(System.Reflection.Assembly.GetExecutingAssembly()));
 
             services.AddScoped<ValidationFilter>();

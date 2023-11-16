@@ -1,42 +1,61 @@
+
+using MediatR;
+
 namespace OMS.WMS.Utilities.Api.Controllers.Document;
+
+using Service.Extensions;
 
 [Route("api/document/[controller]")]
 [ApiController]
 public class UploadController : ControllerBase
 {
-    private readonly string _tempFolderPath;
-    private readonly IDocumentManagementService _docSvc;
+    private readonly IMediator _mediator;
+    private readonly IConfiguration _configuration;
 
-    public UploadController(IDocumentManagementService documentManagementService)
+    public UploadController(
+                IMediator mediator,
+                IConfiguration configuration,
+                IDocumentManagementService documentManagementService)
     {
-        _tempFolderPath = Path.GetTempPath();
-        _docSvc = documentManagementService;
+        _mediator = mediator;
+        _configuration = configuration;
     }
 
-    [HttpPost]
-    public IActionResult Upload([FromForm] BuildingBlocks.Domain.Models.Request.DocumentUploadRequest document)
+    [HttpPost("Upload")]
+    public async Task<IActionResult> Upload([FromForm] Service.Models.DocumentStorageRequest request)
     {
-        if (document?.File?.Length > 0)
-        {
-            // Generate a unique reference token
-            var referenceToken = Guid.NewGuid();
+        //  todo:   validate - reference-id is not empty & also storage-context to be one of the two supported types(dir-paths)!
+        //  build root path for ../docs-root-path/companies/{company-id}/
+        request.RootPath = request.ReferenceId.EnsureDirPathExists(_configuration.GetValue<string>("docs-root-path"), request.StorageContext.Trim().ToLower());
+        var response = await _mediator.Send(new Service.Infrastructure.Commands.UploadDocumentCommand(request) { });
 
-            // Get the file extension from the inbound file's mime type
-            var fileExtension = document.File.GetFileExtensionFromMimeType();
-
-            // Construct the file path using the reference token and file extension
-            var filePath = Path.Combine(_tempFolderPath, referenceToken + fileExtension);
-
-            FileHelper.SaveToStream(document.File, filePath);
-
-            // Return the reference token as a response
-            return Ok(new { ReferenceToken = referenceToken });
-        }
-        else
-        {
-            return BadRequest();
-        }
+        return StatusCode(ApiStatusConstants.OK, response);
     }
+
+    //[HttpPost]
+    //public IActionResult Upload([FromForm] BuildingBlocks.Domain.Models.Request.DocumentUploadRequest document)
+    //{
+    //    if (document?.File?.Length > 0)
+    //    {
+    //        // Generate a unique reference token
+    //        var referenceToken = Guid.NewGuid();
+
+    //        // Get the file extension from the inbound file's mime type
+    //        var fileExtension = document.File.GetFileExtensionFromMimeType();
+
+    //        // Construct the file path using the reference token and file extension
+    //        var filePath = Path.Combine(_tempFolderPath, referenceToken + fileExtension);
+
+    //        FileHelper.SaveToStream(document.File, filePath);
+
+    //        // Return the reference token as a response
+    //        return Ok(new { ReferenceToken = referenceToken });
+    //    }
+    //    else
+    //    {
+    //        return BadRequest();
+    //    }
+    //}
 
     //[HttpPost("UploadFilesAsZip")]
     //[ServiceFilter(typeof(ValidationFilter))]

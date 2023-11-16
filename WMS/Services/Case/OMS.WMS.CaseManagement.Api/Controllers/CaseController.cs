@@ -5,6 +5,7 @@ using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
+using OMS.WMS.Utilities.Service.Extensions;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
@@ -14,12 +15,27 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
     public class CaseController : ControllerBase
     {
         private readonly IMediator _mediator;
+        private readonly IConfiguration _configuration;
 
-        public CaseController(IMediator mediator)
+        public CaseController(
+                    IMediator mediator,
+                    IConfiguration configuration)
         {
             _mediator = mediator;
+            _configuration = configuration;
         }
 
+        [HttpPost("UploadDocument")]
+        public async Task<IActionResult> UploadDocument([FromForm] Utilities.Service.Models.DocumentStorageRequest request)
+        {
+            request.StorageContext = "crm-cases";
+            //  todo:   validate - reference-id is not empty & also storage-context to be one of the two supported types(dir-paths)!
+            //  build root path for ../docs-root-path/companies/{company-id}/
+            request.RootPath = request.ReferenceId.EnsureDirPathExists(_configuration.GetValue<string>("docs-root-path"), request.StorageContext.Trim().ToLower());
+            var response = await _mediator.Send(new Utilities.Service.Infrastructure.Commands.UploadDocumentCommand(request) { });
+
+            return StatusCode(ApiStatusConstants.OK, response);
+        }
         /// <summary>
         /// Creates case details.
         /// </summary>

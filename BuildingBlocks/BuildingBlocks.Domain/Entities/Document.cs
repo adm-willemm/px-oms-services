@@ -1,10 +1,11 @@
 ﻿namespace BuildingBlocks.Domain.Entities;
 
+
 public partial class Document
 {
     public Guid Id { get; set; }
 
-    public int DocumentCategoryId { get; set; }
+    public int? DocumentCategoryId { get; set; }
 
     public int DocumentTypeId { get; set; }
 
@@ -20,7 +21,7 @@ public partial class Document
 
     public Guid ReferenceNo { get; set; }
 
-    public Guid EncryptionSalt { get; set; }
+    public Guid? EncryptionSalt { get; set; }
 
     public DateTimeOffset StorageDate { get; set; }
 
