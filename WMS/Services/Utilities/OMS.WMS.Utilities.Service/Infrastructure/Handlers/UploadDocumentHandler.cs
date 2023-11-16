@@ -32,10 +32,11 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
                             var crmCaseDocument = await _documentService.InsertCompanyDocument(command.request.ReferenceId, item);
                             item.ReferenceId = crmCaseDocument.DocumentId;
                             break;
+                        default: throw new ArgumentException("Unsupported storage context, supported types: 'companies' & 'crm-cases'");
                     }
                 }
                 else
-                    item.Exception = new InvalidDataException($"Couldnt flush to disk, check the file bing uploaded: {item.FileName}");
+                    item.Exception = new InvalidDataException($"Couldn't flush to disk, check the file being uploaded: {item.FileName}");
             }
             catch (Exception ex)
             {
