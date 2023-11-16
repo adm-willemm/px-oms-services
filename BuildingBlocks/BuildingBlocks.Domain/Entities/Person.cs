@@ -12,7 +12,7 @@ public partial class Person
 
     public int GenderId { get; set; }
 
-    public int DesignationId { get; set; }
+    public int? DesignationId { get; set; }
 
     public string FirstName { get; set; } = null!;
 
