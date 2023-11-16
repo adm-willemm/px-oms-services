@@ -1,18 +1,41 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Constants;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Company.Data.Requests;
-using OMS.WMS.Company.Service.Command.Company;
-using OMS.WMS.Company.Service.Query.Company;
+
 
 namespace OMS.WMS.Company.Api.Controllers;
+
+using Data.Requests;
+using Service.Command.Company;
+using Service.Query.Company;
+using Utilities.Service.Extensions;
 
 [Route("api/[controller]")]
 [ApiController]
 public class CompanyController : ControllerBase
 {
     private readonly IMediator _mediator;
-    public CompanyController(IMediator mediator) => _mediator = mediator;
+    private readonly IConfiguration _configuration;
 
+    public CompanyController(
+                    IMediator mediator,
+                    IConfiguration configuration)
+    {
+        _mediator = mediator;
+        _configuration = configuration;
+    }
+
+
+    [HttpPost("UploadDocument")]
+    public async Task<IActionResult> UploadDocument([FromForm] Utilities.Service.Models.DocumentStorageRequest request)
+    {
+        request.StorageContext = "companies";
+        //  todo:   validate - reference-id is not empty & also storage-context to be one of the two supported types(dir-paths)!
+        //  build root path for ../docs-root-path/companies/{company-id}/
+        request.RootPath = request.ReferenceId.EnsureDirPathExists(_configuration.GetValue<string>("docs-root-path"), request.StorageContext.Trim().ToLower());
+        var response = await _mediator.Send(new Utilities.Service.Infrastructure.Commands.UploadDocumentCommand(request) { });
+
+        return StatusCode(ApiStatusConstants.OK, response);
+    }
     [HttpPost, Route("GetCompanies")]
     public async Task<IActionResult> GetCompanies([FromBody] GetCompaniesRequest request, CancellationToken token = default)
     {
@@ -25,7 +48,6 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new GetCompanyByIdQuery(id));
         return StatusCode(response.ResponseCode, response);
     }
-
     [Produces("application/json")] 
     [HttpPost, Route("CreateCompany")]
     public async Task<IActionResult> CreateCompany(BuildingBlocks.Domain.Models.CompanyDto model)

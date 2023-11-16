@@ -38,6 +38,8 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddTransient<IGetQuery, BaseQuery>();
             services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICrmCaseService))!));
 
+            services.RegisterDatabaseService(Configuration);
+            services.AddScoped<Utilities.Service.Services.IDocumentService, Utilities.Service.Services.DocumentService>();
             services.AddScoped<ValidationFilter>();
             services.AddScoped<ValidateCaseExistsFilter>();
             services.AddScoped<ValidateCaseNoteExistsFilter>();
@@ -72,7 +74,6 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
             services.AddTransient<ITokenManager, TokenManager>();
 
-            services.RegisterDatabaseService(Configuration);
             services.AddTransient(typeof(IRepositoryService<>), typeof(RepositoryService<>));
 
             services.AddCors(options =>
