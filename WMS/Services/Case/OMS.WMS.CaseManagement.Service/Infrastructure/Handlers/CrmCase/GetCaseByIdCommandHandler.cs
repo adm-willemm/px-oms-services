@@ -2,9 +2,9 @@
 
 public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSResponse>
 {
-    private readonly ICrmCaseService _crmCaseService;
+    private readonly ICRMCaseService _crmCaseService;
 
-    public GetCaseByIdCommandHandler(ICrmCaseService crmCaseService)
+    public GetCaseByIdCommandHandler(ICRMCaseService crmCaseService)
     {
         _crmCaseService = crmCaseService;
     }

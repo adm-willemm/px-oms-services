@@ -2,9 +2,9 @@
 
 public class DeleteCaseCommandHandler : IRequestHandler<DeleteCaseCommand, OMSResponse>
 {
-    private readonly ICrmCaseService _crmCaseService;
+    private readonly ICRMCaseService _crmCaseService;
 
-    public DeleteCaseCommandHandler(ICrmCaseService crmCaseService)
+    public DeleteCaseCommandHandler(ICRMCaseService crmCaseService)
     {
         _crmCaseService = crmCaseService;
     }

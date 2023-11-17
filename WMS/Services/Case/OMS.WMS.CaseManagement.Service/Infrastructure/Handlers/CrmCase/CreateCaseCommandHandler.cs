@@ -2,9 +2,9 @@
 
 public class CreateCaseCommandHandler : IRequestHandler<CreateCaseCommand, OMSResponse>
 {
-    private readonly ICrmCaseService _crmCaseService;
+    private readonly ICRMCaseService _crmCaseService;
 
-    public CreateCaseCommandHandler(ICrmCaseService crmCaseService)
+    public CreateCaseCommandHandler(ICRMCaseService crmCaseService)
     {
         _crmCaseService = crmCaseService;
     }

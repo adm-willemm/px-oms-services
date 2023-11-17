@@ -2,9 +2,9 @@
 
 public class UpdateCaseCommandHandler : IRequestHandler<UpdateCaseCommand, OMSResponse>
 {
-    private readonly ICrmCaseService _crmCaseService;
+    private readonly ICRMCaseService _crmCaseService;
 
-    public UpdateCaseCommandHandler(ICrmCaseService crmCaseService)
+    public UpdateCaseCommandHandler(ICRMCaseService crmCaseService)
     {
         _crmCaseService = crmCaseService;
     }

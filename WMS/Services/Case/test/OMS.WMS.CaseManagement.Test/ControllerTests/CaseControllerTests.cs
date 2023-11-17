@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Microsoft.Extensions.Configuration;
 using OMS.WMS.CaseManagement.Api.Request;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
@@ -9,12 +10,14 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
     public class CaseControllerTests
     {
         private readonly Mock<IMediator> _mockMediator;
+        private readonly Mock<IConfiguration> _mockConfig;
         private readonly CaseController _caseController;
 
         public CaseControllerTests()
         {
             _mockMediator = new Mock<IMediator>();
-            _caseController = new CaseController(_mockMediator.Object);
+            _mockConfig = new Mock<IConfiguration>();
+            _caseController = new CaseController(_mockMediator.Object, _mockConfig.Object);
         }
 
         [Fact]

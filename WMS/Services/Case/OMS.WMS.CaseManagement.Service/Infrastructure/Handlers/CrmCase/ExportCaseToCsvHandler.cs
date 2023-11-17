@@ -5,9 +5,9 @@ namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
 public class ExportCaseToCsvHandler : IRequestHandler<GetCasesExportFilterQuery, ReportResponse>
 {
-    private readonly ICrmCaseService _crmCaseService;
+    private readonly ICRMCaseService _crmCaseService;
     private readonly IReportManager _reportManager;
-    public ExportCaseToCsvHandler(ICrmCaseService crmCaseService, IReportManager reportManager)
+    public ExportCaseToCsvHandler(ICRMCaseService crmCaseService, IReportManager reportManager)
     {
         _crmCaseService = crmCaseService;
         _reportManager = reportManager; 

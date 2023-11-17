@@ -1,12 +1,15 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Contract;
+﻿using BuildingBlocks.Domain.Models;
 
-public interface ICrmCaseService
+namespace OMS.WMS.CaseManagement.Service.Contract;
+
+public interface ICRMCaseService
 {
     #region Case
     Task<SpResponse> CreateCaseAsync(CRMCase crmCase);
     Task<SpResponse> DeleteCaseAsync(CRMCase crmCase);
     Task<CRMCase?> GetCaseByIdAsync(Guid caseId);
-    Task<PageData<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters);
+
+    Task<PageData<CRMCase>> GetCasesByFilterAsync(PaginationModel pagination, Filters.GetCRMCasesFilter filters, CancellationToken token = default);
     Task<SpResponse> UpdateCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam, CRMCase crmCase);
     Task<CRMCaseAssignedToTeam?> GetCaseAssignedToTeamAsync(Guid caseId);
     Task<SpResponse> UpdateCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase);

@@ -1,18 +1,21 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Constants;
 using OMS.WMS.Company.Data.Requests;
+using Microsoft.Extensions.Configuration;
 
 namespace OMS.WMS.Company.Test.ControllerTests;
 
 public partial class CompanyControllerTests
 {
     private readonly Mock<IMediator> _mediatorMock;
+    private readonly Mock<IConfiguration> _mockConfig;
     private readonly CompanyController _companyController;
 
     public CompanyControllerTests()
     {
         _mediatorMock = new Mock<IMediator>();
-        _companyController = new CompanyController(_mediatorMock.Object);
+        _mockConfig = new Mock<IConfiguration>();
+        _companyController = new CompanyController(_mediatorMock.Object, _mockConfig.Object);
     }
 
     [Fact]

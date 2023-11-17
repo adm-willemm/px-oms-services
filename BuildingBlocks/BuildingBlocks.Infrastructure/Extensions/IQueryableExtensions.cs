@@ -109,6 +109,21 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
                         .Include(c => c.CompanyBankDetails);
         }
+        public static IQueryable<CRMCase> ExtendCRMCaseIncludes(this IQueryable<CRMCase> query)
+        {
+            return query.Include(e => e.CRMCaseProblemType)
+                        .Include(e => e.CRMCasePriority)
+                        .Include(e => e.CRMCaseCategory)
+                        .Include(e => e.CRMCaseRequestType)
+                        .Include(e => e.CRMCaseType)
+                        .Include(e => e.CRMCaseResolutionType)
+                        .Include(e => e.CRMCaseServiceType)
+                        .Include(e => e.CRMCaseProblemReason)
+                        .Include(e => e.CRMCaseStatus)
+                        .Include(e => e.Company)
+                        .Include(e => e.CompanyAddress)
+                        .Include(e => e.CompanyContactPerson);
+        }
 
         /// <summary>
         /// apply includes list to source query
