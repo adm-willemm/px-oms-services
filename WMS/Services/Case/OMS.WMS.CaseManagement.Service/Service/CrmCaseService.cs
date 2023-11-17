@@ -1,16 +1,18 @@
 ﻿
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
-public sealed class CrmCaseService : ICrmCaseService
+public sealed class CRMCaseService : ICRMCaseService
 {
     private readonly IRepositoryService<CRMCase> _caseRepository;
     private readonly IRepositoryService<CRMCaseAssignedToTeam> _caseAssignedToTeamRepository;
     private readonly IRepositoryService<CRMCaseAssignedToUser> _caseAssignedToUserRepository;
     private readonly IRepositoryService<CRMCaseStatusChange> _caseStatusChangeRepository;
 
-    public CrmCaseService(IRepositoryService<CRMCase> caseRepository, IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, IRepositoryService<CRMCaseAssignedToUser> caseAssignedToUserRepository, IRepositoryService<CRMCaseStatusChange> caseStatusChangeRepository)
+    public CRMCaseService(IRepositoryService<CRMCase> caseRepository, IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, IRepositoryService<CRMCaseAssignedToUser> caseAssignedToUserRepository, IRepositoryService<CRMCaseStatusChange> caseStatusChangeRepository)
     {
         _caseRepository = caseRepository;
         _caseAssignedToTeamRepository = caseAssignedToTeamRepository;
@@ -43,7 +45,7 @@ public sealed class CrmCaseService : ICrmCaseService
 
     public async Task<CRMCase?> GetCaseByIdAsync(Guid caseId) 
         => await _caseRepository.GetByKeyAsync(
-                        filter => filter.IsActive && filter.Id == caseId,
+                        filter => filter.Id == caseId,
                         includeFunc: query => query.Include(e => e.CRMCaseProblemType)
                                                 .Include(e => e.CRMCasePriority)
                                                 .Include(e => e.CRMCaseCategory)
@@ -57,33 +59,83 @@ public sealed class CrmCaseService : ICrmCaseService
                                                 .Include(e => e.CompanyAddress)
                                                 .Include(e => e.CompanyContactPerson));
 
-    public async Task<PageData<CRMCase>> GetCasesByFilterAsync(GetCaseByFiltersInputModel filters)
+    //public async Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter, CancellationToken token = default)
+    public async Task<PageData<CRMCase>> GetCasesByFilterAsync(PaginationModel pagination, Filters.GetCRMCasesFilter filter, CancellationToken token = default)
     {
-        Expression<Func<CRMCase, bool>> filter = e => e.IsActive;
-
-        var typeIds = filters.CaseTypeIds.Split(',').Select(int.Parse);
-        filter = string.IsNullOrEmpty(filters.CaseTypeIds) ? filter : filter.And(p => typeIds.Contains(p.CRMCaseTypeId));
-        var statusIds = filters.CaseStatusIds.Split(',').Select(int.Parse);
-        filter = string.IsNullOrEmpty(filters.CaseStatusIds) ? filter : filter.And(p => statusIds.Contains(p.CRMCaseStatusId));
-        filter = string.IsNullOrEmpty(filters.Search) ? filter : filter.And(p => p.Description.Contains(filters.Search));
-
+        Expression<Func<CRMCase, bool>> query_filter = BuildFilterParams(filter);
         return await _caseRepository.GetPagedAsync(
-                            pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
-                            filter: filter,
-                            includeFunc: query => query.Include(e => e.CRMCaseProblemType)
-                                                    .Include(e => e.CRMCasePriority)
-                                                    .Include(e => e.CRMCaseCategory)
-                                                    .Include(e => e.CRMCaseRequestType)
-                                                    .Include(e => e.CRMCaseType)
-                                                    .Include(e => e.CRMCaseResolutionType)
-                                                    .Include(e => e.CRMCaseServiceType)
-                                                    .Include(e => e.CRMCaseProblemReason)
-                                                    .Include(e => e.CRMCaseStatus)
-                                                    .Include(e => e.Company)
-                                                    .Include(e => e.CompanyAddress)
-                                                    .Include(e => e.CompanyContactPerson),
-                            orderBy: "Created");
+                            pagination, query_filter,
+                            query => query.ExtendCRMCaseIncludes(),
+                            pagination.SortBy, token);
     }
+    private static Expression<Func<CRMCase, bool>> BuildFilterParams(Filters.GetCRMCasesFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        Expression<Func<CRMCase, bool>> predicate = e => true;
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.Id == filter.CompanyId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.ReferenceNo))
+        {
+            predicate = predicate.And(e => e.ReferenceNo.Contains(filter.ReferenceNo));
+        }
+        if (!string.IsNullOrEmpty(filter.CustReferenceNo))
+        {
+            predicate = predicate.And(e => e.CustReferenceNo.Contains(filter.CustReferenceNo));
+        }
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+        }
+        if (!string.IsNullOrEmpty(filter.ProblemDetail))
+        {
+            predicate = predicate.And(e => e.ProblemDetail.Contains(filter.ProblemDetail));
+        }
+        if (!string.IsNullOrEmpty(filter.TradingAs))
+        {
+            predicate = predicate.And(e => e.Company != null && e.Company.TradingAs.Contains(filter.TradingAs));
+        }
+        if (filter.CRMCaseStatusId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseStatusId == filter.CRMCaseStatusId.Value);
+        }
+        if (filter.CRMCaseTypeId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseTypeId == filter.CRMCaseTypeId.Value);
+        }
+        if (filter.CRMCaseServiceTypeId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseServiceTypeId == filter.CRMCaseServiceTypeId.Value);
+        }
+        if (filter.CRMCaseRequestTypeId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseRequestTypeId == filter.CRMCaseRequestTypeId.Value);
+        }
+        if (filter.CRMCaseCategoryId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseCategoryId == filter.CRMCaseCategoryId.Value);
+        }
+        if (filter.CRMCaseProblemTypeId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseProblemTypeId == filter.CRMCaseProblemTypeId.Value);
+        }
+        if (filter.CRMCaseProblemReasonId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseProblemReasonId == filter.CRMCaseProblemReasonId.Value);
+        }
+        if (filter.CRMCaseResolutionTypeId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseResolutionTypeId == filter.CRMCaseResolutionTypeId.Value);
+        }
+
+        return predicate;
+    }
+
     public async Task<PageData<CRMCase>> GetCasesForExportByFilterAsync(CaseCsvExportInputModel filters)   
     {
         Expression<Func<CRMCase, bool>> filter = p => (!p.IsDeleted);

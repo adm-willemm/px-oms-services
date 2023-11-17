@@ -7,8 +7,8 @@ namespace OMS.WMS.CaseManagement.Api.Filters
 {
     public class ValidateCaseExistsFilter : IAsyncActionFilter
     {
-        private readonly ICrmCaseService _caseMgtSvc;
-        public ValidateCaseExistsFilter(ICrmCaseService caseManagementService)
+        private readonly ICRMCaseService _caseMgtSvc;
+        public ValidateCaseExistsFilter(ICRMCaseService caseManagementService)
         {
             _caseMgtSvc = caseManagementService;
         }

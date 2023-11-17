@@ -99,13 +99,10 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The case filter request.</param>
         /// <returns>The paginated CRM cases.</returns>
-        [HttpGet("GetCasesByFilters")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
-        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
-        [ProducesResponseType(typeof(CrmCaseOutputPaginatedData), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetCrmCasesByFilters([FromQuery] GetCaseByFiltersInputModel request)
+        [HttpPost("GetCRMCases")]
+        public async Task<IActionResult> GetCRMCases([FromBody] GetCRMCasesRequest request, CancellationToken token = default)
         {
-            var data = await _mediator.Send(new GetCasesFilterQuery(request));
+            var data = await _mediator.Send(new GetAllCRMCasesQuery(request.Pagination, request.Filter), token);
             return StatusCode(data.ResponseCode, data);
         }
 
@@ -115,9 +112,6 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="Id">The ID of the CRM case.</param>
         /// <returns>The CRM case.</returns>
         [HttpGet("GetCaseById")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
-        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
-        [ProducesResponseType(typeof(CrmCaseOutputModel), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetCrmCaseById([FromQuery] Guid Id)
         {
             var data = await _mediator.Send(new GetCaseByIdQuery(Id));
@@ -130,21 +124,15 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case assignment.</returns>
         [HttpPost("AssignCaseToTeam")]
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> AssignCaseToTeam([FromBody] AssignCaseToTeamRequest request)
         {
             var model = request.Adapt<AssignCaseToTeamInputModel>();
             var data = await _mediator.Send(new AssignCaseToTeamCommand(model));
 
-            HttpContext.Response.OnCompleted(async () =>
-            {
-                await CreateJobCard(request.CaseId.ToGuid()); 
-            });
+            //HttpContext.Response.OnCompleted(async () =>
+            //{
+            //    await CreateJobCard(request.CaseId.ToGuid()); 
+            //});
 
             return StatusCode(data.ResponseCode, data);
         }
@@ -155,12 +143,6 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case assignment.</returns>
         [HttpPost("AssignCaseToUser")] 
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> AssignCaseToUser([FromBody] AssignCaseToUserRequest request)
         {
             var model = request.Adapt<AssignCaseToUserInputModel>();

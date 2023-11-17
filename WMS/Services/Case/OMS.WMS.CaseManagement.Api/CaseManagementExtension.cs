@@ -36,7 +36,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.AddHttpClient();
             //services.AddTransient<ICreateUpdateQuery, BaseQuery>();
             services.AddTransient<IGetQuery, BaseQuery>();
-            services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICrmCaseService))!));
+            services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICRMCaseService))!));
 
             services.RegisterDatabaseService(Configuration);
             services.AddScoped<Utilities.Service.Services.IDocumentService, Utilities.Service.Services.DocumentService>();
@@ -61,7 +61,7 @@ namespace OMS.WMS.CaseManagement.Api
             services.RegisterMapsterConfiguration();
 
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
-            services.AddScoped<ICrmCaseService, CrmCaseService>();
+            services.AddScoped<ICRMCaseService, CRMCaseService>();
             services.AddScoped<ICrmCaseNoteService, CrmCaseNoteService>();
             services.AddScoped<ICrmAddonsService, CrmAddonsService>();
             services.AddScoped<ICrmTeamService, CrmTeamService>();

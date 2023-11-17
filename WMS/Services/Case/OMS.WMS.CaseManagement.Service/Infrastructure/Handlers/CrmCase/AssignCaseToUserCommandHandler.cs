@@ -2,9 +2,9 @@
 
 public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCommand, OMSResponse>
 {
-    private readonly ICrmCaseService _crmCaseService;
+    private readonly ICRMCaseService _crmCaseService;
 
-    public AssignCaseToUserCommandHandler(ICrmCaseService crmCaseService)
+    public AssignCaseToUserCommandHandler(ICRMCaseService crmCaseService)
     {
         _crmCaseService = crmCaseService;
     }

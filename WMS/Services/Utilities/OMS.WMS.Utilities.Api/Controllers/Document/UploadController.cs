@@ -14,8 +14,7 @@ public class UploadController : ControllerBase
 
     public UploadController(
                 IMediator mediator,
-                IConfiguration configuration,
-                IDocumentManagementService documentManagementService)
+                IConfiguration configuration)
     {
         _mediator = mediator;
         _configuration = configuration;
