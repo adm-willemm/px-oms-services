@@ -4,8 +4,8 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
 using HealthChecks.UI.Client;
-using FluentValidation;
-using FluentValidation.AspNetCore;
+using Microsoft.IdentityModel.Tokens;
+using System.Reflection;
 
 namespace OMS.WMS.CaseManagement.Api;
 
@@ -18,19 +18,17 @@ using BuildingBlocks.Infrastructure.MappingManager;
 
 using Service.Contract;
 using Service.Service;
-using System.Reflection;
-using OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.Validation;
-using OMS.WMS.CaseManagement.Api.Mapping;
 using OMS.WMS.CaseManagement.Api.Validators;
-using Microsoft.IdentityModel.Tokens;
 using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Infrastructure.Token;
-using Microsoft.OpenApi.Models;
 using BuildingBlocks.Infrastructure.Helpers;
+using OMS.WMS.CaseManagement.Api.Request;
+using BuildingBlocks.Infrastructure.AttributesManager;
+using OMS.WMS.CaseManagement.Api.Filters;
 
 public class StartUp
 {
@@ -49,7 +47,7 @@ public class StartUp
         services.AddHttpContextAccessor();
         services.AddHttpClient();
         services.AddTransient<IGetQuery, BaseQuery>();
-        services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICrmCaseService))!));
+        services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(ICRMCaseService))!));
 
         services.AddScoped<ValidationFilter>();
         services.AddScoped<ValidateCaseExistsFilter>();
@@ -72,7 +70,7 @@ public class StartUp
         services.AddMapster(maxDepth: 2, withPreserve: false);
 
         services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
-        services.AddScoped<ICrmCaseService, CrmCaseService>();
+        services.AddScoped<ICRMCaseService, CRMCaseService>();
         services.AddScoped<ICrmCaseNoteService, CrmCaseNoteService>();
         services.AddScoped<ICrmAddonsService, CrmAddonsService>();
         services.AddScoped<ICrmTeamService, CrmTeamService>();
