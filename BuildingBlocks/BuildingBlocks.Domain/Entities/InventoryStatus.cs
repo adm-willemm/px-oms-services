@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class InventoryStatus
 {
@@ -20,5 +23,5 @@ public partial class InventoryStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Inventory> Inventories { get; set; } = new List<Inventory>();
+    public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
 }

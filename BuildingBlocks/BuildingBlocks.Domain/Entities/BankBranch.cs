@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class BankBranch
 {
@@ -12,6 +15,8 @@ public partial class BankBranch
 
     public int SortId { get; set; }
 
+    public bool IsDefault { get; set; }
+
     public bool IsActive { get; set; }
 
     public DateTimeOffset Created { get; set; }
@@ -22,5 +27,7 @@ public partial class BankBranch
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; set; } = new List<CompanyBankDetail>();
+    public virtual Bank Bank { get; set; } = null!;
+
+    public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; } = new List<CompanyBankDetail>();
 }

@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class RetailerProfile
 {
@@ -22,9 +25,9 @@ public partial class RetailerProfile
 
     public string OnlinePriv { get; set; } = null!;
 
-    public string ITCRiskType { get; set; } = null!;
+    public string? ITCRiskType { get; set; }
 
-    public double ITCRiskScore { get; set; }
+    public double? ITCRiskScore { get; set; }
 
     public string DepositAmount { get; set; } = null!;
 
@@ -44,11 +47,11 @@ public partial class RetailerProfile
 
     public int? StoreTypeId { get; set; }
 
-    public string StoreType { get; set; } = null!;
+    public string? StoreType { get; set; }
 
-    public string? B2BChannelId { get; set; } = null!;
+    public string? B2BChannelId { get; set; }
 
-    public string ApprovedBy { get; set; } = null!;
+    public string? ApprovedBy { get; set; }
 
     public string MagisterialDistrict { get; set; } = null!;
 
@@ -100,6 +103,10 @@ public partial class RetailerProfile
 
     public int? AgeComplianceSticker { get; set; }
 
+    public string? mig_b2b_alias { get; set; }
+
+    public string? mig_store_typ { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }
@@ -116,13 +123,13 @@ public partial class RetailerProfile
 
     public virtual FinancialClass? FinancialClass { get; set; }
 
-    public virtual ICollection<RetailerNote> RetailerNotes { get; set; } = new List<RetailerNote>();
+    public virtual ICollection<RetailerNote> RetailerNotes { get; } = new List<RetailerNote>();
 
     public virtual RetailerStatus RetailerStatus { get; set; } = null!;
 
-    public virtual ICollection<RetailerTeller> RetailerTellers { get; set; } = new List<RetailerTeller>();
+    public virtual ICollection<RetailerTeller> RetailerTellers { get; } = new List<RetailerTeller>();
 
-    public virtual ICollection<RetailerTerminal> RetailerTerminals { get; set; } = new List<RetailerTerminal>();
+    public virtual ICollection<RetailerTerminal> RetailerTerminals { get; } = new List<RetailerTerminal>();
 
     public virtual RetailerType RetailerType { get; set; } = null!;
 

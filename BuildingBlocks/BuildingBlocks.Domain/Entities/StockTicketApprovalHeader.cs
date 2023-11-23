@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockTicketApprovalHeader
 {
@@ -8,7 +11,7 @@ public partial class StockTicketApprovalHeader
 
     public virtual ApprovalHeader ApprovalHeader { get; set; } = null!;
 
-    public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; set; } = new List<StockTicketApproval>();
+    public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; } = new List<StockTicketApproval>();
 
     public virtual StockTicketType StockTicketType { get; set; } = null!;
 }

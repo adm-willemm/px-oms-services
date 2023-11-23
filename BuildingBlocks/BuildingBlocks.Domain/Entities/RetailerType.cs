@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class RetailerType
 {
@@ -20,5 +23,5 @@ public partial class RetailerType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<RetailerProfile> RetailerProfiles { get; set; } = new List<RetailerProfile>();
+    public virtual ICollection<RetailerProfile> RetailerProfiles { get; } = new List<RetailerProfile>();
 }

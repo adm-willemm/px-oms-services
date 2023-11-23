@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Inventory
 {
@@ -56,21 +59,21 @@ public partial class Inventory
 
     public virtual InventoryStatus InventoryStatus { get; set; } = null!;
 
-    public virtual ICollection<InventoryWarehouseLocation> InventoryWarehouseLocations { get; set; } = new List<InventoryWarehouseLocation>();
+    public virtual ICollection<InventoryWarehouseLocation> InventoryWarehouseLocations { get; } = new List<InventoryWarehouseLocation>();
 
-    public virtual ICollection<Inventory> InverseParent { get; set; } = new List<Inventory>();
+    public virtual ICollection<Inventory> InverseParent { get; } = new List<Inventory>();
 
     public virtual Inventory? Parent { get; set; }
 
     public virtual Product Product { get; set; } = null!;
 
-    public virtual ICollection<StockAdjustmentItem> StockAdjustmentItems { get; set; } = new List<StockAdjustmentItem>();
+    public virtual ICollection<StockAdjustmentItem> StockAdjustmentItems { get; } = new List<StockAdjustmentItem>();
 
-    public virtual ICollection<StockTakeItem> StockTakeItems { get; set; } = new List<StockTakeItem>();
+    public virtual ICollection<StockTakeItem> StockTakeItems { get; } = new List<StockTakeItem>();
 
-    public virtual ICollection<StockTicketItem> StockTicketItems { get; set; } = new List<StockTicketItem>();
+    public virtual ICollection<StockTicketItem> StockTicketItems { get; } = new List<StockTicketItem>();
 
-    public virtual ICollection<StockTransaction> StockTransactions { get; set; } = new List<StockTransaction>();
+    public virtual ICollection<StockTransaction> StockTransactions { get; } = new List<StockTransaction>();
 
     public virtual UOM UOM { get; set; } = null!;
 
@@ -78,5 +81,5 @@ public partial class Inventory
 
     public virtual WarehouseLocation WarehouseLocation { get; set; } = null!;
 
-    public virtual ICollection<Photo> Photos { get; set; } = new List<Photo>();
+    public virtual ICollection<Photo> Photos { get; } = new List<Photo>();
 }

@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class AddressType
 {
@@ -20,5 +23,5 @@ public partial class AddressType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CompanyAddress> CompanyAddresses { get; set; } = new List<CompanyAddress>();
+    public virtual ICollection<CompanyAddress> CompanyAddresses { get; } = new List<CompanyAddress>();
 }

@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System;
+using System.Collections.Generic;
 
 namespace BuildingBlocks.Domain.Entities;
 
@@ -22,11 +23,11 @@ public partial class StockTicketStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<StockTicketStatusChange> StockTicketStatusChanges { get; set; } = new List<StockTicketStatusChange>();
-    
-    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowFromStatuses { get; set; } = new List<StockTicketWorkflow>();
+    public virtual ICollection<StockTicketStatusChange> StockTicketStatusChanges { get; } = new List<StockTicketStatusChange>();
 
-    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowToStatuses { get; set; } = new List<StockTicketWorkflow>();
+    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowFromStatuses { get; } = new List<StockTicketWorkflow>();
 
-    public virtual ICollection<StockTicket> StockTickets { get; set; } = new List<StockTicket>();
+    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowToStatuses { get; } = new List<StockTicketWorkflow>();
+
+    public virtual ICollection<StockTicket> StockTickets { get; } = new List<StockTicket>();
 }

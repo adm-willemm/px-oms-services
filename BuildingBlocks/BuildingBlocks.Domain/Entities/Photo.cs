@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Photo
 {
@@ -24,15 +27,15 @@ public partial class Photo
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<PhotoTag> PhotoTags { get; set; } = new List<PhotoTag>();
+    public virtual ICollection<PhotoTag> PhotoTags { get; } = new List<PhotoTag>();
 
-    public virtual ICollection<Barcode> Barcodes { get; set; } = new List<Barcode>();
+    public virtual ICollection<Barcode> Barcodes { get; } = new List<Barcode>();
 
-    public virtual ICollection<Inventory> Inventories { get; set; } = new List<Inventory>();
+    public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
 
-    public virtual ICollection<JobCard> JobCards { get; set; } = new List<JobCard>();
+    public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
 
-    public virtual ICollection<Product> Products { get; set; } = new List<Product>();
+    public virtual ICollection<Product> Products { get; } = new List<Product>();
 
-    public virtual ICollection<StockTicket> StockTickets { get; set; } = new List<StockTicket>();
+    public virtual ICollection<StockTicket> StockTickets { get; } = new List<StockTicket>();
 }

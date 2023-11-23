@@ -165,6 +165,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Person> People { get; set; }
 
+    public virtual DbSet<PersonAddress> PersonAddresses { get; set; }
+
     public virtual DbSet<PersonContactDetail> PersonContactDetails { get; set; }
 
     public virtual DbSet<Photo> Photos { get; set; }
@@ -293,31 +295,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
 
-    protected void ApplyGlobalIsDeleted(ModelBuilder modelBuilder)
-    {
-        var entityTypes = modelBuilder.Model.GetEntityTypes();
-
-        foreach (var entityType in entityTypes)
-        {
-            // Check if the entity has an "IsDeleted" property
-            var isDeletedProperty = entityType.FindProperty("IsDeleted");
-
-            if (isDeletedProperty != null && isDeletedProperty.ClrType == typeof(bool))
-            {
-                // Apply the global query filter for "IsDeleted" on entities with the property
-                var parameter = Expression.Parameter(entityType.ClrType);
-                var body = Expression.Not(Expression.Property(parameter, isDeletedProperty.PropertyInfo));
-                var lambda = Expression.Lambda(body, parameter);
-
-                modelBuilder.Entity(entityType.ClrType).HasQueryFilter(lambda);
-            }
-        }
-
-    }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        ApplyGlobalIsDeleted(modelBuilder);
-
         modelBuilder.Entity<AccountingPeriod>(entity =>
         {
             entity.ToTable("AccountingPeriod", "wms");
@@ -509,6 +488,11 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+
+            entity.HasOne(d => d.Bank).WithMany(p => p.BankBranches)
+                .HasForeignKey(d => d.BankId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_BankBranch_Bank");
         });
 
         modelBuilder.Entity<Barcode>(entity =>
@@ -574,7 +558,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.MTTVRFY).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.ProblemDetail).HasMaxLength(150);
             entity.Property(e => e.ReferenceNo).HasMaxLength(50);
-            entity.Property(e => e.ReferenceCRMCaseId).IsRequired(false);
 
             entity.HasOne(d => d.CRMCaseCategory).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseCategoryId)
@@ -636,7 +619,7 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<CRMCaseAssignedToTeam>(entity =>
         {
-            entity.HasKey(e => e.CRMCaseId).HasName("PK_CRMCaseAssignedToTeam_1");
+            entity.HasKey(e => e.CRMCaseId);
 
             entity.ToTable("CRMCaseAssignedToTeam", "crm");
 
@@ -689,7 +672,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.CRMCaseDocumentStatus).WithMany(p => p.CRMCaseDocuments)
                 .HasForeignKey(d => d.CRMCaseDocumentStatusId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCaseDocument_CRMCaseDocumentStatus");
 
             entity.HasOne(d => d.CRMCase).WithMany(p => p.CRMCaseDocuments)
@@ -899,14 +881,13 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("Company", "crm");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.BBBEEAffidavit).HasMaxLength(10);
-            entity.Property(e => e.BBBEECertificate).HasMaxLength(10);
             entity.Property(e => e.BusinessCategory).HasMaxLength(100);
             entity.Property(e => e.CKRegNo).HasMaxLength(100);
             entity.Property(e => e.Code)
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.CompanyName).HasMaxLength(150);
+            entity.Property(e => e.ContextId).HasDefaultValueSql("((0))");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.EvoClientId).HasMaxLength(50);
             entity.Property(e => e.EvoIntegrated).HasMaxLength(50);
@@ -928,6 +909,13 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.VatRegNumber)
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
+            entity.Property(e => e.mig_bus_cat).HasMaxLength(50);
+            entity.Property(e => e.mig_prim_user_id)
+                .HasMaxLength(10)
+                .IsFixedLength();
+            entity.Property(e => e.mig_retailer_id).HasMaxLength(50);
+            entity.Property(e => e.mig_sales_person).HasMaxLength(50);
+            entity.Property(e => e.mig_svc_tech_id).HasMaxLength(50);
 
             entity.HasOne(d => d.BillToParentCompany).WithMany(p => p.InverseBillToParentCompany)
                 .HasForeignKey(d => d.BillToParentCompanyId)
@@ -948,7 +936,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.Route).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.RouteId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Company_Route");
 
             entity.HasMany(d => d.ContactDetails).WithMany(p => p.Companies)
@@ -1042,6 +1029,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => new { e.CompanyId, e.PersonId, e.ContactTypeId }).HasName("PK_CompanyContactPerson_1");
 
             entity.ToTable("CompanyContactPerson", "crm");
+
+            entity.Property(e => e.mig_per_typ).HasMaxLength(50);
 
             entity.HasOne(d => d.Company).WithMany(p => p.CompanyContactPeople)
                 .HasForeignKey(d => d.CompanyId)
@@ -1285,12 +1274,15 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.FileName).HasMaxLength(100);
             entity.Property(e => e.HashSignature).HasMaxLength(150);
             entity.Property(e => e.MimeType).HasMaxLength(50);
-            entity.Property(e => e.SourcedFrom).HasMaxLength(150);
-            entity.Property(e => e.StorageDirectory).HasMaxLength(150);
+            entity.Property(e => e.SourcedFrom)
+                .HasMaxLength(150)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.StorageDirectory)
+                .HasMaxLength(150)
+                .HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.DocumentCategory).WithMany(p => p.Documents)
                 .HasForeignKey(d => d.DocumentCategoryId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Document_DocumentCategory");
 
             entity.HasOne(d => d.DocumentType).WithMany(p => p.Documents)
@@ -1778,7 +1770,9 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.OtherName).HasMaxLength(100);
             entity.Property(e => e.PassportNumber).HasMaxLength(50);
             entity.Property(e => e.Surname).HasMaxLength(100);
-            entity.Property(e => e.DesignationId).IsRequired(false);
+            entity.Property(e => e.mig_pers_type)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.Company).WithMany(p => p.PeopleNavigation)
                 .HasForeignKey(d => d.CompanyId)
@@ -1787,7 +1781,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.Designation).WithMany(p => p.People)
                 .HasForeignKey(d => d.DesignationId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Person_Designation");
 
             entity.HasOne(d => d.Gender).WithMany(p => p.People)
@@ -1803,6 +1796,13 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.UserProfile).WithMany(p => p.People)
                 .HasForeignKey(d => d.UserProfileId)
                 .HasConstraintName("FK_Person_UserProfile");
+        });
+
+        modelBuilder.Entity<PersonAddress>(entity =>
+        {
+            entity.HasKey(e => new { e.PersonId, e.AddressId });
+
+            entity.ToTable("PersonAddress", "crm");
         });
 
         modelBuilder.Entity<PersonContactDetail>(entity =>
@@ -2177,14 +2177,21 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.DepositAmount).HasMaxLength(50);
             entity.Property(e => e.DepositPaid).HasColumnType("datetime");
             entity.Property(e => e.ESConnectId).HasMaxLength(20);
-            entity.Property(e => e.ITCRiskType).HasMaxLength(20);
+            entity.Property(e => e.ITCRiskScore).HasDefaultValueSql("((0))");
+            entity.Property(e => e.ITCRiskType)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("('')");
             entity.Property(e => e.MagisterialDistrict).HasMaxLength(20);
             entity.Property(e => e.OnlinePriv).HasMaxLength(20);
             entity.Property(e => e.OnlineType).HasMaxLength(20);
             entity.Property(e => e.ReportToRetailerId).HasMaxLength(50);
             entity.Property(e => e.RetailerId).HasMaxLength(50);
             entity.Property(e => e.SalesClass).HasMaxLength(20);
-            entity.Property(e => e.StoreType).HasMaxLength(100);
+            entity.Property(e => e.StoreType)
+                .HasMaxLength(100)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.mig_b2b_alias).HasMaxLength(20);
+            entity.Property(e => e.mig_store_typ).HasMaxLength(50);
 
             entity.HasOne(d => d.Company).WithOne(p => p.RetailerProfile)
                 .HasForeignKey<RetailerProfile>(d => d.CompanyId)
@@ -2232,761 +2239,778 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.TellerNumber).HasMaxLength(50);
-            entity.Property(e => e.TellerType).HasMaxLength(20);
+            entity.Property(e => e.TellerType)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("('')");
             entity.Property(e => e.TemplateName)
                 .HasMaxLength(20)
-                .IsUnicode(false);
+                .IsUnicode(false)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.mig_pwd).HasMaxLength(50);
+            entity.Property(e => e.mig_status).HasMaxLength(50);
+            entity.Property(e => e.mig_user_id).HasMaxLength(50);
+            entity.Property(e => e.mig_user_name).HasMaxLength(50);
 
-            entity.HasOne(d => d.RetailerProfile).WithMany(p => p.RetailerTellers)
+            entity.HasOne(d => d.Company).WithMany(p => p.RetailerTellers)
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerTeller_RetailerProfile");
-
-            modelBuilder.Entity<RetailerTerminal>(entity =>
-            {
-                entity.HasKey(e => e.Id).HasName("PK_RetailerTerminal_1");
-
-                entity.ToTable("RetailerTerminal", "crm");
-
-                entity.HasIndex(e => e.RetailerTellerId, "IX_RetailerTerminal_RetailerTellerId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.CommisionClass)
-                    .HasMaxLength(20)
-                    .HasDefaultValueSql("('')");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.FinancialClass)
-                    .HasMaxLength(20)
-                    .HasDefaultValueSql("('')");
-                entity.Property(e => e.TemplateName).HasMaxLength(50);
-                entity.Property(e => e.TerminalNumber).HasMaxLength(50);
-
-                entity.HasOne(d => d.RetailerProfile).WithMany(p => p.RetailerTerminals)
-                    .HasForeignKey(d => d.CompanyId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_RetailerTerminal_RetailerProfile");
-
-
-                entity.HasOne(d => d.TerminalType).WithMany(p => p.RetailerTerminals)
-                    .HasForeignKey(d => d.TerminalTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_RetailerTerminal_TerminalType");
-            });
-
-            modelBuilder.Entity<RetailerType>(entity =>
-            {
-                entity.ToTable("RetailerType", "crm");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<Route>(entity =>
-            {
-                entity.ToTable("Route", "crm");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<StockAdjustmentHeader>(entity =>
-            {
-                entity.ToTable("StockAdjustmentHeader", "wms");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-
-                entity.HasOne(d => d.StockAdjustmentReason).WithMany(p => p.StockAdjustmentHeaders)
-                    .HasForeignKey(d => d.StockAdjustmentReasonId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockAdjustmentHeader_StockAdjustmentReason");
-            });
-
-            modelBuilder.Entity<StockAdjustmentItem>(entity =>
-            {
-                entity.ToTable("StockAdjustmentItem", "wms");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-
-                entity.HasOne(d => d.Inventory).WithMany(p => p.StockAdjustmentItems)
-                    .HasForeignKey(d => d.InventoryId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockAdjustmentItem_Inventory");
-
-                entity.HasOne(d => d.StockAdjustmentHeader).WithMany(p => p.StockAdjustmentItems)
-                    .HasForeignKey(d => d.StockAdjustmentHeaderId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockAdjustmentItem_StockAdjustmentHeader");
-            });
-
-            modelBuilder.Entity<StockAdjustmentReason>(entity =>
-            {
-                entity.ToTable("StockAdjustmentReason", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<StockTake>(entity =>
-            {
-                entity.ToTable("StockTake", "wms");
-
-                entity.HasIndex(e => e.AccountingPeriodId, "IX_StockTake_AccountingPeriodId");
-
-                entity.HasIndex(e => e.StockTakeStatusId, "IX_StockTake_StockTakeStatusId");
-
-                entity.HasIndex(e => e.WarehouseId, "IX_StockTake_WarehouseId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-
-                entity.HasOne(d => d.AccountingPeriod).WithMany(p => p.StockTakes)
-                    .HasForeignKey(d => d.AccountingPeriodId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTake_AccountingPeriod");
-
-                entity.HasOne(d => d.StockTakeStatus).WithMany(p => p.StockTakes)
-                    .HasForeignKey(d => d.StockTakeStatusId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTake_StockTakeStatus");
-
-                entity.HasOne(d => d.Warehouse).WithMany(p => p.StockTakes)
-                    .HasForeignKey(d => d.WarehouseId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTake_Warehouse");
-            });
-
-            modelBuilder.Entity<StockTakeApproval>(entity =>
-            {
-                entity.HasKey(e => new { e.ApprovalHeaderId, e.ApprovalEvidenceId, e.StockTakeId });
-
-                entity.ToTable("StockTakeApproval", "wms");
-
-                entity.HasIndex(e => e.ApprovalEvidenceId, "IX_StockTakeApproval_ApprovalEvidenceId");
-
-                entity.HasIndex(e => e.StockTakeId, "IX_StockTakeApproval_StockTakeId");
-
-                entity.Property(e => e.StockTakeId).HasDefaultValueSql("(newsequentialid())");
-
-                entity.HasOne(d => d.ApprovalEvidence).WithMany(p => p.StockTakeApprovals)
-                    .HasForeignKey(d => d.ApprovalEvidenceId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTakeApproval_ApprovalEvidence");
-
-                entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.StockTakeApprovals)
-                    .HasForeignKey(d => d.ApprovalHeaderId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTakeApproval_ApprovalHeader");
-
-                entity.HasOne(d => d.StockTake).WithMany(p => p.StockTakeApprovals)
-                    .HasForeignKey(d => d.StockTakeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTakeApproval_StockTake");
-            });
-
-            modelBuilder.Entity<StockTakeApprovalHeader>(entity =>
-            {
-                entity.HasKey(e => e.ApprovalHeaderId);
-
-                entity.ToTable("StockTakeApprovalHeader", "wms");
-
-                entity.Property(e => e.ApprovalHeaderId).ValueGeneratedNever();
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            });
-
-            modelBuilder.Entity<StockTakeItem>(entity =>
-            {
-                entity.ToTable("StockTakeItem", "wms");
-
-                entity.HasIndex(e => e.StockTakeId, "IX_StockTakeItem_StockTakeId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-
-                entity.HasOne(d => d.Inventory).WithMany(p => p.StockTakeItems)
-                    .HasForeignKey(d => d.InventoryId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTakeItem_Inventory");
-
-                entity.HasOne(d => d.StockTake).WithMany(p => p.StockTakeItems)
-                    .HasForeignKey(d => d.StockTakeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTakeItem_StockTake");
-
-                entity.HasOne(d => d.StockTakeItemStatus).WithMany(p => p.StockTakeItems)
-                    .HasForeignKey(d => d.StockTakeItemStatusId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTakeItem_StockTakeItemStatus");
-            });
-
-            modelBuilder.Entity<StockTakeItemStatus>(entity =>
-            {
-                entity.ToTable("StockTakeItemStatus", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<StockTakeStatus>(entity =>
-            {
-                entity.ToTable("StockTakeStatus", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<StockTicket>(entity =>
-            {
-                entity.ToTable("StockTicket", "wms");
-
-                entity.HasIndex(e => e.FromWarehouseId, "IX_StockTicket_FromWarehouseId");
-
-                entity.HasIndex(e => e.StockTicketStatusId, "IX_StockTicket_StockTicketStatusId");
-
-                entity.HasIndex(e => e.StockTicketTypeId, "IX_StockTicket_StockTicketTypeId");
-
-                entity.HasIndex(e => e.ToWarehouseId, "IX_StockTicket_ToWarehouseId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(150);
-                entity.Property(e => e.HashId).HasMaxLength(50);
-                entity.Property(e => e.Notes)
-                    .HasMaxLength(250)
-                    .HasDefaultValueSql("('')");
-                entity.Property(e => e.TicketNo).HasMaxLength(150);
-                entity.Property(e => e.TrackingNo).HasMaxLength(100);
-
-                entity.HasOne(d => d.FromWarehouse).WithMany(p => p.StockTicketFromWarehouses)
-                    .HasForeignKey(d => d.FromWarehouseId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicket_FromWarehouse");
-
-                entity.HasOne(d => d.StockTicketStatus).WithMany(p => p.StockTickets)
-                    .HasForeignKey(d => d.StockTicketStatusId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicket_StockTicketStatus");
-
-                entity.HasOne(d => d.StockTicketType).WithMany(p => p.StockTickets)
-                    .HasForeignKey(d => d.StockTicketTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicket_StockTicketType");
-
-                entity.HasOne(d => d.ToWarehouse).WithMany(p => p.StockTicketToWarehouses)
-                    .HasForeignKey(d => d.ToWarehouseId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicket_ToWarehouse");
-
-                entity.HasMany(d => d.Photos).WithMany(p => p.StockTickets)
-                    .UsingEntity<Dictionary<string, object>>(
-                        "StockTicketPhoto",
-                        r => r.HasOne<Photo>().WithMany()
-                            .HasForeignKey("PhotoId")
-                            .OnDelete(DeleteBehavior.ClientSetNull)
-                            .HasConstraintName("FK_StockTicketPhoto_Photo"),
-                        l => l.HasOne<StockTicket>().WithMany()
-                            .HasForeignKey("StockTicketId")
-                            .OnDelete(DeleteBehavior.ClientSetNull)
-                            .HasConstraintName("FK_StockTicketPhoto_StockTicket"),
-                        j =>
-                        {
-                            j.HasKey("StockTicketId", "PhotoId");
-                            j.ToTable("StockTicketPhoto", "media");
-                        });
-            });
-
-            modelBuilder.Entity<StockTicketApproval>(entity =>
-            {
-                entity.HasKey(e => new { e.ApprovalHeaderId, e.ApprovalEvidenceId, e.StockTicketId }).HasName("PK_StockTicketApproval_1");
-
-                entity.ToTable("StockTicketApproval", "wms");
-
-                entity.HasIndex(e => e.ApprovalEvidenceId, "IX_StockTicketApproval_ApprovalEvidenceId");
-
-                entity.HasIndex(e => e.StockTicketId, "IX_StockTicketApproval_StockTicketId");
-
-                entity.Property(e => e.StockTicketId).HasDefaultValueSql("(newsequentialid())");
-
-                entity.HasOne(d => d.ApprovalEvidence).WithMany(p => p.StockTicketApprovals)
-                    .HasForeignKey(d => d.ApprovalEvidenceId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketApproval_ApprovalEvidence");
-
-                entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.StockTicketApprovals)
-                    .HasForeignKey(d => d.ApprovalHeaderId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketApproval_StockTicketApprovalHeader");
-
-                entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTicketApprovals)
-                    .HasForeignKey(d => d.StockTicketId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketApproval_StockTicket");
-            });
-
-            modelBuilder.Entity<StockTicketApprovalHeader>(entity =>
-            {
-                entity.HasKey(e => e.ApprovalHeaderId);
-
-                entity.ToTable("StockTicketApprovalHeader", "wms");
-
-                entity.Property(e => e.ApprovalHeaderId).ValueGeneratedNever();
-
-                entity.HasOne(d => d.ApprovalHeader).WithOne(p => p.StockTicketApprovalHeader)
-                    .HasForeignKey<StockTicketApprovalHeader>(d => d.ApprovalHeaderId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketApprovalHeader_ApprovalHeader");
-
-                entity.HasOne(d => d.StockTicketType).WithMany(p => p.StockTicketApprovalHeaders)
-                    .HasForeignKey(d => d.StockTicketTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketApprovalHeader_StockTicketType");
-            });
-
-            modelBuilder.Entity<StockTicketItem>(entity =>
-            {
-                entity.ToTable("StockTicketItem", "wms");
-
-                entity.HasIndex(e => e.InventoryId, "IX_StockTicketItem_InventoryId");
-
-                entity.HasIndex(e => e.StockTicketId, "IX_StockTicketItem_StockTicketId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Notes)
-                    .HasMaxLength(250)
-                    .HasDefaultValueSql("('')");
-
-                entity.HasOne(d => d.Inventory).WithMany(p => p.StockTicketItems)
-                    .HasForeignKey(d => d.InventoryId)
-                    .HasConstraintName("FK_StockTicketItem_Inventory");
-
-                entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTicketItems)
-                    .HasForeignKey(d => d.StockTicketId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketItem_StockTicket");
-
-                entity.HasOne(d => d.StockTicketItemStatus).WithMany(p => p.StockTicketItems)
-                    .HasForeignKey(d => d.StockTicketItemStatusId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketItem_StockTicketItemStatus");
-            });
-
-            modelBuilder.Entity<StockTicketItemStatus>(entity =>
-            {
-                entity.ToTable("StockTicketItemStatus", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<StockTicketStatus>(entity =>
-            {
-                entity.ToTable("StockTicketStatus", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<StockTicketStatusChange>(entity =>
-            {
-                entity.HasKey(e => e.Id).HasName("PK_StockTicketStatusChange_1");
-
-                entity.ToTable("StockTicketStatusChange", "wms");
-
-                entity.HasIndex(e => e.StockTicketId, "IX_StockTicketStatusChange_StockTicketId");
-
-                entity.HasIndex(e => e.StockTicketStatusId, "IX_StockTicketStatusChange_StockTicketStatusId");
-
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-
-                entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTicketStatusChanges)
-                    .HasForeignKey(d => d.StockTicketId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketStatusChange_StockTicket");
-
-                entity.HasOne(d => d.StockTicketStatus).WithMany(p => p.StockTicketStatusChanges)
-                    .HasForeignKey(d => d.StockTicketStatusId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketStatusChange_StockTicketStatus");
-            });
-
-            modelBuilder.Entity<StockTicketType>(entity =>
-            {
-                entity.ToTable("StockTicketType", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<StockTicketWorkflow>(entity =>
-            {
-                entity.ToTable("StockTicketWorkflow", "wms");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description)
-                    .HasMaxLength(150)
-                    .HasDefaultValueSql("('')");
-                entity.Property(e => e.ExtendedActionTypeHandler)
-                    .HasMaxLength(150)
-                    .HasDefaultValueSql("('')");
-                entity.Property(e => e.ProcessTypeCode)
-                    .HasMaxLength(20)
-                    .HasDefaultValueSql("('')");
-                entity.Property(e => e.TypicalRoleType)
-                    .HasMaxLength(50)
-                    .HasDefaultValueSql("('')");
-
-                entity.HasOne(d => d.FromStatus).WithMany(p => p.StockTicketWorkflowFromStatuses)
-                    .HasForeignKey(d => d.FromStatusId)
-                    .HasConstraintName("FK_StockTicketWorkflow_StockTicketStatus");
-
-                entity.HasOne(d => d.NoteType).WithMany(p => p.StockTicketWorkflows)
-                    .HasForeignKey(d => d.NoteTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketWorkflow_StockTicketType");
-
-                entity.HasOne(d => d.StockTicketWorkflowAction).WithMany(p => p.StockTicketWorkflows)
-                    .HasForeignKey(d => d.StockTicketWorkflowActionId)
-                    .HasConstraintName("FK_StockTicketWorkflow_StockTicketWorkflowAction");
-
-                entity.HasOne(d => d.ToStatus).WithMany(p => p.StockTicketWorkflowToStatuses)
-                    .HasForeignKey(d => d.ToStatusId)
-                    .HasConstraintName("FK_StockTicketWorkflow_StockTicketStatus1");
-
-                entity.HasOne(d => d.WarehouseType).WithMany(p => p.StockTicketWorkflows)
-                    .HasForeignKey(d => d.WarehouseTypeID)
-                    .HasConstraintName("FK_StockTicketWorkflow_WarehouseType");
-
-                entity.HasOne(d => d.Workflow).WithMany(p => p.StockTicketWorkflows)
-                    .HasForeignKey(d => d.WorkflowId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTicketWorkflow_Workflow");
-            });
-
-            modelBuilder.Entity<StockTicketWorkflowAction>(entity =>
-            {
-                entity.ToTable("StockTicketWorkflowAction", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<StockTransaction>(entity =>
-            {
-                entity.ToTable("StockTransaction", "wms");
-
-                entity.HasIndex(e => e.StockTicketId, "IX_StockTransaction_StockTicketId");
-
-                entity.HasIndex(e => e.WareHouseId, "IX_StockTransaction_WareHouseId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-
-                entity.HasOne(d => d.Inventory).WithMany(p => p.StockTransactions)
-                    .HasForeignKey(d => d.InventoryId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTransaction_Inventory");
-
-                entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTransactions)
-                    .HasForeignKey(d => d.StockTicketId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTransaction_StockTicket");
-
-                entity.HasOne(d => d.WareHouse).WithMany(p => p.StockTransactions)
-                    .HasForeignKey(d => d.WareHouseId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_StockTransaction_Warehouse");
-            });
-
-            modelBuilder.Entity<StoreType>(entity =>
-            {
-                entity.ToTable("StoreType", "crm");
-
-                entity.Property(e => e.Code).HasMaxLength(50);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<Suburb>(entity =>
-            {
-                entity.ToTable("Suburb", "crm");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.CultureInfo).HasMaxLength(20);
-                entity.Property(e => e.Description).HasMaxLength(100);
-
-                entity.HasOne(d => d.Province).WithMany(p => p.Suburbs)
-                    .HasForeignKey(d => d.ProvinceId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_Suburb_Province");
-            });
-
-            modelBuilder.Entity<Supplier>(entity =>
-            {
-                entity.HasKey(e => e.CompanyId);
-
-                entity.ToTable("Supplier", "crm");
-
-                entity.Property(e => e.CompanyId).ValueGeneratedNever();
-                entity.Property(e => e.Code).HasMaxLength(50);
-                entity.Property(e => e.Description).HasMaxLength(100);
-
-                entity.HasOne(d => d.Company).WithOne(p => p.Supplier)
-                    .HasForeignKey<Supplier>(d => d.CompanyId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_Supplier_Company");
-            });
-
-            modelBuilder.Entity<TbldberrorLog>(entity =>
-            {
-                entity
-                    .HasNoKey()
-                    .ToTable("TbldberrorLog");
-
-                entity.Property(e => e.DbErrorDate).HasColumnType("datetime");
-                entity.Property(e => e.DbErrorId).ValueGeneratedOnAdd();
-                entity.Property(e => e.DbErrorLocation)
-                    .HasMaxLength(100)
-                    .IsUnicode(false);
-                entity.Property(e => e.DbErrorMsg).IsUnicode(false);
-            });
-
-            modelBuilder.Entity<TerminalType>(entity =>
-            {
-                entity.ToTable("TerminalType", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<Title>(entity =>
-            {
-                entity.ToTable("Title", "crm");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<UOM>(entity =>
-            {
-                entity.ToTable("UOM", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-
-                entity.HasOne(d => d.UOMCategory).WithMany(p => p.UOMs)
-                    .HasForeignKey(d => d.UOMCategoryId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_UOM_UOMCategory");
-            });
-
-            modelBuilder.Entity<UOMCategory>(entity =>
-            {
-                entity.ToTable("UOMCategory", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<UserProfile>(entity =>
-            {
-                entity.ToTable("UserProfile", "crm");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<VehicleType>(entity =>
-            {
-                entity.ToTable("VehicleType", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<Warehouse>(entity =>
-            {
-                entity.ToTable("Warehouse", "wms");
-
-                entity.HasIndex(e => e.WarehouseTypeId, "IX_Warehouse_WarehouseTypeId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(200);
-                entity.Property(e => e.GPSLocation).HasMaxLength(200);
-                entity.Property(e => e.Notes).HasMaxLength(200);
-
-                entity.HasOne(d => d.Company).WithMany(p => p.Warehouses)
-                    .HasForeignKey(d => d.CompanyId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_Warehouse_Company");
-
-                entity.HasOne(d => d.ParentWarehouse).WithMany(p => p.InverseParentWarehouse)
-                    .HasForeignKey(d => d.ParentWarehouseId)
-                    .HasConstraintName("FK_Warehouse_Warehouse");
-
-                entity.HasOne(d => d.Region).WithMany(p => p.Warehouses)
-                    .HasForeignKey(d => d.RegionId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_Warehouse_Region");
-
-                entity.HasOne(d => d.WarehouseType).WithMany(p => p.Warehouses)
-                    .HasForeignKey(d => d.WarehouseTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_Warehouse_WarehouseType");
-            });
-
-            modelBuilder.Entity<WarehouseBarcode>(entity =>
-            {
-                entity.HasKey(e => new { e.WarehouseId, e.BarcodeId }).HasName("PK_WarehouseBarcode_1");
-
-                entity.ToTable("WarehouseBarcode", "wms");
-
-                entity.HasIndex(e => e.BarcodeId, "IX_WarehouseBarcode_BarcodeId");
-
-                entity.HasOne(d => d.Barcode).WithMany(p => p.WarehouseBarcodes)
-                    .HasForeignKey(d => d.BarcodeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_WarehouseBarcode_Barcode");
-
-                entity.HasOne(d => d.Warehouse).WithMany(p => p.WarehouseBarcodes)
-                    .HasForeignKey(d => d.WarehouseId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_WarehouseBarcode_Warehouse");
-            });
-
-            modelBuilder.Entity<WarehouseCertificate>(entity =>
-            {
-                entity.ToTable("WarehouseCertificate", "wms");
-
-                entity.HasIndex(e => e.WarehouseId, "IX_WarehouseCertificate_WarehouseId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.CertContent).HasMaxLength(250);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.FriendlyName).HasMaxLength(200);
-                entity.Property(e => e.Thumbprint).HasMaxLength(250);
-                entity.Property(e => e.ValidFrom).HasColumnType("datetime");
-                entity.Property(e => e.ValidTo).HasColumnType("datetime");
-
-                entity.HasOne(d => d.Warehouse).WithMany(p => p.WarehouseCertificates)
-                    .HasForeignKey(d => d.WarehouseId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_WarehouseCertificate_Warehouse");
-            });
-
-            modelBuilder.Entity<WarehouseLocation>(entity =>
-            {
-                entity.ToTable("WarehouseLocation", "wms");
-
-                entity.HasIndex(e => e.WarehouseId, "IX_WarehouseLocation_WarehouseId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.BinNumber).HasMaxLength(50);
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-                entity.Property(e => e.Store).HasMaxLength(150);
-
-                entity.HasOne(d => d.Warehouse).WithMany(p => p.WarehouseLocations)
-                    .HasForeignKey(d => d.WarehouseId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_WarehouseLocation_Warehouse");
-            });
-
-            modelBuilder.Entity<WarehouseLocationBarcode>(entity =>
-            {
-                entity.HasKey(e => e.WarehouseLocationId).HasName("PK_WarehouseLocationBarcode_1");
-
-                entity.ToTable("WarehouseLocationBarcode", "wms");
-
-                entity.HasIndex(e => e.BarcodeId, "IX_WarehouseLocationBarcode_BarcodeId");
-
-                entity.Property(e => e.WarehouseLocationId).ValueGeneratedNever();
-
-                entity.HasOne(d => d.Barcode).WithMany(p => p.WarehouseLocationBarcodes)
-                    .HasForeignKey(d => d.BarcodeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_WarehouseLocationBarcode_Barcode");
-
-                entity.HasOne(d => d.WarehouseLocation).WithOne(p => p.WarehouseLocationBarcode)
-                    .HasForeignKey<WarehouseLocationBarcode>(d => d.WarehouseLocationId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_WarehouseLocationBarcode_WarehouseLocation1");
-            });
-
-            modelBuilder.Entity<WarehouseNotification>(entity =>
-            {
-                entity.ToTable("WarehouseNotification", "wms");
-
-                entity.HasIndex(e => e.EventTypeId, "IX_WarehouseNotification_EventTypeId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-
-                entity.HasOne(d => d.EventType).WithMany(p => p.WarehouseNotifications)
-                    .HasForeignKey(d => d.EventTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_WarehouseNotification_EventType");
-            });
-
-            modelBuilder.Entity<WarehouseType>(entity =>
-            {
-                entity.ToTable("WarehouseType", "wms");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            modelBuilder.Entity<Workflow>(entity =>
-            {
-                entity.ToTable("Workflow", "wrkflw");
-
-                entity.HasIndex(e => e.WorkflowTypeId, "IX_Workflow_WorkflowTypeId");
-
-                entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-
-                entity.HasOne(d => d.WorkflowType).WithMany(p => p.Workflows)
-                    .HasForeignKey(d => d.WorkflowTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_Workflow_WorkflowType");
-            });
-
-            modelBuilder.Entity<WorkflowType>(entity =>
-            {
-                entity.ToTable("WorkflowType", "wrkflw");
-
-                entity.Property(e => e.Code).HasMaxLength(20);
-                entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-                entity.Property(e => e.Description).HasMaxLength(100);
-            });
-
-            OnModelCreatingPartial(modelBuilder);
         });
+
+        modelBuilder.Entity<RetailerTerminal>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_RetailerTerminal_1");
+
+            entity.ToTable("RetailerTerminal", "crm");
+
+            entity.HasIndex(e => e.RetailerTellerId, "IX_RetailerTerminal_RetailerTellerId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.CommisionClass)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.FinancialClass)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.TemplateName).HasMaxLength(50);
+            entity.Property(e => e.TerminalNumber).HasMaxLength(50);
+            entity.Property(e => e.mig_es_updated).HasMaxLength(50);
+            entity.Property(e => e.mig_esconnectid).HasMaxLength(50);
+            entity.Property(e => e.mig_printer_serialno).HasMaxLength(50);
+            entity.Property(e => e.mig_router_serialno).HasMaxLength(50);
+            entity.Property(e => e.mig_serialno).HasMaxLength(50);
+            entity.Property(e => e.mig_term_deinst_date).HasMaxLength(50);
+            entity.Property(e => e.mig_term_inst_date)
+                .HasMaxLength(10)
+                .IsFixedLength();
+            entity.Property(e => e.mig_tktchkr_serialno).HasMaxLength(50);
+            entity.Property(e => e.mig_transmtr_serialno).HasMaxLength(50);
+
+            entity.HasOne(d => d.Company).WithMany(p => p.RetailerTerminals)
+                .HasForeignKey(d => d.CompanyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_RetailerTerminal_RetailerProfile");
+
+            entity.HasOne(d => d.TerminalType).WithMany(p => p.RetailerTerminals)
+                .HasForeignKey(d => d.TerminalTypeId)
+                .HasConstraintName("FK_RetailerTerminal_TerminalType");
+        });
+
+        modelBuilder.Entity<RetailerType>(entity =>
+        {
+            entity.ToTable("RetailerType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<Route>(entity =>
+        {
+            entity.ToTable("Route", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<StockAdjustmentHeader>(entity =>
+        {
+            entity.ToTable("StockAdjustmentHeader", "wms");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.StockAdjustmentReason).WithMany(p => p.StockAdjustmentHeaders)
+                .HasForeignKey(d => d.StockAdjustmentReasonId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockAdjustmentHeader_StockAdjustmentReason");
+        });
+
+        modelBuilder.Entity<StockAdjustmentItem>(entity =>
+        {
+            entity.ToTable("StockAdjustmentItem", "wms");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.Inventory).WithMany(p => p.StockAdjustmentItems)
+                .HasForeignKey(d => d.InventoryId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockAdjustmentItem_Inventory");
+
+            entity.HasOne(d => d.StockAdjustmentHeader).WithMany(p => p.StockAdjustmentItems)
+                .HasForeignKey(d => d.StockAdjustmentHeaderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockAdjustmentItem_StockAdjustmentHeader");
+        });
+
+        modelBuilder.Entity<StockAdjustmentReason>(entity =>
+        {
+            entity.ToTable("StockAdjustmentReason", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<StockTake>(entity =>
+        {
+            entity.ToTable("StockTake", "wms");
+
+            entity.HasIndex(e => e.AccountingPeriodId, "IX_StockTake_AccountingPeriodId");
+
+            entity.HasIndex(e => e.StockTakeStatusId, "IX_StockTake_StockTakeStatusId");
+
+            entity.HasIndex(e => e.WarehouseId, "IX_StockTake_WarehouseId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+
+            entity.HasOne(d => d.AccountingPeriod).WithMany(p => p.StockTakes)
+                .HasForeignKey(d => d.AccountingPeriodId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTake_AccountingPeriod");
+
+            entity.HasOne(d => d.StockTakeStatus).WithMany(p => p.StockTakes)
+                .HasForeignKey(d => d.StockTakeStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTake_StockTakeStatus");
+
+            entity.HasOne(d => d.Warehouse).WithMany(p => p.StockTakes)
+                .HasForeignKey(d => d.WarehouseId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTake_Warehouse");
+        });
+
+        modelBuilder.Entity<StockTakeApproval>(entity =>
+        {
+            entity.HasKey(e => new { e.ApprovalHeaderId, e.ApprovalEvidenceId, e.StockTakeId });
+
+            entity.ToTable("StockTakeApproval", "wms");
+
+            entity.HasIndex(e => e.ApprovalEvidenceId, "IX_StockTakeApproval_ApprovalEvidenceId");
+
+            entity.HasIndex(e => e.StockTakeId, "IX_StockTakeApproval_StockTakeId");
+
+            entity.Property(e => e.StockTakeId).HasDefaultValueSql("(newsequentialid())");
+
+            entity.HasOne(d => d.ApprovalEvidence).WithMany(p => p.StockTakeApprovals)
+                .HasForeignKey(d => d.ApprovalEvidenceId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTakeApproval_ApprovalEvidence");
+
+            entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.StockTakeApprovals)
+                .HasForeignKey(d => d.ApprovalHeaderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTakeApproval_ApprovalHeader");
+
+            entity.HasOne(d => d.StockTake).WithMany(p => p.StockTakeApprovals)
+                .HasForeignKey(d => d.StockTakeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTakeApproval_StockTake");
+        });
+
+        modelBuilder.Entity<StockTakeApprovalHeader>(entity =>
+        {
+            entity.HasKey(e => e.ApprovalHeaderId);
+
+            entity.ToTable("StockTakeApprovalHeader", "wms");
+
+            entity.Property(e => e.ApprovalHeaderId).ValueGeneratedNever();
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+        });
+
+        modelBuilder.Entity<StockTakeItem>(entity =>
+        {
+            entity.ToTable("StockTakeItem", "wms");
+
+            entity.HasIndex(e => e.StockTakeId, "IX_StockTakeItem_StockTakeId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.Inventory).WithMany(p => p.StockTakeItems)
+                .HasForeignKey(d => d.InventoryId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTakeItem_Inventory");
+
+            entity.HasOne(d => d.StockTake).WithMany(p => p.StockTakeItems)
+                .HasForeignKey(d => d.StockTakeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTakeItem_StockTake");
+
+            entity.HasOne(d => d.StockTakeItemStatus).WithMany(p => p.StockTakeItems)
+                .HasForeignKey(d => d.StockTakeItemStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTakeItem_StockTakeItemStatus");
+        });
+
+        modelBuilder.Entity<StockTakeItemStatus>(entity =>
+        {
+            entity.ToTable("StockTakeItemStatus", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<StockTakeStatus>(entity =>
+        {
+            entity.ToTable("StockTakeStatus", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<StockTicket>(entity =>
+        {
+            entity.ToTable("StockTicket", "wms");
+
+            entity.HasIndex(e => e.FromWarehouseId, "IX_StockTicket_FromWarehouseId");
+
+            entity.HasIndex(e => e.StockTicketStatusId, "IX_StockTicket_StockTicketStatusId");
+
+            entity.HasIndex(e => e.StockTicketTypeId, "IX_StockTicket_StockTicketTypeId");
+
+            entity.HasIndex(e => e.ToWarehouseId, "IX_StockTicket_ToWarehouseId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.HashId).HasMaxLength(50);
+            entity.Property(e => e.Notes)
+                .HasMaxLength(250)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.TicketNo).HasMaxLength(150);
+            entity.Property(e => e.TrackingNo).HasMaxLength(100);
+
+            entity.HasOne(d => d.FromWarehouse).WithMany(p => p.StockTicketFromWarehouses)
+                .HasForeignKey(d => d.FromWarehouseId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicket_FromWarehouse");
+
+            entity.HasOne(d => d.StockTicketStatus).WithMany(p => p.StockTickets)
+                .HasForeignKey(d => d.StockTicketStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicket_StockTicketStatus");
+
+            entity.HasOne(d => d.StockTicketType).WithMany(p => p.StockTickets)
+                .HasForeignKey(d => d.StockTicketTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicket_StockTicketType");
+
+            entity.HasOne(d => d.ToWarehouse).WithMany(p => p.StockTicketToWarehouses)
+                .HasForeignKey(d => d.ToWarehouseId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicket_ToWarehouse");
+
+            entity.HasMany(d => d.Photos).WithMany(p => p.StockTickets)
+                .UsingEntity<Dictionary<string, object>>(
+                    "StockTicketPhoto",
+                    r => r.HasOne<Photo>().WithMany()
+                        .HasForeignKey("PhotoId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK_StockTicketPhoto_Photo"),
+                    l => l.HasOne<StockTicket>().WithMany()
+                        .HasForeignKey("StockTicketId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK_StockTicketPhoto_StockTicket"),
+                    j =>
+                    {
+                        j.HasKey("StockTicketId", "PhotoId");
+                        j.ToTable("StockTicketPhoto", "media");
+                    });
+        });
+
+        modelBuilder.Entity<StockTicketApproval>(entity =>
+        {
+            entity.HasKey(e => new { e.ApprovalHeaderId, e.ApprovalEvidenceId, e.StockTicketId }).HasName("PK_StockTicketApproval_1");
+
+            entity.ToTable("StockTicketApproval", "wms");
+
+            entity.HasIndex(e => e.ApprovalEvidenceId, "IX_StockTicketApproval_ApprovalEvidenceId");
+
+            entity.HasIndex(e => e.StockTicketId, "IX_StockTicketApproval_StockTicketId");
+
+            entity.Property(e => e.StockTicketId).HasDefaultValueSql("(newsequentialid())");
+
+            entity.HasOne(d => d.ApprovalEvidence).WithMany(p => p.StockTicketApprovals)
+                .HasForeignKey(d => d.ApprovalEvidenceId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketApproval_ApprovalEvidence");
+
+            entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.StockTicketApprovals)
+                .HasForeignKey(d => d.ApprovalHeaderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketApproval_StockTicketApprovalHeader");
+
+            entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTicketApprovals)
+                .HasForeignKey(d => d.StockTicketId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketApproval_StockTicket");
+        });
+
+        modelBuilder.Entity<StockTicketApprovalHeader>(entity =>
+        {
+            entity.HasKey(e => e.ApprovalHeaderId);
+
+            entity.ToTable("StockTicketApprovalHeader", "wms");
+
+            entity.Property(e => e.ApprovalHeaderId).ValueGeneratedNever();
+
+            entity.HasOne(d => d.ApprovalHeader).WithOne(p => p.StockTicketApprovalHeader)
+                .HasForeignKey<StockTicketApprovalHeader>(d => d.ApprovalHeaderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketApprovalHeader_ApprovalHeader");
+
+            entity.HasOne(d => d.StockTicketType).WithMany(p => p.StockTicketApprovalHeaders)
+                .HasForeignKey(d => d.StockTicketTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketApprovalHeader_StockTicketType");
+        });
+
+        modelBuilder.Entity<StockTicketItem>(entity =>
+        {
+            entity.ToTable("StockTicketItem", "wms");
+
+            entity.HasIndex(e => e.InventoryId, "IX_StockTicketItem_InventoryId");
+
+            entity.HasIndex(e => e.StockTicketId, "IX_StockTicketItem_StockTicketId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Notes)
+                .HasMaxLength(250)
+                .HasDefaultValueSql("('')");
+
+            entity.HasOne(d => d.Inventory).WithMany(p => p.StockTicketItems)
+                .HasForeignKey(d => d.InventoryId)
+                .HasConstraintName("FK_StockTicketItem_Inventory");
+
+            entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTicketItems)
+                .HasForeignKey(d => d.StockTicketId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketItem_StockTicket");
+
+            entity.HasOne(d => d.StockTicketItemStatus).WithMany(p => p.StockTicketItems)
+                .HasForeignKey(d => d.StockTicketItemStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketItem_StockTicketItemStatus");
+        });
+
+        modelBuilder.Entity<StockTicketItemStatus>(entity =>
+        {
+            entity.ToTable("StockTicketItemStatus", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<StockTicketStatus>(entity =>
+        {
+            entity.ToTable("StockTicketStatus", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<StockTicketStatusChange>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_StockTicketStatusChange_1");
+
+            entity.ToTable("StockTicketStatusChange", "wms");
+
+            entity.HasIndex(e => e.StockTicketId, "IX_StockTicketStatusChange_StockTicketId");
+
+            entity.HasIndex(e => e.StockTicketStatusId, "IX_StockTicketStatusChange_StockTicketStatusId");
+
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTicketStatusChanges)
+                .HasForeignKey(d => d.StockTicketId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketStatusChange_StockTicket");
+
+            entity.HasOne(d => d.StockTicketStatus).WithMany(p => p.StockTicketStatusChanges)
+                .HasForeignKey(d => d.StockTicketStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketStatusChange_StockTicketStatus");
+        });
+
+        modelBuilder.Entity<StockTicketType>(entity =>
+        {
+            entity.ToTable("StockTicketType", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<StockTicketWorkflow>(entity =>
+        {
+            entity.ToTable("StockTicketWorkflow", "wms");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description)
+                .HasMaxLength(150)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.ExtendedActionTypeHandler)
+                .HasMaxLength(150)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.ProcessTypeCode)
+                .HasMaxLength(20)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.TypicalRoleType)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('')");
+
+            entity.HasOne(d => d.FromStatus).WithMany(p => p.StockTicketWorkflowFromStatuses)
+                .HasForeignKey(d => d.FromStatusId)
+                .HasConstraintName("FK_StockTicketWorkflow_StockTicketStatus");
+
+            entity.HasOne(d => d.NoteType).WithMany(p => p.StockTicketWorkflows)
+                .HasForeignKey(d => d.NoteTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketWorkflow_StockTicketType");
+
+            entity.HasOne(d => d.StockTicketWorkflowAction).WithMany(p => p.StockTicketWorkflows)
+                .HasForeignKey(d => d.StockTicketWorkflowActionId)
+                .HasConstraintName("FK_StockTicketWorkflow_StockTicketWorkflowAction");
+
+            entity.HasOne(d => d.ToStatus).WithMany(p => p.StockTicketWorkflowToStatuses)
+                .HasForeignKey(d => d.ToStatusId)
+                .HasConstraintName("FK_StockTicketWorkflow_StockTicketStatus1");
+
+            entity.HasOne(d => d.WarehouseType).WithMany(p => p.StockTicketWorkflows)
+                .HasForeignKey(d => d.WarehouseTypeID)
+                .HasConstraintName("FK_StockTicketWorkflow_WarehouseType");
+
+            entity.HasOne(d => d.Workflow).WithMany(p => p.StockTicketWorkflows)
+                .HasForeignKey(d => d.WorkflowId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketWorkflow_Workflow");
+        });
+
+        modelBuilder.Entity<StockTicketWorkflowAction>(entity =>
+        {
+            entity.ToTable("StockTicketWorkflowAction", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<StockTransaction>(entity =>
+        {
+            entity.ToTable("StockTransaction", "wms");
+
+            entity.HasIndex(e => e.StockTicketId, "IX_StockTransaction_StockTicketId");
+
+            entity.HasIndex(e => e.WareHouseId, "IX_StockTransaction_WareHouseId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.Inventory).WithMany(p => p.StockTransactions)
+                .HasForeignKey(d => d.InventoryId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTransaction_Inventory");
+
+            entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTransactions)
+                .HasForeignKey(d => d.StockTicketId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTransaction_StockTicket");
+
+            entity.HasOne(d => d.WareHouse).WithMany(p => p.StockTransactions)
+                .HasForeignKey(d => d.WareHouseId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTransaction_Warehouse");
+        });
+
+        modelBuilder.Entity<StoreType>(entity =>
+        {
+            entity.ToTable("StoreType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(50);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<Suburb>(entity =>
+        {
+            entity.ToTable("Suburb", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.CultureInfo).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(100);
+
+            entity.HasOne(d => d.Province).WithMany(p => p.Suburbs)
+                .HasForeignKey(d => d.ProvinceId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Suburb_Province");
+        });
+
+        modelBuilder.Entity<Supplier>(entity =>
+        {
+            entity.HasKey(e => e.CompanyId);
+
+            entity.ToTable("Supplier", "crm");
+
+            entity.Property(e => e.CompanyId).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(50);
+            entity.Property(e => e.Description).HasMaxLength(100);
+
+            entity.HasOne(d => d.Company).WithOne(p => p.Supplier)
+                .HasForeignKey<Supplier>(d => d.CompanyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Supplier_Company");
+        });
+
+        modelBuilder.Entity<TbldberrorLog>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("TbldberrorLog");
+
+            entity.Property(e => e.DbErrorDate).HasColumnType("datetime");
+            entity.Property(e => e.DbErrorId).ValueGeneratedOnAdd();
+            entity.Property(e => e.DbErrorLocation)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.DbErrorMsg).IsUnicode(false);
+        });
+
+        modelBuilder.Entity<TerminalType>(entity =>
+        {
+            entity.ToTable("TerminalType", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<Title>(entity =>
+        {
+            entity.ToTable("Title", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<UOM>(entity =>
+        {
+            entity.ToTable("UOM", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+
+            entity.HasOne(d => d.UOMCategory).WithMany(p => p.UOMs)
+                .HasForeignKey(d => d.UOMCategoryId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_UOM_UOMCategory");
+        });
+
+        modelBuilder.Entity<UOMCategory>(entity =>
+        {
+            entity.ToTable("UOMCategory", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<UserProfile>(entity =>
+        {
+            entity.ToTable("UserProfile", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<VehicleType>(entity =>
+        {
+            entity.ToTable("VehicleType", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<Warehouse>(entity =>
+        {
+            entity.ToTable("Warehouse", "wms");
+
+            entity.HasIndex(e => e.WarehouseTypeId, "IX_Warehouse_WarehouseTypeId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(200);
+            entity.Property(e => e.GPSLocation).HasMaxLength(200);
+            entity.Property(e => e.Notes).HasMaxLength(200);
+
+            entity.HasOne(d => d.Company).WithMany(p => p.Warehouses)
+                .HasForeignKey(d => d.CompanyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Warehouse_Company");
+
+            entity.HasOne(d => d.ParentWarehouse).WithMany(p => p.InverseParentWarehouse)
+                .HasForeignKey(d => d.ParentWarehouseId)
+                .HasConstraintName("FK_Warehouse_Warehouse");
+
+            entity.HasOne(d => d.Region).WithMany(p => p.Warehouses)
+                .HasForeignKey(d => d.RegionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Warehouse_Region");
+
+            entity.HasOne(d => d.WarehouseType).WithMany(p => p.Warehouses)
+                .HasForeignKey(d => d.WarehouseTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Warehouse_WarehouseType");
+        });
+
+        modelBuilder.Entity<WarehouseBarcode>(entity =>
+        {
+            entity.HasKey(e => new { e.WarehouseId, e.BarcodeId }).HasName("PK_WarehouseBarcode_1");
+
+            entity.ToTable("WarehouseBarcode", "wms");
+
+            entity.HasIndex(e => e.BarcodeId, "IX_WarehouseBarcode_BarcodeId");
+
+            entity.HasOne(d => d.Barcode).WithMany(p => p.WarehouseBarcodes)
+                .HasForeignKey(d => d.BarcodeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_WarehouseBarcode_Barcode");
+
+            entity.HasOne(d => d.Warehouse).WithMany(p => p.WarehouseBarcodes)
+                .HasForeignKey(d => d.WarehouseId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_WarehouseBarcode_Warehouse");
+        });
+
+        modelBuilder.Entity<WarehouseCertificate>(entity =>
+        {
+            entity.ToTable("WarehouseCertificate", "wms");
+
+            entity.HasIndex(e => e.WarehouseId, "IX_WarehouseCertificate_WarehouseId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.CertContent).HasMaxLength(250);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.FriendlyName).HasMaxLength(200);
+            entity.Property(e => e.Thumbprint).HasMaxLength(250);
+            entity.Property(e => e.ValidFrom).HasColumnType("datetime");
+            entity.Property(e => e.ValidTo).HasColumnType("datetime");
+
+            entity.HasOne(d => d.Warehouse).WithMany(p => p.WarehouseCertificates)
+                .HasForeignKey(d => d.WarehouseId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_WarehouseCertificate_Warehouse");
+        });
+
+        modelBuilder.Entity<WarehouseLocation>(entity =>
+        {
+            entity.ToTable("WarehouseLocation", "wms");
+
+            entity.HasIndex(e => e.WarehouseId, "IX_WarehouseLocation_WarehouseId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.BinNumber).HasMaxLength(50);
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.Store).HasMaxLength(150);
+
+            entity.HasOne(d => d.Warehouse).WithMany(p => p.WarehouseLocations)
+                .HasForeignKey(d => d.WarehouseId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_WarehouseLocation_Warehouse");
+        });
+
+        modelBuilder.Entity<WarehouseLocationBarcode>(entity =>
+        {
+            entity.HasKey(e => e.WarehouseLocationId).HasName("PK_WarehouseLocationBarcode_1");
+
+            entity.ToTable("WarehouseLocationBarcode", "wms");
+
+            entity.HasIndex(e => e.BarcodeId, "IX_WarehouseLocationBarcode_BarcodeId");
+
+            entity.Property(e => e.WarehouseLocationId).ValueGeneratedNever();
+
+            entity.HasOne(d => d.Barcode).WithMany(p => p.WarehouseLocationBarcodes)
+                .HasForeignKey(d => d.BarcodeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_WarehouseLocationBarcode_Barcode");
+
+            entity.HasOne(d => d.WarehouseLocation).WithOne(p => p.WarehouseLocationBarcode)
+                .HasForeignKey<WarehouseLocationBarcode>(d => d.WarehouseLocationId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_WarehouseLocationBarcode_WarehouseLocation1");
+        });
+
+        modelBuilder.Entity<WarehouseNotification>(entity =>
+        {
+            entity.ToTable("WarehouseNotification", "wms");
+
+            entity.HasIndex(e => e.EventTypeId, "IX_WarehouseNotification_EventTypeId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.EventType).WithMany(p => p.WarehouseNotifications)
+                .HasForeignKey(d => d.EventTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_WarehouseNotification_EventType");
+        });
+
+        modelBuilder.Entity<WarehouseType>(entity =>
+        {
+            entity.ToTable("WarehouseType", "wms");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<Workflow>(entity =>
+        {
+            entity.ToTable("Workflow", "wrkflw");
+
+            entity.HasIndex(e => e.WorkflowTypeId, "IX_Workflow_WorkflowTypeId");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.WorkflowType).WithMany(p => p.Workflows)
+                .HasForeignKey(d => d.WorkflowTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Workflow_WorkflowType");
+        });
+
+        modelBuilder.Entity<WorkflowType>(entity =>
+        {
+            entity.ToTable("WorkflowType", "wrkflw");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        OnModelCreatingPartial(modelBuilder);
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }
+
 

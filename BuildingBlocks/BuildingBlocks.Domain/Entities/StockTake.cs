@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockTake
 {
@@ -24,9 +27,9 @@ public partial class StockTake
 
     public virtual AccountingPeriod AccountingPeriod { get; set; } = null!;
 
-    public virtual ICollection<StockTakeApproval> StockTakeApprovals { get; set; } = new List<StockTakeApproval>();
+    public virtual ICollection<StockTakeApproval> StockTakeApprovals { get; } = new List<StockTakeApproval>();
 
-    public virtual ICollection<StockTakeItem> StockTakeItems { get; set; } = new List<StockTakeItem>();
+    public virtual ICollection<StockTakeItem> StockTakeItems { get; } = new List<StockTakeItem>();
 
     public virtual StockTakeStatus StockTakeStatus { get; set; } = null!;
 

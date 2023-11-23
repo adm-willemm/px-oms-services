@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class PushNotificationType
 {
@@ -20,5 +23,5 @@ public partial class PushNotificationType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<PushNotification> PushNotifications { get; set; } = new List<PushNotification>();
+    public virtual ICollection<PushNotification> PushNotifications { get; } = new List<PushNotification>();
 }

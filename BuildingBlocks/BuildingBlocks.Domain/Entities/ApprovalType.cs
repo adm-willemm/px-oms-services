@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class ApprovalType
 {
@@ -20,5 +23,5 @@ public partial class ApprovalType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalHeader> ApprovalHeaders { get; set; } = new List<ApprovalHeader>();
+    public virtual ICollection<ApprovalHeader> ApprovalHeaders { get; } = new List<ApprovalHeader>();
 }

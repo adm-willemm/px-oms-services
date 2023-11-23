@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class DeviceStatus
 {
@@ -20,7 +23,7 @@ public partial class DeviceStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<DeviceUser> DeviceUsers { get; set; } = new List<DeviceUser>();
+    public virtual ICollection<DeviceUser> DeviceUsers { get; } = new List<DeviceUser>();
 
-    public virtual ICollection<Device> Devices { get; set; } = new List<Device>();
+    public virtual ICollection<Device> Devices { get; } = new List<Device>();
 }

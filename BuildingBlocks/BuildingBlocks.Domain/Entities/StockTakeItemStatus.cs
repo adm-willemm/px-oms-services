@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockTakeItemStatus
 {
@@ -20,5 +23,5 @@ public partial class StockTakeItemStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<StockTakeItem> StockTakeItems { get; set; } = new List<StockTakeItem>();
+    public virtual ICollection<StockTakeItem> StockTakeItems { get; } = new List<StockTakeItem>();
 }

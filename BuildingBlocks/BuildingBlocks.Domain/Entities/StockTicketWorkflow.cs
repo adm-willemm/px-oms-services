@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System;
+using System.Collections.Generic;
 
 namespace BuildingBlocks.Domain.Entities;
 
@@ -44,8 +45,8 @@ public partial class StockTicketWorkflow
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual StockTicketStatus? FromStatus { get; set; } 
-    
+    public virtual StockTicketStatus? FromStatus { get; set; }
+
     public virtual StockTicketType NoteType { get; set; } = null!;
 
     public virtual StockTicketWorkflowAction? StockTicketWorkflowAction { get; set; }

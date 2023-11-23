@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class RetailerTeller
 {
@@ -18,6 +21,18 @@ public partial class RetailerTeller
 
     public bool IsSST { get; set; }
 
+    public int? mig_tell_id { get; set; }
+
+    public int? mig_comp_id { get; set; }
+
+    public string? mig_status { get; set; }
+
+    public string? mig_user_id { get; set; }
+
+    public string? mig_user_name { get; set; }
+
+    public string? mig_pwd { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }
@@ -30,5 +45,5 @@ public partial class RetailerTeller
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual RetailerProfile RetailerProfile { get; set; } = null!;
+    public virtual RetailerProfile Company { get; set; } = null!;
 }

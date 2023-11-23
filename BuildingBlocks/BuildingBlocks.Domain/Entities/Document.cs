@@ -1,5 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
 
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Document
 {
@@ -19,7 +21,7 @@ public partial class Document
 
     public string? HashSignature { get; set; }
 
-    public Guid ReferenceNo { get; set; }
+    public Guid? ReferenceNo { get; set; }
 
     public Guid? EncryptionSalt { get; set; }
 
@@ -43,13 +45,13 @@ public partial class Document
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; set; } = new List<CRMCaseDocument>();
+    public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; } = new List<CRMCaseDocument>();
 
-    public virtual ICollection<CompanyDocument> CompanyDocuments { get; set; } = new List<CompanyDocument>();
+    public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();
 
     public virtual DocumentBarcode? DocumentBarcode { get; set; }
 
-    public virtual DocumentCategory DocumentCategory { get; set; } = null!;
+    public virtual DocumentCategory? DocumentCategory { get; set; }
 
     public virtual DocumentType DocumentType { get; set; } = null!;
 }

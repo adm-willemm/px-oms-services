@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class CRMCaseCategory
 {
@@ -20,7 +23,7 @@ public partial class CRMCaseCategory
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCaseServiceRequestCategoryMap> CRMCaseServiceRequestCategoryMaps { get; set; } = new List<CRMCaseServiceRequestCategoryMap>();
+    public virtual ICollection<CRMCaseServiceRequestCategoryMap> CRMCaseServiceRequestCategoryMaps { get; } = new List<CRMCaseServiceRequestCategoryMap>();
 
-    public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 }

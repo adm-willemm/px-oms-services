@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class WorkflowType
 {
@@ -20,5 +23,5 @@ public partial class WorkflowType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Workflow> Workflows { get; set; } = new List<Workflow>();
+    public virtual ICollection<Workflow> Workflows { get; } = new List<Workflow>();
 }

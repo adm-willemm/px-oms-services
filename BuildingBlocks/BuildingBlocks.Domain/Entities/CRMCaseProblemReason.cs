@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class CRMCaseProblemReason
 {
@@ -20,5 +23,5 @@ public partial class CRMCaseProblemReason
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 }
