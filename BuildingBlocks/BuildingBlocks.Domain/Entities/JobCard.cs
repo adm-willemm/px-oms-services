@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class JobCard
 {
@@ -28,19 +31,19 @@ public partial class JobCard
 
     public virtual JobCardStatus CurrentStatus { get; set; } = null!;
 
-    public virtual ICollection<JobCardApproval> JobCardApprovals { get; set; } = new List<JobCardApproval>();
+    public virtual ICollection<JobCardApproval> JobCardApprovals { get; } = new List<JobCardApproval>();
 
     public virtual JobCardCaseDetail? JobCardCaseDetail { get; set; }
 
-    public virtual ICollection<JobCardOperatingTime> JobCardOperatingTimes { get; set; } = new List<JobCardOperatingTime>();
+    public virtual ICollection<JobCardOperatingTime> JobCardOperatingTimes { get; } = new List<JobCardOperatingTime>();
 
-    public virtual ICollection<JobCardStatusChange> JobCardStatusChanges { get; set; } = new List<JobCardStatusChange>();
+    public virtual ICollection<JobCardStatusChange> JobCardStatusChanges { get; } = new List<JobCardStatusChange>();
 
     public virtual JobCardType JobCardType { get; set; } = null!;
 
-    public virtual ICollection<QuestionnaireResponse> QuestionnaireResponses { get; set; } = new List<QuestionnaireResponse>();
+    public virtual ICollection<QuestionnaireResponse> QuestionnaireResponses { get; } = new List<QuestionnaireResponse>();
 
-    public virtual ICollection<Photo> Photos { get; set; } = new List<Photo>();
+    public virtual ICollection<Photo> Photos { get; } = new List<Photo>();
 
-    public virtual ICollection<StockTicket> StockTickets { get; set; } = new List<StockTicket>();
+    public virtual ICollection<StockTicket> StockTickets { get; } = new List<StockTicket>();
 }

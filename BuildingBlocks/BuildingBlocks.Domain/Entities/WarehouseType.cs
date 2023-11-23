@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System;
+using System.Collections.Generic;
 
 namespace BuildingBlocks.Domain.Entities;
 
@@ -24,7 +25,7 @@ public partial class WarehouseType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflow>();
+    public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; } = new List<StockTicketWorkflow>();
 
-    public virtual ICollection<Warehouse> Warehouses { get; set; } = new List<Warehouse>();
+    public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 }

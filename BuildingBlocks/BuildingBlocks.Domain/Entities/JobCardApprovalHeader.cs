@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class JobCardApprovalHeader
 {
@@ -6,5 +9,5 @@ public partial class JobCardApprovalHeader
 
     public virtual ApprovalHeader ApprovalHeader { get; set; } = null!;
 
-    public virtual ICollection<JobCardApproval> JobCardApprovals { get; set; } = new List<JobCardApproval>();
+    public virtual ICollection<JobCardApproval> JobCardApprovals { get; } = new List<JobCardApproval>();
 }

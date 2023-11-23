@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class EventType
 {
@@ -20,5 +23,5 @@ public partial class EventType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<WarehouseNotification> WarehouseNotifications { get; set; } = new List<WarehouseNotification>();
+    public virtual ICollection<WarehouseNotification> WarehouseNotifications { get; } = new List<WarehouseNotification>();
 }

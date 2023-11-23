@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Designation
 {
@@ -20,5 +23,5 @@ public partial class Designation
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Person> People { get; set; } = new List<Person>();
+    public virtual ICollection<Person> People { get; } = new List<Person>();
 }

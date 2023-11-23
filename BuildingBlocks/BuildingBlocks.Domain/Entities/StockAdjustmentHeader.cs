@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockAdjustmentHeader
 {
@@ -18,7 +21,7 @@ public partial class StockAdjustmentHeader
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<StockAdjustmentItem> StockAdjustmentItems { get; set; } = new List<StockAdjustmentItem>();
+    public virtual ICollection<StockAdjustmentItem> StockAdjustmentItems { get; } = new List<StockAdjustmentItem>();
 
     public virtual StockAdjustmentReason StockAdjustmentReason { get; set; } = null!;
 }

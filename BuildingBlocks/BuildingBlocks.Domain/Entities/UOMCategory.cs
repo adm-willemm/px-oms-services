@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class UOMCategory
 {
@@ -20,5 +23,5 @@ public partial class UOMCategory
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<UOM> UOMs { get; set; } = new List<UOM>();
+    public virtual ICollection<UOM> UOMs { get; } = new List<UOM>();
 }

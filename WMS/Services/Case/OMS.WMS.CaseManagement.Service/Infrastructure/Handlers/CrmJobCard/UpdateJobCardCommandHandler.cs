@@ -27,8 +27,6 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
             int oldStatusId = data.CurrentStatusId;
             var mappedJobCard = command.Model.Adapt(data);
 
-            mappedJobCard.JobCardOperatingTimes = new List<JobCardOperatingTime>();
-
             if (newStatusId !=oldStatusId)
             {
                 var statusChange = new JobCardStatusChange

@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Address
 {
@@ -38,9 +41,9 @@ public partial class Address
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCase> CRMCases { get; set; } = new List<CRMCase>();
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
-    public virtual ICollection<CompanyAddress> CompanyAddresses { get; set; } = new List<CompanyAddress>();
+    public virtual ICollection<CompanyAddress> CompanyAddresses { get; } = new List<CompanyAddress>();
 
     public virtual Province? Province { get; set; }
 }

@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class ApprovalRequiredAuth
 {
@@ -22,7 +25,7 @@ public partial class ApprovalRequiredAuth
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalEvidence> ApprovalEvidences { get; set; } = new List<ApprovalEvidence>();
+    public virtual ICollection<ApprovalEvidence> ApprovalEvidences { get; } = new List<ApprovalEvidence>();
 
     public virtual ApprovalHeader ApprovalHeader { get; set; } = null!;
 

@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Province
 {
@@ -22,11 +25,11 @@ public partial class Province
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Address> Addresses { get; set; } = new List<Address>();
+    public virtual ICollection<Address> Addresses { get; } = new List<Address>();
 
     public virtual Country Country { get; set; } = null!;
 
-    public virtual ICollection<Region> Regions { get; set; } = new List<Region>();
+    public virtual ICollection<Region> Regions { get; } = new List<Region>();
 
-    public virtual ICollection<Suburb> Suburbs { get; set; } = new List<Suburb>();
+    public virtual ICollection<Suburb> Suburbs { get; } = new List<Suburb>();
 }

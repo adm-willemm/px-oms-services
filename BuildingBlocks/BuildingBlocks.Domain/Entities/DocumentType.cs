@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class DocumentType
 {
@@ -20,5 +23,5 @@ public partial class DocumentType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<Document> Documents { get; set; } = new List<Document>();
+    public virtual ICollection<Document> Documents { get; } = new List<Document>();
 }

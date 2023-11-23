@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class QuestionSection
 {
@@ -24,5 +27,5 @@ public partial class QuestionSection
 
     public virtual Questionnaire Questionnaire { get; set; } = null!;
 
-    public virtual ICollection<Question> Questions { get; set; } = new List<Question>();
+    public virtual ICollection<Question> Questions { get; } = new List<Question>();
 }

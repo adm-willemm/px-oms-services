@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class CRMCase
 {
@@ -72,9 +75,9 @@ public partial class CRMCase
 
     public virtual CRMCaseCategory CRMCaseCategory { get; set; } = null!;
 
-    public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; set; } = new List<CRMCaseDocument>();
+    public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; } = new List<CRMCaseDocument>();
 
-    public virtual ICollection<CRMCaseNote> CRMCaseNotes { get; set; } = new List<CRMCaseNote>();
+    public virtual ICollection<CRMCaseNote> CRMCaseNotes { get; } = new List<CRMCaseNote>();
 
     public virtual CRMCasePriority CRMCasePriority { get; set; } = null!;
 
@@ -90,7 +93,7 @@ public partial class CRMCase
 
     public virtual CRMCaseStatus CRMCaseStatus { get; set; } = null!;
 
-    public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; set; } = new List<CRMCaseStatusChange>();
+    public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChange>();
 
     public virtual CRMCaseType CRMCaseType { get; set; } = null!;
 
@@ -100,5 +103,5 @@ public partial class CRMCase
 
     public virtual Person? CompanyContactPerson { get; set; }
 
-    public virtual ICollection<JobCard> JobCards { get; set; } = new List<JobCard>();
+    public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
 }

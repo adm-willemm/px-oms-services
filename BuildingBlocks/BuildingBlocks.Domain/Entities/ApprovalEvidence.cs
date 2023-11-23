@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class ApprovalEvidence
 {
@@ -28,15 +31,15 @@ public partial class ApprovalEvidence
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalEvidenceStatusChange> ApprovalEvidenceStatusChanges { get; set; } = new List<ApprovalEvidenceStatusChange>();
+    public virtual ICollection<ApprovalEvidenceStatusChange> ApprovalEvidenceStatusChanges { get; } = new List<ApprovalEvidenceStatusChange>();
 
     public virtual ApprovalHeader ApprovalHeader { get; set; } = null!;
 
     public virtual ApprovalRequiredAuth ApprovalRequiredAuth { get; set; } = null!;
 
-    public virtual ICollection<JobCardApproval> JobCardApprovals { get; set; } = new List<JobCardApproval>();
+    public virtual ICollection<JobCardApproval> JobCardApprovals { get; } = new List<JobCardApproval>();
 
-    public virtual ICollection<StockTakeApproval> StockTakeApprovals { get; set; } = new List<StockTakeApproval>();
+    public virtual ICollection<StockTakeApproval> StockTakeApprovals { get; } = new List<StockTakeApproval>();
 
-    public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; set; } = new List<StockTicketApproval>();
+    public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; } = new List<StockTicketApproval>();
 }

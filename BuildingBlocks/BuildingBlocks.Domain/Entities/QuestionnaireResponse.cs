@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class QuestionnaireResponse
 {
@@ -8,7 +11,7 @@ public partial class QuestionnaireResponse
 
     public virtual JobCard JobCard { get; set; } = null!;
 
-    public virtual ICollection<QuestionResponse> QuestionResponses { get; set; } = new List<QuestionResponse>();
+    public virtual ICollection<QuestionResponse> QuestionResponses { get; } = new List<QuestionResponse>();
 
     public virtual Questionnaire Questionnaire { get; set; } = null!;
 }
