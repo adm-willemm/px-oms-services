@@ -1083,64 +1083,113 @@ public class RetailerNoteDto : BaseDtoType<RetailerNoteDto, Entities.RetailerNot
 public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.RetailerProfile>
 {
     public Guid CompanyId { get; set; }
+
     public int RetailerStatusId { get; set; }
+
     public int RetailerTypeId { get; set; }
-    public string RetailerId { get; set; } = null!;
+
+    public string RetailerId { get; internal set; } = "";
+
     public string? ReportToRetailerId { get; set; }
+
     public string? BillToRetailerId { get; set; }
+
     public string Code { get; set; } = null!;
+
     public string OnlineType { get; set; } = null!;
+
     public string? ESConnectId { get; set; }
+
     public string OnlinePriv { get; set; } = null!;
-    public string ITCRiskType { get; set; } = null!;
-    public double ITCRiskScore { get; set; }
+
+    public string? ITCRiskType { get; set; }
+
+    public double? ITCRiskScore { get; set; }
+
     public string DepositAmount { get; set; } = null!;
+
     public DateTime? DepositPaid { get; set; }
+
     public string? DDRID { get; set; }
+
     public int? RouteNumber { get; set; }
+
     public bool IsAutoCash { get; set; }
+
     public DateTimeOffset? ContractExpiryDate { get; set; }
+
     public string CommissionClass { get; set; } = null!;
+
     public string CashingType { get; set; } = null!;
+
     public int? StoreTypeId { get; set; }
-    public string StoreType { get; set; } = null!;
-    public string? B2BChannelId { get; set; } = null!;
-    public string ApprovedBy { get; set; } = null!;
+
+    public string? StoreType { get; set; }
+
+    public string? B2BChannelId { get; set; }
+
+    public string? ApprovedBy { get; set; }
+
     public string MagisterialDistrict { get; set; } = null!;
+
     public string? SalesClass { get; set; }
+
     public int? ParticipateCodeOfPract { get; set; }
+
     public string? APPC { get; set; }
+
     public int? PaymentTypeId { get; set; }
+
     public int? FinancialClassId { get; set; }
+
     public int? PlayStationG1 { get; set; }
+
     public int? PlayStationG2 { get; set; }
+
     public int? BetslipHolder { get; set; }
+
     public int? EaziwinBetslipHolder1 { get; set; }
+
     public int? EaziwinBetslipHolder2 { get; set; }
+
     public int? EaziwinBetslipHolder3 { get; set; }
+
     public int? PavementFlags { get; set; }
+
     public int? PavementFlagsBase { get; set; }
+
     public int? TelescopicFlags { get; set; }
+
     public int? WallMount { get; set; }
+
     public int? JackpotSignAndSleeve { get; set; }
+
     public int? AFramePavementSigns { get; set; }
+
     public int? RetailerManual { get; set; }
+
     public int? A3Frame { get; set; }
+
     public int? GidaniSidewalkFlag { get; set; }
+
     public int? GidaniPlaystation { get; set; }
+
     public int? GidaniJackpotSign { get; set; }
+
     public int? GidaniWallmountSign { get; set; }
+
     public int? AgeComplianceSticker { get; set; }
 
-    [JsonIgnore]
-    public CompanyDto Company { get; set; } = null!;
-    public FinancialClassDto? FinancialClass { get; set; }
-    public IList<RetailerNoteDto> RetailerNotes { get; set; } = new List<RetailerNoteDto>();
-    public RetailerStatusDto RetailerStatus { get; set; } = null!;
-    public IList<RetailerTellerDto> RetailerTellers { get; set; } = new List<RetailerTellerDto>();
-    public IList<RetailerTerminalDto> RetailerTerminals { get; set; } = new List<RetailerTerminalDto>();
-    public RetailerTypeDto RetailerType { get; set; } = null!;
-    public StoreTypeDto? StoreTypeNavigation { get; set; }
+
+    //[JsonIgnore]
+    //public CompanyDto Company { get; set; } = null!;
+    //public FinancialClassDto? FinancialClass { get; set; }
+    //public IList<RetailerNoteDto> RetailerNotes { get; set; } = new List<RetailerNoteDto>();
+    //public RetailerStatusDto RetailerStatus { get; set; } = null!;
+    //public IList<RetailerTellerDto> RetailerTellers { get; set; } = new List<RetailerTellerDto>();
+    //public IList<RetailerTerminalDto> RetailerTerminals { get; set; } = new List<RetailerTerminalDto>();
+    //public RetailerTypeDto RetailerType { get; set; } = null!;
+    //public StoreTypeDto? StoreTypeNavigation { get; set; }
 }
 public class RetailerStatusDto : BaseDtoReferenceType<RetailerStatusDto, Entities.RetailerStatus>
 {
