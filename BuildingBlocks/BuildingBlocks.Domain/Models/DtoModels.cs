@@ -249,12 +249,6 @@ public partial class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, En
     public string AccountNo { get; set; } = null!;
 
     public bool IsVerified { get; set; }
-
-    public BankDto Bank { get; set; } = null!;
-    public BankAccountTypeDto BankAccountType { get; set; } = null!;
-    public BankBranchDto BankBranch { get; set; } = null!;
-    [JsonIgnore]
-    public CompanyDto Company { get; set; } = null!;
 }
 public class CompanyContactPersonDto : BaseDtoType<CompanyContactPersonDto, Entities.CompanyContactPerson>
 {
