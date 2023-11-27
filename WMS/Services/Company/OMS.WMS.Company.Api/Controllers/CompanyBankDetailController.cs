@@ -28,7 +28,7 @@ public class CompanyBankDetailController : ControllerBase
 
 
     [HttpPost, Route("GetCompanyBankDetails")]
-    public async Task<IActionResult> GetCompanies([FromBody] GetCompanyBankDetailsRequest request, CancellationToken token = default)
+    public async Task<IActionResult> GetCompanyBankDetails([FromBody] GetCompanyBankDetailsRequest request, CancellationToken token = default)
     {
         var response = await _mediator.Send(new GetAllCompanyBankDetailsQuery(request.Pagination, request.Filter), token);
         return StatusCode(response.ResponseCode, response);
