@@ -23,11 +23,13 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<CompanyContactPerson> _companyContactPersonsService;
 
     public CompanyService(
+        OMSWMSDbContext context,
             IRepositoryService<Company> repositoryService,
             IRepositoryService<CompanyAddress> companyAddressesService,
             IRepositoryService<CompanyType> companyTypeService,
             IRepositoryService<CompanyContactPerson> companyContactPersonsService)
     {
+        _context = context;
         _repositoryService = repositoryService;
         _companyAddressesService = companyAddressesService;
         _companyTypeService = companyTypeService;

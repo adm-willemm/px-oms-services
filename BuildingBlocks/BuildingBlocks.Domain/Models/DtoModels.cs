@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Enums;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using System.Text.Json.Serialization;
 
 namespace BuildingBlocks.Domain.Models;
@@ -193,16 +194,24 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 
     [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
+    [JsonIgnore]
     public IList<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
+    [JsonIgnore]
     public IList<CompanyBankDetailDto> CompanyBankDetails { get; set; } = new List<CompanyBankDetailDto>();
+    [JsonIgnore]
     public IList<CompanyContactPersonDto> CompanyContactPeople { get; set; } = new List<CompanyContactPersonDto>();
     [JsonIgnore]
     public IList<CompanyDocumentDto> CompanyDocuments { get; set; } = new List<CompanyDocumentDto>();
-    public CompanyTypeDto CompanyType { get; set; } = null!;
+
+    [JsonIgnore]
+    public CompanyTypeDto? CompanyType { get; set; }
     [JsonIgnore]
     public CourierDto? Courier { get; set; }
+    [JsonIgnore]
     public IList<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
+    [JsonIgnore]
     public CompanyDto? BillToParentCompany { get; set; }
+    [JsonIgnore]
     public CompanyDto? ParentCompany { get; set; }
     [JsonIgnore]
     public IList<CompanyDto> BillToParentOfCompanies { get; set; } = new CompanyDto[] { }.ToList();
@@ -212,12 +221,18 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<PersonDto> PeopleNavigation { get; set; } = new List<PersonDto>();
     [JsonIgnore]
-    public RegionDto? Region { get; set; } = null!;
+    public RegionDto? Region { get; set; }
+    [JsonIgnore]
     public RetailerProfileDto? RetailerProfile { get; set; }
-    public RouteDto Route { get; set; } = null!;
+    [JsonIgnore]
+    public RouteDto? Route { get; set; }
+    [JsonIgnore]
     public SupplierDto? Supplier { get; set; }
+    [JsonIgnore]
     public IList<WarehouseDto> Warehouses { get; set; } = new List<WarehouseDto>();
+    [JsonIgnore]
     public IList<ContactDetailDto> ContactDetails { get; set; } = new List<ContactDetailDto>();
+    [JsonIgnore]
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
 public class CompanyAddressDto : BaseDtoType<CompanyAddressDto, Entities.CompanyAddress>
