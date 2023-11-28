@@ -159,7 +159,7 @@ public class BarcodeTypeDto : BaseDtoReferenceType<BarcodeTypeDto, Entities.Barc
 }
 public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 {
-    public new bool? IsActive { get; set; }
+    public new bool IsActive { get; set; } = true;
     public Guid? ParentCompanyId { get; set; }
     public Guid? BillToParentCompanyId { get; set; }
     public int ContextId { get; set; } = 0;
