@@ -22,18 +22,31 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<CompanyType> _companyTypeService;
     private readonly IRepositoryService<CompanyContactPerson> _companyContactPersonsService;
 
+    private readonly IRepositoryService<Bank> _bankService;
+    private readonly IRepositoryService<BankAccountType> _bankAccountTypeService;
+    private readonly IRepositoryService<BankBranch> _bankBranchService;
+    private readonly IRepositoryService<CompanyBankDetail> _companyBankDetailService;
+
     public CompanyService(
-        OMSWMSDbContext context,
+            OMSWMSDbContext context,
             IRepositoryService<Company> repositoryService,
             IRepositoryService<CompanyAddress> companyAddressesService,
             IRepositoryService<CompanyType> companyTypeService,
-            IRepositoryService<CompanyContactPerson> companyContactPersonsService)
+            IRepositoryService<CompanyContactPerson> companyContactPersonsService,
+            IRepositoryService<Bank> bankService,
+            IRepositoryService<BankAccountType> bankAccountTypeService,
+            IRepositoryService<BankBranch> bankBranchService,
+            IRepositoryService<CompanyBankDetail> companyBankDetailService)
     {
         _context = context;
         _repositoryService = repositoryService;
         _companyAddressesService = companyAddressesService;
         _companyTypeService = companyTypeService;
         _companyContactPersonsService = companyContactPersonsService;
+        _bankService = bankService;
+        _bankAccountTypeService = bankAccountTypeService;
+        _bankBranchService = bankBranchService;
+        _companyBankDetailService = companyBankDetailService;
     }
 
     public async Task<Company> CreateCompany(Company model)
@@ -175,4 +188,155 @@ public class CompanyService : ICompanyService
         => await _companyContactPersonsService.GetSingleAsync(filter: e => e.CompanyId == companyId && e.PersonId == personId && e.ContactTypeId == contactTypeId);
     public async Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId)
         => await _companyContactPersonsService.GetAsync(filter: e => e.CompanyId == companyId);
+
+    public async Task<CompanyBankDetail> CreateCompanyBankDetail(CompanyBankDetail model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        await _context.CompanyBankDetails.AddAsync(model);
+        await _context.SaveChangesAsync();
+
+        return model;
+    }
+
+    public async Task<bool> UpdateCompanyBankDetail(CompanyBankDetail model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        _context.CompanyBankDetails.Update(model);
+
+        return await _context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<PageData<Bank>> GetAllBanks(PaginationModel pagination, GetBanksFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<Bank, bool>> query_filter = BuildFilterParams(filter);
+        return await _bankService.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendBankIncludes(),
+                                pagination.SortBy, token);
+    }
+
+    public async Task<PageData<CompanyBankDetail>> GetAllCompanyBanksDetails(PaginationModel pagination, GetCompanyBankDetailsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<CompanyBankDetail, bool>> query_filter = BuildFilterParams(filter);
+        return await _companyBankDetailService.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendCompanyBankDetailsIncludes(),
+                                pagination.SortBy, token);
+    }
+    private static Expression<Func<Bank, bool>> BuildFilterParams(GetBanksFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<Bank, bool>> predicate = e => true;
+
+        if (filter.BankId.HasValue && filter.BankId.Value != null)
+        {
+            predicate = predicate.And(e => e.Id == filter.BankId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+                e.Description.Contains(filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Code))
+        {
+            predicate = predicate.And(e => e.Code.Contains(filter.Code));
+        }
+
+        return predicate;
+    }
+
+    private static Expression<Func<CompanyBankDetail, bool>> BuildFilterParams(GetCompanyBankDetailsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<CompanyBankDetail, bool>> predicate = e => true;
+
+        if (filter.Id.HasValue && filter.Id.Value != null)
+        {
+            predicate = predicate.And(e => e.Id == filter.Id.Value);
+        }
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)
+        {
+            predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
+        }
+
+        if (filter.BankAccountTypeId.HasValue && filter.BankAccountTypeId.Value != null)
+        {
+            predicate = predicate.And(e => e.BankAccountTypeId == filter.BankAccountTypeId.Value);
+        }
+
+        if (filter.BankBranchId.HasValue && filter.BankBranchId.Value != null)
+        {
+            predicate = predicate.And(e => e.BankBranchId == filter.BankBranchId.Value);
+        }
+
+        if (filter.BankId.HasValue && filter.BankId.Value != null)
+        {
+            predicate = predicate.And(e => e.BankId == filter.BankId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+                e.AccountNo.Contains(filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.AccountNo))
+        {
+            predicate = predicate.And(e => e.AccountNo.Contains(filter.AccountNo));
+        }
+
+        return predicate;
+    }
+    public async Task<Bank> GetBankById(int id)
+        => await _bankService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendBankIncludes());
+
+    public async Task<CompanyBankDetail> GetCompanyBankDetails(Guid companyId, int bankId, int bankAccountTypeId, int bankBranchId)
+        => await _companyBankDetailService.GetSingleAsync(
+                            includeFunc: query => query.Include(e => e.Company).Include(e => e.Bank).Include(e => e.BankAccountType).Include(e => e.BankBranch),
+                            filter: e => e.CompanyId == companyId && e.BankId == bankId && e.BankAccountTypeId == bankAccountTypeId && e.BankBranchId == bankBranchId);
+
+    public async Task<IEnumerable<BankBranch>> GetBankBranchesByBankId(int bankId)
+        => await _bankBranchService.GetAsync(
+                            includeFunc: query => query,
+                            filter: e => e.BankId == bankId);
+    public async Task<IEnumerable<CompanyBankDetail>> GetAllCompanyBankDetailsByCompanyId(Guid companyId)
+        => await _companyBankDetailService.GetAsync(
+                            includeFunc: query => query.Include(e => e.Company).Include(e => e.Bank).Include(e => e.BankAccountType).Include(e => e.BankBranch),
+                            filter: e => e.CompanyId == companyId && e.IsActive);
+
+
+    public async Task<BankAccountType> GetBankAccountTypeById(int id)
+        => await _bankAccountTypeService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendIncludes());
+
+    public async Task<BankBranch> GetBankBranchById(int id)
+        => await _bankBranchService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendIncludes());
+
+    public async Task<CompanyBankDetail> GetCompanyBankDetailById(Guid id)
+        => await _companyBankDetailService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendCompanyBankDetailsIncludes());
+
+    public async Task<IEnumerable<BankAccountType>> GetAllBankAccountTypes()
+    => await _bankAccountTypeService.GetAsync(filter: e => e.IsActive);
+
 }

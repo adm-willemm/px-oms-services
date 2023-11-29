@@ -219,5 +219,33 @@ namespace BuildingBlocks.Infrastructure.Extensions
                     .Include(r => r.JobCardType)
                     .Include(r => r.JobCardStatusChanges);
         }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Bank> ExtendBankIncludes(this IQueryable<Bank> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.CompanyBankDetails);
+
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CompanyBankDetail> ExtendCompanyBankDetailsIncludes(this IQueryable<CompanyBankDetail> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Bank)
+                        .Include(c => c.BankAccountType)
+                        .Include(c => c.BankBranch)
+                        .Include(c => c.Company);
+        }
     }
 }
