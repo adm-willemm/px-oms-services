@@ -34,8 +34,8 @@ services:
     container_name: oms.wms.casemanagement.api
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      #- ConnectionStrings:oms-wms-conn=Server=ithubatestserver.cgnhbdkxumoc.eu-north-1;Initial Catalog=PX_WMS;User Id=admin;Password=Password12;TrustServerCertificate=True
-      #- ConnectionStrings:oms-wms-conn=Server=mssql-server,1433;Initial Catalog=PX_WMS;Integrated Security=False;TrustServerCertificate=true;User Id=sa;Password=Passw0rd!
+      #- ConnectionStrings:oms-wms-conn=Server=ithubatestserver.cgnhbdkxumoc.eu-north-1;Initial Catalog=PX_OMS;User Id=admin;Password=Password12;TrustServerCertificate=True
+      #- ConnectionStrings:oms-wms-conn=Server=mssql-server,1433;Initial Catalog=PX_OMS;Integrated Security=False;TrustServerCertificate=true;User Id=sa;Password=Passw0rd!
     depends_on:
         - mssql_server
     restart: always
@@ -46,7 +46,7 @@ services:
     container_name: oms.wms.company.api
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      #- ConnectionStrings:oms-wms-conn=Server=mssql-server,1433;Initial Catalog=PX_WMS;Integrated Security=False;TrustServerCertificate=true;User Id=sa;Password=Passw0rd!
+      #- ConnectionStrings:oms-wms-conn=Server=mssql-server,1433;Initial Catalog=PX_OMS;Integrated Security=False;TrustServerCertificate=true;User Id=sa;Password=Passw0rd!
     depends_on:
         - mssql_server
     restart: always
