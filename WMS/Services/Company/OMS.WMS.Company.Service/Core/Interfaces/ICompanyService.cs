@@ -18,4 +18,25 @@ public interface ICompanyService
     Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId);
     Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId);
     Task<IEnumerable<CompanyType>> GetCompanyTypes();
+
+    Task<Bank> GetBankById(int id);
+    Task<PageData<Bank>> GetAllBanks(PaginationModel Pagination, Data.Filters.GetBanksFilter filter, CancellationToken token = default);
+    Task<bool> UpdateCompanyBankDetail(CompanyBankDetail model);
+
+    Task<CompanyBankDetail> CreateCompanyBankDetail(CompanyBankDetail model);
+    Task<CompanyBankDetail> GetCompanyBankDetails(Guid companyId, int bankId, int bankAccountTypeId, int bankBranchId);
+
+    Task<IEnumerable<BankBranch>> GetBankBranchesByBankId(int bankId);
+
+    Task<PageData<CompanyBankDetail>> GetAllCompanyBanksDetails(PaginationModel Pagination, Data.Filters.GetCompanyBankDetailsFilter filter, CancellationToken token = default);
+
+    Task<IEnumerable<CompanyBankDetail>> GetAllCompanyBankDetailsByCompanyId(Guid companyId);
+
+    Task<BankAccountType> GetBankAccountTypeById(int id);
+
+    Task<BankBranch> GetBankBranchById(int id);
+
+    Task<CompanyBankDetail> GetCompanyBankDetailById(Guid id);
+
+    Task<IEnumerable<BankAccountType>> GetAllBankAccountTypes();
 }

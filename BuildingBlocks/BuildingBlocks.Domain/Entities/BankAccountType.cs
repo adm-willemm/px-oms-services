@@ -7,8 +7,6 @@ public partial class BankAccountType
 {
     public int Id { get; set; }
 
-    public int BankId { get; set; }
-
     public string Code { get; set; } = null!;
 
     public string Description { get; set; } = null!;
