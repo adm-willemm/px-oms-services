@@ -46,6 +46,7 @@ public class StartUp
         services.AddTransient<IRetailerNoteService, RetailerNoteService>();
         services.AddTransient<ISupplierService, SupplierService>();
         services.AddTransient<IRegionService, RegionService>();
+        services.AddTransient<IProvinceService, ProvinceService>();
         services.AddTransient<IReportManager, ReportManager>();
         services.AddAuthorization();
 
