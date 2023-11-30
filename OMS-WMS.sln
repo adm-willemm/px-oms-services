@@ -1,4 +1,5 @@
-﻿Microsoft Visual Studio Solution File, Format Version 12.00
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.4.33213.308
 MinimumVisualStudioVersion = 10.0.40219.1
@@ -106,6 +107,8 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Utilities.Service", "WMS\Services\Utilities\OMS.WMS.Utilities.Service\OMS.WMS.Utilities.Service.csproj", "{E2DEF283-3C9E-4273-9652-98632879EC93}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.UserProfile.Service", "WMS\Services\UserProfile\OMS.WMS.UserProfile.Service\OMS.WMS.UserProfile.Service.csproj", "{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BuildingBlocks.Data", "BuildingBlocks\BuildingBlocks.Data\BuildingBlocks.Data.csproj", "{9AC3C163-46FF-4667-B03E-5941BF112929}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -229,6 +232,10 @@ Global
 		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9AC3C163-46FF-4667-B03E-5941BF112929}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9AC3C163-46FF-4667-B03E-5941BF112929}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9AC3C163-46FF-4667-B03E-5941BF112929}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9AC3C163-46FF-4667-B03E-5941BF112929}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -279,6 +286,7 @@ Global
 		{F9697F39-E002-40C4-A1D8-68F8EE93737D} = {45E63418-2BCB-4C49-9BDF-E78E4C5836E9}
 		{E2DEF283-3C9E-4273-9652-98632879EC93} = {70D5AF25-8C98-42CF-8F5A-FA22F25644FC}
 		{AEF0B671-F4B5-4F5E-8800-ED8114C28EBF} = {A64FB743-5227-442C-871C-61EA565251C9}
+		{9AC3C163-46FF-4667-B03E-5941BF112929} = {0E207D69-0CF6-4033-B917-3137037388A9}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DB973B00-228F-40A0-B60F-A252F5F9FBF7}

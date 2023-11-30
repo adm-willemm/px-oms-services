@@ -21,23 +21,23 @@ public partial class Person
 
     public string Surname { get; set; } = null!;
 
-    public string OtherName { get; set; } = null!;
+    public string? OtherName { get; set; }
 
     public DateTime? DOB { get; set; }
 
-    public string IDNumber { get; set; } = null!;
+    public string? IDNumber { get; set; }
 
-    public string PassportNumber { get; set; } = null!;
+    public string? PassportNumber { get; set; }
 
-    public string EmployeeNumber { get; set; } = null!;
+    public string? EmployeeNumber { get; set; }
 
-    public string Department { get; set; } = null!;
+    public string? Department { get; set; }
 
     public int? mig_comp_id { get; set; }
 
     public int? mig_pers_id { get; set; }
 
-    public string mig_pers_type { get; set; } = null!;
+    public string? mig_pers_type { get; set; }
 
     public bool IsDeleted { get; set; }
 

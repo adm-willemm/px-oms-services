@@ -1,6 +1,5 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
-using System.Linq.Expressions;
 
 namespace OMS.WMS.Data;
 
@@ -3012,5 +3011,3 @@ public partial class OMSWMSDbContext : DbContext
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }
-
-
