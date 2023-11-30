@@ -5,6 +5,7 @@ using OMS.WMS.Company.Service.Command.Company;
 
 namespace OMS.WMS.Company.Service.Handler.Companies;
 using BuildingBlocks.Domain.Entities;
+using OMS.WMS.Company.Data.Validators.Company;
 
 public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, OMSResponse>
 {
@@ -16,6 +17,10 @@ public class CreateCompanyHandler : IRequestHandler<CreateCompanyCommand, OMSRes
 
     public async Task<OMSResponse> Handle(CreateCompanyCommand command, CancellationToken cancellationToken)
     {
+        var validationResult = new CreateCompanyRequestValidator().Validate(command.model);
+        if (!validationResult.IsValid)
+            return OMSResponse.BadRequestResponse(validationResult.Errors);
+
         var instance = await _companyService.CreateCompany(command.model.Adapt<Company>());
         if (instance != null)
             return OMSResponse.SuccessResponse(instance.Adapt<CompanyDto>());
