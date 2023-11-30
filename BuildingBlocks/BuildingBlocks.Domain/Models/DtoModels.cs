@@ -41,13 +41,14 @@ public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
     public string? City { get; set; }
     public int? ProvinceId { get; set; }
     public string GPSCoOrdinates { get; set; } = null!;
-    public string SalesArea { get; set; } = null!;
+    public string? SalesArea { get; set; } = null!;
     public int? mig_addr_id { get; set; }
 
     [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
     [JsonIgnore]
     public IList<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
+    [JsonIgnore]
     public ProvinceDto? Province { get; set; }
 }
 public class AddressTypeDto : BaseDtoReferenceType<AddressTypeDto, Entities.AddressType>
@@ -242,7 +243,9 @@ public class CompanyAddressDto : BaseDtoType<CompanyAddressDto, Entities.Company
     public int AddressTypeId { get; set; }
     public bool IsPrimary { get; set; }
 
-    public AddressDto Address { get; set; } = null!;
+    [JsonIgnore]
+    public AddressDto? Address { get; set; } = null!;
+    [JsonIgnore]
     public AddressTypeDto AddressType { get; set; } = null!;
     [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
@@ -1097,7 +1100,7 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public int RetailerTypeId { get; set; }
 
-    public string RetailerId { get; internal set; } = "";
+    public string RetailerId { get; set; } = "";
 
     public string? ReportToRetailerId { get; set; }
 
