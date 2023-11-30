@@ -28,10 +28,6 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<BankBranch> _bankBranchService;
     private readonly IRepositoryService<CompanyBankDetail> _companyBankDetailService;
 
-    private readonly IRepositoryService<RetailerProfile> _retailerProfileService;
-    private readonly IRepositoryService<Supplier> _supplierProfileService;
-    private readonly IRepositoryService<Courier> _courierProfileService;
-
     public CompanyService(
             OMSWMSDbContext context,
             IRepositoryService<Company> repositoryService,
@@ -41,10 +37,7 @@ public class CompanyService : ICompanyService
             IRepositoryService<Bank> bankService,
             IRepositoryService<BankAccountType> bankAccountTypeService,
             IRepositoryService<BankBranch> bankBranchService,
-            IRepositoryService<CompanyBankDetail> companyBankDetailService,
-            IRepositoryService<RetailerProfile> retailerProfileService,
-            IRepositoryService<Supplier> supplierProfileService,
-            IRepositoryService<Courier> courierProfileService)
+            IRepositoryService<CompanyBankDetail> companyBankDetailService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -55,9 +48,6 @@ public class CompanyService : ICompanyService
         _bankAccountTypeService = bankAccountTypeService;
         _bankBranchService = bankBranchService;
         _companyBankDetailService = companyBankDetailService;
-        _retailerProfileService = retailerProfileService;
-        _supplierProfileService = supplierProfileService;
-        _courierProfileService = courierProfileService;
 
     }
 
