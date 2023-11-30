@@ -18,6 +18,6 @@ public class GetAllAddressesHandler : IRequestHandler<GetAllAddressesQuery, OMSR
     public async Task<OMSResponse> Handle(GetAllAddressesQuery query, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetAddresses(query.Page, query.PageSize);
-        return OMSResponse.CustomExistsResponse(response.Adapt<List<AddressDto>>());
+        return OMSResponse.CustomExistsResponse(response.Item1);
     }
 }
