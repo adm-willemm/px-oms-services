@@ -863,11 +863,11 @@ public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public int? DesignationId { get; set; }
     public string FirstName { get; set; } = null!;
     public string Surname { get; set; } = null!;
-    public string OtherName { get; set; } = null!;
+    public string? OtherName { get; set; } = null!;
     public DateTime? DOB { get; set; }
-    public string IDNumber { get; set; } = null!;
-    public string PassportNumber { get; set; } = null!;
-    public string EmployeeNumber { get; set; } = null!;
+    public string? IDNumber { get; set; } = null!;
+    public string? PassportNumber { get; set; } = null!;
+    public string? EmployeeNumber { get; set; } = null!;
     public string Department { get; set; } = null!;
     public int? mig_pers_id { get; set; }
 
@@ -880,21 +880,24 @@ public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
     [JsonIgnore]
-    public CompanyDto Company { get; set; } = null!;
+    public CompanyDto? Company { get; set; } = null!;
     [JsonIgnore]
     public IList<CompanyContactPersonDto> CompanyContactPeople { get; set; } = new List<CompanyContactPersonDto>();
     [JsonIgnore]
     public IList<CourierDriverDto> CourierDrivers { get; set; } = new List<CourierDriverDto>();
     [JsonIgnore]
-    public DesignationDto Designation { get; set; } = null!;
+    public DesignationDto? Designation { get; set; } = null!;
     [JsonIgnore]
     public IList<DeviceUserDto> DeviceUsers { get; set; } = new List<DeviceUserDto>();
-    public GenderDto Gender { get; set; } = null!;
+    [JsonIgnore]
+    public GenderDto? Gender { get; set; } = null!;
     [JsonIgnore]
     public IList<MobileWarehouseDto> MobileWarehouses { get; set; } = new List<MobileWarehouseDto>();
     [JsonIgnore]
     public IList<PersonContactDetailDto> PersonContactDetails { get; set; } = new List<PersonContactDetailDto>();
-    public TitleDto Title { get; set; } = null!;
+    [JsonIgnore]
+    public TitleDto? Title { get; set; } = null!;
+    [JsonIgnore]
     public UserProfileDto? UserProfile { get; set; }
     [JsonIgnore]
     public IList<CRMTeamDto> CRMTeams { get; set; } = new List<CRMTeamDto>();
