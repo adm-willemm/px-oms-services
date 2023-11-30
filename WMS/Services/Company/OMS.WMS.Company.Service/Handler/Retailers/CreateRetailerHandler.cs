@@ -23,6 +23,11 @@ public class CreateRetailerHandler : IRequestHandler<CreateRetailerCommand, OMSR
         if (result != null)
             return OMSResponse.CustomExistsResponse(result.Adapt<RetailerProfileDto>(), CustomResponseMessages.AlreadyExists("Retailer"));
 
+        command.model.Id = Guid.NewGuid();
+        var instance = await _retailerService.CreateRetailerProfile(command.model.Adapt<RetailerProfile>());
+        if (instance != null)
+            return OMSResponse.SuccessResponse(instance.Adapt<RetailerProfileDto>());
+
         return OMSResponse.CustomResponse(false);
     }
 }
