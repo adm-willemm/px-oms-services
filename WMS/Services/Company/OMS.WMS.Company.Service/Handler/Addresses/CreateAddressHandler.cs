@@ -20,9 +20,9 @@ public class CreateAddressHandler : IRequestHandler<CreateAddressCommand, OMSRes
     public async Task<OMSResponse> Handle(CreateAddressCommand command, CancellationToken cancellationToken)
     {
         var instance = await _addressService.CreateAddress(command.model.Adapt<Address>());
-        if (instance.IsNull())
-            return OMSResponse.SuccessResponse(instance.Adapt<AddressDto>());
-
+        if (instance.IsNotNull())
+            return OMSResponse.SuccessResponse(instance.Adapt<AddressDto>());   
+            
         return OMSResponse.CustomResponse(false);
     }
 }
