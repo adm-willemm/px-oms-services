@@ -16,6 +16,8 @@ public class GetAllCompanyContactsHandler : IRequestHandler<GetAllCompanyContact
 
     public async Task<OMSResponse> Handle(GetAllCompanyContactsQuery query, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse(await _companyService.GetAllCompanyContacts(query.CompanyId), "No Company Contact record/s found!");
+        var response = await _companyService.GetAllCompanyContacts(query.CompanyId);        
+       
+        return OMSResponse.CustomExistsResponse(response, "No Company Contact record/s found!");
     }
 }
