@@ -24,7 +24,7 @@ public class CreatePersonHandler : IRequestHandler<CreatePersonCommand, OMSRespo
 
         instance = await _contactService.CreatePerson(command.model.Adapt<Person>());
         if (instance != null)
-            return OMSResponse.SuccessResponse(instance.Adapt<PersonDto>());
+            return OMSResponse.SuccessResponse(instance);
 
         return OMSResponse.CustomResponse(false);
     }
