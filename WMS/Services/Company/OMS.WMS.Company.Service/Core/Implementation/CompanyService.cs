@@ -12,6 +12,7 @@ using System.Threading;
 using System.Collections.Generic;
 using OMS.WMS.Company.Data.Filters;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Domain.Enums;
 
 public class CompanyService : ICompanyService
 {
@@ -47,6 +48,7 @@ public class CompanyService : ICompanyService
         _bankAccountTypeService = bankAccountTypeService;
         _bankBranchService = bankBranchService;
         _companyBankDetailService = companyBankDetailService;
+
     }
 
     public async Task<Company> CreateCompany(Company model)
@@ -54,9 +56,72 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
+        model.Id = Guid.NewGuid();
+
         await _context.Companies.AddAsync(model);
-        if (await _context.SaveChangesAsync() == 1)
+
+        if (model.ContextId != null)
+        {
+            var contextId = model?.ContextId ?? 0;
+            if (contextId == ((int)CompanyContextIdFilter.Retailer))
+            {
+                //*****Add Default Company Context Retailer
+                var retailerProfile = new RetailerProfile()
+                {
+                    CompanyId = model.Id,
+                    RetailerStatusId = 1,
+                    RetailerTypeId = 1,
+                    RetailerId = "00000",
+                    Code = "000",
+                    OnlineType = "Retailer",
+                    OnlinePriv = "000",
+                    DepositAmount = "0",
+
+                    CommissionClass = "0",
+                    CashingType = "0",
+                    MagisterialDistrict = "0",
+
+                    IsActive = true,
+                    Created = model.Created,
+                    CreatedBy = model.CreatedBy,
+                    Modified = model.Modified,
+                    ModifiedBy = model.ModifiedBy,
+                    IsDeleted = false
+
+                };
+                await _context.RetailerProfiles.AddAsync(retailerProfile);
+
+            }
+            else if (contextId == ((int)CompanyContextIdFilter.Supplier))
+            {
+                //*****Add Default Company Context Supplier
+                var supplierProfile = new Supplier()
+                {
+                    CompanyId = model.Id,
+                    Code = "000",
+                    Description = model.CompanyName
+                };
+                await _context.Suppliers.AddAsync(supplierProfile);
+            }
+            else if (contextId == ((int)CompanyContextIdFilter.Courier))
+            {
+                //*****Add Default Company Context Courier
+                var courierProfile = new Courier()
+                {
+                    CompanyId = model.Id,
+                    HasSLA = false
+                };
+                await _context.Couriers.AddAsync(courierProfile);
+            }
+            
+        }
+
+        var countOfSavedEntities = await _context.SaveChangesAsync();
+
+        if (countOfSavedEntities == 2)
+        {
             return model;
+        }   
 
         return null;
     }
