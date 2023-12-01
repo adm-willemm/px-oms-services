@@ -16,6 +16,6 @@ public class GetSinglePersonByIdHandler : IRequestHandler<GetSinglePersonByIdQue
     public async Task<OMSResponse> Handle(GetSinglePersonByIdQuery query, CancellationToken cancellationToken)
     {
         var response = await _contactService.GetPersonByPersonId(query.PersonId);
-        return OMSResponse.CustomExistsResponse(response.Adapt<PersonDto>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }

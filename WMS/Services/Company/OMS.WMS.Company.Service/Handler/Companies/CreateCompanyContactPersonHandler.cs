@@ -20,11 +20,11 @@ public class CreateCompanyContactPersonHandler : IRequestHandler<CreateCompanyCo
     {
         var instance = await _companyService.GetCompanyContactPerson(command.model.CompanyId, command.model.PersonId, command.model.ContactTypeId);
         if (instance != null)
-            return OMSResponse.RecordExistsConflictResponse(instance.Adapt<CompanyContactPersonDto>(), "Company Contact Person already exists!");
+            return OMSResponse.RecordExistsConflictResponse(instance, "Company Contact Person already exists!");
 
         instance = await _companyService.CreateCompanyContactPerson(command.model.Adapt<CompanyContactPerson>());
         if (instance != null)
-            return OMSResponse.SuccessResponse(instance.Adapt<CompanyContactPersonDto>());
+            return OMSResponse.SuccessResponse(instance);
 
         return OMSResponse.CustomResponse(false);
     }
