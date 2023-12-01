@@ -246,9 +246,9 @@ public class CompanyAddressDto : BaseDtoType<CompanyAddressDto, Entities.Company
     [JsonIgnore]
     public AddressDto? Address { get; set; } = null!;
     [JsonIgnore]
-    public AddressTypeDto AddressType { get; set; } = null!;
+    public AddressTypeDto? AddressType { get; set; } = null!;
     [JsonIgnore]
-    public CompanyDto Company { get; set; } = null!;
+    public CompanyDto? Company { get; set; } = null!;
 }
 
 public partial class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, Entities.CompanyBankDetail>
@@ -276,9 +276,11 @@ public class CompanyContactPersonDto : BaseDtoType<CompanyContactPersonDto, Enti
     public bool IsPrimary { get; set; }
 
     [JsonIgnore]
-    public CompanyDto Company { get; set; } = null!;
-    public ContactTypeDto ContactType { get; set; } = null!;
-    public PersonDto Person { get; set; } = null!;
+    public CompanyDto? Company { get; set; } = null!;
+    [JsonIgnore]
+    public ContactTypeDto? ContactType { get; set; } = null!;
+    [JsonIgnore]
+    public PersonDto? Person { get; set; } = null!;
 }
 public partial class CompanyDocumentDto : BaseDtoType<CompanyDocumentDto, Entities.CompanyDocument>
 {
