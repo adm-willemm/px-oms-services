@@ -23,7 +23,5 @@ public partial class DeviceStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<DeviceUser> DeviceUsers { get; } = new List<DeviceUser>();
-
     public virtual ICollection<Device> Devices { get; } = new List<Device>();
 }

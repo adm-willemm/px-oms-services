@@ -67,13 +67,11 @@ public partial class Person
 
     public virtual Designation? Designation { get; set; }
 
-    public virtual ICollection<DeviceUser> DeviceUsers { get; } = new List<DeviceUser>();
-
     public virtual Gender Gender { get; set; } = null!;
 
-    public virtual ICollection<MobileWarehouse> MobileWarehouses { get; } = new List<MobileWarehouse>();
-
     public virtual ICollection<PersonContactDetail> PersonContactDetails { get; } = new List<PersonContactDetail>();
+
+    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
 
     public virtual Title Title { get; set; } = null!;
 

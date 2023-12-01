@@ -20,7 +20,7 @@ public class UpdateCourierDriverStatusHandler : IRequestHandler<UpdateCourierDri
             return OMSResponse.CustomObjectExistsResponse(result);
 
         if (!await _courierDriverService.UpdateCourierDriver(request.CourierDriverDto.Adapt<CourierDriver>()))
-           return OMSResponse.CustomResponse(false, CustomResponseMessages.NotUpdated("Courier Driver"));
+           return OMSResponse.CustomResponse(false, CustomResponseMessages.NotUpdated("Company Driver"));
 
         return OMSResponse.SuccessResponse(request.CourierDriverDto);
     }

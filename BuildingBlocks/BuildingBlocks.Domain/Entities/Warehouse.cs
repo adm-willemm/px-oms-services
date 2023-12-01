@@ -57,13 +57,15 @@ public partial class Warehouse
 
     public virtual Company Company { get; set; } = null!;
 
+    public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
+
     public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
 
     public virtual ICollection<Warehouse> InverseParentWarehouse { get; } = new List<Warehouse>();
 
-    public virtual ICollection<MobileWarehouse> MobileWarehouses { get; } = new List<MobileWarehouse>();
-
     public virtual Warehouse? ParentWarehouse { get; set; }
+
+    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
 
     public virtual Region Region { get; set; } = null!;
 

@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Enums;
-using Microsoft.AspNetCore.Mvc.ModelBinding;
+﻿using BuildingBlocks.Domain.Entities;
 using System.Text.Json.Serialization;
 
 namespace BuildingBlocks.Domain.Models;
@@ -209,7 +208,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public CourierDto? Courier { get; set; }
     [JsonIgnore]
-    public IList<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
+    public IList<CourierDriverDto>? CourierDrivers { get; } = null;
     [JsonIgnore]
     public CompanyDto? BillToParentCompany { get; set; }
     [JsonIgnore]
@@ -218,7 +217,6 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public IList<CompanyDto> BillToParentOfCompanies { get; set; } = new CompanyDto[] { }.ToList();
     [JsonIgnore]
     public IList<CompanyDto> ParentOfCompanies { get; set; } = new CompanyDto[] { }.ToList();
-
     [JsonIgnore]
     public IList<PersonDto> PeopleNavigation { get; set; } = new List<PersonDto>();
     [JsonIgnore]
@@ -338,20 +336,22 @@ public class CourierDto : BaseDtoType<CourierDto, Entities.Courier>
 
     [JsonIgnore]
     public CompanyDto Company { get; set; } = null!;
-    public IList<CourierDriverDto> CourierDrivers { get; set; } = new List<CourierDriverDto>();
 }
 public class CourierDriverDto : BaseDtoType<CourierDriverDto, Entities.CourierDriver>
 {
     public Guid CourierId { get; set; }
+    public Guid WarehouseId { get; set; }
     public Guid PersonId { get; set; }
 
-    public string IdCardScan { get; set; } = null!;
-    public string VehicleLicenseScan { get; set; } = null!;
+    public string IdCardScan { get; set; } = "";
     public string CellNumber { get; set; } = null!;
-    public bool HasFlags { get; set; }
 
-    public CourierDto Courier { get; set; } = null!;
-    public PersonDto Person { get; set; } = null!;
+    [JsonIgnore]
+    public CompanyDto? Courier { get; set; } = null;
+    [JsonIgnore]
+    public PersonDto? Person { get; set; } = null;
+    [JsonIgnore]
+    public WarehouseDto? Warehouse { get; set; } = null;
 }
 public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 {
@@ -578,34 +578,29 @@ public class DesignationDto : BaseDtoReferenceType<DesignationDto, Entities.Desi
 }
 public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
 {
-    public Guid CompanyId { get; set; }
     public int DeviceStatusId { get; set; }
-    public int DeviceTypeId { get; set; }
     public string SerialNo { get; set; } = null!;
-    public string Make { get; set; } = null!;
-    public string Model { get; set; } = null!;
+    public string Brand { get; set; } = null!;
+    public string DeviceName { get; set; } = null!;
+    public string DeviceType { get; set; } = null!;
+    public string YearClass { get; set; } = null!;
+    public string Manufacturer { get; set; } = null!;
+    public string ModelName { get; set; } = null!;
+    public string BuildId { get; set; } = null!;
+    public string OSName { get; set; } = null!;
+    public string OSVersion { get; set; } = null!;
     public string IMEI_1 { get; set; } = null!;
     public string IMEI_2 { get; set; } = null!;
-    public string? AppVersion { get; set; }
-    public string PlatformVersion { get; set; } = null!;
 
     [JsonIgnore]
-    public CompanyDto Company { get; set; } = null!;
     public DeviceStatusDto DeviceStatus { get; set; } = null!;
-    public DeviceTypeDto DeviceType { get; set; } = null!;
     [JsonIgnore]
-    public IList<DeviceUserDto> DeviceUsers { get; set; } = new List<DeviceUserDto>();
+    public IList<PersonDeviceDto> PersonDevices { get; } = new List<PersonDeviceDto>();
 }
 public class DeviceStatusDto : BaseDtoReferenceType<DeviceStatusDto, Entities.DeviceStatus>
 {
     [JsonIgnore]
-    public IList<DeviceUserDto> DeviceUsers { get; set; } = new List<DeviceUserDto>();
-    [JsonIgnore]
     public List<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
-}
-public class DeviceTypeDto : BaseDtoReferenceType<DeviceTypeDto, Entities.DeviceType>
-{
-    public IList<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
 }
 public class DeviceUserDto : BaseDtoReferenceType<DeviceUserDto, Entities.DeviceUser>
 {
@@ -895,13 +890,12 @@ public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     [JsonIgnore]
     public DesignationDto? Designation { get; set; } = null!;
     [JsonIgnore]
-    public IList<DeviceUserDto> DeviceUsers { get; set; } = new List<DeviceUserDto>();
-    [JsonIgnore]
     public GenderDto? Gender { get; set; } = null!;
     [JsonIgnore]
-    public IList<MobileWarehouseDto> MobileWarehouses { get; set; } = new List<MobileWarehouseDto>();
+    public IList<PersonContactDetailDto>? PersonContactDetails { get; } = null;
     [JsonIgnore]
-    public IList<PersonContactDetailDto> PersonContactDetails { get; set; } = new List<PersonContactDetailDto>();
+    public IList<PersonDeviceDto>? PersonDevices { get; } = null;
+
     [JsonIgnore]
     public TitleDto? Title { get; set; } = null!;
     [JsonIgnore]
@@ -919,6 +913,20 @@ public partial class PersonContactDetailDto : BaseDtoType<PersonContactDetailDto
 
     public ContactDetailDto ContactDetail { get; set; } = null!;
     public PersonDto Person { get; set; } = null!;
+}
+public partial class PersonDeviceDto : BaseDtoType<PersonDeviceDto, Entities.PersonDevice>
+{
+    public Guid PersonId { get; set; }
+
+    public Guid DeviceId { get; set; }
+
+    public Guid WarehouseId { get; set; }
+
+    public DeviceDto? Device { get; set; }
+
+    public PersonDto? Person { get; set; }
+
+    public WarehouseDto? Warehouse { get; set; }
 }
 public class PhotoDto : BaseDtoType<PhotoDto, Entities.Photo>
 {
@@ -1536,13 +1544,16 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     [JsonIgnore]
     public CompanyDto? Company { get; set; }
     [JsonIgnore]
+    public IList<CourierDriverDto>? CourierDrivers { get; }
+    [JsonIgnore]
     public IList<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
     [JsonIgnore]
     public IList<WarehouseDto> InverseParentWarehouse { get; set; } = new List<WarehouseDto>();
+
     [JsonIgnore]
-    public IList<MobileWarehouseDto> MobileWarehouses { get; set; } = new List<MobileWarehouseDto>();
+    public virtual Warehouse? ParentWarehouse { get; set; }
     [JsonIgnore]
-    public WarehouseDto? ParentWarehouse { get; set; }
+    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
     [JsonIgnore]
     public RegionDto? Region { get; set; }
     [JsonIgnore]

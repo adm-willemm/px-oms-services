@@ -113,7 +113,7 @@ public partial class Company
 
     public virtual Courier? Courier { get; set; }
 
-    public virtual ICollection<Device> Devices { get; } = new List<Device>();
+    public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
 
     public virtual ICollection<Company> InverseBillToParentCompany { get; } = new List<Company>();
 

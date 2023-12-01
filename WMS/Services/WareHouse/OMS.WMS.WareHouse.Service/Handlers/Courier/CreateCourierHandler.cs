@@ -18,7 +18,7 @@ public class CreateCourierHandler : IRequestHandler<CreateCourierCommand, OMSRes
     {
         var result = await _courierService.GetCourierByCompanyId(request.CourierDto.CompanyId);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result.Adapt<CourierDto>(), CustomResponseMessages.AlreadyExists("Courier"));
+            return OMSResponse.CustomExistsResponse(result.Adapt<CourierDto>(), CustomResponseMessages.AlreadyExists("Company"));
 
         result = await _courierService.CreateCourier(request.CourierDto.Adapt<Courier>());
         if (result.IsNull())

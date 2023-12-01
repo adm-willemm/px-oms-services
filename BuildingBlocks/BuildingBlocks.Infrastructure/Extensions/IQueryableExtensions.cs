@@ -135,7 +135,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         {
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.InverseParentWarehouse)
-                        .Include(c => c.MobileWarehouses)
+                        .Include(c => c.PersonDevices)
                         .Include(c => c.ParentWarehouse)
                         .Include(c => c.Region).ThenInclude(c => c.Province)
                         .Include(c => c.WarehouseBarcodes)
@@ -165,7 +165,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         public static IQueryable<Courier> ExtendCourierIncludes(this IQueryable<Courier> query)
         {
             return query.Include(c => c.Company)
-                        .Include(c => c.CourierDrivers);
+                        .Include(c => c.Company).ThenInclude(c => c.CourierDrivers);
         }
 
         /// <summary>
@@ -176,7 +176,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <returns>modified query</returns>
         public static IQueryable<Device> ExtendDeviceIncludes(this IQueryable<Device> query)
         {
-            return query.Include(c => c.Company)
+            return query.Include(c => c.PersonDevices)
                         .Include(c => c.DeviceStatus)
                         .Include(c => c.DeviceType);
         }
@@ -189,7 +189,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <returns>modified query</returns>
         public static IQueryable<CourierDriver> ExtendCourierDriverIncludes(this IQueryable<CourierDriver> query)
         {
-            return query.Include(c => c.Courier)
+            return query.Include(c => c.Company)
                         .Include(c => c.Person);
         }
 
