@@ -44,6 +44,8 @@ public class CreateMobileWarehouseHandler : IRequestHandler<CreateMobileWarehous
         if (vehicleTypeExist.IsNull())
             return OMSResponse.CustomExistsResponse(vehicleTypeExist, CustomResponseMessages.NotFound("Vehicle Type"));
 
+        request.MobileWarehouseDto.Id = Guid.NewGuid();
+
         var createWareHouseResponse = await _mobileWarehouseService.CreateMobileWarehouse(request.MobileWarehouseDto.Adapt<MobileWarehouse>());
         if (createWareHouseResponse.IsNull())
             return OMSResponse.CustomResponse(false, CustomResponseMessages.NotCreated("Mobile Warehouse"));
