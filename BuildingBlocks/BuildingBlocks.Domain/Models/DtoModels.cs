@@ -849,10 +849,12 @@ public class MobileWarehouseDto : BaseDtoType<MobileWarehouseDto, Entities.Mobil
     public int VehicelTypeId { get; set; }
     public string MakeModel { get; set; } = null!;
     public string RegistrationNo { get; set; } = null!;
-
-    public PersonDto Person { get; set; } = null!;
-    public VehicleTypeDto VehicelType { get; set; } = null!;
-    public WarehouseDto Warehouse { get; set; } = null!;
+    [JsonIgnore]
+    public PersonDto? Person { get; set; }
+    [JsonIgnore]
+    public VehicleTypeDto? VehicelType { get; set; }
+    [JsonIgnore]
+    public WarehouseDto? Warehouse { get; set; }
 }
 public partial class PaymentMethodDto : BaseDtoReferenceType<PaymentMethodDto, Entities.PaymentMethod>
 {
@@ -1530,7 +1532,7 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     [JsonIgnore]
     public IList<ApprovalHeaderDto> ApprovalHeaders { get; set; } = new List<ApprovalHeaderDto>();
     [JsonIgnore]
-    public CompanyDto Company { get; set; } = null!;
+    public CompanyDto? Company { get; set; }
     [JsonIgnore]
     public IList<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
     [JsonIgnore]
@@ -1540,7 +1542,7 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     [JsonIgnore]
     public WarehouseDto? ParentWarehouse { get; set; }
     [JsonIgnore]
-    public RegionDto Region { get; set; } = null!;
+    public RegionDto? Region { get; set; }
     [JsonIgnore]
     public IList<StockTakeDto> StockTakes { get; set; } = new List<StockTakeDto>();
     [JsonIgnore]
@@ -1556,7 +1558,7 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     [JsonIgnore]
     public IList<WarehouseLocationDto> WarehouseLocations { get; set; } = new List<WarehouseLocationDto>();
     [JsonIgnore]
-    public WarehouseTypeDto WarehouseType { get; set; } = null!;
+    public WarehouseTypeDto? WarehouseType { get; set; }
 }
 public class WarehouseBarcodeDto : BaseDtoType<WarehouseBarcodeDto, Entities.WarehouseBarcode>
 {

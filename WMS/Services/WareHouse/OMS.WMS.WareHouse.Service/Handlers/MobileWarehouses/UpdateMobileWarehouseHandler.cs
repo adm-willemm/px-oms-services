@@ -41,8 +41,8 @@ public class UpdateMobileWarehouseHandler : IRequestHandler<UpdateMobileWarehous
             return OMSResponse.CustomExistsResponse(vehicleTypeExist, CustomResponseMessages.NotFound("Vehicle Type"));
 
         var wareHouseExist = await _mobileWarehouseService.GetMobileWarehouse(request.MobileWarehouseDto.WarehouseId, request.MobileWarehouseDto.PersonId);
-        if (wareHouseExist.IsNotNull())
-            return OMSResponse.CustomExistsResponse(wareHouseExist, CustomResponseMessages.AlreadyExists("Mobile Warehouse and Person"));
+        if (wareHouseExist.IsNull())
+            return OMSResponse.ErrorResponse(CustomResponseMessages.NotFound("Mobile Warehouse and Person"));
 
         if (!await _mobileWarehouseService.UpdateMobileWarehouse(request.MobileWarehouseDto.Adapt<MobileWarehouse>()))
             return OMSResponse.CustomResponse(false, CustomResponseMessages.NotUpdated("Mobile Warehouse"));

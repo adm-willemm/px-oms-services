@@ -24,8 +24,8 @@ public class UpdateWarehouseHandler : IRequestHandler<UpdateWarehouseCommand, OM
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
         var result = await _warehouseService.GetWarehouse(request.WarehouseDto.Id, request.WarehouseDto.CompanyId);
-        if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result);
+        if (result.IsNull())
+            return OMSResponse.ErrorResponse(CustomResponseMessages.NotFound("Warehouse"));
 
         var regionExists = await _regionService.GetRegionById(request.WarehouseDto.RegionId);
         if (regionExists.IsNull())
