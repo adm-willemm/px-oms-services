@@ -22,6 +22,7 @@ public class CreatePersonHandler : IRequestHandler<CreatePersonCommand, OMSRespo
         if (instance != null)
             return OMSResponse.RecordExistsConflictResponse(command.model.Adapt<PersonDto>(), "Person record already exists!");
 
+        command.model.Id = Guid.NewGuid();
         instance = await _contactService.CreatePerson(command.model.Adapt<Person>());
         if (instance != null)
             return OMSResponse.SuccessResponse(instance);

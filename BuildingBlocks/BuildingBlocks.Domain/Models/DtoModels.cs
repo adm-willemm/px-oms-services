@@ -30,7 +30,6 @@ public class AccountingPeriodDto : BaseDtoType<AccountingPeriodDto, Entities.Acc
 }
 public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
 {
-    public int AddressTypeId { get; set; }
     public Guid RegionId { get; set; }
     public string Line1 { get; set; } = null!;
     public string Line2 { get; set; } = null!;
