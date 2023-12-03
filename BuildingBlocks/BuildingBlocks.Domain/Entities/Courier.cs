@@ -10,6 +10,4 @@ public partial class Courier
     public bool HasSLA { get; set; }
 
     public virtual Company Company { get; set; } = null!;
-
-    public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
 }

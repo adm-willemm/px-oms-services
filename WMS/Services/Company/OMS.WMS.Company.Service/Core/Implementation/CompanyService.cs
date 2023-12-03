@@ -105,7 +105,7 @@ public class CompanyService : ICompanyService
             }
             else if (contextId == ((int)CompanyContextIdFilter.Courier))
             {
-                //*****Add Default Company Context Courier
+                //*****Add Default Company Context Company
                 var courierProfile = new Courier()
                 {
                     CompanyId = model.Id,

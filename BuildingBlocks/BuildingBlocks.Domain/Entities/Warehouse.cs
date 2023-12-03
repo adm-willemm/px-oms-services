@@ -9,7 +9,7 @@ public partial class Warehouse
 
     public Guid CompanyId { get; set; }
 
-    public Guid RegionId { get; set; }
+    public Guid? RegionId { get; set; }
 
     public int WarehouseTypeId { get; set; }
 
@@ -23,13 +23,13 @@ public partial class Warehouse
 
     public string? Notes { get; set; }
 
-    public int SageEvoTypeId { get; set; }
+    public int? SageEvoTypeId { get; set; }
 
     public bool CanReceivePR { get; set; }
 
-    public bool CanReceive { get; set; }
+    public bool? CanReceive { get; set; }
 
-    public bool CanDispatch { get; set; }
+    public bool? CanDispatch { get; set; }
 
     public bool AllowBuyInto { get; set; }
 
@@ -40,6 +40,8 @@ public partial class Warehouse
     public bool AllowBinLocations { get; set; }
 
     public int? mig_wh_id { get; set; }
+
+    public int? mig_typ_id { get; set; }
 
     public bool IsDeleted { get; set; }
 
@@ -57,15 +59,17 @@ public partial class Warehouse
 
     public virtual Company Company { get; set; } = null!;
 
+    public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
+
     public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
 
     public virtual ICollection<Warehouse> InverseParentWarehouse { get; } = new List<Warehouse>();
 
-    public virtual ICollection<MobileWarehouse> MobileWarehouses { get; } = new List<MobileWarehouse>();
-
     public virtual Warehouse? ParentWarehouse { get; set; }
 
-    public virtual Region Region { get; set; } = null!;
+    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
+
+    public virtual Region? Region { get; set; }
 
     public virtual ICollection<StockTake> StockTakes { get; } = new List<StockTake>();
 

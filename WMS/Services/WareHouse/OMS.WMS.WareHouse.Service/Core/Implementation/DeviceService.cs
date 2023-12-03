@@ -18,12 +18,12 @@ public class DeviceService : IDeviceService
     public async Task<Device> CreateCompanyDevice(Device device)  
        => await _deviceRepository.InsertAsync(device);
 
-    public async Task<PageData<Device>> GetDeviceByCompanyId(PaginationModel paginationModel, Guid companyId)
-    {
-        Expression<Func<Device, bool>> query_filter = null;
-        query_filter = e => e.CompanyId == companyId;
-        return await _deviceRepository.GetPagedAsync(paginationModel, query_filter, query => query.ExtendDeviceIncludes());
-    }
+    //public async Task<PageData<Device>> GetDeviceByCompanyId(PaginationModel paginationModel, Guid companyId)
+    //{
+    //    Expression<Func<Device, bool>> query_filter = null;
+    //    query_filter = e => e.PersonDevices.CompanyId == companyId;
+    //    return await _deviceRepository.GetPagedAsync(paginationModel, query_filter, query => query.ExtendDeviceIncludes());
+    //}
 
     public async Task<Device> GetDeviceById(Guid deviceId)
       => await _deviceRepository.GetSingleAsync(filter: x => x.Id == deviceId);

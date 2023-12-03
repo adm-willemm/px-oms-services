@@ -25,7 +25,7 @@ public class UploadController : ControllerBase
     {
         //  todo:   validate - reference-id is not empty & also storage-context to be one of the two supported types(dir-paths)!
         //  build root path for ../docs-root-path/companies/{company-id}/
-        request.RootPath = request.ReferenceId.EnsureDirPathExists(_configuration.GetValue<string>("docs-root-path"), request.StorageContext.Trim().ToLower());
+        request.RootPath = request.ReferenceId.EnsureDirPathExists(_configuration.GetValue<string>("docs-root-path"), request.FolderName).Trim().ToLower();
         var response = await _mediator.Send(new Service.Infrastructure.Commands.UploadDocumentCommand(request) { });
 
         return StatusCode(ApiStatusConstants.OK, response);

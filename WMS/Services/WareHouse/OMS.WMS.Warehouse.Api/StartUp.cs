@@ -1,5 +1,4 @@
 ﻿using System.Globalization;
-using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
@@ -16,18 +15,8 @@ using BuildingBlocks.Infrastructure.Report;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.MappingManager;
 
-using WareHouse.Service;
-using System.Reflection;
-using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
-using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Domain.Models.Configuration;
-using BuildingBlocks.Infrastructure.Validation;
-using OMS.WMS.Warehouse.Api.Middleware;
-using OMS.WMS.Warehouse.Api.Controllers;
-using Microsoft.IdentityModel.Tokens;
-using BuildingBlocks.Infrastructure.AttributesManager;
 using OMS.WMS.WareHouse.Service.Handlers.Courier;
-using OMS.WMS.UserProfile.Api.Mapping;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using OMS.WMS.WareHouse.Service.Core.Implementation;
 using Newtonsoft.Json;
@@ -57,7 +46,6 @@ public class StartUp
         services.AddTransient<ICourierDriverService, CourierDriverService>();
         services.AddTransient<ICourierService, CourierService>();
         services.AddTransient<IDeviceService, DeviceService>();
-        services.AddTransient<IVehicleTypeService, VehicleTypeService>();
         services.AddTransient<IWarehouseTypeService, WarehouseTypeService>();
         services.AddTransient<IWarehouseService, WarehouseService>();
         services.AddTransient<IWarehouseLocationService, WarehouseLocationService>();
@@ -65,7 +53,6 @@ public class StartUp
         services.AddTransient<ICompanyService, CompanyService>();
         services.AddTransient<IReportManager, ReportManager>();
         services.AddTransient<IPersonService, PersonService>();
-        services.AddTransient<IMobileWarehouseService, MobileWarehouseService>();
         services.AddTransient<IReportManager, ReportManager>();
 
         services.AddAuthorization();

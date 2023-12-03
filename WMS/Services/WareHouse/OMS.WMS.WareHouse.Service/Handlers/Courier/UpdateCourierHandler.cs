@@ -23,7 +23,7 @@ public class UpdateCourierHandler : IRequestHandler<UpdateCourierCommand, OMSRes
 
         var response = await _courierService.UpdateCourier(request.CourierDto.Adapt<Courier>());
         if (response.IsNull())
-            return OMSResponse.CustomResponse(false, CustomResponseMessages.NotUpdated("Courier"));
+            return OMSResponse.CustomResponse(false, CustomResponseMessages.NotUpdated("Company"));
         return OMSResponse.SuccessResponse(result.Adapt<CourierDto>());
     }
 }

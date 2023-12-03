@@ -19,11 +19,11 @@ public class CreateCourierDriverHandler : IRequestHandler<CreateCourierDriverCom
     {
         var result = await _courierDriverService.GetCourierDriverByPersonId(request.CourierDriverDto.PersonId);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result.Adapt<CourierDriverDto>(), CustomResponseMessages.AlreadyExists("Courier Driver"));
+            return OMSResponse.CustomExistsResponse(result.Adapt<CourierDriverDto>(), CustomResponseMessages.AlreadyExists("Company Driver"));
 
         result = await _courierDriverService.GetCourierDriver(request.CourierDriverDto.CourierId, request.CourierDriverDto.PersonId);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result.Adapt<CourierDriverDto>(), CustomResponseMessages.AlreadyExists("Courier Driver"));
+            return OMSResponse.CustomExistsResponse(result.Adapt<CourierDriverDto>(), CustomResponseMessages.AlreadyExists("Company Driver"));
             
         var response = await _courierDriverService.CreateCourierDriver(request.CourierDriverDto.Adapt<CourierDriver>());
         if (response.IsNull())
