@@ -1,5 +1,5 @@
 
-namespace OMS.WMS.Mobile;
+namespace OMS.WMS.Mobile.Api;
 
 public class Program
 {

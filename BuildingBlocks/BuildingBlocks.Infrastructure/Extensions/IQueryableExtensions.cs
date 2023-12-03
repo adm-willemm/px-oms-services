@@ -189,7 +189,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <returns>modified query</returns>
         public static IQueryable<CourierDriver> ExtendCourierDriverIncludes(this IQueryable<CourierDriver> query)
         {
-            return query.Include(c => c.Company)
+            return query.Include(c => c.Courier)
                         .Include(c => c.Person);
         }
 

@@ -24,15 +24,17 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
                     item.HashId = hashId;
                     switch (command.request.StorageContext)
                     {
-                        case "companies":
+                        case BuildingBlocks.Domain.Enums.DocumentUploadContextEnum.Company:
                             var companyDocument = await _documentService.InsertCompanyDocument(command.request.ReferenceId, item);
                             item.ReferenceId = companyDocument.DocumentId;
                             break;
-                        case "crm-cases":
-                            var crmCaseDocument = await _documentService.InsertCompanyDocument(command.request.ReferenceId, item);
+
+                        case BuildingBlocks.Domain.Enums.DocumentUploadContextEnum.CRMCase:
+                            var crmCaseDocument = await _documentService.InsertCRMCaseDocument(command.request.ReferenceId, item);
                             item.ReferenceId = crmCaseDocument.DocumentId;
                             break;
-                        default: throw new ArgumentException("Unsupported storage context, supported types: 'companies' & 'crm-cases'");
+
+                        default: throw new ArgumentException($"Unsupported storage context specified: {(int)command.request.StorageContext} - {command.request.FolderName.ToLower()}");
                     }
                 }
                 else
@@ -64,21 +66,21 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
     {
         hashId = string.Empty;
 
-        if (item?.File?.Length > 0)
+        if(string.IsNullOrEmpty(item.Base64Content))
         {
+            byte[] fileBytes = Convert.FromBase64String(item.Base64Content);
             item.ReferenceId = Guid.NewGuid();
             item.StorePath = Path.Combine(
                                 rootPath,
                                 $"{item.ReferenceId.ToString().ToUpper()}|{Path.GetFileNameWithoutExtension(item.FileName)}",
                                 Path.GetExtension(item.FileName));
 
-            using (var stream = new MemoryStream())
+            using (var stream = new MemoryStream(fileBytes))
             {
-                item.File.CopyTo(stream);
-
                 //  compute hash & reset stream position
                 hashId = GenerateDocumentHashId(stream);
                 stream.Position = 0;
+
                 //  flush stream to disk!
                 using (var fileStream = new FileStream(item.StorePath, FileMode.Create))
                 {

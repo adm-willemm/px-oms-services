@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Azure.Core;
+using BuildingBlocks.Domain.Enums;
+using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
@@ -9,7 +11,7 @@ public class DocumentStorageResponse
     /// <summary>
     /// companies or crm-cases storage directory
     /// </summary>
-    public string StorageContext { get; set; } = "";
+    public DocumentUploadContextEnum StorageContext { get; set; }
     public Guid ReferenceId { get; internal set; }
     public bool HasErrors { get; internal set; }
     [JsonIgnore]
@@ -21,7 +23,8 @@ public class DocumentStorageRequest
     /// <summary>
     /// companies or crm-cases storage directory
     /// </summary>
-    public string StorageContext { get; set; } = "";
+    public DocumentUploadContextEnum StorageContext { get; set; } = DocumentUploadContextEnum.UnSpecified;
+    public string FolderName => Enum.GetName(typeof(BuildingBlocks.Domain.Enums.DocumentUploadContextEnum), this.StorageContext);
     public string RootPath { get; set; } = "";
     /// <summary>
     /// company-id or crm-case-id
@@ -35,6 +38,9 @@ public class DocumentStorageItem
     public Guid? ReferenceId { get; set; }
     public string StorePath { get; internal set; } = string.Empty;
 
+    [Required(ErrorMessage = "Please provide a document.")]
+    public string Base64Content { get; set; } = null!;
+    public string MimeType { get; set; } = "";
     public string HashId { get; set; } = "";
     public string FileName { get; set; } = "";
     public int DocumentTypeId { get; set; } = 0;
@@ -44,6 +50,4 @@ public class DocumentStorageItem
 
     [JsonIgnore]
     public Exception? Exception { get; set; } = null;
-    [Required(ErrorMessage = "Please provide a document.")]
-    public IFormFile File { get; set; }
 }

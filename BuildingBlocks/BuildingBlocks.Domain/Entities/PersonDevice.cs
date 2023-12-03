@@ -11,6 +11,8 @@ public partial class PersonDevice
 
     public Guid WarehouseId { get; set; }
 
+    public Guid ids_usr_sub { get; set; }
+
     public virtual Device Device { get; set; } = null!;
 
     public virtual Person Person { get; set; } = null!;

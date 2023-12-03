@@ -5,6 +5,7 @@ namespace OMS.WMS.UserProfile.Api.Controllers;
 using Service.Infrastructure.Queries.CrmPerson;
 using Service.Models.Input;
 using Service.Models.Output;
+using System.Net;
 using Utilities.Service.Extensions;
 
 //[Authorize]
@@ -23,12 +24,6 @@ public class PersonController : ControllerBase
         _configuration = configuration;
     }
 
-    [HttpPost("UploadDocument")]
-    public async Task<IActionResult> UploadDocument([FromForm] Utilities.Service.Models.DocumentStorageRequest request)
-    {
-        request.StorageContext = "persons";
-        return await Task.FromResult(BadRequest(new NotSupportedException("Persons document uploads not supported yet!")));
-    }
     /// <summary>
     /// Get a Person by its ID.
     /// </summary>

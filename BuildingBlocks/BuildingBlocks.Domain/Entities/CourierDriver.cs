@@ -27,7 +27,7 @@ public partial class CourierDriver
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual Company Company { get; set; } = null!;
+    public virtual Company Courier { get; set; } = null!;
 
     public virtual Person Person { get; set; } = null!;
 

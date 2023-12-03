@@ -112,7 +112,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BuildingBlocks.Data", "Buil
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Mobile", "Mobile", "{CE71D789-3DC6-412A-AFCF-1C81B3F89FD7}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Mobile", "WMS\Services\Mobile\OMS.WMS.Mobile\OMS.WMS.Mobile.csproj", "{A40715B4-BC04-4184-BC7E-CEFA0238EB64}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Mobile", "WMS\Services\Mobile\OMS.WMS.Mobile.Api\OMS.WMS.Mobile.Api.csproj", "{A40715B4-BC04-4184-BC7E-CEFA0238EB64}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Mobile.Domain", "WMS\Services\Mobile\OMS.WMS.Mobile.Domain\OMS.WMS.Mobile.Domain.csproj", "{0D5CE5A6-ECE9-47D1-A25D-342E548604F3}"
 EndProject

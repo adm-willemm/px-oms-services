@@ -1117,7 +1117,7 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.HasKey(e => e.CompanyId).HasName("PK_Courier_1");
 
-            entity.ToTable("Company", "wms");
+            entity.ToTable("Courier", "wms");
 
             entity.Property(e => e.CompanyId).ValueGeneratedNever();
 
@@ -1141,7 +1141,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(250)
                 .HasDefaultValueSql("('')");
 
-            entity.HasOne(d => d.Company).WithMany(p => p.CourierDrivers)
+            entity.HasOne(d => d.Courier).WithMany(p => p.CourierDrivers)
                 .HasForeignKey(d => d.CourierId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CourierDriver_Company");
@@ -1720,7 +1720,9 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DOB).HasColumnType("datetime");
             entity.Property(e => e.Department).HasMaxLength(50);
-            entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
+            entity.Property(e => e.EmployeeNumber)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('')");
             entity.Property(e => e.FirstName).HasMaxLength(100);
             entity.Property(e => e.IDNumber).HasMaxLength(50);
             entity.Property(e => e.OtherName).HasMaxLength(100);
@@ -1783,6 +1785,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => new { e.PersonId, e.DeviceId, e.WarehouseId }).HasName("PK_PersonDevice_1");
 
             entity.ToTable("PersonDevice", "mob");
+
+            entity.Property(e => e.ids_usr_sub).HasDefaultValue(Guid.Empty());
 
             entity.HasOne(d => d.Device).WithMany(p => p.PersonDevices)
                 .HasForeignKey(d => d.DeviceId)
@@ -2823,10 +2827,18 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasIndex(e => e.WarehouseTypeId, "IX_Warehouse_WarehouseTypeId");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.CanDispatch)
+                .IsRequired()
+                .HasDefaultValueSql("((1))");
+            entity.Property(e => e.CanReceive)
+                .IsRequired()
+                .HasDefaultValueSql("((1))");
+            entity.Property(e => e.Code).HasMaxLength(40);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(200);
-            entity.Property(e => e.GPSLocation).HasMaxLength(200);
+            entity.Property(e => e.GPSLocation)
+                .HasMaxLength(200)
+                .HasDefaultValueSql("('')");
             entity.Property(e => e.Notes).HasMaxLength(200);
 
             entity.HasOne(d => d.Company).WithMany(p => p.Warehouses)
@@ -2840,7 +2852,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.Region).WithMany(p => p.Warehouses)
                 .HasForeignKey(d => d.RegionId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Warehouse_Region");
 
             entity.HasOne(d => d.WarehouseType).WithMany(p => p.Warehouses)

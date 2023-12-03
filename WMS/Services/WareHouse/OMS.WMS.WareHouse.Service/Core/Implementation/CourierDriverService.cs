@@ -27,7 +27,7 @@ public class CourierDriverService : ICourierDriverService
     public async Task<PageData<CourierDriver>> GetCourierDriverByCompanyId(PaginationModel paginationModel, Guid companyId)
     {
         Expression<Func<CourierDriver, bool>> query_filter = null;
-        query_filter = e => e.Company.Id == companyId;
+        query_filter = e => e.Courier.Id == companyId;
         return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendCourierDriverIncludes());
     }
 

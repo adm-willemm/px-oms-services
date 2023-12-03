@@ -10,8 +10,12 @@ using BuildingBlocks.Infrastructure;
 using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.MappingManager;
 using BuildingBlocks.Infrastructure.Middleware;
+using OMS.WMS.Mobile.Domain.Services;
+using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Data;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace OMS.WMS.Mobile;
+namespace OMS.WMS.Mobile.Api;
 
 public class StartUp
 {
@@ -28,8 +32,18 @@ public class StartUp
         services.AddResponseCaching();
         services.AddDefaultCorsPolicy();
         services.AddMediatR(cnfg => cnfg.RegisterServicesFromAssembly(typeof(StartUp).Assembly));
+        services.AddMediatR(cnfg => cnfg.RegisterServicesFromAssembly(typeof(Domain.Models.InitDeviceLinkCommand).Assembly));
+        
         services.RegisterDatabaseService(_config);
+        //var connectionString = _config.GetConnectionString("oms-wms-conn");
+
+        //if (string.IsNullOrEmpty(connectionString)) throw new ArgumentNullException();
+        //services.AddDbContext<Domain.MobileDbContext>(options => options.UseSqlServer(connectionString).EnableDetailedErrors());
+
+
         services.AddMapster(maxDepth: 2, withPreserve: false);
+
+        services.AddScoped<IDataService, DataService>();
 
         //services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
         //services.AddTransient<IRetailerService, RetailerService>();
@@ -68,7 +82,7 @@ public class StartUp
         }
 
         app.UseDefaultSwaggerService("iThuba Mobile Services API");
-        app.ConfigureExceptionHandler();
+        //app.ConfigureExceptionHandler();
         var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
         app.UseRequestLocalization(new RequestLocalizationOptions
         {

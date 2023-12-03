@@ -29,7 +29,7 @@ public partial class Person
 
     public string? PassportNumber { get; set; }
 
-    public string? EmployeeNumber { get; set; }
+    public string EmployeeNumber { get; set; } = null!;
 
     public string? Department { get; set; }
 
