@@ -601,16 +601,6 @@ public class DeviceStatusDto : BaseDtoReferenceType<DeviceStatusDto, Entities.De
     [JsonIgnore]
     public List<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
 }
-public class DeviceUserDto : BaseDtoReferenceType<DeviceUserDto, Entities.DeviceUser>
-{
-    public Guid DeviceId { get; set; }
-    public Guid PersonId { get; set; }
-    public int DeviceStatusId { get; set; }
-
-    public DeviceDto Device { get; set; } = null!;
-    public DeviceStatusDto DeviceStatus { get; set; } = null!;
-    public PersonDto Person { get; set; } = null!;
-}
 public class DistrictDto : BaseDtoReferenceType<DistrictDto, Entities.District>
 {
     public string Seat { get; set; } = null!;
@@ -837,20 +827,6 @@ public class ManufacturerDto : BaseDtoType<ManufacturerDto, Entities.Manufacture
     public string Description { get; set; } = null!;
 
     public IList<ProductDto> Products { get; set; } = new List<ProductDto>();
-}
-public class MobileWarehouseDto : BaseDtoType<MobileWarehouseDto, Entities.MobileWarehouse>
-{
-    public Guid WarehouseId { get; set; }
-    public Guid PersonId { get; set; }
-    public int VehicelTypeId { get; set; }
-    public string MakeModel { get; set; } = null!;
-    public string RegistrationNo { get; set; } = null!;
-    [JsonIgnore]
-    public PersonDto? Person { get; set; }
-    [JsonIgnore]
-    public VehicleTypeDto? VehicelType { get; set; }
-    [JsonIgnore]
-    public WarehouseDto? Warehouse { get; set; }
 }
 public partial class PaymentMethodDto : BaseDtoReferenceType<PaymentMethodDto, Entities.PaymentMethod>
 {
@@ -1513,10 +1489,6 @@ public partial class UserProfileDto : BaseDtoReferenceType<UserProfileDto, Entit
 {
     [JsonIgnore]
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
-}
-public partial class VehicleTypeDto : BaseDtoReferenceType<VehicleTypeDto, Entities.VehicleType>
-{
-    public IList<MobileWarehouseDto> MobileWarehouses { get; set; } = new List<MobileWarehouseDto>();
 }
 public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
 {

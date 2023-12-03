@@ -1786,8 +1786,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.ToTable("PersonDevice", "mob");
 
-            entity.Property(e => e.ids_usr_sub).HasDefaultValue(Guid.Empty());
-
             entity.HasOne(d => d.Device).WithMany(p => p.PersonDevices)
                 .HasForeignKey(d => d.DeviceId)
                 .OnDelete(DeleteBehavior.ClientSetNull)

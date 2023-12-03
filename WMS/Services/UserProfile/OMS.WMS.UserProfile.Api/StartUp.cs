@@ -24,7 +24,6 @@ using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Contracts;
 using BuildingBlocks.Infrastructure.RepositoryManager.Dapper.Implementation;
 using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.Validation;
-using OMS.WMS.UserProfile.Api.Mapping;
 using OMS.WMS.UserProfile.Api.Validators;
 using Microsoft.IdentityModel.Tokens;
 using BuildingBlocks.Domain.Constants;
@@ -60,12 +59,10 @@ public class StartUp
 
         services.AddValidationServiceFactory();
         services.AddValidationExceptionHandler();
-
-        services.RegisterMapsterConfiguration();
+        services.AddMapster(maxDepth: 2, withPreserve: false);
 
         services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
         services.AddScoped<IPersonService, PersonService>();
-        services.AddScoped<IDeviceUserService, DeviceUserService>();
 
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         services.AddEndpointsApiExplorer();
