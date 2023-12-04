@@ -1207,6 +1207,9 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.SerialNo)
                 .HasMaxLength(150)
                 .HasDefaultValueSql("('')");
+            entity.Property(e => e.StatusDescription)
+                .HasMaxLength(100)
+                .HasDefaultValueSql("('')");
             entity.Property(e => e.YearClass)
                 .HasMaxLength(10)
                 .HasDefaultValueSql("('')");

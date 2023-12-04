@@ -1,20 +1,18 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Mobile.Domain.Services;
-using System.Data;
+﻿
+using Mapster;
 
 namespace OMS.WMS.Mobile.Domain.Models;
 
-public class InitDeviceLinkHandler : IRequestHandler<InitDeviceLinkCommand, Guid>
+public class InitDeviceLinkHandler : MediatR.IRequestHandler<InitDeviceLinkCommand, BuildingBlocks.Domain.Models.PersonDeviceDto>
 {
-    private readonly IDataService _dataService;
+    private readonly Services.IDataService _dataService;
 
-    public InitDeviceLinkHandler(IDataService datasvc)
+    public InitDeviceLinkHandler(Services.IDataService datasvc)
     {
         _dataService = datasvc;
     }
 
-    public async Task<Guid> Handle(InitDeviceLinkCommand command, CancellationToken token)
+    public async Task<BuildingBlocks.Domain.Models.PersonDeviceDto> Handle(InitDeviceLinkCommand command, CancellationToken token)
     {
         /// todo: 
         ///     1. validate pid exists as a person
@@ -22,17 +20,8 @@ public class InitDeviceLinkHandler : IRequestHandler<InitDeviceLinkCommand, Guid
         if (!await _dataService.PersonExists(command.pid))
             throw new InvalidDataException($"Cant find a valid Person using specified identifier: {command.pid}");
 
-        return await _dataService.CreateDeviceLink(command.pid, token);
+        var personDevice = await _dataService.CreateDeviceLink(command.pid, token);
+
+        return personDevice.Adapt<BuildingBlocks.Domain.Models.PersonDeviceDto>();
     }
-
-    //public async Task<Guid> Handle(InitDeviceLinkCommand command, CancellationToken token)
-    //{
-    //    /// todo: 
-    //    ///     1. validate pid exists as a person
-    //    ///     2. create person-device mapping record, using associated company-id & a new warehouse record
-    //    if (!await _dataService.PersonExists(command.pid))
-    //        throw new InvalidDataException($"Cant find a valid Person using specified identifier: {command.pid}");
-
-    //    return await _dataService.CreateDeviceLink(command.pid, command.sub, token);
-    //}
 }

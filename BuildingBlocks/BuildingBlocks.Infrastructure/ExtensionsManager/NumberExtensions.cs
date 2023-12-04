@@ -1,8 +1,4 @@
-﻿using BuildingBlocks.Domain.Entities;
-using Newtonsoft.Json.Linq;
-using System.IO;
-using System;
-
+﻿
 namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
 public static class NumberExtensions

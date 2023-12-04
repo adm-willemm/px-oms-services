@@ -13,6 +13,8 @@ public partial class PersonDevice
 
     public Guid ids_usr_sub { get; set; }
 
+    public Guid push_token { get; set; }
+
     public virtual Device Device { get; set; } = null!;
 
     public virtual Person Person { get; set; } = null!;
