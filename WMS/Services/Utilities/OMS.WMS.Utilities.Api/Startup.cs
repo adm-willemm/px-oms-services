@@ -32,6 +32,7 @@ using System.IO.Compression;
 using System.Net;
 using Microsoft.AspNetCore.StaticFiles;
 using Newtonsoft.Json;
+using OMS.WMS.Utilities.Service.Services;
 
 namespace OMS.WMS.Utilities.Api
 {
@@ -74,7 +75,7 @@ namespace OMS.WMS.Utilities.Api
             services.AddValidationServiceFactory();
             services.AddValidationExceptionHandler();
 
-
+            services.AddScoped<IDocumentService, DocumentService>();
             services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
             services.AddScoped<IDocumentManagementService, DocumentManagementService>();
 
