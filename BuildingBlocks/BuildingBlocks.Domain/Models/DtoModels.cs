@@ -1199,7 +1199,7 @@ public class RetailerTellerDto : BaseDtoType<RetailerTellerDto, Entities.Retaile
     public bool IsSST { get; set; }
 
     [JsonIgnore]
-    public RetailerProfileDto RetailerProfile { get; set; } = null!;
+    public RetailerProfileDto? RetailerProfile { get; set; }
 }
 public class RetailerTerminalDto : BaseDtoType<RetailerTerminalDto, Entities.RetailerTerminal>
 {
@@ -1213,8 +1213,8 @@ public class RetailerTerminalDto : BaseDtoType<RetailerTerminalDto, Entities.Ret
     public DateTimeOffset? ActivationDate { get; set; }
 
     [JsonIgnore]
-    public RetailerProfileDto RetailerProfile { get; set; } = null!;
-    public TerminalTypeDto TerminalType { get; set; } = null!;
+    public RetailerProfileDto? RetailerProfile { get; set; }
+    public TerminalTypeDto? TerminalType { get; set; }
 }
 public partial class RetailerTypeDto : BaseDtoReferenceType<RetailerTypeDto, Entities.RetailerType>
 {
