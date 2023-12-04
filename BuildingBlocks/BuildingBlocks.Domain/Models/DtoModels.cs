@@ -1214,6 +1214,7 @@ public class RetailerTerminalDto : BaseDtoType<RetailerTerminalDto, Entities.Ret
 
     [JsonIgnore]
     public RetailerProfileDto? RetailerProfile { get; set; }
+    [JsonIgnore]
     public TerminalTypeDto? TerminalType { get; set; }
 }
 public partial class RetailerTypeDto : BaseDtoReferenceType<RetailerTypeDto, Entities.RetailerType>

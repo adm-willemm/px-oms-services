@@ -23,7 +23,10 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
         if (instance != null)
             return OMSResponse.CustomExistsResponse(instance.Adapt<RetailerTerminalDto>(), CustomResponseMessages.AlreadyExists("Terminal"));
 
-        instance = await _retailerService.CreateRetailerTerminal(command.model.Adapt<RetailerTerminal>());
+        var model = command.model.Adapt<RetailerTerminal>();
+        model.Id = Guid.NewGuid();
+
+        instance = await _retailerService.CreateRetailerTerminal(model);
         if (instance != null)
             return OMSResponse.SuccessResponse(instance.Adapt<RetailerTerminalDto>());
 
