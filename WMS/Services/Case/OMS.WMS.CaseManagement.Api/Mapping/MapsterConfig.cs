@@ -27,6 +27,7 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
 
             TypeAdapterConfig<UpdateCaseInputModel, CRMCase>
                 .NewConfig()
+                .Map(dest => dest.Id, src => src.CaseId)
                 .Map(dest => dest.CRMCaseCategoryId, src => src.CaseCategoryId)
                 .Map(dest => dest.CRMCasePriorityId, src => src.CasePriorityId)
                 .Map(dest => dest.CRMCaseProblemReasonId, src => src.CaseProblemReasonId)

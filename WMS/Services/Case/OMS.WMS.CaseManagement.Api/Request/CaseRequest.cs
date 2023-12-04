@@ -37,7 +37,7 @@ public record CreateCaseRequest
 
     public string? ProblemDetail { get; set; }
 
-    public Guid? ReferenceCRMCaseId { get; set; }
+    public Guid? ReferenceCRMCaseId { get; set; } = Guid.Empty;
 }
 
 public record UpdateCaseRequest
