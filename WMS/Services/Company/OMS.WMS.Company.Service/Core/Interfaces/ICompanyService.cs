@@ -39,4 +39,6 @@ public interface ICompanyService
     Task<CompanyBankDetail> GetCompanyBankDetailById(Guid id);
 
     Task<IEnumerable<BankAccountType>> GetAllBankAccountTypes();
+
+    Task<IEnumerable<Bank>> GetAllActiveBanks();
 }

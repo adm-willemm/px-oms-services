@@ -406,4 +406,7 @@ public class CompanyService : ICompanyService
     public async Task<IEnumerable<BankAccountType>> GetAllBankAccountTypes()
     => await _bankAccountTypeService.GetAsync(filter: e => e.IsActive);
 
+    public async Task<IEnumerable<Bank>> GetAllActiveBanks()
+   => await _bankService.GetAsync(filter: e => e.IsActive);
+
 }

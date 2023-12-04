@@ -85,6 +85,13 @@ public class CompanyBankDetailController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
+    [HttpGet, Route("GetAllActiveBanks")]
+    public async Task<IActionResult> GetAllActiveBanks()
+    {
+        var response = await _mediator.Send(new GetAllActiveBanksQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
     [HttpGet, Route("GetAllBankBranchsByBankId/{bankId}")]
     public async Task<IActionResult> GetAllBankBranchsByBankId(int bankId)
     {
