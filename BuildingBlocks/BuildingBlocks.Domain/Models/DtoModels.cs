@@ -590,11 +590,7 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
     public string OSVersion { get; set; } = null!;
     public string IMEI_1 { get; set; } = null!;
     public string IMEI_2 { get; set; } = null!;
-
-    [JsonIgnore]
-    public DeviceStatusDto DeviceStatus { get; set; } = null!;
-    [JsonIgnore]
-    public IList<PersonDeviceDto> PersonDevices { get; } = new List<PersonDeviceDto>();
+    public string StatusDescription { get; set; } = "";
 }
 public class DeviceStatusDto : BaseDtoReferenceType<DeviceStatusDto, Entities.DeviceStatus>
 {
@@ -891,17 +887,11 @@ public partial class PersonContactDetailDto : BaseDtoType<PersonContactDetailDto
 }
 public partial class PersonDeviceDto : BaseDtoType<PersonDeviceDto, Entities.PersonDevice>
 {
+    public Guid ids_usr_sub { get; set; } = Guid.Empty;
+    public Guid push_token { get; set; } = Guid.Empty;
     public Guid PersonId { get; set; }
-
     public Guid DeviceId { get; set; }
-
     public Guid WarehouseId { get; set; }
-
-    public DeviceDto? Device { get; set; }
-
-    public PersonDto? Person { get; set; }
-
-    public WarehouseDto? Warehouse { get; set; }
 }
 public class PhotoDto : BaseDtoType<PhotoDto, Entities.Photo>
 {

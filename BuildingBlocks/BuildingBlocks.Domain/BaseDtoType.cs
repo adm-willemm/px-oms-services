@@ -5,5 +5,5 @@ public class BaseDtoType<TDto, TEntity> : BaseORMType<TDto, TEntity>
         where TEntity : class, new()
 {
     public Guid Id { get; set; }
-    public bool IsDeleted { get; set; }
+    public bool IsDeleted { get; set; } = false;
 }

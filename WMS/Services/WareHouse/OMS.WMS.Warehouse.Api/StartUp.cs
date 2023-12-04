@@ -19,8 +19,9 @@ using BuildingBlocks.Domain.Models.Configuration;
 using OMS.WMS.WareHouse.Service.Handlers.Courier;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using OMS.WMS.WareHouse.Service.Core.Implementation;
-using Newtonsoft.Json;
 using BuildingBlocks.Domain.Constants;
+using Microsoft.AspNetCore.Mvc;
+using System.Text.Json.Serialization;
 
 public class StartUp
 {
@@ -61,20 +62,19 @@ public class StartUp
         services.AddValidatorsFromAssembly(typeof(Program).Assembly);
         services.AddRouting(opt => opt.LowercaseUrls = true);
         services.AddHealthChecks();
-        services.AddControllers();
+        //services.AddControllers();
+
+        services
+            .AddControllers()
+            .AddJsonOptions(options =>
+            {
+                options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+            });
 
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         services.AddEndpointsApiExplorer();
         services.AddDefaultSwaggerGen("Ithuba Warehouse Services", "Ithuba API Services");
-
-        JsonSerializerSettings settings = new()
-        {
-            NullValueHandling = NullValueHandling.Ignore,
-            ReferenceLoopHandling = ReferenceLoopHandling.Serialize
-        };
-        JsonConvert.DefaultSettings = () => settings;
-
-
     }
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {

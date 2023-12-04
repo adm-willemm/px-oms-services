@@ -31,14 +31,30 @@ public class DeviceLinkController : ControllerBase
     [HttpPost("InitiateLink/{pid}")]
     public async Task<IActionResult> InitiateLink(string pid, CancellationToken token = default)
     {
-        var result = await _mediator.Send(new Domain.Models.InitDeviceLinkCommand(Guid.Parse(pid)), token);
+        try
+        {
+            var result = await _mediator.Send(new Domain.Models.InitDeviceLinkCommand(Guid.Parse(pid)), token);
 
-        return await Task.FromResult(StatusCode((int)HttpStatusCode.OK, new InitDeviceLinkResponse { StatusCode = HttpStatusCode.OK, DeviceId = result }));
+            return Ok(new InitDeviceLinkResponse { StatusCode = HttpStatusCode.OK, Mapping = result });
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new InitDeviceLinkResponse { StatusCode = HttpStatusCode.InternalServerError, Error = ex });
+        }
     }
     [HttpPost("CompleteLink")]
-    public async Task<IActionResult> CompleteLink([FromBody] BuildingBlocks.Domain.Models.DeviceDto device)
+    public async Task<IActionResult> CompleteLink([FromBody] CompleteLinkRequest request, CancellationToken token = default)
     {
-        /// todo:   validate fully populated device-dto, update to database & update device status to active!
-        return await Task.FromResult(StatusCode((int)HttpStatusCode.BadRequest, new NotSupportedException()));
+        try
+        {
+            /// todo:   validate fully populated device-dto, update to database & update device status to active!
+            var result = await _mediator.Send(new Domain.Models.CompleteLinkCommand(request), token);
+
+            return Ok(new CompleteLinkResponse { Response = result, StatusCode = HttpStatusCode.OK });
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new CompleteLinkResponse { StatusCode = HttpStatusCode.InternalServerError, Error = ex });
+        }
     }
 }
