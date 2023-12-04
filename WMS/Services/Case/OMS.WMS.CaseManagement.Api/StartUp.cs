@@ -29,6 +29,7 @@ using BuildingBlocks.Infrastructure.Helpers;
 using OMS.WMS.CaseManagement.Api.Request;
 using BuildingBlocks.Infrastructure.AttributesManager;
 using OMS.WMS.CaseManagement.Api.Filters;
+using OMS.WMS.CaseManagement.Api.Mapping;
 
 public class StartUp
 {
@@ -66,8 +67,7 @@ public class StartUp
 
         services.AddValidationServiceFactory();
         services.AddValidationExceptionHandler();
-
-        services.AddMapster(maxDepth: 2, withPreserve: false);
+        services.RegisterMapsterConfiguration();
 
         services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
         services.AddScoped<ICRMCaseService, CRMCaseService>();

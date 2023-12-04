@@ -11,7 +11,9 @@ public class CreateCaseCommandHandler : IRequestHandler<CreateCaseCommand, OMSRe
 
     public async Task<OMSResponse> Handle(CreateCaseCommand command, CancellationToken cancellationToken)
     {
-        var operation = await _crmCaseService.CreateCaseAsync(command.CreateCaseInputModel.Adapt<CRMCase>());
+        var model = command.CreateCaseInputModel.Adapt<CRMCase>();
+        model.Id = Guid.NewGuid();
+        var operation = await _crmCaseService.CreateCaseAsync(model);
         return OMSResponse.CreateResponse(operation);
     }
 }
