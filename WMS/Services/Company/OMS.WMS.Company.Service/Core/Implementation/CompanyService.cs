@@ -252,7 +252,9 @@ public class CompanyService : ICompanyService
     public async Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId)
         => await _companyContactPersonsService.GetSingleAsync(filter: e => e.CompanyId == companyId && e.PersonId == personId && e.ContactTypeId == contactTypeId);
     public async Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId)
-        => await _companyContactPersonsService.GetAsync(filter: e => e.CompanyId == companyId);
+        => await _companyContactPersonsService.GetAsync(
+                            includeFunc: query => query.Include(e => e.Person).Include(e => e.ContactType),
+                            filter: e => e.CompanyId == companyId);
 
     public async Task<CompanyBankDetail> CreateCompanyBankDetail(CompanyBankDetail model)
     {

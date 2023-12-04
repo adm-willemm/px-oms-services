@@ -18,6 +18,6 @@ public class GetAllCompanyContactsHandler : IRequestHandler<GetAllCompanyContact
     {
         var response = await _companyService.GetAllCompanyContacts(query.CompanyId);        
        
-        return OMSResponse.CustomExistsResponse(response, "No Company Contact record/s found!");
+        return OMSResponse.CustomExistsResponse(response, "Company Contact record/s found!");
     }
 }
