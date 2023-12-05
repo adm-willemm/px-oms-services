@@ -243,7 +243,8 @@ public partial class CompanyControllerTests
                 RegionId = new Guid("a6c9433e-f36b-1410-86c6-009f302a92a7"),
                 RouteId = 5,
                 RefCompanyId = "",
-                BusinessCategory = "corporate",
+                // WM UNDO: BUILD BROKEN BY PREVIOUS MERGE!
+                //BusinessCategory = "corporate",
                 IsVatRegistered = true,
                 VatRegNumber = "4300119155",
                 TaxName = "",
