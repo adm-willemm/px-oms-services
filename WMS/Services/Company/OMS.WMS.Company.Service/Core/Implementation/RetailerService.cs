@@ -15,9 +15,10 @@ public class RetailerService : IRetailerService
     private readonly IRepositoryService<RetailerTerminal> _repositoryTerminal;
     private readonly IRepositoryService<RetailerStatus> _repositoryStatus;
     private readonly IRepositoryService<ITCRiskType> _itcRepository;
+    private readonly IRepositoryService<OnlineType> _repositoryOnlineType;
     private readonly OMSWMSDbContext _context;
     public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal, OMSWMSDbContext context,
-        IRepositoryService<RetailerStatus> repositoryStatus, IRepositoryService<ITCRiskType> repositoryITC)
+        IRepositoryService<RetailerStatus> repositoryStatus, IRepositoryService<ITCRiskType> repositoryITC, IRepositoryService<OnlineType> respositoryOnlineType)
     {
         _context = context;
         _repository = repository;
@@ -25,6 +26,7 @@ public class RetailerService : IRetailerService
         _repositoryTerminal = repositoryTerminal;
         _repositoryStatus = repositoryStatus;
         _itcRepository = repositoryITC;
+        _repositoryOnlineType = respositoryOnlineType;
     }
 
     public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter)
@@ -67,7 +69,7 @@ public class RetailerService : IRetailerService
         => await _repository.GetSingleAsync(filter: x => x.RetailerId == retailerId);
 
     public async Task<RetailerProfile> GetRetailerProfileById(Guid id)
-        => await _repository.GetSingleAsync(filter: x => x.CompanyId == id, includeFunc: query => query.Include(x => x.ITCRiskType));
+        => await _repository.GetSingleAsync(filter: x => x.CompanyId == id, includeFunc: query => query.Include(x => x.ITCRiskType).Include(x => x.OnlineType));
 
     public async Task<RetailerTeller> GetRetailerTellerByTellerNumber(string tellerNumber)
         => await _repositoryTeller.GetSingleAsync(filter: x => x.TellerNumber == tellerNumber);
@@ -98,6 +100,9 @@ public class RetailerService : IRetailerService
 
     public async Task<IEnumerable<ITCRiskType>> GetITCRiskTypes()
         => await _itcRepository.GetAsync(filter: e => e.IsActive);
+
+    public async Task<IEnumerable<OnlineType>> GetOnlineTypes()
+        => await _repositoryOnlineType.GetAsync(filter: e => e.IsActive);
 
     public async Task<PageData<RetailerTerminal>> GetRetailerTerminalsByCompanyId(Guid companyId, int page, int pageSize)
     {

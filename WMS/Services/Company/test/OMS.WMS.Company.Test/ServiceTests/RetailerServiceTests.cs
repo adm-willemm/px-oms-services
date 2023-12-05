@@ -14,6 +14,7 @@ public class RetailerServiceTests
     private readonly Mock<IRepositoryService<RetailerTerminal>> _repositoryTerminalMock;
     private readonly Mock<IRepositoryService<RetailerStatus>> _repositoryStatusMock;
     private readonly Mock<IRepositoryService<ITCRiskType>> _repositoryITCRiskType;
+    private readonly Mock<IRepositoryService<OnlineType>> _repositoryOnlineTypeMock;
     private readonly IRetailerService _retailerService;
     private readonly Mock<OMSWMSDbContext> _contextMock;
 
@@ -26,7 +27,7 @@ public class RetailerServiceTests
         _repositoryITCRiskType = new Mock<IRepositoryService<ITCRiskType>>();
         _contextMock = new Mock<OMSWMSDbContext>();
         _retailerService = new RetailerService(_repositoryMock.Object, _repositoryTellerMock.Object, _repositoryTerminalMock.Object, _contextMock.Object,
-                                                _repositoryStatusMock.Object, _repositoryITCRiskType.Object);
+                                                _repositoryStatusMock.Object, _repositoryITCRiskType.Object, _repositoryOnlineTypeMock.Object);
     }
 
     [Fact]

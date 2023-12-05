@@ -296,6 +296,12 @@ public partial class CompanyTypeDto : BaseDtoReferenceType<CompanyTypeDto, Entit
 }
 
 
+public partial class OnlineTypeDto : BaseDtoReferenceType<OnlineTypeDto, Entities.OnlineType>
+{
+    [JsonIgnore]
+    public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
+}
+
 public partial class ITCRiskTypeDto : BaseDtoReferenceType<ITCRiskTypeDto, Entities.ITCRiskType>
 {
     [JsonIgnore]
@@ -1097,7 +1103,7 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public string Code { get; set; } = null!;
 
-    public string OnlineType { get; set; } = null!;
+    public int OnlineTypeId { get; set; } = 3;
 
     public string? ESConnectId { get; set; }
 
@@ -1183,6 +1189,9 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     [JsonIgnore]
     public ITCRiskTypeDto? ITCRiskType { get; set; } = null!;
+
+    [JsonIgnore]
+    public OnlineTypeDto? OnlineType { get; set; } = null!;
     //[JsonIgnore]
     //public CompanyDto Company { get; set; } = null!;
     //public FinancialClassDto? FinancialClass { get; set; }
