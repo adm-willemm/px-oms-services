@@ -889,9 +889,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.CompanyName).HasMaxLength(150);
             entity.Property(e => e.ContextId).HasDefaultValueSql("((0))");
-            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.EvoClientId).HasMaxLength(50);
-            entity.Property(e => e.EvoIntegrated).HasMaxLength(50);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");            
             entity.Property(e => e.HeadOfficeCompId).HasMaxLength(50);
             entity.Property(e => e.LibraryDir).HasMaxLength(150);
             entity.Property(e => e.MerchantId)

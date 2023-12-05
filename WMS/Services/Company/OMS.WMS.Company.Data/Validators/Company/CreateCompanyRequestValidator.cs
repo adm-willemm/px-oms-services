@@ -27,7 +27,5 @@ public class CreateCompanyRequestValidator : AbstractValidator<BuildingBlocks.Do
         RuleFor(x => x.BBBEEAffidavitExpiryDate).NotEmpty().When(x => x.BBBEEAffidavit);
         RuleFor(x => x.BBBEECertificateExpiryDate).GreaterThan(x => x.BBBEECertificateDate).When(x => x.BBBEECertificate);
         RuleFor(x => x.BBBEEAffidavitExpiryDate).GreaterThan(x => x.BBBEEAffidavitDate).When(x => x.BBBEEAffidavit);
-        RuleFor(x => x.EvoClientId).MaximumLength(50).When(x => !string.IsNullOrEmpty(x.EvoClientId) || !string.IsNullOrWhiteSpace(x.EvoClientId));
-        RuleFor(x => x.EvoIntegrated).MaximumLength(50).When(x => !string.IsNullOrEmpty(x.EvoClientId) || !string.IsNullOrWhiteSpace(x.EvoClientId));
     }
 }

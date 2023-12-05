@@ -59,11 +59,7 @@ public partial class Company
 
     public DateTimeOffset? BBBEEAffidavitDate { get; set; }
 
-    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
-
-    public string? EvoClientId { get; set; }
-
-    public string? EvoIntegrated { get; set; }
+    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }    
 
     public int? mig_comp_id { get; set; }
 
