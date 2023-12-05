@@ -25,7 +25,7 @@ public partial class RetailerProfile
 
     public string OnlinePriv { get; set; } = null!;
 
-    public string? ITCRiskType { get; set; }
+    public int? ITCRiskTypeId { get; set; }
 
     public double? ITCRiskScore { get; set; }
 
@@ -122,6 +122,8 @@ public partial class RetailerProfile
     public virtual Company Company { get; set; } = null!;
 
     public virtual FinancialClass? FinancialClass { get; set; }
+
+    public virtual ITCRiskType? ITCRiskType { get; set; }
 
     public virtual ICollection<RetailerNote> RetailerNotes { get; } = new List<RetailerNote>();
 

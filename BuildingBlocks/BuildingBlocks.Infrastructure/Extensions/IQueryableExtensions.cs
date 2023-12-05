@@ -108,7 +108,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.CompanyContactPeople)
                         .Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
                         .Include(c => c.CompanyBankDetails)
-                        .Include(c=> c.BusinessCategory)
+                        .Include(c=> c.BusinessCategory)                        
                         .Include(c => c.CRMCases);
                         
         }
