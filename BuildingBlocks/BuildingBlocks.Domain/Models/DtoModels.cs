@@ -170,7 +170,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public Guid? RegionId { get; set; }
     public int RouteId { get; set; }
     public string RefCompanyId { get; set; } = null!;
-    public string BusinessCategory { get; set; } = null!;
+    public int? BusinessCategoryId { get; set; } = null!;
     public bool IsVatRegistered { get; set; }
     public string VatRegNumber { get; set; } = null!;
     public string TaxName { get; set; } = null!;
@@ -191,6 +191,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public int? mig_comp_id { get; set; }
     public bool IsExported { get; set; }
 
+    [JsonIgnore]
+    public BusinessCategoryDto? BusinessCategory { get; set; }
     [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
     [JsonIgnore]
@@ -290,6 +292,12 @@ public partial class CompanyDocumentDto : BaseDtoType<CompanyDocumentDto, Entiti
     public DocumentDto Document { get; set; } = null!;
 }
 public partial class CompanyTypeDto : BaseDtoReferenceType<CompanyTypeDto, Entities.CompanyType>
+{
+    [JsonIgnore]
+    public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
+}
+
+public partial class BusinessCategoryDto : BaseDtoReferenceType<BusinessCategoryDto, Entities.BusinessCategory>
 {
     [JsonIgnore]
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
