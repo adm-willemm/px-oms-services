@@ -11,8 +11,7 @@ public class GetCompaniesFilter
     public int? ContextId { get; set; } = null;
 
     public string TradingAs { get; set; } = "";
-    public string CompanyName { get; set; } = "";
-    public string BusinessCategory { get; set; }
+    public string CompanyName { get; set; } = "";    
     public string CKRegNo { get; set; } = "";
     public string VatRegNumber { get; set; } = "";
     public string RetailerId { get; set; } = "";
@@ -25,8 +24,7 @@ public class GetCompaniesFilter
             this.ContextId.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.TradingAs) ||
-            !string.IsNullOrEmpty(this.CompanyName) ||
-            !string.IsNullOrEmpty(this.BusinessCategory) ||
+            !string.IsNullOrEmpty(this.CompanyName) ||            
             !string.IsNullOrEmpty(this.CKRegNo) ||
             !string.IsNullOrEmpty(this.VatRegNumber) ||
             !string.IsNullOrEmpty(this.RetailerId);
