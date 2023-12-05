@@ -14,15 +14,15 @@ public class GetAllWarehousesHandler : IRequestHandler<GetAllWarehousesQuery, OM
         _warehouseService = warehouseService; 
     }
 
-    public async Task<OMSResponse> Handle(GetAllWarehousesQuery request, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetAllWarehousesQuery query, CancellationToken token)
     {
-        var response = await _warehouseService.GetAllWarehouses(request.PaginationModel, request.GetWarehousesFilter);
+        var response = await _warehouseService.GetAllWarehouses(query.pagination, query.filter);
         return OMSResponse.CustomExistsResponse(new WarehouseListResponse
         {
             Warehouses = response.EntityData?.Adapt<List<WarehouseDto>>(),
-            CurrentPage = request.PaginationModel.Page,
-            PageSize = request.PaginationModel.PageSize,
-            TotalPages = (int)Math.Ceiling(response.TotalCount / (double)request.PaginationModel.PageSize)
+            CurrentPage = query.pagination.Page,
+            PageSize = query.pagination.PageSize,
+            TotalPages = (int)Math.Ceiling(response.TotalCount / (double)query.pagination.PageSize)
         });
     }
 }

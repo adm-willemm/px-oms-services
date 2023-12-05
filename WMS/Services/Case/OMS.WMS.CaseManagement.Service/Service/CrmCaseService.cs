@@ -81,7 +81,10 @@ public sealed class CRMCaseService : ICRMCaseService
         {
             predicate = predicate.And(e => e.Id == filter.CompanyId.Value);
         }
-
+        if (filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
         if (!string.IsNullOrEmpty(filter.ReferenceNo))
         {
             predicate = predicate.And(e => e.ReferenceNo.Contains(filter.ReferenceNo));
