@@ -70,6 +70,13 @@ public class RetailerController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
+    [HttpGet, Route("GetITCRiskTypes")]
+    public async Task<IActionResult> GetITCRiskTypes()
+    {
+        var response = await _mediator.Send(new GetITCStatusesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
     [Produces("application/json")]
     [HttpPost, Route("CreateRetailer")]
     public async Task<IActionResult> CreateRetailer(BuildingBlocks.Domain.Models.RetailerProfileDto model)
