@@ -76,7 +76,7 @@ public class CompanyService : ICompanyService
                     RetailerTypeId = 1,
                     RetailerId = "00000",
                     Code = "000",
-                    OnlineType = "Retailer",
+                    OnlineTypeId = 3,
                     OnlinePriv = "000",
                     DepositAmount = "0",
 

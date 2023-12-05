@@ -24,4 +24,5 @@ public interface IRetailerService
     Task<bool> UpdateRetailerTerminal(RetailerTerminal model);
     Task<IEnumerable<RetailerStatus>> GetRetailerProfileStatuses();
     Task<IEnumerable<ITCRiskType>> GetITCRiskTypes();
+    Task<IEnumerable<OnlineType>> GetOnlineTypes();
 }

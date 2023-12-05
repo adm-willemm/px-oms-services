@@ -19,7 +19,7 @@ public partial class RetailerProfile
 
     public string Code { get; set; } = null!;
 
-    public string OnlineType { get; set; } = null!;
+    public int OnlineTypeId { get; set; }
 
     public string? ESConnectId { get; set; }
 
@@ -124,6 +124,8 @@ public partial class RetailerProfile
     public virtual FinancialClass? FinancialClass { get; set; }
 
     public virtual ITCRiskType? ITCRiskType { get; set; }
+
+    public virtual OnlineType OnlineType { get; set; } = null!;
 
     public virtual ICollection<RetailerNote> RetailerNotes { get; } = new List<RetailerNote>();
 
