@@ -14,11 +14,6 @@ public class PaginationModel
     public string SortBy { get; set; } = "";
 }
 
-public class GetWarehousesFilter
-{
-    public bool? IsActive { get; set; }
-}
-
 public class AccountingPeriodDto : BaseDtoType<AccountingPeriodDto, Entities.AccountingPeriod>
 {
     public int Year { get; set; }

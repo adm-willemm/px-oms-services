@@ -1,11 +1,15 @@
-﻿using BuildingBlocks.Infrastructure.Extensions;
-using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
-using OMS.WMS.WareHouse.Service.Core.Interfaces;
+﻿
+using System.Linq.Expressions;
 
 namespace OMS.WMS.WareHouse.Service.Core.Implementation;
+
+using BuildingBlocks.Infrastructure.Extensions;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
-using System.Linq.Expressions;
+
+using OMS.WMS.WareHouse.Service.Core.Interfaces;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 
 public class WarehouseService : IWarehouseService
 {
@@ -19,12 +23,39 @@ public class WarehouseService : IWarehouseService
     public async Task<Warehouse> CreateWarehouse(Warehouse warehouse)
        => await _repositoryService.InsertAsync(warehouse);
 
-    public async Task<PageData<Warehouse>> GetAllWarehouses(PaginationModel paginationModel, GetWarehousesFilter getWarehousesFilter)
+    public async Task<PageData<Warehouse>> GetAllWarehouses(PaginationModel paginationModel, BaseFilter filter)
     {
-        Expression<Func<Warehouse, bool>> query_filter = null;
-        if (getWarehousesFilter.IsActive.HasValue)
-             query_filter = e => e.IsActive == getWarehousesFilter.IsActive;    
+        Expression<Func<Warehouse, bool>> query_filter = BuildFilterParams(filter);
         return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendWarehouseIncludes());
+    }
+    private static Expression<Func<Warehouse, bool>> BuildFilterParams(BaseFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<Warehouse, bool>> predicate = e => true;
+
+        if (filter.ReferenceId.HasValue && filter.ReferenceId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.Id == filter.ReferenceId.Value);
+        }
+        if(filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+                            e.Code.Contains(filter.TryMatch) ||
+                e.Description.Contains(filter.TryMatch) ||
+                e.Region!=null && e.Region.Code.Contains(filter.TryMatch) ||
+                e.Region!=null && e.Region.Description.Contains(filter.TryMatch));
+        }
+
+        return predicate;
     }
 
     public async Task<Warehouse> GetWarehouse(Guid id, Guid companyId)
