@@ -185,9 +185,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public DateTimeOffset? BBBEECertificateDate { get; set; }
     public DateTimeOffset? BBBEECertificateExpiryDate { get; set; }
     public DateTimeOffset? BBBEEAffidavitDate { get; set; }
-    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
-    public string? EvoClientId { get; set; }
-    public string? EvoIntegrated { get; set; }
+    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; } 
     public int? mig_comp_id { get; set; }
     public bool IsExported { get; set; }
 
