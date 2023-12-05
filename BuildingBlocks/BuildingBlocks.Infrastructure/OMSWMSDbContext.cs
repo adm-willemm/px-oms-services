@@ -866,7 +866,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });       
+        });        
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -889,7 +889,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.CompanyName).HasMaxLength(150);
             entity.Property(e => e.ContextId).HasDefaultValueSql("((0))");
-            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");            
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.HeadOfficeCompId).HasMaxLength(50);
             entity.Property(e => e.LibraryDir).HasMaxLength(150);
             entity.Property(e => e.MerchantId)
@@ -2162,9 +2162,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.DepositPaid).HasColumnType("datetime");
             entity.Property(e => e.ESConnectId).HasMaxLength(20);
             entity.Property(e => e.ITCRiskScore).HasDefaultValueSql("((0))");
-            entity.Property(e => e.ITCRiskType)
-                .HasMaxLength(20)
-                .HasDefaultValueSql("('')");
+            entity.Property(e => e.ITCRiskTypeId).HasDefaultValueSql("('')");
             entity.Property(e => e.MagisterialDistrict).HasMaxLength(20);
             entity.Property(e => e.OnlinePriv).HasMaxLength(20);
             entity.Property(e => e.OnlineType).HasMaxLength(20);
@@ -2185,6 +2183,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.FinancialClass).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.FinancialClassId)
                 .HasConstraintName("FK_RetailerProfile_FinancialClass");
+
+            entity.HasOne(d => d.ITCRiskType).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.ITCRiskTypeId)
+                .HasConstraintName("FK_RetailerProfile_ITCRiskType");
 
             entity.HasOne(d => d.RetailerStatus).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.RetailerStatusId)

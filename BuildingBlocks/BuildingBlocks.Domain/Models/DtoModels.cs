@@ -170,7 +170,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public Guid? RegionId { get; set; }
     public int RouteId { get; set; }
     public string RefCompanyId { get; set; } = null!;
-    public int? BusinessCategoryId { get; set; } = null!;
+    public int? BusinessCategoryId { get; set; } = null!;   
     public bool IsVatRegistered { get; set; }
     public string VatRegNumber { get; set; } = null!;
     public string TaxName { get; set; } = null!;
@@ -188,7 +188,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; } 
     public int? mig_comp_id { get; set; }
     public bool IsExported { get; set; }
-
+    
     [JsonIgnore]
     public BusinessCategoryDto? BusinessCategory { get; set; }
     [JsonIgnore]
@@ -295,6 +295,12 @@ public partial class CompanyTypeDto : BaseDtoReferenceType<CompanyTypeDto, Entit
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
 }
 
+
+public partial class ITCRiskTypeDto : BaseDtoReferenceType<ITCRiskTypeDto, Entities.ITCRiskType>
+{
+    [JsonIgnore]
+    public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
+}
 public partial class BusinessCategoryDto : BaseDtoReferenceType<BusinessCategoryDto, Entities.BusinessCategory>
 {
     [JsonIgnore]
@@ -724,9 +730,6 @@ public class InventoryWarehouseLocationDto : BaseDtoType<InventoryWarehouseLocat
     public InventoryDto Inventory { get; set; } = null!;
     public WarehouseLocationDto WarehouseLocation { get; set; } = null!;
 }
-public partial class ITCRiskTypeDto : BaseDtoReferenceType<ITCRiskTypeDto, Entities.ITCRiskType>
-{
-}
 public class JobCardDto : BaseDtoType<JobCardDto, Entities.JobCard>
 {
     public Guid CRMCaseId { get; set; }
@@ -1100,7 +1103,7 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public string OnlinePriv { get; set; } = null!;
 
-    public string? ITCRiskType { get; set; }
+    public int? ITCRiskTypeId { get; set; }
 
     public double? ITCRiskScore { get; set; }
 
@@ -1178,7 +1181,8 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public int? AgeComplianceSticker { get; set; }
 
-
+    [JsonIgnore]
+    public ITCRiskTypeDto? ITCRiskType { get; set; } = null!;
     //[JsonIgnore]
     //public CompanyDto Company { get; set; } = null!;
     //public FinancialClassDto? FinancialClass { get; set; }

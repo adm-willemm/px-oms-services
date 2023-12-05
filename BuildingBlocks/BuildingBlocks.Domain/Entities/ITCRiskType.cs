@@ -22,4 +22,6 @@ public partial class ITCRiskType
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<RetailerProfile> RetailerProfiles { get; } = new List<RetailerProfile>();
 }

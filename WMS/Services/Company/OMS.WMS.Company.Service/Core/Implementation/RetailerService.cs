@@ -14,6 +14,7 @@ public class RetailerService : IRetailerService
     private readonly IRepositoryService<RetailerTeller> _repositoryTeller;
     private readonly IRepositoryService<RetailerTerminal> _repositoryTerminal;
     private readonly IRepositoryService<RetailerStatus> _repositoryStatus;
+    private readonly IRepositoryService<ITCRiskType> _itcRepository;
     private readonly OMSWMSDbContext _context;
     public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal, OMSWMSDbContext context,
         IRepositoryService<RetailerStatus> repositoryStatus)
@@ -65,7 +66,7 @@ public class RetailerService : IRetailerService
         => await _repository.GetSingleAsync(filter: x => x.RetailerId == retailerId);
 
     public async Task<RetailerProfile> GetRetailerProfileById(Guid id)
-        => await _repository.GetSingleAsync(filter: x => x.CompanyId == id);
+        => await _repository.GetSingleAsync(filter: x => x.CompanyId == id, includeFunc: query => query.Include(x => x.ITCRiskType));
 
     public async Task<RetailerTeller> GetRetailerTellerByTellerNumber(string tellerNumber)
         => await _repositoryTeller.GetSingleAsync(filter: x => x.TellerNumber == tellerNumber);
@@ -93,6 +94,9 @@ public class RetailerService : IRetailerService
 
     public async Task<RetailerTerminal> CreateRetailerTerminal(RetailerTerminal model)
         => await _repositoryTerminal.InsertAsync(model);
+
+    public async Task<IEnumerable<ITCRiskType>> GetITCRiskTypes()
+        => await _itcRepository.GetAsync(filter: e => e.IsActive);
 
     public async Task<PageData<RetailerTerminal>> GetRetailerTerminalsByCompanyId(Guid companyId, int page, int pageSize)
     {
