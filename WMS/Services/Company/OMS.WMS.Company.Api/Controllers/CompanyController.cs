@@ -74,6 +74,13 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new GetCompanyTypesQuery());
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpGet, Route("GetBusinessCategories")]
+    public async Task<IActionResult> GetBusinessCategories()
+    {
+        var response = await _mediator.Send(new GetBusinessCategoriesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
    
     [HttpGet, Route("ExportCompany")]
     public async Task<IActionResult> ExportCompany([FromQuery]GetCompaniesRequest request)

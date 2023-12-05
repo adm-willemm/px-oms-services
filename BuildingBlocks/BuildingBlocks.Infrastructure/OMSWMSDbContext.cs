@@ -40,6 +40,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<BarcodeType> BarcodeTypes { get; set; }
 
+    public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }
+
     public virtual DbSet<CRMCase> CRMCases { get; set; }
 
     public virtual DbSet<CRMCaseAssignedToTeam> CRMCaseAssignedToTeams { get; set; }
@@ -532,6 +534,15 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<BusinessCategory>(entity =>
+        {
+            entity.ToTable("BusinessCategory", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<CRMCase>(entity =>
         {
             entity.ToTable("CRMCase", "crm");
@@ -664,10 +675,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => new { e.CRMCaseId, e.DocumentId }).HasName("PK_CRMCaseDocument_1");
 
             entity.ToTable("CRMCaseDocument", "crm");
-
-            entity.HasOne(d => d.CRMCaseDocumentStatus).WithMany(p => p.CRMCaseDocuments)
-                .HasForeignKey(d => d.CRMCaseDocumentStatusId)
-                .HasConstraintName("FK_CRMCaseDocument_CRMCaseDocumentStatus");
 
             entity.HasOne(d => d.CRMCase).WithMany(p => p.CRMCaseDocuments)
                 .HasForeignKey(d => d.CRMCaseId)
@@ -859,7 +866,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });
+        });       
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -876,7 +883,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("Company", "crm");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.BusinessCategory).HasMaxLength(100);
             entity.Property(e => e.CKRegNo).HasMaxLength(100);
             entity.Property(e => e.Code)
                 .HasMaxLength(50)
@@ -915,6 +921,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.BillToParentCompany).WithMany(p => p.InverseBillToParentCompany)
                 .HasForeignKey(d => d.BillToParentCompanyId)
                 .HasConstraintName("FK_Company_Company1");
+
+            entity.HasOne(d => d.BusinessCategory).WithMany(p => p.Companies)
+                .HasForeignKey(d => d.BusinessCategoryId)
+                .HasConstraintName("FK_Company_BusinessCategory");
 
             entity.HasOne(d => d.CompanyType).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.CompanyTypeId)
@@ -1723,9 +1733,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DOB).HasColumnType("datetime");
             entity.Property(e => e.Department).HasMaxLength(50);
-            entity.Property(e => e.EmployeeNumber)
-                .HasMaxLength(50)
-                .HasDefaultValueSql("('')");
+            entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
             entity.Property(e => e.FirstName).HasMaxLength(100);
             entity.Property(e => e.IDNumber).HasMaxLength(50);
             entity.Property(e => e.OtherName).HasMaxLength(100);
@@ -1793,11 +1801,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.DeviceId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_PersonDevice_Device");
-
-            entity.HasOne(d => d.Person).WithMany(p => p.PersonDevices)
-                .HasForeignKey(d => d.PersonId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_PersonDevice_Person");
 
             entity.HasOne(d => d.Warehouse).WithMany(p => p.PersonDevices)
                 .HasForeignKey(d => d.WarehouseId)

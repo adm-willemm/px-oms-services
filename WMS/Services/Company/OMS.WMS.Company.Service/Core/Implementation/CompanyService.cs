@@ -22,6 +22,7 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<CompanyAddress> _companyAddressesService;
     private readonly IRepositoryService<CompanyType> _companyTypeService;
     private readonly IRepositoryService<CompanyContactPerson> _companyContactPersonsService;
+    private readonly IRepositoryService<BusinessCategory> _businessCategoriesService;
 
     private readonly IRepositoryService<Bank> _bankService;
     private readonly IRepositoryService<BankAccountType> _bankAccountTypeService;
@@ -33,6 +34,7 @@ public class CompanyService : ICompanyService
             IRepositoryService<Company> repositoryService,
             IRepositoryService<CompanyAddress> companyAddressesService,
             IRepositoryService<CompanyType> companyTypeService,
+            IRepositoryService<BusinessCategory> businessCategoriesService,
             IRepositoryService<CompanyContactPerson> companyContactPersonsService,
             IRepositoryService<Bank> bankService,
             IRepositoryService<BankAccountType> bankAccountTypeService,
@@ -48,6 +50,7 @@ public class CompanyService : ICompanyService
         _bankAccountTypeService = bankAccountTypeService;
         _bankBranchService = bankBranchService;
         _companyBankDetailService = companyBankDetailService;
+        _businessCategoriesService = businessCategoriesService;
 
     }
 
@@ -201,7 +204,7 @@ public class CompanyService : ICompanyService
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
             predicate = predicate.And(e =>
-                e.BusinessCategory.Contains(filter.TryMatch) ||
+                
                 e.CompanyName.Contains(filter.TryMatch) ||
                 e.TradingAs.Contains(filter.TryMatch) ||
                 e.CKRegNo.Contains(filter.TryMatch) ||
@@ -216,11 +219,7 @@ public class CompanyService : ICompanyService
         if (!string.IsNullOrEmpty(filter.CompanyName))
         {
             predicate = predicate.And(e => e.CompanyName.Contains(filter.CompanyName));
-        }
-        if (!string.IsNullOrEmpty(filter.BusinessCategory))
-        {
-            predicate = predicate.And(e => e.BusinessCategory.Contains(filter.BusinessCategory));
-        }
+        }        
         if (!string.IsNullOrEmpty(filter.CKRegNo))
         {
             predicate = predicate.And(e => e.CKRegNo.Contains(filter.CKRegNo));
@@ -241,6 +240,9 @@ public class CompanyService : ICompanyService
         => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendCompanyIncludes());
     public async Task<IEnumerable<CompanyType>> GetCompanyTypes()
         => await _companyTypeService.GetAsync(filter: e => e.IsActive);
+
+    public async Task<IEnumerable<BusinessCategory>> GetBusinessCategories()
+        => await _businessCategoriesService.GetAsync(filter: e => e.IsActive);
     public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)
         => await _companyAddressesService.GetSingleAsync(
                             includeFunc: query => query.Include(e => e.AddressType).Include(e => e.Address),
