@@ -24,6 +24,13 @@ public class StockTicketService : IStockTicketService
     {
         return await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == id);
     }
+
+
+    public async Task<StockTicket?> GetStockTicketByJobCardId(Guid id, CancellationToken token = default)
+    {
+        return await this.context.StockTickets.SingleOrDefaultAsync(m => m.JobCards.Any(j => j.Id == id));
+    }
+
     public async Task<Guid> InsertAsync(StockTicket model, CancellationToken token = default)
     {
         var instance = await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == model.Id);

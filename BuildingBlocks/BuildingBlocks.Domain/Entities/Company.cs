@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Company
 {
@@ -8,21 +11,25 @@ public partial class Company
 
     public Guid? BillToParentCompanyId { get; set; }
 
+    public int? ContextId { get; set; }
+
     public int CompanyTypeId { get; set; }
 
     public string CKRegNo { get; set; } = null!;
 
     public string Code { get; set; } = null!;
 
-    public string RetailerName { get; set; } = null!;
+    public string CompanyName { get; set; } = null!;
 
     public string TradingAs { get; set; } = null!;
 
-    public Guid RegionId { get; set; }
+    public Guid? RegionId { get; set; }
+
+    public Guid? SalesPersonId { get; set; }
+
+    public int? RouteId { get; set; }
 
     public string RefCompanyId { get; set; } = null!;
-
-    public string BusinessCategory { get; set; } = null!;
 
     public bool IsVatRegistered { get; set; }
 
@@ -38,19 +45,47 @@ public partial class Company
 
     public string LibraryDir { get; set; } = null!;
 
-    public string? BBBEECertificate { get; set; }
+    public bool BBBEECertificate { get; set; }
 
-    public string? BBBEEAffidavit { get; set; }
+    public bool BBBEEAffidavit { get; set; }
+
+    public int BBBEECertificateLevel { get; set; }
+
+    public int BBBEEAffidavitLevel { get; set; }
+
+    public DateTimeOffset? BBBEECertificateDate { get; set; }
+
+    public DateTimeOffset? BBBEECertificateExpiryDate { get; set; }
+
+    public DateTimeOffset? BBBEEAffidavitDate { get; set; }
+
+    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
 
     public string? EvoClientId { get; set; }
 
     public string? EvoIntegrated { get; set; }
 
+    public int? mig_comp_id { get; set; }
+
+    public string? mig_retailer_id { get; set; }
+
+    public string? mig_sales_person { get; set; }
+
+    public string? mig_svc_tech_id { get; set; }
+
+    public int? mig_prim_pers_id { get; set; }
+
+    public int? mig_prim_add_id { get; set; }
+
+    public string? mig_prim_user_id { get; set; }
+
+    public string? mig_bus_cat { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsExported { get; set; }
 
-    public bool IsActive { get; set; }
+    public bool? IsActive { get; set; }
 
     public DateTimeOffset Created { get; set; }
 
@@ -60,9 +95,17 @@ public partial class Company
 
     public Guid? ModifiedBy { get; set; }
 
+    public int? BusinessCategoryId { get; set; }
+
+    public virtual Company? BillToParentCompany { get; set; }
+
+    public virtual BusinessCategory? BusinessCategory { get; set; } = null!;
+
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
     public virtual ICollection<CompanyAddress> CompanyAddresses { get; } = new List<CompanyAddress>();
+
+    public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; } = new List<CompanyBankDetail>();
 
     public virtual ICollection<CompanyContactPerson> CompanyContactPeople { get; } = new List<CompanyContactPerson>();
 
@@ -72,7 +115,9 @@ public partial class Company
 
     public virtual Courier? Courier { get; set; }
 
-    public virtual ICollection<Device> Devices { get; } = new List<Device>();
+    public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
+
+    public virtual ICollection<Company> InverseBillToParentCompany { get; } = new List<Company>();
 
     public virtual ICollection<Company> InverseParentCompany { get; } = new List<Company>();
 
@@ -80,9 +125,11 @@ public partial class Company
 
     public virtual ICollection<Person> PeopleNavigation { get; } = new List<Person>();
 
-    public virtual Region Region { get; set; } = null!;
+    public virtual Region? Region { get; set; }
 
     public virtual RetailerProfile? RetailerProfile { get; set; }
+
+    public virtual Route? Route { get; set; }
 
     public virtual Supplier? Supplier { get; set; }
 

@@ -1,48 +1,17 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
-using System.Linq.Expressions;
 
-namespace OMS.WMS.WareHouse.Service.Core.Implementation
+namespace OMS.WMS.WareHouse.Service.Core.Implementation;
+
+public class WarehouseTypeService : IWarehouseTypeService
 {
-    public class WarehouseTypeService : IWarehouseTypeService
+    private readonly IRepositoryService<WarehouseType> _repositoryService;
+    public WarehouseTypeService(IRepositoryService<WarehouseType> repositoryService)
     {
-        public WarehouseTypeService()
-        {
-        }
-
-        public Task<bool> DeleteAsync(Expression<Func<WarehouseType, bool>>? filter, CancellationToken token = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<List<WarehouseType>> GetAllAsync(Expression<Func<WarehouseType, bool>>? filter, CancellationToken token = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<List<WarehouseType>> GetAllAsync(CancellationToken token = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<WarehouseType?> GetAsync(Expression<Func<WarehouseType, bool>> filter, CancellationToken token = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<WarehouseType?> InsertAsync(WarehouseType model, CancellationToken token = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<bool> InsertBulkAsync(List<WarehouseType> model, CancellationToken token = default)
-        {
-            throw new NotImplementedException();
-        }
-
-        public Task<bool> UpdateAsync(WarehouseType model, CancellationToken token = default)
-        {
-            throw new NotImplementedException();
-        }
+        _repositoryService = repositoryService;
     }
+
+    public async Task<IEnumerable<WarehouseType>> GetWarehouseTypes()
+    => await _repositoryService.GetAsync(filter: x => x.IsActive);
 }

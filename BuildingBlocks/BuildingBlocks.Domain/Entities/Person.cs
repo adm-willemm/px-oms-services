@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Person
 {
@@ -6,27 +9,35 @@ public partial class Person
 
     public Guid CompanyId { get; set; }
 
+    public int? UserProfileId { get; set; }
+
     public int TitleId { get; set; }
 
     public int GenderId { get; set; }
 
-    public int DesignationId { get; set; }
+    public int? DesignationId { get; set; }
 
     public string FirstName { get; set; } = null!;
 
     public string Surname { get; set; } = null!;
 
-    public string OtherName { get; set; } = null!;
+    public string? OtherName { get; set; }
 
     public DateTime? DOB { get; set; }
 
-    public string IDNumber { get; set; } = null!;
+    public string? IDNumber { get; set; }
 
-    public string PassportNumber { get; set; } = null!;
+    public string? PassportNumber { get; set; }
 
     public string EmployeeNumber { get; set; } = null!;
 
-    public string Department { get; set; } = null!;
+    public string? Department { get; set; }
+
+    public int? mig_comp_id { get; set; }
+
+    public int? mig_pers_id { get; set; }
+
+    public string? mig_pers_type { get; set; }
 
     public bool IsDeleted { get; set; }
 
@@ -54,19 +65,17 @@ public partial class Person
 
     public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
 
-    public virtual Designation Designation { get; set; } = null!;
-
-    public virtual ICollection<DeviceUser> DeviceUsers { get; } = new List<DeviceUser>();
+    public virtual Designation? Designation { get; set; }
 
     public virtual Gender Gender { get; set; } = null!;
 
-    public virtual ICollection<MobileWarehouse> MobileWarehouses { get; } = new List<MobileWarehouse>();
-
     public virtual ICollection<PersonContactDetail> PersonContactDetails { get; } = new List<PersonContactDetail>();
+
+    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
 
     public virtual Title Title { get; set; } = null!;
 
-    public virtual User? User { get; set; }
+    public virtual UserProfile? UserProfile { get; set; }
 
     public virtual ICollection<CRMTeam> CRMTeams { get; } = new List<CRMTeam>();
 

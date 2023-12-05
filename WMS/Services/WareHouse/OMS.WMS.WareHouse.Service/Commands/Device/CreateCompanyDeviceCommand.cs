@@ -1,5 +1,5 @@
-﻿using OMS.WMS.Warehouse.Data.Requests.Devices;
+﻿using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.WareHouse.Service.Commands.Device;
 
-public record CreateCompanyDeviceCommand(CreateDeviceRequest CreateDeviceRequest, Guid CompanyId) : IRequest<OMSResponse>;
+public record CreateCompanyDeviceCommand(DeviceDto DeviceDto) : IRequest<OMSResponse>;

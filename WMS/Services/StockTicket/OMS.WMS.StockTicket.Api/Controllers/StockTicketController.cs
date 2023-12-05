@@ -1,6 +1,9 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure;
 using Mapster;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace OMS.WMS.StockTicket.Api.Controllers;
@@ -9,19 +12,17 @@ namespace OMS.WMS.StockTicket.Api.Controllers;
 [ApiController]
 public class StockTicketController : ControllerBase
 {
-    private readonly AutoMapper.IMapper autoMapper;
     private readonly Services.StockTicketService.IStockTicketService repository;
 
     public StockTicketController(
-                        AutoMapper.IMapper mpr,
                         Services.StockTicketService.IStockTicketService stktsvc)
     {
-        this.autoMapper = mpr;
         this.repository = stktsvc;
     }
 
-    [HttpGet]
-    public async Task<IActionResult> Get(CancellationToken token = default)
+    [HttpGet, Route("GetAllStockTickets")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAllStockTickets(CancellationToken token = default)
     {
         try
         {
@@ -33,8 +34,12 @@ public class StockTicketController : ControllerBase
             return await ResponseHandler.BadRequest(ex);
         }
     }
-    [HttpGet("{id}")]
-    public async Task<IActionResult> Get(Guid id, CancellationToken token = default)
+
+    [HttpGet, Route("GetStockTicketById/{id}")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
+ 
+
+    public async Task<IActionResult> GetStockTicketById(Guid id, CancellationToken token = default)
     {
         try
         {
@@ -46,8 +51,27 @@ public class StockTicketController : ControllerBase
             return await ResponseHandler.BadRequest(ex);
         }
     }
-    [HttpPost]
-    public async Task<IActionResult> Post([FromBody] StockTicketDto model, CancellationToken token = default)
+
+    [HttpGet, Route("GetStockTicketByJobCardId/{id}")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
+
+    public async Task<IActionResult> GetStockTicketByJobCardId(Guid id, CancellationToken token = default)
+    {
+        try
+        {
+            var data = await this.repository.GetStockTicketByJobCardId(id, token);
+            return await ResponseHandler.Success(data?.Adapt<StockTicketDto>());
+        }
+        catch (Exception ex)
+        {
+            return await ResponseHandler.BadRequest(ex);
+        }
+    }
+
+    [HttpPost, Route("CreateStockTicket")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status201Created)]
+
+    public async Task<IActionResult> CreateStockTicket([FromBody] StockTicketDto model, CancellationToken token = default)
     {
         try
         {
@@ -65,8 +89,10 @@ public class StockTicketController : ControllerBase
             return await ResponseHandler.BadRequest(ex);
         }
     }
-    [HttpPut("{id}")]
-    public async Task<IActionResult> Put(int id, [FromBody] StockTicketDto model)
+
+    [HttpPut, Route("UpdateStockTicket")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status202Accepted)]
+    public async Task<IActionResult> UpdateStockTicket(Guid id, [FromBody] StockTicketDto model)
     {
         try
         {
@@ -84,8 +110,11 @@ public class StockTicketController : ControllerBase
             return await ResponseHandler.BadRequest(ex);
         }
     }
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> Delete(Guid id)
+
+    [HttpDelete, Route("DeleteStockTicketById/{id}")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status202Accepted)]
+    public async Task<IActionResult> DeleteStockTicketById(Guid id)
     {
         try
         {

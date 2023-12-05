@@ -2,18 +2,26 @@
 
 public class UpdateCaseCommandHandler : IRequestHandler<UpdateCaseCommand, OMSResponse>
 {
-    private readonly ICreateUpdateQuery _createUpdateQuery;
+    private readonly ICRMCaseService _crmCaseService;
 
-    public UpdateCaseCommandHandler(ICreateUpdateQuery createUpdateQuery)
+    public UpdateCaseCommandHandler(ICRMCaseService crmCaseService)
     {
-        _createUpdateQuery = createUpdateQuery;
+        _crmCaseService = crmCaseService;
     }
 
     public async Task<OMSResponse> Handle(UpdateCaseCommand command, CancellationToken cancellationToken)
     {
-        var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueryConstants.UpdateCRMCase,
-            command.UpdateCaseInputModel);
+        SpResponse operation = new();
+        HttpContext context = HttpContextHelper.Current;
 
+        var existingCase = context.Items["crmCase"];
+
+        if (existingCase.IsNotNull())
+        {
+            var mappedCase = command.UpdateCaseInputModel.Adapt((CRMCase)existingCase);
+
+            operation = await _crmCaseService.UpdateCaseAsync(mappedCase);
+        }
         return OMSResponse.UpdateResponse(operation);
     }
 }

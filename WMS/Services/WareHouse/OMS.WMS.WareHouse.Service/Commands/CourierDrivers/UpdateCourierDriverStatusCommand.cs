@@ -1,5 +1,5 @@
-﻿using OMS.WMS.Warehouse.Data.Requests.CourierDrivers;
+﻿using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.WareHouse.Service.Commands.CourierDrivers;
 
-public record UpdateCourierDriverStatusCommand(UpdateCourierDriverStatusRequest UpdateCourierDriverStatusRequest, Guid CompanyId) : IRequest<OMSResponse>;
+public record UpdateCourierDriverStatusCommand(CourierDriverDto CourierDriverDto) : IRequest<OMSResponse>;

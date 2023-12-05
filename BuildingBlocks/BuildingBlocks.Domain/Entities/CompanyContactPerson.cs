@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class CompanyContactPerson
 {
@@ -9,6 +12,10 @@ public partial class CompanyContactPerson
     public int ContactTypeId { get; set; }
 
     public bool IsPrimary { get; set; }
+
+    public int? mig_per_id { get; set; }
+
+    public string? mig_per_typ { get; set; }
 
     public virtual Company Company { get; set; } = null!;
 

@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Address
 {
@@ -18,9 +21,13 @@ public partial class Address
 
     public string? City { get; set; }
 
+    public int? ProvinceId { get; set; }
+
     public string GPSCoOrdinates { get; set; } = null!;
 
-    public string LinkId { get; set; } = null!;
+    public string SalesArea { get; set; } = null!;
+
+    public int? mig_addr_id { get; set; }
 
     public bool IsDeleted { get; set; }
 
@@ -38,5 +45,5 @@ public partial class Address
 
     public virtual ICollection<CompanyAddress> CompanyAddresses { get; } = new List<CompanyAddress>();
 
-    public virtual Region Region { get; set; } = null!;
+    public virtual Province? Province { get; set; }
 }

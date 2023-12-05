@@ -1,180 +1,91 @@
 ﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Microsoft.Extensions.Configuration;
+using OMS.WMS.CaseManagement.Api.Request;
 
 namespace OMS.WMS.CaseManagement.Test.ControllerTests
 {
+
     public class CaseControllerTests
     {
-        private readonly CaseController _controller;
-        private readonly Mock<ICaseManagementService> _caseManagementServiceMock;
+        private readonly Mock<IMediator> _mockMediator;
+        private readonly Mock<IConfiguration> _mockConfig;
+        private readonly CaseController _caseController;
 
         public CaseControllerTests()
         {
-            _caseManagementServiceMock = new Mock<ICaseManagementService>();
-            _controller = new CaseController(_caseManagementServiceMock.Object);
+            _mockMediator = new Mock<IMediator>();
+            _mockConfig = new Mock<IConfiguration>();
+            _caseController = new CaseController(_mockMediator.Object, _mockConfig.Object);
         }
 
         [Fact]
-        public async Task GetCRMCasesByFilters_ValidRequest_ReturnsSuccessResultWithResponseData()
+        public async Task CreateCase_ShouldReturnCorrectStatusCode()
         {
             // Arrange
-            var request = new GetCaseByFiltersInputModel();
-            var data = new OMSResponse
-            {
-                ResponseData = new CrmOutputPaginatedData
-                {
-                    TotalCases = 1,
-                    CrmCaseData = new List<CrmCaseOutputModel>
-                    {
-                        new CrmCaseOutputModel
-                        {
-                            Id = Guid.NewGuid()
-                        }
-                    }
-                }
-            };
-
-            _caseManagementServiceMock.Setup(mock => mock.GetCasesByFilterAsync(It.IsAny<GetCaseByFiltersInputModel>()))
-                .ReturnsAsync(data);
+            var request = new CreateCaseRequest();
+            _mockMediator.Setup(m => m.Send(It.IsAny<CreateCaseCommand>(), default))
+                         .ReturnsAsync(OMSResponse.CreateResponse(1.GetSpCreateResponse<CRMCaseNote>()));
 
             // Act
-            var result = await _controller.GetCRMCasesByFilters(request);
+            var result = await _caseController.CreateCase(request);
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<ObjectResult>(result);
-            var successResult = Assert.IsType<ObjectResult>(result);
-            var response = Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
-            // Add appropriate assertions based on your test case
+            var statusCodeResult = Assert.IsType<ObjectResult>(result);
+            Assert.Equal(ApiStatusConstants.Created, statusCodeResult.StatusCode);
         }
 
         [Fact]
-        public async Task GetCRMCaseById_ExistingId_ReturnsSuccessResultWithResponseData()
+        public async Task UpdateCase_ShouldReturnCorrectStatusCode()
         {
             // Arrange
-            var id = Guid.NewGuid().ToString();
-
-            var response = new OMSResponse
-            {
-                ResponseData = new CrmCaseOutputModel
-                {
-                    Id = Guid.NewGuid()
-                }
-            };
-
-            _caseManagementServiceMock.Setup(mock => mock.GetCaseByIdAsync(It.IsAny<string>()))
-                .ReturnsAsync(response);
+            var request = new UpdateCaseRequest();
+            _mockMediator.Setup(m => m.Send(It.IsAny<UpdateCaseCommand>(), default))
+                         .ReturnsAsync(OMSResponse.UpdateResponse(1.GetSpUpdateResponse<CRMCase>())); 
 
             // Act
-            var result = await _controller.GetCRMCaseById(id);
+            var result = await _caseController.UpdateCase(request);
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<ObjectResult>(result);
-            var successResult = Assert.IsType<ObjectResult>(result);
-            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
+            var statusCodeResult = Assert.IsType<ObjectResult>(result);
+            Assert.Equal(ApiStatusConstants.OK, statusCodeResult.StatusCode);
         }
 
         [Fact]
-        public async Task CreateCase_ValidRequest_Returns201Created()
+        public async Task DeleteCase_ShouldReturnCorrectStatusCode()
         {
             // Arrange
-            var request = new CreateCaseDto { /* Initialize with valid request data */ };
-
-            // Mock the behavior of CreateCaseDetailsAsync
-            var expectedResult = new OMSResponse
-            {
-                ResponseCode = ApiStatusConstants.Created,
-                ResponseData = Guid.NewGuid().ToString()
-            };
-
-            _caseManagementServiceMock.Setup(service => service.CreateCaseAsync(It.IsAny<CreateCaseInputModel>()))
-                .ReturnsAsync(expectedResult);
+            var request = new DeleteCaseRequest();
+            _mockMediator.Setup(m => m.Send(It.IsAny<DeleteCaseCommand>(), default)) 
+                         .ReturnsAsync(OMSResponse.DeleteResponse(1.GetSpDeleteResponse<CRMCase>()));
 
             // Act
-            var result = await _controller.CreateCase(request);
-
-            // Assert
-            Assert.IsType<ObjectResult>(result);
-            var objectResult = (ObjectResult)result;
-            Assert.Equal(StatusCodes.Status201Created, objectResult.StatusCode);
-            Assert.Same(expectedResult, objectResult.Value);
-        }
-
-        [Fact]
-        public async Task UpdateCase_ValidRequest_ReturnsOk()
-        {
-            // Arrange
-            var request = new UpdateCaseDto { };
-
-            // Mock the behavior of CreateCaseDetailsAsync
-            var expectedResult = new OMSResponse
-            {
-                ResponseCode = 200
-            };
-
-            _caseManagementServiceMock.Setup(service => service.UpdateCaseAsync(It.IsAny<UpdateCaseInputModel>()))
-                .ReturnsAsync(expectedResult);
-
-            // Act
-            var result = await _controller.UpdateCase(request);
-
-            // Assert
-            Assert.IsType<ObjectResult>(result);
-            var objectResult = (ObjectResult)result;
-            Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
-            Assert.Same(expectedResult, objectResult.Value);
-        }
-
-        [Fact]
-        public async Task GetCaseOverviewById_WhenValidCaseId_ReturnsSuccessResultWithResponseData()
-        {
-            // Arrange
-            var id = Guid.NewGuid();
-
-            var response = new OMSResponse
-            {
-                ResponseData = new CrmCaseOverviewOutputModel
-                {
-                }
-            };
-
-            _caseManagementServiceMock.Setup(mock => mock.GetCaseOverviewByIdAsync(It.IsAny<Guid>()))
-                .ReturnsAsync(response);
-
-            // Act
-            var result = await _controller.GetCaseOverviewById(id);
+            var result = await _caseController.DeleteCase(request);
 
             // Assert
             Assert.NotNull(result);
-            Assert.IsType<ObjectResult>(result);
-            var successResult = Assert.IsType<ObjectResult>(result);
-            Assert.IsAssignableFrom<OMSResponse>(successResult.Value);
+            var statusCodeResult = Assert.IsType<ObjectResult>(result);
+            Assert.Equal(ApiStatusConstants.OK, statusCodeResult.StatusCode);
         }
 
         [Fact]
-        public async Task DeleteCase_ValidRequest_Returns200OK()
+        public async Task GetCRMCaseById_ShouldReturnCorrectStatusCode()
         {
             // Arrange
-            var request = new DeleteCaseDto { };
-
-            // Mock the behavior of CreateCaseDetailsAsync
-            var expectedResult = new OMSResponse
-            {
-                ResponseCode = ApiStatusConstants.OK,
-            };
-
-            _caseManagementServiceMock.Setup(service => service.DeleteCaseAsync(It.IsAny<DeleteCaseInputModel>()))
-                .ReturnsAsync(expectedResult);
+            var caseId = Guid.NewGuid();
+            _mockMediator.Setup(m => m.Send(It.IsAny<GetCaseByIdQuery>(), default))
+                         .ReturnsAsync(OMSResponse.CustomExistsResponse(new CRMCase()));
 
             // Act
-            var result = await _controller.DeleteCase(request);
+            var result = await _caseController.GetCrmCaseById(caseId);
 
             // Assert
-            Assert.IsType<ObjectResult>(result);
-            var objectResult = (ObjectResult)result;
-            Assert.Equal(StatusCodes.Status200OK, objectResult.StatusCode);
-            Assert.Same(expectedResult, objectResult.Value);
+            Assert.NotNull(result);
+            var statusCodeResult = Assert.IsType<ObjectResult>(result);
+            Assert.Equal(ApiStatusConstants.OK, statusCodeResult.StatusCode);
         }
-
     }
 }

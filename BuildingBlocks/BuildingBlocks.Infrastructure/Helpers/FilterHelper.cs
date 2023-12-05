@@ -3,6 +3,7 @@ using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using System.Reflection;
 
 namespace BuildingBlocks.Infrastructure.Helpers
 {
@@ -15,7 +16,13 @@ namespace BuildingBlocks.Infrastructure.Helpers
 
             if (args.Any() && args.Keys.Any())
             {
-                paramId = args[args.Keys.SingleOrDefault(x => x.Equals(id))!]!;
+                var values = args.Values.FirstOrDefault();
+
+                Type type = values.GetType();
+                PropertyInfo propertyInfo = type.GetProperty(id);
+
+                paramId = propertyInfo.GetValue(values);
+                //paramId = values.;
             }
 
             string paramCheck = paramId.ToString();

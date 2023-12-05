@@ -1,0 +1,150 @@
+﻿using BuildingBlocks.Domain.Models;
+using OMS.WMS.Company.Service.Command.Contacts;
+
+namespace OMS.WMS.Company.Test.ControllerTests;
+
+public class ContactsControllerTests
+{
+    private readonly Mock<IMediator> _mediatorMock;
+    private readonly ContactsController _contactsController;
+    public ContactsControllerTests()
+    {
+        _mediatorMock = new Mock<IMediator>();
+        _contactsController = new ContactsController(_mediatorMock.Object);
+    }   
+
+    [Fact]
+    public async Task CreatePerson_Successful()
+    {
+        // Arrange
+        var companyId = Guid.NewGuid();
+        var dob = DateTime.Now.AddYears(-18);
+        var createPersonRequest = new PersonDto
+        {
+            Department = "Operations",
+            DesignationId = 2,
+            DOB = dob,
+            EmployeeNumber = "RETUIS1244",
+            FirstName = "Test",
+            GenderId = 2,
+            IDNumber = "123GHD12",
+            OtherName = "Test",
+            PassportNumber = "Test",
+            Surname = "Test",
+            TitleId = 2
+        };
+
+        var expectedResult = new PersonDto
+        {
+            Department = "Operations",
+            DesignationId = 2,
+            DOB = dob,
+            EmployeeNumber = "RETUIS1244",
+            FirstName = "Test",
+            GenderId = 2,
+            IDNumber = "123GHD12",
+            OtherName = "Test",
+            PassportNumber = "Test",
+            Surname = "Test",
+            TitleId = 2,
+            CompanyId = companyId
+        };
+
+        _mediatorMock.Setup(m => m.Send(It.IsAny<CreatePersonCommand>(), default))
+            .ReturnsAsync(OMSResponse.SuccessResponse(expectedResult));
+
+        // Act
+        var result = await _contactsController.CreatePerson(createPersonRequest) as ObjectResult;
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(expectedResult, result.Value);
+        Assert.Equal(200, result.StatusCode);
+
+        _mediatorMock.Verify(m => m.Send(It.IsAny<CreatePersonCommand>(), default), Times.Once);
+    }
+
+    [Fact]
+    public async Task CreatePerson_AlreadyExists_ReturnsConflict()
+    {
+        // Arrange
+        var companyId = Guid.NewGuid();
+        var dob = DateTime.Now.AddYears(-18);
+        var createPersonRequest = new PersonDto
+        {
+            Department = "Operations",
+            DesignationId = 2,
+            DOB = dob,
+            EmployeeNumber = "RETUIS1244",
+            FirstName = "Test",
+            GenderId = 2,
+            IDNumber = "123GHD12",
+            OtherName = "Test",
+            PassportNumber = "Test",
+            Surname = "Test",
+            TitleId = 2
+        };
+
+        var expectedResult = new PersonDto
+        {
+            Department = "Operations",
+            DesignationId = 2,
+            DOB = dob,
+            EmployeeNumber = "RETUIS1244",
+            FirstName = "Test",
+            GenderId = 2,
+            IDNumber = "123GHD12",
+            OtherName = "Test",
+            PassportNumber = "Test",
+            Surname = "Test",
+            TitleId = 2,
+            CompanyId = companyId
+        };
+
+
+        _mediatorMock.Setup(m => m.Send(It.IsAny<CreatePersonCommand>(), default))
+            .ReturnsAsync(OMSResponse.CustomObjectExistsResponse(expectedResult));
+
+        // Act
+        var result = await _contactsController.CreatePerson(createPersonRequest) as ObjectResult;
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(409, result.StatusCode);
+
+        _mediatorMock.Verify(m => m.Send(It.IsAny<CreatePersonCommand>(), default), Times.Once);
+    }
+
+    [Fact]
+    public async Task CreatePerson_ErrorDuringCreation()
+    {
+        // Arrange
+        var dob = DateTime.Now.AddYears(-18);
+        var createPersonRequest = new PersonDto
+        {
+            Department = "Operations",
+            DesignationId = 2,
+            DOB = dob,
+            EmployeeNumber = "RETUIS1244",
+            FirstName = "Test",
+            GenderId = 2,
+            IDNumber = "123GHD12",
+            OtherName = "Test",
+            PassportNumber = "Test",
+            Surname = "Test",
+            TitleId = 2
+        };
+
+        _mediatorMock.Setup(m => m.Send(It.IsAny<CreatePersonCommand>(), default))
+            .ReturnsAsync(OMSResponse.CustomResponse(false));
+
+        // Act
+        var result = await _contactsController.CreatePerson(createPersonRequest) as ObjectResult;
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(500, result.StatusCode);
+
+        _mediatorMock.Verify(m => m.Send(It.IsAny<CreatePersonCommand>(), default), Times.Once);
+    }
+}

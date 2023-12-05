@@ -1,12 +1,15 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class RetailerTerminal
 {
-    public Guid RetailerId { get; set; }
+    public Guid Id { get; set; }
 
-    public Guid InventoryId { get; set; }
+    public Guid CompanyId { get; set; }
 
-    public int TerminalTypeId { get; set; }
+    public int? TerminalTypeId { get; set; }
 
     public Guid? RetailerTellerId { get; set; }
 
@@ -20,6 +23,32 @@ public partial class RetailerTerminal
 
     public DateTimeOffset? ActivationDate { get; set; }
 
+    public int? mig_term_id { get; set; }
+
+    public int? mig_tell_id { get; set; }
+
+    public string? mig_esconnectid { get; set; }
+
+    public string? mig_es_updated { get; set; }
+
+    public string? mig_serialno { get; set; }
+
+    public int? mig_print_id { get; set; }
+
+    public int? mig_term1_id { get; set; }
+
+    public string? mig_printer_serialno { get; set; }
+
+    public string? mig_router_serialno { get; set; }
+
+    public string? mig_tktchkr_serialno { get; set; }
+
+    public string? mig_transmtr_serialno { get; set; }
+
+    public string? mig_term_inst_date { get; set; }
+
+    public string? mig_term_deinst_date { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }
@@ -32,9 +61,7 @@ public partial class RetailerTerminal
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual Inventory Inventory { get; set; } = null!;
+    public virtual RetailerProfile Company { get; set; } = null!;
 
-    public virtual RetailerProfile Retailer { get; set; } = null!;
-
-    public virtual TerminalType TerminalType { get; set; } = null!;
+    public virtual TerminalType? TerminalType { get; set; }
 }

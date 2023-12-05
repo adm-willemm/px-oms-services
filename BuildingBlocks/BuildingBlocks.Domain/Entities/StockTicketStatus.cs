@@ -1,10 +1,11 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockTicketStatus
 {
     public int Id { get; set; }
-
-    public int StockTicketTypeId { get; set; }
 
     public string Code { get; set; } = null!;
 
@@ -23,8 +24,6 @@ public partial class StockTicketStatus
     public Guid? ModifiedBy { get; set; }
 
     public virtual ICollection<StockTicketStatusChange> StockTicketStatusChanges { get; } = new List<StockTicketStatusChange>();
-
-    public virtual StockTicketType StockTicketType { get; set; } = null!;
 
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflowFromStatuses { get; } = new List<StockTicketWorkflow>();
 

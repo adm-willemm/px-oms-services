@@ -28,10 +28,11 @@ public class BaseQuery : ICreateUpdateQuery, IGetQuery
         return _db.QueryFirstOrDefault<T?>(query, obj, commandType: commandType);
     }
 
-    public Task<T?> GetAsync<T>(string query, object? obj, CommandType? commandType)
+
+    public Task<T?> GetAsync<T>(string query, object? obj = null, CommandType? commandType = null)
     {
         return _db.QueryFirstOrDefaultAsync<T?>(query, obj, commandType: commandType);
-    }
+    } 
     public IEnumerable<T> GetAll<T>(string query, T? obj, int? timeout, CommandType? commandType)
     {
         var param = new DynamicParameters();

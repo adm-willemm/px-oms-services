@@ -1,5 +1,5 @@
-﻿using OMS.WMS.Warehouse.Data.Requests.Devices;
+﻿using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.WareHouse.Service.Commands;
 
-public record UpdateDeviceStatusCommand(UpdateDeviceStatusRequest UpdateDeviceStatusRequest, Guid CompanyId) : IRequest<OMSResponse>;
+public record UpdateDeviceStatusCommand(DeviceDto DeviceDto) : IRequest<OMSResponse>;

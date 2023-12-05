@@ -1,60 +1,89 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
+using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.WareHouse.Service.Commands.Warehouses;
+using OMS.WMS.WareHouse.Service.Query.Warehouses;
+using Swashbuckle.AspNetCore.Annotations;
 
-// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+namespace OMS.WMS.Warehouse.Api.Controllers;
 
-namespace OMS.WMS.Warehouse.Api.Controllers
+[Route("api/[controller]")]
+[ApiController]
+public class WarehouseController : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class WarehouseController : ControllerBase
+    private readonly IMediator _mediator;
+    public WarehouseController(IMediator mediator) => _mediator = mediator;
+
+
+    [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [HttpGet, Route("GetAllWarehouses")]
+    public async Task<IActionResult> GetAllWarehouses([FromQuery] PaginationModel paginationModel, [FromQuery] GetWarehousesFilter getWarehousesFilter)
     {
-        //[HttpPost("SubmitStockTicket")]
-        //public async Task<IActionResult> SubmitStockTicket([FromBody] StockTicket model)
-        //{
-        //    try
-        //    {
-        //        //  nb! stock-ticket is beign submitted into the wms
-        //        //  1.  submit to workflow process
+        var response = await _mediator.Send(new GetAllWarehousesQuery(paginationModel, getWarehousesFilter));
+        return StatusCode(response.ResponseCode, response);
+    }
 
-        //        return await ResponseHandler.Success<bool>(true);
-        //        //return await ResponseHandler.NoContent();
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        return await ResponseHandler.Error(ex);
-        //    }
-        //}
+    [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [HttpGet, Route("GetWarehouseById/{warehouseId}")]
+    public async Task<IActionResult> GetWarehouseById(Guid warehouseId)
+    {
+        var response = await _mediator.Send(new GetWarehouseByIdQuery(warehouseId));
+        return StatusCode(response.ResponseCode, response);
+    }
 
-        //// GET: api/<WarehouseController>
-        //[HttpGet]
-        //public IEnumerable<string> Get()
-        //{
-        //    return new string[] { "value1", "value2" };
-        //}
+    [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [HttpGet, Route("GetWarehousesByCompanyId/{companyId}")]
+    public async Task<IActionResult> GetWarehousesByCompanyId([FromQuery] PaginationModel paginationModel, Guid companyId)
+    {
+        var response = await _mediator.Send(new GetWarehousesByCompanyIdQuery(paginationModel, companyId));
+        return StatusCode(response.ResponseCode, response);
+    }
 
-        //// GET api/<WarehouseController>/5
-        //[HttpGet("{id}")]
-        //public string Get(int id)
-        //{
-        //    return "value";
-        //}
+    [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
+    [HttpPatch, Route("UpdateWarehouse")]
+    public async Task<IActionResult> UpdateWarehouse(WarehouseDto warehouseDto)
+    {
+        var response = await _mediator.Send(new UpdateWarehouseCommand(warehouseDto));
+        return StatusCode(response.ResponseCode, response);
+    }
 
-        //// POST api/<WarehouseController>
-        //[HttpPost]
-        //public void Post([FromBody] string value)
-        //{
-        //}
 
-        //// PUT api/<WarehouseController>/5
-        //[HttpPut("{id}")]
-        //public void Put(int id, [FromBody] string value)
-        //{
-        //}
+    [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
+    [HttpDelete, Route("DeleteWarehouse/{companyId}/{warehouseId}")]
+    public async Task<IActionResult> DeleteWarehouse(Guid warehouseId, Guid companyId)
+    {
+        var response = await _mediator.Send(new DeleteWarehouseCommand(warehouseId, companyId));
+        return StatusCode(response.ResponseCode, response);
+    }
 
-        //// DELETE api/<WarehouseController>/5
-        //[HttpDelete("{id}")]
-        //public void Delete(int id)
-        //{
-        //}
+    [Produces("application/json")]
+    [SwaggerResponse(201, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
+    [HttpPost, Route("CreateWarehouse")]
+    public async Task<IActionResult> CreateWarehouse(WarehouseDto warehouseDto)
+    {
+        var response = await _mediator.Send(new CreateWarehouseCommand(warehouseDto));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("ExportWarehouse")]
+    public async Task<IActionResult> ExportWarehouse([FromQuery] PaginationModel paginationModel, [FromQuery] GetWarehousesFilter getWarehousesFilter)
+    {
+        var response = await _mediator.Send(new ExportWarehouseCsvQuery(paginationModel, getWarehousesFilter));
+        return File(response.Content, response.ContentType, response.FileName);
     }
 }

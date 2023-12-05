@@ -1,0 +1,91 @@
+﻿
+using BuildingBlocks.Domain.Entities;
+using OMS.WMS.Utilities.Service.Models;
+
+
+namespace OMS.WMS.Utilities.Service.Services;
+
+public interface IDocumentService
+{
+    Task<CompanyDocument> InsertCompanyDocument(Guid cid, Models.DocumentStorageItem storedItem);
+    Task<CRMCaseDocument> InsertCRMCaseDocument(Guid crmcid, Models.DocumentStorageItem storedItem);
+}
+public class DocumentService : IDocumentService
+{
+    private readonly Data.OMSWMSDbContext _context;
+    public DocumentService(Data.OMSWMSDbContext ctxt)
+    {
+        _context = ctxt;
+    }
+
+    public async Task<CompanyDocument> InsertCompanyDocument(Guid cid, Models.DocumentStorageItem storedItem)
+    {
+        /// insert new document record
+        /// create company-document mapping
+        var companyDocument = new CompanyDocument
+        {
+            CompanyId = cid,
+            ReferenceNo = storedItem.ReferenceId.Value,
+            Document = new Document
+            {
+                DocumentTypeId = storedItem.DocumentTypeId,
+                Description = storedItem.Description,
+                Comment = storedItem.Comment,
+                FileName = storedItem.FileName,
+                MimeType = storedItem.MimeType,
+                HashSignature = storedItem.HashId,
+                ReferenceNo = storedItem.ReferenceId.Value,
+                StorageDate = DateTime.Now,
+                StorageDirectory = storedItem.StorePath,
+                UploadedBy = Guid.Empty,
+
+                //EncryptionSalt = null,
+                //StorageDirectory = "",
+                //SourcedFrom = "",
+                IsDeleted = false,
+                IsActive = true,
+                Created = DateTime.Now,
+                CreatedBy = Guid.Empty
+            }
+        };
+
+        var result = await _context.CompanyDocuments.AddAsync(companyDocument);
+
+        return result.Entity;
+    }
+    public async Task<CRMCaseDocument> InsertCRMCaseDocument(Guid crmcid, DocumentStorageItem storedItem)
+    {
+        /// insert new document record
+        /// create crm-case-document mapping
+        var crmCaseDocument = new CRMCaseDocument
+        {
+            CRMCaseId = crmcid,
+            CRMCaseDocumentStatusId = 1,
+            ReferenceNo = storedItem.ReferenceId.Value,
+            Document = new Document
+            {
+                DocumentTypeId = storedItem.DocumentTypeId,
+                Description = storedItem.Description,
+                Comment = storedItem.Comment,
+                FileName = storedItem.FileName,
+                MimeType = storedItem.MimeType,
+                HashSignature = storedItem.HashId,
+                ReferenceNo = storedItem.ReferenceId.Value,
+                StorageDate = DateTime.Now,
+                UploadedBy = Guid.Empty,
+
+                //EncryptionSalt = null,
+                //StorageDirectory = "",
+                //SourcedFrom = "",
+                IsDeleted = false,
+                IsActive = true,
+                Created = DateTime.Now,
+                CreatedBy = Guid.Empty
+            }
+        };
+
+        var result = await _context.CRMCaseDocuments.AddAsync(crmCaseDocument);
+
+        return result.Entity;
+    }
+}

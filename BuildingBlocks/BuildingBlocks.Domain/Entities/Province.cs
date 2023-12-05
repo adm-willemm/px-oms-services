@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Province
 {
@@ -21,6 +24,8 @@ public partial class Province
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<Address> Addresses { get; } = new List<Address>();
 
     public virtual Country Country { get; set; } = null!;
 

@@ -1,7 +1,12 @@
-﻿global using BuildingBlocks.Domain.Models.Response;
+﻿global using BuildingBlocks.Domain.Entities;
+global using BuildingBlocks.Domain.Models.Response;
 global using BuildingBlocks.Infrastructure;
+global using BuildingBlocks.Infrastructure.AttributesManager;
 global using FluentValidation;
 global using Mapster;
-global using OMS.WMS.CaseManagement.Api.DTO.Request;
+global using MediatR;
+global using Microsoft.AspNetCore.Mvc;
+global using OMS.WMS.CaseManagement.Api.Filters;
+global using OMS.WMS.CaseManagement.Api.Request;
 global using OMS.WMS.CaseManagement.Service.Contract;
 global using OMS.WMS.CaseManagement.Service.Service;

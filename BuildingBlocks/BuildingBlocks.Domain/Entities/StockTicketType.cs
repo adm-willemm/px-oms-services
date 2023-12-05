@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockTicketType
 {
@@ -21,8 +24,6 @@ public partial class StockTicketType
     public Guid? ModifiedBy { get; set; }
 
     public virtual ICollection<StockTicketApprovalHeader> StockTicketApprovalHeaders { get; } = new List<StockTicketApprovalHeader>();
-
-    public virtual ICollection<StockTicketStatus> StockTicketStatuses { get; } = new List<StockTicketStatus>();
 
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; } = new List<StockTicketWorkflow>();
 

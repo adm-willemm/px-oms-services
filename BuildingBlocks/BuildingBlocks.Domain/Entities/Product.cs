@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Product
 {
@@ -27,6 +30,8 @@ public partial class Product
     public bool EnforceUniqueness { get; set; }
 
     public bool IsDiscontinued { get; set; }
+
+    public int? mig_prod_id { get; set; }
 
     public bool IsDeleted { get; set; }
 

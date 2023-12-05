@@ -12,6 +12,7 @@
 
     <ItemGroup>
       <Folder Include="Infrastructure\Commands\CrmTeam\" />
+      <Folder Include="Requests\" />
     </ItemGroup>
 
 </Project>

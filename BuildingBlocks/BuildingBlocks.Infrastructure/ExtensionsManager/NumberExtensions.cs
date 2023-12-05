@@ -1,4 +1,5 @@
-﻿namespace BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿
+namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
 public static class NumberExtensions
 {
@@ -169,6 +170,16 @@ public static class NumberExtensions
         return columnLetter;
     }
 
+    public static string ToEnumString<TEnum>(this int intValue)
+        where TEnum : Enum
+    {
+        if (!typeof(TEnum).IsEnum)
+        {
+            throw new ArgumentException($"{typeof(TEnum).FullName} is not an enum type.");
+        }
+
+        return Enum.GetName(typeof(TEnum), intValue)!;
+    }
     #endregion
 }
 

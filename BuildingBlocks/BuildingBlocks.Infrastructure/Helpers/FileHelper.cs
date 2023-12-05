@@ -1,5 +1,7 @@
 ﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+using CsvHelper;
 using Microsoft.AspNetCore.Http;
+using System.Globalization;
 using System.IO.Compression;
 
 namespace BuildingBlocks.Infrastructure.Helpers
@@ -24,13 +26,15 @@ namespace BuildingBlocks.Infrastructure.Helpers
             resultStream.Seek(0, SeekOrigin.Begin);
         }
 
-        public static void SaveToStream(Domain.Models.DocumentUploadDto document, string filePath)
+        public static void SaveToStream(IFormFile file, string filePath)
         {
             // Save the file to the specified path
-            using var stream = new FileStream(filePath, FileMode.Create);
-            if (document.IsNotNull() && document.File.IsNotNull())
+            using (var stream = new FileStream(filePath, FileMode.Create))
             {
-                document.File.CopyTo(stream);
+                if (file.IsNotNull())
+                {
+                    file.CopyTo(stream);
+                }
             }
         }
 
@@ -70,6 +74,19 @@ namespace BuildingBlocks.Infrastructure.Helpers
                 }
             }
 
+            return memoryStream.ToArray();
+        }
+
+        public async static Task<byte[]> GenerateCsv<T>(List<T> data)
+        {
+            using var memoryStream = new MemoryStream();
+
+            //Generate CSV report
+            using var writer = new StreamWriter(memoryStream);
+            using var csvWriter = new CsvWriter(writer, CultureInfo.InvariantCulture);
+
+            csvWriter.WriteRecords(data);
+            await writer.FlushAsync();
             return memoryStream.ToArray();
         }
     }

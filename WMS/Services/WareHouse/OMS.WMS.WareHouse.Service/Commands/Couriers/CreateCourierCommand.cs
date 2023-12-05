@@ -1,5 +1,5 @@
-﻿using OMS.WMS.Warehouse.Data.Requests.Courier;
+﻿using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.WareHouse.Service.Commands.Courier;
 
-public record CreateCourierCommand(CreateCourierRequest CreateCourierRequest, Guid CompanyId) : IRequest<OMSResponse>;
+public record CreateCourierCommand(CourierDto CourierDto) : IRequest<OMSResponse>;

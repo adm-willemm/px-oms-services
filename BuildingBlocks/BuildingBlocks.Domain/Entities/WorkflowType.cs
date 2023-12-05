@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class WorkflowType
 {
@@ -19,8 +22,6 @@ public partial class WorkflowType
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
-
-    public virtual ICollection<WorkflowStatus> WorkflowStatuses { get; } = new List<WorkflowStatus>();
 
     public virtual ICollection<Workflow> Workflows { get; } = new List<Workflow>();
 }

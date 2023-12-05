@@ -77,27 +77,4 @@ public static class StartupHelper
             });
         }
     }
-    public static IServiceCollection UseCors(this IServiceCollection services, AdminConfiguration adminApiConfiguration)
-    {
-        services.AddCors(options =>
-        {
-            options.AddDefaultPolicy(
-                builder =>
-                {
-                    if (adminApiConfiguration.CorsAllowAnyOrigin)
-                    {
-                        builder.AllowAnyOrigin();
-                    }
-                    else
-                    {
-                        builder.WithOrigins(adminApiConfiguration.CorsAllowOrigins);
-                    }
-
-                    builder.AllowAnyHeader();
-                    builder.AllowAnyMethod();
-                });
-        });
-
-        return services;
-    }
 }

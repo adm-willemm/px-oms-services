@@ -2,7 +2,7 @@
 
 namespace OMS.WMS.CaseManagement.Api.Validators
 {
-    public class DeleteCaseValidator : AbstractValidator<DeleteCaseDto>
+    public class DeleteCaseValidator : AbstractValidator<DeleteCaseRequest>
     {
         public DeleteCaseValidator()
         {

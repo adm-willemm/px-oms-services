@@ -2,18 +2,16 @@
 
 public class GetCrmCasePriorityCommandHandler : IRequestHandler<GetCrmCasePriorityQuery, OMSResponse>
 {
-    private readonly IGetQuery _getQuery;
+    private readonly ICrmAddonsService _addOns;
 
-    public GetCrmCasePriorityCommandHandler(
-                        IGetQuery getQuery)
+    public GetCrmCasePriorityCommandHandler(ICrmAddonsService addOns)
     {
-        _getQuery = getQuery;
+        _addOns = addOns;
     }
 
     public async Task<OMSResponse> Handle(GetCrmCasePriorityQuery command, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse((await _getQuery.GetAllAsync
-            <CrmCasePriorityOutputModel?>(CaseQueryConstants.GetAllCrmCasePriority)));
+        return OMSResponse.CustomExistsResponse((await _addOns.GetAllCasePrioritiesAsync()).Adapt<IEnumerable<CrmCasePriorityOutputModel>>());
     }
 }
 

@@ -1,0 +1,414 @@
+﻿using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Data;
+
+namespace OMS.WMS.Company.Service.Core.Implementation;
+
+using BuildingBlocks.Infrastructure.Extensions;
+using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
+using System.Linq.Expressions;
+using MongoDB.Driver.Core.Operations;
+using System.Threading;
+using System.Collections.Generic;
+using OMS.WMS.Company.Data.Filters;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Domain.Enums;
+
+public class CompanyService : ICompanyService
+{
+    private readonly OMSWMSDbContext _context;
+
+    private readonly IRepositoryService<Company> _repositoryService;
+    private readonly IRepositoryService<CompanyAddress> _companyAddressesService;
+    private readonly IRepositoryService<CompanyType> _companyTypeService;
+    private readonly IRepositoryService<CompanyContactPerson> _companyContactPersonsService;
+    private readonly IRepositoryService<BusinessCategory> _businessCategoriesService;
+
+    private readonly IRepositoryService<Bank> _bankService;
+    private readonly IRepositoryService<BankAccountType> _bankAccountTypeService;
+    private readonly IRepositoryService<BankBranch> _bankBranchService;
+    private readonly IRepositoryService<CompanyBankDetail> _companyBankDetailService;
+
+    public CompanyService(
+            OMSWMSDbContext context,
+            IRepositoryService<Company> repositoryService,
+            IRepositoryService<CompanyAddress> companyAddressesService,
+            IRepositoryService<CompanyType> companyTypeService,
+            IRepositoryService<BusinessCategory> businessCategoriesService,
+            IRepositoryService<CompanyContactPerson> companyContactPersonsService,
+            IRepositoryService<Bank> bankService,
+            IRepositoryService<BankAccountType> bankAccountTypeService,
+            IRepositoryService<BankBranch> bankBranchService,
+            IRepositoryService<CompanyBankDetail> companyBankDetailService)
+    {
+        _context = context;
+        _repositoryService = repositoryService;
+        _companyAddressesService = companyAddressesService;
+        _companyTypeService = companyTypeService;
+        _companyContactPersonsService = companyContactPersonsService;
+        _bankService = bankService;
+        _bankAccountTypeService = bankAccountTypeService;
+        _bankBranchService = bankBranchService;
+        _companyBankDetailService = companyBankDetailService;
+        _businessCategoriesService = businessCategoriesService;
+
+    }
+
+    public async Task<Company> CreateCompany(Company model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        model.Id = Guid.NewGuid();
+
+        await _context.Companies.AddAsync(model);
+
+        if (model.ContextId != null)
+        {
+            var contextId = model?.ContextId ?? 0;
+            if (contextId == ((int)CompanyContextIdFilter.Retailer))
+            {
+                //*****Add Default Company Context Retailer
+                var retailerProfile = new RetailerProfile()
+                {
+                    CompanyId = model.Id,
+                    RetailerStatusId = 1,
+                    RetailerTypeId = 1,
+                    RetailerId = "00000",
+                    Code = "000",
+                    OnlineType = "Retailer",
+                    OnlinePriv = "000",
+                    DepositAmount = "0",
+
+                    CommissionClass = "0",
+                    CashingType = "0",
+                    MagisterialDistrict = "0",
+
+                    IsActive = true,
+                    Created = model.Created,
+                    CreatedBy = model.CreatedBy,
+                    Modified = model.Modified,
+                    ModifiedBy = model.ModifiedBy,
+                    IsDeleted = false
+
+                };
+                await _context.RetailerProfiles.AddAsync(retailerProfile);
+
+            }
+            else if (contextId == ((int)CompanyContextIdFilter.Supplier))
+            {
+                //*****Add Default Company Context Supplier
+                var supplierProfile = new Supplier()
+                {
+                    CompanyId = model.Id,
+                    Code = "000",
+                    Description = model.CompanyName
+                };
+                await _context.Suppliers.AddAsync(supplierProfile);
+            }
+            else if (contextId == ((int)CompanyContextIdFilter.Courier))
+            {
+                //*****Add Default Company Context Company
+                var courierProfile = new Courier()
+                {
+                    CompanyId = model.Id,
+                    HasSLA = false
+                };
+                await _context.Couriers.AddAsync(courierProfile);
+            }
+            
+        }
+
+        var countOfSavedEntities = await _context.SaveChangesAsync();
+
+        if (countOfSavedEntities == 2)
+        {
+            return model;
+        }   
+
+        return null;
+    }
+    public async Task<CompanyAddress> CreateCompanyAddress(CompanyAddress model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        await _context.CompanyAddresses.AddAsync(model);
+        if (await _context.SaveChangesAsync() == 1)
+            return model;
+
+        return null;
+    }
+    public async Task<CompanyContactPerson> CreateCompanyContactPerson(CompanyContactPerson model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        await _context.CompanyContactPeople.AddAsync(model);
+        await _context.SaveChangesAsync();
+
+        return model;
+    }
+
+    public async Task<bool> UpdateCompany(Company model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        _context.Companies.Update(model);
+
+        return await _context.SaveChangesAsync() > 0;
+    }
+    public async Task<bool> UpdateCompanyAddress(CompanyAddress model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        _context.CompanyAddresses.Update(model);
+
+        return await _context.SaveChangesAsync() > 0;
+    }
+    public async Task<bool> UpdateCompanyContact(CompanyContactPerson model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        _context.CompanyContactPeople.Update(model);
+
+        return await _context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<Company, bool>> query_filter = BuildFilterParams(filter);
+        return await _repositoryService.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendCompanyIncludes(),
+                                pagination.SortBy, token);
+    }
+    private static Expression<Func<Company, bool>> BuildFilterParams(GetCompaniesFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<Company, bool>> predicate = e => true;
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.Id == filter.CompanyId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+                
+                e.CompanyName.Contains(filter.TryMatch) ||
+                e.TradingAs.Contains(filter.TryMatch) ||
+                e.CKRegNo.Contains(filter.TryMatch) ||
+                e.VatRegNumber.Contains(filter.TryMatch) ||
+                (e.RetailerProfile != null && e.RetailerProfile.RetailerId == filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.TradingAs))
+        {
+            predicate = predicate.And(e => e.TradingAs.Contains(filter.TradingAs));
+        }
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.CompanyName.Contains(filter.CompanyName));
+        }        
+        if (!string.IsNullOrEmpty(filter.CKRegNo))
+        {
+            predicate = predicate.And(e => e.CKRegNo.Contains(filter.CKRegNo));
+        }
+        if (!string.IsNullOrEmpty(filter.VatRegNumber))
+        {
+            predicate = predicate.And(e => e.VatRegNumber.Contains(filter.VatRegNumber));
+        }
+        if (!string.IsNullOrEmpty(filter.RetailerId))
+        {
+            predicate = predicate.And(e => e.RetailerProfile != null && e.RetailerProfile.RetailerId.Contains(filter.RetailerId));
+        }
+
+
+        return predicate;
+    }
+    public async Task<Company> GetCompanyById(Guid id)
+        => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendCompanyIncludes());
+    public async Task<IEnumerable<CompanyType>> GetCompanyTypes()
+        => await _companyTypeService.GetAsync(filter: e => e.IsActive);
+
+    public async Task<IEnumerable<BusinessCategory>> GetBusinessCategories()
+        => await _businessCategoriesService.GetAsync(filter: e => e.IsActive);
+    public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)
+        => await _companyAddressesService.GetSingleAsync(
+                            includeFunc: query => query.Include(e => e.AddressType).Include(e => e.Address),
+                            filter: e => e.CompanyId == companyId && e.AddressId == addressId && e.AddressTypeId == addressTypeId);
+    public async Task<IEnumerable<CompanyAddress>> GetCompanyAddresses(Guid companyId)
+        => await _companyAddressesService.GetAsync(
+                            includeFunc: query => query.Include(e => e.AddressType).Include(e => e.Address),
+                            filter: e => e.CompanyId == companyId);
+    public async Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId)
+        => await _companyContactPersonsService.GetSingleAsync(filter: e => e.CompanyId == companyId && e.PersonId == personId && e.ContactTypeId == contactTypeId);
+    public async Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId)
+        => await _companyContactPersonsService.GetAsync(
+                            includeFunc: query => query.Include(e => e.Person).Include(e => e.ContactType),
+                            filter: e => e.CompanyId == companyId);
+
+    public async Task<CompanyBankDetail> CreateCompanyBankDetail(CompanyBankDetail model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        await _context.CompanyBankDetails.AddAsync(model);
+        await _context.SaveChangesAsync();
+
+        return model;
+    }
+
+    public async Task<bool> UpdateCompanyBankDetail(CompanyBankDetail model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        _context.CompanyBankDetails.Update(model);
+
+        return await _context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<PageData<Bank>> GetAllBanks(PaginationModel pagination, GetBanksFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<Bank, bool>> query_filter = BuildFilterParams(filter);
+        return await _bankService.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendBankIncludes(),
+                                pagination.SortBy, token);
+    }
+
+    public async Task<PageData<CompanyBankDetail>> GetAllCompanyBanksDetails(PaginationModel pagination, GetCompanyBankDetailsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<CompanyBankDetail, bool>> query_filter = BuildFilterParams(filter);
+        return await _companyBankDetailService.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendCompanyBankDetailsIncludes(),
+                                pagination.SortBy, token);
+    }
+    private static Expression<Func<Bank, bool>> BuildFilterParams(GetBanksFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<Bank, bool>> predicate = e => true;
+
+        if (filter.BankId.HasValue && filter.BankId.Value != null)
+        {
+            predicate = predicate.And(e => e.Id == filter.BankId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+                e.Description.Contains(filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Code))
+        {
+            predicate = predicate.And(e => e.Code.Contains(filter.Code));
+        }
+
+        return predicate;
+    }
+
+    private static Expression<Func<CompanyBankDetail, bool>> BuildFilterParams(GetCompanyBankDetailsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<CompanyBankDetail, bool>> predicate = e => true;
+
+        if (filter.Id.HasValue && filter.Id.Value != null)
+        {
+            predicate = predicate.And(e => e.Id == filter.Id.Value);
+        }
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)
+        {
+            predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
+        }
+
+        if (filter.BankAccountTypeId.HasValue && filter.BankAccountTypeId.Value != null)
+        {
+            predicate = predicate.And(e => e.BankAccountTypeId == filter.BankAccountTypeId.Value);
+        }
+
+        if (filter.BankBranchId.HasValue && filter.BankBranchId.Value != null)
+        {
+            predicate = predicate.And(e => e.BankBranchId == filter.BankBranchId.Value);
+        }
+
+        if (filter.BankId.HasValue && filter.BankId.Value != null)
+        {
+            predicate = predicate.And(e => e.BankId == filter.BankId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+                e.AccountNo.Contains(filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.AccountNo))
+        {
+            predicate = predicate.And(e => e.AccountNo.Contains(filter.AccountNo));
+        }
+
+        return predicate;
+    }
+    public async Task<Bank> GetBankById(int id)
+        => await _bankService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendBankIncludes());
+
+    public async Task<CompanyBankDetail> GetCompanyBankDetails(Guid companyId, int bankId, int bankAccountTypeId, int bankBranchId)
+        => await _companyBankDetailService.GetSingleAsync(
+                            includeFunc: query => query.Include(e => e.Company).Include(e => e.Bank).Include(e => e.BankAccountType).Include(e => e.BankBranch),
+                            filter: e => e.CompanyId == companyId && e.BankId == bankId && e.BankAccountTypeId == bankAccountTypeId && e.BankBranchId == bankBranchId);
+
+    public async Task<IEnumerable<BankBranch>> GetBankBranchesByBankId(int bankId)
+        => await _bankBranchService.GetAsync(
+                            includeFunc: query => query,
+                            filter: e => e.BankId == bankId);
+    public async Task<IEnumerable<CompanyBankDetail>> GetAllCompanyBankDetailsByCompanyId(Guid companyId)
+        => await _companyBankDetailService.GetAsync(
+                            includeFunc: query => query.Include(e => e.Company).Include(e => e.Bank).Include(e => e.BankAccountType).Include(e => e.BankBranch),
+                            filter: e => e.CompanyId == companyId && e.IsActive);
+
+
+    public async Task<BankAccountType> GetBankAccountTypeById(int id)
+        => await _bankAccountTypeService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendIncludes());
+
+    public async Task<BankBranch> GetBankBranchById(int id)
+        => await _bankBranchService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendIncludes());
+
+    public async Task<CompanyBankDetail> GetCompanyBankDetailById(Guid id)
+        => await _companyBankDetailService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendCompanyBankDetailsIncludes());
+
+    public async Task<IEnumerable<BankAccountType>> GetAllBankAccountTypes()
+    => await _bankAccountTypeService.GetAsync(filter: e => e.IsActive);
+
+    public async Task<IEnumerable<Bank>> GetAllActiveBanks()
+   => await _bankService.GetAsync(filter: e => e.IsActive);
+
+}

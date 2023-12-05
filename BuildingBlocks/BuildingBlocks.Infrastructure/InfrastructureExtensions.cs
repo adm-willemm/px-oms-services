@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Infrastructure.ValidationManager.Interface;
-using BuildingBlocks.Infrastructure.ValidationManager.Manager;
+﻿using BuildingBlocks.Infrastructure.Validation;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 

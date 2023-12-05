@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class JobCardCaseDetail
 {
@@ -9,6 +12,8 @@ public partial class JobCardCaseDetail
     public string ReferenceNo { get; set; } = null!;
 
     public string? CustReferenceNo { get; set; }
+
+    public string RouteNumber { get; set; } = null!;
 
     public string? Description { get; set; }
 

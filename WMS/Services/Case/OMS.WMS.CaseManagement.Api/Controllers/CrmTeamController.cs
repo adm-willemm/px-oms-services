@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Service.Models.Responses;
+﻿using OMS.WMS.CaseManagement.Service.Models.Output;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
-    [Route("api/[controller]")]
+    //[Authorize]
     [ApiController]
+    [Route("api/[controller]")]
     public class CrmTeamController : ControllerBase
     {
         private readonly ICrmTeamService _crmTeamService;

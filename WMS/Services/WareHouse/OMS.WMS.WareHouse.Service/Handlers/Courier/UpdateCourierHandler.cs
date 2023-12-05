@@ -5,6 +5,7 @@ using OMS.WMS.WareHouse.Service.Commands.Couriers;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
 namespace OMS.WMS.WareHouse.Service.Handlers.Courier;
+using BuildingBlocks.Domain.Entities;
 
 public class UpdateCourierHandler : IRequestHandler<UpdateCourierCommand, OMSResponse>
 {
@@ -16,14 +17,13 @@ public class UpdateCourierHandler : IRequestHandler<UpdateCourierCommand, OMSRes
 
     public async Task<OMSResponse> Handle(UpdateCourierCommand request, CancellationToken cancellationToken)
     {
-        var result = await _courierService.GetCourierByCompanyId(request.CompanyId);
+        var result = await _courierService.GetCourierByCompanyId(request.CourierDto.CompanyId);
         if (result.IsNotNull())
             return OMSResponse.CustomObjectExistsResponse(result.Adapt<CourierDto>());
 
-        result.HasSLA = request.UpdateCourierRequest.HasSla;
-        var response = await _courierService.UpdateCourier(result);
+        var response = await _courierService.UpdateCourier(request.CourierDto.Adapt<Courier>());
         if (response.IsNull())
-            return OMSResponse.CustomResponse(false);
+            return OMSResponse.CustomResponse(false, CustomResponseMessages.NotUpdated("Company"));
         return OMSResponse.SuccessResponse(result.Adapt<CourierDto>());
     }
 }

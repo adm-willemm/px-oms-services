@@ -1,9 +1,11 @@
-﻿using MediatR;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Warehouse.Data.Requests.Devices;
 using OMS.WMS.WareHouse.Service.Commands;
 using OMS.WMS.WareHouse.Service.Commands.Device;
 using OMS.WMS.WareHouse.Service.Query.Device;
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace OMS.WMS.Warehouse.Api.Controllers;
 
@@ -15,34 +17,34 @@ public class DeviceController : ControllerBase
     public DeviceController(IMediator mediator) => _mediator = mediator;
 
     [Produces("application/json")]
+    [SwaggerResponse(202, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
     [HttpGet, Route("GetDevicesByCompanyId/{companyId}")]
-    public async Task<IActionResult> GetDevicesByCompanyId(Guid companyId)
+    public async Task<IActionResult> GetDevicesByCompanyId([FromQuery]PaginationModel paginationModel,Guid companyId)
     {
-        var response = await _mediator.Send(new GetDeviceByCompanyIdQuery(companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        var response = await _mediator.Send(new GetDeviceByCompanyIdQuery(paginationModel, companyId));
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateDeviceStatus/{companyId}")]
-    public async Task<IActionResult> UpdateDeviceStatus(UpdateDeviceStatusRequest updateDeviceStatusRequest, Guid companyId)
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
+    [HttpPatch, Route("UpdateDevice")]
+    public async Task<IActionResult> UpdateDevice(DeviceDto deviceDto)
     {
-        var response = await _mediator.Send(new UpdateDeviceStatusCommand(updateDeviceStatusRequest, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        var response = await _mediator.Send(new UpdateDeviceCommand(deviceDto));
+        return StatusCode(response.ResponseCode, response);
     }
 
     [Produces("application/json")]
-    [HttpPatch, Route("UpdateDevice/{deviceId}/{companyId}")]
-    public async Task<IActionResult> UpdateDevice(UpdateDeviceRequest updateDeviceRequest, Guid deviceId, Guid companyId)
+    [SwaggerResponse(201, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
+    [HttpPost, Route("CreateCompanyDevice")]
+    public async Task<IActionResult> CreateCompanyDevice(DeviceDto deviceDto)
     {
-        var response = await _mediator.Send(new UpdateDeviceCommand(updateDeviceRequest, deviceId, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
-    }
-
-    [Produces("application/json")]
-    [HttpPatch, Route("CreateCompanyDevice/{companyId}")]
-    public async Task<IActionResult> CreateCompanyDevice(CreateDeviceRequest createDeviceRequest, Guid companyId)
-    {
-        var response = await _mediator.Send(new CreateCompanyDeviceCommand(createDeviceRequest, companyId));
-        return StatusCode(response.ResponseCode, response.ResponseData);
+        var response = await _mediator.Send(new CreateCompanyDeviceCommand(deviceDto));
+        return StatusCode(response.ResponseCode, response);
     }
 }

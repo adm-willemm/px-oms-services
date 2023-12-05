@@ -2,18 +2,18 @@
 
 public class CreateCaseCommandHandler : IRequestHandler<CreateCaseCommand, OMSResponse>
 {
-    private readonly ICreateUpdateQuery _createUpdateQuery;
+    private readonly ICRMCaseService _crmCaseService;
 
-    public CreateCaseCommandHandler(ICreateUpdateQuery createUpdateQuery)
+    public CreateCaseCommandHandler(ICRMCaseService crmCaseService)
     {
-        _createUpdateQuery = createUpdateQuery;
+        _crmCaseService = crmCaseService;
     }
 
     public async Task<OMSResponse> Handle(CreateCaseCommand command, CancellationToken cancellationToken)
     {
-        var operation = await _createUpdateQuery.CreateOrUpdateAsyncWithResult(CaseQueryConstants.CreateCRMCase,
-            command.CreateCaseInputModel);
-
+        var model = command.CreateCaseInputModel.Adapt<CRMCase>();
+        model.Id = Guid.NewGuid();
+        var operation = await _crmCaseService.CreateCaseAsync(model);
         return OMSResponse.CreateResponse(operation);
     }
 }

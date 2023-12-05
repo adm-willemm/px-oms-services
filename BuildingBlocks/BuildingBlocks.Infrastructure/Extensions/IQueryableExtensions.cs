@@ -1,0 +1,252 @@
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
+
+namespace BuildingBlocks.Infrastructure.Extensions
+{
+    public static class IQueryableExtensions
+    {
+        /// <summary>
+        /// apply where clause, if specified
+        /// </summary>
+        /// <typeparam name="T">generic type specified at caller</typeparam>
+        /// <param name="query">source query being modified</param>
+        /// <param name="filter">where clause details</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<T> ExtendWhere<T>(this IQueryable<T> query, Expression<Func<T, bool>>? filter)
+            => filter == null ? query : query.Where(filter);
+        /// <summary>
+        /// apply incldues list to source query
+        /// </summary>
+        /// <typeparam name="T">generic type specified at caller</typeparam>
+        /// <param name="query">source query being modified</param>
+        /// <param name="includeFunc">query modifier function</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<T> ExtendIncludes<T>(this IQueryable<T> query, Func<IQueryable<T>, IQueryable<T>>? includeFunc = null)
+            => includeFunc == null ? query : includeFunc(query);
+        /// <summary>
+        /// apply pagination model, if specified
+        /// </summary>
+        /// <typeparam name="T">generic type specified at caller</typeparam>
+        /// <param name="query">source query being modified</param>
+        /// <param name="model">pagination details</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<T> ExtendPagination<T>(this IQueryable<T> query, PaginationModel? model)
+            => model == null ? query : query.Skip((model.Page - 1) * model.PageSize).Take(model.PageSize);
+        /// <summary>
+        /// apply order by clause asc|desc
+        /// </summary>
+        /// <typeparam name="T">generic type specified at caller</typeparam>
+        /// <param name="query">source query being modified</param>
+        /// <param name="orderByExpression">order by statement</param>
+        /// <param name="ascending">order by direction</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<T> ExtendOrderBy<T>(this IQueryable<T> query, Expression<Func<T, object>>? orderBy, bool ascending = true)
+            => orderBy == null ? query : (ascending ? query.OrderBy(orderBy) : query.OrderByDescending(orderBy));
+        /// <summary>
+        /// build order-by clause from string specifier
+        /// </summary>
+        /// <typeparam name="T">generic type specified at caller</typeparam>
+        /// <param name="query">source query being modified</param>
+        /// <param name="sortString">comma-separated sorting instructions in the format: {field}|{optional: asc/desc}, ...etc! defaulting to asc if sort-direction not specified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<T> ExtendOrderBy<T>(this IQueryable<T> query, string sortString)
+        {
+            if(string.IsNullOrEmpty(sortString))
+                return query;
+
+            //  parse sorting instruction
+            foreach (var sortInstruction in sortString.Split(','))
+            {
+                var parts = sortInstruction.Split('|');
+                string sort_field = parts[0].Trim(),
+                    sort_dir = parts.Length > 1 ? parts[1] : "asc";
+
+                var parameter = Expression.Parameter(typeof(T), "e");
+                var property = Expression.PropertyOrField(parameter, sort_field);
+                var conversion = Expression.Convert(property, typeof(object));
+                var lambda = Expression.Lambda<Func<T, object>>(conversion, parameter);
+
+                //  if we have an existing sort expression, apply then-by...
+                if (query.Expression.Type == typeof(IOrderedQueryable<T>))
+                {
+                    query = (sort_dir == "asc") ?
+                            Queryable.ThenBy((IOrderedQueryable<T>)query, lambda) :
+                            Queryable.ThenByDescending((IOrderedQueryable<T>)query, lambda);
+                }
+                else
+                {
+                    query = (sort_dir == "asc") ?
+                            Queryable.OrderBy((IQueryable<T>)query, lambda) :
+                            Queryable.OrderByDescending((IQueryable<T>)query, lambda);
+                }
+            }
+
+            //  return modified query
+            return query;
+        }
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Company> ExtendCompanyIncludes(this IQueryable<Company> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.CompanyType)
+                        .Include(c => c.RetailerProfile)
+                        .Include(c => c.Supplier)
+                        .Include(c => c.Courier)
+                        .Include(c => c.ParentCompany)
+                        .Include(c => c.BillToParentCompany)
+                        .Include(c => c.Region).ThenInclude(c => c.Province)
+                        .Include(c => c.Warehouses)
+                        .Include(c => c.Route)
+                        .Include(c => c.ContactDetails)
+                        .Include(c => c.CompanyContactPeople)
+                        .Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
+                        .Include(c => c.CompanyBankDetails)
+                        .Include(c => c.CRMCases);
+        }
+        public static IQueryable<CRMCase> ExtendCRMCaseIncludes(this IQueryable<CRMCase> query)
+        {
+            return query.Include(e => e.CRMCaseProblemType)
+                        .Include(e => e.CRMCasePriority)
+                        .Include(e => e.CRMCaseCategory)
+                        .Include(e => e.CRMCaseRequestType)
+                        .Include(e => e.CRMCaseType)
+                        .Include(e => e.CRMCaseResolutionType)
+                        .Include(e => e.CRMCaseServiceType)
+                        .Include(e => e.CRMCaseProblemReason)
+                        .Include(e => e.CRMCaseStatus)
+                        .Include(e => e.Company)
+                        .Include(e => e.CompanyAddress)
+                        .Include(e => e.CompanyContactPerson);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Warehouse> ExtendWarehouseIncludes(this IQueryable<Warehouse> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.InverseParentWarehouse)
+                        .Include(c => c.PersonDevices)
+                        .Include(c => c.ParentWarehouse)
+                        .Include(c => c.Region).ThenInclude(c => c.Province)
+                        .Include(c => c.WarehouseBarcodes)
+                        .Include(c => c.WarehouseCertificates)
+                        .Include(c => c.WarehouseLocations)
+                        .Include(c => c.WarehouseType);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<WarehouseLocation> ExtendWarehouseLocationIncludes(this IQueryable<WarehouseLocation> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Warehouse);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Courier> ExtendCourierIncludes(this IQueryable<Courier> query)
+        {
+            return query.Include(c => c.Company)
+                        .Include(c => c.Company).ThenInclude(c => c.CourierDrivers);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Device> ExtendDeviceIncludes(this IQueryable<Device> query)
+        {
+            return query.Include(c => c.PersonDevices)
+                        .Include(c => c.DeviceStatus)
+                        .Include(c => c.DeviceType);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CourierDriver> ExtendCourierDriverIncludes(this IQueryable<CourierDriver> query)
+        {
+            return query.Include(c => c.Courier)
+                        .Include(c => c.Person);
+        }
+
+
+        /// <summary>
+        /// similarly.... see <see cref="ExtendCompanyIncludes(IQueryable{Company})"/>
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CompanyContactPerson> ExtendContactIncludes(this IQueryable<CompanyContactPerson> query)
+        {
+            return query
+                    .Include(r => r.Person)
+                    .Include(r => r.ContactType);
+        }
+        /// <summary>
+        /// similarly.... see <see cref="ExtendCompanyIncludes(IQueryable{Company})"/>
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<JobCard> ExtendJobCardIncludes(this IQueryable<JobCard> query)
+        {
+            return query
+                    .Include(r => r.CRMCase)
+                    .Include(r => r.CurrentStatus)
+                    .Include(r => r.JobCardCaseDetail)
+                    .Include(r => r.JobCardType)
+                    .Include(r => r.JobCardStatusChanges);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Bank> ExtendBankIncludes(this IQueryable<Bank> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.CompanyBankDetails);
+
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CompanyBankDetail> ExtendCompanyBankDetailsIncludes(this IQueryable<CompanyBankDetail> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Bank)
+                        .Include(c => c.BankAccountType)
+                        .Include(c => c.BankBranch)
+                        .Include(c => c.Company);
+        }
+    }
+}

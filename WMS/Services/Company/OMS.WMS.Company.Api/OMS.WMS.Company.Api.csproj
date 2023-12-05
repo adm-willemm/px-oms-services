@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>f702cd2a-7ec6-4dbe-b234-3403f6f9f7cd</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <DockerfileContext>..\..\..\..</DockerfileContext>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AspNetCore.HealthChecks.UI.Client" Version="6.0.5" />
+    <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.0" />
+    <PackageReference Include="MediatR" Version="12.1.1" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.18.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+	  <PackageReference Include="FluentValidation" Version="11.8.0" />
+	  <PackageReference Include="System.Text.Json" Version="7.0.4" />
+  </ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
+		<ProjectReference Include="..\..\Utilities\OMS.WMS.Utilities.Service\OMS.WMS.Utilities.Service.csproj" />
+		<ProjectReference Include="..\OMS.WMS.Company.Service\OMS.WMS.Company.Service.csproj" />
+	</ItemGroup>
+
+	<Target Name="SwaggerPostBuildTarget" AfterTargets="Build">
+		<Exec Command="dotnet tool restore"></Exec>		
+	</Target>
+
+</Project>

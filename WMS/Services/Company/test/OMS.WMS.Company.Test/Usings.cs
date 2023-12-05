@@ -1,0 +1,15 @@
+global using BuildingBlocks.Domain.Entities;
+global using BuildingBlocks.Domain.Models.Response;
+global using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+global using MediatR;
+global using Microsoft.AspNetCore.Mvc;
+global using Moq;
+global using OMS.WMS.Company.Api.Controllers;
+global using OMS.WMS.Company.Service.Command.Company;
+global using OMS.WMS.Company.Service.Command.Retailer;
+global using OMS.WMS.Company.Service.Core.Implementation;
+global using OMS.WMS.Company.Service.Core.Interfaces;
+global using OMS.WMS.Company.Service.Query.Company;
+global using OMS.WMS.Company.Service.Query.Retailer;
+global using System.Linq.Expressions;
+global using Xunit;

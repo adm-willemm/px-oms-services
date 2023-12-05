@@ -13,7 +13,7 @@ public static class DatabaseExtension
         var connectionString = configuration.GetConnectionString("oms-wms-conn");
 
         if (string.IsNullOrEmpty(connectionString)) throw new ArgumentNullException();
-        serviceCollection.AddDbContext<OMSWMSDbContext>(options => options.UseSqlServer(connectionString));
+        serviceCollection.AddDbContext<OMSWMSDbContext>(options => options.UseSqlServer(connectionString).EnableDetailedErrors());
         return serviceCollection;
     }
 }

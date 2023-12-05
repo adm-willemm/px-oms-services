@@ -1,65 +1,39 @@
-﻿using Mapster;
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
-
-public class GetCasesFilterCommandHandler : IRequestHandler<GetCasesFilterQuery, OMSResponse>
+public class GetCasesFilterCommandHandler : IRequestHandler<GetAllCRMCasesQuery, OMSResponse>
 {
-    private readonly IGetQuery _getQuery;
+    private readonly ICRMCaseService _crmCaseService;
 
-    public GetCasesFilterCommandHandler(
-                        IGetQuery getQuery)
+    public GetCasesFilterCommandHandler(ICRMCaseService crmCaseService)
     {
-        _getQuery = getQuery;
+        _crmCaseService = crmCaseService;
     }
 
-    public async Task<OMSResponse> Handle(GetCasesFilterQuery command, CancellationToken cancellationToken)
+    public async Task<OMSResponse> Handle(GetAllCRMCasesQuery query, CancellationToken token)
     {
-        var multi = await _getQuery.GetMultipleAsync(CaseQueryConstants.GetCrmCaseByFilters, new
-        {
-            command.CaseFilterRequest.PageNumber,
-            command.CaseFilterRequest.PageSize,
-            command.CaseFilterRequest.CaseStatusIds,
-            command.CaseFilterRequest.CaseTypeIds,
-            command.CaseFilterRequest.Search
-        });
+        var crmPaginatedData = new CrmCaseOutputPaginatedData();
+        var data = await _crmCaseService.GetCasesByFilterAsync(query.pagination, query.Filter, token);
+        var mappedData = data.EntityData.Adapt(crmPaginatedData.CrmCaseData);
 
-        // Load main result set
-        var (totalCases, crmCases) = (multi.Read<int>().FirstOrDefault(), multi.Read<CrmCaseOutputEvaluatedModel>().ToList());
-
-        CrmOutputPaginatedData pagedData = new()
+        CrmCaseOutputPaginatedData pagedData = new()
         {
-            CrmCaseData = new List<CrmCaseOutputModel>()
+            TotalCases = data.TotalCount,
+            CrmCaseData = mappedData
         };
 
-        if (crmCases.IsNotNullOrEmpty())
+        var details = PagedList<CrmCaseOutputModel>.Create(mappedData!, query.pagination.Page, query.pagination.PageSize, pagedData.TotalCases);
+
+        if (details.IsNull())
         {
-            foreach (var serviceCase in crmCases)
-            {
-                var data = serviceCase.Adapt<CrmCaseOutputModel>();
-                data.CompanyDetails = serviceCase.Adapt<CompanyDetailsModel>();
-                data.ContactPersonDetails = serviceCase.Adapt<CompanyContactPersonDetailsModel>();
-                pagedData.CrmCaseData.Add(data);
-            }
-
-            var details = PagedList<CrmCaseOutputModel>.Create(pagedData.CrmCaseData,
-                command.CaseFilterRequest.PageNumber, command.CaseFilterRequest.PageSize, totalCases);
-
-            if (details.IsNull())
-            {
-                return OMSResponse.CustomExistsResponse(details);
-            }
-
-            pagedData.TotalPages = details.TotalPages;
-            pagedData.TotalCases = details.TotalCount;
-            pagedData.CurrentPage = details.CurrentPage;
-            pagedData.PageSize = details.PageSize;
-
-            pagedData.CrmCaseData.SortByProperty(c => c.Created, sortBy: command.CaseFilterRequest.SortBy);
-
-            return OMSResponse.CustomExistsResponse(pagedData);
+            return OMSResponse.CustomExistsResponse(details);
         }
-        return OMSResponse.CustomExistsResponse(null);
-    }
 
+        pagedData.TotalPages = details.TotalPages;
+        pagedData.TotalCases = details.TotalCount;
+        pagedData.CurrentPage = details.CurrentPage;
+        pagedData.PageSize = details.PageSize;
+
+        return OMSResponse.CustomExistsResponse(pagedData);
+    }
 }
 

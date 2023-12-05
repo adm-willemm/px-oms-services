@@ -1,4 +1,7 @@
-﻿namespace BuildingBlocks.Domain.Entities;
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
 
 public partial class Inventory
 {
@@ -63,8 +66,6 @@ public partial class Inventory
     public virtual Inventory? Parent { get; set; }
 
     public virtual Product Product { get; set; } = null!;
-
-    public virtual ICollection<RetailerTerminal> RetailerTerminals { get; } = new List<RetailerTerminal>();
 
     public virtual ICollection<StockAdjustmentItem> StockAdjustmentItems { get; } = new List<StockAdjustmentItem>();
 

@@ -1,0 +1,46 @@
+﻿using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Company.Service.Command.RetailerNotes;
+using OMS.WMS.Company.Service.Query.RetailerNotes;
+
+namespace OMS.WMS.Company.Api.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class RetailerNoteController : ControllerBase
+{
+    private readonly IMediator _mediator;
+    public RetailerNoteController(IMediator mediator) => _mediator = mediator;
+
+    [HttpGet, Route("GetRetailerNotes/{retailerId}")]
+    [ProducesResponseType(typeof(List<RetailerNoteDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetRetailerNotes(Guid retailerId)
+    {
+        var response = await _mediator.Send(new GetRetailerNotesQuery(retailerId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateRetailerNote")]
+    public async Task<IActionResult> CreateRetailerNotes(BuildingBlocks.Domain.Models.RetailerNoteDto model)
+    {
+        var response = await _mediator.Send(new CreateRetailerNoteCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateRetailerNote")]
+    public async Task<IActionResult> UpdateRetailerNotes(BuildingBlocks.Domain.Models.RetailerNoteDto model)
+    {
+        var response = await _mediator.Send(new UpdateRetailerNoteCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpDelete, Route("DeleteRetailerNote/{retailerId}/{retailerNoteId}")]
+    public async Task<IActionResult> DeleteRetailerNote(Guid retailerId, Guid retailerNoteId)
+    {
+        var response = await _mediator.Send(new DeleteRetailerNotesCommand(retailerNoteId, retailerId));
+        return StatusCode(response.ResponseCode, response);
+    }
+}

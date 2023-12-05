@@ -1,41 +1,91 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Service;
+﻿using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 
-public sealed class CrmAddOnsService : ICrmAddOnsService
+namespace OMS.WMS.CaseManagement.Service.Service;
+
+public sealed class CrmAddonsService : ICrmAddonsService
 {
-    private readonly IMediator _mediator;
+    private readonly IRepositoryService<CRMCaseCategory> _caseCatRepository;
+    private readonly IRepositoryService<CRMCasePriority> _casePriorityRepository;
+    private readonly IRepositoryService<CRMCaseProblemReason> _caseProblemReasonRepository;
+    private readonly IRepositoryService<CRMCaseProblemType> _caseProblemTypeRepository;
+    private readonly IRepositoryService<CRMCaseRequestType> _caseRequestTypeRepository;
+    private readonly IRepositoryService<CRMCaseResolutionType> _caseResolutionTypeRepository;
+    private readonly IRepositoryService<CRMCaseServiceType> _caseServiceTypeRepository;
+    private readonly IRepositoryService<CRMCaseType> _caseTypeRepository;
+    private readonly IRepositoryService<JobCardType> _jobCardTypeRepository;
 
-    public CrmAddOnsService(IMediator mediator)
+    public CrmAddonsService(
+        IRepositoryService<CRMCaseCategory> caseCatRepository,
+        IRepositoryService<CRMCasePriority> casePriorityRepository,
+        IRepositoryService<CRMCaseProblemReason> caseProblemReasonRepository,
+        IRepositoryService<CRMCaseProblemType> caseProblemTypeRepository,
+        IRepositoryService<CRMCaseRequestType> caseRequestTypeRepository,
+        IRepositoryService<CRMCaseResolutionType> caseResolutionTypeRepository,
+        IRepositoryService<CRMCaseServiceType> caseServiceTypeRepository,
+        IRepositoryService<CRMCaseType> caseTypeRepository,
+        IRepositoryService<JobCardType> jobCardTypeRepository)
     {
-        _mediator = mediator;
+        _caseCatRepository = caseCatRepository;
+        _casePriorityRepository = casePriorityRepository;
+        _caseProblemReasonRepository = caseProblemReasonRepository;
+        _caseProblemTypeRepository = caseProblemTypeRepository;
+        _caseRequestTypeRepository = caseRequestTypeRepository;
+        _caseResolutionTypeRepository = caseResolutionTypeRepository;
+        _caseServiceTypeRepository = caseServiceTypeRepository;
+        _caseTypeRepository = caseTypeRepository;
+        _jobCardTypeRepository = jobCardTypeRepository;
     }
 
-    public async Task<OMSResponse> GetAllCaseAreaAsync()
+    public async Task<IEnumerable<CRMCaseCategory>> GetAllCaseCategoriesAsync()
     {
-        return await _mediator.Send(new GetCrmCaseAreaQuery());
+        var data = await _caseCatRepository.GetAsync(filter: x => x.IsActive);
+        return data;
     }
 
-    public async Task<OMSResponse> GetAllCasePriorityAsync()
+    public async Task<IEnumerable<CRMCasePriority>> GetAllCasePrioritiesAsync()
     {
-        return await _mediator.Send(new GetCrmCasePriorityQuery());
+        var data = await _casePriorityRepository.GetAsync(filter: x => x.IsActive);
+        return data;
     }
 
-    public async Task<OMSResponse> GetAllCaseProblemTypeAsync()
+    public async Task<IEnumerable<CRMCaseProblemReason>> GetAllCaseProblemReasonsAsync()
     {
-        return await _mediator.Send(new GetCrmCaseProblemTypeQuery());
+        var data = await _caseProblemReasonRepository.GetAsync(filter: x => x.IsActive);
+        return data;
     }
 
-    public async Task<OMSResponse> GetAllCaseSolutionTypeAsync()
+    public async Task<IEnumerable<CRMCaseProblemType>> GetAllCaseProblemTypesAsync()
     {
-        return await _mediator.Send(new GetCrmCaseSolutionTypeQuery());
+        var data = await _caseProblemTypeRepository.GetAsync(filter: x => x.IsActive);
+        return data;
     }
 
-    public async Task<OMSResponse> GetAllCaseSourceAsync()
+    public async Task<IEnumerable<CRMCaseRequestType>> GetAllCaseRequestTypesAsync()
     {
-        return await _mediator.Send(new GetCrmCaseSourceQuery());
+        var data = await _caseRequestTypeRepository.GetAsync(filter: x => x.IsActive);
+        return data;
+    }
+    public async Task<IEnumerable<CRMCaseResolutionType>> GetAllCaseResolutionTypesAsync()
+    {
+        var data = await _caseResolutionTypeRepository.GetAsync(filter: x => x.IsActive);
+        return data;
     }
 
-    public async Task<OMSResponse> GetAllCaseTypeAsync()
+    public async Task<IEnumerable<CRMCaseServiceType>> GetAllCaseServiceTypesAsync()
     {
-        return await _mediator.Send(new GetCrmCaseTypeQuery());
+        var data = await _caseServiceTypeRepository.GetAsync(filter: x => x.IsActive);
+        return data;
+    }
+
+    public async Task<IEnumerable<CRMCaseType>> GetAllCaseTypesAsync()
+    {
+        var data = await _caseTypeRepository.GetAsync(filter: x => x.IsActive);
+        return data;
+    }
+    
+    public async Task<IEnumerable<JobCardType>> GetAllJobCardTypesAsync()
+    {
+        var data = await _jobCardTypeRepository.GetAsync(filter: x => x.IsActive);
+        return data; 
     }
 }

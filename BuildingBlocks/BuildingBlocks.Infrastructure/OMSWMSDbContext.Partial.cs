@@ -5,56 +5,15 @@ namespace OMS.WMS.Data;
 
 public partial class OMSWMSDbContext
 {
-    //public async Task<T?> Get<T>(Expression<Func<T, bool>> filter) where T : class
-    //{
-    //    return await Set<T>().FirstOrDefaultAsync(filter);
-    //}
-    //public async Task InsertAsync<T>(T entity) where T : class
-    //{
-    //    if (entity == null)
-    //        throw new ArgumentNullException(nameof(entity));
-
-    //    await Set<T>().AddAsync(entity);
-    //    await SaveChangesAsync();
-    //}
-    //public async Task InsertAsync<T>(IEnumerable<T> entities) where T : class
-    //{
-    //    if (entities == null)
-    //        throw new ArgumentNullException(nameof(entities));
-
-    //    await Set<T>().AddRangeAsync(entities);
-    //    await SaveChangesAsync();
-    //}
-    //public async Task UpdateAsync<T>(T entity) where T : class
-    //{
-    //    if (entity == null)
-    //        throw new ArgumentNullException(nameof(entity));
-
-    //    Set<T>().Update(entity);
-    //    await SaveChangesAsync();
-    //}
-    //public async Task UpdateAsync<T>(IEnumerable<T> entities) where T : class
-    //{
-    //    if (entities == null)
-    //        throw new ArgumentNullException(nameof(entities));
-
-    //    Set<T>().UpdateRange(entities);
-    //    await SaveChangesAsync();
-    //}
-
     public async Task<T?> GetAsync<T>(Expression<Func<T, bool>> filter) where T : class
     {
         return await this.Set<T>().FirstOrDefaultAsync(filter);
     }
-    //public async Task<List<T>> GetAllAsync<T>(Expression<Func<T, bool>>? filter, CancellationToken token = default) where T : class
-    //{
-    //    IQueryable<T> query = this.Set<T>();
-    //    if (filter != null)
-    //    {
-    //        query = query.Where(filter);
-    //    }
-    //    return await query.ToListAsync(token);
-    //}
+
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        optionsBuilder.UseLazyLoadingProxies(false);
+    }
 
     public async Task<List<T>> GetAllAsync<T>(Expression<Func<T, bool>>? filter, CancellationToken token = default) where T : class
     {
@@ -66,24 +25,6 @@ public partial class OMSWMSDbContext
 
         return await query.ToListAsync(token);
     }
-
-    //public async Task<List<T>> GetAllAsync<T>(Expression<Func<T, bool>> filter, CancellationToken token = default, params Expression<Func<T, object>>[] includes) where T : class
-    //{
-    //    var query = this.Set<T>().AsQueryable();
-
-    //    if (includes != null)
-    //    {
-    //        query = includes.Aggregate(query, (current, include) => current.Include(include));
-    //    }
-
-    //    if (filter != null)
-    //    {
-    //        query = query.Where(filter);
-    //    }
-
-    //    return await query.ToListAsync(token);
-    //}
-
     public async Task InsertAsync<T>(T entity, CancellationToken token = default) where T : class
     {
         if (entity == null)

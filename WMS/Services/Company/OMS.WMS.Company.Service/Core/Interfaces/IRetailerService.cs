@@ -1,0 +1,26 @@
+﻿using BuildingBlocks.Domain.Models;
+using OMS.WMS.Company.Data.Filters;
+
+namespace OMS.WMS.Company.Service.Core.Interfaces;
+
+public interface IRetailerService
+{
+    Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter);
+    Task<RetailerProfile> GetRetailerProfileById(Guid id);
+    Task<RetailerProfile> GetRetailerProfileByRetailerId(string retailerId);
+    Task<RetailerProfile> CreateRetailerProfile(RetailerProfile model);
+    Task<RetailerTeller> CreateRetailerTeller(RetailerTeller model);
+    Task<RetailerTeller> GetRetailerTellerById(Guid id, Guid retailerId);
+    Task<RetailerTerminal> CreateRetailerTerminal(RetailerTerminal model);
+    Task<RetailerTerminal> GetRetailerTerminalByRetailerTellerId(Guid tellerId);
+    Task<RetailerTerminal> GetRetailerTerminalByRetailerId(Guid tellerId, Guid retailerId);
+    Task<RetailerTeller> GetRetailerTellerByTellerNumber(string tellerNumber);
+    Task<PageData<RetailerTerminal>> GetRetailerTerminalsByCompanyId(Guid companyId, int page, int pageSize);
+    Task<RetailerTerminal> GetRetailerTerminalByTerminalNumber(string terminalNumber);
+    Task<RetailerTerminal> GetRetailerTerminalById(Guid terminalId);
+    Task<bool> UpdateRetailerProfile(RetailerProfile model);
+    Task<bool> UpdateRetailerTeller(RetailerTeller model);
+    Task<PageData<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId, int page, int pageSize);
+    Task<bool> UpdateRetailerTerminal(RetailerTerminal model);
+    Task<IEnumerable<RetailerStatus>> GetRetailerProfileStatuses();
+}

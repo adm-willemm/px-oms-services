@@ -1,7 +1,7 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
-using OMS.WMS.Warehouse.Data.Requests.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Commands.CourierDrivers;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 
@@ -17,18 +17,17 @@ public class CreateCourierDriverHandler : IRequestHandler<CreateCourierDriverCom
 
     public async Task<OMSResponse> Handle(CreateCourierDriverCommand request, CancellationToken cancellationToken)
     {
-        var courierDriverRequest = request.CreateCourierDriverRequest;
-        var result = await _courierDriverService.GetCourierDriver(courierDriverRequest.CourierId, courierDriverRequest.PersonId);
+        var result = await _courierDriverService.GetCourierDriverByPersonId(request.CourierDriverDto.PersonId);
         if (result.IsNotNull())
-            return OMSResponse.CustomObjectExistsResponse(result.Adapt<CourierDriverDto>());
+            return OMSResponse.CustomExistsResponse(result.Adapt<CourierDriverDto>(), CustomResponseMessages.AlreadyExists("Company Driver"));
 
-        result = await _courierDriverService.GetCourierDriverByPersonId(courierDriverRequest.PersonId);
+        result = await _courierDriverService.GetCourierDriver(request.CourierDriverDto.CourierId, request.CourierDriverDto.PersonId);
         if (result.IsNotNull())
-            return OMSResponse.CustomObjectExistsResponse(result.Adapt<CourierDriverDto>());
-
-        var response = await _courierDriverService.CreateCourierDriver(courierDriverRequest.ToCourierDriverDb());
+            return OMSResponse.CustomExistsResponse(result.Adapt<CourierDriverDto>(), CustomResponseMessages.AlreadyExists("Company Driver"));
+            
+        var response = await _courierDriverService.CreateCourierDriver(request.CourierDriverDto.Adapt<CourierDriver>());
         if (response.IsNull())
             return OMSResponse.CustomResponse(false);
-        return OMSResponse.SuccessResponse(response.Adapt<CourierDriverDto>());
+        return OMSResponse.CreatedResponse(response.Adapt<CourierDriverDto>());
     }
 }

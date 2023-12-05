@@ -20,7 +20,7 @@ Welcome to the documentation for our Microservice Backend project! This guide pr
     - [ApiManager](#http-service-abstraction)
     - [CacheManager](#cachemanager-with-redis)
     - [BaseQuery](#stored-procedures-with-dapper)
-    - [ValidationManager](#validation-manager)
+    - [Validation](#validation-manager)
     - [OMSResponse](#global-response-class-omsresponse)
 10. [Getting Started](#getting-started)
 11. [Contributing](#contributing)
@@ -54,7 +54,7 @@ iThuba Microservice Backend
 │       │   └───ApiManager
 │       │   └───CacheManager
 │       │   └───RepositoryManager
-│       │   └───ValidationManager
+│       │   └───Validation
 │       │   └───Helpers
 │       │   └───ExtensionsManager
 │       │   │   │   ...
@@ -145,9 +145,9 @@ Refer to `BuildingBlocks.Infrastructure.CacheManager`.
 For stored procedures, we've created a convenient abstraction with Dapper. 
 See `BuildingBlocks.Infrastructure.RepositoryManager.Dapper`.
 
-`ValidationManager`
+`Validation`
 Our validation manager simplifies input validation. 
-Auto-registered fluent validation rules are available in `BuildingBlocks.Infrastructure.ValidationManager`.
+Auto-registered fluent validation rules are available in `BuildingBlocks.Infrastructure.Validation`.
 
 `OMSResponse`
 The OMSResponse Global response class provides standardized response methods for consistency across microservices. 
@@ -168,7 +168,7 @@ Explore BuildingBlocks.Domain.Models.Response.OMSResponse for more.
 
 ### Validation Manager
 
-`ValidationManager` in `BuildingBlocks.Infrastructure` simplifies input validation with fluent validation rules.
+`Validation` in `BuildingBlocks.Infrastructure` simplifies input validation with fluent validation rules.
 
 ### Global Response Class - OMSResponse
 

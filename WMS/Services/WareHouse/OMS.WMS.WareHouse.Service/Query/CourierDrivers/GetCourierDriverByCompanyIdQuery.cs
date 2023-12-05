@@ -1,3 +1,5 @@
-﻿namespace OMS.WMS.WareHouse.Service.Query.CourierDrivers;
+﻿using BuildingBlocks.Domain.Models;
 
-public record GetCourierDriverByCompanyIdQuery(Guid CompanyId) : IRequest<OMSResponse>;
+namespace OMS.WMS.WareHouse.Service.Query.CourierDrivers;
+
+public record GetCourierDriverByCompanyIdQuery(PaginationModel PaginationModel, Guid CompanyId) : IRequest<OMSResponse>;

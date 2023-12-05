@@ -1,0 +1,197 @@
+﻿using OMS.WMS.Data;
+using Mapster;
+using Moq;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+
+namespace OMS.WMS.Company.Test.ServiceTests;
+
+public class ContactServiceTests
+{
+    private readonly Mock<IRepositoryService<Address>> _repositoryAddressMock;
+    private readonly Mock<IRepositoryService<Person>> _repositoryPersonMock;
+    private readonly Mock<IRepositoryService<AddressType>> _addressTypeRepositoryMock;
+    private readonly Mock<IRepositoryService<ContactType>> _contactTypeRepositoryMock;
+    private readonly Mock<OMSWMSDbContext> _context;
+    private readonly IContactService _contactService;
+    public ContactServiceTests()
+    {
+        _repositoryAddressMock = new  Mock<IRepositoryService<Address>>();
+        _repositoryPersonMock = new Mock <IRepositoryService<Person>>();
+        _addressTypeRepositoryMock = new Mock<IRepositoryService<AddressType>>();
+        _contactService = new ContactService(_repositoryAddressMock.Object, _repositoryPersonMock.Object,
+                       _addressTypeRepositoryMock.Object, _contactTypeRepositoryMock.Object,
+                        _context.Object);
+    }
+
+    [Fact]
+    public async Task CreateAddress_Success()
+    {
+        // Arrange
+        var regionId = Guid.NewGuid();
+        var createAddressRequest = new Address
+        {                 
+            RegionId = regionId,
+            City = "CapeTown",
+            PostalCode = "ETY-1249"
+        };
+
+        var expectedResult = new Address
+        {
+            RegionId = regionId,
+            City = "CapeTown",
+            PostalCode = "ETY-1249"
+        };
+
+        _repositoryAddressMock.Setup(repo => repo.InsertAsync(It.IsAny<Address>(), default)).ReturnsAsync(expectedResult);
+
+        // Act
+        var result = await _contactService.CreateAddress(createAddressRequest.Adapt<Address>());
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Fact]
+    public async Task CreateAddress_Error()
+    {
+        // Arrange
+        var regionId = Guid.NewGuid();
+        var createAddressRequest = new Address
+        {
+            RegionId = regionId,
+            City = "CapeTown",
+            PostalCode = "ETY-1249"
+        };
+
+        _repositoryAddressMock.Setup(repo => repo.InsertAsync(It.IsAny<Address>(), default)).ThrowsAsync(new Exception("Repository error"));
+
+        // Act and Assert
+        await Assert.ThrowsAsync<Exception>(async () => await _contactService.CreateAddress(createAddressRequest.Adapt<Address>()));
+    }
+
+    [Fact]
+    public async Task CreatePerson_Success()
+    {
+        // Arrange
+        var companyId = Guid.NewGuid();
+        var dob = DateTime.Now.AddYears(-18);
+        var createPersonRequest = new PersonDto
+        {
+            Department = "Operations",
+            DesignationId = 2,
+            DOB = dob,
+            EmployeeNumber = "RETUIS1244",
+            FirstName = "Test",
+            GenderId = 2,
+            IDNumber = "123GHD12",
+            OtherName = "Test",
+            PassportNumber = "Test",
+            Surname = "Test",
+            TitleId = 2,
+            CompanyId = companyId
+        };
+
+        var expectedResult = new Person
+        {
+            Department = "Operations",
+            DesignationId = 2,
+            DOB = dob,
+            EmployeeNumber = "RETUIS1244",
+            FirstName = "Test",
+            GenderId = 2,
+            IDNumber = "123GHD12",
+            OtherName = "Test",
+            PassportNumber = "Test",
+            Surname = "Test",
+            TitleId = 2,
+            CompanyId = companyId
+        };
+
+        _repositoryPersonMock.Setup(repo => repo.InsertAsync(It.IsAny<Person>(), default)).ReturnsAsync(expectedResult);
+
+        // Act
+        var result = await _contactService.CreatePerson(createPersonRequest.Adapt<Person>());
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(expectedResult, result);
+    }  
+
+    [Fact]
+    public async Task GetPersonByIdNumber_Success()
+    {
+        // Arrange
+        var idNumber = "123GHD12";
+        var companyId = Guid.NewGuid();
+        var dob = DateTime.Now.AddYears(-18);        
+
+        var expectedResult = new Person
+        {
+            Department = "Operations",
+            DesignationId = 2,
+            DOB = dob,
+            EmployeeNumber = "RETUIS1244",
+            FirstName = "Test",
+            GenderId = 2,
+            IDNumber = "123GHD12",
+            OtherName = "Test",
+            PassportNumber = "Test",
+            Surname = "Test",
+            TitleId = 2,
+            CompanyId = companyId
+        };
+
+        _repositoryPersonMock.Setup(repo =>
+                        repo.GetSingleAsync(
+                            It.IsAny<Expression<Func<Person, bool>>>(),
+                            It.IsAny<bool>(),
+                            It.IsAny<Func<IQueryable<Person>, IQueryable<Person>>>()))
+                .ReturnsAsync(expectedResult);
+
+
+        // Act
+        var result = await _contactService.GetPersonByIdNumber(idNumber);
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Equal(expectedResult, result);
+    }
+
+    [Fact]
+    public async Task GetPersonByIdNumber_NotFound()
+    {
+        // Arrange
+        var idNumber = "123456789";
+
+        _repositoryPersonMock.Setup(repo =>
+                    repo.GetSingleAsync(
+                        It.IsAny<Expression<Func<Person, bool>>>(),
+                        It.IsAny<bool>(),
+                        It.IsAny<Func<IQueryable<Person>, IQueryable<Person>>>()))
+            .ReturnsAsync((Person)null);
+
+        // Act
+        var result = await _contactService.GetPersonByIdNumber(idNumber);
+
+        // Assert
+        Assert.Null(result);
+    }
+
+    [Fact]
+    public async Task GetPersonByIdNumber_ErrorResponse()
+    {
+        // Arrange
+        var idNumber = "123456789";
+        _repositoryPersonMock
+                    .Setup(repo => repo.GetSingleAsync(
+                        It.IsAny<Expression<Func<Person, bool>>>(),
+                        It.IsAny<bool>(),
+                        It.IsAny<Func<IQueryable<Person>, IQueryable<Person>>>()))
+                    .ThrowsAsync(new Exception("Error occurred while fetching data."));
+
+        // Act & Assert
+        await Assert.ThrowsAsync<Exception>(() => _contactService.GetPersonByIdNumber(idNumber));
+    }
+}
