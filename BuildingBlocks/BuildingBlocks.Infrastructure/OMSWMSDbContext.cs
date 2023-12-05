@@ -40,6 +40,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<BarcodeType> BarcodeTypes { get; set; }
 
+    public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }
+
     public virtual DbSet<CRMCase> CRMCases { get; set; }
 
     public virtual DbSet<CRMCaseAssignedToTeam> CRMCaseAssignedToTeams { get; set; }
@@ -77,6 +79,10 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
     public virtual DbSet<CRMTeam> CRMTeams { get; set; }
+
+    public virtual DbSet<CURR_ACTIVE_USER> CURR_ACTIVE_USERs { get; set; }
+
+    public virtual DbSet<CURR_PROFILE_MATRIX> CURR_PROFILE_MATRices { get; set; }
 
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
@@ -532,6 +538,15 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<BusinessCategory>(entity =>
+        {
+            entity.ToTable("BusinessCategory", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<CRMCase>(entity =>
         {
             entity.ToTable("CRMCase", "crm");
@@ -859,6 +874,72 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
+        });
+
+        modelBuilder.Entity<CURR_ACTIVE_USER>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("CURR_ACTIVE_USERS");
+
+            entity.Property(e => e.Count)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.User_EmailAddress)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.User_FirstName)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.User_LastName)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.User_Profile)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.User_Resource)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.User_Team)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.User_UserId)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.user_EmployeeCode)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.user_WarehouseCode)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+        });
+
+        modelBuilder.Entity<CURR_PROFILE_MATRIX>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("CURR_PROFILE_MATRIX");
+
+            entity.Property(e => e.Application_Form).HasMaxLength(50);
+            entity.Property(e => e.Bank).HasMaxLength(50);
+            entity.Property(e => e.Bank_Details).HasMaxLength(50);
+            entity.Property(e => e.Branch).HasMaxLength(50);
+            entity.Property(e => e.Cases).HasMaxLength(50);
+            entity.Property(e => e.Communication).HasMaxLength(50);
+            entity.Property(e => e.Company).HasMaxLength(50);
+            entity.Property(e => e.Distribution_List).HasMaxLength(50);
+            entity.Property(e => e.Forms).HasMaxLength(50);
+            entity.Property(e => e.Lead).HasMaxLength(50);
+            entity.Property(e => e.Magisterial_District).HasMaxLength(50);
+            entity.Property(e => e.Opportunity).HasMaxLength(50);
+            entity.Property(e => e.Person).HasMaxLength(50);
+            entity.Property(e => e.Product_Summary).HasMaxLength(50);
+            entity.Property(e => e.Profiles).HasMaxLength(50);
+            entity.Property(e => e.Sales_Call_Cycle).HasMaxLength(50);
+            entity.Property(e => e.Survey).HasMaxLength(50);
+            entity.Property(e => e.Teller).HasMaxLength(50);
+            entity.Property(e => e.Terminal).HasMaxLength(50);
+            entity.Property(e => e.Ticket_Validation).HasMaxLength(50);
         });
 
         modelBuilder.Entity<CacheKey>(entity =>
@@ -1206,6 +1287,9 @@ public partial class OMSWMSDbContext : DbContext
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.SerialNo)
                 .HasMaxLength(150)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.StatusDescription)
+                .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.YearClass)
                 .HasMaxLength(10)

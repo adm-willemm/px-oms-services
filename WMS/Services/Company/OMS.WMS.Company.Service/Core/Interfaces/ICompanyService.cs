@@ -18,6 +18,7 @@ public interface ICompanyService
     Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId);
     Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId);
     Task<IEnumerable<CompanyType>> GetCompanyTypes();
+    Task<IEnumerable<BusinessCategory>> GetBusinessCategories();
 
     Task<Bank> GetBankById(int id);
     Task<PageData<Bank>> GetAllBanks(PaginationModel Pagination, Data.Filters.GetBanksFilter filter, CancellationToken token = default);
