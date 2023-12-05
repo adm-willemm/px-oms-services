@@ -20,7 +20,7 @@ public class CreateCompanyBankDetailHandler : IRequestHandler<CreateCompanyBankD
     {
         command.model.Id = Guid.NewGuid();
         var instance = await _companyService.GetCompanyBankDetails(command.model.CompanyId, command.model.BankId, command.model.BankAccountTypeId, command.model.BankBranchId);
-        if (instance != null)
+        if (instance != null && instance.AccountNo == command.model.AccountNo)
             return OMSResponse.RecordExistsConflictResponse(instance.Adapt<CompanyBankDetail>(), "Company Bank Detail already exists!");
 
         instance = await _companyService.CreateCompanyBankDetail(command.model.Adapt<CompanyBankDetail>());
