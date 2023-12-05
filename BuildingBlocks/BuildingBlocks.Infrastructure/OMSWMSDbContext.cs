@@ -80,10 +80,6 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMTeam> CRMTeams { get; set; }
 
-    public virtual DbSet<CURR_ACTIVE_USER> CURR_ACTIVE_USERs { get; set; }
-
-    public virtual DbSet<CURR_PROFILE_MATRIX> CURR_PROFILE_MATRices { get; set; }
-
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
     public virtual DbSet<Company> Companies { get; set; }
@@ -680,10 +676,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.ToTable("CRMCaseDocument", "crm");
 
-            entity.HasOne(d => d.CRMCaseDocumentStatus).WithMany(p => p.CRMCaseDocuments)
-                .HasForeignKey(d => d.CRMCaseDocumentStatusId)
-                .HasConstraintName("FK_CRMCaseDocument_CRMCaseDocumentStatus");
-
             entity.HasOne(d => d.CRMCase).WithMany(p => p.CRMCaseDocuments)
                 .HasForeignKey(d => d.CRMCaseId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -874,73 +866,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });
-
-        modelBuilder.Entity<CURR_ACTIVE_USER>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToTable("CURR_ACTIVE_USERS");
-
-            entity.Property(e => e.Count)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.User_EmailAddress)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.User_FirstName)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.User_LastName)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.User_Profile)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.User_Resource)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.User_Team)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.User_UserId)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.user_EmployeeCode)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-            entity.Property(e => e.user_WarehouseCode)
-                .HasMaxLength(50)
-                .IsUnicode(false);
-        });
-
-        modelBuilder.Entity<CURR_PROFILE_MATRIX>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToTable("CURR_PROFILE_MATRIX");
-
-            entity.Property(e => e.Application_Form).HasMaxLength(50);
-            entity.Property(e => e.Bank).HasMaxLength(50);
-            entity.Property(e => e.Bank_Details).HasMaxLength(50);
-            entity.Property(e => e.Branch).HasMaxLength(50);
-            entity.Property(e => e.Cases).HasMaxLength(50);
-            entity.Property(e => e.Communication).HasMaxLength(50);
-            entity.Property(e => e.Company).HasMaxLength(50);
-            entity.Property(e => e.Distribution_List).HasMaxLength(50);
-            entity.Property(e => e.Forms).HasMaxLength(50);
-            entity.Property(e => e.Lead).HasMaxLength(50);
-            entity.Property(e => e.Magisterial_District).HasMaxLength(50);
-            entity.Property(e => e.Opportunity).HasMaxLength(50);
-            entity.Property(e => e.Person).HasMaxLength(50);
-            entity.Property(e => e.Product_Summary).HasMaxLength(50);
-            entity.Property(e => e.Profiles).HasMaxLength(50);
-            entity.Property(e => e.Sales_Call_Cycle).HasMaxLength(50);
-            entity.Property(e => e.Survey).HasMaxLength(50);
-            entity.Property(e => e.Teller).HasMaxLength(50);
-            entity.Property(e => e.Terminal).HasMaxLength(50);
-            entity.Property(e => e.Ticket_Validation).HasMaxLength(50);
-        });
+        });       
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -957,7 +883,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("Company", "crm");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.BusinessCategory).HasMaxLength(100);
             entity.Property(e => e.CKRegNo).HasMaxLength(100);
             entity.Property(e => e.Code)
                 .HasMaxLength(50)
@@ -996,6 +921,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.BillToParentCompany).WithMany(p => p.InverseBillToParentCompany)
                 .HasForeignKey(d => d.BillToParentCompanyId)
                 .HasConstraintName("FK_Company_Company1");
+
+            entity.HasOne(d => d.BusinessCategory).WithMany(p => p.Companies)
+                .HasForeignKey(d => d.BusinessCategoryId)
+                .HasConstraintName("FK_Company_BusinessCategory");
 
             entity.HasOne(d => d.CompanyType).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.CompanyTypeId)
@@ -1804,9 +1733,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DOB).HasColumnType("datetime");
             entity.Property(e => e.Department).HasMaxLength(50);
-            entity.Property(e => e.EmployeeNumber)
-                .HasMaxLength(50)
-                .HasDefaultValueSql("('')");
+            entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
             entity.Property(e => e.FirstName).HasMaxLength(100);
             entity.Property(e => e.IDNumber).HasMaxLength(50);
             entity.Property(e => e.OtherName).HasMaxLength(100);
@@ -1874,11 +1801,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.DeviceId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_PersonDevice_Device");
-
-            entity.HasOne(d => d.Person).WithMany(p => p.PersonDevices)
-                .HasForeignKey(d => d.PersonId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_PersonDevice_Person");
 
             entity.HasOne(d => d.Warehouse).WithMany(p => p.PersonDevices)
                 .HasForeignKey(d => d.WarehouseId)

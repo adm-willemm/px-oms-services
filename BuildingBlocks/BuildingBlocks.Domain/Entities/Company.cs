@@ -31,8 +31,6 @@ public partial class Company
 
     public string RefCompanyId { get; set; } = null!;
 
-    public string BusinessCategory { get; set; } = null!;
-
     public bool IsVatRegistered { get; set; }
 
     public string VatRegNumber { get; set; } = null!;
@@ -97,7 +95,11 @@ public partial class Company
 
     public Guid? ModifiedBy { get; set; }
 
+    public int? BusinessCategoryId { get; set; }
+
     public virtual Company? BillToParentCompany { get; set; }
+
+    public virtual BusinessCategory? BusinessCategory { get; set; } = null!;
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 

@@ -204,7 +204,7 @@ public class CompanyService : ICompanyService
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
             predicate = predicate.And(e =>
-                e.BusinessCategory.Contains(filter.TryMatch) ||
+                
                 e.CompanyName.Contains(filter.TryMatch) ||
                 e.TradingAs.Contains(filter.TryMatch) ||
                 e.CKRegNo.Contains(filter.TryMatch) ||
@@ -219,11 +219,7 @@ public class CompanyService : ICompanyService
         if (!string.IsNullOrEmpty(filter.CompanyName))
         {
             predicate = predicate.And(e => e.CompanyName.Contains(filter.CompanyName));
-        }
-        if (!string.IsNullOrEmpty(filter.BusinessCategory))
-        {
-            predicate = predicate.And(e => e.BusinessCategory.Contains(filter.BusinessCategory));
-        }
+        }        
         if (!string.IsNullOrEmpty(filter.CKRegNo))
         {
             predicate = predicate.And(e => e.CKRegNo.Contains(filter.CKRegNo));
