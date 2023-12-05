@@ -5,11 +5,11 @@ using OMS.WMS.Company.Service.Query.Company;
 
 namespace OMS.WMS.Company.Service.Handler.Companies;
 
-public class GetBusinessCategoriesHandler : IRequestHandler<GetBusinessCategoriesQuery, OMSResponse>
+public class GetITCStatusesHandler : IRequestHandler<GetBusinessCategoriesQuery, OMSResponse>
 {
     private readonly ICompanyService _companyService;
 
-    public GetBusinessCategoriesHandler(ICompanyService companyService)
+    public GetITCStatusesHandler(ICompanyService companyService)
     {
         _companyService = companyService;
     }    

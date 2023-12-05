@@ -17,13 +17,14 @@ public class RetailerService : IRetailerService
     private readonly IRepositoryService<ITCRiskType> _itcRepository;
     private readonly OMSWMSDbContext _context;
     public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal, OMSWMSDbContext context,
-        IRepositoryService<RetailerStatus> repositoryStatus)
+        IRepositoryService<RetailerStatus> repositoryStatus, IRepositoryService<ITCRiskType> repositoryITC)
     {
         _context = context;
         _repository = repository;
         _repositoryTeller = repositoryTeller;
         _repositoryTerminal = repositoryTerminal;
         _repositoryStatus = repositoryStatus;
+        _itcRepository = repositoryITC;
     }
 
     public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter)
