@@ -112,6 +112,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case assignment.</returns>
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
         [HttpPost("AssignCaseToTeam")]
         public async Task<IActionResult> AssignCaseToTeam([FromBody] AssignCaseToTeamRequest request)
         {
@@ -131,6 +132,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case assignment.</returns>
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
         [HttpPost("AssignCaseToUser")] 
         public async Task<IActionResult> AssignCaseToUser([FromBody] AssignCaseToUserRequest request)
         {
