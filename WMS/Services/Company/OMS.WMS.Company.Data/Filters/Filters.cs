@@ -89,3 +89,29 @@ public class GetCompanyBankDetailsFilter
             !string.IsNullOrEmpty(this.AccountNo);
     }
 }
+
+public class GetPersonsFilter
+{
+    public Guid? CompanyId { get; set; } = null;
+    public bool? IsActive { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+    public int? ContextId { get; set; } = null;
+
+    public string FirstName { get; set; } = "";
+    public string Surname { get; set; } = "";
+
+    public string OtherName { get; set; } = "";
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.CompanyId.HasValue && (this.CompanyId.Value != null) ||
+            this.IsActive.HasValue ||
+            this.ContextId.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.FirstName) ||
+            !string.IsNullOrEmpty(this.Surname) ||
+            !string.IsNullOrEmpty(this.OtherName);
+    }
+}
+
