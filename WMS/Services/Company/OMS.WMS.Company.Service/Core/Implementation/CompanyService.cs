@@ -76,14 +76,14 @@ public class CompanyService : ICompanyService
                     RetailerTypeId = 1,
                     RetailerId = "00000",
                     Code = "000",
-                    OnlineType = "Retailer",
+                    OnlineTypeId = 3,
                     OnlinePriv = "000",
                     DepositAmount = "0",
 
                     CommissionClass = "0",
                     CashingType = "0",
                     MagisterialDistrict = "0",
-
+                    ITCRiskTypeId = 1,
                     IsActive = true,
                     Created = model.Created,
                     CreatedBy = model.CreatedBy,

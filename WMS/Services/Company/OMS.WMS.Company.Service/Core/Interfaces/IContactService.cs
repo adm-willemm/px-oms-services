@@ -1,4 +1,8 @@
 ﻿
+using BuildingBlocks.Domain.Models;
+using OMS.WMS.Company.Data.Filters;
+using static OMS.WMS.Company.Data.Filters.GetCompanyBankDetailsFilter;
+
 namespace OMS.WMS.Company.Service.Core.Interfaces;
 
 public interface IContactService
@@ -17,4 +21,5 @@ public interface IContactService
     Task<IEnumerable<AddressType>> GetAddressTypes();
     Task<IEnumerable<ContactType>> GetContactTypes();
     Task<ContactType> GetContactTypeById(int id);
+    Task<PageData<Person>> GetAllPersons(PaginationModel pagination, GetPersonsFilter filter, CancellationToken token = default);
 }

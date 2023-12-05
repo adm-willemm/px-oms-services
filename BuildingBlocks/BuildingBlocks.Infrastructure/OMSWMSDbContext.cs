@@ -78,7 +78,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
-    public virtual DbSet<CRMTeam> CRMTeams { get; set; }
+    public virtual DbSet<CRMTeam> CRMTeams { get; set; }    
 
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
@@ -157,6 +157,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Language> Languages { get; set; }
 
     public virtual DbSet<Manufacturer> Manufacturers { get; set; }
+
+    public virtual DbSet<OnlineType> OnlineTypes { get; set; }
 
     public virtual DbSet<PaymentMethod> PaymentMethods { get; set; }
 
@@ -866,7 +868,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });        
+        });       
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -1714,6 +1716,15 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<OnlineType>(entity =>
+        {
+            entity.ToTable("OnlineType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<PaymentMethod>(entity =>
         {
             entity.ToTable("PaymentMethod", "crm");
@@ -2165,7 +2176,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.ITCRiskTypeId).HasDefaultValueSql("('')");
             entity.Property(e => e.MagisterialDistrict).HasMaxLength(20);
             entity.Property(e => e.OnlinePriv).HasMaxLength(20);
-            entity.Property(e => e.OnlineType).HasMaxLength(20);
             entity.Property(e => e.ReportToRetailerId).HasMaxLength(50);
             entity.Property(e => e.RetailerId).HasMaxLength(50);
             entity.Property(e => e.SalesClass).HasMaxLength(20);
@@ -2187,6 +2197,11 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.ITCRiskType).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.ITCRiskTypeId)
                 .HasConstraintName("FK_RetailerProfile_ITCRiskType");
+
+            entity.HasOne(d => d.OnlineType).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.OnlineTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_RetailerProfile_OnlineType");
 
             entity.HasOne(d => d.RetailerStatus).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.RetailerStatusId)
