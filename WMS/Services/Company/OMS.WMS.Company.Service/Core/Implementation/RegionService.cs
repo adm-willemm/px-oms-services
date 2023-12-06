@@ -71,6 +71,11 @@ public class RegionService : IRegionService
             predicate = predicate.And(e => e.MagisterialDistrict.Contains(filter.MagisterialDistrict));
         }
 
+        if (filter.IsActive.HasValue && filter.IsActive.Value != null)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
         return predicate;
     }
 }
