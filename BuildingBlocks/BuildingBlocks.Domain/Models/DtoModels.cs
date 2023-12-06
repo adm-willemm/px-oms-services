@@ -1615,3 +1615,8 @@ public class WorkflowTypeDto : BaseDtoReferenceType<WorkflowTypeDto, Entities.Wo
 {
     public List<WorkflowDto> Workflows { get; set; } = new List<WorkflowDto>();
 }
+
+public class CurrencyDto : BaseDtoReferenceType<CurrencyDto, Entities.Currency>
+{
+    public List<CurrencyDto> Currencies { get; set; } = new List<CurrencyDto>();
+}
