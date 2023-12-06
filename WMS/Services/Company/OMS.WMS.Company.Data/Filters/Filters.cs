@@ -115,3 +115,30 @@ public class GetPersonsFilter
     }
 }
 
+public class GetRegionsFilter
+{
+    public int? CountryId { get; set; } = null;
+    public bool? IsActive { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+    public int? ContextId { get; set; } = null;
+
+    public string Code { get; set; } = "";
+    public string Description { get; set; } = "";
+
+    public int? ProvinceId { get; set; } = null;
+
+    public string MagisterialDistrict { get; set; } = "";
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.CountryId.HasValue && (this.CountryId.Value != null) ||
+            this.ProvinceId.HasValue && (this.ProvinceId.Value != null) ||
+            this.IsActive.HasValue ||
+            this.ContextId.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.Code) ||
+            !string.IsNullOrEmpty(this.Description) ||
+            !string.IsNullOrEmpty(this.MagisterialDistrict);
+    }
+}
