@@ -2,8 +2,10 @@
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using Mapster;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
+using OMS.WMS.Company.Service.Query.Retailer;
 using OMS.WMS.Data;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -11,22 +13,32 @@ using System.Reflection;
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace OMS.WMS.Utilities.Api.Controllers
-{
+{    
+
     [Route("api/[controller]")]
     [ApiController]
     public class QueryController : ControllerBase
     {
+        private readonly IMediator _mediator;
+        
+
         private readonly OMSWMSDbContext context;
         private readonly IMemoryCache cache;
 
-        public QueryController(
-                        Data.OMSWMSDbContext dbctxt,
-                        IMemoryCache cche
-                        )
-        {
+        public QueryController(IMediator mediator,Data.OMSWMSDbContext dbctxt, IMemoryCache cche)
+        {                                        
+            _mediator = mediator;
             context = dbctxt;
             cache = cche;
         }
+        //public QueryController(
+        //                Data.OMSWMSDbContext dbctxt,
+        //                IMemoryCache cche
+        //                )
+        //{
+        //    context = dbctxt;
+        //    cache = cche;
+        //}
 
         /// <summary>
         /// Get a list of entities by type name, as specified in namespace: OMS.WMS.Models.Entities
@@ -96,6 +108,13 @@ namespace OMS.WMS.Utilities.Api.Controllers
             {
                 return await ResponseHandler.BadRequest(ex);
             }
+        }
+
+        [HttpGet("GetCurrencies")]
+        public async Task<IActionResult> GetCurrencies()
+        {
+            var response = await _mediator.Send(new GetCurrenciesQuery());
+            return StatusCode(response.ResponseCode, response);
         }
     }
 }

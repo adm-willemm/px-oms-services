@@ -106,6 +106,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CourierDriver> CourierDrivers { get; set; }
 
+    public virtual DbSet<Currency> Currencies { get; set; }
+
     public virtual DbSet<Designation> Designations { get; set; }
 
     public virtual DbSet<Device> Devices { get; set; }
@@ -868,7 +870,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });       
+        });        
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -1165,6 +1167,15 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.WarehouseId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CourierDriver_Warehouse");
+        });
+
+        modelBuilder.Entity<Currency>(entity =>
+        {
+            entity.ToTable("Currency", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
         });
 
         modelBuilder.Entity<Designation>(entity =>
