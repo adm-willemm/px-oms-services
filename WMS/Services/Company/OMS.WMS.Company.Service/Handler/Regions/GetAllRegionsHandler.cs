@@ -21,7 +21,7 @@ public class GetAllRegionsHandler : IRequestHandler<GetAllRegionsQuery, OMSRespo
         return OMSResponse.CustomExistsResponse(
                     new
                     {
-                        Persons = data,
+                        Regions = data,
                         CurrentPage = query.pagination.Page,
                         PageSize = query.pagination.PageSize,
                         OrderBy = query.pagination.SortBy,
