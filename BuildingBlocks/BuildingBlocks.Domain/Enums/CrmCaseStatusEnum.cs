@@ -13,5 +13,6 @@ public enum CrmCaseStatusEnum : int
     InProgress = 9,  // In Progress
     InTransit = 10, // InTransit
     UnableToUpdateEvolution = 11,  // OBS - UnableToUpdateEvolution
-    ReAssign = 12  // Re-assign 
+    ReAssign = 12,  // Re-assign 
+    Cancelled = 13  // Cancelled 
 }

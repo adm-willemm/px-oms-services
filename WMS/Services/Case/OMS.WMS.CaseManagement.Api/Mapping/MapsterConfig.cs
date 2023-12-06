@@ -109,6 +109,13 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                 .Map(dest => dest.AddressCity, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.City : "")
                 .Map(dest => dest.GPSCoOrdinates, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.GPSCoOrdinates : "");
 
+            TypeAdapterConfig<CancelCaseRequest, CancelCaseInputModel>
+                 .NewConfig()
+                 .Map(dest => dest.CaseId, src => src.CaseId)
+                 .Map(dest => dest.ResolutionTypeId, src => src.ResolutionTypeId)
+                 .Map(dest => dest.ResolutionTypeOther, src => src.ResolutionTypeOther)
+                 .Map(dest => dest.Comment, src => src.Comment);
+
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
         }
