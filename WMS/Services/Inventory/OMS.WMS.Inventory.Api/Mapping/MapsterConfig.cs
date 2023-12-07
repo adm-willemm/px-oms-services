@@ -35,6 +35,27 @@ namespace OMS.WMS.Inventory.Api.Mapping
                 .NewConfig()
                 .Map(dest => dest.IsActive, src => true);
 
+            TypeAdapterConfig<Inventory, InventoryDto>
+                .NewConfig()
+                .PreserveReference(true);
+
+            TypeAdapterConfig<Warehouse, WarehouseDto>
+                .NewConfig()
+                .PreserveReference(true);
+
+            TypeAdapterConfig<WarehouseLocation, WarehouseLocationDto>
+                .NewConfig()
+                .PreserveReference(true);
+
+            TypeAdapterConfig<Product, ProductDto>
+                .NewConfig()
+                .PreserveReference(true);
+
+            TypeAdapterConfig<UOM, UOMDto>
+                .NewConfig()
+                .PreserveReference(true);
+
+
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
         }
