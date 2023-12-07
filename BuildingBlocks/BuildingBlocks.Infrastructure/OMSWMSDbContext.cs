@@ -1874,9 +1874,13 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.CurrencyCode).HasMaxLength(5);
             entity.Property(e => e.Description).HasMaxLength(200);
             entity.Property(e => e.UnitPrice).HasDefaultValueSql("((0.00))");
+
+            entity.HasOne(d => d.Currency).WithMany(p => p.Products)
+                .HasForeignKey(d => d.CurrencyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Product_Currency");
 
             entity.HasOne(d => d.Manufacturer).WithMany(p => p.Products)
                 .HasForeignKey(d => d.ManufacturerId)

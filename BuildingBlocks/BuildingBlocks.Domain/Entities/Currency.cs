@@ -22,4 +22,6 @@ public partial class Currency
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<Product> Products { get; } = new List<Product>();
 }

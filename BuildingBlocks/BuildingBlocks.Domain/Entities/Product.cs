@@ -25,7 +25,7 @@ public partial class Product
 
     public double UnitPrice { get; set; }
 
-    public string CurrencyCode { get; set; } = null!;
+    public int CurrencyId { get; set; }
 
     public bool EnforceUniqueness { get; set; }
 
@@ -44,6 +44,8 @@ public partial class Product
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual Currency Currency { get; set; } = null!;
 
     public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
 

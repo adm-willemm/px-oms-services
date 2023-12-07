@@ -946,7 +946,7 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     public string Code { get; set; } = null!;
     public string Description { get; set; } = null!;
     public double UnitPrice { get; set; }
-    public string CurrencyCode { get; set; } = null!;
+    public int CurrencyId { get; set; } = 5!;
     public bool EnforceUniqueness { get; set; }
     public bool IsDiscontinued { get; set; }
     public int? mig_prod_id { get; set; }
@@ -966,9 +966,13 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     [JsonIgnore]
     public SupplierDto Supplier { get; set; } = null!;
     [JsonIgnore]
+    public CurrencyDto Currency { get; set; } = null!;
+    [JsonIgnore]
     public IList<BarcodeDto> Barcodes { get; set; } = new List<BarcodeDto>();
     [JsonIgnore]
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
+  
+    
 }
 public class ProductCategoryDto : BaseDtoReferenceType<ProductCategoryDto, Entities.ProductCategory>
 {
