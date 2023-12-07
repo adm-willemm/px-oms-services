@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\Company\OMS.WMS.Company.Data\OMS.WMS.Company.Data.csproj" />
   </ItemGroup>
 
 
