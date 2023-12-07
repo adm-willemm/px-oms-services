@@ -702,18 +702,18 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public bool IsDiscontinued { get; set; }
 
     public InventoryBarcodeDto? InventoryBarcode { get; set; }
-    public InventoryStatusDto InventoryStatus { get; set; } = null!;
+    public InventoryStatusDto? InventoryStatus { get; set; }
     public IList<InventoryWarehouseLocationDto> InventoryWarehouseLocations { get; set; } = new List<InventoryWarehouseLocationDto>();
     public IList<InventoryDto> InverseParent { get; set; } = new List<InventoryDto>();
     public InventoryDto? Parent { get; set; }
-    public ProductDto Product { get; set; } = null!;
+    public ProductDto? Product { get; set; }
     public IList<StockAdjustmentItemDto> StockAdjustmentItems { get; set; } = new List<StockAdjustmentItemDto>();
     public IList<StockTakeItemDto> StockTakeItems { get; set; } = new List<StockTakeItemDto>();
     public IList<StockTicketItemDto> StockTicketItems { get; set; } = new List<StockTicketItemDto>();
     public IList<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();
-    public UOMDto UOM { get; set; } = null!;
-    public WarehouseDto Warehouse { get; set; } = null!;
-    public WarehouseLocationDto WarehouseLocation { get; set; } = null!;
+    public UOMDto? UOM { get; set; }
+    public WarehouseDto? Warehouse { get; set; }
+    public WarehouseLocationDto? WarehouseLocation { get; set; }
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
 }
 public class InventoryBarcodeDto : BaseDtoType<InventoryBarcodeDto, Entities.InventoryBarcode>
