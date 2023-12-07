@@ -20,6 +20,10 @@ public class InitDeviceLinkHandler : MediatR.IRequestHandler<InitDeviceLinkComma
         if (!await _dataService.PersonExists(command.pid))
             throw new InvalidDataException($"Cant find a valid Person using specified identifier: {command.pid}");
 
+        //  can only do ONE device-lnk ...at a time! because we want to be able to register a person on another device
+        if (await _dataService.InitDeviceLlinkExists(command.pid))
+            throw new InvalidDataException($"There is already an incomplete device-link action open against this person: {command.pid}");
+
         var personDevice = await _dataService.CreateDeviceLink(command.pid, token);
 
         return personDevice.Adapt<BuildingBlocks.Domain.Models.PersonDeviceDto>();
