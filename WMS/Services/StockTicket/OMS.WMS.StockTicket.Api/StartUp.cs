@@ -89,11 +89,6 @@ public class StartUp
         app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         app.UseHttpsRedirection();
         app.UseResponseCaching();
-        app.UseSwaggerUI(c =>
-        {
-            c.DefaultModelRendering(ModelRendering.Model);
-            c.DefaultModelExpandDepth(1);
-        });
         app.UseAuthorization();
 
         app.UseEndpoints(endpoints =>

@@ -1,13 +1,13 @@
 ﻿using Azure;
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Request;
 using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure;
 using Mapster;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Data.Requests;
-using OMS.WMS.StockTicket.Api.Request;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace OMS.WMS.StockTicket.Api.Controllers;
@@ -136,28 +136,23 @@ public class StockTicketController : ControllerBase
     }
 
     [HttpPost, Route("GetStockTickets")]
-    public async Task<IActionResult> GetPersons([FromBody] GetStockTicketsRequest request, CancellationToken token = default)
+    public async Task<IActionResult> GetStockTickets([FromBody] GetStockTicketsRequest request, CancellationToken token = default)
     {
-        try
-        {
-            var response = await this.repository.GetAllStockTickets(request.Pagination, request.Filter, token);
 
-            var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.StockTicketDto>>();
+        var response = await this.repository.GetAllStockTickets(request.Pagination, request.Filter, token);
 
-            return await ResponseHandler.Success(OMSResponse.CustomExistsResponse(
-                        new
-                        {
-                            Data = data,
-                            CurrentPage = request.Pagination.Page,
-                            PageSize = request.Pagination.PageSize,
-                            OrderBy = request.Pagination.SortBy,
-                            TotalPages = (int)Math.Ceiling(response.TotalCount / (double)request.Pagination.PageSize)
-                        }));
-        }
-        catch (Exception ex)
-        {
-            return await ResponseHandler.BadRequest(ex);
-        }
+        var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.StockTicketDto>>();
 
+        var result = OMSResponse.CustomExistsResponse(
+                    new
+                    {
+                        Data = data,
+                        CurrentPage = request.Pagination.Page,
+                        PageSize = request.Pagination.PageSize,
+                        OrderBy = request.Pagination.SortBy,
+                        TotalPages = (int)Math.Ceiling(response.TotalCount / (double)request.Pagination.PageSize)
+                    });
+
+        return StatusCode(result.ResponseCode, result);
     }
 }
