@@ -81,7 +81,7 @@ public class CompanyService : ICompanyService
                     DepositAmount = "0",
 
                     CommissionClass = "0",
-                    CashingType = "0",
+                    CashingTypeId = 1,
                     MagisterialDistrict = "0",
                     ITCRiskTypeId = 1,
                     IsActive = true,

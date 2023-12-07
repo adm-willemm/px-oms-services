@@ -82,6 +82,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
+    public virtual DbSet<CashingType> CashingTypes { get; set; }
+
     public virtual DbSet<Company> Companies { get; set; }
 
     public virtual DbSet<CompanyAddress> CompanyAddresses { get; set; }
@@ -880,6 +882,15 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.KeyName).HasMaxLength(50);
             entity.Property(e => e.KeyValue).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<CashingType>(entity =>
+        {
+            entity.ToTable("CashingType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
         });
 
         modelBuilder.Entity<Company>(entity =>
@@ -2173,7 +2184,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.ApprovedBy).HasMaxLength(20);
             entity.Property(e => e.B2BChannelId).HasMaxLength(50);
             entity.Property(e => e.BillToRetailerId).HasMaxLength(50);
-            entity.Property(e => e.CashingType).HasMaxLength(50);
             entity.Property(e => e.Code)
                 .HasMaxLength(20)
                 .HasDefaultValueSql("('')");
@@ -2195,6 +2205,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.mig_b2b_alias).HasMaxLength(20);
             entity.Property(e => e.mig_store_typ).HasMaxLength(50);
+
+            entity.HasOne(d => d.CashingType).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.CashingTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_RetailerProfile_CashingType");
 
             entity.HasOne(d => d.Company).WithOne(p => p.RetailerProfile)
                 .HasForeignKey<RetailerProfile>(d => d.CompanyId)
