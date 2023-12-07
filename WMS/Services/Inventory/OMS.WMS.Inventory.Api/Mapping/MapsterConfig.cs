@@ -55,6 +55,10 @@ namespace OMS.WMS.Inventory.Api.Mapping
                 .NewConfig()
                 .PreserveReference(true);
 
+            TypeAdapterConfig<InventoryStatus, InventoryStatusDto>
+                .NewConfig()
+                .PreserveReference(true);
+
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

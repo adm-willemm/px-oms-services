@@ -702,7 +702,7 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public bool IsDiscontinued { get; set; }
 
     public InventoryBarcodeDto? InventoryBarcode { get; set; }
-    public InventoryStatusDto? InventoryStatus { get; set; } = null!;
+    public InventoryStatusDto? InventoryStatus { get; set; }
     public IList<InventoryWarehouseLocationDto> InventoryWarehouseLocations { get; set; } = new List<InventoryWarehouseLocationDto>();
     public IList<InventoryDto> InverseParent { get; set; } = new List<InventoryDto>();
     public InventoryDto? Parent { get; set; }
