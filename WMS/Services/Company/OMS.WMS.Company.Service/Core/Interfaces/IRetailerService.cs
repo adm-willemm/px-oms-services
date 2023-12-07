@@ -25,4 +25,5 @@ public interface IRetailerService
     Task<IEnumerable<RetailerStatus>> GetRetailerProfileStatuses();
     Task<IEnumerable<ITCRiskType>> GetITCRiskTypes();
     Task<IEnumerable<OnlineType>> GetOnlineTypes();
+    Task<IEnumerable<CashingType>> GetCashingTypes();
 }

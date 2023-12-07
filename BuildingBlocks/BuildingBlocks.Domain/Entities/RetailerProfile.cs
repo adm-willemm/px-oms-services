@@ -43,7 +43,7 @@ public partial class RetailerProfile
 
     public string CommissionClass { get; set; } = null!;
 
-    public string CashingType { get; set; } = null!;
+    public int CashingTypeId { get; set; }
 
     public int? StoreTypeId { get; set; }
 
@@ -118,6 +118,8 @@ public partial class RetailerProfile
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual CashingType CashingType { get; set; } = null!;
 
     public virtual Company Company { get; set; } = null!;
 

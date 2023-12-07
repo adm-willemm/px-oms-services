@@ -307,6 +307,12 @@ public partial class ITCRiskTypeDto : BaseDtoReferenceType<ITCRiskTypeDto, Entit
     [JsonIgnore]
     public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
 }
+
+public partial class CashingTypeDto : BaseDtoReferenceType<CashingTypeDto, Entities.CashingType>
+{
+    [JsonIgnore]
+    public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
+}
 public partial class BusinessCategoryDto : BaseDtoReferenceType<BusinessCategoryDto, Entities.BusinessCategory>
 {
     [JsonIgnore]
@@ -1113,6 +1119,8 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public double? ITCRiskScore { get; set; }
 
+    public int CashingTypeId { get; set; }
+
     public string DepositAmount { get; set; } = null!;
 
     public DateTime? DepositPaid { get; set; }
@@ -1125,9 +1133,7 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public DateTimeOffset? ContractExpiryDate { get; set; }
 
-    public string CommissionClass { get; set; } = null!;
-
-    public string CashingType { get; set; } = null!;
+    public string CommissionClass { get; set; } = null!;    
 
     public int? StoreTypeId { get; set; }
 
@@ -1189,6 +1195,9 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     [JsonIgnore]
     public ITCRiskTypeDto? ITCRiskType { get; set; } = null!;
+
+    [JsonIgnore]
+    public CashingTypeDto? CashingType { get; set; } = null!;
 
     [JsonIgnore]
     public OnlineTypeDto? OnlineType { get; set; } = null!;
