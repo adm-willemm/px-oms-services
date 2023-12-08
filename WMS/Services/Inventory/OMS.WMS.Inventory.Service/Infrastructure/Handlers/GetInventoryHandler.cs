@@ -2,6 +2,7 @@
 using Azure;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.Extensions;
 using OMS.WMS.Inventory.Service.Infrastructure.Queries;
 using OMS.WMS.Inventory.Service.Models;
 using System.Linq.Expressions;
@@ -20,17 +21,20 @@ public class GetInventoryHandler : IRequestHandler<Queries.GetInventoryQuery, OM
     public async Task<OMSResponse> Handle(GetInventoryQuery query, CancellationToken cancellationToken)
     {
         Expression<Func<BuildingBlocks.Domain.Entities.Inventory, bool>> query_filter = BuildFilterParams(query.filter);
-        var response = await _inventoryService.GetPagedAsync(query.pagination, query_filter, orderBy: query.pagination.SortBy);
+        var response = await _inventoryService.GetPagedAsync(query.pagination, query_filter, query => query.ExtendInventoriesIncludes(), orderBy: query.pagination.SortBy);
+        var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.InventoryDto>>();
+
         return OMSResponse.CustomExistsResponse(
                     new
                     {
-                        data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.InventoryDto>>(),
+                        data = data,
                         RecordCount = response.TotalCount,
                         CurrentPage = query.pagination.Page,
                         PageSize = query.pagination.PageSize,
                         OrderBy = query.pagination.SortBy,
                         TotalPages = (int)Math.Ceiling(response.TotalCount / (double)query.pagination.PageSize)
                     });
+
     }
 
     private static Expression<Func<BuildingBlocks.Domain.Entities.Inventory, bool>> BuildFilterParams(InventoryFilter filter)

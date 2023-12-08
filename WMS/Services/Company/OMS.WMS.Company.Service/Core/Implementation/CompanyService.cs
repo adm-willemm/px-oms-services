@@ -81,7 +81,7 @@ public class CompanyService : ICompanyService
                     DepositAmount = "0",
 
                     CommissionClass = "0",
-                    CashingType = "0",
+                    CashingTypeId = 1,
                     MagisterialDistrict = "0",
                     ITCRiskTypeId = 1,
                     IsActive = true,
@@ -133,7 +133,7 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
-        await _context.CompanyAddresses.AddAsync(model);
+        //await _context.CompanyAddresses.AddAsync(model);
         if (await _context.SaveChangesAsync() == 1)
             return model;
 
@@ -144,7 +144,7 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
-        await _context.CompanyContactPeople.AddAsync(model);
+        //await _context.CompanyContactPeople.AddAsync(model);
         await _context.SaveChangesAsync();
 
         return model;
@@ -164,7 +164,7 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
-        _context.CompanyAddresses.Update(model);
+        //_context.CompanyAddresses.Update(model);
 
         return await _context.SaveChangesAsync() > 0;
     }
@@ -173,7 +173,7 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
-        _context.CompanyContactPeople.Update(model);
+        //_context.CompanyContactPeople.Update(model);
 
         return await _context.SaveChangesAsync() > 0;
     }

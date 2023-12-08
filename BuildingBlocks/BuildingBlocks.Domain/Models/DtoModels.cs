@@ -302,6 +302,12 @@ public partial class ITCRiskTypeDto : BaseDtoReferenceType<ITCRiskTypeDto, Entit
     [JsonIgnore]
     public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
 }
+
+public partial class CashingTypeDto : BaseDtoReferenceType<CashingTypeDto, Entities.CashingType>
+{
+    [JsonIgnore]
+    public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
+}
 public partial class BusinessCategoryDto : BaseDtoReferenceType<BusinessCategoryDto, Entities.BusinessCategory>
 {
     [JsonIgnore]
@@ -696,18 +702,18 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public bool IsDiscontinued { get; set; }
 
     public InventoryBarcodeDto? InventoryBarcode { get; set; }
-    public InventoryStatusDto InventoryStatus { get; set; } = null!;
+    public InventoryStatusDto? InventoryStatus { get; set; }
     public IList<InventoryWarehouseLocationDto> InventoryWarehouseLocations { get; set; } = new List<InventoryWarehouseLocationDto>();
     public IList<InventoryDto> InverseParent { get; set; } = new List<InventoryDto>();
     public InventoryDto? Parent { get; set; }
-    public ProductDto Product { get; set; } = null!;
+    public ProductDto? Product { get; set; }
     public IList<StockAdjustmentItemDto> StockAdjustmentItems { get; set; } = new List<StockAdjustmentItemDto>();
     public IList<StockTakeItemDto> StockTakeItems { get; set; } = new List<StockTakeItemDto>();
     public IList<StockTicketItemDto> StockTicketItems { get; set; } = new List<StockTicketItemDto>();
     public IList<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();
-    public UOMDto UOM { get; set; } = null!;
-    public WarehouseDto Warehouse { get; set; } = null!;
-    public WarehouseLocationDto WarehouseLocation { get; set; } = null!;
+    public UOMDto? UOM { get; set; }
+    public WarehouseDto? Warehouse { get; set; }
+    public WarehouseLocationDto? WarehouseLocation { get; set; }
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
 }
 public class InventoryBarcodeDto : BaseDtoType<InventoryBarcodeDto, Entities.InventoryBarcode>
@@ -935,7 +941,7 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     public string Code { get; set; } = null!;
     public string Description { get; set; } = null!;
     public double UnitPrice { get; set; }
-    public string CurrencyCode { get; set; } = null!;
+    public int CurrencyId { get; set; } = 5!;
     public bool EnforceUniqueness { get; set; }
     public bool IsDiscontinued { get; set; }
     public int? mig_prod_id { get; set; }
@@ -955,9 +961,13 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     [JsonIgnore]
     public SupplierDto Supplier { get; set; } = null!;
     [JsonIgnore]
+    public CurrencyDto Currency { get; set; } = null!;
+    [JsonIgnore]
     public IList<BarcodeDto> Barcodes { get; set; } = new List<BarcodeDto>();
     [JsonIgnore]
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
+  
+    
 }
 public class ProductCategoryDto : BaseDtoReferenceType<ProductCategoryDto, Entities.ProductCategory>
 {
@@ -1108,6 +1118,8 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public double? ITCRiskScore { get; set; }
 
+    public int CashingTypeId { get; set; }
+
     public string DepositAmount { get; set; } = null!;
 
     public DateTime? DepositPaid { get; set; }
@@ -1120,9 +1132,7 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public DateTimeOffset? ContractExpiryDate { get; set; }
 
-    public string CommissionClass { get; set; } = null!;
-
-    public string CashingType { get; set; } = null!;
+    public string CommissionClass { get; set; } = null!;    
 
     public int? StoreTypeId { get; set; }
 
@@ -1184,6 +1194,9 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     [JsonIgnore]
     public ITCRiskTypeDto? ITCRiskType { get; set; } = null!;
+
+    [JsonIgnore]
+    public CashingTypeDto? CashingType { get; set; } = null!;
 
     [JsonIgnore]
     public OnlineTypeDto? OnlineType { get; set; } = null!;

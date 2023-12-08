@@ -7,8 +7,6 @@ public partial class Person
 {
     public Guid Id { get; set; }
 
-    public Guid CompanyId { get; set; }
-
     public int? UserProfileId { get; set; }
 
     public int TitleId { get; set; }
@@ -29,7 +27,7 @@ public partial class Person
 
     public string? PassportNumber { get; set; }
 
-    public string EmployeeNumber { get; set; } = null!;
+    public string? EmployeeNumber { get; set; }
 
     public string? Department { get; set; }
 
@@ -51,6 +49,8 @@ public partial class Person
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual ICollection<Address> Addresses { get; } = new List<Address>();
+
     public virtual ICollection<ApprovalRequiredAuth> ApprovalRequiredAuths { get; } = new List<ApprovalRequiredAuth>();
 
     public virtual ICollection<CRMCaseAssignedToUser> CRMCaseAssignedToUsers { get; } = new List<CRMCaseAssignedToUser>();
@@ -59,19 +59,13 @@ public partial class Person
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
-    public virtual Company Company { get; set; } = null!;
-
-    public virtual ICollection<CompanyContactPerson> CompanyContactPeople { get; } = new List<CompanyContactPerson>();
+    public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
 
     public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
 
     public virtual Designation? Designation { get; set; }
 
     public virtual Gender Gender { get; set; } = null!;
-
-    public virtual ICollection<PersonContactDetail> PersonContactDetails { get; } = new List<PersonContactDetail>();
-
-    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
 
     public virtual Title Title { get; set; } = null!;
 
@@ -80,4 +74,6 @@ public partial class Person
     public virtual ICollection<CRMTeam> CRMTeams { get; } = new List<CRMTeam>();
 
     public virtual ICollection<Company> Companies { get; } = new List<Company>();
+
+    public virtual ICollection<Company> CompaniesNavigation { get; } = new List<Company>();
 }

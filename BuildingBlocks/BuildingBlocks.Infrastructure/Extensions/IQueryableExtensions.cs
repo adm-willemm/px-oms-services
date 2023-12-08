@@ -105,12 +105,19 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.Warehouses)
                         .Include(c => c.Route)
                         .Include(c => c.ContactDetails)
-                        .Include(c => c.CompanyContactPeople)
-                        .Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
+                        //.Include(c => c.CompanyContactPeople)
+                        //.Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
                         .Include(c => c.CompanyBankDetails)
                         .Include(c=> c.BusinessCategory)                        
                         .Include(c => c.CRMCases);
                         
+        }
+
+        public static IQueryable<Person> ExtendPersonIncludes(this IQueryable<Person> query)
+        {
+            return query.Include(c => c.ContactDetails)
+                        .Include(c => c.Companies)
+                        .Include(c => c.Addresses);
         }
         public static IQueryable<CRMCase> ExtendCRMCaseIncludes(this IQueryable<CRMCase> query)
         {
@@ -298,6 +305,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// </summary>
         /// <param name="query">source query being modified</param>
         /// <returns>modified query</returns>
+
         public static IQueryable<StockTicket> ExtendStockTicketsIncludes(this IQueryable<StockTicket> query)
         {
             var wer = query.ExtendOrderBy(e => e.Created);
@@ -305,6 +313,22 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.StockTicketStatus)
                         .Include(c => c.FromWarehouse)
                         .Include(c => c.ToWarehouse);
+        }
+      
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Inventory> ExtendInventoriesIncludes(this IQueryable<Inventory> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Warehouse)
+                .Include(c => c.WarehouseLocation)
+                .Include(c => c.Product)
+                .Include(c => c.UOM)
+                .Include(c => c.InventoryStatus);
         }
     }
 }

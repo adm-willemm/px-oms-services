@@ -43,9 +43,9 @@ public class StartUp
 
         services.AddMapster(maxDepth: 2, withPreserve: false);
 
+        services.AddScoped(typeof(BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services.IRepositoryService<>), typeof(BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services.RepositoryService<>));
         services.AddScoped<IDataService, DataService>();
 
-        //services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
         //services.AddTransient<IRetailerService, RetailerService>();
         //services.AddTransient<ICompanyService, CompanyService>();
         //services.AddTransient<IContactService, ContactService>();
