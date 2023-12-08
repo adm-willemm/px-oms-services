@@ -78,11 +78,13 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
-    public virtual DbSet<CRMTeam> CRMTeams { get; set; }
-    
+    public virtual DbSet<CRMTeam> CRMTeams { get; set; }    
+
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
+
+    public virtual DbSet<Company> Companies { get; set; }
 
     public virtual DbSet<Company> Companies { get; set; }
 
@@ -883,7 +885,6 @@ public partial class OMSWMSDbContext : DbContext
                         j.ToTable("CRMTeamMember", "crm");
                     });
         });
-       
 
         modelBuilder.Entity<CacheKey>(entity =>
         {

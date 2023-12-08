@@ -76,14 +76,14 @@ public class CompanyService : ICompanyService
                     RetailerTypeId = 1,
                     RetailerId = "00000",
                     Code = "000",
-                    OnlineTypeId = 1,
+                    OnlineTypeId = 3,
                     OnlinePriv = "000",
                     DepositAmount = "0",
 
                     CommissionClass = "0",
                     CashingTypeId = 1,
                     MagisterialDistrict = "0",
-
+                    ITCRiskTypeId = 1,
                     IsActive = true,
                     Created = model.Created,
                     CreatedBy = model.CreatedBy,
@@ -212,6 +212,10 @@ public class CompanyService : ICompanyService
                 (e.RetailerProfile != null && e.RetailerProfile.RetailerId == filter.TryMatch));
         }
 
+        if (filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
         if (!string.IsNullOrEmpty(filter.TradingAs))
         {
             predicate = predicate.And(e => e.TradingAs.Contains(filter.TradingAs));
@@ -311,6 +315,11 @@ public class CompanyService : ICompanyService
             predicate = predicate.And(e => e.Id == filter.BankId.Value);
         }
 
+        if (filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
             predicate = predicate.And(e =>
@@ -343,6 +352,11 @@ public class CompanyService : ICompanyService
         if (filter.Id.HasValue && filter.Id.Value != null)
         {
             predicate = predicate.And(e => e.Id == filter.Id.Value);
+        }
+
+        if (filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
         }
 
         if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)

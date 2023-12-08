@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <Folder Include="Models\Output\" />
+    <Folder Include="Handler\" />
   </ItemGroup>
 
 </Project>

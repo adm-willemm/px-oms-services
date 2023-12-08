@@ -112,6 +112,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case assignment.</returns>
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
         [HttpPost("AssignCaseToTeam")]
         public async Task<IActionResult> AssignCaseToTeam([FromBody] AssignCaseToTeamRequest request)
         {
@@ -131,6 +132,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case assignment.</returns>
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
         [HttpPost("AssignCaseToUser")] 
         public async Task<IActionResult> AssignCaseToUser([FromBody] AssignCaseToUserRequest request)
         {
@@ -168,7 +170,24 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
                 }
                 await _mediator.Send(new CreateJobCardCommand(model!));
             }
-        } 
+        }
+
+        // <summary>
+        /// Cancel Case
+        /// </summary>
+        /// <param name="request">The request body containing a case to cancel.</param>
+        /// <returns>The result of case cancellation.</returns>
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
+        [HttpPost("CancelCase")]
+        public async Task<IActionResult> CancelCase([FromBody] CancelCaseRequest request)
+        {
+            var model = request.Adapt<CancelCaseInputModel>();
+            var data = await _mediator.Send(new CancelCaseCommand(model));
+
+            return StatusCode(data.ResponseCode, data);
+        }
+
+
         #endregion
 
         /// Get a CRM case Overview by its ID.

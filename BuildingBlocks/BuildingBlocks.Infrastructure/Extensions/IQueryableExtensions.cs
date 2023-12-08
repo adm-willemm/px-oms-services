@@ -108,7 +108,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         //.Include(c => c.CompanyContactPeople)
                         //.Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
                         .Include(c => c.CompanyBankDetails)
-                        .Include(c=> c.BusinessCategory)
+                        .Include(c=> c.BusinessCategory)                        
                         .Include(c => c.CRMCases);
                         
         }
@@ -256,6 +256,63 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.BankAccountType)
                         .Include(c => c.BankBranch)
                         .Include(c => c.Company);
+        }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Person> ExtendPersonsIncludes(this IQueryable<Person> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Designation)
+                        .Include(c => c.Gender)
+                        .Include(c => c.Title)
+                        .Include(c => c.UserProfile);
+        }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Region> ExtendRegionsIncludes(this IQueryable<Region> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Description);
+            return query.Include(c => c.Country)
+                        .Include(c => c.Province);
+        }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Country> ExtendCountriesIncludes(this IQueryable<Country> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Description);
+            return query.Include(c => c.Provinces)
+                        .Include(c => c.Regions);
+        }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Inventory> ExtendInventoriesIncludes(this IQueryable<Inventory> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Warehouse)
+                .Include(c => c.WarehouseLocation)
+                .Include(c => c.Product)
+                .Include(c => c.UOM)
+                .Include(c => c.InventoryStatus);
         }
     }
 }

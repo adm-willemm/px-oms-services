@@ -24,7 +24,10 @@ using BuildingBlocks.Infrastructure.Validation;
 
 namespace OMS.WMS.Utilities.Api;
 
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using MongoDB.Bson.IO;
+using OMS.WMS.Company.Service.Core.Implementation;
+using OMS.WMS.Company.Service.Core.Interfaces;
 using System.Text.Json;
 using Validators;
 
@@ -54,10 +57,11 @@ public class StartUp
 
         services.RegisterDatabaseService(_config);
         services.AddMapster(maxDepth: 2, withPreserve: false);
-
+        services.AddTransient(typeof(IRepositoryService<>), typeof(RepositoryService<>));
         services.AddSingleton<ICreateUpdateQuery, BaseQuery>();
         services.AddSingleton<IGetQuery, BaseQuery>();
         services.AddSingleton<IReportManager, ReportManager>();
+        services.AddTransient<IUtilitiesService, UtiltiesService>();
 
         services.AddScoped<ValidationFilter>();
 

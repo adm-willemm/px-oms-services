@@ -5,6 +5,7 @@ using OMS.WMS.Data;
 using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using OMS.WMS.Company.Data.Filters;
+using BuildingBlocks.Domain.Entities;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -14,15 +15,21 @@ public class RetailerService : IRetailerService
     private readonly IRepositoryService<RetailerTeller> _repositoryTeller;
     private readonly IRepositoryService<RetailerTerminal> _repositoryTerminal;
     private readonly IRepositoryService<RetailerStatus> _repositoryStatus;
+    private readonly IRepositoryService<ITCRiskType> _itcRepository;
+    private readonly IRepositoryService<CashingType> _repositoryCashingType;
+    private readonly IRepositoryService<OnlineType> _repositoryOnlineType;    
     private readonly OMSWMSDbContext _context;
     public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal, OMSWMSDbContext context,
-        IRepositoryService<RetailerStatus> repositoryStatus)
+        IRepositoryService<RetailerStatus> repositoryStatus, IRepositoryService<ITCRiskType> repositoryITC, IRepositoryService<OnlineType> respositoryOnlineType, IRepositoryService<CashingType> repositoryCashingType)
     {
         _context = context;
         _repository = repository;
         _repositoryTeller = repositoryTeller;
         _repositoryTerminal = repositoryTerminal;
         _repositoryStatus = repositoryStatus;
+        _itcRepository = repositoryITC;
+        _repositoryOnlineType = respositoryOnlineType;
+        _repositoryCashingType = repositoryCashingType;
     }
 
     public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter)
@@ -65,7 +72,7 @@ public class RetailerService : IRetailerService
         => await _repository.GetSingleAsync(filter: x => x.RetailerId == retailerId);
 
     public async Task<RetailerProfile> GetRetailerProfileById(Guid id)
-        => await _repository.GetSingleAsync(filter: x => x.CompanyId == id);
+        => await _repository.GetSingleAsync(filter: x => x.CompanyId == id, includeFunc: query => query.Include(x => x.ITCRiskType).Include(x => x.OnlineType));
 
     public async Task<RetailerTeller> GetRetailerTellerByTellerNumber(string tellerNumber)
         => await _repositoryTeller.GetSingleAsync(filter: x => x.TellerNumber == tellerNumber);
@@ -93,6 +100,15 @@ public class RetailerService : IRetailerService
 
     public async Task<RetailerTerminal> CreateRetailerTerminal(RetailerTerminal model)
         => await _repositoryTerminal.InsertAsync(model);
+
+    public async Task<IEnumerable<ITCRiskType>> GetITCRiskTypes()
+        => await _itcRepository.GetAsync(filter: e => e.IsActive);
+
+    public async Task<IEnumerable<CashingType>> GetCashingTypes()
+        => await _repositoryCashingType.GetAsync(filter: e => e.IsActive);
+
+    public async Task<IEnumerable<OnlineType>> GetOnlineTypes()
+        => await _repositoryOnlineType.GetAsync(filter: e => e.IsActive);
 
     public async Task<PageData<RetailerTerminal>> GetRetailerTerminalsByCompanyId(Guid companyId, int page, int pageSize)
     {

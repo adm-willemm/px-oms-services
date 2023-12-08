@@ -23,4 +23,7 @@ public interface IRetailerService
     Task<PageData<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId, int page, int pageSize);
     Task<bool> UpdateRetailerTerminal(RetailerTerminal model);
     Task<IEnumerable<RetailerStatus>> GetRetailerProfileStatuses();
+    Task<IEnumerable<ITCRiskType>> GetITCRiskTypes();
+    Task<IEnumerable<OnlineType>> GetOnlineTypes();
+    Task<IEnumerable<CashingType>> GetCashingTypes();
 }

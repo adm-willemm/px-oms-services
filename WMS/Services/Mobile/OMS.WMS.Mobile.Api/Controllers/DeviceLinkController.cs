@@ -35,7 +35,18 @@ public class DeviceLinkController : ControllerBase
         {
             var result = await _mediator.Send(new Domain.Models.InitDeviceLinkCommand(Guid.Parse(pid)), token);
 
-            return Ok(new InitDeviceLinkResponse { StatusCode = HttpStatusCode.OK, Mapping = result });
+            return Ok(new
+            {
+                StatusCode = HttpStatusCode.OK,
+                Result = new
+                {
+                    PersonId = result.PersonId,
+                    DeviceId = result.DeviceId,
+                    WarehouseId = result.WarehouseId,
+                    ids_usr_sub = Guid.Empty,
+                    push_token = Guid.Empty
+                }
+            });
         }
         catch (Exception ex)
         {

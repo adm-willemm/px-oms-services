@@ -43,7 +43,7 @@ public sealed class CRMCaseService : ICRMCaseService
                     filter => filter.IsActive && filter.Id == caseId);
 
 
-    public async Task<CRMCase?> GetCaseByIdAsync(Guid caseId) 
+    public async Task<CRMCase?> GetCaseByIdAsync(Guid caseId)
         => await _caseRepository.GetByKeyAsync(
                         filter => filter.Id == caseId,
                         includeFunc: query => query.Include(e => e.CRMCaseProblemType)
@@ -57,7 +57,9 @@ public sealed class CRMCaseService : ICRMCaseService
                                                 .Include(e => e.CRMCaseStatus)
                                                 .Include(e => e.Company)
                                                 .Include(e => e.CompanyAddress)
-                                                .Include(e => e.CompanyContactPerson));
+                                                .Include(e => e.CompanyContactPerson)
+                                                .Include(e => e.CRMCaseAssignedToTeam).ThenInclude(navigationPropertyPath: assigned => assigned.CRMTeam)
+                                                .Include(e => e.CRMCaseAssignedToUser).ThenInclude(navigationPropertyPath: assigned => assigned.Person));
 
     //public async Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter, CancellationToken token = default)
     public async Task<PageData<CRMCase>> GetCasesByFilterAsync(PaginationModel pagination, Filters.GetCRMCasesFilter filter, CancellationToken token = default)
@@ -79,7 +81,10 @@ public sealed class CRMCaseService : ICRMCaseService
         {
             predicate = predicate.And(e => e.Id == filter.CompanyId.Value);
         }
-
+        if (filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
         if (!string.IsNullOrEmpty(filter.ReferenceNo))
         {
             predicate = predicate.And(e => e.ReferenceNo.Contains(filter.ReferenceNo));

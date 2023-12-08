@@ -1,7 +1,12 @@
-﻿using BuildingBlocks.Infrastructure.ExtensionsManager;
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Extensions;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Company.Data.Filters;
 using OMS.WMS.Data;
+using System.Linq.Expressions;
+using static OMS.WMS.Company.Data.Filters.GetCompanyBankDetailsFilter;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -96,4 +101,54 @@ public class ContactService : IContactService
 
     public async Task<bool> UpdatePerson(Person model)
         => await _personRepository.UpdateAsync(model);
+
+    public async Task<PageData<Person>> GetAllPersons(PaginationModel pagination, GetPersonsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<Person, bool>> query_filter = BuildFilterParams(filter);
+        return await _personRepository.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendPersonsIncludes(),
+                                pagination.SortBy, token);
+    }
+
+    private static Expression<Func<Person, bool>> BuildFilterParams(GetPersonsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        Expression<Func<Person, bool>> predicate = e => true;
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)
+        {
+            predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+                e.FirstName.Contains(filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.FirstName))
+        {
+            predicate = predicate.And(e => e.FirstName.Contains(filter.FirstName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Surname))
+        {
+            predicate = predicate.And(e => e.Surname.Contains(filter.Surname));
+        }
+
+        if (!string.IsNullOrEmpty(filter.OtherName))
+        {
+            predicate = predicate.And(e => e.OtherName.Contains(filter.OtherName));
+        }
+
+        if (filter.IsActive.HasValue && filter.IsActive.Value != null)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        return predicate;
+    }
 }

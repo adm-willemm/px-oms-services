@@ -14,11 +14,6 @@ public class PaginationModel
     public string SortBy { get; set; } = "";
 }
 
-public class GetWarehousesFilter
-{
-    public bool? IsActive { get; set; }
-}
-
 public class AccountingPeriodDto : BaseDtoType<AccountingPeriodDto, Entities.AccountingPeriod>
 {
     public int Year { get; set; }
@@ -170,7 +165,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public Guid? RegionId { get; set; }
     public int RouteId { get; set; }
     public string RefCompanyId { get; set; } = null!;
-    public int? BusinessCategoryId { get; set; } = null!;
+    public int? BusinessCategoryId { get; set; } = null!;   
     public bool IsVatRegistered { get; set; }
     public string VatRegNumber { get; set; } = null!;
     public string TaxName { get; set; } = null!;
@@ -188,7 +183,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; } 
     public int? mig_comp_id { get; set; }
     public bool IsExported { get; set; }
-
+    
     [JsonIgnore]
     public BusinessCategoryDto? BusinessCategory { get; set; }
     [JsonIgnore]
@@ -295,6 +290,24 @@ public partial class CompanyTypeDto : BaseDtoReferenceType<CompanyTypeDto, Entit
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
 }
 
+
+public partial class OnlineTypeDto : BaseDtoReferenceType<OnlineTypeDto, Entities.OnlineType>
+{
+    [JsonIgnore]
+    public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
+}
+
+public partial class ITCRiskTypeDto : BaseDtoReferenceType<ITCRiskTypeDto, Entities.ITCRiskType>
+{
+    [JsonIgnore]
+    public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
+}
+
+public partial class CashingTypeDto : BaseDtoReferenceType<CashingTypeDto, Entities.CashingType>
+{
+    [JsonIgnore]
+    public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
+}
 public partial class BusinessCategoryDto : BaseDtoReferenceType<BusinessCategoryDto, Entities.BusinessCategory>
 {
     [JsonIgnore]
@@ -689,18 +702,18 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public bool IsDiscontinued { get; set; }
 
     public InventoryBarcodeDto? InventoryBarcode { get; set; }
-    public InventoryStatusDto InventoryStatus { get; set; } = null!;
+    public InventoryStatusDto? InventoryStatus { get; set; }
     public IList<InventoryWarehouseLocationDto> InventoryWarehouseLocations { get; set; } = new List<InventoryWarehouseLocationDto>();
     public IList<InventoryDto> InverseParent { get; set; } = new List<InventoryDto>();
     public InventoryDto? Parent { get; set; }
-    public ProductDto Product { get; set; } = null!;
+    public ProductDto? Product { get; set; }
     public IList<StockAdjustmentItemDto> StockAdjustmentItems { get; set; } = new List<StockAdjustmentItemDto>();
     public IList<StockTakeItemDto> StockTakeItems { get; set; } = new List<StockTakeItemDto>();
     public IList<StockTicketItemDto> StockTicketItems { get; set; } = new List<StockTicketItemDto>();
     public IList<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();
-    public UOMDto UOM { get; set; } = null!;
-    public WarehouseDto Warehouse { get; set; } = null!;
-    public WarehouseLocationDto WarehouseLocation { get; set; } = null!;
+    public UOMDto? UOM { get; set; }
+    public WarehouseDto? Warehouse { get; set; }
+    public WarehouseLocationDto? WarehouseLocation { get; set; }
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
 }
 public class InventoryBarcodeDto : BaseDtoType<InventoryBarcodeDto, Entities.InventoryBarcode>
@@ -723,9 +736,6 @@ public class InventoryWarehouseLocationDto : BaseDtoType<InventoryWarehouseLocat
 
     public InventoryDto Inventory { get; set; } = null!;
     public WarehouseLocationDto WarehouseLocation { get; set; } = null!;
-}
-public partial class ITCRiskTypeDto : BaseDtoReferenceType<ITCRiskTypeDto, Entities.ITCRiskType>
-{
 }
 public class JobCardDto : BaseDtoType<JobCardDto, Entities.JobCard>
 {
@@ -931,7 +941,7 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     public string Code { get; set; } = null!;
     public string Description { get; set; } = null!;
     public double UnitPrice { get; set; }
-    public string CurrencyCode { get; set; } = null!;
+    public int CurrencyId { get; set; } = 5!;
     public bool EnforceUniqueness { get; set; }
     public bool IsDiscontinued { get; set; }
     public int? mig_prod_id { get; set; }
@@ -951,9 +961,13 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     [JsonIgnore]
     public SupplierDto Supplier { get; set; } = null!;
     [JsonIgnore]
+    public CurrencyDto Currency { get; set; } = null!;
+    [JsonIgnore]
     public IList<BarcodeDto> Barcodes { get; set; } = new List<BarcodeDto>();
     [JsonIgnore]
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
+  
+    
 }
 public class ProductCategoryDto : BaseDtoReferenceType<ProductCategoryDto, Entities.ProductCategory>
 {
@@ -1094,15 +1108,17 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public string Code { get; set; } = null!;
 
-    public string OnlineType { get; set; } = null!;
+    public int OnlineTypeId { get; set; } = 3;
 
     public string? ESConnectId { get; set; }
 
     public string OnlinePriv { get; set; } = null!;
 
-    public string? ITCRiskType { get; set; }
+    public int? ITCRiskTypeId { get; set; }
 
     public double? ITCRiskScore { get; set; }
+
+    public int CashingTypeId { get; set; }
 
     public string DepositAmount { get; set; } = null!;
 
@@ -1116,9 +1132,7 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public DateTimeOffset? ContractExpiryDate { get; set; }
 
-    public string CommissionClass { get; set; } = null!;
-
-    public string CashingType { get; set; } = null!;
+    public string CommissionClass { get; set; } = null!;    
 
     public int? StoreTypeId { get; set; }
 
@@ -1178,7 +1192,14 @@ public partial class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entiti
 
     public int? AgeComplianceSticker { get; set; }
 
+    [JsonIgnore]
+    public ITCRiskTypeDto? ITCRiskType { get; set; } = null!;
 
+    [JsonIgnore]
+    public CashingTypeDto? CashingType { get; set; } = null!;
+
+    [JsonIgnore]
+    public OnlineTypeDto? OnlineType { get; set; } = null!;
     //[JsonIgnore]
     //public CompanyDto Company { get; set; } = null!;
     //public FinancialClassDto? FinancialClass { get; set; }
@@ -1606,4 +1627,9 @@ public class WorkflowDto : BaseDtoType<WorkflowDto, Entities.Workflow>
 public class WorkflowTypeDto : BaseDtoReferenceType<WorkflowTypeDto, Entities.WorkflowType>
 {
     public List<WorkflowDto> Workflows { get; set; } = new List<WorkflowDto>();
+}
+
+public class CurrencyDto : BaseDtoReferenceType<CurrencyDto, Entities.Currency>
+{
+    public List<CurrencyDto> Currencies { get; set; } = new List<CurrencyDto>();
 }

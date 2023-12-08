@@ -13,16 +13,15 @@ namespace OMS.WMS.Warehouse.Api.Controllers;
 public class WarehouseController : ControllerBase
 {
     private readonly IMediator _mediator;
-    public WarehouseController(IMediator mediator) => _mediator = mediator;
-
-
-    [Produces("application/json")]
-    [SwaggerResponse(200, type: typeof(OMSResponse))]
-    [SwaggerResponse(404, type: typeof(OMSResponse))]
-    [HttpGet, Route("GetAllWarehouses")]
-    public async Task<IActionResult> GetAllWarehouses([FromQuery] PaginationModel paginationModel, [FromQuery] GetWarehousesFilter getWarehousesFilter)
+    public WarehouseController(IMediator mediator)
     {
-        var response = await _mediator.Send(new GetAllWarehousesQuery(paginationModel, getWarehousesFilter));
+        _mediator = mediator;
+    }
+
+    [HttpPost, Route("GetAllWarehouses")]
+    public async Task<IActionResult> GetAllWarehouses([FromBody] BaseRequest request)
+    {
+        var response = await _mediator.Send(new GetAllWarehousesQuery(request.Pagination, request.Filter));
         return StatusCode(response.ResponseCode, response);
     }
 
@@ -81,7 +80,7 @@ public class WarehouseController : ControllerBase
     }
 
     [HttpGet, Route("ExportWarehouse")]
-    public async Task<IActionResult> ExportWarehouse([FromQuery] PaginationModel paginationModel, [FromQuery] GetWarehousesFilter getWarehousesFilter)
+    public async Task<IActionResult> ExportWarehouse([FromQuery] PaginationModel paginationModel, [FromQuery] BaseFilter getWarehousesFilter)
     {
         var response = await _mediator.Send(new ExportWarehouseCsvQuery(paginationModel, getWarehousesFilter));
         return File(response.Content, response.ContentType, response.FileName);

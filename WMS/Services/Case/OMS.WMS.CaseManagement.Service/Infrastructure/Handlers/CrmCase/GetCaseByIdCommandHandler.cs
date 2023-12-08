@@ -12,8 +12,7 @@ public class GetCaseByIdCommandHandler : IRequestHandler<GetCaseByIdQuery, OMSRe
     public async Task<OMSResponse> Handle(GetCaseByIdQuery query, CancellationToken cancellationToken)
     {
         var data = await _crmCaseService.GetCaseByIdAsync(query.CaseId);
-        var mappedData = data?.Adapt<CrmCaseOutputModel>();
-        return OMSResponse.CustomExistsResponse(mappedData);
+        return OMSResponse.CustomExistsResponse(data);
     }
 }
 

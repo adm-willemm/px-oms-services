@@ -15,8 +15,8 @@ public class GetProductByIdCommandHandler : IRequestHandler<GetProductByIdQuery,
     public async Task<OMSResponse> Handle(GetProductByIdQuery query, CancellationToken cancellationToken)
     {
         var data = await _productService.GetProductByIdAsync(query.ProductId);
-        var mappedData = data?.Adapt<ProductOutputModel>();
-        return OMSResponse.CustomExistsResponse(mappedData);
+        //var mappedData = data?.Adapt<ProductOutputModel>();
+        return OMSResponse.CustomExistsResponse(data);
     }
 }
 
