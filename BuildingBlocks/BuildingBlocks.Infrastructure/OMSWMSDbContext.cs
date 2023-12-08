@@ -84,9 +84,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
 
-    public virtual DbSet<Company> Companies { get; set; }
-
-    public virtual DbSet<Company> Companies { get; set; }
+    public virtual DbSet<Company> Companies { get; set; }    
 
     public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
 
