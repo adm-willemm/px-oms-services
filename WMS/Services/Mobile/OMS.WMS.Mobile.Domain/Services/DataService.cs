@@ -23,6 +23,18 @@ public class DataService : IDataService
     {
         return await context.People.SingleOrDefaultAsync(e => e.Id == pid) != null;
     }
+    /// <summary>
+    /// check if an existing device-link record is in progress
+    /// </summary>
+    /// <param name="pid"></param>
+    /// <returns></returns>
+    public async Task<bool> InitDeviceLlinkExists(Guid pid)
+    {
+        return await context.PersonDevices
+                                    .Include(e => e.Device)
+                                    .ThenInclude(e => e.DeviceStatus)
+                                    .FirstOrDefaultAsync(e => e.PersonId == pid && e.Device.DeviceStatusId == 1) != null;
+    }
     public async Task<bool> PersonDeviceExists(Guid did, Guid pid, Guid whid)
     {
         return await context.PersonDevices

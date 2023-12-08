@@ -291,5 +291,21 @@ namespace BuildingBlocks.Infrastructure.Extensions
             return query.Include(c => c.Provinces)
                         .Include(c => c.Regions);
         }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Inventory> ExtendInventoriesIncludes(this IQueryable<Inventory> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Warehouse)
+                .Include(c => c.WarehouseLocation)
+                .Include(c => c.Product)
+                .Include(c => c.UOM)
+                .Include(c => c.InventoryStatus);
+        }
     }
 }
