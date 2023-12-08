@@ -19,13 +19,13 @@ public partial class RetailerProfile
 
     public string Code { get; set; } = null!;
 
-    public string OnlineType { get; set; } = null!;
+    public int OnlineTypeId { get; set; }
 
     public string? ESConnectId { get; set; }
 
     public string OnlinePriv { get; set; } = null!;
 
-    public string? ITCRiskType { get; set; }
+    public int? ITCRiskTypeId { get; set; }
 
     public double? ITCRiskScore { get; set; }
 
@@ -43,7 +43,7 @@ public partial class RetailerProfile
 
     public string CommissionClass { get; set; } = null!;
 
-    public string CashingType { get; set; } = null!;
+    public int CashingTypeId { get; set; }
 
     public int? StoreTypeId { get; set; }
 
@@ -119,9 +119,15 @@ public partial class RetailerProfile
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual CashingType CashingType { get; set; } = null!;
+
     public virtual Company Company { get; set; } = null!;
 
     public virtual FinancialClass? FinancialClass { get; set; }
+
+    public virtual ITCRiskType? ITCRiskType { get; set; }
+
+    public virtual OnlineType OnlineType { get; set; } = null!;
 
     public virtual ICollection<RetailerNote> RetailerNotes { get; } = new List<RetailerNote>();
 

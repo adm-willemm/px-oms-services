@@ -7,6 +7,8 @@ public partial class ContactType
 {
     public int Id { get; set; }
 
+    public string? Context { get; set; }
+
     public string Code { get; set; } = null!;
 
     public string Description { get; set; } = null!;
@@ -23,5 +25,5 @@ public partial class ContactType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CompanyContactPerson> CompanyContactPeople { get; } = new List<CompanyContactPerson>();
+    public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
 }

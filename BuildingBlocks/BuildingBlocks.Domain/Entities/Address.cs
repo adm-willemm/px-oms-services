@@ -7,17 +7,25 @@ public partial class Address
 {
     public Guid Id { get; set; }
 
+    public Guid? CompanyId { get; set; }
+
+    public Guid? PersonId { get; set; }
+
+    public int? AddressTypeId { get; set; }
+
+    public bool? IsPrimary { get; set; }
+
     public Guid RegionId { get; set; }
 
     public string Line1 { get; set; } = null!;
 
-    public string Line2 { get; set; } = null!;
+    public string? Line2 { get; set; }
 
-    public string Line3 { get; set; } = null!;
+    public string? Line3 { get; set; }
 
-    public string Line4 { get; set; } = null!;
+    public string? Line4 { get; set; }
 
-    public string PostalCode { get; set; } = null!;
+    public string? PostalCode { get; set; }
 
     public string? City { get; set; }
 
@@ -31,7 +39,7 @@ public partial class Address
 
     public bool IsDeleted { get; set; }
 
-    public bool IsActive { get; set; }
+    public bool? IsActive { get; set; }
 
     public DateTimeOffset Created { get; set; }
 
@@ -41,9 +49,13 @@ public partial class Address
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual AddressType? AddressType { get; set; }
+
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
-    public virtual ICollection<CompanyAddress> CompanyAddresses { get; } = new List<CompanyAddress>();
+    public virtual Company? Company { get; set; }
+
+    public virtual Person? Person { get; set; }
 
     public virtual Province? Province { get; set; }
 }

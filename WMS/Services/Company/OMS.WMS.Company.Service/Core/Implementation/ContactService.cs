@@ -29,7 +29,7 @@ public class ContactService : IContactService
     public async Task<Tuple<List<Address>, int>> GetAddresses(int page, int pageSize)
     {
         var response = _context.Addresses.AsQueryable();
-        response.Where(e => e.IsActive);                 
+        response.Where(e => (bool)e.IsActive);                 
         var itemCount = await response.CountAsync();
         var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
         return Tuple.Create(result, itemCount);
@@ -38,7 +38,7 @@ public class ContactService : IContactService
     public async Task<Person> GetPersonByCompanyId(Guid personId, Guid companyId)
     {
         Person personResponse = new();
-        var result = await _personRepository.GetSingleAsync(filter: x => x.Id == personId && x.CompanyId == companyId);
+        var result = await _personRepository.GetSingleAsync(filter: x => x.Id == personId );
 
         if (result.IsNull())
             return personResponse;
@@ -75,7 +75,7 @@ public class ContactService : IContactService
     public async Task<IEnumerable<Person>> GetAllPersonsByCompanyId(Guid companyId, int page, int pageSize)
     {
         var response = _context.People.AsQueryable();
-        response = response.Where(x => x.CompanyId == companyId);
+        //response = response.Where(x => x.CompanyId == companyId);
         return await response.Skip((page - 1) * pageSize).Take(pageSize).ToArrayAsync();
     }
 
@@ -83,7 +83,7 @@ public class ContactService : IContactService
     => await _personRepository.GetSingleAsync(filter: x => x.IDNumber == idNumber);
 
     public async Task<Person> GetPersonByCompanyAndIdNumber(Guid companyId, string idNumber)
-        => await _personRepository.GetSingleAsync(filter: x => x.CompanyId == companyId && x.IDNumber == idNumber);
+        => await _personRepository.GetSingleAsync(filter: x => x.IDNumber == idNumber);
 
     public async Task<IEnumerable<AddressType>> GetAddressTypes()
         => await _addressTypeRepository.GetAsync(filter: x => x.IsActive);
