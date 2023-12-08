@@ -1,5 +1,6 @@
 ﻿
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Filters;
 using MapsterMapper;
 using MediatR;
 using Moq;
@@ -7,6 +8,7 @@ using OMS.WMS.Data;
 using OMS.WMS.Services.StockTicketService;
 using OMS.WMS.StockTicket.Api.Controllers;
 using System.Linq.Expressions;
+using BuildingBlocks.Domain.Models.Request;
 
 namespace OMS.WMS.StockTicket.Test.ControllerTests;
 
@@ -89,8 +91,10 @@ public partial class StockTicketControllerTests
                 return returnType;
             });
 
+        var filter = new GetStockTicketsRequest();
+
         // Act
-        var result = await _stockTicketController.GetAllStockTickets(default);
+        var result = await _stockTicketController.GetStockTickets(filter, default);
 
         // Assert
         Assert.NotNull(result);
