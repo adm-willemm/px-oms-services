@@ -54,7 +54,7 @@ public class DataService : IDataService
             {
                 Code = person.Id.ToString(),
                 Description = $"{person.EmployeeNumber}|{person.Surname}, {person.FirstName}",
-                CompanyId = person.CompanyId,
+                CompanyId = person.Companies.FirstOrDefault() != null ? person.Companies.FirstOrDefault().Id : Guid.Parse("00000000-0000-0000-0000-000000000000"),
                 GPSLocation = string.Empty,
                 WarehouseTypeId = whType.Id
             },

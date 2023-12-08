@@ -84,7 +84,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
 
-    public virtual DbSet<Company> Companies { get; set; }    
+    public virtual DbSet<Company> Companies { get; set; }
 
     public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
 
@@ -882,7 +882,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });
+        });        
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -1789,6 +1789,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.DeviceId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_PersonDevice_Device");
+
+            entity.HasOne(d => d.Person).WithMany(p => p.PersonDevices)
+                .HasForeignKey(d => d.PersonId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_PersonDevice_Person");
 
             entity.HasOne(d => d.Warehouse).WithMany(p => p.PersonDevices)
                 .HasForeignKey(d => d.WarehouseId)

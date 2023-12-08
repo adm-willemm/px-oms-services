@@ -67,6 +67,8 @@ public partial class Person
 
     public virtual Gender Gender { get; set; } = null!;
 
+    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
+
     public virtual Title Title { get; set; } = null!;
 
     public virtual UserProfile? UserProfile { get; set; }

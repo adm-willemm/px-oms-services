@@ -21,8 +21,7 @@ public sealed class PersonService : IPersonService
                         includeFunc: query => query.Include(e => e.Gender)
                                                 .Include(e => e.Title)
                                                 .Include(e => e.Designation)
-                                                .Include(e => e.UserProfile)
-                                                .Include(e => e.Company));
+                                                .Include(e => e.UserProfile));
 
     public async Task<PageData<Person>> GetAllCrmPersonsByFilterAsync(GetPersonsByFiltersInputModel filters) 
         => await _personRepository.GetPagedAsync(
@@ -31,8 +30,7 @@ public sealed class PersonService : IPersonService
                             includeFunc: query => query.Include(e => e.Gender)
                                                     .Include(e => e.Title)
                                                     .Include(e => e.Designation)
-                                                    .Include(e => e.UserProfile)
-                                                    .Include(e => e.Company),
+                                                    .Include(e => e.UserProfile),
                             orderBy: "Created");
 
 }
