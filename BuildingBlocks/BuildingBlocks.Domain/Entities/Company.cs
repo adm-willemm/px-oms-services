@@ -59,7 +59,7 @@ public partial class Company
 
     public DateTimeOffset? BBBEEAffidavitDate { get; set; }
 
-    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }    
+    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
 
     public int? mig_comp_id { get; set; }
 
@@ -93,21 +93,21 @@ public partial class Company
 
     public int? BusinessCategoryId { get; set; }
 
+    public virtual ICollection<Address> Addresses { get; } = new List<Address>();
+
     public virtual Company? BillToParentCompany { get; set; }
 
-    public virtual BusinessCategory? BusinessCategory { get; set; } = null!;
+    public virtual BusinessCategory? BusinessCategory { get; set; }
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
-    public virtual ICollection<CompanyAddress> CompanyAddresses { get; } = new List<CompanyAddress>();
-
     public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; } = new List<CompanyBankDetail>();
-
-    public virtual ICollection<CompanyContactPerson> CompanyContactPeople { get; } = new List<CompanyContactPerson>();
 
     public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();
 
     public virtual CompanyType CompanyType { get; set; } = null!;
+
+    public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
 
     public virtual Courier? Courier { get; set; }
 
@@ -119,8 +119,6 @@ public partial class Company
 
     public virtual Company? ParentCompany { get; set; }
 
-    public virtual ICollection<Person> PeopleNavigation { get; } = new List<Person>();
-
     public virtual Region? Region { get; set; }
 
     public virtual RetailerProfile? RetailerProfile { get; set; }
@@ -131,7 +129,7 @@ public partial class Company
 
     public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 
-    public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
-
     public virtual ICollection<Person> People { get; } = new List<Person>();
+
+    public virtual ICollection<Person> PeopleNavigation { get; } = new List<Person>();
 }

@@ -9,6 +9,12 @@ public partial class ContactDetail
 
     public int ContactDetailTypeId { get; set; }
 
+    public Guid? CompanyId { get; set; }
+
+    public Guid? PersonId { get; set; }
+
+    public int? ContactTypeId { get; set; }
+
     public string ContactValue { get; set; } = null!;
 
     public bool IsDeleted { get; set; }
@@ -23,9 +29,13 @@ public partial class ContactDetail
 
     public Guid? ModifiedBy { get; set; }
 
+    public bool IsPrimary { get; set; }
+
+    public virtual Company? Company { get; set; }
+
     public virtual ContactDetailType ContactDetailType { get; set; } = null!;
 
-    public virtual ICollection<PersonContactDetail> PersonContactDetails { get; } = new List<PersonContactDetail>();
+    public virtual ContactType? ContactType { get; set; }
 
-    public virtual ICollection<Company> Companies { get; } = new List<Company>();
+    public virtual Person? Person { get; set; }
 }

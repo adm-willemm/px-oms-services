@@ -105,12 +105,19 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.Warehouses)
                         .Include(c => c.Route)
                         .Include(c => c.ContactDetails)
-                        .Include(c => c.CompanyContactPeople)
-                        .Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
+                        //.Include(c => c.CompanyContactPeople)
+                        //.Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
                         .Include(c => c.CompanyBankDetails)
                         .Include(c=> c.BusinessCategory)                        
                         .Include(c => c.CRMCases);
                         
+        }
+
+        public static IQueryable<Person> ExtendPersonIncludes(this IQueryable<Person> query)
+        {
+            return query.Include(c => c.ContactDetails)
+                        .Include(c => c.Companies)
+                        .Include(c => c.Addresses);
         }
         public static IQueryable<CRMCase> ExtendCRMCaseIncludes(this IQueryable<CRMCase> query)
         {

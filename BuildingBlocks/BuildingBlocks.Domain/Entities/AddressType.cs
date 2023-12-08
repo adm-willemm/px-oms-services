@@ -23,5 +23,5 @@ public partial class AddressType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CompanyAddress> CompanyAddresses { get; } = new List<CompanyAddress>();
+    public virtual ICollection<Address> Addresses { get; } = new List<Address>();
 }

@@ -1,0 +1,13 @@
+﻿
+namespace OMS.WMS.Person.Service.Core.Interfaces;
+using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
+
+public interface IPersonService
+{
+    Task<Person> GetPersonById(Guid id);
+    Task<Person> CreatePerson(Person person);
+    Task<PageData<Person>> GetAllPersons(PaginationModel Pagination, Data.Filters.GetPersonsFilter filter, CancellationToken token = default);
+    Task<bool> UpdatePerson(Person person); 
+}
