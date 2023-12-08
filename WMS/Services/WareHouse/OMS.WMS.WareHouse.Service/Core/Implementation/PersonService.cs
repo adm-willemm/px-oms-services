@@ -13,5 +13,5 @@ public class PersonService : IPersonService
     }
 
     public async Task<Person> GetPersonById(Guid id, Guid companyId)
-    => await _repositoryService.GetSingleAsync(x => x.Id == id && x.CompanyId == companyId);
+    => await _repositoryService.GetSingleAsync(x => x.Id == id );
 }

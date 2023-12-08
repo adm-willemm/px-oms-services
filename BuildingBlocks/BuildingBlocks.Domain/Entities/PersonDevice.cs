@@ -17,5 +17,7 @@ public partial class PersonDevice
 
     public virtual Device Device { get; set; } = null!;
 
+    public virtual Person Person { get; set; } = null!;
+
     public virtual Warehouse Warehouse { get; set; } = null!;
 }
