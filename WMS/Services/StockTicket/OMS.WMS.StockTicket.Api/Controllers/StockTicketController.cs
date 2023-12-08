@@ -1,10 +1,14 @@
-﻿using BuildingBlocks.Domain.Entities;
+﻿using Azure;
+using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Request;
 using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure;
 using Mapster;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Company.Data.Requests;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace OMS.WMS.StockTicket.Api.Controllers;
 
@@ -20,19 +24,25 @@ public class StockTicketController : ControllerBase
         this.repository = stktsvc;
     }
 
-    [HttpGet, Route("GetAllStockTickets")]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAllStockTickets(CancellationToken token = default)
+    [HttpPost, Route("GetAllStockTickets")]
+    public async Task<IActionResult> GetStockTickets([FromBody] GetStockTicketsRequest request, CancellationToken token = default)
     {
-        try
-        {
-            var data = await this.repository.GetAllAsync(token);
-            return await ResponseHandler.Success(data.Adapt<List<StockTicketDto>>());
-        }
-        catch (Exception ex)
-        {
-            return await ResponseHandler.BadRequest(ex);
-        }
+
+        var response = await this.repository.GetAllStockTickets(request.Pagination, request.Filter, token);
+
+        var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.StockTicketDto>>();
+
+        var result = OMSResponse.CustomExistsResponse(
+                    new
+                    {
+                        Data = data,
+                        CurrentPage = request.Pagination.Page,
+                        PageSize = request.Pagination.PageSize,
+                        OrderBy = request.Pagination.SortBy,
+                        TotalPages = (int)Math.Ceiling(response.TotalCount / (double)request.Pagination.PageSize)
+                    });
+
+        return StatusCode(result.ResponseCode, result);
     }
 
     [HttpGet, Route("GetStockTicketById/{id}")]
@@ -130,4 +140,6 @@ public class StockTicketController : ControllerBase
             return await ResponseHandler.BadRequest(ex);
         }
     }
+
+   
 }
