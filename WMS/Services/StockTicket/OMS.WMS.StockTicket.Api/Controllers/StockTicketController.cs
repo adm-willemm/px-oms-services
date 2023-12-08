@@ -24,19 +24,25 @@ public class StockTicketController : ControllerBase
         this.repository = stktsvc;
     }
 
-    [HttpGet, Route("GetAllStockTickets")]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAllStockTickets(CancellationToken token = default)
+    [HttpPost, Route("GetAllStockTickets")]
+    public async Task<IActionResult> GetStockTickets([FromBody] GetStockTicketsRequest request, CancellationToken token = default)
     {
-        try
-        {
-            var data = await this.repository.GetAllAsync(token);
-            return await ResponseHandler.Success(data.Adapt<List<StockTicketDto>>());
-        }
-        catch (Exception ex)
-        {
-            return await ResponseHandler.BadRequest(ex);
-        }
+
+        var response = await this.repository.GetAllStockTickets(request.Pagination, request.Filter, token);
+
+        var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.StockTicketDto>>();
+
+        var result = OMSResponse.CustomExistsResponse(
+                    new
+                    {
+                        Data = data,
+                        CurrentPage = request.Pagination.Page,
+                        PageSize = request.Pagination.PageSize,
+                        OrderBy = request.Pagination.SortBy,
+                        TotalPages = (int)Math.Ceiling(response.TotalCount / (double)request.Pagination.PageSize)
+                    });
+
+        return StatusCode(result.ResponseCode, result);
     }
 
     [HttpGet, Route("GetStockTicketById/{id}")]
@@ -135,24 +141,5 @@ public class StockTicketController : ControllerBase
         }
     }
 
-    [HttpPost, Route("GetStockTickets")]
-    public async Task<IActionResult> GetStockTickets([FromBody] GetStockTicketsRequest request, CancellationToken token = default)
-    {
-
-        var response = await this.repository.GetAllStockTickets(request.Pagination, request.Filter, token);
-
-        var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.StockTicketDto>>();
-
-        var result = OMSResponse.CustomExistsResponse(
-                    new
-                    {
-                        Data = data,
-                        CurrentPage = request.Pagination.Page,
-                        PageSize = request.Pagination.PageSize,
-                        OrderBy = request.Pagination.SortBy,
-                        TotalPages = (int)Math.Ceiling(response.TotalCount / (double)request.Pagination.PageSize)
-                    });
-
-        return StatusCode(result.ResponseCode, result);
-    }
+   
 }
