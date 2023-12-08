@@ -118,10 +118,10 @@ public class ContactService : IContactService
 
         Expression<Func<Person, bool>> predicate = e => true;
 
-        if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)
-        {
-            predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
-        }
+        //if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)
+        //{
+        //    predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
+        //}
 
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
