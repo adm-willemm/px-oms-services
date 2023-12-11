@@ -28,7 +28,7 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<BankAccountType> _bankAccountTypeService;
     private readonly IRepositoryService<BankBranch> _bankBranchService;
     private readonly IRepositoryService<CompanyBankDetail> _companyBankDetailService;
-    private readonly IRepositoryService<Document> _documentService;
+    private readonly IRepositoryService<CompanyDocument> _companyDocumentService;
 
     public CompanyService(
             OMSWMSDbContext context,
@@ -41,7 +41,7 @@ public class CompanyService : ICompanyService
             IRepositoryService<BankAccountType> bankAccountTypeService,
             IRepositoryService<BankBranch> bankBranchService,
             IRepositoryService<CompanyBankDetail> companyBankDetailService,
-            IRepositoryService<Document> documentService)
+            IRepositoryService<CompanyDocument> companyDocumentService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -53,7 +53,7 @@ public class CompanyService : ICompanyService
         _bankBranchService = bankBranchService;
         _companyBankDetailService = companyBankDetailService;
         _businessCategoriesService = businessCategoriesService;
-        _documentService = documentService;
+        _companyDocumentService = companyDocumentService;
     }
 
     public async Task<Company> CreateCompany(Company model)
@@ -427,50 +427,68 @@ public class CompanyService : ICompanyService
     public async Task<IEnumerable<Bank>> GetAllActiveBanks()
    => await _bankService.GetAsync(filter: e => e.IsActive);
 
-    public async Task<PageData<Document>> GetAllCompanyDocuments(PaginationModel pagination, GetCompanyDocumentsFilter filter, CancellationToken token = default)
+    public async Task<PageData<CompanyDocument>> GetAllCompanyDocuments(PaginationModel pagination, GetCompanyDocumentsFilter filter, CancellationToken token = default)
     {
-        Expression<Func<Document, bool>> query_filter = BuildFilterParams(filter);
-        return await _documentService.GetPagedAsync(
+        
+        
+        //if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)
+        //{
+        //    var companyDocuments = await _companyDocumentService.GetPagedAsync(pagination, filter: e => e.CompanyId == filter.CompanyId, includeFunc: query => query.ExtendCompanyDocumentIncludes(),
+        //                                                     pagination.SortBy);
+            
+        //    foreach(var companyDocument in companyDocuments.EntityData)
+        //    {
+        //        companyDocument.Document
+        //    }
+        //}
+
+        Expression<Func<CompanyDocument, bool>> query_filter = BuildFilterParams(filter);
+        return await _companyDocumentService.GetPagedAsync(
                                 pagination, query_filter,
-                                query => query.ExtendDocumentIncludes(),
+                                query => query.ExtendCompanyDocumentIncludes(),
                                 pagination.SortBy, token);
     }
-    private static Expression<Func<Document, bool>> BuildFilterParams(GetCompanyDocumentsFilter filter)
+    private static Expression<Func<CompanyDocument, bool>> BuildFilterParams(GetCompanyDocumentsFilter filter)
     {
         if (filter == null || !filter.MustApplyFilter())
             return null;
 
-        Expression<Func<Document, bool>> predicate = e => true;
+        Expression<Func<CompanyDocument, bool>> predicate = e => true;
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)
+        {
+            predicate = predicate.And(e => e.CompanyId == filter.CompanyId);
+        }
 
         if (filter.DocumentTypeId.HasValue && filter.DocumentTypeId.Value != null)
         {
-            predicate = predicate.And(e => e.DocumentTypeId == filter.DocumentTypeId.Value);
+            predicate = predicate.And(e => e.Document.DocumentTypeId == filter.DocumentTypeId.Value);
         }
 
         if (filter.DocumentCategoryId.HasValue && filter.DocumentCategoryId.Value != null)
         {
-            predicate = predicate.And(e => e.DocumentCategoryId == filter.DocumentCategoryId.Value);
+            predicate = predicate.And(e => e.Document.DocumentCategoryId == filter.DocumentCategoryId.Value);
         }
 
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
             predicate = predicate.And(e =>
 
-                e.Description.Contains(filter.TryMatch) ||
-                e.FileName.Contains(filter.TryMatch));
+                e.Document.Description.Contains(filter.TryMatch) ||
+                e.Document.FileName.Contains(filter.TryMatch));
         }
 
         if (filter.IsActive.HasValue)
         {
-            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+            predicate = predicate.And(e => e.Document.IsActive == filter.IsActive.Value);
         }
         if (!string.IsNullOrEmpty(filter.Description))
         {
-            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+            predicate = predicate.And(e => e.Document.Description.Contains(filter.Description));
         }
         if (!string.IsNullOrEmpty(filter.FileName))
         {
-            predicate = predicate.And(e => e.FileName.Contains(filter.FileName));
+            predicate = predicate.And(e => e.Document.FileName.Contains(filter.FileName));
         }
 
         return predicate;

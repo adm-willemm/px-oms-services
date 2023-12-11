@@ -145,6 +145,7 @@ public class GetRegionsFilter
 
 public class GetCompanyDocumentsFilter
 {
+    public Guid? CompanyId { get; set; } = null;
     public int? DocumentCategoryId { get; set; }
     public int? DocumentTypeId { get; set; }
     public bool? IsActive { get; set; } = null;
@@ -157,6 +158,7 @@ public class GetCompanyDocumentsFilter
     public bool MustApplyFilter()
     {
         return
+            this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
              this.DocumentCategoryId.HasValue && (this.DocumentCategoryId.Value != null) ||
               this.DocumentTypeId.HasValue && (this.DocumentTypeId.Value != null) ||
             this.IsActive.HasValue ||

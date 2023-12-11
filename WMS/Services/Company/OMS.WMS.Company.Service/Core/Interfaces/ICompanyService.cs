@@ -45,5 +45,5 @@ public interface ICompanyService
 
     Task<IEnumerable<Bank>> GetAllActiveBanks();
 
-    Task<PageData<Document>> GetAllCompanyDocuments(PaginationModel pagination, GetCompanyDocumentsFilter filter, CancellationToken token = default);
+    Task<PageData<CompanyDocument>> GetAllCompanyDocuments(PaginationModel pagination, GetCompanyDocumentsFilter filter, CancellationToken token = default);
 }
