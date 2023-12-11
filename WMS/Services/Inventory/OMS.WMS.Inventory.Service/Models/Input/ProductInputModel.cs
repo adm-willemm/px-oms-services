@@ -12,7 +12,7 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public Guid? ManufacturerId { get; set; }
         public string? Code { get; set; }
         public string? Description { get; set; }
-        public string? CurrencyCode { get; set; }
+        public string? CurrencyId { get; set; }
         public bool? EnforceUniqueness { get; set; } = false;
         public bool IsDiscontinued { get => false; }
         public int ProductStatusId { get => 1; }
@@ -31,7 +31,7 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public Guid? ManufacturerId { get; set; }
         public string? Code { get; set; }
         public string? Description { get; set; }
-        public string? CurrencyCode { get; set; }
+        public string? CurrencyId{ get; set; }
         public bool? EnforceUniqueness { get; set; } = false;
         public virtual Manufacturer? Manufacturer { get; set; }
 
