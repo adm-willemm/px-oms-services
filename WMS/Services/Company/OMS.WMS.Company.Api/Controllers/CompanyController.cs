@@ -88,4 +88,11 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new ExportCompanyCsvQuery(request.Pagination, request.Filter));
         return File(response.Content, response.ContentType, response.FileName);
     }
+
+    [HttpPost, Route("GetCompanyDocuments")]
+    public async Task<IActionResult> GetCompanyDocuments([FromBody] GetCompanyDocumentsRequest request, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetAllCompanyDocumentsQuery(request.Pagination, request.Filter), token);
+        return StatusCode(response.ResponseCode, response);
+    }
 }

@@ -2,6 +2,7 @@
 namespace OMS.WMS.Company.Service.Core.Interfaces;
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using OMS.WMS.Company.Data.Filters;
 
 public interface ICompanyService
 {
@@ -43,4 +44,6 @@ public interface ICompanyService
     Task<IEnumerable<BankAccountType>> GetAllBankAccountTypes();
 
     Task<IEnumerable<Bank>> GetAllActiveBanks();
+
+    Task<PageData<Document>> GetAllCompanyDocuments(PaginationModel pagination, GetCompanyDocumentsFilter filter, CancellationToken token = default);
 }

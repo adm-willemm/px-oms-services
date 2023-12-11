@@ -28,6 +28,7 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<BankAccountType> _bankAccountTypeService;
     private readonly IRepositoryService<BankBranch> _bankBranchService;
     private readonly IRepositoryService<CompanyBankDetail> _companyBankDetailService;
+    private readonly IRepositoryService<Document> _documentService;
 
     public CompanyService(
             OMSWMSDbContext context,
@@ -39,7 +40,8 @@ public class CompanyService : ICompanyService
             IRepositoryService<Bank> bankService,
             IRepositoryService<BankAccountType> bankAccountTypeService,
             IRepositoryService<BankBranch> bankBranchService,
-            IRepositoryService<CompanyBankDetail> companyBankDetailService)
+            IRepositoryService<CompanyBankDetail> companyBankDetailService,
+            IRepositoryService<Document> documentService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -51,7 +53,7 @@ public class CompanyService : ICompanyService
         _bankBranchService = bankBranchService;
         _companyBankDetailService = companyBankDetailService;
         _businessCategoriesService = businessCategoriesService;
-
+        _documentService = documentService;
     }
 
     public async Task<Company> CreateCompany(Company model)
@@ -424,5 +426,54 @@ public class CompanyService : ICompanyService
 
     public async Task<IEnumerable<Bank>> GetAllActiveBanks()
    => await _bankService.GetAsync(filter: e => e.IsActive);
-    
+
+    public async Task<PageData<Document>> GetAllCompanyDocuments(PaginationModel pagination, GetCompanyDocumentsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<Document, bool>> query_filter = BuildFilterParams(filter);
+        return await _documentService.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendDocumentIncludes(),
+                                pagination.SortBy, token);
+    }
+    private static Expression<Func<Document, bool>> BuildFilterParams(GetCompanyDocumentsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        Expression<Func<Document, bool>> predicate = e => true;
+
+        if (filter.DocumentTypeId.HasValue && filter.DocumentTypeId.Value != null)
+        {
+            predicate = predicate.And(e => e.DocumentTypeId == filter.DocumentTypeId.Value);
+        }
+
+        if (filter.DocumentCategoryId.HasValue && filter.DocumentCategoryId.Value != null)
+        {
+            predicate = predicate.And(e => e.DocumentCategoryId == filter.DocumentCategoryId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+
+                e.Description.Contains(filter.TryMatch) ||
+                e.FileName.Contains(filter.TryMatch));
+        }
+
+        if (filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+        }
+        if (!string.IsNullOrEmpty(filter.FileName))
+        {
+            predicate = predicate.And(e => e.FileName.Contains(filter.FileName));
+        }
+
+        return predicate;
+    }
+
 }
