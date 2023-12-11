@@ -9,10 +9,11 @@ public interface ICompanyService
     Task<Company> CreateCompany(Company company);
     Task<PageData<Company>> GetAllCompanies(PaginationModel Pagination, Data.Filters.GetCompaniesFilter filter, CancellationToken token = default);
     Task<bool> UpdateCompany(Company company);
-    //Task<bool> UpdateCompanyAddress(CompanyAddress model);
+    Task<bool> UpdateCompanyAddress(Address model);
     //Task<bool> UpdateCompanyContact(CompanyContactPerson model);
-    //Task<CompanyAddress> CreateCompanyAddress(CompanyAddress model);
-    //Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId);
+    Task<Address> CreateCompanyAddress(Address model);
+    Task<Address> GetCompanyAddress(Guid companyId);
+    Task<IEnumerable<Address>> GetCompanyAddresses(Guid companyId);
     //Task<IEnumerable<CompanyAddress>> GetCompanyAddresses(Guid companyId);
     //Task<CompanyContactPerson> CreateCompanyContactPerson(CompanyContactPerson model);
     //Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId);

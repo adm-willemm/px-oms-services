@@ -36,18 +36,22 @@ public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
     public string GPSCoOrdinates { get; set; } = null!;
     public string? SalesArea { get; set; } = null!;
     public int? mig_addr_id { get; set; }
+    public Guid? CompanyId { get; set; }
+    public Guid? PersonId { get; set; }
 
     [JsonIgnore]
-    public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
-    //[JsonIgnore]
-    //public IList<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
+    public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>(); 
     [JsonIgnore]
     public ProvinceDto? Province { get; set; }
+    [JsonIgnore]
+    public CompanyDto? Company { get; set; }
+    [JsonIgnore]
+    public PersonDto? Person { get; set; }  
 }
 public class AddressTypeDto : BaseDtoReferenceType<AddressTypeDto, Entities.AddressType>
 {
-    //[JsonIgnore]
-    //public List<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
+    [JsonIgnore]
+    public List<AddressDto> CompanyAddresses { get; set; } = new List<AddressDto>();
 }
 public class ApprovalEvidenceDto : BaseDtoType<ApprovalEvidenceDto, Entities.ApprovalEvidence>
 {
@@ -188,8 +192,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public BusinessCategoryDto? BusinessCategory { get; set; }
     [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
-    //[JsonIgnore]
-    //public IList<CompanyAddressDto> CompanyAddresses { get; set; } = new List<CompanyAddressDto>();
+    [JsonIgnore]
+    public IList<AddressDto> CompanyAddresses { get; set; } = new List<AddressDto>();
     [JsonIgnore]
     public IList<CompanyBankDetailDto> CompanyBankDetails { get; set; } = new List<CompanyBankDetailDto>();
     //[JsonIgnore]
@@ -228,7 +232,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
-//public class CompanyAddressDto : BaseDtoType<CompanyAddressDto, Entities.CompanyAddress>
+//public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
 //{
 //    public Guid CompanyId { get; set; }
 //    public Guid AddressId { get; set; }
@@ -902,6 +906,8 @@ public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public IList<CRMTeamDto> CRMTeams { get; set; } = new List<CRMTeamDto>();
     [JsonIgnore]
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
+    [JsonIgnore]
+    public IList<AddressDto>? Addresses { get; set; }
 }
 //public partial class PersonContactDetailDto : BaseDtoType<PersonContactDetailDto, Entities.PersonContactDetail>
 //{

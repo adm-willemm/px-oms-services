@@ -14,11 +14,11 @@ public class UpdateCompanyAddressHandler : IRequestHandler<UpdateCompanyAddressC
 
     public async Task<OMSResponse> Handle(UpdateCompanyAddressCommand command, CancellationToken cancellationToken)
     {
-        if (await _companyService.GetCompanyAddress(command.model.CompanyId, command.model.AddressId, command.model.AddressTypeId) == null)
+        if (await _companyService.GetCompanyAddress(command.model.CompanyId.Value) == null)
             return OMSResponse.CustomExistsResponse(command.model, "Could not find a Company Address record to update!");
 
-        //if (await _companyService.UpdateCompanyAddress(command.model.Adapt<CompanyAddress>()))
-        //    return OMSResponse.SuccessResponse(command.model);
+        if (await _companyService.UpdateCompanyAddress(command.model.Adapt<Address>()))
+            return OMSResponse.SuccessResponse(command.model);
 
         return OMSResponse.CustomResponse(false);
     }
