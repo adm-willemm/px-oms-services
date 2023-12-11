@@ -330,5 +330,34 @@ namespace BuildingBlocks.Infrastructure.Extensions
                 .Include(c => c.UOM)
                 .Include(c => c.InventoryStatus);
         }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<StockTicketWorkflow> ExtendStockTicketWorkflowIncludes(this IQueryable<StockTicketWorkflow> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Workflow)
+                .Include(c => c.WarehouseType)
+                .Include(c => c.NoteType)
+                .Include(c => c.StockTicketWorkflowAction)
+                .Include(c => c.FromStatus)
+                .Include(c => c.ToStatus);
+        }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CRMCaseWorkflow> ExtendCRMCaseWorkflowIncludes(this IQueryable<CRMCaseWorkflow> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Workflow);
+        }
     }
 }
