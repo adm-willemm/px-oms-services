@@ -46,8 +46,9 @@ public class ContactsControllerTests
             OtherName = "Test",
             PassportNumber = "Test",
             Surname = "Test",
-            TitleId = 2,
-            CompanyId = companyId
+            TitleId = 2
+            //,
+            //CompanyId = companyId
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreatePersonCommand>(), default))
@@ -97,8 +98,9 @@ public class ContactsControllerTests
             OtherName = "Test",
             PassportNumber = "Test",
             Surname = "Test",
-            TitleId = 2,
-            CompanyId = companyId
+            TitleId = 2
+            //,
+            //CompanyId = companyId
         };
 
 

@@ -72,7 +72,7 @@ public class RetailerService : IRetailerService
         => await _repository.GetSingleAsync(filter: x => x.RetailerId == retailerId);
 
     public async Task<RetailerProfile> GetRetailerProfileById(Guid id)
-        => await _repository.GetSingleAsync(filter: x => x.CompanyId == id, includeFunc: query => query.Include(x => x.ITCRiskType).Include(x => x.OnlineType));
+        => await _repository.GetSingleAsync(filter: x => x.CompanyId == id, includeFunc: query => query.Include(x => x.Company).Include(x => x.ITCRiskType).Include(x => x.OnlineType));
 
     public async Task<RetailerTeller> GetRetailerTellerByTellerNumber(string tellerNumber)
         => await _repositoryTeller.GetSingleAsync(filter: x => x.TellerNumber == tellerNumber);

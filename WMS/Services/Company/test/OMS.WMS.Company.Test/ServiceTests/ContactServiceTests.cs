@@ -89,8 +89,9 @@ public class ContactServiceTests
             OtherName = "Test",
             PassportNumber = "Test",
             Surname = "Test",
-            TitleId = 2,
-            CompanyId = companyId
+            TitleId = 2
+            //,
+            //CompanyId = companyId
         };
 
         var expectedResult = new Person
