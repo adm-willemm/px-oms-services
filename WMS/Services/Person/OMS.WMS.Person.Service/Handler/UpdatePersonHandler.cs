@@ -2,7 +2,7 @@
 using BuildingBlocks.Domain.Models.Response;
 using Mapster;
 using MediatR;
-using OMS.WMS.Company.Data.Validators.Company;
+using OMS.WMS.Person.Data.Validators.Company;
 using OMS.WMS.Person.Service.Core.Interfaces;
 using OMS.WMS.Person.Service.Query;
 using System;

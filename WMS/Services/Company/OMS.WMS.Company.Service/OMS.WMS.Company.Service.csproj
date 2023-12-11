@@ -7,25 +7,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Command\Contacts\**" />
-    <Compile Remove="Handler\Addresses\**" />
-    <Compile Remove="Handler\Contact\**" />
-    <EmbeddedResource Remove="Command\Contacts\**" />
-    <EmbeddedResource Remove="Handler\Addresses\**" />
-    <EmbeddedResource Remove="Handler\Contact\**" />
-    <None Remove="Command\Contacts\**" />
-    <None Remove="Handler\Addresses\**" />
-    <None Remove="Handler\Contact\**" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Compile Remove="Core\Implementation\ContactService.cs" />
-    <Compile Remove="Core\Interfaces\IContactService.cs" />
-    <Compile Remove="Handler\Companies\CreateCompanyAddressHandler.cs" />
     <Compile Remove="Handler\Companies\CreateCompanyContactPersonHandler.cs" />
-    <Compile Remove="Handler\Companies\GetAllCompanyAddressesByCompanyIdHandler.cs" />
-    <Compile Remove="Handler\Companies\UpdateCompanyAddressHandler.cs" />
     <Compile Remove="Handler\Companies\UpdateCompanyContactPersonHandler.cs" />
+    <Compile Remove="Handler\Contact\CreatePersonHandler.cs" />
+    <Compile Remove="Handler\CreateAddressHandler.cs" />
+    <Compile Remove="Handler\DeleteAddressHandler.cs" />
+    <Compile Remove="Handler\GetAddressByIdHandler.cs" />
+    <Compile Remove="Handler\GetAddressTypesHandler.cs" />
+    <Compile Remove="Handler\GetAllAddressesHandler.cs" />
+    <Compile Remove="Handler\UpdateAddressHandler.cs" />
     <Compile Remove="Helpers\Mapping\MapsterConfig.cs" />
   </ItemGroup>
 

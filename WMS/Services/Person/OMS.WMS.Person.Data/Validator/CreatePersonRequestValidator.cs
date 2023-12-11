@@ -1,6 +1,6 @@
 ﻿using FluentValidation;
 
-namespace OMS.WMS.Company.Data.Validators.Company;
+namespace OMS.WMS.Person.Data.Validators.Company;
 
 public class CreatePersonRequestValidator : AbstractValidator<BuildingBlocks.Domain.Models.PersonDto>
 {
