@@ -209,12 +209,12 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// </summary>
         /// <param name="query">source query being modified</param>
         /// <returns>modified query</returns>
-        public static IQueryable<CompanyContactPerson> ExtendContactIncludes(this IQueryable<CompanyContactPerson> query)
-        {
-            return query
-                    .Include(r => r.Person)
-                    .Include(r => r.ContactType);
-        }
+        //public static IQueryable<CompanyContactPerson> ExtendContactIncludes(this IQueryable<CompanyContactPerson> query)
+        //{
+        //    return query
+        //            .Include(r => r.Person)
+        //            .Include(r => r.ContactType);
+        //}
         /// <summary>
         /// similarly.... see <see cref="ExtendCompanyIncludes(IQueryable{Company})"/>
         /// </summary>

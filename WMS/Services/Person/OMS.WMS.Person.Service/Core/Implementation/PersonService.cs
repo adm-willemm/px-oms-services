@@ -21,15 +21,20 @@ public class PersonService : IPersonService
 {
     private readonly OMSWMSDbContext _context;
 
-    private readonly IRepositoryService<Person> _repositoryService;    
+    private readonly IRepositoryService<Person> _repositoryService;
+    private readonly IRepositoryService<Designation> _designationService;
+    private readonly IRepositoryService<Title>  _titleService;
+    private readonly IRepositoryService<Gender> _genderService; 
 
     public PersonService(
             OMSWMSDbContext context,
-            IRepositoryService<Person> repositoryService)
+            IRepositoryService<Person> repositoryService, IRepositoryService<Designation> designationService, IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService)
     {
         _context = context;
-        _repositoryService = repositoryService;        
-
+        _repositoryService = repositoryService;
+        _designationService = designationService;
+        _titleService = titleService;
+        _genderService = genderService;
     }
 
     private static Expression<Func<Person, bool>> BuildFilterParams(GetPersonsFilter filter)
@@ -78,6 +83,7 @@ public class PersonService : IPersonService
         person.Id = Guid.NewGuid();
 
         await _context.AddAsync(person);
+        await _context.SaveChangesAsync();
 
         return person;
     }
@@ -100,4 +106,13 @@ public class PersonService : IPersonService
 
         return await _context.SaveChangesAsync() > 0;
     }
+
+    public async Task<IEnumerable<Designation>> GetDesignations()
+    => await _designationService.GetAsync(filter: c => c.IsActive);
+
+    public async Task<IEnumerable<Title>> GetTitles()
+        => await _titleService.GetAsync(filter: C => C.IsActive);
+
+    public async Task<IEnumerable<Gender>> GetGenders()
+        => await _genderService.GetAsync(filter: g => g.IsActive);
 }

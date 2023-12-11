@@ -882,7 +882,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });        
+        });       
 
         modelBuilder.Entity<CacheKey>(entity =>
         {

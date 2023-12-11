@@ -1,0 +1,39 @@
+﻿using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Response;
+using Mapster;
+using MediatR;
+using OMS.WMS.Company.Data.Validators.Company;
+using OMS.WMS.Person.Service.Core.Interfaces;
+using OMS.WMS.Person.Service.Query;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OMS.WMS.Person.Service.Handler
+{
+    public class UpdatePersonHandler : IRequestHandler<UpdatePersonQuery, OMSResponse>
+    {
+        private readonly IPersonService _personService;        
+        public UpdatePersonHandler(IPersonService personService)
+        {
+            _personService = personService;            
+        }
+
+        public async Task<OMSResponse> Handle(UpdatePersonQuery query, CancellationToken cancellationToken)
+        {
+            if (await _personService.GetPersonById(query.model.Id) == null)
+                return OMSResponse.CustomExistsResponse(query.model, "Could not find a Person record to update!");
+
+            var validationResult = new CreatePersonRequestValidator().Validate(query.model);
+            if (!validationResult.IsValid)
+                return OMSResponse.BadRequestResponse(validationResult.Errors);
+
+            if (await _personService.UpdatePerson(query.model.Adapt<BuildingBlocks.Domain.Entities.Person>()))
+                return OMSResponse.SuccessResponse(query.model);
+
+            return OMSResponse.CustomResponse(false);
+        }
+    }
+}

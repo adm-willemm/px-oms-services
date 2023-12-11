@@ -7,12 +7,12 @@ namespace OMS.WMS.Company.Service.Handler.BankDetail;
 public class UpdateCompanyBankDetailHandler : IRequestHandler<UpdateCompanyBankDetailCommand, OMSResponse>
 {
     private readonly ICompanyService _companyService;
-    private readonly IContactService _contactService;
+    //private readonly IContactService _contactService;
 
-    public UpdateCompanyBankDetailHandler(ICompanyService companyService, IContactService contactService)
+    public UpdateCompanyBankDetailHandler(ICompanyService companyService)
     {
         _companyService = companyService;
-        _contactService = contactService;
+        //_contactService = contactService;
     }
 
     public async Task<OMSResponse> Handle(UpdateCompanyBankDetailCommand command, CancellationToken cancellationToken)

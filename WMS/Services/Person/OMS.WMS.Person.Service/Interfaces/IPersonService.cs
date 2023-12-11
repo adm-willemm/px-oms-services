@@ -9,5 +9,8 @@ public interface IPersonService
     Task<Person> GetPersonById(Guid id);
     Task<Person> CreatePerson(Person person);
     Task<PageData<Person>> GetAllPersons(PaginationModel Pagination, Data.Filters.GetPersonsFilter filter, CancellationToken token = default);
-    Task<bool> UpdatePerson(Person person); 
+    Task<bool> UpdatePerson(Person person);
+    Task<IEnumerable<Designation>> GetDesignations();
+    Task<IEnumerable<Title>> GetTitles();
+    Task<IEnumerable<Gender>> GetGenders();
 }
