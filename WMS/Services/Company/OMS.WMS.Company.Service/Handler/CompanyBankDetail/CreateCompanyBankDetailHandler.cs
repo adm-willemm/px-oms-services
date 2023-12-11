@@ -9,11 +9,11 @@ namespace OMS.WMS.Company.Service.Handler.BankDetail;
 public class CreateCompanyBankDetailHandler : IRequestHandler<CreateCompanyBankDetailCommand, OMSResponse>
 {
     private readonly ICompanyService _companyService;
-    private readonly IContactService _contactService;
-    public CreateCompanyBankDetailHandler(ICompanyService companyService, IContactService contactService)
+    //private readonly IContactService _contactService;
+    public CreateCompanyBankDetailHandler(ICompanyService companyService)
     {
         _companyService = companyService;
-        _contactService = contactService;
+        //_contactService = contactService;
     }
 
     public async Task<OMSResponse> Handle(CreateCompanyBankDetailCommand command, CancellationToken cancellationToken)

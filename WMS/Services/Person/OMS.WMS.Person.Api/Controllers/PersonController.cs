@@ -32,5 +32,57 @@ namespace OMS.WMS.Person.Api.Controllers
             var response = await _mediator.Send(new GetPersonByIdQuery(id));
             return StatusCode(response.ResponseCode, response);
         }
+
+        [Produces("application/json")]
+        [HttpPost, Route("CreatePerson")]
+        public async Task<IActionResult> CreatePerson(BuildingBlocks.Domain.Models.PersonDto model)
+        {
+            var response = await _mediator.Send(new CreatePersonQuery(model));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [Produces("application/json")]
+        [HttpPatch, Route("UpdatePerson")]
+        public async Task<IActionResult> UpdatePerson(BuildingBlocks.Domain.Models.PersonDto model)
+        {
+            var response = await _mediator.Send(new UpdatePersonQuery(model));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [Produces("application/json")]
+        [HttpDelete, Route("DeletePerson/{personId}")]
+        public async Task<IActionResult> DeletePerson(Guid personId)
+        {
+            var response = await _mediator.Send(new DeletePersonQuery(personId));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpGet, Route("GetDesignation")]
+        public async Task<IActionResult> GetDesignation()
+        {
+            var response = await _mediator.Send(new GetDesignationQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpGet, Route("GetGender")]
+        public async Task<IActionResult> GetGender()
+        {
+            var response = await _mediator.Send(new GetGenderQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpGet, Route("GetTitle")]
+        public async Task<IActionResult> GetTitle()
+        {
+            var response = await _mediator.Send(new GetTitleQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        //[HttpGet, Route("GetContactType")]
+        //public async Task<IActionResult> GetContactType()
+        //{
+        //    var response = await _mediator.Send(new GetContactTypesQuery());
+        //    return StatusCode(response.ResponseCode, response);
+        //}
     }
 }

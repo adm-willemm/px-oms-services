@@ -40,7 +40,7 @@ public class StartUp
         services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
         services.AddTransient<IRetailerService, RetailerService>();
         services.AddTransient<ICompanyService, CompanyService>();
-        services.AddTransient<IContactService, ContactService>();
+        //services.AddTransient<IContactService, ContactService>();
         services.AddTransient<IRetailerUtilityService, RetailerUtilityService>();
         services.AddTransient<ICompanyUtilityService, CompanyUtilityService>();
         services.AddTransient<IRetailerNoteService, RetailerNoteService>();
