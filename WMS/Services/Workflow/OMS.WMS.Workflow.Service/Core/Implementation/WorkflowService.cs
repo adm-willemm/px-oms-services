@@ -230,4 +230,208 @@ public class WorkflowService : IWorkflowService
         var result = await _context.JobCardStatusChanges.AddAsync(statusChange);
         return result.Entity;
     }
+
+    public async Task<StockTicket> ProcessStockTicketHandler(int toStatusId, StockTicket ticket)
+    {
+
+        var statusChange = new StockTicketStatusChange
+        {
+            IsActive = true,
+            StockTicketId = ticket.Id,
+            StockTicketStatusId = toStatusId,
+            SortId = 1,
+            Created = ticket.Created,
+            CreatedBy = ticket.CreatedBy,
+            IsDeleted = false
+        };
+
+        _ = await this.AddStockTicketStatusChangeAsync(statusChange);
+
+
+        return ticket;
+    }
+
+    public async Task<StockTicket> CompleteStockTicketHandler(int toStatusId, StockTicket ticket)
+    {
+
+        var statusChange = new StockTicketStatusChange
+        {
+            IsActive = true,
+            StockTicketId = ticket.Id,
+            StockTicketStatusId = toStatusId,
+            SortId = 1,
+            Created = ticket.Created,
+            CreatedBy = ticket.CreatedBy,
+            IsDeleted = false
+        };
+
+        _ = await this.AddStockTicketStatusChangeAsync(statusChange);
+
+
+        return ticket;
+    }
+
+    public async Task<StockTicket> AcknowledgeStockTicketHandler(int toStatusId, StockTicket ticket)
+    {
+
+        var statusChange = new StockTicketStatusChange
+        {
+            IsActive = true,
+            StockTicketId = ticket.Id,
+            StockTicketStatusId = toStatusId,
+            SortId = 1,
+            Created = ticket.Created,
+            CreatedBy = ticket.CreatedBy,
+            IsDeleted = false
+        };
+
+        _ = await this.AddStockTicketStatusChangeAsync(statusChange);
+
+
+        return ticket;
+    }
+
+    public async Task<StockTicket> ArriveStockTicketHandler(int toStatusId, StockTicket ticket)
+    {
+
+        var statusChange = new StockTicketStatusChange
+        {
+            IsActive = true,
+            StockTicketId = ticket.Id,
+            StockTicketStatusId = toStatusId,
+            SortId = 1,
+            Created = ticket.Created,
+            CreatedBy = ticket.CreatedBy,
+            IsDeleted = false
+        };
+
+        _ = await this.AddStockTicketStatusChangeAsync(statusChange);
+
+
+        return ticket;
+    }
+    public async Task<StockTicket> DispatchStockTicketHandler(int toStatusId, StockTicket ticket)
+    {
+
+        var statusChange = new StockTicketStatusChange
+        {
+            IsActive = true,
+            StockTicketId = ticket.Id,
+            StockTicketStatusId = toStatusId,
+            SortId = 1,
+            Created = ticket.Created,
+            CreatedBy = ticket.CreatedBy,
+            IsDeleted = false
+        };
+
+        _ = await this.AddStockTicketStatusChangeAsync(statusChange);
+
+
+        return ticket;
+    }
+
+    public async Task<StockTicket> ApprovalSubmissionHandler(int toStatusId, StockTicket ticket)
+    {
+
+        var statusChange = new StockTicketStatusChange
+        {
+            IsActive = true,
+            StockTicketId = ticket.Id,
+            StockTicketStatusId = toStatusId,
+            SortId = 1,
+            Created = ticket.Created,
+            CreatedBy = ticket.CreatedBy,
+            IsDeleted = false
+        };
+
+        _ = await this.AddStockTicketStatusChangeAsync(statusChange);
+
+
+        return ticket;
+    }
+
+    public async Task<StockTicket> ProcessApprovalSubmissionHandler(int toStatusId, StockTicket ticket)
+    {
+
+        var statusChange = new StockTicketStatusChange
+        {
+            IsActive = true,
+            StockTicketId = ticket.Id,
+            StockTicketStatusId = toStatusId,
+            SortId = 1,
+            Created = ticket.Created,
+            CreatedBy = ticket.CreatedBy,
+            IsDeleted = false
+        };
+
+        _ = await this.AddStockTicketStatusChangeAsync(statusChange);
+
+
+        return ticket;
+    }
+
+    public async Task<StockTicket> CreateTOHandler(int toStatusId, StockTicket ticket)
+    {
+
+        var statusChange = new StockTicketStatusChange
+        {
+            IsActive = true,
+            StockTicketId = ticket.Id,
+            StockTicketStatusId = toStatusId,
+            SortId = 1,
+            Created = ticket.Created,
+            CreatedBy = ticket.CreatedBy,
+            IsDeleted = false
+        };
+
+        _ = await this.AddStockTicketStatusChangeAsync(statusChange);
+
+
+        return ticket;
+    }
+
+    public async Task<StockTicket> CancelTOHandler(int toStatusId, StockTicket ticket)
+    {
+
+        var statusChange = new StockTicketStatusChange
+        {
+            IsActive = true,
+            StockTicketId = ticket.Id,
+            StockTicketStatusId = toStatusId,
+            SortId = 1,
+            Created = ticket.Created,
+            CreatedBy = ticket.CreatedBy,
+            IsDeleted = false
+        };
+
+        _ = await this.AddStockTicketStatusChangeAsync(statusChange);
+
+
+        return ticket;
+    }
+
+    public async Task<StockTicket> ReActivatePickSlipHandler(int toStatusId, StockTicket ticket)
+    {
+
+        var statusChange = new StockTicketStatusChange
+        {
+            IsActive = true,
+            StockTicketId = ticket.Id,
+            StockTicketStatusId = toStatusId,
+            SortId = 1,
+            Created = ticket.Created,
+            CreatedBy = ticket.CreatedBy,
+            IsDeleted = false
+        };
+
+        _ = await this.AddStockTicketStatusChangeAsync(statusChange);
+
+
+        return ticket;
+    }
+
+    public async void NotifyApprovalConfirmationHandler(bool approved, bool rejected)
+    {
+
+    }
 }

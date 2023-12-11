@@ -17,9 +17,7 @@
 
   <ItemGroup>
     <Folder Include="Command\CRMCase\" />
-    <Folder Include="Command\StockTicket\" />
     <Folder Include="Handler\CRMCase\" />
-    <Folder Include="Handler\StockTicket\" />
     <Folder Include="Query\CRMCase\" />
     <Folder Include="Query\StockTicket\" />
   </ItemGroup>
