@@ -6,7 +6,7 @@ namespace OMS.WMS.Inventory.Api.Request
     {
         public string? Code { get; set; }
         public string? Description { get; set; }
-        public string? CurrencyCode { get; set; }
+        public int? CurrencyId { get; set; }
         public bool EnforceUniqueness { get; set; }
         public Guid SupplierId { get; set; }
         public int ProductClassId { get; set; }
@@ -19,7 +19,7 @@ namespace OMS.WMS.Inventory.Api.Request
         public Guid ProductId { get; set; }
         public string? Code { get; set; }
         public string? Description { get; set; }
-        public string? CurrencyCode { get; set; }
+        public int? CurrencyId { get; set; }
         public bool? EnforceUniqueness { get; set; }
         public Guid? SupplierId { get; set; }
         public int? ProductClassId { get; set; }
