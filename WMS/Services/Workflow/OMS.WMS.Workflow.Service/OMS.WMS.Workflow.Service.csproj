@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MediatR" Version="12.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\OMS.WMS.Workflow.Data\OMS.WMS.Workflow.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Command\CRMCase\" />
+    <Folder Include="Command\StockTicket\" />
+    <Folder Include="Handler\CRMCase\" />
+    <Folder Include="Handler\StockTicket\" />
+    <Folder Include="Query\CRMCase\" />
+    <Folder Include="Query\StockTicket\" />
+  </ItemGroup>
+
+</Project>
