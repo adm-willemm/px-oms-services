@@ -19,9 +19,9 @@ public class CompanyService : ICompanyService
     private readonly OMSWMSDbContext _context;
 
     private readonly IRepositoryService<Company> _repositoryService;
-    private readonly IRepositoryService<CompanyAddress> _companyAddressesService;
+    //private readonly IRepositoryService<CompanyAddress> _companyAddressesService;
     private readonly IRepositoryService<CompanyType> _companyTypeService;
-    private readonly IRepositoryService<CompanyContactPerson> _companyContactPersonsService;
+    //private readonly IRepositoryService<CompanyContactPerson> _companyContactPersonsService;
     private readonly IRepositoryService<BusinessCategory> _businessCategoriesService;
 
     private readonly IRepositoryService<Bank> _bankService;
@@ -32,10 +32,10 @@ public class CompanyService : ICompanyService
     public CompanyService(
             OMSWMSDbContext context,
             IRepositoryService<Company> repositoryService,
-            IRepositoryService<CompanyAddress> companyAddressesService,
+            //IRepositoryService<CompanyAddress> companyAddressesService,
             IRepositoryService<CompanyType> companyTypeService,
             IRepositoryService<BusinessCategory> businessCategoriesService,
-            IRepositoryService<CompanyContactPerson> companyContactPersonsService,
+            //IRepositoryService<CompanyContactPerson> companyContactPersonsService,
             IRepositoryService<Bank> bankService,
             IRepositoryService<BankAccountType> bankAccountTypeService,
             IRepositoryService<BankBranch> bankBranchService,
@@ -43,9 +43,9 @@ public class CompanyService : ICompanyService
     {
         _context = context;
         _repositoryService = repositoryService;
-        _companyAddressesService = companyAddressesService;
+        //_companyAddressesService = companyAddressesService;
         _companyTypeService = companyTypeService;
-        _companyContactPersonsService = companyContactPersonsService;
+        //_companyContactPersonsService = companyContactPersonsService;
         _bankService = bankService;
         _bankAccountTypeService = bankAccountTypeService;
         _bankBranchService = bankBranchService;
@@ -128,27 +128,27 @@ public class CompanyService : ICompanyService
 
         return null;
     }
-    public async Task<CompanyAddress> CreateCompanyAddress(CompanyAddress model)
-    {
-        if (model == null)
-            throw new ArgumentNullException(nameof(model));
+    //public async Task<CompanyAddress> CreateCompanyAddress(CompanyAddress model)
+    //{
+    //    if (model == null)
+    //        throw new ArgumentNullException(nameof(model));
 
-        //await _context.CompanyAddresses.AddAsync(model);
-        if (await _context.SaveChangesAsync() == 1)
-            return model;
+    //    //await _context.CompanyAddresses.AddAsync(model);
+    //    if (await _context.SaveChangesAsync() == 1)
+    //        return model;
 
-        return null;
-    }
-    public async Task<CompanyContactPerson> CreateCompanyContactPerson(CompanyContactPerson model)
-    {
-        if (model == null)
-            throw new ArgumentNullException(nameof(model));
+    //    return null;
+    //}
+    //public async Task<CompanyContactPerson> CreateCompanyContactPerson(CompanyContactPerson model)
+    //{
+    //    if (model == null)
+    //        throw new ArgumentNullException(nameof(model));
 
-        //await _context.CompanyContactPeople.AddAsync(model);
-        await _context.SaveChangesAsync();
+    //    //await _context.CompanyContactPeople.AddAsync(model);
+    //    await _context.SaveChangesAsync();
 
-        return model;
-    }
+    //    return model;
+    //}
 
     public async Task<bool> UpdateCompany(Company model)
     {
@@ -159,24 +159,24 @@ public class CompanyService : ICompanyService
 
         return await _context.SaveChangesAsync() > 0;
     }
-    public async Task<bool> UpdateCompanyAddress(CompanyAddress model)
-    {
-        if (model == null)
-            throw new ArgumentNullException(nameof(model));
+    //public async Task<bool> UpdateCompanyAddress(CompanyAddress model)
+    //{
+    //    if (model == null)
+    //        throw new ArgumentNullException(nameof(model));
 
-        //_context.CompanyAddresses.Update(model);
+    //    //_context.CompanyAddresses.Update(model);
 
-        return await _context.SaveChangesAsync() > 0;
-    }
-    public async Task<bool> UpdateCompanyContact(CompanyContactPerson model)
-    {
-        if (model == null)
-            throw new ArgumentNullException(nameof(model));
+    //    return await _context.SaveChangesAsync() > 0;
+    //}
+    //public async Task<bool> UpdateCompanyContact(CompanyContactPerson model)
+    //{
+    //    if (model == null)
+    //        throw new ArgumentNullException(nameof(model));
 
-        //_context.CompanyContactPeople.Update(model);
+    //    //_context.CompanyContactPeople.Update(model);
 
-        return await _context.SaveChangesAsync() > 0;
-    }
+    //    return await _context.SaveChangesAsync() > 0;
+    //}
 
     public async Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter, CancellationToken token = default)
     {
@@ -247,20 +247,20 @@ public class CompanyService : ICompanyService
 
     public async Task<IEnumerable<BusinessCategory>> GetBusinessCategories()
         => await _businessCategoriesService.GetAsync(filter: e => e.IsActive);
-    public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)
-        => await _companyAddressesService.GetSingleAsync(
-                            includeFunc: query => query.Include(e => e.AddressType).Include(e => e.Address),
-                            filter: e => e.CompanyId == companyId && e.AddressId == addressId && e.AddressTypeId == addressTypeId);
-    public async Task<IEnumerable<CompanyAddress>> GetCompanyAddresses(Guid companyId)
-        => await _companyAddressesService.GetAsync(
-                            includeFunc: query => query.Include(e => e.AddressType).Include(e => e.Address),
-                            filter: e => e.CompanyId == companyId);
-    public async Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId)
-        => await _companyContactPersonsService.GetSingleAsync(filter: e => e.CompanyId == companyId && e.PersonId == personId && e.ContactTypeId == contactTypeId);
-    public async Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId)
-        => await _companyContactPersonsService.GetAsync(
-                            includeFunc: query => query.Include(e => e.Person).Include(e => e.ContactType),
-                            filter: e => e.CompanyId == companyId);
+    //public async Task<CompanyAddress> GetCompanyAddress(Guid companyId, Guid addressId, int addressTypeId)
+    //    => await _companyAddressesService.GetSingleAsync(
+    //                        includeFunc: query => query.Include(e => e.AddressType).Include(e => e.Address),
+    //                        filter: e => e.CompanyId == companyId && e.AddressId == addressId && e.AddressTypeId == addressTypeId);
+    //public async Task<IEnumerable<CompanyAddress>> GetCompanyAddresses(Guid companyId)
+    //    => await _companyAddressesService.GetAsync(
+    //                        includeFunc: query => query.Include(e => e.AddressType).Include(e => e.Address),
+    //                        filter: e => e.CompanyId == companyId);
+    //public async Task<CompanyContactPerson> GetCompanyContactPerson(Guid companyId, Guid personId, int contactTypeId)
+    //    => await _companyContactPersonsService.GetSingleAsync(filter: e => e.CompanyId == companyId && e.PersonId == personId && e.ContactTypeId == contactTypeId);
+    //public async Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId)
+    //    => await _companyContactPersonsService.GetAsync(
+    //                        includeFunc: query => query.Include(e => e.Person).Include(e => e.ContactType),
+    //                        filter: e => e.CompanyId == companyId);
 
     public async Task<CompanyBankDetail> CreateCompanyBankDetail(CompanyBankDetail model)
     {
