@@ -635,11 +635,6 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
     public string IMEI_2 { get; set; } = null!;
     public string StatusDescription { get; set; } = "";
     public string push_token { get; set; } = "";
-
-    [JsonIgnore]
-    public virtual DeviceStatus DeviceStatus { get; set; } = null!;
-    [JsonIgnore]
-    public virtual Person Person { get; set; } = null!;
 }
 public class DeviceStatusDto : BaseDtoReferenceType<DeviceStatusDto, Entities.DeviceStatus>
 {
