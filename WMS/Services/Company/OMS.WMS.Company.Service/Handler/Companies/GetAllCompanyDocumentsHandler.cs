@@ -15,12 +15,12 @@ public class GetAllCompanyDocumentsHandler : IRequestHandler<Query.Company.GetAl
     public async Task<OMSResponse> Handle(Query.Company.GetAllCompanyDocumentsQuery query, CancellationToken token = default)
     {
         var response = await _companyService.GetAllCompanyDocuments(query.pagination, query.Filter, token);
-        var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.CompanyDocumentDto>>();
+        //var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.CompanyDocumentDto>>();
 
         return OMSResponse.CustomExistsResponse(
                     new
                     {
-                        Data = data,
+                        Data = response.EntityData,
                         CurrentPage = query.pagination.Page,
                         PageSize = query.pagination.PageSize,
                         OrderBy = query.pagination.SortBy,

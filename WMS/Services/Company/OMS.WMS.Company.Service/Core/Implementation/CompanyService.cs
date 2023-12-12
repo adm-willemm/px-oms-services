@@ -429,19 +429,6 @@ public class CompanyService : ICompanyService
 
     public async Task<PageData<CompanyDocument>> GetAllCompanyDocuments(PaginationModel pagination, GetCompanyDocumentsFilter filter, CancellationToken token = default)
     {
-        
-        
-        //if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)
-        //{
-        //    var companyDocuments = await _companyDocumentService.GetPagedAsync(pagination, filter: e => e.CompanyId == filter.CompanyId, includeFunc: query => query.ExtendCompanyDocumentIncludes(),
-        //                                                     pagination.SortBy);
-            
-        //    foreach(var companyDocument in companyDocuments.EntityData)
-        //    {
-        //        companyDocument.Document
-        //    }
-        //}
-
         Expression<Func<CompanyDocument, bool>> query_filter = BuildFilterParams(filter);
         return await _companyDocumentService.GetPagedAsync(
                                 pagination, query_filter,
