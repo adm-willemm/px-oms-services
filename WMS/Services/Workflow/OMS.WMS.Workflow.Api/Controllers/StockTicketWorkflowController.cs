@@ -26,14 +26,14 @@ public class StockTicketWorkflowController : ControllerBase
         _configuration = configuration;
     }
 
-    [HttpGet, Route("GetStockTicketWorkflowsByProcessTypeCodeAndFromStatusId/{processTypeCode}/status/{fromStatusId}")]
+    [HttpGet, Route("GetStockTicketWorkflowsByProcessTypeCodeAndFromStatusId/{processTypeCode}/fromStatus/{fromStatusId}")]
     public async Task<IActionResult> GetStockTicketWorkflowsByProcessTypeCodeAndFromStatusId(string processTypeCode, int fromStatusId, CancellationToken token = default)
     {
         var response = await _mediator.Send(new GetStockTicketWorkflowsByProcessTypeCodeAndFromStatusIdQuery(processTypeCode, fromStatusId), token);
         return StatusCode(response.ResponseCode, response);
     }
 
-    [HttpPost, Route("ProcessStockTicketWorkflow/{stockTicketWorkflowActionCode}")]
+    [HttpPost, Route("ProcessStockTicketWorkflow/{stockTicketWorkflowActionCode}/toStatus/{toStatusId}")]
     public async Task<IActionResult> ProcessStockTicketWorkflow([FromQuery] StockTicketDto model, string stockTicketWorkflowActionCode, int toStatusId, CancellationToken token = default)
     {
         var response = await _mediator.Send(new ProcessStockTicketWorkflowCommand(model, stockTicketWorkflowActionCode, toStatusId), token);
