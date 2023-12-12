@@ -88,4 +88,12 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new ExportCompanyCsvQuery(request.Pagination, request.Filter));
         return File(response.Content, response.ContentType, response.FileName);
     }
+
+    [Produces("application/json")]
+    [HttpPut, Route("{companyId}/UpdateCompanyVatRegNumber/{vatRegNumber}")]
+    public async Task<IActionResult> UpdateCompanyVatRegNumber(Guid companyId, string vatRegNumber)
+    {
+        var response = await _mediator.Send(new UpdateCompanyVatRegNumberCommand(companyId, vatRegNumber));
+        return StatusCode(response.ResponseCode, response);
+    }
 }
