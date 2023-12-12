@@ -31,6 +31,8 @@ public partial class Person
 
     public string? Department { get; set; }
 
+    public Guid? ids_usr_sub { get; set; }
+
     public int? mig_comp_id { get; set; }
 
     public int? mig_pers_id { get; set; }
@@ -65,13 +67,15 @@ public partial class Person
 
     public virtual Designation? Designation { get; set; }
 
-    public virtual Gender Gender { get; set; } = null!;
+    public virtual ICollection<Device> Devices { get; } = new List<Device>();
 
-    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
+    public virtual Gender Gender { get; set; } = null!;
 
     public virtual Title Title { get; set; } = null!;
 
     public virtual UserProfile? UserProfile { get; set; }
+
+    public virtual Warehouse? Warehouse { get; set; }
 
     public virtual ICollection<CRMTeam> CRMTeams { get; } = new List<CRMTeam>();
 

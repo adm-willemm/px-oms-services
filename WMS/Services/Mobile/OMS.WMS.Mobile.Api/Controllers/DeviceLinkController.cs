@@ -28,8 +28,8 @@ public class DeviceLinkController : ControllerBase
 
     #endregion
 
-    [HttpPost("InitiateLink/{pid}")]
-    public async Task<IActionResult> InitiateLink(string pid, CancellationToken token = default)
+    [HttpPost("Initiate/{pid}")]
+    public async Task<IActionResult> Initiate(string pid, CancellationToken token = default)
     {
         try
         {
@@ -53,8 +53,8 @@ public class DeviceLinkController : ControllerBase
             return BadRequest(new InitDeviceLinkResponse { StatusCode = HttpStatusCode.InternalServerError, Error = ex });
         }
     }
-    [HttpPost("CompleteLink")]
-    public async Task<IActionResult> CompleteLink([FromBody] CompleteLinkRequest request, CancellationToken token = default)
+    [HttpPost("Complete")]
+    public async Task<IActionResult> Complete([FromBody] CompleteLinkRequest request, CancellationToken token = default)
     {
         try
         {

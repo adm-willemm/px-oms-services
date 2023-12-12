@@ -46,13 +46,13 @@ public class GetDevicesHandler : IRequestHandler<GetDevicesQuery, BuildingBlocks
         {
             predicate = predicate.And(e => e.Id == filter.Id);
         }
-        if (filter.WarehouseId.HasValue && filter.WarehouseId != Guid.Empty)
-        {
-            predicate = predicate.And(e => e.PersonDevices.All(pd => pd.WarehouseId == filter.WarehouseId));
-        }
         if (filter.PersonId.HasValue && filter.PersonId != Guid.Empty)
         {
-            predicate = predicate.And(e => e.PersonDevices.All(pd => pd.PersonId == filter.PersonId));
+            predicate = predicate.And(e => e.Person.Id == filter.PersonId);
+        }
+        if (filter.WarehouseId.HasValue && filter.WarehouseId != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.Person.Warehouses.All(pd => pd.Id == filter.WarehouseId));
         }
         if (filter.DeviceStatusId != null && filter.DeviceStatusId.Length > 0 && filter.DeviceStatusId.All(e => e != 0))
         {
@@ -75,22 +75,17 @@ public class GetDevicesHandler : IRequestHandler<GetDevicesQuery, BuildingBlocks
             predicate = predicate.And(e => e.IMEI_2.Contains(filter.IMEI_2));
         }
 
+        if (!string.IsNullOrEmpty(filter.PersonName))
+        {
+            predicate = predicate.And(e => e.Person.FirstName.ToLower().Contains(filter.PersonName.ToLower()) ||
+                                            e.Person.Surname.ToLower().Contains(filter.PersonName.ToLower()));
+        }
         if (!string.IsNullOrEmpty(filter.WarehouseName))
         {
             predicate = predicate.And(
-                            e => e.PersonDevices.All(
-                                        pd => 
-                                            pd.Person !=null && 
-                                            (pd.Person.FirstName.ToLower().Contains(filter.PersonName.ToLower()) || 
-                                            pd.Person.Surname.ToLower().Contains(filter.PersonName.ToLower()))));
-        }
-        if (!string.IsNullOrEmpty(filter.PersonName))
-        {
-            predicate = predicate.And(
-                            e => e.PersonDevices.All(
-                                        pd =>
-                                            pd.Warehouse != null &&
-                                            (pd.Warehouse.Description.ToLower().Contains(filter.WarehouseName.ToLower()))));
+                            e => e.Person.Warehouses.FirstOrDefault(
+                                        wh =>
+                                            wh.Description.ToLower().Contains(filter.WarehouseName.ToLower())) != null);
         }
 
         return predicate;
