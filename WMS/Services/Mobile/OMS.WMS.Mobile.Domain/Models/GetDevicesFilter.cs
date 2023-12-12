@@ -9,12 +9,12 @@ public class GetDevicesFilter
     public Guid? WarehouseId { get; set; }
     public Guid? PersonId { get; set; }
     public int[] DeviceStatusId { get; set; } = new int[] { };
-    public string PersonName { get; set; } = "";
-    public string WarehouseName { get; set; } = "";
     public string DeviceName { get; set; } = "";
     public string SerialNo { get; set; } = "";
     public string IMEI_1 { get; set; }= "";
     public string IMEI_2 { get; set; }= "";
+    public string PersonName { get; set; } = "";
+    public string WarehouseName { get; set; } = "";
 
     public bool MustApplyFilter()
         => Id.HasValue && (Id.Value != Guid.Empty) ||

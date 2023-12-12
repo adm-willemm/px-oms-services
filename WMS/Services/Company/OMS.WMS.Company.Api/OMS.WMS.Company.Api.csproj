@@ -10,6 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Controllers\CompanyAddressController.cs" />
     <Compile Remove="Controllers\ContactsController.cs" />
   </ItemGroup>
 

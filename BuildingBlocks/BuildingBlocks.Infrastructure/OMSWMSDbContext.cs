@@ -78,7 +78,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
-    public virtual DbSet<CRMTeam> CRMTeams { get; set; }    
+    public virtual DbSet<CRMTeam> CRMTeams { get; set; }
 
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
@@ -163,10 +163,6 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<PaymentMethod> PaymentMethods { get; set; }
 
     public virtual DbSet<Person> People { get; set; }
-
-    public virtual DbSet<PersonAddress> PersonAddresses { get; set; }
-
-    public virtual DbSet<PersonDevice> PersonDevices { get; set; }
 
     public virtual DbSet<Photo> Photos { get; set; }
 
@@ -882,7 +878,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });       
+        });
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -1207,11 +1203,19 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.YearClass)
                 .HasMaxLength(10)
                 .HasDefaultValueSql("('')");
+            entity.Property(e => e.push_token)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.DeviceStatus).WithMany(p => p.Devices)
                 .HasForeignKey(d => d.DeviceStatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Device_DeviceStatus");
+
+            entity.HasOne(d => d.Person).WithMany(p => p.Devices)
+                .HasForeignKey(d => d.PersonId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Device_Person");
         });
 
         modelBuilder.Entity<DeviceStatus>(entity =>
@@ -1770,35 +1774,6 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("PersonId", "CompanyId");
                         j.ToTable("CompanyPerson", "crm");
                     });
-        });
-
-        modelBuilder.Entity<PersonAddress>(entity =>
-        {
-            entity.HasKey(e => new { e.PersonId, e.AddressId });
-
-            entity.ToTable("PersonAddress", "crm");
-        });
-
-        modelBuilder.Entity<PersonDevice>(entity =>
-        {
-            entity.HasKey(e => new { e.PersonId, e.DeviceId, e.WarehouseId }).HasName("PK_PersonDevice_1");
-
-            entity.ToTable("PersonDevice", "mob");
-
-            entity.HasOne(d => d.Device).WithMany(p => p.PersonDevices)
-                .HasForeignKey(d => d.DeviceId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_PersonDevice_Device");
-
-            entity.HasOne(d => d.Person).WithMany(p => p.PersonDevices)
-                .HasForeignKey(d => d.PersonId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_PersonDevice_Person");
-
-            entity.HasOne(d => d.Warehouse).WithMany(p => p.PersonDevices)
-                .HasForeignKey(d => d.WarehouseId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_PersonDevice_Warehouse");
         });
 
         modelBuilder.Entity<Photo>(entity =>
@@ -2835,6 +2810,10 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.ToTable("Warehouse", "wms");
 
+            entity.HasIndex(e => e.PersonId, "IX_WH_PersonId")
+                .IsUnique()
+                .HasFilter("([PersonId] IS NOT NULL)");
+
             entity.HasIndex(e => e.WarehouseTypeId, "IX_Warehouse_WarehouseTypeId");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
@@ -2854,12 +2833,15 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.Company).WithMany(p => p.Warehouses)
                 .HasForeignKey(d => d.CompanyId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Warehouse_Company");
 
             entity.HasOne(d => d.ParentWarehouse).WithMany(p => p.InverseParentWarehouse)
                 .HasForeignKey(d => d.ParentWarehouseId)
                 .HasConstraintName("FK_Warehouse_Warehouse");
+
+            entity.HasOne(d => d.Person).WithOne(p => p.Warehouse)
+                .HasForeignKey<Warehouse>(d => d.PersonId)
+                .HasConstraintName("FK_Warehouse_Person");
 
             entity.HasOne(d => d.Region).WithMany(p => p.Warehouses)
                 .HasForeignKey(d => d.RegionId)

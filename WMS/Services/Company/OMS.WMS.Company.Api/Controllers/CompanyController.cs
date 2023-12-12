@@ -93,6 +93,21 @@ public class CompanyController : ControllerBase
     public async Task<IActionResult> GetCompanyDocuments([FromBody] GetCompanyDocumentsRequest request, CancellationToken token = default)
     {
         var response = await _mediator.Send(new GetAllCompanyDocumentsQuery(request.Pagination, request.Filter), token);
+    }
+    
+    [Produces("application/json")]
+    [HttpGet, Route("GetCompanyAddresses/{companyId}")]
+    public async Task<IActionResult> GetCompanyAddresses(Guid companyId)
+    {
+        var response = await _mediator.Send(new GetAllCompanyAddressesByCompanyIdQuery(companyId));
+        return StatusCode(response.ResponseCode, response);
+    }
+    
+    [Produces("application/json")]
+    [HttpPut, Route("{companyId}/UpdateCompanyVatRegNumber/{vatRegNumber}")]
+    public async Task<IActionResult> UpdateCompanyVatRegNumber(Guid companyId, string vatRegNumber)
+    {
+        var response = await _mediator.Send(new UpdateCompanyVatRegNumberCommand(companyId, vatRegNumber));
         return StatusCode(response.ResponseCode, response);
     }
 }

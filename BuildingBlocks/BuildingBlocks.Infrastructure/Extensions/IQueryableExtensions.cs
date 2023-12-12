@@ -96,6 +96,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         {
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.CompanyType)
+                        .Include(c =>c.Addresses)
                         .Include(c => c.RetailerProfile)
                         .Include(c => c.Supplier)
                         .Include(c => c.Courier)
@@ -145,7 +146,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         {
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.InverseParentWarehouse)
-                        .Include(c => c.PersonDevices)
+                        .Include(c => c.Person)
                         .Include(c => c.ParentWarehouse)
                         .Include(c => c.Region).ThenInclude(c => c.Province)
                         .Include(c => c.WarehouseBarcodes)
@@ -186,7 +187,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <returns>modified query</returns>
         public static IQueryable<Device> ExtendDeviceIncludes(this IQueryable<Device> query)
         {
-            return query.Include(c => c.PersonDevices)
+            return query.Include(c => c.Person)
                         .Include(c => c.DeviceStatus)
                         .Include(c => c.DeviceType);
         }

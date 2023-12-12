@@ -3,7 +3,7 @@ using Mapster;
 
 namespace OMS.WMS.Mobile.Domain.Models;
 
-public class InitDeviceLinkHandler : MediatR.IRequestHandler<InitDeviceLinkCommand, BuildingBlocks.Domain.Models.PersonDeviceDto>
+public class InitDeviceLinkHandler : MediatR.IRequestHandler<InitDeviceLinkCommand, PersonDeviceModel>
 {
     private readonly Services.IDataService _dataService;
 
@@ -12,7 +12,7 @@ public class InitDeviceLinkHandler : MediatR.IRequestHandler<InitDeviceLinkComma
         _dataService = datasvc;
     }
 
-    public async Task<BuildingBlocks.Domain.Models.PersonDeviceDto> Handle(InitDeviceLinkCommand command, CancellationToken token)
+    public async Task<PersonDeviceModel> Handle(InitDeviceLinkCommand command, CancellationToken token)
     {
         /// todo: 
         ///     1. validate pid exists as a person
@@ -26,6 +26,6 @@ public class InitDeviceLinkHandler : MediatR.IRequestHandler<InitDeviceLinkComma
 
         var personDevice = await _dataService.CreateDeviceLink(command.pid, token);
 
-        return personDevice.Adapt<BuildingBlocks.Domain.Models.PersonDeviceDto>();
+        return personDevice;
     }
 }

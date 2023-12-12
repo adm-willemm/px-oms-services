@@ -60,7 +60,6 @@ public class DocumentService : IDocumentService
         var crmCaseDocument = new CRMCaseDocument
         {
             CRMCaseId = crmcid,
-            CRMCaseDocumentStatusId = 1,
             ReferenceNo = storedItem.ReferenceId.Value,
             Document = new Document
             {
