@@ -7,7 +7,9 @@ public partial class Warehouse
 {
     public Guid Id { get; set; }
 
-    public Guid CompanyId { get; set; }
+    public Guid? CompanyId { get; set; }
+
+    public Guid? PersonId { get; set; }
 
     public Guid? RegionId { get; set; }
 
@@ -23,7 +25,7 @@ public partial class Warehouse
 
     public string? Notes { get; set; }
 
-    public int? SageEvoTypeId { get; set; }
+    public int SageEvoTypeId { get; set; }
 
     public bool CanReceivePR { get; set; }
 
@@ -57,7 +59,7 @@ public partial class Warehouse
 
     public virtual ICollection<ApprovalHeader> ApprovalHeaders { get; } = new List<ApprovalHeader>();
 
-    public virtual Company Company { get; set; } = null!;
+    public virtual Company? Company { get; set; }
 
     public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
 
@@ -67,7 +69,7 @@ public partial class Warehouse
 
     public virtual Warehouse? ParentWarehouse { get; set; }
 
-    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
+    public virtual Person? Person { get; set; }
 
     public virtual Region? Region { get; set; }
 

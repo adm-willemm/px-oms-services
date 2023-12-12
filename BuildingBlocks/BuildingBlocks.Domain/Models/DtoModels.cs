@@ -618,6 +618,8 @@ public class DesignationDto : BaseDtoReferenceType<DesignationDto, Entities.Desi
 }
 public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
 {
+
+    public Guid PersonId { get; set; }
     public int DeviceStatusId { get; set; }
     public string SerialNo { get; set; } = null!;
     public string Brand { get; set; } = null!;
@@ -632,6 +634,12 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
     public string IMEI_1 { get; set; } = null!;
     public string IMEI_2 { get; set; } = null!;
     public string StatusDescription { get; set; } = "";
+    public string push_token { get; set; } = "";
+
+    [JsonIgnore]
+    public virtual DeviceStatus DeviceStatus { get; set; } = null!;
+    [JsonIgnore]
+    public virtual Person Person { get; set; } = null!;
 }
 public class DeviceStatusDto : BaseDtoReferenceType<DeviceStatusDto, Entities.DeviceStatus>
 {
@@ -879,56 +887,39 @@ public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public string? PassportNumber { get; set; } = null!;
     public string? EmployeeNumber { get; set; } = null!;
     public string Department { get; set; } = null!;
-    public int? mig_pers_id { get; set; }
+    public Guid? ids_usr_sub { get; set; }
 
-    [JsonIgnore]
-    public IList<ApprovalRequiredAuthDto> ApprovalRequiredAuths { get; set; } = new List<ApprovalRequiredAuthDto>();
-    [JsonIgnore]
-    public IList<CRMCaseAssignedToUserDto> CRMCaseAssignedToUsers { get; set; } = new List<CRMCaseAssignedToUserDto>();
-    [JsonIgnore]
-    public IList<CRMCaseStatusChangeDto> CRMCaseStatusChanges { get; set; } = new List<CRMCaseStatusChangeDto>();
-    [JsonIgnore]
-    public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();    
-    //[JsonIgnore]
-    //public IList<CompanyContactPersonDto> CompanyContactPeople { get; set; } = new List<CompanyContactPersonDto>();
-    [JsonIgnore]
-    public IList<CourierDriverDto> CourierDrivers { get; set; } = new List<CourierDriverDto>();
-    [JsonIgnore]
-    public DesignationDto? Designation { get; set; } = null!;
-    [JsonIgnore]
-    public GenderDto? Gender { get; set; } = null!;
-    //[JsonIgnore]
-    //public IList<PersonContactDetailDto>? PersonContactDetails { get; } = null;
-    [JsonIgnore]
-    public IList<PersonDeviceDto>? PersonDevices { get; } = null;
+    public IList<AddressDto> Addresses { get; } = new List<AddressDto>();
 
-    [JsonIgnore]
-    public TitleDto? Title { get; set; } = null!;
-    [JsonIgnore]
-    public UserProfileDto? UserProfile { get; set; }
-    [JsonIgnore]
-    public IList<CRMTeamDto> CRMTeams { get; set; } = new List<CRMTeamDto>();
-    [JsonIgnore]
-    public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
-    [JsonIgnore]
-    public IList<AddressDto>? Addresses { get; set; }
-}
-//public partial class PersonContactDetailDto : BaseDtoType<PersonContactDetailDto, Entities.PersonContactDetail>
-//{
-//    public Guid PersonId { get; set; }
-//    public Guid ContactDetailId { get; set; }
-//    public bool IsPrimary { get; set; }
+    public IList<ApprovalRequiredAuthDto> ApprovalRequiredAuths { get; } = new List<ApprovalRequiredAuthDto>();
 
-//    public ContactDetailDto ContactDetail { get; set; } = null!;
-//    public PersonDto Person { get; set; } = null!;
-//}
-public partial class PersonDeviceDto : BaseDtoType<PersonDeviceDto, Entities.PersonDevice>
-{
-    public Guid ids_usr_sub { get; set; } = Guid.Empty;
-    public Guid push_token { get; set; } = Guid.Empty;
-    public Guid PersonId { get; set; }
-    public Guid DeviceId { get; set; }
-    public Guid WarehouseId { get; set; }
+    public IList<CRMCaseAssignedToUserDto> CRMCaseAssignedToUsers { get; } = new List<CRMCaseAssignedToUserDto>();
+
+    public IList<CRMCaseStatusChangeDto> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChangeDto>();
+
+    public IList<CRMCaseDto> CRMCases { get; } = new List<CRMCaseDto>();
+
+    public IList<ContactDetailDto> ContactDetails { get; } = new List<ContactDetailDto>();
+
+    public IList<CourierDriverDto> CourierDrivers { get; } = new List<CourierDriverDto>();
+
+    public virtual DesignationDto? Designation { get; set; }
+
+    public IList<DeviceDto> Devices { get; } = new List<DeviceDto>();
+
+    public virtual GenderDto Gender { get; set; } = null!;
+
+    public virtual TitleDto Title { get; set; } = null!;
+
+    public virtual UserProfileDto? UserProfile { get; set; }
+
+    public virtual WarehouseDto? Warehouse { get; set; }
+
+    public IList<CRMTeamDto> CRMTeams { get; } = new List<CRMTeamDto>();
+
+    public IList<CompanyDto> Companies { get; } = new List<CompanyDto>();
+
+    public IList<CompanyDto> CompaniesNavigation { get; } = new List<CompanyDto>();
 }
 public class PhotoDto : BaseDtoType<PhotoDto, Entities.Photo>
 {
@@ -1547,7 +1538,8 @@ public partial class UserProfileDto : BaseDtoReferenceType<UserProfileDto, Entit
 }
 public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
 {
-    public Guid CompanyId { get; set; }
+    public Guid? CompanyId { get; set; }
+    public Guid? PersonId { get; set; }
     public Guid RegionId { get; set; }
     public int WarehouseTypeId { get; set; }
     public Guid? ParentWarehouseId { get; set; }
@@ -1563,41 +1555,39 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     public bool AllowSellFrom { get; set; }
     public bool AllowNegativeStock { get; set; }
     public bool AllowBinLocations { get; set; }
-    public int? mig_wh_id { get; set; }
 
     [JsonIgnore]
-    public IList<ApprovalHeaderDto> ApprovalHeaders { get; set; } = new List<ApprovalHeaderDto>();
+    public virtual ICollection<ApprovalHeader> ApprovalHeaders { get; } = new List<ApprovalHeader>();
     [JsonIgnore]
-    public CompanyDto? Company { get; set; }
+    public virtual Company? Company { get; set; }
     [JsonIgnore]
-    public IList<CourierDriverDto>? CourierDrivers { get; }
+    public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
     [JsonIgnore]
-    public IList<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
+    public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
     [JsonIgnore]
-    public IList<WarehouseDto> InverseParentWarehouse { get; set; } = new List<WarehouseDto>();
-
+    public virtual ICollection<Warehouse> InverseParentWarehouse { get; } = new List<Warehouse>();
     [JsonIgnore]
     public virtual Warehouse? ParentWarehouse { get; set; }
     [JsonIgnore]
-    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
+    public virtual Person? Person { get; set; }
     [JsonIgnore]
-    public RegionDto? Region { get; set; }
+    public virtual Region? Region { get; set; }
     [JsonIgnore]
-    public IList<StockTakeDto> StockTakes { get; set; } = new List<StockTakeDto>();
+    public virtual ICollection<StockTake> StockTakes { get; } = new List<StockTake>();
     [JsonIgnore]
-    public IList<StockTicketDto> StockTicketFromWarehouses { get; set; } = new List<StockTicketDto>();
+    public virtual ICollection<StockTicket> StockTicketFromWarehouses { get; } = new List<StockTicket>();
     [JsonIgnore]
-    public IList<StockTicketDto> StockTicketToWarehouses { get; set; } = new List<StockTicketDto>();
+    public virtual ICollection<StockTicket> StockTicketToWarehouses { get; } = new List<StockTicket>();
     [JsonIgnore]
-    public IList<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();
+    public virtual ICollection<StockTransaction> StockTransactions { get; } = new List<StockTransaction>();
     [JsonIgnore]
-    public IList<WarehouseBarcodeDto> WarehouseBarcodes { get; set; } = new List<WarehouseBarcodeDto>();
+    public virtual ICollection<WarehouseBarcode> WarehouseBarcodes { get; } = new List<WarehouseBarcode>();
     [JsonIgnore]
-    public IList<WarehouseCertificateDto> WarehouseCertificates { get; set; } = new List<WarehouseCertificateDto>();
+    public virtual ICollection<WarehouseCertificate> WarehouseCertificates { get; } = new List<WarehouseCertificate>();
     [JsonIgnore]
-    public IList<WarehouseLocationDto> WarehouseLocations { get; set; } = new List<WarehouseLocationDto>();
+    public virtual ICollection<WarehouseLocation> WarehouseLocations { get; } = new List<WarehouseLocation>();
     [JsonIgnore]
-    public WarehouseTypeDto? WarehouseType { get; set; }
+    public virtual WarehouseType WarehouseType { get; set; } = null!;
 }
 public class WarehouseBarcodeDto : BaseDtoType<WarehouseBarcodeDto, Entities.WarehouseBarcode>
 {
