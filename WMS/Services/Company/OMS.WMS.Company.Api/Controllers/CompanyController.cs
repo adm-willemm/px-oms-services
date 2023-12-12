@@ -88,4 +88,11 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new ExportCompanyCsvQuery(request.Pagination, request.Filter));
         return File(response.Content, response.ContentType, response.FileName);
     }
+
+    [HttpGet, Route("GetCompanyAddresses/{companyId}")]
+    public async Task<IActionResult> GetCompanyAddresses(Guid companyId)
+    {
+        var response = await _mediator.Send(new GetAllCompanyAddressesByCompanyIdQuery(companyId));
+        return StatusCode(response.ResponseCode, response);
+    }
 }
