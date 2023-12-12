@@ -38,6 +38,8 @@ public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
     public int? mig_addr_id { get; set; }
     public Guid? CompanyId { get; set; }
     public Guid? PersonId { get; set; }
+    public int? AddressTypeId { get; set; }
+    public bool? IsPrimary { get; set; }
 
     [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>(); 
@@ -46,7 +48,9 @@ public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
     [JsonIgnore]
     public CompanyDto? Company { get; set; }
     [JsonIgnore]
-    public PersonDto? Person { get; set; }  
+    public PersonDto? Person { get; set; }
+    [JsonIgnore]
+    public AddressTypeDto? AddressType { get; set; }
 }
 public class AddressTypeDto : BaseDtoReferenceType<AddressTypeDto, Entities.AddressType>
 {
@@ -193,7 +197,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
     [JsonIgnore]
-    public IList<AddressDto> CompanyAddresses { get; set; } = new List<AddressDto>();
+    public IList<AddressDto> Addresses { get; set; } = new List<AddressDto>();
     [JsonIgnore]
     public IList<CompanyBankDetailDto> CompanyBankDetails { get; set; } = new List<CompanyBankDetailDto>();
     //[JsonIgnore]
