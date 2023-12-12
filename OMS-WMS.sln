@@ -125,6 +125,11 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Person.Service", "WMS\Services\Person\OMS.WMS.Person.Service\OMS.WMS.Person.Service.csproj", "{AE237FF1-2C0D-4F51-A88E-B42B3C76C722}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Workflow", "Workflow", "{D4FEBC59-7A5D-40D3-B803-3881B65C21E1}"
+	ProjectSection(SolutionItems) = preProject
+		WMS\Services\Company\OMS.WMS.Company.Api\appsettings.Development.json = WMS\Services\Company\OMS.WMS.Company.Api\appsettings.Development.json
+		WMS\Services\Company\OMS.WMS.Company.Api\appsettings.json = WMS\Services\Company\OMS.WMS.Company.Api\appsettings.json
+		WMS\Services\Company\OMS.WMS.Company.Api\appsettings.Production.json = WMS\Services\Company\OMS.WMS.Company.Api\appsettings.Production.json
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Workflow.Service", "WMS\Services\Workflow\OMS.WMS.Workflow.Service\OMS.WMS.Workflow.Service.csproj", "{D29E7A77-6F5F-4971-95FD-CE701B1963D7}"
 EndProject

@@ -34,7 +34,7 @@ public class StartUp
         services.AddHttpContextAccessor();
         services.AddResponseCaching();
         services.AddDefaultCorsPolicy();
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<ProcessStockTicketHandler>());
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<ProcessStockTicketWorkflowHandler>());
         services.RegisterDatabaseService(_config);
         services.AddMapster(maxDepth: 2, withPreserve: false);
         services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
