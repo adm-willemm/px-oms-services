@@ -52,7 +52,7 @@ public class GetDevicesHandler : IRequestHandler<GetDevicesQuery, BuildingBlocks
         }
         if (filter.WarehouseId.HasValue && filter.WarehouseId != Guid.Empty)
         {
-            predicate = predicate.And(e => e.Person.Warehouses.All(pd => pd.Id == filter.WarehouseId));
+            predicate = predicate.And(e => e.Person.Warehouse.Id == filter.WarehouseId);
         }
         if (filter.DeviceStatusId != null && filter.DeviceStatusId.Length > 0 && filter.DeviceStatusId.All(e => e != 0))
         {
@@ -83,9 +83,7 @@ public class GetDevicesHandler : IRequestHandler<GetDevicesQuery, BuildingBlocks
         if (!string.IsNullOrEmpty(filter.WarehouseName))
         {
             predicate = predicate.And(
-                            e => e.Person.Warehouses.FirstOrDefault(
-                                        wh =>
-                                            wh.Description.ToLower().Contains(filter.WarehouseName.ToLower())) != null);
+                            e => e.Person.Warehouse.Description.ToLower().Contains(filter.WarehouseName.ToLower()));
         }
 
         return predicate;

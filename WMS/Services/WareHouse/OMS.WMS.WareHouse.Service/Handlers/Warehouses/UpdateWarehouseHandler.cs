@@ -23,7 +23,7 @@ public class UpdateWarehouseHandler : IRequestHandler<UpdateWarehouseCommand, OM
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var result = await _warehouseService.GetWarehouse(request.WarehouseDto.Id, request.WarehouseDto.CompanyId);
+        var result = await _warehouseService.GetWarehouse(request.WarehouseDto.Id, request.WarehouseDto.CompanyId.Value);
         if (result.IsNull())
             return OMSResponse.ErrorResponse(CustomResponseMessages.NotFound("Warehouse"));
 
