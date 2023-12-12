@@ -360,5 +360,31 @@ namespace BuildingBlocks.Infrastructure.Extensions
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.Workflow);
         }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Document> ExtendDocumentIncludes(this IQueryable<Document> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.DocumentCategory)
+                        .Include(c => c.DocumentType)
+                        .Include(c => c.CompanyDocuments);
+        }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CompanyDocument> ExtendCompanyDocumentIncludes(this IQueryable<CompanyDocument> query)
+        {
+            return query.Include(c => c.Document).ThenInclude(c => c.DocumentCategory)
+                        .Include(c => c.Document).ThenInclude(c => c.DocumentType);
+        }
     }
 }

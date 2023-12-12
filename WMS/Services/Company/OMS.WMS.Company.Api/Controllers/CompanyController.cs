@@ -89,6 +89,12 @@ public class CompanyController : ControllerBase
         return File(response.Content, response.ContentType, response.FileName);
     }
 
+    [HttpPost, Route("GetCompanyDocuments")]
+    public async Task<IActionResult> GetCompanyDocuments([FromBody] GetCompanyDocumentsRequest request, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetAllCompanyDocumentsQuery(request.Pagination, request.Filter), token);
+    }
+    
     [Produces("application/json")]
     [HttpGet, Route("GetCompanyAddresses/{companyId}")]
     public async Task<IActionResult> GetCompanyAddresses(Guid companyId)
