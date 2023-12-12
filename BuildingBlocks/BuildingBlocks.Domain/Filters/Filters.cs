@@ -1,0 +1,98 @@
+﻿
+namespace BuildingBlocks.Domain.Filters;
+
+public class GetStockTicketsFilter
+{
+    public int? StockTicketTypeId { get; set; } = null;
+    public int? StockTicketStatusId { get; set; } = null;
+    public bool? IsActive { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+    public string Description { get; set; } = "";
+
+    public string TrackingNo { get; set; } = "";
+
+    public string TicketNo { get; set; } = "";
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.StockTicketTypeId.HasValue && (this.StockTicketTypeId.Value != null) ||
+            this.StockTicketStatusId.HasValue && (this.StockTicketStatusId.Value != null) ||
+            this.IsActive.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.TrackingNo) ||
+            !string.IsNullOrEmpty(this.Description) ||
+            !string.IsNullOrEmpty(this.TicketNo);
+    }
+}
+
+public class GetStockTicketWorkflowsFilter
+{
+    public Guid? WorkflowId { get; set; } = null;
+    public int? WarehouseTypeId { get; set; } = null;
+    public bool? IsActive { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+    public string ProcessTypeCode { get; set; } = "";
+
+    public string TypicalRoleType { get; set; } = "";
+
+    public int? FromStatusId { get; set; } = null;
+
+    public int? StockTicketWorkflowActionId { get; set; } = null;
+
+    public int? ToStatusId { get; set; } = null;
+
+    public string Description { get; set; } = "";
+
+    public string ExtendedActionTypeHandler { get; set; } = "";
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.WorkflowId.HasValue && (this.WorkflowId.Value != null) ||
+            this.WarehouseTypeId.HasValue && (this.WarehouseTypeId.Value != null) ||
+             this.FromStatusId.HasValue && (this.FromStatusId.Value != null) ||
+              this.StockTicketWorkflowActionId.HasValue && (this.StockTicketWorkflowActionId.Value != null) ||
+               this.ToStatusId.HasValue && (this.ToStatusId.Value != null) ||
+            this.IsActive.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.ProcessTypeCode) ||
+            !string.IsNullOrEmpty(this.Description) ||
+            !string.IsNullOrEmpty(this.ExtendedActionTypeHandler) ||
+            !string.IsNullOrEmpty(this.TypicalRoleType);
+    }
+}
+
+public class GetCRMCaseWorkflowsFilter
+{
+    public Guid? WorkflowId { get; set; } = null;
+    public int? CRMRequestTypeId { get; set; } = null;
+    public bool? IsActive { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+    public string StepName { get; set; } = "";
+
+    public string Action { get; set; } = "";
+
+    public int? FromStatusId { get; set; } = null;
+
+    public Guid? CompanyId { get; set; } = null;
+
+    public int? ToStatusId { get; set; } = null;
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.WorkflowId.HasValue && (this.WorkflowId.Value != null) ||
+            this.CRMRequestTypeId.HasValue && (this.CRMRequestTypeId.Value != null) ||
+             this.FromStatusId.HasValue && (this.FromStatusId.Value != null) ||
+              this.CompanyId.HasValue && (this.CompanyId.Value != null) ||
+               this.ToStatusId.HasValue && (this.ToStatusId.Value != null) ||
+            this.IsActive.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.StepName) ||
+            !string.IsNullOrEmpty(this.Action);
+    }
+}
+

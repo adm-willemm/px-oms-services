@@ -306,6 +306,22 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// </summary>
         /// <param name="query">source query being modified</param>
         /// <returns>modified query</returns>
+
+        public static IQueryable<StockTicket> ExtendStockTicketsIncludes(this IQueryable<StockTicket> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.StockTicketType)
+                        .Include(c => c.StockTicketStatus)
+                        .Include(c => c.FromWarehouse)
+                        .Include(c => c.ToWarehouse);
+        }
+      
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
         public static IQueryable<Inventory> ExtendInventoriesIncludes(this IQueryable<Inventory> query)
         {
             var wer = query.ExtendOrderBy(e => e.Created);
@@ -314,6 +330,35 @@ namespace BuildingBlocks.Infrastructure.Extensions
                 .Include(c => c.Product)
                 .Include(c => c.UOM)
                 .Include(c => c.InventoryStatus);
+        }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<StockTicketWorkflow> ExtendStockTicketWorkflowIncludes(this IQueryable<StockTicketWorkflow> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Workflow)
+                .Include(c => c.WarehouseType)
+                .Include(c => c.NoteType)
+                .Include(c => c.StockTicketWorkflowAction)
+                .Include(c => c.FromStatus)
+                .Include(c => c.ToStatus);
+        }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CRMCaseWorkflow> ExtendCRMCaseWorkflowIncludes(this IQueryable<CRMCaseWorkflow> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Workflow);
         }
     }
 }
