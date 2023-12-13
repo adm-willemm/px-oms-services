@@ -21,7 +21,7 @@ public class UploadController : ControllerBase
     }
 
     [HttpPost("Upload")]
-    public async Task<IActionResult> Upload([FromForm] Service.Models.DocumentStorageRequest request)
+    public async Task<IActionResult> Upload([FromBody] Service.Models.DocumentStorageRequest request)
     {
         //  todo:   validate - reference-id is not empty & also storage-context to be one of the two supported types(dir-paths)!
         //  build root path for ../docs-root-path/companies/{company-id}/

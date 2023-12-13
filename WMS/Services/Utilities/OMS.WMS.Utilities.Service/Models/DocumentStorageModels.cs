@@ -36,7 +36,7 @@ public class DocumentStorageItem
 {
     public Guid? DocumentId { get; set; }
     public Guid? ReferenceId { get; set; }
-    public string StorePath { get; internal set; } = string.Empty;
+    public string StorePath { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Please provide a document.")]
     public string Base64Content { get; set; } = null!;
@@ -44,6 +44,8 @@ public class DocumentStorageItem
     public string HashId { get; set; } = "";
     public string FileName { get; set; } = "";
     public int DocumentTypeId { get; set; } = 0;
+
+    public int DocumentCategoryId { get; set; } = 0;
     public string Description { get; set; } = "";
     public string Comment { get; set; } = "";
     public Guid UploadedBy { get; set; } = Guid.Empty;
