@@ -53,6 +53,9 @@ public class DocumentService : IDocumentService
 
         var result = await _context.CompanyDocuments.AddAsync(companyDocument);
 
+        var countOfSavedEntities = await _context.SaveChangesAsync();
+
+
         return result.Entity;
     }
     public async Task<CRMCaseDocument> InsertCRMCaseDocument(Guid crmcid, DocumentStorageItem storedItem)
@@ -78,7 +81,7 @@ public class DocumentService : IDocumentService
                 UploadedBy = Guid.Empty,
 
                 //EncryptionSalt = null,
-                //StorageDirectory = "",
+                StorageDirectory = storedItem.StorePath,
                 //SourcedFrom = "",
                 IsDeleted = false,
                 IsActive = true,
@@ -88,6 +91,8 @@ public class DocumentService : IDocumentService
         };
 
         var result = await _context.CRMCaseDocuments.AddAsync(crmCaseDocument);
+
+        var countOfSavedEntities = await _context.SaveChangesAsync();
 
         return result.Entity;
     }
