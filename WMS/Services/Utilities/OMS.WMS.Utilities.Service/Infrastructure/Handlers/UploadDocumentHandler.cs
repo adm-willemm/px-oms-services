@@ -1,5 +1,6 @@
 ﻿
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Enums;
 
 namespace OMS.WMS.Utilities.Service.Infrastructure.Handlers;
 
@@ -24,12 +25,12 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
                     item.HashId = hashId;
                     switch (command.request.StorageContext)
                     {
-                        case BuildingBlocks.Domain.Enums.DocumentUploadContextEnum.Company:
+                        case DocumentUploadContextEnum.Company:
                             var companyDocument = await _documentService.InsertCompanyDocument(command.request.ReferenceId, item);
                             item.ReferenceId = companyDocument.DocumentId;
                             break;
 
-                        case BuildingBlocks.Domain.Enums.DocumentUploadContextEnum.CRMCase:
+                        case DocumentUploadContextEnum.CRMCase:
                             var crmCaseDocument = await _documentService.InsertCRMCaseDocument(command.request.ReferenceId, item);
                             item.ReferenceId = crmCaseDocument.DocumentId;
                             break;
@@ -66,20 +67,23 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
     {
         hashId = string.Empty;
 
-        if(string.IsNullOrEmpty(item.Base64Content))
+        if(!string.IsNullOrEmpty(item.Base64Content))
         {
             byte[] fileBytes = Convert.FromBase64String(item.Base64Content);
             item.ReferenceId = Guid.NewGuid();
+
             item.StorePath = Path.Combine(
-                                rootPath,
-                                $"{item.ReferenceId.ToString().ToUpper()}|{Path.GetFileNameWithoutExtension(item.FileName)}",
-                                Path.GetExtension(item.FileName));
+                    rootPath,
+                    $"{item.ReferenceId.ToString().ToUpper()}",
+                    $"{Path.GetFileNameWithoutExtension(item.FileName)}" + $"{Path.GetExtension(item.FileName)}");
 
             using (var stream = new MemoryStream(fileBytes))
             {
                 //  compute hash & reset stream position
                 hashId = GenerateDocumentHashId(stream);
                 stream.Position = 0;
+
+                Directory.CreateDirectory(Path.GetDirectoryName(item.StorePath));
 
                 //  flush stream to disk!
                 using (var fileStream = new FileStream(item.StorePath, FileMode.Create))

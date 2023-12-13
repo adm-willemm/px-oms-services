@@ -28,6 +28,8 @@ public class DocumentService : IDocumentService
             ReferenceNo = storedItem.ReferenceId.Value,
             Document = new Document
             {
+                Id = Guid.NewGuid(),
+                DocumentCategoryId = storedItem.DocumentCategoryId,
                 DocumentTypeId = storedItem.DocumentTypeId,
                 Description = storedItem.Description,
                 Comment = storedItem.Comment,
@@ -63,6 +65,8 @@ public class DocumentService : IDocumentService
             ReferenceNo = storedItem.ReferenceId.Value,
             Document = new Document
             {
+                Id = Guid.NewGuid(),
+                DocumentCategoryId = storedItem.DocumentCategoryId,
                 DocumentTypeId = storedItem.DocumentTypeId,
                 Description = storedItem.Description,
                 Comment = storedItem.Comment,
