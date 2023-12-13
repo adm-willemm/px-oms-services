@@ -254,9 +254,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 public partial class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, Entities.CompanyBankDetail>
 {
 
-    public Guid CompanyId { get; set; }
-
-    public Guid? PersonId { get; set; }
+    public Guid CompanyId { get; set; }    
 
     public int BankId { get; set; }
 
