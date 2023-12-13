@@ -111,4 +111,11 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new UpdateCompanyVatRegNumberCommand(companyId, vatRegNumber));
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpGet, Route("GetCompaniesByPersonId/{personId}")]
+    public async Task<IActionResult> GetCompaniesByPersonId(Guid personId)
+    {
+        var response = await _mediator.Send(new GetCompaniesByPersonIdQuery(personId));
+        return StatusCode(response.ResponseCode, response);
+    }
 }

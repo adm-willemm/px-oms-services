@@ -900,9 +900,9 @@ public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
 
     public IList<DeviceDto> Devices { get; } = new List<DeviceDto>();
 
-    public virtual GenderDto Gender { get; set; } = null!;
+    public virtual GenderDto? Gender { get; set; } = null!;
 
-    public virtual TitleDto Title { get; set; } = null!;
+    public virtual TitleDto? Title { get; set; } = null!;
 
     public virtual UserProfileDto? UserProfile { get; set; }
 
