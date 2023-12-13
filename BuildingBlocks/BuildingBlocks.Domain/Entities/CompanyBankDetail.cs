@@ -9,8 +9,6 @@ public partial class CompanyBankDetail
 
     public Guid CompanyId { get; set; }
 
-    public Guid? PersonId { get; set; }
-
     public int BankId { get; set; }
 
     public int BankBranchId { get; set; }
