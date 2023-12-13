@@ -29,6 +29,7 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<BankBranch> _bankBranchService;
     private readonly IRepositoryService<CompanyBankDetail> _companyBankDetailService;
     private readonly IRepositoryService<CompanyDocument> _companyDocumentService;
+    //private readonly IRepositoryService<CompanyPerson>
 
     public CompanyService(
             OMSWMSDbContext context,
@@ -434,6 +435,11 @@ public class CompanyService : ICompanyService
                                 pagination, query_filter,
                                 query => query.ExtendCompanyDocumentIncludes(),
                                 pagination.SortBy, token);
+    }
+
+    public async Task<IEnumerable<Company>> GetCompaniesByPersonId(Guid personId)
+    {
+
     }
     private static Expression<Func<CompanyDocument, bool>> BuildFilterParams(GetCompanyDocumentsFilter filter)
     {
