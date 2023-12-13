@@ -105,6 +105,8 @@ public partial class Company
 
     public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();
 
+    public virtual ICollection<CompanyPerson> CompanyPeople { get; } = new List<CompanyPerson>();
+
     public virtual CompanyType CompanyType { get; set; } = null!;
 
     public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
@@ -130,6 +132,4 @@ public partial class Company
     public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 
     public virtual ICollection<Person> People { get; } = new List<Person>();
-
-    public virtual ICollection<Person> PeopleNavigation { get; } = new List<Person>();
 }
