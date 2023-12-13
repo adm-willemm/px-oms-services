@@ -25,16 +25,23 @@ public class PersonService : IPersonService
     private readonly IRepositoryService<Designation> _designationService;
     private readonly IRepositoryService<Title>  _titleService;
     private readonly IRepositoryService<Gender> _genderService; 
+    private readonly IRepositoryService<CompanyPerson> _companyPersonService;
+    private readonly IRepositoryService<Company> _companyService;
 
     public PersonService(
             OMSWMSDbContext context,
-            IRepositoryService<Person> repositoryService, IRepositoryService<Designation> designationService, IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService)
+            IRepositoryService<Person> repositoryService, IRepositoryService<Designation> designationService, 
+            IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService,
+            IRepositoryService<CompanyPerson> companyPersonService,
+            IRepositoryService<Company> companyService)
     {
         _context = context;
         _repositoryService = repositoryService;
         _designationService = designationService;
         _titleService = titleService;
         _genderService = genderService;
+        _companyPersonService = companyPersonService;
+        _companyService = companyService;
     }
 
     private static Expression<Func<Person, bool>> BuildFilterParams(GetPersonsFilter filter)
@@ -115,4 +122,18 @@ public class PersonService : IPersonService
 
     public async Task<IEnumerable<Gender>> GetGenders()
         => await _genderService.GetAsync(filter: g => g.IsActive);
+
+    public async Task<IEnumerable<Person>> GetPersonsByCompany(Guid companyId)
+    {
+        Company? c = _companyService.GetByKeyAsync(filter: e => e.Id == companyId).Result;
+        return await _repositoryService.GetAsync(filter: e => e.Companies.Contains(c));
+        //return null;
+
+    }
+
+    public async Task<IEnumerable<Person>> GetPersonsByCompanyContact(Guid companyId)
+    {
+        List<CompanyPerson> companyPeople = await _companyPersonService.GetAsync(filter: e => e.IsCompanyContact.Value, includeFunc: e => e.Include(x => x.Person));
+        return companyPeople.Select(e => e.Person).ToList();        
+    }
 }

@@ -78,7 +78,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
-    public virtual DbSet<CRMTeam> CRMTeams { get; set; }
+    public virtual DbSet<CRMTeam> CRMTeams { get; set; }   
 
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
@@ -89,6 +89,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
 
     public virtual DbSet<CompanyDocument> CompanyDocuments { get; set; }
+
+    public virtual DbSet<CompanyPerson> CompanyPeople { get; set; }
 
     public virtual DbSet<CompanyType> CompanyTypes { get; set; }
 
@@ -880,6 +882,7 @@ public partial class OMSWMSDbContext : DbContext
                     });
         });
 
+        
         modelBuilder.Entity<CacheKey>(entity =>
         {
             entity.ToTable("CacheKey", "wms");
@@ -962,7 +965,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.RouteId)
                 .HasConstraintName("FK_Company_Route");
 
-            entity.HasMany(d => d.PeopleNavigation).WithMany(p => p.CompaniesNavigation)
+            entity.HasMany(d => d.People).WithMany(p => p.Companies)
                 .UsingEntity<Dictionary<string, object>>(
                     "Employee",
                     r => r.HasOne<Person>().WithMany()
@@ -1024,6 +1027,25 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.DocumentId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyDocument_Document");
+        });
+
+        modelBuilder.Entity<CompanyPerson>(entity =>
+        {
+            entity.HasKey(e => new { e.CompanyId, e.PersonId }).HasName("PK_CompanyPerson_1");
+
+            entity.ToTable("CompanyPerson", "crm");
+
+            entity.Property(e => e.IsCompanyContact).HasDefaultValueSql("((0))");
+
+            entity.HasOne(d => d.Company).WithMany(p => p.CompanyPeople)
+                .HasForeignKey(d => d.CompanyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyPerson_Company");
+
+            entity.HasOne(d => d.Person).WithMany(p => p.CompanyPeople)
+                .HasForeignKey(d => d.PersonId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyPerson_Person");
         });
 
         modelBuilder.Entity<CompanyType>(entity =>
@@ -1757,23 +1779,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.UserProfile).WithMany(p => p.People)
                 .HasForeignKey(d => d.UserProfileId)
                 .HasConstraintName("FK_Person_UserProfile");
-
-            entity.HasMany(d => d.Companies).WithMany(p => p.People)
-                .UsingEntity<Dictionary<string, object>>(
-                    "CompanyPerson",
-                    r => r.HasOne<Company>().WithMany()
-                        .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.ClientSetNull)
-                        .HasConstraintName("FK_CompanyPerson_Company"),
-                    l => l.HasOne<Person>().WithMany()
-                        .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.ClientSetNull)
-                        .HasConstraintName("FK_CompanyPerson_Person"),
-                    j =>
-                    {
-                        j.HasKey("PersonId", "CompanyId");
-                        j.ToTable("CompanyPerson", "crm");
-                    });
         });
 
         modelBuilder.Entity<Photo>(entity =>
