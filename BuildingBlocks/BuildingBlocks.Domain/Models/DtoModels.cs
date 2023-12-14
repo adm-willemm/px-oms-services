@@ -866,6 +866,21 @@ public class ManufacturerDto : BaseDtoType<ManufacturerDto, Entities.Manufacture
 public partial class PaymentMethodDto : BaseDtoReferenceType<PaymentMethodDto, Entities.PaymentMethod>
 {
 }
+
+public partial class CompanyPersonDto : BaseDtoType<CompanyPersonDto, Entities.CompanyPerson>
+{
+    public Guid CompanyId { get; set; }
+
+    public Guid PersonId { get; set; }
+
+    public bool? IsCompanyContact { get; set; }
+
+    [JsonIgnore]
+    public virtual Company? Company { get; set; } = null!;
+
+    [JsonIgnore]
+    public virtual Person? Person { get; set; } = null!;
+}
 public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
 {    
     public int? UserProfileId { get; set; }
