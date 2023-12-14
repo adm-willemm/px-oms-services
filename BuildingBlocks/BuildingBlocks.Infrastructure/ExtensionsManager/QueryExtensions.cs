@@ -39,10 +39,10 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager
         }
 
         // Method 7: Any for checking if any item in the list satisfies a condition
-        public static bool Any<T>(this IEnumerable<T> source, Func<T, bool> predicate)
-        {
-            return source.Any(predicate);
-        }
+        //public static bool Any<T>(this IEnumerable<T> source, Func<T, bool> predicate)
+        //{
+        //    return source.Any(predicate);
+        //}
 
         // Method 8: None for checking if no item in the list satisfies a condition
         public static bool None<T>(this IEnumerable<T> source, Func<T, bool> predicate)
