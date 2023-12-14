@@ -12,16 +12,18 @@ public class GetPersonsFilter
     public string Surname { get; set; } = "";
     public string IDNumber { get; set; } = "";
     public string EmployeeNumber { get; set; } = "";
+    public string Company { get; set; } = "";
 
     public bool MustApplyFilter()
     {
         return
             this.PersonId.HasValue && (this.PersonId.Value != Guid.Empty) ||
             this.IsActive.HasValue ||
-            this.ContextId.HasValue ||                      
+            this.ContextId.HasValue||            
             !string.IsNullOrEmpty(this.FirstName) ||            
             !string.IsNullOrEmpty(this.Surname) ||
             !string.IsNullOrEmpty(this.IDNumber) ||
-            !string.IsNullOrEmpty(this.EmployeeNumber);
+            !string.IsNullOrEmpty(this.EmployeeNumber) ||
+            !string.IsNullOrEmpty(this.Company);
     }
 }

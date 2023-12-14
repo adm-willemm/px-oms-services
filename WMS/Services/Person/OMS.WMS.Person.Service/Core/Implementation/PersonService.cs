@@ -76,6 +76,10 @@ public class PersonService : IPersonService
         if (!string.IsNullOrEmpty(filter.IDNumber))
         {
             predicate = predicate.And(e => e.IDNumber.Contains(filter.IDNumber));
+        }        
+        if (!string.IsNullOrEmpty(filter.Company))
+        {
+            predicate = predicate.And(e => e.CompanyPeople != null && e.CompanyPeople.Any(cp => cp.Company.CompanyName.Contains(filter.Company)));
         }
 
         return predicate;

@@ -25,7 +25,7 @@ public class GetAllPersonsHandler : IRequestHandler<Query.GetAllPersonsQuery, OM
         return OMSResponse.CustomExistsResponse(
                     new
                     {
-                        Companies = data,
+                        Data = data,
                         CurrentPage = request.pagination.Page,
                         PageSize = request.pagination.PageSize,
                         OrderBy = request.pagination.SortBy,

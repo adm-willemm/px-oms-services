@@ -616,7 +616,6 @@ public class DesignationDto : BaseDtoReferenceType<DesignationDto, Entities.Desi
 }
 public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
 {
-
     public Guid PersonId { get; set; }
     public int DeviceStatusId { get; set; }
     public string SerialNo { get; set; } = null!;
@@ -633,11 +632,11 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
     public string IMEI_2 { get; set; } = null!;
     public string StatusDescription { get; set; } = "";
     public string push_token { get; set; } = "";
+    public PersonDto Person { get; set; } = new PersonDto { };
+    public DeviceStatusDto DeviceStatus { get; set; } = new DeviceStatusDto { };
 }
 public class DeviceStatusDto : BaseDtoReferenceType<DeviceStatusDto, Entities.DeviceStatus>
 {
-    [JsonIgnore]
-    public List<DeviceDto> Devices { get; set; } = new List<DeviceDto>();
 }
 public class DistrictDto : BaseDtoReferenceType<DistrictDto, Entities.District>
 {
@@ -897,36 +896,36 @@ public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public string Department { get; set; } = null!;
     public Guid? ids_usr_sub { get; set; }
 
+    [JsonIgnore]
     public IList<AddressDto> Addresses { get; } = new List<AddressDto>();
-
+    [JsonIgnore]
     public IList<ApprovalRequiredAuthDto> ApprovalRequiredAuths { get; } = new List<ApprovalRequiredAuthDto>();
-
+    [JsonIgnore]
     public IList<CRMCaseAssignedToUserDto> CRMCaseAssignedToUsers { get; } = new List<CRMCaseAssignedToUserDto>();
-
+    [JsonIgnore]
     public IList<CRMCaseStatusChangeDto> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChangeDto>();
-
+    [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; } = new List<CRMCaseDto>();
-
+    [JsonIgnore]
     public IList<ContactDetailDto> ContactDetails { get; } = new List<ContactDetailDto>();
-
+    [JsonIgnore]
     public IList<CourierDriverDto> CourierDrivers { get; } = new List<CourierDriverDto>();
-
+    [JsonIgnore]
     public virtual DesignationDto? Designation { get; set; }
-
+    [JsonIgnore]
     public IList<DeviceDto> Devices { get; } = new List<DeviceDto>();
-
     public virtual GenderDto? Gender { get; set; } = null!;
-
+    [JsonIgnore]
     public virtual TitleDto? Title { get; set; } = null!;
-
+    [JsonIgnore]
     public virtual UserProfileDto? UserProfile { get; set; }
-
+    [JsonIgnore]
     public virtual WarehouseDto? Warehouse { get; set; }
-
+    [JsonIgnore]
     public IList<CRMTeamDto> CRMTeams { get; } = new List<CRMTeamDto>();
-
+    [JsonIgnore]
     public IList<CompanyDto> Companies { get; } = new List<CompanyDto>();
-
+    [JsonIgnore]
     public IList<CompanyDto> CompaniesNavigation { get; } = new List<CompanyDto>();
 }
 public class PhotoDto : BaseDtoType<PhotoDto, Entities.Photo>

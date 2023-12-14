@@ -5,6 +5,7 @@ using Mapster;
 using MediatR;
 
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Microsoft.EntityFrameworkCore;
 
 namespace OMS.WMS.Mobile.Domain.Models;
 
@@ -20,7 +21,7 @@ public class GetDevicesHandler : IRequestHandler<GetDevicesQuery, BuildingBlocks
     public async Task<BuildingBlocks.Domain.Models.Response.OMSResponse> Handle(GetDevicesQuery query, CancellationToken cancellationToken)
     {
         Expression<Func<BuildingBlocks.Domain.Entities.Device, bool>> query_filter = BuildFilterParams(query.filter);
-        var response = await _deviceService.GetPagedAsync(query.pagination, query_filter, orderBy: query.pagination.SortBy);
+        var response = await _deviceService.GetPagedAsync(query.pagination, query_filter, query => query.Include(e => e.Person).Include(e => e.DeviceStatus), orderBy: query.pagination.SortBy);
         return BuildingBlocks.Domain.Models.Response.OMSResponse.CustomExistsResponse(
                     new
                     {
