@@ -11,11 +11,13 @@ using MongoDB.Driver.Core.Operations;
 using System.Threading;
 using System.Collections.Generic;
 using OMS.WMS.Person.Data.Filters;
-using BuildingBlocks.Infrastructure.ExtensionsManager;
+//using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Domain.Enums;
 using OMS.WMS.Person.Service.Core.Interfaces;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Domain.Models.Response;
+using System.Linq;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 
 public class PersonService : IPersonService
 {
@@ -56,8 +58,8 @@ public class PersonService : IPersonService
 
         if (filter.PersonId.HasValue && filter.PersonId.Value != Guid.Empty)
         {
-            predicate = predicate.And(e => e.Id == filter.PersonId.Value);
-        }        
+            predicate = predicate.And(e => e.Id == filter.PersonId.Value);            
+        }
 
         if (!string.IsNullOrEmpty(filter.FirstName))
         {
@@ -92,6 +94,7 @@ public class PersonService : IPersonService
             throw new ArgumentNullException(nameof(person));
 
         person.Id = Guid.NewGuid();
+        person.IsActive = true;
 
         await _context.AddAsync(person);
         await _context.SaveChangesAsync();
@@ -128,10 +131,12 @@ public class PersonService : IPersonService
         => await _genderService.GetAsync(filter: g => g.IsActive);
 
     public async Task<IEnumerable<Person>> GetPersonsByCompany(Guid companyId)
-    {
-        Company? c = _companyService.GetByKeyAsync(filter: e => e.Id == companyId).Result;
-        return await _repositoryService.GetAsync(filter: e => e.Companies.Contains(c));
-        //return null;
+    {        
+        List<Person> people = await _repositoryService.GetAsync(filter: e => e.IsActive, includeFunc: e => e.Include(x => x.CompanyPeople));
+        people = people
+                .Where(s => s.CompanyPeople.Any(a => a.CompanyId == companyId)).ToList();
+                                    
+        return people;        
 
     }
 

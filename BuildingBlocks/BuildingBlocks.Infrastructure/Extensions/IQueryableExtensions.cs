@@ -120,6 +120,14 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.Companies)
                         .Include(c => c.Addresses);
         }
+
+        public static IQueryable<Questionnaire> ExtendQuestionnaireIncludes(this IQueryable<Questionnaire> query)
+        {
+            return query.Include(c => c.JobCardType)
+                        .Include(c => c.QuestionnaireResponses)
+                        .Include(c => c.Questions)
+                        .Include(c => c.QuestionSections);
+        }
         public static IQueryable<CRMCase> ExtendCRMCaseIncludes(this IQueryable<CRMCase> query)
         {
             return query.Include(e => e.CRMCaseProblemType)
