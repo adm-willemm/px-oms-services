@@ -33,17 +33,19 @@ public class StockTicketService : IStockTicketService
     }
     public async Task<StockTicket?> GetAsync(Guid id, CancellationToken token = default)
     {
-        return await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == id);
+        return await _stockTicketRepository.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendStockTicketsIncludes());
     }
 
 
     public async Task<StockTicket?> GetStockTicketByJobCardId(Guid id, CancellationToken token = default)
     {
-        return await this.context.StockTickets.SingleOrDefaultAsync(m => m.JobCards.All(j => j.Id == id));
+        return await _stockTicketRepository.GetByKeyAsync(filter: m => m.JobCards.All(j => j.Id == id), includeFunc: query => query.ExtendStockTicketsIncludes());
     }
 
     public async Task<Guid> InsertAsync(StockTicket model, CancellationToken token = default)
     {
+        model.Id = Guid.NewGuid();
+        model.IsActive = true;
         var instance = await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance == null)
         {
