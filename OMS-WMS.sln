@@ -130,7 +130,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Workflow.Service", 
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Workflow.Data", "WMS\Services\Workflow\OMS.WMS.Workflow.Data\OMS.WMS.Workflow.Data.csproj", "{743BA48C-E3C7-41AB-881B-CF97816FF504}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Workflow.Api", "WMS\Services\Workflow\OMS.WMS.Workflow.Api\OMS.WMS.Workflow.Api.csproj", "{A2EE1EB1-6AA8-4C0E-BF7F-C0E68210EB04}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Workflow.Api", "WMS\Services\Workflow\OMS.WMS.Workflow.Api\OMS.WMS.Workflow.Api.csproj", "{A2EE1EB1-6AA8-4C0E-BF7F-C0E68210EB04}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
