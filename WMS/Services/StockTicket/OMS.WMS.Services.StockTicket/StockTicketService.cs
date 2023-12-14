@@ -10,6 +10,7 @@ using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Enums;
 
 namespace OMS.WMS.Services.StockTicketService;
 
@@ -18,14 +19,17 @@ public class StockTicketService : IStockTicketService
     private readonly OMSWMSDbContext context;
     private readonly IRepositoryService<StockTicket> _stockTicketRepository;
     private readonly IRepositoryService<StockTicketType> _stockTicketTypeRepository;
+    private readonly IRepositoryService<StockTicketStatusChange> _stockTicketStatusChangeRepository;
     public StockTicketService(
                         Data.OMSWMSDbContext ctxt,
                         IRepositoryService<StockTicket> stockTicketRepository,
-                        IRepositoryService<StockTicketType> stockTicketTypeRepository)
+                        IRepositoryService<StockTicketType> stockTicketTypeRepository,
+                        IRepositoryService<StockTicketStatusChange> stockTicketStatusChangeRepository)
     {
         this.context = ctxt;
         this._stockTicketRepository = stockTicketRepository;
         _stockTicketTypeRepository = stockTicketTypeRepository;
+        _stockTicketStatusChangeRepository = stockTicketStatusChangeRepository;
     }
 
     public async Task<List<StockTicket>> GetAllAsync(CancellationToken token = default)
@@ -49,11 +53,26 @@ public class StockTicketService : IStockTicketService
     {
         model.Id = Guid.NewGuid();
         model.IsActive = true;
+        model.StockTicketStatusId = (int)StockTicketStatusEnum.New;
         var instance = await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance == null)
         {
             this.context.StockTickets.Add(model);
-            await this.context.SaveChangesAsync();
+            if (await this.context.SaveChangesAsync() == 1)
+            {
+                var statusChange = new StockTicketStatusChange
+                {
+                    IsActive = true,
+                    StockTicketId = model.Id,
+                    StockTicketStatusId = model.StockTicketStatusId,
+                    SortId = 1,
+                    Created = model.Created,
+                    CreatedBy = model.CreatedBy,
+                    IsDeleted = false
+                };
+
+                _ = await _stockTicketStatusChangeRepository.InsertAsync(statusChange);
+            }
 
             return model.Id;
         }

@@ -89,7 +89,7 @@ public class StockTicketController : ControllerBase
             if (!newId.Equals(Guid.Empty))
             {
                 var data = await this.repository.GetAsync(newId);
-                return await ResponseHandler.Accepted($"/Get/{newId}", data);
+                return await ResponseHandler.Success(data?.Adapt<StockTicketDto>());
             }
 
             return await ResponseHandler.UnprocessableEntity(new Exception("The system was unable to process this entity!"));
@@ -110,7 +110,7 @@ public class StockTicketController : ControllerBase
             if (await this.repository.UpdateAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicket>()))
             {
                 var data = await this.repository.GetAsync(model.Id);
-                return await ResponseHandler.Accepted($"/Get/{model.Id}", data);
+                return await ResponseHandler.Success(data?.Adapt<StockTicketDto>());
             }
 
             return await ResponseHandler.BadRequest();
