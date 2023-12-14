@@ -17,12 +17,15 @@ public class StockTicketService : IStockTicketService
 {
     private readonly OMSWMSDbContext context;
     private readonly IRepositoryService<StockTicket> _stockTicketRepository;
+    private readonly IRepositoryService<StockTicketType> _stockTicketTypeRepository;
     public StockTicketService(
                         Data.OMSWMSDbContext ctxt,
-                        IRepositoryService<StockTicket> stockTicketRepository)
+                        IRepositoryService<StockTicket> stockTicketRepository,
+                        IRepositoryService<StockTicketType> stockTicketTypeRepository)
     {
         this.context = ctxt;
         this._stockTicketRepository = stockTicketRepository;
+        _stockTicketTypeRepository = stockTicketTypeRepository;
     }
 
     public async Task<List<StockTicket>> GetAllAsync(CancellationToken token = default)
@@ -143,5 +146,10 @@ public class StockTicketService : IStockTicketService
         }
 
         return predicate;
+    }
+
+    public async Task<List<StockTicketType>> GetAllStockTicketTypesAsync(CancellationToken token = default)
+    {
+        return await _stockTicketTypeRepository.GetAsync(filter: e => e.IsActive);
     }
 }
