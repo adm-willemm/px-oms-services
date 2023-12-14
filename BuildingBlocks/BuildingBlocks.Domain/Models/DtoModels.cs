@@ -1594,7 +1594,7 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     [JsonIgnore]
     public virtual ICollection<WarehouseLocation> WarehouseLocations { get; } = new List<WarehouseLocation>();
     [JsonIgnore]
-    public virtual WarehouseType WarehouseType { get; set; } = null!;
+    public virtual WarehouseType? WarehouseType { get; set; } = null!;
 }
 public class WarehouseBarcodeDto : BaseDtoType<WarehouseBarcodeDto, Entities.WarehouseBarcode>
 {
