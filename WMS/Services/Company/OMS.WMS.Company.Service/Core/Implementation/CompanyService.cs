@@ -151,7 +151,9 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
-        await _context.People.AddAsync(_personService.GetAsync(filter: a => a.Id == model.PersonId).Result.FirstOrDefault());
+        Person p = _personService.GetAsync(filter: a => a.Id == model.PersonId).Result.FirstOrDefault();
+        p.Companies.Add(_context.Companies.Where(a => a.Id == model.CompanyId).FirstOrDefault());
+        await _personService.UpdateAsync(p);
         await _context.SaveChangesAsync();
 
         return model;
