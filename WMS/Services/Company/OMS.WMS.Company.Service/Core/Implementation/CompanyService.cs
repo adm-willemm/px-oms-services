@@ -144,16 +144,17 @@ public class CompanyService : ICompanyService
 
         return null;
     }
-    //public async Task<CompanyContactPerson> CreateCompanyContactPerson(CompanyContactPerson model)
-    //{
-    //    if (model == null)
-    //        throw new ArgumentNullException(nameof(model));
 
-    //    //await _context.CompanyContactPeople.AddAsync(model);
-    //    await _context.SaveChangesAsync();
+    public async Task<CompanyPerson> CreateCompanyPerson(CompanyPerson model)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
 
-    //    return model;
-    //}
+        await _context.CompanyPeople.AddAsync(model);
+        await _context.SaveChangesAsync();
+
+        return model;
+    }
 
     public async Task<bool> UpdateCompany(Company model)
     {
