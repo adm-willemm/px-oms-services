@@ -13,6 +13,7 @@ using System.Collections.Generic;
 using OMS.WMS.Company.Data.Filters;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Domain.Enums;
+using System.ComponentModel.Design;
 
 public class CompanyService : ICompanyService
 {
@@ -29,7 +30,7 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<BankBranch> _bankBranchService;
     private readonly IRepositoryService<CompanyBankDetail> _companyBankDetailService;
     private readonly IRepositoryService<CompanyDocument> _companyDocumentService;
-    private readonly IRepositoryService<CompanyPerson> _companyPersonService;
+    private readonly IRepositoryService<Person> _personService;
 
     public CompanyService(
             OMSWMSDbContext context,
@@ -43,7 +44,7 @@ public class CompanyService : ICompanyService
             IRepositoryService<BankBranch> bankBranchService,
             IRepositoryService<CompanyBankDetail> companyBankDetailService,
             IRepositoryService<CompanyDocument> companyDocumentService,
-            IRepositoryService<CompanyPerson> companyPersonService)
+            IRepositoryService<Person> personService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -56,7 +57,7 @@ public class CompanyService : ICompanyService
         _companyBankDetailService = companyBankDetailService;
         _businessCategoriesService = businessCategoriesService;
         _companyDocumentService = companyDocumentService;
-        _companyPersonService = companyPersonService;
+        _personService = personService;
     }
 
     public async Task<Company> CreateCompany(Company model)
@@ -150,7 +151,9 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
-        await _context.CompanyPeople.AddAsync(model);
+        Person p = _personService.GetAsync(filter: a => a.Id == model.PersonId).Result.FirstOrDefault();
+        p.Companies.Add(_context.Companies.Where(a => a.Id == model.CompanyId).FirstOrDefault());
+        await _personService.UpdateAsync(p);
         await _context.SaveChangesAsync();
 
         return model;
@@ -442,8 +445,11 @@ public class CompanyService : ICompanyService
 
     public async Task<IEnumerable<Company>> GetCompaniesByPersonId(Guid personId)
     {
-        List<CompanyPerson> companyPeople =  await _companyPersonService.GetAsync(filter: e => e.PersonId == personId, includeFunc: e => e.Include(x => x.Company));
-        return companyPeople.Select(x => x.Company).ToList();
+        List<Company> companies = await _repositoryService.GetAsync(filter: e => e.IsActive.Value, includeFunc: a => a.Include(x => x.People));
+        companies = companies
+                .Where(s => s.People
+                .Any(x => x.Id == personId)).ToList();
+        return companies;
     }
     private static Expression<Func<CompanyDocument, bool>> BuildFilterParams(GetCompanyDocumentsFilter filter)
     {
