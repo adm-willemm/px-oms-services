@@ -865,6 +865,21 @@ public class ManufacturerDto : BaseDtoType<ManufacturerDto, Entities.Manufacture
 public partial class PaymentMethodDto : BaseDtoReferenceType<PaymentMethodDto, Entities.PaymentMethod>
 {
 }
+
+public partial class CompanyPersonDto : BaseDtoType<CompanyPersonDto, Entities.CompanyPerson>
+{
+    public Guid CompanyId { get; set; }
+
+    public Guid PersonId { get; set; }
+
+    public bool? IsCompanyContact { get; set; }
+
+    [JsonIgnore]
+    public virtual Company? Company { get; set; } = null!;
+
+    [JsonIgnore]
+    public virtual Person? Person { get; set; } = null!;
+}
 public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
 {    
     public int? UserProfileId { get; set; }
@@ -1358,13 +1373,13 @@ public class StockTicketDto : BaseDtoType<StockTicketDto, Entities.StockTicket>
     public string Notes { get; set; } = null!;
     public Guid? ParentId { get; set; }
 
-    public WarehouseDto FromWarehouse { get; set; } = null!;
-    public WarehouseDto ToWarehouse { get; set; } = null!;
+    public WarehouseDto? FromWarehouse { get; set; } = null!;
+    public WarehouseDto? ToWarehouse { get; set; } = null!;
     public List<StockTicketApprovalDto> StockTicketApprovals { get; set; } = new List<StockTicketApprovalDto>();
     public List<StockTicketItemDto> StockTicketItems { get; set; } = new List<StockTicketItemDto>();
-    public StockTicketStatusDto StockTicketStatus { get; set; } = null!;
+    public StockTicketStatusDto? StockTicketStatus { get; set; } = null!;
     public List<StockTicketStatusChangeDto> StockTicketStatusChanges { get; set; } = new List<StockTicketStatusChangeDto>();
-    public StockTicketTypeDto StockTicketType { get; set; } = null!;
+    public StockTicketTypeDto? StockTicketType { get; set; } = null!;
     public List<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();
     public List<JobCardDto> JobCards { get; set; } = new List<JobCardDto>();
     public List<PhotoDto> Photos { get; set; } = new List<PhotoDto>();

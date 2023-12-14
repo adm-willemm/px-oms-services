@@ -13,9 +13,14 @@ public class GetStockTicketsFilter
 
     public string TicketNo { get; set; } = "";
 
+    public Guid? FromWarehouseId { get; set; } = null;
+    public Guid? ToWarehouseId { get; set; } = null;
+
     public bool MustApplyFilter()
     {
         return
+            this.FromWarehouseId.HasValue && (this.FromWarehouseId.Value != null) ||
+            this.ToWarehouseId.HasValue && (this.ToWarehouseId.Value != null) ||
             this.StockTicketTypeId.HasValue && (this.StockTicketTypeId.Value != null) ||
             this.StockTicketStatusId.HasValue && (this.StockTicketStatusId.Value != null) ||
             this.IsActive.HasValue ||

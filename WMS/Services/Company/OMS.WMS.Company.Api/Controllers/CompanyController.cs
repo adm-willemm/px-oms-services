@@ -118,4 +118,12 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new GetCompaniesByPersonIdQuery(personId));
         return StatusCode(response.ResponseCode, response);
     }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCompanyPerson")]
+    public async Task<IActionResult> CreateCompanyPerson(BuildingBlocks.Domain.Models.CompanyPersonDto model)
+    {
+        var response = await _mediator.Send(new CreateCompanyPersonCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
 }

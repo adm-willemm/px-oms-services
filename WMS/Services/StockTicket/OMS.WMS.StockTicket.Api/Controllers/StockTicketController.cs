@@ -141,5 +141,21 @@ public class StockTicketController : ControllerBase
         }
     }
 
-   
+    [HttpGet, Route("GetStockTicketTypes")]
+    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
+
+    public async Task<IActionResult> GetStockTicketTypes(CancellationToken token = default)
+    {
+        try
+        {
+            var data = await this.repository.GetAllStockTicketTypesAsync(token);
+            return await ResponseHandler.Success(data?.Adapt<List<StockTicketTypeDto>>());
+        }
+        catch (Exception ex)
+        {
+            return await ResponseHandler.BadRequest(ex);
+        }
+    }
+
+
 }

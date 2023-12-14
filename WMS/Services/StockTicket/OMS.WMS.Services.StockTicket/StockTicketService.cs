@@ -17,12 +17,15 @@ public class StockTicketService : IStockTicketService
 {
     private readonly OMSWMSDbContext context;
     private readonly IRepositoryService<StockTicket> _stockTicketRepository;
+    private readonly IRepositoryService<StockTicketType> _stockTicketTypeRepository;
     public StockTicketService(
                         Data.OMSWMSDbContext ctxt,
-                        IRepositoryService<StockTicket> stockTicketRepository)
+                        IRepositoryService<StockTicket> stockTicketRepository,
+                        IRepositoryService<StockTicketType> stockTicketTypeRepository)
     {
         this.context = ctxt;
         this._stockTicketRepository = stockTicketRepository;
+        _stockTicketTypeRepository = stockTicketTypeRepository;
     }
 
     public async Task<List<StockTicket>> GetAllAsync(CancellationToken token = default)
@@ -33,17 +36,19 @@ public class StockTicketService : IStockTicketService
     }
     public async Task<StockTicket?> GetAsync(Guid id, CancellationToken token = default)
     {
-        return await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == id);
+        return await _stockTicketRepository.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendStockTicketsIncludes());
     }
 
 
     public async Task<StockTicket?> GetStockTicketByJobCardId(Guid id, CancellationToken token = default)
     {
-        return await this.context.StockTickets.SingleOrDefaultAsync(m => m.JobCards.All(j => j.Id == id));
+        return await _stockTicketRepository.GetByKeyAsync(filter: m => m.JobCards.All(j => j.Id == id), includeFunc: query => query.ExtendStockTicketsIncludes());
     }
 
     public async Task<Guid> InsertAsync(StockTicket model, CancellationToken token = default)
     {
+        model.Id = Guid.NewGuid();
+        model.IsActive = true;
         var instance = await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance == null)
         {
@@ -95,6 +100,16 @@ public class StockTicketService : IStockTicketService
 
         Expression<Func<StockTicket, bool>> predicate = e => true;
 
+        if (filter.FromWarehouseId.HasValue && filter.FromWarehouseId.Value != null)
+        {
+            predicate = predicate.And(e => e.FromWarehouseId == filter.FromWarehouseId.Value);
+        }
+
+        if (filter.ToWarehouseId.HasValue && filter.ToWarehouseId.Value != null)
+        {
+            predicate = predicate.And(e => e.ToWarehouseId == filter.ToWarehouseId.Value);
+        }
+
         if (filter.StockTicketTypeId.HasValue && filter.StockTicketTypeId.Value != null)
         {
             predicate = predicate.And(e => e.StockTicketTypeId == filter.StockTicketTypeId.Value);
@@ -131,5 +146,10 @@ public class StockTicketService : IStockTicketService
         }
 
         return predicate;
+    }
+
+    public async Task<List<StockTicketType>> GetAllStockTicketTypesAsync(CancellationToken token = default)
+    {
+        return await _stockTicketTypeRepository.GetAsync(filter: e => e.IsActive);
     }
 }
