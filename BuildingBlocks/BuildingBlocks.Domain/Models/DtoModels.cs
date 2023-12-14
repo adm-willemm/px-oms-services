@@ -870,9 +870,7 @@ public partial class CompanyPersonDto : BaseDtoType<CompanyPersonDto, Entities.C
 {
     public Guid CompanyId { get; set; }
 
-    public Guid PersonId { get; set; }
-
-    public bool? IsCompanyContact { get; set; }
+    public Guid PersonId { get; set; }    
 
     [JsonIgnore]
     public virtual Company? Company { get; set; } = null!;

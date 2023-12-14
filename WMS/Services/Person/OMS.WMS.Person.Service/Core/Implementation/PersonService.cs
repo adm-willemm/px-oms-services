@@ -132,17 +132,11 @@ public class PersonService : IPersonService
 
     public async Task<IEnumerable<Person>> GetPersonsByCompany(Guid companyId)
     {        
-        List<Person> people = await _repositoryService.GetAsync(filter: e => e.IsActive, includeFunc: e => e.Include(x => x.CompanyPeople));
+        List<Person> people = await _repositoryService.GetAsync(filter: e => e.IsActive, includeFunc: e => e.Include(x => x.Companies));
         people = people
-                .Where(s => s.CompanyPeople.Any(a => a.CompanyId == companyId)).ToList();
+                .Where(s => s.Companies.Any(a => a.Id == companyId)).ToList();
                                     
         return people;        
 
-    }
-
-    public async Task<IEnumerable<Person>> GetPersonsByCompanyContact(Guid companyId)
-    {
-        List<CompanyPerson> companyPeople = await _companyPersonService.GetAsync(filter: e => e.IsCompanyContact.Value, includeFunc: e => e.Include(x => x.Person));
-        return companyPeople.Select(e => e.Person).ToList();        
-    }
+    }    
 }
