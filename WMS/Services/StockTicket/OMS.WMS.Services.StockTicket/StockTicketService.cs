@@ -97,6 +97,16 @@ public class StockTicketService : IStockTicketService
 
         Expression<Func<StockTicket, bool>> predicate = e => true;
 
+        if (filter.FromWarehouseId.HasValue && filter.FromWarehouseId.Value != null)
+        {
+            predicate = predicate.And(e => e.FromWarehouseId == filter.FromWarehouseId.Value);
+        }
+
+        if (filter.ToWarehouseId.HasValue && filter.ToWarehouseId.Value != null)
+        {
+            predicate = predicate.And(e => e.ToWarehouseId == filter.ToWarehouseId.Value);
+        }
+
         if (filter.StockTicketTypeId.HasValue && filter.StockTicketTypeId.Value != null)
         {
             predicate = predicate.And(e => e.StockTicketTypeId == filter.StockTicketTypeId.Value);
