@@ -56,7 +56,7 @@ namespace OMS.WMS.Person.Api
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
-            services.AddDefaultSwaggerGen("Ithuba Company Services", "Ithuba API Services");
+            services.AddDefaultSwaggerGen("Ithuba Person Services", "Ithuba API Services");
         }
 
 
