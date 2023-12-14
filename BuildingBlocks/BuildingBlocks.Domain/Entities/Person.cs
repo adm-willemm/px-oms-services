@@ -61,8 +61,6 @@ public partial class Person
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
-    public virtual ICollection<CompanyPerson> CompanyPeople { get; } = new List<CompanyPerson>();
-
     public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
 
     public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
@@ -82,4 +80,6 @@ public partial class Person
     public virtual ICollection<CRMTeam> CRMTeams { get; } = new List<CRMTeam>();
 
     public virtual ICollection<Company> Companies { get; } = new List<Company>();
+
+    public virtual ICollection<Company> CompaniesNavigation { get; } = new List<Company>();
 }

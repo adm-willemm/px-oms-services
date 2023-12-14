@@ -7,9 +7,7 @@ public partial class CompanyPerson
 {
     public Guid CompanyId { get; set; }
 
-    public Guid PersonId { get; set; }
-
-    public bool? IsCompanyContact { get; set; }
+    public Guid PersonId { get; set; }    
 
     public virtual Company Company { get; set; } = null!;
 
