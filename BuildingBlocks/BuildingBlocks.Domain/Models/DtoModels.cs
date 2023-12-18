@@ -415,9 +415,9 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public string CRMCaseProblemReasonOther { get; set; } = null!;
 
-    public int CRMCaseResolutionTypeId { get; set; }
+    public int? CRMCaseResolutionTypeId { get; set; }
 
-    public string CRMCaseResolutionTypeOther { get; set; } = null!;
+    public string? CRMCaseResolutionTypeOther { get; set; } = null!;
 
     public Guid? CompanyId { get; set; }
 
@@ -452,29 +452,29 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public CRMCaseAssignedToUserDto? CRMCaseAssignedToUser { get; set; }
 
-    public CRMCaseCategoryDto CRMCaseCategory { get; set; } = null!;
+    public CRMCaseCategoryDto? CRMCaseCategory { get; set; } = null!;
 
     public IList<CRMCaseDocumentDto> CRMCaseDocuments { get; set; } = new List<CRMCaseDocumentDto>();
 
     public IList<CRMCaseNoteDto> CRMCaseNotes { get; set; } = new List<CRMCaseNoteDto>();
 
-    public CRMCasePriorityDto CRMCasePriority { get; set; } = null!;
+    public CRMCasePriorityDto? CRMCasePriority { get; set; } = null!;
 
-    public CRMCaseProblemReasonDto CRMCaseProblemReason { get; set; } = null!;
+    public CRMCaseProblemReasonDto? CRMCaseProblemReason { get; set; } = null!;
 
     public CRMCaseProblemTypeDto CRMCaseProblemType { get; set; } = null!;
 
     public CRMCaseRequestTypeDto CRMCaseRequestType { get; set; } = null!;
 
-    public CRMCaseResolutionTypeDto CRMCaseResolutionType { get; set; } = null!;
+    public CRMCaseResolutionTypeDto? CRMCaseResolutionType { get; set; } = null!;
 
-    public CRMCaseServiceTypeDto CRMCaseServiceType { get; set; } = null!;
+    public CRMCaseServiceTypeDto? CRMCaseServiceType { get; set; } = null!;
 
-    public CRMCaseStatusDto CRMCaseStatus { get; set; } = null!;
+    public CRMCaseStatusDto? CRMCaseStatus { get; set; } = null!;
 
     public IList<CRMCaseStatusChangeDto> CRMCaseStatusChanges { get; set; } = new List<CRMCaseStatusChangeDto>();
 
-    public CRMCaseTypeDto CRMCaseType { get; set; } = null!;
+    public CRMCaseTypeDto? CRMCaseType { get; set; } = null!;
 
     public CompanyDto? Company { get; set; }
 
