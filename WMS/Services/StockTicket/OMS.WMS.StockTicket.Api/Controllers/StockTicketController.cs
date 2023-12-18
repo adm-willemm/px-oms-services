@@ -157,5 +157,19 @@ public class StockTicketController : ControllerBase
         }
     }
 
+    [HttpGet, Route("GetStockTicketStatusses")]
+    public async Task<IActionResult> GetStockTicketStatusses()
+    {
+        try
+        {
+            var data = await this.repository.GetAllStockTicketStatusesAsync();
+            return await ResponseHandler.Success(data); ;
+        }
+        catch (Exception ex)
+        {
+            return await ResponseHandler.BadRequest(ex);
+        }
+    }
+
 
 }
