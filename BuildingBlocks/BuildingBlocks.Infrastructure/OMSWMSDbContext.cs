@@ -78,8 +78,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
-    public virtual DbSet<CRMTeam> CRMTeams { get; set; }    
-
+    public virtual DbSet<CRMTeam> CRMTeams { get; set; }
+    
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
@@ -589,6 +589,7 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.CRMCaseProblemReason).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseProblemReasonId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseProblemReason");
 
             entity.HasOne(d => d.CRMCaseProblemType).WithMany(p => p.CRMCases)
@@ -603,7 +604,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.CRMCaseResolutionType).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseResolutionTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseResolutionType");
 
             entity.HasOne(d => d.CRMCaseServiceType).WithMany(p => p.CRMCases)
