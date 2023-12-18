@@ -22,39 +22,43 @@ public class DocumentService : IDocumentService
     {
         /// insert new document record
         /// create company-document mapping
+
+        var newDocument = new Document
+        {
+            Id = Guid.NewGuid(),
+            DocumentCategoryId = storedItem.DocumentCategoryId,
+            DocumentTypeId = storedItem.DocumentTypeId,
+            Description = storedItem.Description,
+            Comment = storedItem.Comment,
+            FileName = storedItem.FileName,
+            MimeType = storedItem.MimeType,
+            HashSignature = storedItem.HashId,
+            ReferenceNo = storedItem.ReferenceId.Value,
+            StorageDate = DateTime.Now,
+            StorageDirectory = storedItem.StorePath,
+            UploadedBy = Guid.Empty,
+
+            //EncryptionSalt = null,
+            //StorageDirectory = "",
+            //SourcedFrom = "",
+            IsDeleted = false,
+            IsActive = true,
+            Created = DateTime.Now,
+            CreatedBy = Guid.Empty
+        };
+
+        var document = await _context.Documents.AddAsync(newDocument);
+
         var companyDocument = new CompanyDocument
         {
             CompanyId = cid,
+            DocumentId = newDocument.Id,
             ReferenceNo = storedItem.ReferenceId.Value,
-            Document = new Document
-            {
-                Id = Guid.NewGuid(),
-                DocumentCategoryId = storedItem.DocumentCategoryId,
-                DocumentTypeId = storedItem.DocumentTypeId,
-                Description = storedItem.Description,
-                Comment = storedItem.Comment,
-                FileName = storedItem.FileName,
-                MimeType = storedItem.MimeType,
-                HashSignature = storedItem.HashId,
-                ReferenceNo = storedItem.ReferenceId.Value,
-                StorageDate = DateTime.Now,
-                StorageDirectory = storedItem.StorePath,
-                UploadedBy = Guid.Empty,
-
-                //EncryptionSalt = null,
-                //StorageDirectory = "",
-                //SourcedFrom = "",
-                IsDeleted = false,
-                IsActive = true,
-                Created = DateTime.Now,
-                CreatedBy = Guid.Empty
-            }
         };
 
         var result = await _context.CompanyDocuments.AddAsync(companyDocument);
 
         var countOfSavedEntities = await _context.SaveChangesAsync();
-
 
         return result.Entity;
     }
