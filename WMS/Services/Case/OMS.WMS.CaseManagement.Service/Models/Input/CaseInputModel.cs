@@ -12,8 +12,8 @@
         public string? CaseProblemTypeOther { get; set; }
         public int CaseProblemReasonId { get; set; }
         public string? CaseProblemReasonOther { get; set; }
-        public int CaseResolutionTypeId { get; set; }
-        public string? CaseResolutionTypeOther { get; set; }
+        public int? CaseResolutionTypeId { get; set; } = null!;
+        public string? CaseResolutionTypeOther { get; set; } = null!;
         public Guid? CompanyId { get; set; }
         public Guid? CompanyContactPersonId { get; set; }
         public Guid? CompanyAddressId { get; set; }
