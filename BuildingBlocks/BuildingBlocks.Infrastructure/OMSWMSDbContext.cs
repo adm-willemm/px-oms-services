@@ -79,6 +79,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
     public virtual DbSet<CRMTeam> CRMTeams { get; set; }    
+
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
@@ -588,7 +589,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.CRMCaseProblemReason).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseProblemReasonId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseProblemReason");
 
             entity.HasOne(d => d.CRMCaseProblemType).WithMany(p => p.CRMCases)
@@ -877,7 +877,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });
+        });        
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -1275,9 +1275,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.SourcedFrom)
                 .HasMaxLength(150)
                 .HasDefaultValueSql("('')");
-            entity.Property(e => e.StorageDirectory)
-                .HasMaxLength(150)
-                .HasDefaultValueSql("('')");
+            entity.Property(e => e.StorageDirectory).HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.DocumentCategory).WithMany(p => p.Documents)
                 .HasForeignKey(d => d.DocumentCategoryId)
