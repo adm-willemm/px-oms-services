@@ -10,8 +10,7 @@
             RuleFor(dto => dto.CaseProblemReasonId).GreaterThan(0).WithMessage("CaseProblemReasonId must be greater than 0.");
             RuleFor(dto => dto.CaseProblemTypeId).GreaterThan(0).WithMessage("CaseProblemTypeId must be greater than 0.");
             RuleFor(dto => dto.CaseRequestTypeId).GreaterThan(0).WithMessage("CaseRequestTypeId must be greater than 0.");
-            RuleFor(dto => dto.CaseServiceTypeId).GreaterThan(0).WithMessage("CaseServiceTypeId must be greater than 0.");
-            RuleFor(dto => dto.CaseResolutionTypeId).GreaterThan(0).WithMessage("CaseResolutionTypeId must be greater than 0.");
+            RuleFor(dto => dto.CaseServiceTypeId).GreaterThan(0).WithMessage("CaseServiceTypeId must be greater than 0.");            
             RuleFor(dto => dto.Description).NotEmpty().WithMessage("Case Description is required.");
             //RuleFor(dto => dto.CrmTeamId)
             //    .Cascade(CascadeMode.Stop)
