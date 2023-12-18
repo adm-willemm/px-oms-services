@@ -435,6 +435,9 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public Guid? ReferenceCRMCaseId { get; set; }
 
+    public Guid? AssignedTeamId { get; set; }
+    public Guid? AssignedPersonId { get; set; }
+
     public int CurrentStatusId { get; set; }
 
     public double MTTRES { get; set; }
