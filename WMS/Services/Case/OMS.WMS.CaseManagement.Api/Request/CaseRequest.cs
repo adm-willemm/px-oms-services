@@ -30,6 +30,8 @@ public record CreateCaseRequest
     public Guid? CompanyContactPersonId { get; set; }
 
     public Guid? CompanyAddressId { get; set; }
+    public Guid? AssignedTeamId { get; set; }
+    public Guid? AssignedPersonId { get; set; }
 
     public string? CustReferenceNo { get; set; } = ""!;
 
