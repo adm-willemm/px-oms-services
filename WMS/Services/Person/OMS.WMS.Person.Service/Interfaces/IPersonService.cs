@@ -13,5 +13,6 @@ public interface IPersonService
     Task<IEnumerable<Designation>> GetDesignations();
     Task<IEnumerable<Title>> GetTitles();
     Task<IEnumerable<Gender>> GetGenders();
-    Task<IEnumerable<Person>> GetPersonsByCompany(Guid companyId);    
+    Task<IEnumerable<Person>> GetPersonsByCompany(Guid companyId);
+    Task<IEnumerable<ContactType>> GetContactTypes();
 }
