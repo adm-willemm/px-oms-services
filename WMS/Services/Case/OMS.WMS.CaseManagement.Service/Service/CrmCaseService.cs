@@ -2,18 +2,21 @@
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Data;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
 public sealed class CRMCaseService : ICRMCaseService
 {
+    private readonly OMSWMSDbContext _context;
     private readonly IRepositoryService<CRMCase> _caseRepository;
     private readonly IRepositoryService<CRMCaseAssignedToTeam> _caseAssignedToTeamRepository;
     private readonly IRepositoryService<CRMCaseAssignedToUser> _caseAssignedToUserRepository;
     private readonly IRepositoryService<CRMCaseStatusChange> _caseStatusChangeRepository;
 
-    public CRMCaseService(IRepositoryService<CRMCase> caseRepository, IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, IRepositoryService<CRMCaseAssignedToUser> caseAssignedToUserRepository, IRepositoryService<CRMCaseStatusChange> caseStatusChangeRepository)
+    public CRMCaseService(OMSWMSDbContext context, IRepositoryService<CRMCase> caseRepository, IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, IRepositoryService<CRMCaseAssignedToUser> caseAssignedToUserRepository, IRepositoryService<CRMCaseStatusChange> caseStatusChangeRepository)
     {
+        _context = context;
         _caseRepository = caseRepository;
         _caseAssignedToTeamRepository = caseAssignedToTeamRepository;
         _caseAssignedToUserRepository = caseAssignedToUserRepository;
@@ -207,7 +210,8 @@ public sealed class CRMCaseService : ICRMCaseService
 
     public async Task<SpResponse> AddCaseStatusChangeAsync(CRMCaseStatusChange statusChange) 
     {
-        var result = await _caseStatusChangeRepository.CreateAsync(statusChange);
+        //await _context.CRMCaseStatusChanges(statusChange);
+        var result = await _context.SaveChangesAsync();
         return result.GetSpCreateResponse<CRMCaseStatusChange>();
     }
 

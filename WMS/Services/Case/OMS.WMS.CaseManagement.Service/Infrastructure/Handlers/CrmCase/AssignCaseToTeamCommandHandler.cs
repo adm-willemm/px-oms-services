@@ -23,6 +23,16 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
 
             var existingAssgn = await _crmCaseService.GetCaseAssignedToTeamAsync(caseAssgnInput.CaseId);
 
+            if(existingAssgn != null && existingAssgn.CRMCaseId == caseAssgnInput.CaseId)
+            {
+                existingAssgn.CRMTeamId = caseAssgnInput.AssignToTeamId;
+                castedCase.CRMCaseStatusId = 12;
+            }
+            else if(existingCase.IsNotNull() && existingAssgn.CRMCaseId == caseAssgnInput.CaseId && existingAssgn.CRMTeamId == caseAssgnInput.AssignToTeamId)
+            {
+                return OMSResponse.UpdateResponse(new SpResponse() { Code = 200, Message = "Team is already assigned to this case", Success = false });
+            }
+
             castedCase.CRMCaseAssignedToTeam = new CRMCaseAssignedToTeam
             {
                 CRMCaseId = caseAssgnInput.CaseId,
@@ -33,6 +43,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
             {
                 IsActive = true,
                 CRMCaseId = caseAssgnInput.CaseId,
+                CRMCase = castedCase,
                 CRMCaseStatusId = castedCase.CRMCaseStatusId,
                 Comment = caseAssgnInput.Comment,
                 Created = caseAssgnInput.ActionDate,
@@ -44,7 +55,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
             {
                 if (castedCase.CRMCaseStatusId == (int)CrmCaseStatusEnum.ReAssign)
                 {
-                    _ = await _crmCaseService.AddCaseStatusChangeAsync(statusChange);
+                    castedCase.CRMCaseStatusChanges.Add(statusChange);                    
                     operation = await _crmCaseService.UpdateCaseAssignedToTeamAsync(caseAssgnInput.Adapt(existingAssgn), castedCase);
                 }
                 else
