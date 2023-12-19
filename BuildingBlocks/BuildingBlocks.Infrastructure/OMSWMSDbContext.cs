@@ -79,7 +79,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
     public virtual DbSet<CRMTeam> CRMTeams { get; set; }
-    
+  
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
@@ -2831,6 +2831,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.Company).WithMany(p => p.Warehouses)
                 .HasForeignKey(d => d.CompanyId)
                 .HasConstraintName("FK_Warehouse_Company");
+
+            entity.HasOne(d => d.Manager).WithMany(p => p.WarehouseManagers)
+                .HasForeignKey(d => d.ManagerId)
+                .HasConstraintName("FK_Warehouse_Person2");
 
             entity.HasOne(d => d.ParentWarehouse).WithMany(p => p.InverseParentWarehouse)
                 .HasForeignKey(d => d.ParentWarehouseId)

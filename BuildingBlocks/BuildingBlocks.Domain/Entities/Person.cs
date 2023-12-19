@@ -75,6 +75,8 @@ public partial class Person
 
     public virtual UserProfile? UserProfile { get; set; }
 
+    public virtual ICollection<Warehouse> WarehouseManagers { get; } = new List<Warehouse>();
+
     public virtual Warehouse? Warehouse { get; set; }
 
     public virtual ICollection<CRMTeam> CRMTeams { get; } = new List<CRMTeam>();

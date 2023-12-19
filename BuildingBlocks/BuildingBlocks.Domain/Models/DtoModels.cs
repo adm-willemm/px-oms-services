@@ -1559,6 +1559,7 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
 {
     public Guid? CompanyId { get; set; }
     public Guid? PersonId { get; set; }
+    public Guid? ManagerId { get; set; }
     public Guid RegionId { get; set; }
     public int WarehouseTypeId { get; set; }
     public Guid? ParentWarehouseId { get; set; }
@@ -1589,6 +1590,10 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     public virtual Warehouse? ParentWarehouse { get; set; }
     [JsonIgnore]
     public virtual Person? Person { get; set; }
+
+    [JsonIgnore]
+    public virtual Person? Manager { get; set; }
+
     [JsonIgnore]
     public virtual Region? Region { get; set; }
     [JsonIgnore]

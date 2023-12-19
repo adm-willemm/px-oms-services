@@ -1,10 +1,12 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using Microsoft.EntityFrameworkCore;
 
 namespace OMS.WMS.CaseManagement.ServiceTests;
 
 public class CrmCaseServiceTests
 {
+    private readonly Mock<Data.OMSWMSDbContext> _dbContext; 
     private readonly Mock<IRepositoryService<CRMCase>> _mockCaseRepository;
     private readonly Mock<IRepositoryService<CRMCaseAssignedToTeam>> _mockCaseAssignedToTeamRepository;
     private readonly Mock<IRepositoryService<CRMCaseAssignedToUser>> _mockCaseAssignedToUserRepository;
@@ -13,12 +15,13 @@ public class CrmCaseServiceTests
 
     public CrmCaseServiceTests()
     {
+        _dbContext = new Mock<Data.OMSWMSDbContext>();
         _mockCaseRepository = new Mock<IRepositoryService<CRMCase>>();
         _mockCaseAssignedToTeamRepository = new Mock<IRepositoryService<CRMCaseAssignedToTeam>>();
         _mockCaseAssignedToUserRepository = new Mock<IRepositoryService<CRMCaseAssignedToUser>>();
         _mockCaseStatusChange = new Mock<IRepositoryService<CRMCaseStatusChange>>();
 
-        _crmCaseService = new CRMCaseService(
+        _crmCaseService = new CRMCaseService(_dbContext.Object,
             _mockCaseRepository.Object,
             _mockCaseAssignedToTeamRepository.Object,
             _mockCaseAssignedToUserRepository.Object,
