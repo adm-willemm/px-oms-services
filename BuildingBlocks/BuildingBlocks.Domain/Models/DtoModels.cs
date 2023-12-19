@@ -266,16 +266,7 @@ public partial class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, En
 
     public bool IsVerified { get; set; }
 }
-//public class CompanyPersonDto : BaseDtoType<CompanyPersonDto, Entities.CompanyPerson>
-//{
-//    public Guid CompanyId { get; set; }
-//    public Guid PersonId { get; set; }    
 
-//    [JsonIgnore]
-//    public CompanyDto? Company { get; set; } = null!;    
-//    [JsonIgnore]
-//    public PersonDto? Person { get; set; } = null!;
-//}
 public partial class CompanyDocumentDto : BaseDtoType<CompanyDocumentDto, Entities.CompanyDocument>
 {
     public Guid CompanyId { get; set; }
