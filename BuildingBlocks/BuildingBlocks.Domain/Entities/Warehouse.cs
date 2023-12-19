@@ -13,6 +13,8 @@ public partial class Warehouse
 
     public Guid? RegionId { get; set; }
 
+    public Guid? ManagerId { get; set; }
+
     public int WarehouseTypeId { get; set; }
 
     public Guid? ParentWarehouseId { get; set; }
@@ -63,9 +65,13 @@ public partial class Warehouse
 
     public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
 
+    public virtual ICollection<Device> Devices { get; } = new List<Device>();
+
     public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
 
     public virtual ICollection<Warehouse> InverseParentWarehouse { get; } = new List<Warehouse>();
+
+    public virtual Person? Manager { get; set; }
 
     public virtual Warehouse? ParentWarehouse { get; set; }
 

@@ -9,7 +9,7 @@ public interface ICompanyService
     Task<Company> GetCompanyById(Guid id);
     Task<Company> CreateCompany(Company company);
 
-    Task<CompanyPerson> CreateCompanyPerson(CompanyPerson model);
+    Task<Company> CreateCompanyPerson(Guid companyId, Guid personId);
     Task<PageData<Company>> GetAllCompanies(PaginationModel Pagination, Data.Filters.GetCompaniesFilter filter, CancellationToken token = default);
     Task<bool> UpdateCompany(Company company);
     Task<bool> UpdateCompanyAddress(Address model);

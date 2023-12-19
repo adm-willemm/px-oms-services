@@ -78,7 +78,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
-    public virtual DbSet<CRMTeam> CRMTeams { get; set; }    
+    public virtual DbSet<CRMTeam> CRMTeams { get; set; }   
+
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
@@ -603,7 +604,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.CRMCaseResolutionType).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseResolutionTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseResolutionType");
 
             entity.HasOne(d => d.CRMCaseServiceType).WithMany(p => p.CRMCases)
@@ -877,7 +877,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });
+        });        
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -1232,6 +1232,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.PersonId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Device_Person");
+
+            entity.HasOne(d => d.Warehouse).WithMany(p => p.Devices)
+                .HasForeignKey(d => d.WarehouseId)
+                .HasConstraintName("FK_Device_Warehouse");
         });
 
         modelBuilder.Entity<DeviceStatus>(entity =>
@@ -1275,9 +1279,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.SourcedFrom)
                 .HasMaxLength(150)
                 .HasDefaultValueSql("('')");
-            entity.Property(e => e.StorageDirectory)
-                .HasMaxLength(150)
-                .HasDefaultValueSql("('')");
+            entity.Property(e => e.StorageDirectory).HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.DocumentCategory).WithMany(p => p.Documents)
                 .HasForeignKey(d => d.DocumentCategoryId)
@@ -2834,11 +2836,15 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CompanyId)
                 .HasConstraintName("FK_Warehouse_Company");
 
+            entity.HasOne(d => d.Manager).WithMany(p => p.WarehouseManagers)
+                .HasForeignKey(d => d.ManagerId)
+                .HasConstraintName("FK_Warehouse_Person2");
+
             entity.HasOne(d => d.ParentWarehouse).WithMany(p => p.InverseParentWarehouse)
                 .HasForeignKey(d => d.ParentWarehouseId)
                 .HasConstraintName("FK_Warehouse_Warehouse");
 
-            entity.HasOne(d => d.Person).WithOne(p => p.Warehouse)
+            entity.HasOne(d => d.Person).WithOne(p => p.WarehousePerson)
                 .HasForeignKey<Warehouse>(d => d.PersonId)
                 .HasConstraintName("FK_Warehouse_Person");
 

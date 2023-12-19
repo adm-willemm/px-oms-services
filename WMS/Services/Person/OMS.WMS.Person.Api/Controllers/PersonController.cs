@@ -83,7 +83,14 @@ namespace OMS.WMS.Person.Api.Controllers
         {
             var response = await _mediator.Send(new GetPersonsByCompanyQuery(companyId));
             return StatusCode(response.ResponseCode, response);
-        }        
+        }
+
+        [HttpPost, Route("AddPersonToCompany")]
+        public async Task<IActionResult> AddPersonToCompany(Guid personId, Guid companyId)
+        {
+            var response = await _mediator.Send(new AddPersonToCompanyQuery(personId, companyId));
+            return StatusCode(response.ResponseCode, response);
+        }
 
         //[HttpGet, Route("GetContactType")]
         //public async Task<IActionResult> GetContactType()

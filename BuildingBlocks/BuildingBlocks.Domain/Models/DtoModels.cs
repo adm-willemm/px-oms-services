@@ -162,7 +162,7 @@ public class BarcodeTypeDto : BaseDtoReferenceType<BarcodeTypeDto, Entities.Barc
 public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 {
     public new bool IsActive { get; set; } = true;
-    public Guid? ParentCompanyId { get; set; }
+    public Guid? ParentCompanyId { get; set; }    
     public Guid? BillToParentCompanyId { get; set; }
     public int ContextId { get; set; } = 0;
     public int CompanyTypeId { get; set; }
@@ -617,6 +617,7 @@ public class DesignationDto : BaseDtoReferenceType<DesignationDto, Entities.Desi
 public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
 {
     public Guid PersonId { get; set; }
+    public Guid? WarehouseId { get; set; } = null!;
     public int DeviceStatusId { get; set; }
     public string SerialNo { get; set; } = null!;
     public string Brand { get; set; } = null!;
@@ -632,7 +633,14 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
     public string IMEI_2 { get; set; } = null!;
     public string StatusDescription { get; set; } = "";
     public string push_token { get; set; } = "";
+
+    [JsonIgnore]
+    public WarehouseDto? Warehouse { get; set; } = null!;
+
+    [JsonIgnore]
     public PersonDto Person { get; set; } = new PersonDto { };
+
+    [JsonIgnore]
     public DeviceStatusDto DeviceStatus { get; set; } = new DeviceStatusDto { };
 }
 public class DeviceStatusDto : BaseDtoReferenceType<DeviceStatusDto, Entities.DeviceStatus>
@@ -864,19 +872,6 @@ public class ManufacturerDto : BaseDtoType<ManufacturerDto, Entities.Manufacture
 }
 public partial class PaymentMethodDto : BaseDtoReferenceType<PaymentMethodDto, Entities.PaymentMethod>
 {
-}
-
-public partial class CompanyPersonDto : BaseDtoType<CompanyPersonDto, Entities.CompanyPerson>
-{
-    public Guid CompanyId { get; set; }
-
-    public Guid PersonId { get; set; }    
-
-    [JsonIgnore]
-    public virtual Company? Company { get; set; } = null!;
-
-    [JsonIgnore]
-    public virtual Person? Person { get; set; } = null!;
 }
 public partial class PersonDto : BaseDtoType<PersonDto, Entities.Person>
 {    
@@ -1561,6 +1556,7 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     public bool AllowNegativeStock { get; set; }
     public bool AllowBinLocations { get; set; }
 
+    
     [JsonIgnore]
     public virtual ICollection<ApprovalHeader> ApprovalHeaders { get; } = new List<ApprovalHeader>();
     [JsonIgnore]
@@ -1591,6 +1587,8 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     public virtual ICollection<WarehouseCertificate> WarehouseCertificates { get; } = new List<WarehouseCertificate>();
     [JsonIgnore]
     public virtual ICollection<WarehouseLocation> WarehouseLocations { get; } = new List<WarehouseLocation>();
+    [JsonIgnore]
+    public virtual ICollection<Device> Devices { get; set; } = new List<Device>();
     [JsonIgnore]
     public virtual WarehouseType? WarehouseType { get; set; } = null!;
 }

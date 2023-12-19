@@ -9,6 +9,8 @@ public partial class Device
 
     public Guid PersonId { get; set; }
 
+    public Guid? WarehouseId { get; set; }
+
     public int DeviceStatusId { get; set; }
 
     public string SerialNo { get; set; } = null!;
@@ -54,4 +56,6 @@ public partial class Device
     public virtual DeviceStatus DeviceStatus { get; set; } = null!;
 
     public virtual Person Person { get; set; } = null!;
+
+    public virtual Warehouse? Warehouse { get; set; }
 }

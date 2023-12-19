@@ -146,17 +146,19 @@ public class CompanyService : ICompanyService
         return null;
     }
 
-    public async Task<CompanyPerson> CreateCompanyPerson(CompanyPerson model)
+    public async Task<Company> CreateCompanyPerson(Guid companyId, Guid personId)
     {
-        if (model == null)
-            throw new ArgumentNullException(nameof(model));
+        if (companyId.IsNull() || personId.IsNull())
+            throw new ArgumentNullException(nameof(companyId));
 
-        Person p = _personService.GetAsync(filter: a => a.Id == model.PersonId).Result.FirstOrDefault();
-        p.Companies.Add(_context.Companies.Where(a => a.Id == model.CompanyId).FirstOrDefault());
-        await _personService.UpdateAsync(p);
+        Company company = _repositoryService.GetByKeyAsync(filter: a => a.Id == companyId).Result;
+        Person person = _personService.GetAsync(filter: a => a.Id == personId).Result.FirstOrDefault();
+        company.People.Add(person);
+               
+        await _repositoryService.UpdateAsync(company);
         await _context.SaveChangesAsync();
 
-        return model;
+        return company;
     }
 
     public async Task<bool> UpdateCompany(Company model)

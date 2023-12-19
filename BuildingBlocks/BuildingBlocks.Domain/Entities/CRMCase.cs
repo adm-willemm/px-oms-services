@@ -27,9 +27,9 @@ public partial class CRMCase
 
     public string CRMCaseProblemReasonOther { get; set; } = null!;
 
-    public int CRMCaseResolutionTypeId { get; set; }
+    public int? CRMCaseResolutionTypeId { get; set; }
 
-    public string CRMCaseResolutionTypeOther { get; set; } = null!;
+    public string? CRMCaseResolutionTypeOther { get; set; }
 
     public Guid? CompanyId { get; set; }
 
@@ -87,7 +87,7 @@ public partial class CRMCase
 
     public virtual CRMCaseRequestType CRMCaseRequestType { get; set; } = null!;
 
-    public virtual CRMCaseResolutionType CRMCaseResolutionType { get; set; } = null!;
+    public virtual CRMCaseResolutionType? CRMCaseResolutionType { get; set; }
 
     public virtual CRMCaseServiceType CRMCaseServiceType { get; set; } = null!;
 

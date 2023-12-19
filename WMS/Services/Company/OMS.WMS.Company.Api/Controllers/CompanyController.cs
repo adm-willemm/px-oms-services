@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace OMS.WMS.Company.Api.Controllers;
 
+using BuildingBlocks.Domain.Models;
 using Data.Requests;
 using Service.Command.Company;
 using Service.Query.Company;
@@ -121,9 +122,9 @@ public class CompanyController : ControllerBase
 
     [Produces("application/json")]
     [HttpPost, Route("CreateCompanyPerson")]
-    public async Task<IActionResult> CreateCompanyPerson(BuildingBlocks.Domain.Models.CompanyPersonDto model)
+    public async Task<IActionResult> CreateCompanyPerson(Guid companyId, Guid personId)
     {
-        var response = await _mediator.Send(new CreateCompanyPersonCommand(model));
+        var response = await _mediator.Send(new CreateCompanyPersonCommand(companyId, personId));               
         return StatusCode(response.ResponseCode, response);
     }
 }
