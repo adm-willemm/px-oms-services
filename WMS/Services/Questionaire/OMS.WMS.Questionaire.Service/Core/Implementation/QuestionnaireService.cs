@@ -21,10 +21,15 @@ namespace OMS.WMS.Questionnaire.Service.Core.Implementation
         private readonly OMSWMSDbContext _context;
 
         private readonly IRepositoryService<BuildingBlocks.Domain.Entities.Questionnaire> _repositoryService;
+        private readonly IRepositoryService<QuestionSection> _questionSectionRespository;
 
-        public QuestionnaireService(IRepositoryService<BuildingBlocks.Domain.Entities.Questionnaire> repositoryService)
+        public QuestionnaireService(OMSWMSDbContext context,
+            IRepositoryService<BuildingBlocks.Domain.Entities.Questionnaire> repositoryService,
+            IRepositoryService<QuestionSection> questionSectionRespository)
         {
+            _context = context;
             _repositoryService = repositoryService;
+            _questionSectionRespository = questionSectionRespository;
         }
         public async Task<PageData<BuildingBlocks.Domain.Entities.Questionnaire>> GetAllQuestionnaires(PaginationModel Pagination, GetQuestionnaireFilter filter, CancellationToken token = default)
         {
@@ -59,5 +64,54 @@ namespace OMS.WMS.Questionnaire.Service.Core.Implementation
 
             return predicate;
         }
+
+        public async Task<BuildingBlocks.Domain.Entities.Questionnaire> GetQuestionnaireById(Guid questionnaireId) 
+            => await _repositoryService.GetByKeyAsync(filter: e => e.Id == questionnaireId);
+
+        public async Task<BuildingBlocks.Domain.Entities.Questionnaire> CreateQuestionnaire(BuildingBlocks.Domain.Entities.Questionnaire questionnaire)
+        {
+            if (questionnaire == null)
+                throw new ArgumentNullException(nameof(questionnaire));
+
+            questionnaire.Id = Guid.NewGuid();
+
+            await _context.Questionnaires.AddAsync(questionnaire);
+            await _context.SaveChangesAsync();
+            return questionnaire;
+        }
+
+        public async Task<bool> UpdateQuestionnaire(BuildingBlocks.Domain.Entities.Questionnaire questionnaire)
+        {
+            if (questionnaire == null)
+                throw new ArgumentNullException(nameof(questionnaire));
+
+            _context.Questionnaires.Update(questionnaire);
+
+            return await _context.SaveChangesAsync() > 0;
+        }
+
+        public async Task<bool> DeleteQuestionnaire(BuildingBlocks.Domain.Entities.Questionnaire questionnaire)
+        {
+            if (questionnaire == null)
+                throw new ArgumentNullException(nameof(questionnaire));
+
+            questionnaire.IsDeleted = true;
+            _context.Questionnaires.Update(questionnaire);
+
+            return await _context.SaveChangesAsync() > 0;
+        }
+
+        public async Task<QuestionSection> CreateQuestionnaireSection(QuestionSection questionSection)
+        {
+            if (questionSection == null)
+                throw new ArgumentNullException(nameof(questionSection));
+
+            await _context.QuestionSections.AddAsync(questionSection);
+            await _context.SaveChangesAsync();
+            return questionSection;
+        }
+
+        public async Task<IEnumerable<QuestionSection>> GetQuestionnaireSections(Guid questionnaireId)
+            => await _questionSectionRespository.GetAsync(filter: e => e.QuestionnaireId == questionnaireId);
     }
 }

@@ -17,3 +17,18 @@ public class GetQuestionnaireFilter
             this.JobCardTypeId.HasValue;
     }
 }
+
+public class GetQuestionFilter
+{
+    public Guid? QuestionId { get; set; } = Guid.Empty;
+    public bool? IsActive { get; set; } = null;
+    public int? SectionId { get; set; } = null;
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.QuestionId.HasValue && (this.QuestionId.Value != Guid.Empty) ||
+            this.IsActive.HasValue ||
+            this.SectionId.HasValue;
+    }
+}

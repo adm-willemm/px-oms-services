@@ -13,6 +13,11 @@ using System.Text.Json.Serialization;
 using OMS.WMS.Questionnaire.Service.Handler.Person;
 using OMS.WMS.Questionnaire.Service.Interfaces;
 using OMS.WMS.Questionnaire.Service.Core.Implementation;
+using BuildingBlocks.Domain.Constants;
+using HealthChecks.UI.Client;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.Localization;
+using System.Globalization;
 
 namespace OMS.WMS.Questionaire
 {
@@ -34,6 +39,7 @@ namespace OMS.WMS.Questionaire
             services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetAllQuestionnairesHandler>());
             services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
             services.AddTransient<IQuestionnaireService, QuestionnaireService>();
+            services.AddTransient<IQuestionService, QuestionService>();
             services.AddTransient<IReportManager, ReportManager>();
             services.AddAuthorization();
 
@@ -51,7 +57,42 @@ namespace OMS.WMS.Questionaire
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
-            services.AddDefaultSwaggerGen("Ithuba Company Services", "Ithuba API Services");
+            services.AddDefaultSwaggerGen("Ithuba Questionnaire Services", "Ithuba API Services");
         }
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        {
+            // Configure the HTTP request pipeline.
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+            }
+
+            app.UseDefaultSwaggerService("Ithuba Questionnaire Services API");
+            app.ConfigureExceptionHandler();
+            var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
+            app.UseRequestLocalization(new RequestLocalizationOptions
+            {
+                DefaultRequestCulture = new RequestCulture("en-GB"),
+                SupportedCultures = supportedCultures,
+                SupportedUICultures = supportedCultures,
+            });
+
+            app.UseRouting();
+            //app.UseHttpsRedirection();
+            app.UseResponseCaching();
+            app.UseAuthorization();
+            app.UseCors(GlobalConstants.DefaultCorsPolicyName);
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapHealthChecks("/health", new HealthCheckOptions
+                {
+                    AllowCachingResponses = false,
+                    Predicate = _ => true,
+                    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse,
+                });
+                endpoints.MapControllers();
+            });
+        }
+
     }
 }
