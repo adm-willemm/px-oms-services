@@ -12,4 +12,6 @@ public interface IStockTicketService : IBaseService<StockTicket>
     Task<PageData<StockTicket>> GetAllStockTickets(PaginationModel pagination, GetStockTicketsFilter filter, CancellationToken token = default);
 
     Task<List<StockTicketType>> GetAllStockTicketTypesAsync(CancellationToken token = default);
+
+    Task<IEnumerable<StockTicketStatus>> GetAllStockTicketStatusesAsync();
 }

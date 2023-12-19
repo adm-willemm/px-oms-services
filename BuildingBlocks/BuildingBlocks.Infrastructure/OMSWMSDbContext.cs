@@ -78,8 +78,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
-    public virtual DbSet<CRMTeam> CRMTeams { get; set; }   
-
+    public virtual DbSet<CRMTeam> CRMTeams { get; set; }
+  
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }

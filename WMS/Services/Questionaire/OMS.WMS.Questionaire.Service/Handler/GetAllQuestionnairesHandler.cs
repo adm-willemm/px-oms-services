@@ -12,9 +12,9 @@ public class GetAllQuestionnairesHandler : IRequestHandler<Query.GetAllQuestionn
 {
     private readonly IQuestionnaireService _questionnaireService;
 
-    public GetAllQuestionnairesHandler(IQuestionnaireService companyService)
+    public GetAllQuestionnairesHandler(IQuestionnaireService questionnaireService)
     {
-        _questionnaireService = companyService;
+        _questionnaireService = questionnaireService;
     }    
 
     public async Task<OMSResponse> Handle(GetAllQuestionnairesQuery request, CancellationToken cancellationToken)

@@ -12,8 +12,8 @@
         public string? CaseProblemTypeOther { get; set; }
         public int CaseProblemReasonId { get; set; }
         public string? CaseProblemReasonOther { get; set; }
-        public int CaseResolutionTypeId { get; set; }
-        public string? CaseResolutionTypeOther { get; set; }
+        public int? CaseResolutionTypeId { get; set; } = null!;
+        public string? CaseResolutionTypeOther { get; set; } = null!;
         public Guid? CompanyId { get; set; }
         public Guid? CompanyContactPersonId { get; set; }
         public Guid? CompanyAddressId { get; set; }
@@ -22,6 +22,8 @@
         public string? ProblemDetail { get; set; }
         public Guid? ReferenceCRMCaseId { get; set; }
         public string? ReferenceNo { get => CharacterGenHelper.GenerateNextReferenceNo().Result; } //To be generated
+        public Guid? AssignedTeamId { get; set; }
+        public Guid? AssignedPersonId { get; set; }
 
         //Defaulted Values
         public int CurrentStatusId { get => 1; }
@@ -31,7 +33,7 @@
         public double MTTRES { get => 0; }
         public double MTTRSLV { get => 0; }
         public double MTTCLS { get => 0; }
-        public double MTTVRFY { get => 0; }
+        public double MTTVRFY { get => 0; }        
     }
 
     public record UpdateCaseInputModel : BaseInputModel
@@ -56,6 +58,8 @@
         public string? Description { get; set; }
         public string? ProblemDetail { get; set; }
         public Guid? ReferenceCRMCaseId { get; set; }
+        public Guid? AssignedTeamId { get; set; }
+        public Guid? AssignedPersonId { get; set; }
         public virtual Company? Company { get; set; } = null;
 
         public virtual Address? CompanyAddress { get; set; } = null;

@@ -96,7 +96,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         {
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.CompanyType)
-                        .Include(c =>c.Addresses)
+                        .Include(c => c.Addresses)                        
                         .Include(c => c.RetailerProfile)
                         .Include(c => c.Supplier)
                         .Include(c => c.Courier)
@@ -128,6 +128,13 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.QuestionnaireResponses)
                         .Include(c => c.Questions)
                         .Include(c => c.QuestionSections);
+        }
+
+        public static IQueryable<Question> ExtendQuestionIncludes(this IQueryable<Question> query)
+        {
+            return query.Include(x => x.Questionnaire)
+                        .Include(x => x.QuestionResponses)
+                        .Include(x => x.QuestionSection);
         }
         public static IQueryable<CRMCase> ExtendCRMCaseIncludes(this IQueryable<CRMCase> query)
         {

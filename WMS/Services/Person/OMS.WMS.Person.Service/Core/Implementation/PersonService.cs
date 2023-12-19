@@ -27,12 +27,15 @@ public class PersonService : IPersonService
     private readonly IRepositoryService<Title>  _titleService;
     private readonly IRepositoryService<Gender> _genderService;     
     private readonly IRepositoryService<Company> _companyService;
+    private readonly IRepositoryService<ContactType> _contactTypeService;
 
     public PersonService(
             OMSWMSDbContext context,
             IRepositoryService<Person> repositoryService, IRepositoryService<Designation> designationService, 
-            IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService,            
-            IRepositoryService<Company> companyService)
+            IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService,
+            IRepositoryService<CompanyPerson> companyPersonService,
+            IRepositoryService<Company> companyService,
+            IRepositoryService<ContactType> contactTypeService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -40,6 +43,7 @@ public class PersonService : IPersonService
         _titleService = titleService;
         _genderService = genderService;       
         _companyService = companyService;
+        _contactTypeService = contactTypeService;
     }
 
     private static Expression<Func<Person, bool>> BuildFilterParams(GetPersonsFilter filter)
@@ -125,6 +129,9 @@ public class PersonService : IPersonService
 
     public async Task<IEnumerable<Gender>> GetGenders()
         => await _genderService.GetAsync(filter: g => g.IsActive);
+
+    public async Task<IEnumerable<ContactType>> GetContactTypes()
+        => await _contactTypeService.GetAsync(filter: g => g.IsActive);
 
     public async Task<IEnumerable<Person>> GetPersonsByCompany(Guid companyId)
     {

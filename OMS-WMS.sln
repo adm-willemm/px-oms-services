@@ -134,11 +134,17 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Workflow.Api", "WMS
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Questionaire", "Questionaire", "{8713F138-DFD4-419A-9B9B-2694DA12172F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Questionnaire", "WMS\Services\Questionaire\OMS.WMS.Questionaire\OMS.WMS.Questionnaire.csproj", "{5943136F-7D99-4765-9884-418FB70FC8AF}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Questionnaire", "WMS\Services\Questionaire\OMS.WMS.Questionaire\OMS.WMS.Questionnaire.csproj", "{5943136F-7D99-4765-9884-418FB70FC8AF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Questionnaire.Data", "WMS\Services\Questionaire\OMS.WMS.Questionaire.Data\OMS.WMS.Questionnaire.Data.csproj", "{D7FFA0CF-37EB-4498-9F44-E34C61B7D735}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Questionnaire.Data", "WMS\Services\Questionaire\OMS.WMS.Questionaire.Data\OMS.WMS.Questionnaire.Data.csproj", "{D7FFA0CF-37EB-4498-9F44-E34C61B7D735}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Questionnaire.Service", "WMS\Services\Questionaire\OMS.WMS.Questionaire.Service\OMS.WMS.Questionnaire.Service.csproj", "{8CE90A96-8043-4EFB-86F6-4B8F4B658A7F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Questionnaire.Service", "WMS\Services\Questionaire\OMS.WMS.Questionaire.Service\OMS.WMS.Questionnaire.Service.csproj", "{8CE90A96-8043-4EFB-86F6-4B8F4B658A7F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.StockTicket.API.New", "WMS\Services\StockTicket\OMS.WMS.StockTicket.API.New\OMS.WMS.StockTicket.API.New.csproj", "{13119FCE-987D-44A1-91B2-219E98DB82B7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.StockTicket.Service", "WMS\Services\StockTicket\OMS.WMS.StockTicket.Service\OMS.WMS.StockTicket.Service.csproj", "{4BF2A606-655C-48AB-A4C0-81BCE1F9E00C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.StockTicket.Data", "WMS\Services\StockTicket\OMS.WMS.StockTicket.Data\OMS.WMS.StockTicket.Data.csproj", "{924FB548-A313-483B-A143-F9B7633558C5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -310,6 +316,18 @@ Global
 		{8CE90A96-8043-4EFB-86F6-4B8F4B658A7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8CE90A96-8043-4EFB-86F6-4B8F4B658A7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8CE90A96-8043-4EFB-86F6-4B8F4B658A7F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13119FCE-987D-44A1-91B2-219E98DB82B7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13119FCE-987D-44A1-91B2-219E98DB82B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13119FCE-987D-44A1-91B2-219E98DB82B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13119FCE-987D-44A1-91B2-219E98DB82B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4BF2A606-655C-48AB-A4C0-81BCE1F9E00C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BF2A606-655C-48AB-A4C0-81BCE1F9E00C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BF2A606-655C-48AB-A4C0-81BCE1F9E00C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BF2A606-655C-48AB-A4C0-81BCE1F9E00C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{924FB548-A313-483B-A143-F9B7633558C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{924FB548-A313-483B-A143-F9B7633558C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{924FB548-A313-483B-A143-F9B7633558C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{924FB548-A313-483B-A143-F9B7633558C5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -376,6 +394,9 @@ Global
 		{5943136F-7D99-4765-9884-418FB70FC8AF} = {8713F138-DFD4-419A-9B9B-2694DA12172F}
 		{D7FFA0CF-37EB-4498-9F44-E34C61B7D735} = {8713F138-DFD4-419A-9B9B-2694DA12172F}
 		{8CE90A96-8043-4EFB-86F6-4B8F4B658A7F} = {8713F138-DFD4-419A-9B9B-2694DA12172F}
+		{13119FCE-987D-44A1-91B2-219E98DB82B7} = {075BC3B3-5B3B-4607-8609-3E694A9A1AAB}
+		{4BF2A606-655C-48AB-A4C0-81BCE1F9E00C} = {075BC3B3-5B3B-4607-8609-3E694A9A1AAB}
+		{924FB548-A313-483B-A143-F9B7633558C5} = {075BC3B3-5B3B-4607-8609-3E694A9A1AAB}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DB973B00-228F-40A0-B60F-A252F5F9FBF7}

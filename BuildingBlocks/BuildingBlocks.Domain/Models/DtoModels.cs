@@ -266,16 +266,7 @@ public partial class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, En
 
     public bool IsVerified { get; set; }
 }
-//public class CompanyPersonDto : BaseDtoType<CompanyPersonDto, Entities.CompanyPerson>
-//{
-//    public Guid CompanyId { get; set; }
-//    public Guid PersonId { get; set; }    
 
-//    [JsonIgnore]
-//    public CompanyDto? Company { get; set; } = null!;    
-//    [JsonIgnore]
-//    public PersonDto? Person { get; set; } = null!;
-//}
 public partial class CompanyDocumentDto : BaseDtoType<CompanyDocumentDto, Entities.CompanyDocument>
 {
     public Guid CompanyId { get; set; }
@@ -415,9 +406,9 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public string CRMCaseProblemReasonOther { get; set; } = null!;
 
-    public int CRMCaseResolutionTypeId { get; set; }
+    public int? CRMCaseResolutionTypeId { get; set; }
 
-    public string CRMCaseResolutionTypeOther { get; set; } = null!;
+    public string? CRMCaseResolutionTypeOther { get; set; } = null!;
 
     public Guid? CompanyId { get; set; }
 
@@ -435,6 +426,9 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public Guid? ReferenceCRMCaseId { get; set; }
 
+    public Guid? AssignedTeamId { get; set; }
+    public Guid? AssignedPersonId { get; set; }
+
     public int CurrentStatusId { get; set; }
 
     public double MTTRES { get; set; }
@@ -449,29 +443,29 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public CRMCaseAssignedToUserDto? CRMCaseAssignedToUser { get; set; }
 
-    public CRMCaseCategoryDto CRMCaseCategory { get; set; } = null!;
+    public CRMCaseCategoryDto? CRMCaseCategory { get; set; } = null!;
 
     public IList<CRMCaseDocumentDto> CRMCaseDocuments { get; set; } = new List<CRMCaseDocumentDto>();
 
     public IList<CRMCaseNoteDto> CRMCaseNotes { get; set; } = new List<CRMCaseNoteDto>();
 
-    public CRMCasePriorityDto CRMCasePriority { get; set; } = null!;
+    public CRMCasePriorityDto? CRMCasePriority { get; set; } = null!;
 
-    public CRMCaseProblemReasonDto CRMCaseProblemReason { get; set; } = null!;
+    public CRMCaseProblemReasonDto? CRMCaseProblemReason { get; set; } = null!;
 
     public CRMCaseProblemTypeDto CRMCaseProblemType { get; set; } = null!;
 
     public CRMCaseRequestTypeDto CRMCaseRequestType { get; set; } = null!;
 
-    public CRMCaseResolutionTypeDto CRMCaseResolutionType { get; set; } = null!;
+    public CRMCaseResolutionTypeDto? CRMCaseResolutionType { get; set; } = null!;
 
-    public CRMCaseServiceTypeDto CRMCaseServiceType { get; set; } = null!;
+    public CRMCaseServiceTypeDto? CRMCaseServiceType { get; set; } = null!;
 
-    public CRMCaseStatusDto CRMCaseStatus { get; set; } = null!;
+    public CRMCaseStatusDto? CRMCaseStatus { get; set; } = null!;
 
     public IList<CRMCaseStatusChangeDto> CRMCaseStatusChanges { get; set; } = new List<CRMCaseStatusChangeDto>();
 
-    public CRMCaseTypeDto CRMCaseType { get; set; } = null!;
+    public CRMCaseTypeDto? CRMCaseType { get; set; } = null!;
 
     public CompanyDto? Company { get; set; }
 
@@ -1031,8 +1025,11 @@ public class QuestionDto : BaseDtoType<QuestionDto, Entities.Question>
     public string Description { get; set; } = null!;
     public int SortId { get; set; }
 
+    [JsonIgnore]
     public List<QuestionResponseDto> QuestionResponses { get; set; } = new List<QuestionResponseDto>();
+    [JsonIgnore]
     public QuestionSectionDto QuestionSection { get; set; } = null!;
+    [JsonIgnore]
     public QuestionnaireDto Questionnaire { get; set; } = null!;
 }
 public class QuestionnaireDto : BaseDtoType<QuestionnaireDto, Entities.Questionnaire>
@@ -1040,9 +1037,13 @@ public class QuestionnaireDto : BaseDtoType<QuestionnaireDto, Entities.Questionn
     public int JobCardTypeId { get; set; }
     public string Description { get; set; } = null!;
 
-    public JobCardTypeDto JobCardType { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardTypeDto? JobCardType { get; set; } = null!;
+    [JsonIgnore]
     public List<QuestionSectionDto> QuestionSections { get; set; } = new List<QuestionSectionDto>();
+    [JsonIgnore]
     public List<QuestionnaireResponseDto> QuestionnaireResponses { get; set; } = new List<QuestionnaireResponseDto>();
+    [JsonIgnore]
     public List<QuestionDto> Questions { get; set; } = new List<QuestionDto>();
 }
 public class QuestionnaireResponseDto
@@ -1065,15 +1066,19 @@ public class QuestionResponseDto : BaseDtoType<QuestionResponseDto, Entities.Que
     public Guid QuestionnaireResponseId { get; set; }
     public string Description { get; set; } = null!;
 
+    [JsonIgnore]
     public QuestionDto Question { get; set; } = null!;
+    [JsonIgnore]
     public QuestionnaireResponseDto QuestionnaireResponse { get; set; } = null!;
 }
 public class QuestionSectionDto : BaseDtoReferenceType<QuestionSectionDto, Entities.QuestionSection>
 {
     public Guid QuestionnaireId { get; set; }
 
-    public QuestionnaireDto Questionnaire { get; set; } = null!;
+    [JsonIgnore]
+    public QuestionnaireDto? Questionnaire { get; set; } = null!;
 
+    [JsonIgnore]
     public List<QuestionDto> Questions { get; } = new List<QuestionDto>();
 }
 public class RegionDto : BaseDtoType<RegionDto, Entities.Region>
@@ -1540,6 +1545,7 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
 {
     public Guid? CompanyId { get; set; }
     public Guid? PersonId { get; set; }
+    public Guid? ManagerId { get; set; }
     public Guid RegionId { get; set; }
     public int WarehouseTypeId { get; set; }
     public Guid? ParentWarehouseId { get; set; }
@@ -1571,6 +1577,10 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     public virtual Warehouse? ParentWarehouse { get; set; }
     [JsonIgnore]
     public virtual Person? Person { get; set; }
+
+    [JsonIgnore]
+    public virtual Person? Manager { get; set; }
+
     [JsonIgnore]
     public virtual Region? Region { get; set; }
     [JsonIgnore]

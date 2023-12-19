@@ -1,4 +1,6 @@
-﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmAddOns;
+﻿using Azure.Core;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmAddOns;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Models.Output;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
@@ -93,6 +95,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         {
             var data = await _mediator.Send(new GetJobCardTypesQuery());
             return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet, Route("GetServiceTypes")]
+        public async Task<IActionResult> GetServiceTypes()
+        {
+            var response = await _mediator.Send(new GetCrmCaseServiceTypeQuery());
+            return StatusCode(response.ResponseCode, response);
         }
     }
 }
