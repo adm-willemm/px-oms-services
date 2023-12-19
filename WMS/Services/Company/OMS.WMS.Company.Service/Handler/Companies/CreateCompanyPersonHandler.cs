@@ -15,7 +15,7 @@ public class CreateCompanyPersonHandler : IRequestHandler<CreateCompanyPersonCom
     }
     public async Task<OMSResponse> Handle(CreateCompanyPersonCommand command, CancellationToken cancellationToken)
     {
-        var instance = await _companyService.CreateCompanyPerson(command.model.Adapt<Entities.CompanyPerson>());
+        var instance = await _companyService.CreateCompanyPerson(command.companyId, command.personId);
         if (instance != null)
             return OMSResponse.SuccessResponse(instance.Adapt<Models.CompanyDto>());
         

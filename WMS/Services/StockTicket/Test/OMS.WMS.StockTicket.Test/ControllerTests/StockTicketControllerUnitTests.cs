@@ -132,7 +132,7 @@ public partial class StockTicketControllerTests
           });
 
         // Act
-        var result = await _stockTicketController.CreateStockTicket(request, default);
+        var result = await _stockTicketController.CreateStockTicket(request);
 
         // Assert
         Assert.NotNull(result);

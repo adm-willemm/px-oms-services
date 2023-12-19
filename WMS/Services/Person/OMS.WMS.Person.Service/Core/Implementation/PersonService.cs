@@ -11,7 +11,6 @@ using MongoDB.Driver.Core.Operations;
 using System.Threading;
 using System.Collections.Generic;
 using OMS.WMS.Person.Data.Filters;
-//using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Domain.Enums;
 using OMS.WMS.Person.Service.Core.Interfaces;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
@@ -26,16 +25,14 @@ public class PersonService : IPersonService
     private readonly IRepositoryService<Person> _repositoryService;
     private readonly IRepositoryService<Designation> _designationService;
     private readonly IRepositoryService<Title>  _titleService;
-    private readonly IRepositoryService<Gender> _genderService; 
-    private readonly IRepositoryService<CompanyPerson> _companyPersonService;
+    private readonly IRepositoryService<Gender> _genderService;     
     private readonly IRepositoryService<Company> _companyService;
     private readonly IRepositoryService<ContactType> _contactTypeService;
 
     public PersonService(
             OMSWMSDbContext context,
             IRepositoryService<Person> repositoryService, IRepositoryService<Designation> designationService, 
-            IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService,
-            IRepositoryService<CompanyPerson> companyPersonService,
+            IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService,            
             IRepositoryService<Company> companyService,
             IRepositoryService<ContactType> contactTypeService)
     {
@@ -43,8 +40,7 @@ public class PersonService : IPersonService
         _repositoryService = repositoryService;
         _designationService = designationService;
         _titleService = titleService;
-        _genderService = genderService;
-        _companyPersonService = companyPersonService;
+        _genderService = genderService;       
         _companyService = companyService;
         _contactTypeService = contactTypeService;
     }
@@ -144,5 +140,16 @@ public class PersonService : IPersonService
                 .Any(x => x.Id == companyId)).ToList();
         return people;        
 
-    }    
+    }
+
+    public async Task<Person> AddPersonToCompanyQuery(Guid personId, Guid companyId)
+    {
+        if(personId.IsNull() || companyId.IsNull())
+            throw new ArgumentNullException(nameof(personId));
+        Person person = await _repositoryService.GetSingleAsync(filter: e => e.Id == personId);
+        person.Companies.Add(await _companyService.GetSingleAsync(filter: e => e.Id == companyId));
+        _context.Update(person);
+        await _context.SaveChangesAsync();
+        return person;
+    }
 }

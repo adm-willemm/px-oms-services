@@ -1,0 +1,18 @@
+﻿using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Contracts;
+using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Entities;
+
+namespace OMS.WMS.StockTicket.Service.Interface;
+
+public interface IStockTicketService
+{
+     Task<BuildingBlocks.Domain.Entities.StockTicket?> GetStockTicketByJobCardId(Guid id, CancellationToken token = default);
+
+    Task<PageData<BuildingBlocks.Domain.Entities.StockTicket>> GetAllStockTickets(PaginationModel pagination, GetStockTicketsFilter filter, CancellationToken token = default);
+
+    Task<List<StockTicketType>> GetAllStockTicketTypesAsync(CancellationToken token = default);
+
+    Task<IEnumerable<StockTicketStatus>> GetAllStockTicketStatusesAsync();
+}

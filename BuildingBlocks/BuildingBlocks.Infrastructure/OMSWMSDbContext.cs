@@ -1232,6 +1232,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.PersonId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Device_Person");
+
+            entity.HasOne(d => d.Warehouse).WithMany(p => p.Devices)
+                .HasForeignKey(d => d.WarehouseId)
+                .HasConstraintName("FK_Device_Warehouse");
         });
 
         modelBuilder.Entity<DeviceStatus>(entity =>
@@ -2840,7 +2844,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.ParentWarehouseId)
                 .HasConstraintName("FK_Warehouse_Warehouse");
 
-            entity.HasOne(d => d.Person).WithOne(p => p.Warehouse)
+            entity.HasOne(d => d.Person).WithOne(p => p.WarehousePerson)
                 .HasForeignKey<Warehouse>(d => d.PersonId)
                 .HasConstraintName("FK_Warehouse_Person");
 
