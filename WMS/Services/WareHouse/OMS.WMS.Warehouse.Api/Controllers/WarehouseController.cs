@@ -52,7 +52,7 @@ public class WarehouseController : ControllerBase
     [HttpPatch, Route("UpdateWarehouse")]
     public async Task<IActionResult> UpdateWarehouse(WarehouseDto warehouseDto)
     {
-        var response = await _mediator.Send(new UpdateWarehouseCommand(warehouseDto));
+        var response = await _mediator.Send(new UpdateWarehouseCommand(warehouseDto));                
         return StatusCode(response.ResponseCode, response);
     }
 
@@ -85,4 +85,12 @@ public class WarehouseController : ControllerBase
         var response = await _mediator.Send(new ExportWarehouseCsvQuery(paginationModel, getWarehousesFilter));
         return File(response.Content, response.ContentType, response.FileName);
     }
+
+    [Produces("application/json")]
+    [HttpGet, Route("GetManagerByWarehouseId")]
+    public async Task<IActionResult> GetManagerByWarehouseId(Guid warehouseId)
+    {
+        var response = await _mediator.Send(new GetManagerByWarehouseIdQuery(warehouseId));
+        return StatusCode(response.ResponseCode, response);
+    }   
 }
