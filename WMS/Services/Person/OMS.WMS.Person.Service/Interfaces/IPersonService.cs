@@ -14,7 +14,6 @@ public interface IPersonService
     Task<IEnumerable<Title>> GetTitles();
     Task<IEnumerable<Gender>> GetGenders();
     Task<IEnumerable<Person>> GetPersonsByCompany(Guid companyId);   
-    Task<Person> AddPersonToCompanyQuery(Guid personId, Guid companyId);
-    Task<IEnumerable<Person>> GetPersonsByCompany(Guid companyId);
+    Task<Person> AddPersonToCompanyQuery(Guid personId, Guid companyId);    
     Task<IEnumerable<ContactType>> GetContactTypes();
 }

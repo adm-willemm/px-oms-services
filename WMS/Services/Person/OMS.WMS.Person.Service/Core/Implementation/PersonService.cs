@@ -32,8 +32,7 @@ public class PersonService : IPersonService
     public PersonService(
             OMSWMSDbContext context,
             IRepositoryService<Person> repositoryService, IRepositoryService<Designation> designationService, 
-            IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService,
-            IRepositoryService<CompanyPerson> companyPersonService,
+            IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService,            
             IRepositoryService<Company> companyService,
             IRepositoryService<ContactType> contactTypeService)
     {
