@@ -1039,8 +1039,11 @@ public class QuestionDto : BaseDtoType<QuestionDto, Entities.Question>
     public string Description { get; set; } = null!;
     public int SortId { get; set; }
 
+    [JsonIgnore]
     public List<QuestionResponseDto> QuestionResponses { get; set; } = new List<QuestionResponseDto>();
+    [JsonIgnore]
     public QuestionSectionDto QuestionSection { get; set; } = null!;
+    [JsonIgnore]
     public QuestionnaireDto Questionnaire { get; set; } = null!;
 }
 public class QuestionnaireDto : BaseDtoType<QuestionnaireDto, Entities.Questionnaire>
@@ -1048,9 +1051,13 @@ public class QuestionnaireDto : BaseDtoType<QuestionnaireDto, Entities.Questionn
     public int JobCardTypeId { get; set; }
     public string Description { get; set; } = null!;
 
-    public JobCardTypeDto JobCardType { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardTypeDto? JobCardType { get; set; } = null!;
+    [JsonIgnore]
     public List<QuestionSectionDto> QuestionSections { get; set; } = new List<QuestionSectionDto>();
+    [JsonIgnore]
     public List<QuestionnaireResponseDto> QuestionnaireResponses { get; set; } = new List<QuestionnaireResponseDto>();
+    [JsonIgnore]
     public List<QuestionDto> Questions { get; set; } = new List<QuestionDto>();
 }
 public class QuestionnaireResponseDto
@@ -1073,15 +1080,19 @@ public class QuestionResponseDto : BaseDtoType<QuestionResponseDto, Entities.Que
     public Guid QuestionnaireResponseId { get; set; }
     public string Description { get; set; } = null!;
 
+    [JsonIgnore]
     public QuestionDto Question { get; set; } = null!;
+    [JsonIgnore]
     public QuestionnaireResponseDto QuestionnaireResponse { get; set; } = null!;
 }
 public class QuestionSectionDto : BaseDtoReferenceType<QuestionSectionDto, Entities.QuestionSection>
 {
     public Guid QuestionnaireId { get; set; }
 
-    public QuestionnaireDto Questionnaire { get; set; } = null!;
+    [JsonIgnore]
+    public QuestionnaireDto? Questionnaire { get; set; } = null!;
 
+    [JsonIgnore]
     public List<QuestionDto> Questions { get; } = new List<QuestionDto>();
 }
 public class RegionDto : BaseDtoType<RegionDto, Entities.Region>
