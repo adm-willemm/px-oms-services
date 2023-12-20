@@ -14,10 +14,13 @@ public class GetPersonsFilter
     public string EmployeeNumber { get; set; } = "";
     public string Company { get; set; } = "";
 
+    public Guid? CompanyId { get; set; } = Guid.Empty;
+
     public bool MustApplyFilter()
     {
         return
             this.PersonId.HasValue && (this.PersonId.Value != Guid.Empty) ||
+            this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
             this.IsActive.HasValue ||
             this.ContextId.HasValue||            
             !string.IsNullOrEmpty(this.FirstName) ||            

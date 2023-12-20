@@ -60,6 +60,9 @@ public class PersonService : IPersonService
             predicate = predicate.And(e => e.Id == filter.PersonId.Value);            
         }
 
+        if(filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
+            predicate = predicate.And(e => e.Companies.Any(a => a.Id == filter.CompanyId.Value));
+
         if (!string.IsNullOrEmpty(filter.FirstName))
         {
             predicate = predicate.And(e => e.FirstName.Contains(filter.FirstName));
@@ -78,7 +81,7 @@ public class PersonService : IPersonService
         }        
         if (!string.IsNullOrEmpty(filter.Company))
         {
-            predicate = predicate.And(e => e.Companies != null && e.Companies.Any(cp => cp.CompanyName.Contains(filter.Company)));
+            predicate = predicate.And(e => e.Companies.Any(cp => cp.CompanyName.Contains(filter.Company)));
         }
 
         return predicate;
