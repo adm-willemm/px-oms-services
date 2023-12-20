@@ -139,10 +139,11 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var model = request.Adapt<AssignCaseToUserInputModel>();
             var data = await _mediator.Send(new AssignCaseToUserCommand(model));
 
-            HttpContext.Response.OnCompleted( async () =>
-            {
-                await CreateJobCard(request.CaseId.ToGuid());
-            });
+            //Why are we creating a job card here?
+            //HttpContext.Response.OnCompleted( async () =>
+            //{
+            //    await CreateJobCard(request.CaseId.ToGuid());
+            //});
 
             return StatusCode(data.ResponseCode, data);
         }
@@ -161,7 +162,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             if (HttpContext.Response.StatusCode == ApiStatusConstants.OK)
             {
                 var data = await _mediator.Send(new GetCaseByIdQuery(caseId));
-                CrmCaseOutputModel? crmCase = data.ResponseData as CrmCaseOutputModel;
+                CRMCase? crmCase = data.ResponseData as CRMCase;
                 var model = crmCase?.Adapt<CreateJobCardInputModel>();
 
                 if (model.IsNotNull())
