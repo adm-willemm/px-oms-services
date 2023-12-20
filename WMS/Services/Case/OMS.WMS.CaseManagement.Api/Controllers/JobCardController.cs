@@ -76,11 +76,11 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The jobCard filter request.</param>
         /// <returns>The paginated CRM jobCards.</returns>
-        [HttpGet("GetJobCardsByFilters")]
+        [HttpPost("GetJobCardsByFilters")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(typeof(JobCardOutputPaginatedData), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetCrmJobCardsByFilters([FromQuery] GetJobCardByFiltersInputModel request)
+        public async Task<IActionResult> GetCrmJobCardsByFilters([FromBody] GetJobCardByFiltersInputModel request)
         {
             var data = await _mediator.Send(new GetJobCardsFilterQuery(request));
             return StatusCode(data.ResponseCode, data);
