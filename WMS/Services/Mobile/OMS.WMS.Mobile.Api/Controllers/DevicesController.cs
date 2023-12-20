@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using MediatR;
 using Azure.Core;
+using Amazon.Runtime.Internal;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -35,6 +36,13 @@ namespace OMS.WMS.Mobile.Api.Controllers
             }
 
             return BadRequest(new InvalidDataException($"Invalid Device Id specified: {id}"));
+        }
+
+        [HttpGet, Route("GetWarehouseByPersonId/{personId}")]
+        public async Task<IActionResult> GetWarehouseByPersonId(Guid personId)
+        {
+            var response = await _mediator.Send(new Domain.Models.GetWarehouseByPersonIdQuery(personId));
+            return StatusCode(response.ResponseCode, response);
         }
     }
 }

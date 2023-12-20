@@ -149,8 +149,17 @@ public class PersonService : IPersonService
     {
         if(personId.IsNull() || companyId.IsNull())
             throw new ArgumentNullException(nameof(personId));
+        
         Person person = await _repositoryService.GetSingleAsync(filter: e => e.Id == personId);
-        person.Companies.Add(await _companyService.GetSingleAsync(filter: e => e.Id == companyId));
+        Company company = await _companyService.GetSingleAsync(filter: e => e.Id == companyId);
+        
+        if (person == null)
+            throw new ArgumentNullException(nameof(person));
+
+        if (company == null)
+            throw new ArgumentNullException(nameof(company));
+
+        person.Companies.Add(company);
         _context.Update(person);
         await _context.SaveChangesAsync();
         return person;
