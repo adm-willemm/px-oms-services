@@ -6,6 +6,8 @@ public interface ICRMCaseService
 {
     #region Case
     Task<SpResponse> CreateCaseAsync(CRMCase crmCase);
+
+    Task<CRMCase> CreateCase(CRMCase crmCase);
     Task<SpResponse> DeleteCaseAsync(CRMCase crmCase);
     Task<CRMCase?> GetCaseByIdAsync(Guid caseId);
 

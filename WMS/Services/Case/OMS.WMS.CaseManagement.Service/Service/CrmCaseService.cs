@@ -30,6 +30,20 @@ public sealed class CRMCaseService : ICRMCaseService
         return result.GetSpCreateResponse<CRMCase>();
     }
 
+    public async Task<CRMCase> CreateCase(CRMCase crmCase)
+    {
+        if (crmCase == null)
+            throw new ArgumentNullException(nameof(crmCase));
+
+        crmCase.Id = Guid.NewGuid();
+        crmCase.IsActive = true;
+
+        await _context.CRMCases.AddAsync(crmCase);
+        await _context.SaveChangesAsync();
+
+        return crmCase;
+    }
+
     public async Task<SpResponse> UpdateCaseAsync(CRMCase crmCase)
     {
         var result = await _caseRepository.UpdateEntityAsync(crmCase);

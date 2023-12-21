@@ -28,9 +28,12 @@ public class CreateCaseCommandHandler : IRequestHandler<CreateCaseCommand, OMSRe
         }
         model.CRMCaseStatusChanges.Add(new CRMCaseStatusChange() { CRMCaseId = model.Id, IsActive = true, CRMCaseStatusId = 1, IsDeleted = false });
         
-        var operation = await _crmCaseService.CreateCaseAsync(model);
+        var operation = await _crmCaseService.CreateCase(model);
 
-        return OMSResponse.CreateResponse(operation);
+        if (operation != null)
+            return OMSResponse.SuccessResponse(operation);
+
+        return OMSResponse.CustomResponse(false);
     }
 }
 
