@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Constants;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
@@ -33,9 +34,14 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [HttpPost("CreateCase")]        
         public async Task<IActionResult> CreateCase([FromBody] CreateCaseRequest request)
         {
+            //var response = await _mediator.Send(new CreateCaseCommand(request.Adapt<CreateCaseCommand>()));
             var caseDetailsInput = request.Adapt<CreateCaseInputModel>();
-            var data = await _mediator.Send(new CreateCaseCommand(caseDetailsInput));
-            return StatusCode(data.ResponseCode, data);
+            var response = await _mediator.Send(new CreateCaseCommand(caseDetailsInput));
+            return StatusCode(200, response) ;
+            
+            //return StatusCode(response.ResponseCode, response);
+            //var data = await _mediator.Send(new CreateCaseCommand(caseDetailsInput));
+            //return StatusCode(data.ResponseCode, data);
         }
 
         /// <summary>
