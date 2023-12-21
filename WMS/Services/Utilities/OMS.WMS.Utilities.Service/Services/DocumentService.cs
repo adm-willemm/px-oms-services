@@ -1,5 +1,6 @@
 ﻿
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using OMS.WMS.Utilities.Service.Models;
 
 
@@ -9,14 +10,20 @@ public interface IDocumentService
 {
     Task<CompanyDocument> InsertCompanyDocument(Guid cid, Models.DocumentStorageItem storedItem);
     Task<CRMCaseDocument> InsertCRMCaseDocument(Guid crmcid, Models.DocumentStorageItem storedItem);
+    Task<IEnumerable<Document>> GetDocumentsByRefNo(Guid reference);
 }
 public class DocumentService : IDocumentService
 {
     private readonly Data.OMSWMSDbContext _context;
-    public DocumentService(Data.OMSWMSDbContext ctxt)
+    private readonly IRepositoryService<Document> _repositoryService;
+    public DocumentService(Data.OMSWMSDbContext ctxt, IRepositoryService<Document> repositoryService)
     {
         _context = ctxt;
+        _repositoryService = repositoryService;
     }
+
+    public async Task<IEnumerable<Document>> GetDocumentsByRefNo(Guid reference)
+       => await _repositoryService.GetAsync(filter: e => e.ReferenceNo == reference);    
 
     public async Task<CompanyDocument> InsertCompanyDocument(Guid cid, Models.DocumentStorageItem storedItem)
     {
