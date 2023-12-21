@@ -50,10 +50,10 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// <param name="request">The request body containing case details.</param>
         /// <returns>The result of case creation.</returns>
         [HttpPut("UpdateCase")]        
-        public async Task<IActionResult> UpdateCase([FromBody] UpdateCaseRequest request)
+        public async Task<IActionResult> UpdateCase([FromBody] CRMCaseDto request)
         {
             var caseDetailsInput = request.Adapt<UpdateCaseInputModel>();
-            var data = await _mediator.Send(new UpdateCaseCommand(caseDetailsInput));
+            var data = await _mediator.Send(new UpdateCaseCommand(request));
             return StatusCode(data.ResponseCode, data);
         }
 

@@ -7,7 +7,7 @@ public partial class CRMCase
 {
     public Guid Id { get; set; }
 
-    public int CRMCaseStatusId { get; set; }
+    public int? CRMCaseStatusId { get; set; }
 
     public int CRMCaseTypeId { get; set; }
 
@@ -21,11 +21,11 @@ public partial class CRMCase
 
     public int CRMCaseProblemTypeId { get; set; }
 
-    public string CRMCaseProblemTypeOther { get; set; } = null!;
+    public string? CRMCaseProblemTypeOther { get; set; }
 
     public int CRMCaseProblemReasonId { get; set; }
 
-    public string CRMCaseProblemReasonOther { get; set; } = null!;
+    public string? CRMCaseProblemReasonOther { get; set; }
 
     public int? CRMCaseResolutionTypeId { get; set; }
 
@@ -47,7 +47,7 @@ public partial class CRMCase
 
     public Guid? ReferenceCRMCaseId { get; set; }
 
-    public int CurrentStatusId { get; set; }
+    public int? CurrentStatusId { get; set; }
 
     public double MTTRES { get; set; }
 
@@ -91,7 +91,7 @@ public partial class CRMCase
 
     public virtual CRMCaseServiceType CRMCaseServiceType { get; set; } = null!;
 
-    public virtual CRMCaseStatus CRMCaseStatus { get; set; } = null!;
+    public virtual CRMCaseStatus? CRMCaseStatus { get; set; }
 
     public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChange>();
 

@@ -398,13 +398,13 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public int CRMCaseItemId { get; set; }
 
-    public int CRMCaseProblemTypeId { get; set; }
+    public int? CRMCaseProblemTypeId { get; set; }
 
-    public string CRMCaseProblemTypeOther { get; set; } = null!;
+    public string? CRMCaseProblemTypeOther { get; set; } = null!;
 
-    public int CRMCaseProblemReasonId { get; set; }
+    public int? CRMCaseProblemReasonId { get; set; }
 
-    public string CRMCaseProblemReasonOther { get; set; } = null!;
+    public string? CRMCaseProblemReasonOther { get; set; } = null!;
 
     public int? CRMCaseResolutionTypeId { get; set; }
 
@@ -429,7 +429,7 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
     public Guid? AssignedTeamId { get; set; }
     public Guid? AssignedPersonId { get; set; }
 
-    public int CurrentStatusId { get; set; }
+    public int? CurrentStatusId { get; set; }
 
     public double MTTRES { get; set; }
 
@@ -439,40 +439,41 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public double MTTVRFY { get; set; }
 
+    [JsonIgnore]
     public CRMCaseAssignedToTeamDto? CRMCaseAssignedToTeam { get; set; }
-
+    [JsonIgnore]
     public CRMCaseAssignedToUserDto? CRMCaseAssignedToUser { get; set; }
-
+    [JsonIgnore]
     public CRMCaseCategoryDto? CRMCaseCategory { get; set; } = null!;
-
+    [JsonIgnore]
     public IList<CRMCaseDocumentDto> CRMCaseDocuments { get; set; } = new List<CRMCaseDocumentDto>();
-
+    [JsonIgnore]
     public IList<CRMCaseNoteDto> CRMCaseNotes { get; set; } = new List<CRMCaseNoteDto>();
-
+    [JsonIgnore]
     public CRMCasePriorityDto? CRMCasePriority { get; set; } = null!;
-
+    [JsonIgnore]
     public CRMCaseProblemReasonDto? CRMCaseProblemReason { get; set; } = null!;
-
-    public CRMCaseProblemTypeDto CRMCaseProblemType { get; set; } = null!;
-
-    public CRMCaseRequestTypeDto CRMCaseRequestType { get; set; } = null!;
-
+    [JsonIgnore]
+    public CRMCaseProblemTypeDto? CRMCaseProblemType { get; set; } = null!;
+    [JsonIgnore]
+    public CRMCaseRequestTypeDto? CRMCaseRequestType { get; set; } = null!;
+    [JsonIgnore]
     public CRMCaseResolutionTypeDto? CRMCaseResolutionType { get; set; } = null!;
-
+    [JsonIgnore]
     public CRMCaseServiceTypeDto? CRMCaseServiceType { get; set; } = null!;
-
+    [JsonIgnore]
     public CRMCaseStatusDto? CRMCaseStatus { get; set; } = null!;
-
+    [JsonIgnore]
     public IList<CRMCaseStatusChangeDto> CRMCaseStatusChanges { get; set; } = new List<CRMCaseStatusChangeDto>();
-
+    [JsonIgnore]
     public CRMCaseTypeDto? CRMCaseType { get; set; } = null!;
-
+    [JsonIgnore]
     public CompanyDto? Company { get; set; }
-
+    [JsonIgnore]
     public AddressDto? CompanyAddress { get; set; }
-
+    [JsonIgnore]
     public PersonDto? CompanyContactPerson { get; set; }
-
+    [JsonIgnore]
     public IList<JobCardDto> JobCards { get; set; } = new List<JobCardDto>();
 }
 public class CRMCaseCategoryDto : BaseDtoReferenceType<CRMCaseCategoryDto, Entities.CRMCaseCategory>
@@ -1336,7 +1337,29 @@ public class StockTicketDto : BaseDtoType<StockTicketDto, Entities.StockTicket>
     public string? Notes { get; set; }
     public Guid? ParentId { get; set; }
 
+    [JsonIgnore]
+    public WarehouseDto? FromWarehouse { get; set; } = null!;
+    [JsonIgnore]
+    public WarehouseDto? ToWarehouse { get; set; } = null!;
+    [JsonIgnore]
+    public List<StockTicketApprovalDto> StockTicketApprovals { get; set; } = new List<StockTicketApprovalDto>();
+    [JsonIgnore]
+    public List<StockTicketItemDto> StockTicketItems { get; set; } = new List<StockTicketItemDto>();
+    [JsonIgnore]
+    public StockTicketStatusDto? StockTicketStatus { get; set; } = null!;
+    [JsonIgnore]
+    public List<StockTicketStatusChangeDto> StockTicketStatusChanges { get; set; } = new List<StockTicketStatusChangeDto>();
+    [JsonIgnore]
+    public StockTicketTypeDto? StockTicketType { get; set; } = null!;
+    [JsonIgnore]
+    public List<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();
+    [JsonIgnore]
+    public List<JobCardDto> JobCards { get; set; } = new List<JobCardDto>();
+    [JsonIgnore]
+    public List<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
+    
     public IList<StockTicketItemDto> StockTicketItems { get; } = new List<StockTicketItemDto>();
+
 }
 public class StockTicketApprovalDto : BaseDtoType<StockTicketApprovalDto, Entities.StockTicketApproval>
 {
@@ -1363,6 +1386,13 @@ public class StockTicketItemDto : BaseDtoType<StockTicketItemDto, Entities.Stock
     public int? StockTicketItemStatusId { get; set; }
     public Guid InventoryId { get; set; }
     public int Quantity { get; set; }
+
+    [JsonIgnore]
+    public InventoryDto? Inventory { get; set; }
+    [JsonIgnore]
+    public ProductDto Product { get; set; } = null!;
+    [JsonIgnore]
+    public StockTicketDto StockTicket { get; set; } = null!;
     public string? Notes { get; set; }
 }
 public class StockTicketItemStatusDto : BaseDtoReferenceType<StockTicketItemStatusDto, Entities.StockTicketItemStatus>
