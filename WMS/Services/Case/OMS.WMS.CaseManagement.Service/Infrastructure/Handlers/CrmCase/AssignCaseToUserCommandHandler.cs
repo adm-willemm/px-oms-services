@@ -45,7 +45,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
             {
                 IsActive = true,
                 CRMCaseId = caseAssgnInput.CaseId,
-                CRMCaseStatusId = castedCase.CRMCaseStatusId,
+                CRMCaseStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1,
                 Comment = caseAssgnInput.Comment,
                 Created = caseAssgnInput.ActionDate,
                 CreatedBy = caseAssgnInput.ActionBy,
@@ -63,7 +63,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                 {
                     castedCase.CRMCaseStatusId = (int)CrmCaseStatusEnum.ReAssign;
                     castedCase.CRMCaseStatusChanges.Add(statusChange);
-                    castedCase.CurrentStatusId = castedCase.CRMCaseStatusId;
+                    castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                     await _crmCaseService.UpdateCaseAsync(castedCase);
                 }
             }
@@ -71,7 +71,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
             {
                 castedCase.CRMCaseStatusId = (int)CrmCaseStatusEnum.Assigned;
                 castedCase.CRMCaseStatusChanges.Add(statusChange);
-                castedCase.CurrentStatusId = castedCase.CRMCaseStatusId;
+                castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                 await _crmCaseService.UpdateCaseAsync(castedCase);
             }
             operation.Message = "Case Successfully Assigned to User";

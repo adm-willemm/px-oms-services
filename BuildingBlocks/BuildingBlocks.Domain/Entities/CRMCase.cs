@@ -47,7 +47,7 @@ public partial class CRMCase
 
     public Guid? ReferenceCRMCaseId { get; set; }
 
-    public int? CurrentStatusId { get; set; }
+    public int CurrentStatusId { get; set; }
 
     public double MTTRES { get; set; }
 
