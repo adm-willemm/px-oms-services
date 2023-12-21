@@ -64,7 +64,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                     castedCase.CRMCaseStatusId = (int)CrmCaseStatusEnum.ReAssign;
                     castedCase.CRMCaseStatusChanges.Add(statusChange);
                     castedCase.CurrentStatusId = castedCase.CRMCaseStatusId;
-                    operation = await _crmCaseService.UpdateCaseAsync(castedCase);
+                    await _crmCaseService.UpdateCaseAsync(castedCase);
                 }
             }
             else
@@ -72,7 +72,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                 castedCase.CRMCaseStatusId = (int)CrmCaseStatusEnum.Assigned;
                 castedCase.CRMCaseStatusChanges.Add(statusChange);
                 castedCase.CurrentStatusId = castedCase.CRMCaseStatusId;
-                operation = await _crmCaseService.UpdateCaseAsync(castedCase);
+                await _crmCaseService.UpdateCaseAsync(castedCase);
             }
             operation.Message = "Case Successfully Assigned to User";
         } 

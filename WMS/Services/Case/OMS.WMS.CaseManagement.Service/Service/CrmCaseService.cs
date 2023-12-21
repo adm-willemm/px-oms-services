@@ -44,10 +44,14 @@ public sealed class CRMCaseService : ICRMCaseService
         return crmCase;
     }
 
-    public async Task<SpResponse> UpdateCaseAsync(CRMCase crmCase)
+    public async Task<bool> UpdateCaseAsync(CRMCase crmCase)
     {
-        var result = await _caseRepository.UpdateEntityAsync(crmCase);
-        return result.GetSpUpdateResponse<CRMCase>();
+        if (crmCase == null)
+            throw new ArgumentNullException(nameof(crmCase));
+
+        _context.CRMCases.Update(crmCase);
+
+        return await _context.SaveChangesAsync() > 0;
     }
     public async Task<SpResponse> DeleteCaseAsync(CRMCase crmCase)
     {

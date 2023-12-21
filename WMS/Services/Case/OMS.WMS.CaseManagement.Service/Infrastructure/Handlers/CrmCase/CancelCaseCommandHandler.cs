@@ -43,9 +43,8 @@ public class CancelCaseCommandHandler : IRequestHandler<CancelCaseCommand, OMSRe
             castedCase.CRMCaseResolutionTypeOther = (caseCancelInput.ResolutionTypeOther != null)? caseCancelInput.ResolutionTypeOther : string.Empty;
             castedCase.Modified = caseCancelInput.ActionDate;
             castedCase.ModifiedBy = caseCancelInput.ActionBy;
-            operation = await _crmCaseService.UpdateCaseAsync(castedCase);
-
-            operation.Message = "Case Successfully Cancelled";
+            if(await _crmCaseService.UpdateCaseAsync(castedCase))
+                operation.Message = "Case Successfully Cancelled";
         }
         return OMSResponse.UpdateResponse(operation);
     }
