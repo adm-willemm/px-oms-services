@@ -79,7 +79,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
     public virtual DbSet<CRMTeam> CRMTeams { get; set; }
-  
+
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
@@ -877,7 +877,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });        
+        });
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -1232,10 +1232,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.PersonId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Device_Person");
-
-            entity.HasOne(d => d.Warehouse).WithMany(p => p.Devices)
-                .HasForeignKey(d => d.WarehouseId)
-                .HasConstraintName("FK_Device_Warehouse");
         });
 
         modelBuilder.Entity<DeviceStatus>(entity =>
@@ -2451,6 +2447,9 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(150);
             entity.Property(e => e.HashId).HasMaxLength(50);
+            entity.Property(e => e.IsActive)
+                .IsRequired()
+                .HasDefaultValueSql("((1))");
             entity.Property(e => e.Notes)
                 .HasMaxLength(250)
                 .HasDefaultValueSql("('')");
@@ -2552,12 +2551,16 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.IsActive)
+                .IsRequired()
+                .HasDefaultValueSql("((1))");
             entity.Property(e => e.Notes)
                 .HasMaxLength(250)
                 .HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.Inventory).WithMany(p => p.StockTicketItems)
                 .HasForeignKey(d => d.InventoryId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicketItem_Inventory");
 
             entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTicketItems)
@@ -2567,7 +2570,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.StockTicketItemStatus).WithMany(p => p.StockTicketItems)
                 .HasForeignKey(d => d.StockTicketItemStatusId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicketItem_StockTicketItemStatus");
         });
 
@@ -2836,15 +2838,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CompanyId)
                 .HasConstraintName("FK_Warehouse_Company");
 
-            entity.HasOne(d => d.Manager).WithMany(p => p.WarehouseManagers)
-                .HasForeignKey(d => d.ManagerId)
-                .HasConstraintName("FK_Warehouse_Person2");
-
             entity.HasOne(d => d.ParentWarehouse).WithMany(p => p.InverseParentWarehouse)
                 .HasForeignKey(d => d.ParentWarehouseId)
                 .HasConstraintName("FK_Warehouse_Warehouse");
 
-            entity.HasOne(d => d.Person).WithOne(p => p.WarehousePerson)
+            entity.HasOne(d => d.Person).WithOne(p => p.Warehouse)
                 .HasForeignKey<Warehouse>(d => d.PersonId)
                 .HasConstraintName("FK_Warehouse_Person");
 
