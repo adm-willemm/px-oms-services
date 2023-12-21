@@ -37,7 +37,7 @@ public class ContactsController : ControllerBase
     [HttpDelete, Route("DeletePerson/{companyId}/{personId}")]
     public async Task<IActionResult> DeletePerson(Guid personId, Guid companyId)
     {
-        var response = await _mediator.Send(new DeletePersonCommand(companyId, personId));
+        var response = await _mediator.Send(new DeletePersonCommand(personId, companyId));
         return StatusCode(response.ResponseCode, response);
     }
 

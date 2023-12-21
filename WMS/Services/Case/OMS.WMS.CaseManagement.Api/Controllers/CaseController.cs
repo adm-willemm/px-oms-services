@@ -30,14 +30,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing case details.</param>
         /// <returns>The result of case creation.</returns>
-        [HttpPost("CreateCase")]
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
+        [HttpPost("CreateCase")]        
         public async Task<IActionResult> CreateCase([FromBody] CreateCaseRequest request)
         {
             var caseDetailsInput = request.Adapt<CreateCaseInputModel>();
@@ -50,13 +43,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing case details.</param>
         /// <returns>The result of case creation.</returns>
-        [HttpPut("UpdateCase")]
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        [HttpPut("UpdateCase")]        
         public async Task<IActionResult> UpdateCase([FromBody] UpdateCaseRequest request)
         {
             var caseDetailsInput = request.Adapt<UpdateCaseInputModel>();
@@ -69,13 +56,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing case assign.</param>
         /// <returns>The result of case deletion.</returns>
-        [HttpDelete("DeleteCase")]
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        [HttpDelete("DeleteCase")]        
         public async Task<IActionResult> DeleteCase([FromQuery] DeleteCaseRequest request)
         {
             var model = request.Adapt<DeleteCaseInputModel>();
