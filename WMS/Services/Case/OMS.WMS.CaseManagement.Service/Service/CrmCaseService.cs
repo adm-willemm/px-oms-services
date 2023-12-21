@@ -174,7 +174,7 @@ public sealed class CRMCaseService : ICRMCaseService
         if (filters.CaseStatusIds.IsNotNullOrEmpty())
         {
             var caseStatusIdsArray = filters.CaseStatusIds.Split(',').Select(int.Parse);
-            filter = filter.And(p => caseStatusIdsArray.Contains(p.CRMCaseStatusId));
+            filter = filter.And(p => caseStatusIdsArray.Contains(p.CRMCaseStatusId.Value));
         }
         if (filters.IsActive.IsNotNull())
         {
@@ -201,12 +201,12 @@ public sealed class CRMCaseService : ICRMCaseService
     public async Task<SpResponse> AddCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam, CRMCase crmCase)
     {
         var result = await _caseAssignedToTeamRepository.CreateAsync(assignedToTeam);
-        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.ToEnumString<CrmCaseStatusEnum>());
+        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.Value.ToEnumString<CrmCaseStatusEnum>());
     }
     public async Task<SpResponse> UpdateCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam, CRMCase crmCase)
     {
         var result = await _caseAssignedToTeamRepository.UpdateEntityAsync(assignedToTeam);
-        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.ToEnumString<CrmCaseStatusEnum>());
+        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.Value.ToEnumString<CrmCaseStatusEnum>());
     }
 
     public async Task<CRMCaseAssignedToTeam?> GetCaseAssignedToTeamAsync(Guid caseId) 
@@ -218,12 +218,12 @@ public sealed class CRMCaseService : ICRMCaseService
     public async Task<SpResponse> AddCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase)
     {
         var result = await _caseAssignedToUserRepository.CreateAsync(assignedToUser);
-        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.ToEnumString<CrmCaseStatusEnum>());
+        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.Value.ToEnumString<CrmCaseStatusEnum>());
     }
     public async Task<SpResponse> UpdateCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase)
     {
         var result = await _caseAssignedToUserRepository.UpdateEntityAsync(assignedToUser);
-        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.ToEnumString<CrmCaseStatusEnum>());
+        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.Value.ToEnumString<CrmCaseStatusEnum>());
     }
 
     public async Task<SpResponse> AddCaseStatusChangeAsync(CRMCaseStatusChange statusChange) 

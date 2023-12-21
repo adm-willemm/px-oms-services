@@ -9,7 +9,7 @@ public partial class CRMCaseStatusChange
 
     public Guid CRMCaseId { get; set; }
 
-    public int CRMCaseStatusId { get; set; }
+    public int? CRMCaseStatusId { get; set; }
 
     public Guid? AssignedToUserId { get; set; }
 
