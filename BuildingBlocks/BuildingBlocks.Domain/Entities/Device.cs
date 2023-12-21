@@ -56,6 +56,4 @@ public partial class Device
     public virtual DeviceStatus DeviceStatus { get; set; } = null!;
 
     public virtual Person Person { get; set; } = null!;
-
-    public virtual Warehouse? Warehouse { get; set; }
 }
