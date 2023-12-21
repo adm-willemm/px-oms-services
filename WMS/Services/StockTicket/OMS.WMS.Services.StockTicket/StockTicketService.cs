@@ -38,7 +38,7 @@ public class StockTicketService : IStockTicketService
     public async Task<List<StockTicket>> GetAllAsync(CancellationToken token = default)
     {
         return await this.context.StockTickets
-                                        .Where(m => m.IsActive)
+                                        .Where(m => m.IsActive.Value)
                                         .ToListAsync(token);
     }
     public async Task<StockTicket?> GetAsync(Guid id, CancellationToken token = default)

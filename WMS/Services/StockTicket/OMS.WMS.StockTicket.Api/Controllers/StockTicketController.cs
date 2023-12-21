@@ -78,9 +78,7 @@ public class StockTicketController : ControllerBase
         }
     }
 
-    [HttpPost, Route("CreateStockTicket")]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status201Created)]
-
+    [HttpPost, Route("CreateStockTicket")]    
     public async Task<IActionResult> CreateStockTicket([FromBody] StockTicketDto model, CancellationToken token = default)
     {
         try
@@ -100,8 +98,7 @@ public class StockTicketController : ControllerBase
         }
     }
 
-    [HttpPut, Route("UpdateStockTicket")]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status202Accepted)]
+    [HttpPut, Route("UpdateStockTicket")]    
     public async Task<IActionResult> UpdateStockTicket(Guid id, [FromBody] StockTicketDto model)
     {
         try

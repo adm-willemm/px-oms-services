@@ -12,6 +12,7 @@ using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Domain.Filters;
 using BuildingBlocks.Domain.Enums;
 using OMS.WMS.StockTicket.Service.Interface;
+using System;
 
 
 namespace OMS.WMS.StockTicket.Service.Implementation;
@@ -169,5 +170,43 @@ public class StockTicketService : IStockTicketService
     }
 
     public async Task<IEnumerable<StockTicketStatus>> GetAllStockTicketStatusesAsync()
-        => await _stockTicketStatusRepository.GetAsync(filter: e => e.IsActive);    
+        => await _stockTicketStatusRepository.GetAsync(filter: e => e.IsActive);
+
+    public async Task<BuildingBlocks.Domain.Entities.StockTicket> CreateStockTicket(BuildingBlocks.Domain.Entities.StockTicket stockTicket)
+    {
+        if (stockTicket == null)
+            throw new ArgumentNullException(nameof(stockTicket));
+
+        stockTicket.Id = Guid.NewGuid();
+        stockTicket.IsActive = true;
+
+        await context.StockTickets.AddAsync(stockTicket);
+        await context.SaveChangesAsync();
+
+        return stockTicket;
+    }
+
+    public async Task<int> UpdateStockTicket(BuildingBlocks.Domain.Entities.StockTicket stockTicket)
+    {
+        if (stockTicket == null)
+            throw new ArgumentNullException(nameof(stockTicket));
+
+        await _stockTicketRepository.UpdateAsync(stockTicket);
+
+        return await context.SaveChangesAsync() ;
+    }
+
+    public async Task<StockTicketItem> CreateStockTicketItem(StockTicketItem stockTicketItem)
+    {
+        if (stockTicketItem == null)
+            throw new ArgumentNullException(nameof(stockTicketItem));
+
+        stockTicketItem.Id = Guid.NewGuid();
+        stockTicketItem.IsActive = true;
+
+        await context.StockTicketItems.AddAsync(stockTicketItem);
+        await context.SaveChangesAsync();
+
+        return stockTicketItem;
+    }
 }

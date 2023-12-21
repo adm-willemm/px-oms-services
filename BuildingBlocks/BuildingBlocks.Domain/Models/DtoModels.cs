@@ -1356,9 +1356,7 @@ public class StockTicketDto : BaseDtoType<StockTicketDto, Entities.StockTicket>
     [JsonIgnore]
     public List<JobCardDto> JobCards { get; set; } = new List<JobCardDto>();
     [JsonIgnore]
-    public List<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
-    
-    public IList<StockTicketItemDto> StockTicketItems { get; } = new List<StockTicketItemDto>();
+    public List<PhotoDto> Photos { get; set; } = new List<PhotoDto>();       
 
 }
 public class StockTicketApprovalDto : BaseDtoType<StockTicketApprovalDto, Entities.StockTicketApproval>

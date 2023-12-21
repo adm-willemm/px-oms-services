@@ -29,7 +29,7 @@ public partial class StockTicket
 
     public bool IsDeleted { get; set; }
 
-    public bool IsActive { get; set; }
+    public bool? IsActive { get; set; }
 
     public DateTimeOffset Created { get; set; }
 

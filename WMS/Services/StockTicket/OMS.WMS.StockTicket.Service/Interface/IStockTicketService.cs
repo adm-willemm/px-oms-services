@@ -15,4 +15,9 @@ public interface IStockTicketService
     Task<List<StockTicketType>> GetAllStockTicketTypesAsync(CancellationToken token = default);
 
     Task<IEnumerable<StockTicketStatus>> GetAllStockTicketStatusesAsync();
+
+    Task<BuildingBlocks.Domain.Entities.StockTicket> CreateStockTicket(BuildingBlocks.Domain.Entities.StockTicket stockTicket);
+    Task<int> UpdateStockTicket(BuildingBlocks.Domain.Entities.StockTicket stockTicket);
+    Task<BuildingBlocks.Domain.Entities.StockTicket> GetStockTicketById(Guid stockTicketId);
+    Task<StockTicketItem> CreateStockTicketItem(StockTicketItem stockTicket);
 }
