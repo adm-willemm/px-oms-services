@@ -17,38 +17,33 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             _mediator = mediator;
         }
 
+
+        [HttpPost, Route("GetJobCards")]
+        public async Task<IActionResult> GetJobCards([FromBody] GetJobCardsRequest request, CancellationToken token = default)
+        {
+            var response = await _mediator.Send(new GetJobCardsQuery(request.Pagination, request.Filter), token);
+            return StatusCode(response.ResponseCode, response);
+        }
+
         /// <summary>
         /// Creates jobCard details.
         /// </summary>
         /// <param name="request">The request body containing jobCard details.</param>
         /// <returns>The result of jobCard creation.</returns>
-        //[HttpPost("CreateJobCard")]
-        //[ServiceFilter(typeof(ValidationFilter))]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        //[ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
-        //public async Task<IActionResult> CreateJobCard([FromBody] CreateJobCardRequest request)
-        //{
-        //    var jobCardDetailsInput = request.Adapt<CreateJobCardInputModel>();
-        //    var data = await _mediator.Send(new CreateJobCardCommand(jobCardDetailsInput));
-        //    return StatusCode(data.ResponseCode, data);
-        //}
+        [HttpPost("CreateJobCard")]        
+        public async Task<IActionResult> CreateJobCard([FromBody] CreateJobCardRequest request)
+        {
+            var jobCardDetailsInput = request.Adapt<CreateJobCardInputModel>();
+            var data = await _mediator.Send(new CreateJobCardCommand(jobCardDetailsInput));
+            return StatusCode(data.ResponseCode, data);
+        }
 
         /// <summary>
         /// Update jobCard details. 
         /// </summary>
         /// <param name="request">The request body containing jobCard details.</param>
         /// <returns>The result of jobCard creation.</returns>
-        [HttpPut("UpdateJobCard")]
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ServiceFilter(typeof(ValidateJobCardExistsFilter))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        [HttpPut("UpdateJobCard")]        
         public async Task<IActionResult> UpdateJobCard([FromBody] UpdateJobCardRequest request)
         {
             var jobCardDetailsInput = request.Adapt<UpdateJobCardInputModel>();
@@ -61,10 +56,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="Id">The ID of the CRM jobCard.</param>
         /// <returns>The CRM jobCard.</returns>
-        [HttpGet("GetJobCardById")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
-        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
-        [ProducesResponseType(typeof(JobCardOutputModel), StatusCodes.Status200OK)]
+        [HttpGet("GetJobCardById")]        
         public async Task<IActionResult> GetCrmJobCardById([FromQuery] Guid Id)
         {
             var data = await _mediator.Send(new GetJobCardByIdQuery(Id));
@@ -76,15 +68,12 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The jobCard filter request.</param>
         /// <returns>The paginated CRM jobCards.</returns>
-        [HttpPost("GetJobCardsByFilters")]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
-        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
-        [ProducesResponseType(typeof(JobCardOutputPaginatedData), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetCrmJobCardsByFilters([FromBody] GetJobCardByFiltersInputModel request)
-        {
-            var data = await _mediator.Send(new GetJobCardsFilterQuery(request));
-            return StatusCode(data.ResponseCode, data);
-        }
+        //[HttpPost("GetJobCards")]        
+        //public async Task<IActionResult> GetCrmJobCards([FromBody] GetJobCardByFiltersInputModel request)
+        //{
+        //    var data = await _mediator.Send(new GetJobCardsFilterQuery(request));
+        //    return StatusCode(data.ResponseCode, data);
+        //}
 
         [HttpGet, Route("ExportJobCards")]
         [ProducesResponseType(typeof(FileContentResult), StatusCodes.Status200OK)]
@@ -99,57 +88,12 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="request">The request body containing jobCard assign.</param>
         /// <returns>The result of jobCard deletion.</returns>
-        [HttpDelete("DeleteJobCard")]
-        [ServiceFilter(typeof(ValidationFilter))]
-        [ServiceFilter(typeof(ValidateJobCardExistsFilter))]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        [HttpDelete("DeleteJobCard")]        
         public async Task<IActionResult> DeleteJobCard([FromQuery] DeleteJobCardRequest request)
         {
             var model = request.Adapt<DeleteJobCardInputModel>();
             var data = await _mediator.Send(new DeleteJobCardCommand(model));
             return StatusCode(data.ResponseCode, data);
-        }
-
-
-        //// <summary>
-        ///// Assigns JobCard to user
-        ///// </summary>
-        ///// <param name="request">The request body containing jobCard assign.</param>
-        ///// <returns>The result of jobCard assignment.</returns>
-        //[HttpPost("AssignJobCardToUser")] 
-        //[ServiceFilter(typeof(ValidationFilter))]
-        //[ServiceFilter(typeof(ValidateJobCardExistsFilter))]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        //public async Task<IActionResult> AssignJobCardToUser([FromBody] AssignJobCardToUserRequest request)
-        //{
-        //    var model = request.Adapt<AssignJobCardToUserInputModel>();
-        //    var data = await _mediator.Send(new AssignJobCardToUserCommand(model)); 
-        //    return StatusCode(data.ResponseCode, data);
-        //}
-
-
-        /// <summary>
-        /// Assigns JobCard to team and user
-        /// </summary>
-        /// <param name="request">The request body containing jobCard assign.</param>
-        /// <returns>The result of jobCard assignment.</returns>
-        //[HttpPost("AssignJobCard")]
-        //[ServiceFilter(typeof(ValidationFilter))]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
-        //[ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        //public async Task<IActionResult> AssignJobCard([FromBody] AssignJobCardDto request)
-        //{
-        //    var model = request.Adapt<AssignJobCardInputModel>();
-        //    var data = await _jobCardManagementService.AssignJobCardAsync(model);
-        //    return StatusCode(data.ResponseCode, data);
-        //}
+        }       
     }
 }

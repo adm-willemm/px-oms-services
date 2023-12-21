@@ -13,7 +13,7 @@ public class GetJobCardByIdCommandHandler : IRequestHandler<GetJobCardByIdQuery,
 
     public async Task<OMSResponse> Handle(GetJobCardByIdQuery query, CancellationToken cancellationToken)
     {
-        var data = await _JobCardService.GetJobCardByIdAsync(query.JobCardId);
+        var data = await _JobCardService.GetJobCardById(query.Id);
         var mappedData = data?.Adapt<JobCardOutputModel>();
         return OMSResponse.CustomExistsResponse(mappedData);
     }

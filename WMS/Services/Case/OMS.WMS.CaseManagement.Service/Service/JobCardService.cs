@@ -1,5 +1,8 @@
 ﻿
+using BuildingBlocks.Domain.Models;
 using Microsoft.EntityFrameworkCore;
+using OMS.WMS.CaseManagement.Service.Filters;
+using System.Linq;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -36,7 +39,7 @@ public sealed class JobCardService : IJobCardService
         => await _jobCardRepository.GetOneAsync(
                                     filter => filter.IsActive && filter.Id == jobCardId);    
     
-    public async Task<JobCard?> GetJobCardByIdAsync(Guid jobCardId) 
+    public async Task<JobCard?> GetJobCardById(Guid jobCardId) 
         => await _jobCardRepository.GetByKeyAsync(
                                     filter => filter.IsActive && filter.Id == jobCardId,
                                     query => query.Include(e => e.CRMCase)
@@ -109,6 +112,52 @@ public sealed class JobCardService : IJobCardService
                                                             .Include(e => e.JobCardCaseDetail)
                                                             .Include(e => e.JobCardType),
                                 orderBy: "Created");
+    }
+
+    public async Task<PageData<JobCard>> GetJobCardsAsync(PaginationModel Pagination, Filters.GetJobCardsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<JobCard, bool>> query_filter = BuildFilterParams(filter);
+        return await _jobCardRepository.GetPagedAsync(
+                                Pagination, query_filter,
+                                query => query.Include(e => e.CRMCase)
+                                              .Include(e => e.JobCardCaseDetail)
+                                              .Include(e => e.JobCardApprovals)
+                                              .Include(e => e.JobCardStatusChanges),
+                                Pagination.SortBy, token);
+    }
+
+    private static Expression<Func<JobCard, bool>> BuildFilterParams(GetJobCardsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<JobCard, bool>> predicate = e => true;
+
+        if (filter.AssignedToId.HasValue && filter.AssignedToId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.AssignedToId == filter.AssignedToId.Value);
+        }
+
+        if (filter.CrmCaseId.HasValue && filter.CrmCaseId.Value != Guid.Empty)
+            predicate = predicate.And(e => e.CRMCaseId == filter.CrmCaseId.Value);
+
+        if (filter.CurrentStatusId.HasValue && filter.CurrentStatusId > 0)
+        {
+            predicate = predicate.And(e => e.CurrentStatusId == filter.CurrentStatusId.Value);
+        }
+        if (filter.IsAcive.IsNotNull() && filter.IsAcive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsAcive.Value);
+        }
+        if (filter.IsDeleted.IsNotNull() && filter.IsDeleted.HasValue)
+        {
+            predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+        }        
+
+        return predicate;
     }
 
     #endregion
