@@ -4,5 +4,5 @@ using MediatR;
 
 namespace OMS.WMS.StockTicket.Service.Query.WorkFlow
 {
-    public record CreateWorkFlowCommand(WorkflowDto stockTicket) : IRequest<OMSResponse> { }
+    public record CreateWorkFlowCommand(WorkflowDto workFlow) : IRequest<OMSResponse> { }
 }

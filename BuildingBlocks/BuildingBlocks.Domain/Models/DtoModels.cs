@@ -1388,9 +1388,9 @@ public class StockTicketItemDto : BaseDtoType<StockTicketItemDto, Entities.Stock
     [JsonIgnore]
     public InventoryDto? Inventory { get; set; }
     [JsonIgnore]
-    public ProductDto Product { get; set; } = null!;
+    public ProductDto? Product { get; set; } = null!;
     [JsonIgnore]
-    public StockTicketDto StockTicket { get; set; } = null!;
+    public StockTicketDto? StockTicket { get; set; } = null!;
     public string? Notes { get; set; }
 }
 public class StockTicketItemStatusDto : BaseDtoReferenceType<StockTicketItemStatusDto, Entities.StockTicketItemStatus>
