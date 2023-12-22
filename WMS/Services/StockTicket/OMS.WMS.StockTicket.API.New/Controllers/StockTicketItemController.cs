@@ -7,6 +7,8 @@ using OMS.WMS.StockTicket.Service.Query.StockTicketItem;
 
 namespace OMS.WMS.StockTicket.API.New.Controllers
 {
+    [Route("api/[controller]")]
+    [ApiController]
     public class StockTicketItemController : Controller
     {
         private readonly IMediator _mediator;
