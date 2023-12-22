@@ -59,7 +59,7 @@ namespace OMS.WMS.StockTicket.API.New
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             services.AddEndpointsApiExplorer();
-            services.AddDefaultSwaggerGen("Ithuba Questionnaire Services", "Ithuba API Services");
+            services.AddDefaultSwaggerGen("Ithuba Stock Tickets Services", "Ithuba API Services");
         }
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
@@ -69,7 +69,7 @@ namespace OMS.WMS.StockTicket.API.New
                 app.UseDeveloperExceptionPage();
             }
 
-            app.UseDefaultSwaggerService("Ithuba Questionnaire Services API");
+            app.UseDefaultSwaggerService("Ithuba Stock Tickets Services API");
             app.ConfigureExceptionHandler();
             var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
             app.UseRequestLocalization(new RequestLocalizationOptions
