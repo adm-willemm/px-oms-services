@@ -1364,7 +1364,7 @@ public class StockTicketApprovalHeaderDto : BaseDtoType<StockTicketApprovalHeade
     public StockTicketTypeDto StockTicketType { get; set; } = null!;
 }
 public class StockTicketItemDto : BaseDtoType<StockTicketItemDto, Entities.StockTicketItem>
-{
+{    
     public Guid StockTicketId { get; set; }
     public int? StockTicketItemStatusId { get; set; }
     public Guid InventoryId { get; set; }

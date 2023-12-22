@@ -8,16 +8,16 @@ namespace OMS.WMS.StockTicket.Service.Interface;
 
 public interface IStockTicketService
 {
-     Task<BuildingBlocks.Domain.Entities.StockTicket?> GetStockTicketByJobCardId(Guid id, CancellationToken token = default);
-
+    Task<BuildingBlocks.Domain.Entities.StockTicket?> GetStockTicketByJobCardId(Guid id, CancellationToken token = default);
     Task<PageData<BuildingBlocks.Domain.Entities.StockTicket>> GetAllStockTickets(PaginationModel pagination, GetStockTicketsFilter filter, CancellationToken token = default);
-
-    Task<List<StockTicketType>> GetAllStockTicketTypesAsync(CancellationToken token = default);
-
+    Task<List<StockTicketType>> GetAllStockTicketTypes(CancellationToken token = default);
     Task<IEnumerable<StockTicketStatus>> GetAllStockTicketStatusesAsync();
-
     Task<BuildingBlocks.Domain.Entities.StockTicket> CreateStockTicket(BuildingBlocks.Domain.Entities.StockTicket stockTicket);
-    Task<int> UpdateStockTicket(BuildingBlocks.Domain.Entities.StockTicket stockTicket);
+    Task<bool> UpdateStockTicket(BuildingBlocks.Domain.Entities.StockTicket stockTicket);
     Task<BuildingBlocks.Domain.Entities.StockTicket> GetStockTicketById(Guid stockTicketId);
     Task<StockTicketItem> CreateStockTicketItem(StockTicketItem stockTicket);
+    Task<IEnumerable<StockTicketItem>> GetAllStockTicketItems(Guid stockTicketId);
+    Task<StockTicketItem> GetStockTicketItemById(Guid stockTicketItemId);
+    Task<IEnumerable<StockTicketItemStatus>> GetStockTicketItemStatuses();
+    Task<bool> UpdateStockTicketItem(StockTicketItem stockTicket);
 }

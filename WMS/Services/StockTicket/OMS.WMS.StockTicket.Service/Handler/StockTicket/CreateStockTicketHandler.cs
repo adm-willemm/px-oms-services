@@ -3,7 +3,7 @@ using BuildingBlocks.Domain.Models.Response;
 using Mapster;
 using MediatR;
 using OMS.WMS.StockTicket.Service.Interface;
-using OMS.WMS.StockTicket.Service.Query;
+using OMS.WMS.StockTicket.Service.Query.StockTicket;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,9 +11,9 @@ using System.Text;
 using System.Threading.Tasks;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
-namespace OMS.WMS.StockTicket.Service.Handler
+namespace OMS.WMS.StockTicket.Service.Handler.StockTicket
 {
-    public class CreateStockTicketHandler : IRequestHandler<Query.CreateStockTicketCommand, OMSResponse>
+    public class CreateStockTicketHandler : IRequestHandler<CreateStockTicketCommand, OMSResponse>
     {
         IStockTicketService _stockTicketService;
         public CreateStockTicketHandler(IStockTicketService companyService)
@@ -26,12 +26,12 @@ namespace OMS.WMS.StockTicket.Service.Handler
             var instance = await _stockTicketService.GetStockTicketById(request.stockTicket.Id);
             if (instance != null)
                 return OMSResponse.RecordExistsConflictResponse(request.stockTicket.Adapt<BuildingBlocks.Domain.Entities.StockTicket>(), "StockTicket record already exists!");
-            
+
             instance = await _stockTicketService.CreateStockTicket(request.stockTicket.Adapt<BuildingBlocks.Domain.Entities.StockTicket>());
             if (instance != null)
                 return OMSResponse.SuccessResponse(instance);
 
-            return OMSResponse.CustomResponse(false);            
+            return OMSResponse.CustomResponse(false);
         }
     }
 }

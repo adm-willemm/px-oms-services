@@ -11,7 +11,6 @@ using FluentValidation.AspNetCore;
 //using Service.Core.Implementation;
 //using Service.Core.Interfaces;
 using System.Text.Json.Serialization;
-using OMS.WMS.StockTicket.Service.Handler;
 using OMS.WMS.StockTicket.Service.Implementation;
 using OMS.WMS.StockTicket.Service.Interface;
 using BuildingBlocks.Domain.Constants;
@@ -19,6 +18,8 @@ using HealthChecks.UI.Client;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Localization;
 using System.Globalization;
+using OMS.WMS.StockTicket.Service.Handler.StockTicket;
+using OMS.WMS.StockTicket.Service.Handler.StockTicketItem;
 
 namespace OMS.WMS.StockTicket.API.New
 {
@@ -40,6 +41,7 @@ namespace OMS.WMS.StockTicket.API.New
             services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<GetAllStockTicketsHandler>());
             services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
             services.AddTransient<IStockTicketService, StockTicketService>();
+            services.AddTransient<IWorkFlowService, WorkFlowService>();
             services.AddTransient<IReportManager, ReportManager>();
             services.AddAuthorization();
 

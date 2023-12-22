@@ -331,7 +331,15 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.FromWarehouse)
                         .Include(c => c.ToWarehouse);
         }
-      
+
+        public static IQueryable<Workflow> ExtendWorkFlowIncludes(this IQueryable<Workflow> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.CRMCaseWorkflows)
+                        .Include(c => c.StockTicketWorkflows)
+                        .Include(c => c.CRMCaseWorkflows);
+        }
+
         // <summary>
         /// apply includes list to source query
         /// NB! must only use for GET queries!

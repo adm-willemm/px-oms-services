@@ -24,18 +24,24 @@ public class StockTicketService : IStockTicketService
     private readonly IRepositoryService<StockTicketType> _stockTicketTypeRepository;
     private readonly IRepositoryService<StockTicketStatusChange> _stockTicketStatusChangeRepository;
     private readonly IRepositoryService<StockTicketStatus> _stockTicketStatusRepository;
+    private readonly IRepositoryService<StockTicketItem> _stockTicketItemRepository;
+    private readonly IRepositoryService<StockTicketItemStatus> _stockTicketItemStatusRepository;
     public StockTicketService(
                         OMSWMSDbContext ctxt,
                         IRepositoryService<BuildingBlocks.Domain.Entities.StockTicket> stockTicketRepository,
                         IRepositoryService<StockTicketType> stockTicketTypeRepository,
                         IRepositoryService<StockTicketStatusChange> stockTicketStatusChangeRepository,
-                        IRepositoryService<StockTicketStatus> stockTicketStatusRepository)
+                        IRepositoryService<StockTicketStatus> stockTicketStatusRepository,
+                        IRepositoryService<StockTicketItem> stockTicketItemRepository,
+                        IRepositoryService<StockTicketItemStatus> stockTicketItemStatusRepository)
     {
         this.context = ctxt;
         this._stockTicketRepository = stockTicketRepository;
         _stockTicketTypeRepository = stockTicketTypeRepository;
         _stockTicketStatusChangeRepository = stockTicketStatusChangeRepository;
         _stockTicketStatusRepository = stockTicketStatusRepository;
+        _stockTicketItemRepository = stockTicketItemRepository;
+        _stockTicketItemStatusRepository = stockTicketItemStatusRepository;
     }
     
     public async Task<BuildingBlocks.Domain.Entities.StockTicket?> GetStockTicketById(Guid id)
@@ -164,7 +170,7 @@ public class StockTicketService : IStockTicketService
         return predicate;
     }
 
-    public async Task<List<StockTicketType>> GetAllStockTicketTypesAsync(CancellationToken token = default)
+    public async Task<List<StockTicketType>> GetAllStockTicketTypes(CancellationToken token = default)
     {
         return await _stockTicketTypeRepository.GetAsync(filter: e => e.IsActive);
     }
@@ -186,14 +192,15 @@ public class StockTicketService : IStockTicketService
         return stockTicket;
     }
 
-    public async Task<int> UpdateStockTicket(BuildingBlocks.Domain.Entities.StockTicket stockTicket)
+    public async Task<bool> UpdateStockTicket(BuildingBlocks.Domain.Entities.StockTicket stockTicket)
     {
         if (stockTicket == null)
             throw new ArgumentNullException(nameof(stockTicket));
 
-        await _stockTicketRepository.UpdateAsync(stockTicket);
+        var updatestatus = await _stockTicketRepository.UpdateAsync(stockTicket);
 
-        return await context.SaveChangesAsync() ;
+        await context.SaveChangesAsync();
+        return updatestatus;
     }
 
     public async Task<StockTicketItem> CreateStockTicketItem(StockTicketItem stockTicketItem)
@@ -208,5 +215,24 @@ public class StockTicketService : IStockTicketService
         await context.SaveChangesAsync();
 
         return stockTicketItem;
+    }
+
+    public async Task<IEnumerable<StockTicketItem>> GetAllStockTicketItems(Guid stockTicketId)
+    => await _stockTicketItemRepository.GetAsync(filter: x => x.StockTicketId == stockTicketId);
+    public async Task<StockTicketItem?> GetStockTicketItemById(Guid stockTicketItemId)
+        => await _stockTicketItemRepository.GetByKeyAsync(filter: x => x.Id == stockTicketItemId);
+
+    public async Task<IEnumerable<StockTicketItemStatus>> GetStockTicketItemStatuses()
+    => await _stockTicketItemStatusRepository.GetAsync(filter: x => x.IsActive);
+
+    public async Task<bool> UpdateStockTicketItem(StockTicketItem stockTicketItem)
+    {
+        if (stockTicketItem == null)
+            throw new ArgumentNullException(nameof(stockTicketItem));
+
+        var updatestatus = await _stockTicketItemRepository.UpdateAsync(stockTicketItem);
+
+        await context.SaveChangesAsync();
+        return updatestatus;
     }
 }
