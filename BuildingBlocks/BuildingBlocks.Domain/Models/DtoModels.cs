@@ -236,21 +236,6 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
-//public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
-//{
-//    public Guid CompanyId { get; set; }
-//    public Guid AddressId { get; set; }
-//    public int AddressTypeId { get; set; }
-//    public bool IsPrimary { get; set; }
-
-//    [JsonIgnore]
-//    public AddressDto? Address { get; set; } = null!;
-//    [JsonIgnore]
-//    public AddressTypeDto? AddressType { get; set; } = null!;
-//    [JsonIgnore]
-//    public CompanyDto? Company { get; set; } = null!;
-//}
-
 public class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, Entities.CompanyBankDetail>
 {
 
@@ -607,7 +592,6 @@ public class CRMTeamDto : BaseDtoType<CRMTeamDto, Entities.CRMTeam>
 }
 public class DesignationDto : BaseDtoReferenceType<DesignationDto, Entities.Designation>
 {
-    public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
 public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
 {
@@ -631,8 +615,6 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
 
     public WarehouseDto? Warehouse { get; set; } = null!;
     public PersonDto Person { get; set; } = new PersonDto { };
-
-    [JsonIgnore]
     public DeviceStatusDto DeviceStatus { get; set; } = new DeviceStatusDto { };
 }
 public class DeviceStatusDto : BaseDtoReferenceType<DeviceStatusDto, Entities.DeviceStatus>
@@ -699,8 +681,6 @@ public class FinancialClassDto : BaseDtoReferenceType<FinancialClassDto, Entitie
 }
 public class GenderDto : BaseDtoReferenceType<GenderDto, Entities.Gender>
 {
-    [JsonIgnore]
-    public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
 public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
 {
@@ -880,6 +860,11 @@ public class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public string? EmployeeNumber { get; set; } = null!;
     public string Department { get; set; } = null!;
     public Guid? ids_usr_sub { get; set; }
+
+    public DesignationDto? Designation { get; set; }
+    public GenderDto? Gender { get; set; } = null!;
+    public TitleDto? Title { get; set; } = null!;
+    public WarehouseDto? Warehouse { get; set; }
 }
 public class PhotoDto : BaseDtoType<PhotoDto, Entities.Photo>
 {
@@ -1493,8 +1478,6 @@ public class TerminalTypeDto : BaseDtoReferenceType<TerminalTypeDto, Entities.Te
 }
 public class TitleDto : BaseDtoReferenceType<TitleDto, Entities.Title>
 {
-    [JsonIgnore]
-    public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
 public class UOMDto : BaseDtoReferenceType<UOMDto, Entities.UOM>
 {
