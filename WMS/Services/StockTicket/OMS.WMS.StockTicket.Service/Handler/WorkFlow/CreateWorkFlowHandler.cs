@@ -4,6 +4,7 @@ using Mapster;
 using MediatR;
 using OMS.WMS.StockTicket.Service.Interface;
 using OMS.WMS.StockTicket.Service.Query.StockTicketItem;
+using OMS.WMS.StockTicket.Service.Query.WorkFlow;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,7 @@ using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace OMS.WMS.StockTicket.Service.Handler.WorkFlow
 {
-    public class CreateWorkFlowHandler : IRequestHandler<CreateStockTicketItemCommand, OMSResponse>
+    public class CreateWorkFlowHandler : IRequestHandler<CreateWorkFlowCommand, OMSResponse>
     {
         IWorkFlowService _workFlowService;
         public CreateWorkFlowHandler(IWorkFlowService workFlowService)
@@ -21,9 +22,9 @@ namespace OMS.WMS.StockTicket.Service.Handler.WorkFlow
             _workFlowService = workFlowService;
         }
 
-        public async Task<OMSResponse> Handle(CreateStockTicketItemCommand request, CancellationToken cancellationToken)
+        public async Task<OMSResponse> Handle(CreateWorkFlowCommand request, CancellationToken cancellationToken)
         {
-            var instance = await _workFlowService.CreateWorkFlow(request.stockTicket.Adapt<BuildingBlocks.Domain.Entities.Workflow>());
+            var instance = await _workFlowService.CreateWorkFlow(request.workFlow.Adapt<BuildingBlocks.Domain.Entities.Workflow>());
 
             if (instance != null)
                 return OMSResponse.SuccessResponse(instance);

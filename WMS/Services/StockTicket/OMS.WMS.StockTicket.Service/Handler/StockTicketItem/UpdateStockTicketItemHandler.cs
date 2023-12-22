@@ -26,7 +26,7 @@ namespace OMS.WMS.StockTicket.Service.Handler.StockTicketItem
             if (await _stockTicketService.GetStockTicketItemById(query.stockTicketItem.Id) == null)
                 return OMSResponse.CustomExistsResponse(query.stockTicketItem, "Could not find a Person record to update!");
 
-            if (await _stockTicketService.UpdateStockTicket(query.stockTicketItem.Adapt<BuildingBlocks.Domain.Entities.StockTicket>()))
+            if (await _stockTicketService.UpdateStockTicketItem(query.stockTicketItem.Adapt<BuildingBlocks.Domain.Entities.StockTicketItem>()))
                 return OMSResponse.SuccessResponse(query.stockTicketItem);
 
             return OMSResponse.CustomResponse(false);
