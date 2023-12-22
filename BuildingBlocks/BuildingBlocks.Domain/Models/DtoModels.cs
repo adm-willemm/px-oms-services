@@ -236,21 +236,6 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
-//public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
-//{
-//    public Guid CompanyId { get; set; }
-//    public Guid AddressId { get; set; }
-//    public int AddressTypeId { get; set; }
-//    public bool IsPrimary { get; set; }
-
-//    [JsonIgnore]
-//    public AddressDto? Address { get; set; } = null!;
-//    [JsonIgnore]
-//    public AddressTypeDto? AddressType { get; set; } = null!;
-//    [JsonIgnore]
-//    public CompanyDto? Company { get; set; } = null!;
-//}
-
 public class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, Entities.CompanyBankDetail>
 {
 
