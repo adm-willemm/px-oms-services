@@ -24,7 +24,7 @@ namespace OMS.WMS.StockTicket.Service.Handler.StockTicket
         public async Task<OMSResponse> Handle(GetAllStockTicketsQuery request, CancellationToken cancellationToken)
         {
             var response = await _stockTicketService.GetAllStockTickets(request.pagination, request.Filter, cancellationToken);
-            var data = response.EntityData?.Adapt<List<StockTicketDto>>();
+            var data = response.EntityData;
 
             return OMSResponse.CustomExistsResponse(
                         new

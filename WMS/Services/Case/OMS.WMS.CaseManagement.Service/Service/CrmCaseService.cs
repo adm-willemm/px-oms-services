@@ -2,6 +2,7 @@
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
+using OMS.WMS.CaseManagement.Service.Filters;
 using OMS.WMS.Data;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
@@ -13,14 +14,20 @@ public sealed class CRMCaseService : ICRMCaseService
     private readonly IRepositoryService<CRMCaseAssignedToTeam> _caseAssignedToTeamRepository;
     private readonly IRepositoryService<CRMCaseAssignedToUser> _caseAssignedToUserRepository;
     private readonly IRepositoryService<CRMCaseStatusChange> _caseStatusChangeRepository;
+    private readonly IRepositoryService<CRMCaseDocument> _caseDocumentRepository;
 
-    public CRMCaseService(OMSWMSDbContext context, IRepositoryService<CRMCase> caseRepository, IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, IRepositoryService<CRMCaseAssignedToUser> caseAssignedToUserRepository, IRepositoryService<CRMCaseStatusChange> caseStatusChangeRepository)
+    public CRMCaseService(OMSWMSDbContext context, IRepositoryService<CRMCase> caseRepository, 
+        IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, 
+        IRepositoryService<CRMCaseAssignedToUser> caseAssignedToUserRepository, 
+        IRepositoryService<CRMCaseStatusChange> caseStatusChangeRepository,
+        IRepositoryService<CRMCaseDocument> caseDocumentRepository)
     {
         _context = context;
         _caseRepository = caseRepository;
         _caseAssignedToTeamRepository = caseAssignedToTeamRepository;
         _caseAssignedToUserRepository = caseAssignedToUserRepository;
         _caseStatusChangeRepository = caseStatusChangeRepository;
+        _caseDocumentRepository = caseDocumentRepository;
     }
 
     #region Case
@@ -91,6 +98,15 @@ public sealed class CRMCaseService : ICRMCaseService
                             query => query.ExtendCRMCaseIncludes(),
                             pagination.SortBy, token);
     }
+
+    public async Task<PageData<CRMCaseDocument>> GetAllCRMCaseDocuments(PaginationModel pagination, GetCRMDocumentFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<CRMCaseDocument, bool>> query_filter = BuildDocumentFilterParams(filter);
+        return await _caseDocumentRepository.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.Include(x => x.CRMCase).ThenInclude(x => x.CRMCaseDocuments),
+                                pagination.SortBy, token);
+    }
     private static Expression<Func<CRMCase, bool>> BuildFilterParams(Filters.GetCRMCasesFilter filter)
     {
         if (filter == null || !filter.MustApplyFilter())
@@ -158,6 +174,31 @@ public sealed class CRMCaseService : ICRMCaseService
         {
             predicate = predicate.And(e => e.CRMCaseResolutionTypeId == filter.CRMCaseResolutionTypeId.Value);
         }
+
+        return predicate;
+    }
+
+    private static Expression<Func<CRMCaseDocument, bool>> BuildDocumentFilterParams(GetCRMDocumentFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        Expression<Func<CRMCaseDocument, bool>> predicate = e => true;
+
+        if (filter.CrmCaseId.HasValue && filter.CrmCaseId.Value != null)
+        {
+            predicate = predicate.And(e => e.CRMCaseId == filter.CrmCaseId);
+        }
+
+        if (filter.DocumentId.HasValue && filter.DocumentId.Value != null)
+        {
+            predicate = predicate.And(e => e.DocumentId == filter.DocumentId.Value);
+        }
+
+        if (filter.ReferenceNo.HasValue && filter.ReferenceNo.Value != null)
+        {
+            predicate = predicate.And(e => e.ReferenceNo == filter.ReferenceNo);
+        }     
 
         return predicate;
     }
@@ -237,6 +278,15 @@ public sealed class CRMCaseService : ICRMCaseService
     {
         var data = await _caseAssignedToUserRepository.GetSingleAsync(x => (x.CRMCaseId == caseId), true);
         return data;
+    }
+
+    public async Task<PageData<CRMCaseDocument>> GetAllCrmCaseDocuments(PaginationModel pagination, GetCRMDocumentFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<CRMCaseDocument, bool>> query_filter = BuildDocumentFilterParams(filter);
+        return await _caseDocumentRepository.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.Include(x => x.CRMCase).Include(x => x.Document),
+                                pagination.SortBy, token);
     }
 
     //public async Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId)

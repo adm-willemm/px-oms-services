@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Constants;
+﻿using Azure.Core;
+using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.CrmCase;
@@ -6,6 +7,7 @@ using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
+using OMS.WMS.Company.Data.Requests;
 using OMS.WMS.Utilities.Service.Extensions;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
@@ -143,6 +145,12 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return File(response.Content!, response.ContentType!, response.FileName); 
         }
 
+        [HttpPost, Route("GetAllCRMCaseDocuments")]
+        public async Task<IActionResult> GetAllCRMCaseDocuments([FromBody] GetCrmDocumentsRequest request, CancellationToken token = default)
+        {
+            var response = await _mediator.Send(new GetAllCRMCaseDocumentsQuery(request.Pagination, request.Filter), token);;
+            return StatusCode(response.ResponseCode, response);
+        }        
         #region Private Methods
         private async Task CreateJobCard(Guid caseId)
         {
