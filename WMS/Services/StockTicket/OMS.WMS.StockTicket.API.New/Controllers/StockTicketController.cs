@@ -1,11 +1,15 @@
-﻿using Azure.Core;
+﻿using Azure;
+using Azure.Core;
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Request;
 using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.StockTicket.Service.Query;
+using OMS.WMS.StockTicket.Service.Query.StockTicket;
+using OMS.WMS.StockTicket.Service.Query.StockTicketItem;
 
 namespace OMS.WMS.StockTicket.API.New.Controllers
 {
@@ -45,18 +49,24 @@ namespace OMS.WMS.StockTicket.API.New.Controllers
         }
 
         [HttpGet, Route("GetStockTicketById/{stockTicketId}")]
-        public async Task<IActionResult> GetStockTicketByIdQuery(Guid stockTicketId)
+        public async Task<IActionResult> GetStockTicketById(Guid stockTicketId)
         {
             var response = await _mediator.Send(new GetStockTicketByIdQuery(stockTicketId));
             return StatusCode(response.ResponseCode, response);
         }
 
-        [HttpPost, Route("CreateStockTicketItem")]
-        public async Task<IActionResult> CreateStockTicketItem([FromBody]StockTicketItemDto stockTicketItem)
+        [HttpDelete, Route("DeleteStockTicket/{stockTicketId}")]
+        public async Task<IActionResult> DeleteStockTicket(Guid stockTicketItemId)
         {
-            var response = await _mediator.Send(new CreateStockTicketItemCommand(stockTicketItem));
+            var response = await _mediator.Send(new DeleteStockTicketCommand(stockTicketItemId));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpGet, Route("GetStockTicketByJobCardId/{jobCardId}")]
+        public async Task<IActionResult> GetStockTicketByJobCardId(Guid jobCardId)
+        {            
+            var response = await _mediator.Send(new GetStockTicketByJobCardIdQuery(jobCardId));
             return StatusCode(response.ResponseCode, response);
         }        
-
     }
 }
