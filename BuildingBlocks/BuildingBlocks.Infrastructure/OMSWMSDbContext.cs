@@ -79,7 +79,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
     public virtual DbSet<CRMTeam> CRMTeams { get; set; }
-   
+    
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
@@ -877,7 +877,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.ToTable("CRMTeamMember", "crm");
                     });
         });
-       
+        
         modelBuilder.Entity<CacheKey>(entity =>
         {
             entity.ToTable("CacheKey", "wms");
@@ -2459,6 +2459,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.FromWarehouseId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicket_FromWarehouse");
+
+            entity.HasOne(d => d.Parent).WithMany(p => p.InverseParent)
+                .HasForeignKey(d => d.ParentId)
+                .HasConstraintName("FK_StockTicket_StockTicket");
 
             entity.HasOne(d => d.StockTicketStatus).WithMany(p => p.StockTickets)
                 .HasForeignKey(d => d.StockTicketStatusId)

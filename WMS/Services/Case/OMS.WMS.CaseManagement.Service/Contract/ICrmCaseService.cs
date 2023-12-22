@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
+using OMS.WMS.CaseManagement.Service.Filters;
 
 namespace OMS.WMS.CaseManagement.Service.Contract;
 
@@ -22,6 +23,7 @@ public interface ICRMCaseService
     Task<PageData<CRMCase>> GetCasesForExportByFilterAsync(CaseCsvExportInputModel filters);
     Task<SpResponse> AddCaseStatusChangeAsync(CRMCaseStatusChange statusChange);
     Task<CRMCase?> GetCaseAsync(Guid caseId);
+    Task<PageData<CRMCaseDocument>> GetAllCrmCaseDocuments(PaginationModel pagination, GetCRMDocumentFilter filter, CancellationToken token = default);
 
     #endregion
 

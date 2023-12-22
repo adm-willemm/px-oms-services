@@ -101,3 +101,19 @@ public class GetCRMCaseWorkflowsFilter
     }
 }
 
+public class GetCRMDocumentFilter
+{
+    public Guid? CrmCaseId { get; set; } = null;
+    public Guid? DocumentId { get; set; } = null;
+    public Guid? ReferenceNo { get; set; } = null;    
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.CrmCaseId.HasValue && (this.CrmCaseId.Value != null) ||
+            this.DocumentId.HasValue && (this.DocumentId.Value != null) ||
+             this.ReferenceNo.HasValue && (this.ReferenceNo.Value != null);
+    }
+}
+
