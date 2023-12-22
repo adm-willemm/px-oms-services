@@ -41,6 +41,10 @@ public partial class StockTicket
 
     public virtual Warehouse FromWarehouse { get; set; } = null!;
 
+    public virtual ICollection<StockTicket> InverseParent { get; } = new List<StockTicket>();
+
+    public virtual StockTicket? Parent { get; set; }
+
     public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; } = new List<StockTicketApproval>();
 
     public virtual ICollection<StockTicketItem> StockTicketItems { get; } = new List<StockTicketItem>();

@@ -329,7 +329,8 @@ namespace BuildingBlocks.Infrastructure.Extensions
             return query.Include(c => c.StockTicketType)
                         .Include(c => c.StockTicketStatus)
                         .Include(c => c.FromWarehouse)
-                        .Include(c => c.ToWarehouse);
+                        .Include(c => c.ToWarehouse)
+                        .Include(c => c.Parent);
         }
 
         public static IQueryable<Workflow> ExtendWorkFlowIncludes(this IQueryable<Workflow> query)
