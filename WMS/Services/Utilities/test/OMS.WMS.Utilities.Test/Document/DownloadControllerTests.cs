@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Utilities.Api.Controllers.Document;
 using OMS.WMS.Utilities.Service.Contract;
 using System.IO.Abstractions;
@@ -12,13 +13,15 @@ public class DownloadControllerTests
     // Create a mock of the Directory class
     private Mock<IFileProvider> _directoryMock;
     private Mock<IPath> _pathMock;
+    private Mock<IMediator> _mediator;
 
     public DownloadControllerTests()
     {
         // Mock the necessary dependencies
         _directoryMock = new Mock<IFileProvider>();
         _pathMock = new Mock<IPath>();
-        _controller = new DownloadController(_directoryMock.Object);
+        _mediator = new Mock<IMediator>();
+        _controller = new DownloadController(_directoryMock.Object, _mediator.Object);
     }
 
     //[Fact]
