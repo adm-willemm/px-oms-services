@@ -50,8 +50,8 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
 
         }
 
-        [HttpGet, Route("GetDocumentByIdQuery/{documentId}")]
-        public async Task<IActionResult> GetDocumentByIdQuery(Guid documentId)
+        [HttpGet, Route("GetDocumentById/{documentId}")]
+        public async Task<IActionResult> GetDocumentById(Guid documentId)
         {
             var response = await _mediator.Send(new GetDocumentByIdQuery(documentId));
 
