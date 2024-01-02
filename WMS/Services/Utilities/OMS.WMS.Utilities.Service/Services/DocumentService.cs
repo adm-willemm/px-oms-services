@@ -11,6 +11,7 @@ public interface IDocumentService
     Task<CompanyDocument> InsertCompanyDocument(Guid cid, Models.DocumentStorageItem storedItem);
     Task<CRMCaseDocument> InsertCRMCaseDocument(Guid crmcid, Models.DocumentStorageItem storedItem);
     Task<IEnumerable<Document>> GetDocumentsByRefNo(Guid reference);
+    Task<Document> GetDocumentById(Guid documentId);
 }
 public class DocumentService : IDocumentService
 {
@@ -107,4 +108,7 @@ public class DocumentService : IDocumentService
 
         return result.Entity;
     }
+
+    public async Task<Document> GetDocumentById(Guid documentId)
+       => await _repositoryService.GetByKeyAsync(filter: e => e.Id == documentId);
 }
