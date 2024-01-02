@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.Extensions.Configuration;
 using OMS.WMS.CaseManagement.Api.Request;
@@ -41,7 +42,7 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
         public async Task UpdateCase_ShouldReturnCorrectStatusCode()
         {
             // Arrange
-            var request = new UpdateCaseRequest();
+            var request = new CRMCaseDto();
             _mockMediator.Setup(m => m.Send(It.IsAny<UpdateCaseCommand>(), default))
                          .ReturnsAsync(OMSResponse.UpdateResponse(1.GetSpUpdateResponse<CRMCase>())); 
 
