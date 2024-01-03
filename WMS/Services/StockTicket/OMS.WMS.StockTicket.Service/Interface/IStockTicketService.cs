@@ -6,7 +6,7 @@ using BuildingBlocks.Domain.Entities;
 
 namespace OMS.WMS.StockTicket.Service.Interface;
 
-public interface IStockTicketService
+public interface IStockTicketService: IBaseService<BuildingBlocks.Domain.Entities.StockTicket>
 {
     Task<BuildingBlocks.Domain.Entities.StockTicket?> GetStockTicketByJobCardId(Guid id, CancellationToken token = default);
     Task<PageData<BuildingBlocks.Domain.Entities.StockTicket>> GetAllStockTickets(PaginationModel pagination, GetStockTicketsFilter filter, CancellationToken token = default);
