@@ -221,7 +221,7 @@ public class StockTicketService : IStockTicketService
     public async Task<IEnumerable<StockTicketItem>> GetAllStockTicketItems(Guid stockTicketId)
     => await _stockTicketItemRepository.GetAsync(filter: x => x.StockTicketId == stockTicketId);
     public async Task<StockTicketItem?> GetStockTicketItemById(Guid stockTicketItemId)
-        => await _stockTicketItemRepository.GetByKeyAsync(filter: x => x.Id == stockTicketItemId, includeFunc: x => x.Include(a => a.Inventory));
+        => await _stockTicketItemRepository.GetByKeyAsync(filter: x => x.Id == stockTicketItemId, includeFunc: x => x.Include(a => a.Inventory).ThenInclude(a => a.Product));
 
     public async Task<IEnumerable<StockTicketItemStatus>> GetStockTicketItemStatuses()
     => await _stockTicketItemStatusRepository.GetAsync(filter: x => x.IsActive);
