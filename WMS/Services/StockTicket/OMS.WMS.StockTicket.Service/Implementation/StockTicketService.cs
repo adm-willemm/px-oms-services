@@ -236,4 +236,15 @@ public class StockTicketService : IStockTicketService
         await context.SaveChangesAsync();
         return updatestatus;
     }
+
+    public async Task<List<BuildingBlocks.Domain.Entities.StockTicket>> GetAllAsync(CancellationToken token = default)
+    {
+        return await this.context.StockTickets
+                                        .Where(m => m.IsActive.Value)
+                                        .ToListAsync(token);
+    }
+    public async Task<BuildingBlocks.Domain.Entities.StockTicket?> GetAsync(Guid id, CancellationToken token = default)
+    {
+        return await _stockTicketRepository.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendStockTicketsIncludes());
+    }
 }
