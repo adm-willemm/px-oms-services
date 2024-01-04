@@ -21,7 +21,12 @@ public class GetDevicesHandler : IRequestHandler<GetDevicesQuery, BuildingBlocks
     public async Task<BuildingBlocks.Domain.Models.Response.OMSResponse> Handle(GetDevicesQuery query, CancellationToken cancellationToken)
     {
         Expression<Func<BuildingBlocks.Domain.Entities.Device, bool>> query_filter = BuildFilterParams(query.filter);
-        var response = await _deviceService.GetPagedAsync(query.pagination, query_filter, query => query.Include(e => e.Person).Include(e => e.DeviceStatus), orderBy: query.pagination.SortBy);
+        var response = await _deviceService.GetPagedAsync(
+                                                query.pagination, query_filter,
+                                                query => query
+                                                            .Include(e => e.Person).ThenInclude(p => p.Warehouse)
+                                                            .Include(e => e.DeviceStatus),
+                                                orderBy: query.pagination.SortBy);
         return BuildingBlocks.Domain.Models.Response.OMSResponse.CustomExistsResponse(
                     new
                     {
@@ -52,8 +57,8 @@ public class GetDevicesHandler : IRequestHandler<GetDevicesQuery, BuildingBlocks
             predicate = predicate.And(e => e.Person.Id == filter.PersonId);
         }
         if (filter.WarehouseId.HasValue && filter.WarehouseId != Guid.Empty)
-        {
-            predicate = predicate.And(e => e.Person.Warehouse != null && e.Person.Warehouse.Id == filter.WarehouseId);
+            {
+                predicate = predicate.And(e => e.Person.Warehouse != null && e.Person.Warehouse.Id == filter.WarehouseId);
         }
         if (filter.DeviceStatusId != null && filter.DeviceStatusId.Length > 0 && filter.DeviceStatusId.All(e => e != 0))
         {

@@ -1,4 +1,8 @@
-﻿namespace OMS.WMS.Utilities.Api.Controllers.Document
+﻿using MediatR;
+using OMS.WMS.Utilities.Service.Query;
+
+
+namespace OMS.WMS.Utilities.Api.Controllers.Document
 {
     [Route("api/document/[controller]")]
     [ApiController]
@@ -6,11 +10,14 @@
     {
         private string _tempFolderPath;
         private readonly IFileProvider _fileProvider;
+        private readonly IMediator _mediator;
 
-        public DownloadController(IFileProvider fileProvider)
+        public DownloadController(IFileProvider fileProvider,
+                    IMediator mediator)
         {
             _fileProvider = fileProvider;
             _tempFolderPath = Path.GetTempPath();
+            _mediator = mediator;
         }
 
         [HttpGet("{fileId}")]
@@ -41,6 +48,31 @@
 
             return File(System.IO.File.ReadAllBytes(filePath), contentType, Path.GetFileName(filePath));
 
+        }
+
+        [HttpGet, Route("GetDocumentById/{documentId}")]
+        public async Task<IActionResult> GetDocumentById(Guid documentId)
+        {
+            var response = await _mediator.Send(new GetDocumentByIdQuery(documentId));
+
+            DocumentDto document;
+            var filePath = string.Empty;
+            // Check if any files were found 
+            if (response.ResponseData != null)
+            {
+                document = (DocumentDto)response.ResponseData;
+                filePath = document.StorageDirectory;
+            }
+            else
+            {
+                return NotFound(OMSResponse.CustomExistsResponse(null));
+            }
+
+            var contentType = filePath.GetContentTypeFromFilePath();
+
+            FileHelper.SetFileStream(filePath);
+
+            return File(System.IO.File.ReadAllBytes(filePath), document.MimeType, Path.GetFileName(filePath));
         }
     }
 }

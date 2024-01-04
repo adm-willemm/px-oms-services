@@ -27,9 +27,9 @@ namespace OMS.WMS.StockTicket.Service.Handler.StockTicket
             if (instance != null)
                 return OMSResponse.RecordExistsConflictResponse(request.stockTicket.Adapt<BuildingBlocks.Domain.Entities.StockTicket>(), "StockTicket record already exists!");
 
-            instance = await _stockTicketService.CreateStockTicket(request.stockTicket.Adapt<BuildingBlocks.Domain.Entities.StockTicket>());
-            if (instance != null)
-                return OMSResponse.SuccessResponse(instance);
+            var result = await _stockTicketService.InsertAsync(request.stockTicket.Adapt<BuildingBlocks.Domain.Entities.StockTicket>(), cancellationToken);
+            if (result != null)
+                return OMSResponse.SuccessResponse(result);
 
             return OMSResponse.CustomResponse(false);
         }

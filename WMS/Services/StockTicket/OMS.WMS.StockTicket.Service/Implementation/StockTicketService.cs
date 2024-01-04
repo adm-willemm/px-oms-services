@@ -221,7 +221,7 @@ public class StockTicketService : IStockTicketService
     public async Task<IEnumerable<StockTicketItem>> GetAllStockTicketItems(Guid stockTicketId)
     => await _stockTicketItemRepository.GetAsync(filter: x => x.StockTicketId == stockTicketId);
     public async Task<StockTicketItem?> GetStockTicketItemById(Guid stockTicketItemId)
-        => await _stockTicketItemRepository.GetByKeyAsync(filter: x => x.Id == stockTicketItemId, includeFunc: x => x.Include(a => a.Inventory));
+        => await _stockTicketItemRepository.GetByKeyAsync(filter: x => x.Id == stockTicketItemId, includeFunc: x => x.Include(a => a.Inventory).ThenInclude(a => a.Product));
 
     public async Task<IEnumerable<StockTicketItemStatus>> GetStockTicketItemStatuses()
     => await _stockTicketItemStatusRepository.GetAsync(filter: x => x.IsActive);
@@ -235,5 +235,16 @@ public class StockTicketService : IStockTicketService
 
         await context.SaveChangesAsync();
         return updatestatus;
+    }
+
+    public async Task<List<BuildingBlocks.Domain.Entities.StockTicket>> GetAllAsync(CancellationToken token = default)
+    {
+        return await this.context.StockTickets
+                                        .Where(m => m.IsActive.Value)
+                                        .ToListAsync(token);
+    }
+    public async Task<BuildingBlocks.Domain.Entities.StockTicket?> GetAsync(Guid id, CancellationToken token = default)
+    {
+        return await _stockTicketRepository.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendStockTicketsIncludes());
     }
 }

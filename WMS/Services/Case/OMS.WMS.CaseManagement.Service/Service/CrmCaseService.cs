@@ -185,17 +185,17 @@ public sealed class CRMCaseService : ICRMCaseService
 
         Expression<Func<CRMCaseDocument, bool>> predicate = e => true;
 
-        if (filter.CrmCaseId.HasValue && filter.CrmCaseId.Value != null)
+        if (filter.CrmCaseId.HasValue && filter.CrmCaseId.Value != null && filter.CrmCaseId.Value != Guid.Empty)
         {
             predicate = predicate.And(e => e.CRMCaseId == filter.CrmCaseId);
         }
 
-        if (filter.DocumentId.HasValue && filter.DocumentId.Value != null)
+        if (filter.DocumentId.HasValue && filter.DocumentId.Value != null && filter.DocumentId.Value != Guid.Empty)
         {
             predicate = predicate.And(e => e.DocumentId == filter.DocumentId.Value);
         }
 
-        if (filter.ReferenceNo.HasValue && filter.ReferenceNo.Value != null)
+        if (filter.ReferenceNo.HasValue && filter.ReferenceNo.Value != null && filter.ReferenceNo.Value != Guid.Empty)
         {
             predicate = predicate.And(e => e.ReferenceNo == filter.ReferenceNo);
         }     
@@ -285,7 +285,7 @@ public sealed class CRMCaseService : ICRMCaseService
         Expression<Func<CRMCaseDocument, bool>> query_filter = BuildDocumentFilterParams(filter);
         return await _caseDocumentRepository.GetPagedAsync(
                                 pagination, query_filter,
-                                query => query.Include(x => x.CRMCase).Include(x => x.Document),
+                                query => query.ExtendCRMCaseDocumentIncludes(),
                                 pagination.SortBy, token);
     }
 

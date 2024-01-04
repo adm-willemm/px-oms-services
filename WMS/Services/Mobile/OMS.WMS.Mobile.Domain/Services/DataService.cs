@@ -65,6 +65,7 @@ public class DataService : IDataService
                         Description = whCaption,
                         GPSLocation = string.Empty,
                         WarehouseTypeId = mobWHType.Id,
+                        ManagerId = personId,
                         IsActive = true,
                         Created = DateTimeOffset.Now,
                         CreatedBy = Guid.Empty

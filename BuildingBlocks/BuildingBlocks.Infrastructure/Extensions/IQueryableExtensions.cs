@@ -411,5 +411,17 @@ namespace BuildingBlocks.Infrastructure.Extensions
             return query.Include(c => c.Document).ThenInclude(c => c.DocumentCategory)
                         .Include(c => c.Document).ThenInclude(c => c.DocumentType);
         }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CRMCaseDocument> ExtendCRMCaseDocumentIncludes(this IQueryable<CRMCaseDocument> query)
+        {
+            return query.Include(c => c.Document).ThenInclude(c => c.DocumentCategory)
+                        .Include(c => c.Document).ThenInclude(c => c.DocumentType);
+        }
     }
 }
