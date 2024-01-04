@@ -35,28 +35,34 @@ public class ProcessStockTicketWorkflowHandler : IRequestHandler<ProcessStockTic
 
         if (workflow != null)
         {
-            resultModel.StockTicketStatusId = workflow.ToStatusId.Value;
-            resultModel.Modified = DateTimeOffset.Now;
-            resultModel.ModifiedBy = Guid.Empty;
-
-            if (await _stockTicketService.UpdateAsync(resultModel))
+            if (workflow.ToStatusId != null)
             {
-                var statusChange = new StockTicketStatusChange
-                {
-                    IsActive = true,
-                    StockTicketId = command.stockTicketId,
-                    StockTicketStatusId = workflow.ToStatusId.Value,
-                    SortId = 1,
-                    Created = DateTimeOffset.Now,
-                    CreatedBy = Guid.Empty,
-                    IsDeleted = false
-                };
+                resultModel.StockTicketStatusId = workflow.ToStatusId.Value;
+                resultModel.Modified = DateTimeOffset.Now;
+                resultModel.ModifiedBy = Guid.Empty;
 
-                _ = await _workflowService.AddStockTicketStatusChangeAsync(statusChange);
-                return OMSResponse.SuccessResponse(resultModel);
+                if (await _stockTicketService.UpdateAsync(resultModel))
+                {
+                    var statusChange = new StockTicketStatusChange
+                    {
+                        IsActive = true,
+                        StockTicketId = command.stockTicketId,
+                        StockTicketStatusId = workflow.ToStatusId.Value,
+                        SortId = 1,
+                        Created = DateTimeOffset.Now,
+                        CreatedBy = Guid.Empty,
+                        IsDeleted = false
+                    };
+
+                    _ = await _workflowService.AddStockTicketStatusChangeAsync(statusChange);
+                    return OMSResponse.SuccessResponse(resultModel);
+                }
+            } else
+            {
+                return OMSResponse.CustomResponse(false, null, "The Stock Ticket - To Status could not be found");
             }
         }
             
-        return OMSResponse.CustomResponse(false);
+        return OMSResponse.CustomResponse(false, null, "A Stock Ticket Workflow could not be found");
     }
 }
