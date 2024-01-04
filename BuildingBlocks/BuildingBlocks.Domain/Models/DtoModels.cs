@@ -619,7 +619,7 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
     public PersonDto? Person { get; set; } = new PersonDto { };
 
     [JsonIgnore]
-    public DeviceStatusDto DeviceStatus { get; set; } = new DeviceStatusDto { };
+    public DeviceStatusDto? DeviceStatus { get; set; } = new DeviceStatusDto { };
 }
 public class DeviceStatusDto : BaseDtoReferenceType<DeviceStatusDto, Entities.DeviceStatus>
 {
