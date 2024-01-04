@@ -15,6 +15,7 @@ using BuildingBlocks.Domain.Enums;
 using OMS.WMS.Workflow.Service.Core.Interfaces;
 using BuildingBlocks.Domain.Filters;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using OMS.WMS.Workflow.Data.Models.Responses.StockTickes;
 
 public class WorkflowService : IWorkflowService
 {
@@ -24,6 +25,7 @@ public class WorkflowService : IWorkflowService
     private readonly IRepositoryService<StockTicketWorkflowAction> _stockTicketWorkflowActionService;
     private readonly IRepositoryService<StockTicketWorkflow> _stockTicketWorkflowService;
     private readonly IRepositoryService<CRMCaseWorkflow> _crmCaseWorkflowService;
+    private readonly IRepositoryService<StockTicket> _stockTicketService;
 
     public WorkflowService(
             OMSWMSDbContext context,
@@ -31,14 +33,16 @@ public class WorkflowService : IWorkflowService
             IRepositoryService<WorkflowType> workflowTypeService,
             IRepositoryService<StockTicketWorkflowAction> stockTicketWorkflowActionService,
             IRepositoryService<StockTicketWorkflow> stockTicketWorkflowService,
-            IRepositoryService<CRMCaseWorkflow> crmCaseWorkflowService)
+            IRepositoryService<CRMCaseWorkflow> crmCaseWorkflowService,
+            IRepositoryService<StockTicket> stockTicketService)
     {
         _context = context;
         _workflowService = workflowService;
         _workflowTypeService = workflowTypeService;
         _stockTicketWorkflowActionService = stockTicketWorkflowActionService;
         _stockTicketWorkflowService = stockTicketWorkflowService;
-        _crmCaseWorkflowService = crmCaseWorkflowService;  
+        _crmCaseWorkflowService = crmCaseWorkflowService;
+        _stockTicketService = stockTicketService;
     }
 
     public async Task<WorkflowType> GetWorkflowTypeById(int id)
@@ -230,4 +234,24 @@ public class WorkflowService : IWorkflowService
         var result = await _context.JobCardStatusChanges.AddAsync(statusChange);
         return result.Entity;
     }
+    public async Task<IEnumerable<ActionResponse>> GetStockTicketWorkflowActions(Guid stockTicketId)
+    {
+        var stockTicket = await _stockTicketService.GetByKeyAsync(a => a.Id == stockTicketId);
+        if (stockTicket != null)
+        {
+            var query = from m in _context.StockTicketWorkflows.Include("StockTicketWorkflowAction")
+                        where m.IsActive == true && m.NoteTypeId == stockTicket.StockTicketTypeId
+                        && m.FromStatusId == stockTicket.StockTicketStatusId
+                        select new ActionResponse
+                        {
+                            Id = m.StockTicketWorkflowAction.Id,
+                            Description = m.StockTicketWorkflowAction.Description
+                        };
+
+           return await query.ToListAsync();
+        }
+
+        return new List<ActionResponse>();
+    }
+
 }
