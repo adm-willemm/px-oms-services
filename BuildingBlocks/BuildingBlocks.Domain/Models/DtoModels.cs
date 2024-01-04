@@ -622,7 +622,7 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
     public string IMEI_1 { get; set; } = null!;
     public string IMEI_2 { get; set; } = null!;
     public string StatusDescription { get; set; } = "";
-    public string push_token { get; set; } = "";
+    public string DeviceId { get; set; } = "";
 
     [JsonIgnore]
     public WarehouseDto? Warehouse { get; set; } = null!;
