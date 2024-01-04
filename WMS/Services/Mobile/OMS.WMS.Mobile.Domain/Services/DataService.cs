@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using Mapster;
 using System.Security.Cryptography;
 using MongoDB.Bson.Serialization.Conventions;
+using OMS.WMS.Mobile.Domain.Models;
 
 namespace OMS.WMS.Mobile.Domain.Services;
 
@@ -110,17 +111,17 @@ public class DataService : IDataService
                                 .SingleOrDefaultAsync(e => e.Id == did && e.PersonId == pid && e.DeviceStatus.Code == "DEV-LNK") != null &&
                 await context.Warehouses.SingleOrDefaultAsync(e => e.Id == whid && e.PersonId == pid) != null;
     }
-    public async Task<bool> UpdateDeviceLink(Models.CompleteLinkRequest request, CancellationToken token = default)
+    public async Task<bool> UpdateDeviceLink(CompleteLinkRequest request, CancellationToken token = default)
     {
         using (var transaction = await context.Database.BeginTransactionAsync(token))
         {
             try
             {
                 var dvcOpStatus = await context.DeviceStatuses.SingleAsync(e => e.Code == "OP", token);
-                var person = await context.People.SingleAsync(e => e.Id == request.Mapping.PersonId);
+                var person = await context.People.SingleAsync(e => e.Id == request.Model.PersonId);
                 var device = await context.Devices
                                         .Include (e => e.DeviceStatus)
-                                        .SingleAsync(e => e.Id == request.Mapping.DeviceId && e.PersonId == request.Mapping.PersonId && e.DeviceStatus.Code == "DEV-LNK");
+                                        .SingleAsync(e => e.Id == request.Model.Id && e.PersonId == request.Model.PersonId && e.DeviceStatus.Code == "DEV-LNK");
 
                 //  update person with ids-usr-sub
                 person.ids_usr_sub = request.Mapping.ids_usr_sub;
@@ -129,9 +130,9 @@ public class DataService : IDataService
                 context.People.Update(person);
 
                 //  upate device record details
-                request.Model.Adapt(device);
-                device.Id = request.Mapping.DeviceId;
-                device.push_token = request.Mapping.push_token;
+                request.Adapt(device);
+                device.Id = request.Model.Id;
+                device.DeviceId = request.Model.DeviceId;
                 device.DeviceStatusId = dvcOpStatus.Id;
                 device.StatusDescription = dvcOpStatus.Description;
                 device.Modified = DateTimeOffset.Now;

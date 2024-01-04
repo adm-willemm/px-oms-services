@@ -78,8 +78,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
-    public virtual DbSet<CRMTeam> CRMTeams { get; set; }
-    
+    public virtual DbSet<CRMTeam> CRMTeams { get; set; }    
+
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
@@ -876,8 +876,8 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });
-        
+        });       
+
         modelBuilder.Entity<CacheKey>(entity =>
         {
             entity.ToTable("CacheKey", "wms");
@@ -1185,6 +1185,9 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.DeviceId)
+                .HasMaxLength(50)
+                .HasDefaultValueSql("('')");
             entity.Property(e => e.DeviceName)
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
@@ -1217,9 +1220,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.YearClass)
                 .HasMaxLength(10)
-                .HasDefaultValueSql("('')");
-            entity.Property(e => e.push_token)
-                .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.DeviceStatus).WithMany(p => p.Devices)
