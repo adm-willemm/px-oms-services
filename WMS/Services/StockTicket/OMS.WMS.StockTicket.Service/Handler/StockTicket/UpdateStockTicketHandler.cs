@@ -24,7 +24,7 @@ namespace OMS.WMS.StockTicket.Service.Handler.StockTicket
         public async Task<OMSResponse> Handle(UpdateStockTicketCommand query, CancellationToken cancellationToken)
         {
             if (await _stockTicketService.GetStockTicketById(query.stockTicket.Id) == null)
-                return OMSResponse.CustomExistsResponse(query.stockTicket, "Could not find a Person record to update!");
+                return OMSResponse.CustomExistsResponse(query.stockTicket, "Could not find a Stock Ticket record to update!");
 
             if (await _stockTicketService.UpdateStockTicket(query.stockTicket.Adapt<BuildingBlocks.Domain.Entities.StockTicket>()))
                 return OMSResponse.SuccessResponse(query.stockTicket);
