@@ -630,7 +630,9 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
     public string push_token { get; set; } = "";
 
     public WarehouseDto? Warehouse { get; set; } = null!;
-    public PersonDto Person { get; set; } = new PersonDto { };
+
+    [JsonIgnore]
+    public PersonDto? Person { get; set; } = new PersonDto { };
 
     [JsonIgnore]
     public DeviceStatusDto DeviceStatus { get; set; } = new DeviceStatusDto { };
