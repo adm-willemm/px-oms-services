@@ -349,7 +349,7 @@ public class CourierDto : BaseDtoType<CourierDto, Entities.Courier>
     public bool HasSLA { get; set; }
 
     [JsonIgnore]
-    public CompanyDto Company { get; set; } = null!;
+    public CompanyDto? Company { get; set; } = null!;
 }
 public class CourierDriverDto : BaseDtoType<CourierDriverDto, Entities.CourierDriver>
 {
@@ -472,8 +472,9 @@ public class CRMCaseAssignedToTeamDto
     public Guid CRMTeamId { get; set; }
 
     [JsonIgnore]
-    public CRMCaseDto CRMCase { get; set; } = null!;
-    public CRMTeamDto CRMTeam { get; set; } = null!;
+    public CRMCaseDto? CRMCase { get; set; } = null!;
+    [JsonIgnore]
+    public CRMTeamDto? CRMTeam { get; set; } = null!;
 }
 public class CRMCaseAssignedToUserDto
 {
@@ -481,8 +482,9 @@ public class CRMCaseAssignedToUserDto
     public Guid PersonId { get; set; }
 
     [JsonIgnore]
-    public CRMCaseDto CRMCase { get; set; } = null!;
-    public PersonDto Person { get; set; } = null!;
+    public CRMCaseDto? CRMCase { get; set; } = null!;
+    [JsonIgnore]
+    public PersonDto? Person { get; set; } = null!;
 }
 public class CRMCaseDocumentDto : BaseDtoType<CRMCaseDocumentDto, Entities.CRMCaseDocument>
 {
@@ -491,9 +493,12 @@ public class CRMCaseDocumentDto : BaseDtoType<CRMCaseDocumentDto, Entities.CRMCa
     public int CRMCaseDocumentStatusId { get; set; }
     public Guid ReferenceNo { get; set; }
 
-    public CRMCaseDto CRMCase { get; set; } = null!;
-    public CRMCaseDocumentStatusDto CRMCaseDocumentStatus { get; set; } = null!;
-    public DocumentDto Document { get; set; } = null!;
+    [JsonIgnore]
+    public CRMCaseDto? CRMCase { get; set; } = null!;
+    [JsonIgnore]
+    public CRMCaseDocumentStatusDto? CRMCaseDocumentStatus { get; set; } = null!;
+    [JsonIgnore]
+    public DocumentDto? Document { get; set; } = null!;
 }
 public class CRMCaseDocumentStatusDto : BaseDtoReferenceType<CRMCaseDocumentStatusDto, Entities.CRMCaseDocumentStatus>
 {
@@ -504,7 +509,8 @@ public class CRMCaseNoteDto : BaseDtoType<CRMCaseNoteDto, Entities.CRMCaseNote>
     public Guid CRMCaseId { get; set; }
     public string Description { get; set; } = null!;
 
-    public CRMCaseDto CRMCase { get; set; } = null!;
+    [JsonIgnore]
+    public CRMCaseDto? CRMCase { get; set; } = null!;
 }
 public class CRMCasePriorityDto : BaseDtoReferenceType<CRMCasePriorityDto, Entities.CRMCasePriority>
 {
@@ -536,9 +542,12 @@ public class CRMCaseServiceRequestCategoryMapDto : BaseDtoReferenceType<CRMCaseS
 
     public int? CRMCaseCategoryId { get; set; }
 
+    [JsonIgnore]
     public CRMCaseCategoryDto? CRMCaseCategory { get; set; }
-    public CRMCaseRequestTypeDto CRMCaseRequestType { get; set; } = null!;
-    public CRMCaseServiceTypeDto CRMCaseServiceType { get; set; } = null!;
+    [JsonIgnore]
+    public CRMCaseRequestTypeDto? CRMCaseRequestType { get; set; } = null!;
+    [JsonIgnore]
+    public CRMCaseServiceTypeDto? CRMCaseServiceType { get; set; } = null!;
 }
 public class CRMCaseServiceTypeDto : BaseDtoReferenceType<CRMCaseServiceTypeDto, Entities.CRMCaseServiceType>
 {
@@ -560,11 +569,12 @@ public class CRMCaseStatusChangeDto : BaseDtoType<CRMCaseStatusChangeDto, Entiti
     public string? Comment { get; set; }
     public int SortId { get; set; }
 
+    [JsonIgnore]
     public PersonDto? AssignedToUser { get; set; }
-
-    public CRMCaseDto CRMCase { get; set; } = null!;
-
-    public CRMCaseStatusDto CRMCaseStatus { get; set; } = null!;
+    [JsonIgnore]
+    public CRMCaseDto? CRMCase { get; set; } = null!;
+    [JsonIgnore]
+    public CRMCaseStatusDto? CRMCaseStatus { get; set; } = null!;
 }
 public class CRMCaseTypeDto : BaseDtoReferenceType<CRMCaseTypeDto, Entities.CRMCaseType>
 {
@@ -581,7 +591,8 @@ public class CRMCaseWorkflowDto : BaseDtoType<CRMCaseWorkflowDto, Entities.CRMCa
     public int ToStatusId { get; set; }
     public bool RequireApproval { get; set; }
 
-    public WorkflowDto Workflow { get; set; } = null!;
+    [JsonIgnore]
+    public WorkflowDto? Workflow { get; set; } = null!;
 }
 public class CRMTeamDto : BaseDtoType<CRMTeamDto, Entities.CRMTeam>
 {
@@ -653,19 +664,26 @@ public class DocumentDto : BaseDtoType<DocumentDto, Entities.Document>
     public string SourcedFrom { get; set; } = null!;
     public Guid UploadedBy { get; set; }
 
+    [JsonIgnore]
     public IList<CRMCaseDocumentDto> CRMCaseDocuments { get; set; } = new List<CRMCaseDocumentDto>();
+    [JsonIgnore]
     public IList<CompanyDocumentDto> CompanyDocuments { get; set; } = new List<CompanyDocumentDto>();
+    [JsonIgnore]
     public DocumentBarcodeDto? DocumentBarcode { get; set; }
-    public DocumentCategoryDto DocumentCategory { get; set; } = null!;
-    public DocumentTypeDto DocumentType { get; set; } = null!;
+    [JsonIgnore]
+    public DocumentCategoryDto? DocumentCategory { get; set; } = null!;
+    [JsonIgnore]
+    public DocumentTypeDto? DocumentType { get; set; } = null!;
 }
 public class DocumentBarcodeDto : BaseDtoType<DocumentBarcodeDto, Entities.DocumentBarcode>
 {
     public Guid DocumentId { get; set; }
     public Guid BarcodeId { get; set; }
 
-    public BarcodeDto Barcode { get; set; } = null!;
-    public DocumentDto Document { get; set; } = null!;
+    [JsonIgnore]
+    public BarcodeDto? Barcode { get; set; } = null!;
+    [JsonIgnore]
+    public DocumentDto? Document { get; set; } = null!;
 }
 public class DocumentCategoryDto : BaseDtoReferenceType<DocumentCategoryDto, Entities.DocumentCategory>
 {
@@ -708,19 +726,33 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public int ReOrderLevel { get; set; }
     public bool IsDiscontinued { get; set; }
 
+    [JsonIgnore]
     public InventoryBarcodeDto? InventoryBarcode { get; set; }
+    [JsonIgnore]
     public InventoryStatusDto? InventoryStatus { get; set; }
+    [JsonIgnore]
     public IList<InventoryWarehouseLocationDto> InventoryWarehouseLocations { get; set; } = new List<InventoryWarehouseLocationDto>();
+    [JsonIgnore]
     public IList<InventoryDto> InverseParent { get; set; } = new List<InventoryDto>();
+    [JsonIgnore]
     public InventoryDto? Parent { get; set; }
+    [JsonIgnore]
     public ProductDto? Product { get; set; }
+    [JsonIgnore]
     public IList<StockAdjustmentItemDto> StockAdjustmentItems { get; set; } = new List<StockAdjustmentItemDto>();
+    [JsonIgnore]
     public IList<StockTakeItemDto> StockTakeItems { get; set; } = new List<StockTakeItemDto>();
+    [JsonIgnore]
     public IList<StockTicketItemDto> StockTicketItems { get; set; } = new List<StockTicketItemDto>();
+    [JsonIgnore]
     public IList<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();
+    [JsonIgnore]
     public UOMDto? UOM { get; set; }
+    [JsonIgnore]
     public WarehouseDto? Warehouse { get; set; }
+    [JsonIgnore]
     public WarehouseLocationDto? WarehouseLocation { get; set; }
+    [JsonIgnore]
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
 }
 public class InventoryBarcodeDto : BaseDtoType<InventoryBarcodeDto, Entities.InventoryBarcode>
@@ -728,8 +760,10 @@ public class InventoryBarcodeDto : BaseDtoType<InventoryBarcodeDto, Entities.Inv
     public Guid InventoryId { get; set; }
     public Guid BarcodeId { get; set; }
 
-    public BarcodeDto Barcode { get; set; } = null!;
-    public InventoryDto Inventory { get; set; } = null!;
+    [JsonIgnore]
+    public BarcodeDto? Barcode { get; set; } = null!;
+    [JsonIgnore]
+    public InventoryDto? Inventory { get; set; } = null!;
 }
 public class InventoryStatusDto : BaseDtoReferenceType<InventoryStatusDto, Entities.InventoryStatus>
 {
@@ -741,8 +775,10 @@ public class InventoryWarehouseLocationDto : BaseDtoType<InventoryWarehouseLocat
     public Guid WarehouseLocationId { get; set; }
     public int Qty { get; set; }
 
-    public InventoryDto Inventory { get; set; } = null!;
-    public WarehouseLocationDto WarehouseLocation { get; set; } = null!;
+    [JsonIgnore]
+    public InventoryDto? Inventory { get; set; } = null!;
+    [JsonIgnore]
+    public WarehouseLocationDto? WarehouseLocation { get; set; } = null!;
 }
 public class JobCardDto : BaseDtoType<JobCardDto, Entities.JobCard>
 {
@@ -751,15 +787,25 @@ public class JobCardDto : BaseDtoType<JobCardDto, Entities.JobCard>
     public int CurrentStatusId { get; set; }
     public Guid? AssignedToId { get; set; }
 
-    public CRMCaseDto CRMCase { get; set; } = null!;
-    public JobCardStatusDto CurrentStatus { get; set; } = null!;
+    [JsonIgnore]
+    public CRMCaseDto? CRMCase { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardStatusDto? CurrentStatus { get; set; } = null!;
+    [JsonIgnore]
     public IList<JobCardApprovalDto> JobCardApprovals { get; set; } = new List<JobCardApprovalDto>();
+    [JsonIgnore]
     public JobCardCaseDetailDto? JobCardCaseDetail { get; set; }
+    [JsonIgnore]
     public IList<JobCardOperatingTimeDto> JobCardOperatingTimes { get; set; } = new List<JobCardOperatingTimeDto>();
+    [JsonIgnore]
     public IList<JobCardStatusChangeDto> JobCardStatusChanges { get; set; } = new List<JobCardStatusChangeDto>();
-    public JobCardTypeDto JobCardType { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardTypeDto? JobCardType { get; set; } = null!;
+    [JsonIgnore]
     public IList<QuestionnaireResponseDto> QuestionnaireResponses { get; set; } = new List<QuestionnaireResponseDto>();
+    [JsonIgnore]
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
+    [JsonIgnore]
     public IList<StockTicketDto> StockTickets { get; set; } = new List<StockTicketDto>();
 }
 public class JobCardApprovalDto : BaseDtoType<JobCardApprovalDto, Entities.JobCardApproval>
@@ -768,15 +814,19 @@ public class JobCardApprovalDto : BaseDtoType<JobCardApprovalDto, Entities.JobCa
     public Guid ApprovalEvidenceId { get; set; }
     public Guid JobCardId { get; set; }
 
-    public ApprovalEvidenceDto ApprovalEvidence { get; set; } = null!;
-    public JobCardApprovalHeaderDto ApprovalHeader { get; set; } = null!;
-    public JobCardDto JobCard { get; set; } = null!;
+    [JsonIgnore]
+    public ApprovalEvidenceDto? ApprovalEvidence { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardApprovalHeaderDto? ApprovalHeader { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardDto? JobCard { get; set; } = null!;
 }
 public class JobCardApprovalHeaderDto : BaseDtoType<JobCardApprovalHeaderDto, Entities.JobCardApprovalHeader>
 {
     public Guid ApprovalHeaderId { get; set; }
-
-    public ApprovalHeaderDto ApprovalHeader { get; set; } = null!;
+    [JsonIgnore]
+    public ApprovalHeaderDto? ApprovalHeader { get; set; } = null!;
+    [JsonIgnore]
     public List<JobCardApprovalDto> JobCardApprovals { get; set; } = new List<JobCardApprovalDto>();
 }
 public class JobCardCaseDetailDto
@@ -805,7 +855,8 @@ public class JobCardCaseDetailDto
     public string? AddressCity { get; set; }
     public string? GPSCoOrdinates { get; set; }
 
-    public JobCardDto JobCard { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardDto? JobCard { get; set; } = null!;
 }
 public class JobCardOperatingTimeDto
 {
@@ -815,8 +866,10 @@ public class JobCardOperatingTimeDto
     public string OdometerReading { get; set; } = null!;
     public string GPSCoOrdinates { get; set; } = null!;
 
-    public JobCardDto JobCard { get; set; } = null!;
-    public JobCardStatusDto JobCardStatus { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardDto? JobCard { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardStatusDto? JobCardStatus { get; set; } = null!;
 }
 public class JobCardStatusDto : BaseDtoReferenceType<JobCardStatusDto, Entities.JobCardStatus>
 {
@@ -828,9 +881,10 @@ public class JobCardStatusChangeDto : BaseDtoReferenceType<JobCardStatusChangeDt
 {
     public Guid JobCardId { get; set; }
     public int JobCardStatusId { get; set; }
-
-    public JobCardDto JobCard { get; set; } = null!;
-    public JobCardStatusDto JobCardStatus { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardDto? JobCard { get; set; } = null!;
+    [JsonIgnore]
+    public JobCardStatusDto? JobCardStatus { get; set; } = null!;
 }
 public class JobCardTypeDto : BaseDtoReferenceType<JobCardTypeDto, Entities.JobCardType>
 {
@@ -866,9 +920,13 @@ public class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public string Department { get; set; } = null!;
     public Guid? ids_usr_sub { get; set; }
 
+    [JsonIgnore]
     public DesignationDto? Designation { get; set; }
+    [JsonIgnore]
     public GenderDto? Gender { get; set; } = null!;
+    [JsonIgnore]
     public TitleDto? Title { get; set; } = null!;
+    [JsonIgnore]
     public WarehouseDto? Warehouse { get; set; }
 }
 public class PhotoDto : BaseDtoType<PhotoDto, Entities.Photo>
@@ -878,11 +936,17 @@ public class PhotoDto : BaseDtoType<PhotoDto, Entities.Photo>
     public string HashId { get; set; } = null!;
     public string MimeType { get; set; } = null!;
 
+    [JsonIgnore]
     public List<PhotoTagDto> PhotoTags { get; set; } = new List<PhotoTagDto>();
+    [JsonIgnore]
     public List<BarcodeDto> Barcodes { get; set; } = new List<BarcodeDto>();
+    [JsonIgnore]
     public List<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
+    [JsonIgnore]
     public List<JobCardDto> JobCards { get; set; } = new List<JobCardDto>();
+    [JsonIgnore]
     public List<ProductDto> Products { get; set; } = new List<ProductDto>();
+    [JsonIgnore]
     public List<StockTicketDto> StockTickets { get; set; } = new List<StockTicketDto>();
 }
 public class PhotoTagDto : BaseDtoType<PhotoTagDto, Entities.PhotoTag>
@@ -890,7 +954,8 @@ public class PhotoTagDto : BaseDtoType<PhotoTagDto, Entities.PhotoTag>
     public Guid PhotoId { get; set; }
     public string Tag { get; set; } = null!;
 
-    public PhotoDto Photo { get; set; } = null!;
+    [JsonIgnore]
+    public PhotoDto? Photo { get; set; } = null!;
 }
 public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
 {
@@ -953,7 +1018,8 @@ public class ProvinceDto : BaseDtoReferenceType<ProvinceDto, Entities.Province>
 
     [JsonIgnore]
     public IList<AddressDto> Addresses { get; set; } = new List<AddressDto>();
-    public CountryDto Country { get; set; } = null!;
+    [JsonIgnore]
+    public CountryDto? Country { get; set; } = null!;
     [JsonIgnore]
     public List<RegionDto> Regions { get; set; } = new List<RegionDto>();
     [JsonIgnore]
@@ -968,7 +1034,8 @@ public class PushNotificationDto : BaseDtoType<PushNotificationDto, Entities.Pus
     public string MessageContent { get; set; } = null!;
     public bool Sent { get; set; }
 
-    public PushNotificationTypeDto PushNotificationType { get; set; } = null!;
+    [JsonIgnore]
+    public PushNotificationTypeDto? PushNotificationType { get; set; } = null!;
 }
 public class PushNotificationTypeDto : BaseDtoReferenceType<PushNotificationTypeDto, Entities.PushNotificationType>
 {
@@ -984,9 +1051,9 @@ public class QuestionDto : BaseDtoType<QuestionDto, Entities.Question>
     [JsonIgnore]
     public List<QuestionResponseDto> QuestionResponses { get; set; } = new List<QuestionResponseDto>();
     [JsonIgnore]
-    public QuestionSectionDto QuestionSection { get; set; } = null!;
+    public QuestionSectionDto? QuestionSection { get; set; } = null!;
     [JsonIgnore]
-    public QuestionnaireDto Questionnaire { get; set; } = null!;
+    public QuestionnaireDto? Questionnaire { get; set; } = null!;
 }
 public class QuestionnaireDto : BaseDtoType<QuestionnaireDto, Entities.Questionnaire>
 {
@@ -1009,8 +1076,11 @@ public class QuestionnaireResponseDto
     public Guid OwnedBy { get; set; }
     public DateTimeOffset ExpiryDate { get; set; }
 
+    [JsonIgnore]
     public List<QuestionResponseDto> QuestionResponses { get; set; } = new List<QuestionResponseDto>();
-    public QuestionnaireDto Questionnaire { get; set; } = null!;
+    [JsonIgnore]
+    public QuestionnaireDto? Questionnaire { get; set; } = null!;
+    [JsonIgnore]
     public List<JobCardDto> JobCards { get; } = new List<JobCardDto>();
 }
 public class QuestionnaireStatusDto : BaseDtoReferenceType<QuestionnaireStatusDto, Entities.QuestionnaireStatus>
@@ -1023,9 +1093,9 @@ public class QuestionResponseDto : BaseDtoType<QuestionResponseDto, Entities.Que
     public string Description { get; set; } = null!;
 
     [JsonIgnore]
-    public QuestionDto Question { get; set; } = null!;
+    public QuestionDto? Question { get; set; } = null!;
     [JsonIgnore]
-    public QuestionnaireResponseDto QuestionnaireResponse { get; set; } = null!;
+    public QuestionnaireResponseDto? QuestionnaireResponse { get; set; } = null!;
 }
 public class QuestionSectionDto : BaseDtoReferenceType<QuestionSectionDto, Entities.QuestionSection>
 {
@@ -1063,7 +1133,7 @@ public class RetailerNoteDto : BaseDtoType<RetailerNoteDto, Entities.RetailerNot
     public string Description { get; set; } = null!;
 
     [JsonIgnore]
-    public RetailerProfileDto Retailer { get; set; } = null!;
+    public RetailerProfileDto? Retailer { get; set; } = null!;
 }
 public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.RetailerProfile>
 {
@@ -1258,8 +1328,10 @@ public class StockAdjustmentItemDto : BaseDtoType<StockAdjustmentItemDto, Entiti
     public int Quantity { get; set; }
     public int Movement { get; set; }
 
-    public InventoryDto Inventory { get; set; } = null!;
-    public StockAdjustmentHeaderDto StockAdjustmentHeader { get; set; } = null!;
+    [JsonIgnore]
+    public InventoryDto? Inventory { get; set; } = null!;
+    [JsonIgnore]
+    public StockAdjustmentHeaderDto? StockAdjustmentHeader { get; set; } = null!;
 }
 public class StockAdjustmentReasonDto : BaseDtoReferenceType<StockAdjustmentReasonDto, Entities.StockAdjustmentReason>
 {
@@ -1272,11 +1344,16 @@ public class StockTakeDto : BaseDtoType<StockTakeDto, Entities.StockTake>
     public int StockTakeStatusId { get; set; }
     public string Description { get; set; } = null!;
 
-    public AccountingPeriodDto AccountingPeriod { get; set; } = null!;
+    [JsonIgnore]
+    public AccountingPeriodDto? AccountingPeriod { get; set; } = null!;
+    [JsonIgnore]
     public List<StockTakeApprovalDto> StockTakeApprovals { get; set; } = new List<StockTakeApprovalDto>();
+    [JsonIgnore]
     public List<StockTakeItemDto> StockTakeItems { get; set; } = new List<StockTakeItemDto>();
-    public StockTakeStatusDto StockTakeStatus { get; set; } = null!;
-    public WarehouseDto Warehouse { get; set; } = null!;
+    [JsonIgnore]
+    public StockTakeStatusDto? StockTakeStatus { get; set; } = null!;
+    [JsonIgnore]
+    public WarehouseDto? Warehouse { get; set; } = null!;
 }
 public class StockTakeApprovalDto : BaseDtoType<StockTakeApprovalDto, Entities.StockTakeApproval>
 {
@@ -1284,9 +1361,12 @@ public class StockTakeApprovalDto : BaseDtoType<StockTakeApprovalDto, Entities.S
     public Guid ApprovalEvidenceId { get; set; }
     public Guid StockTakeId { get; set; }
 
-    public ApprovalEvidenceDto ApprovalEvidence { get; set; } = null!;
-    public ApprovalHeaderDto ApprovalHeader { get; set; } = null!;
-    public StockTakeDto StockTake { get; set; } = null!;
+    [JsonIgnore]
+    public ApprovalEvidenceDto? ApprovalEvidence { get; set; } = null!;
+    [JsonIgnore]
+    public ApprovalHeaderDto? ApprovalHeader { get; set; } = null!;
+    [JsonIgnore]
+    public StockTakeDto? StockTake { get; set; } = null!;
 }
 public class StockTakeApprovalHeaderDto : BaseDtoType<StockTakeApprovalHeaderDto, Entities.StockTakeApprovalHeader>
 {
@@ -1302,9 +1382,12 @@ public class StockTakeItemDto : BaseDtoType<StockTakeItemDto, Entities.StockTake
     public int QtyCounted { get; set; }
     public int ExpectedQty { get; set; }
 
-    public InventoryDto Inventory { get; set; } = null!;
-    public StockTakeDto StockTake { get; set; } = null!;
-    public StockTakeItemStatusDto StockTakeItemStatus { get; set; } = null!;
+    [JsonIgnore]
+    public InventoryDto? Inventory { get; set; } = null!;
+    [JsonIgnore]
+    public StockTakeDto? StockTake { get; set; } = null!;
+    [JsonIgnore]
+    public StockTakeItemStatusDto? StockTakeItemStatus { get; set; } = null!;
 }
 public class StockTakeItemStatusDto : BaseDtoReferenceType<StockTakeItemStatusDto, Entities.StockTakeItemStatus>
 {
@@ -1355,18 +1438,24 @@ public class StockTicketApprovalDto : BaseDtoType<StockTicketApprovalDto, Entiti
     public Guid ApprovalEvidenceId { get; set; }
     public Guid StockTicketId { get; set; }
 
-    public ApprovalEvidenceDto ApprovalEvidence { get; set; } = null!;
-    public StockTicketApprovalHeaderDto ApprovalHeader { get; set; } = null!;
-    public StockTicketDto StockTicket { get; set; } = null!;
+    [JsonIgnore]
+    public ApprovalEvidenceDto? ApprovalEvidence { get; set; } = null!;
+    [JsonIgnore]
+    public StockTicketApprovalHeaderDto? ApprovalHeader { get; set; } = null!;
+    [JsonIgnore]
+    public StockTicketDto? StockTicket { get; set; } = null!;
 }
 public class StockTicketApprovalHeaderDto : BaseDtoType<StockTicketApprovalHeaderDto, Entities.StockTicketApprovalHeader>
 {
     public Guid ApprovalHeaderId { get; set; }
     public int StockTicketTypeId { get; set; }
 
-    public ApprovalHeaderDto ApprovalHeader { get; set; } = null!;
+    [JsonIgnore]
+    public ApprovalHeaderDto? ApprovalHeader { get; set; } = null!;
+    [JsonIgnore]
     public List<StockTicketApprovalDto> StockTicketApprovals { get; set; } = new List<StockTicketApprovalDto>();
-    public StockTicketTypeDto StockTicketType { get; set; } = null!;
+    [JsonIgnore]
+    public StockTicketTypeDto? StockTicketType { get; set; } = null!;
 }
 public class StockTicketItemDto : BaseDtoType<StockTicketItemDto, Entities.StockTicketItem>
 {    
@@ -1418,12 +1507,18 @@ public class StockTicketWorkflowDto : BaseDtoType<StockTicketWorkflowDto, Entiti
     public string Description { get; set; } = null!;
     public int SortId { get; set; }
 
+    [JsonIgnore]
     public StockTicketStatusDto? FromStatus { get; set; }
-    public StockTicketTypeDto NoteType { get; set; } = null!;
+    [JsonIgnore]
+    public StockTicketTypeDto? NoteType { get; set; } = null!;
+    [JsonIgnore]
     public StockTicketWorkflowActionDto? StockTicketWorkflowAction { get; set; }
+    [JsonIgnore]
     public StockTicketStatusDto? ToStatus { get; set; }
+    [JsonIgnore]
     public WarehouseTypeDto? WarehouseType { get; set; }
-    public WorkflowDto Workflow { get; set; } = null!;
+    [JsonIgnore]
+    public WorkflowDto? Workflow { get; set; } = null!;
 }
 public class StockTicketWorkflowActionDto : BaseDtoReferenceType<StockTicketWorkflowActionDto, Entities.StockTicketWorkflowAction>
 {
@@ -1437,9 +1532,12 @@ public class StockTransactionDto : BaseDtoType<StockTransactionDto, Entities.Sto
     public int Quantity { get; set; }
     public int Movement { get; set; }
 
-    public InventoryDto Inventory { get; set; } = null!;
-    public StockTicketDto StockTicket { get; set; } = null!;
-    public WarehouseDto WareHouse { get; set; } = null!;
+    [JsonIgnore]
+    public InventoryDto? Inventory { get; set; } = null!;
+    [JsonIgnore]
+    public StockTicketDto? StockTicket { get; set; } = null!;
+    [JsonIgnore]
+    public WarehouseDto? WareHouse { get; set; } = null!;
 }
 public class StoreTypeDto : BaseDtoReferenceType<StoreTypeDto, Entities.StoreType>
 {
@@ -1451,7 +1549,9 @@ public class SuburbDto : BaseDtoReferenceType<SuburbDto, Entities.Suburb>
     public int ProvinceId { get; set; }
     public string CultureInfo { get; set; } = null!;
 
-    public ProvinceDto Province { get; set; } = null!;
+    [JsonIgnore]
+    public ProvinceDto? Province { get; set; } = null!;
+    [JsonIgnore]
     public IList<RegionDto> Regions { get; } = new List<RegionDto>();
 }
 public class SupplierDto : BaseDtoType<SupplierDto, Entities.Supplier>
@@ -1461,7 +1561,8 @@ public class SupplierDto : BaseDtoType<SupplierDto, Entities.Supplier>
     public string Description { get; set; } = null!;
 
     [JsonIgnore]
-    public CompanyDto Company { get; set; } = null!;
+    public CompanyDto? Company { get; set; } = null!;
+    [JsonIgnore]
     public IList<ProductDto> Products { get; set; } = new List<ProductDto>();
 }
 public class TbldberrorLogDto
@@ -1487,8 +1588,10 @@ public class TitleDto : BaseDtoReferenceType<TitleDto, Entities.Title>
 public class UOMDto : BaseDtoReferenceType<UOMDto, Entities.UOM>
 {
     public int? UOMCategoryId { get; set; }
+    [JsonIgnore]
     public List<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
-    public UOMCategoryDto UOMCategory { get; set; } = null!;
+    [JsonIgnore]
+    public UOMCategoryDto? UOMCategory { get; set; } = null!;
 }
 public class UOMCategoryDto : BaseDtoReferenceType<UOMCategoryDto, Entities.UOMCategory>
 {
@@ -1519,7 +1622,8 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     public bool AllowSellFrom { get; set; }
     public bool AllowNegativeStock { get; set; }
     public bool AllowBinLocations { get; set; }
-    
+
+    [JsonIgnore]
     public virtual PersonDto? Manager { get; set; }
 }
 public class WarehouseBarcodeDto : BaseDtoType<WarehouseBarcodeDto, Entities.WarehouseBarcode>
@@ -1528,8 +1632,10 @@ public class WarehouseBarcodeDto : BaseDtoType<WarehouseBarcodeDto, Entities.War
     public Guid BarcodeId { get; set; }
     public Guid ReferenceNo { get; set; }
 
-    public BarcodeDto Barcode { get; set; } = null!;
-    public WarehouseDto Warehouse { get; set; } = null!;
+    [JsonIgnore]
+    public BarcodeDto? Barcode { get; set; } = null!;
+    [JsonIgnore]
+    public WarehouseDto? Warehouse { get; set; } = null!;
 }
 public class WarehouseCertificateDto : BaseDtoType<WarehouseCertificateDto, Entities.WarehouseCertificate>
 {
@@ -1540,7 +1646,8 @@ public class WarehouseCertificateDto : BaseDtoType<WarehouseCertificateDto, Enti
     public DateTime ValidFrom { get; set; }
     public DateTime ValidTo { get; set; }
 
-    public WarehouseDto Warehouse { get; set; } = null!;
+    [JsonIgnore]
+    public WarehouseDto? Warehouse { get; set; } = null!;
 }
 public class WarehouseLocationDto : BaseDtoType<WarehouseLocationDto, Entities.WarehouseLocation>
 {
@@ -1550,9 +1657,13 @@ public class WarehouseLocationDto : BaseDtoType<WarehouseLocationDto, Entities.W
     public string Store { get; set; } = null!;
     public string BinNumber { get; set; } = null!;
 
+    [JsonIgnore]
     public List<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
+    [JsonIgnore]
     public IList<InventoryWarehouseLocationDto> InventoryWarehouseLocations { get; set; } = new List<InventoryWarehouseLocationDto>();
-    public WarehouseDto Warehouse { get; set; } = null!;
+    [JsonIgnore]
+    public WarehouseDto? Warehouse { get; set; } = null!;
+    [JsonIgnore]
     public WarehouseLocationBarcodeDto? WarehouseLocationBarcode { get; set; }
 }
 public class WarehouseLocationBarcodeDto : BaseDtoType<WarehouseLocationBarcodeDto, Entities.WarehouseLocationBarcode>
@@ -1560,29 +1671,37 @@ public class WarehouseLocationBarcodeDto : BaseDtoType<WarehouseLocationBarcodeD
     public Guid WarehouseLocationId { get; set; }
     public Guid BarcodeId { get; set; }
 
-    public BarcodeDto Barcode { get; set; } = null!;
-    public WarehouseLocationDto WarehouseLocation { get; set; } = null!;
+    [JsonIgnore]
+    public BarcodeDto? Barcode { get; set; } = null!;
+    [JsonIgnore]
+    public WarehouseLocationDto? WarehouseLocation { get; set; } = null!;
 }
 public class WarehouseNotificationDto : BaseDtoType<WarehouseNotificationDto, Entities.WarehouseNotification>
 {
     public int EventTypeId { get; set; }
 
-    public EventTypeDto EventType { get; set; } = null!;
+    [JsonIgnore]
+    public EventTypeDto? EventType { get; set; } = null!;
 }
 public class WarehouseTypeDto : BaseDtoReferenceType<WarehouseTypeDto, Entities.WarehouseType>
 {
     public bool IsOperational { get; set; }
 
+    [JsonIgnore]
     public IList<StockTicketWorkflowDto> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflowDto>();
+    [JsonIgnore]
     public List<WarehouseDto> Warehouses { get; set; } = new List<WarehouseDto>();
 }
 public class WorkflowDto : BaseDtoType<WorkflowDto, Entities.Workflow>
 {
     public int WorkflowTypeId { get; set; }
 
+    [JsonIgnore]
     public IList<StockTicketWorkflowDto> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflowDto>();
+    [JsonIgnore]
     public IList<CRMCaseWorkflowDto> CRMCaseWorkflow { get; set; } = new List<CRMCaseWorkflowDto>();
-    public WorkflowTypeDto WorkflowType { get; set; } = null!;
+    [JsonIgnore]
+    public WorkflowTypeDto? WorkflowType { get; set; } = null!;
 }
 public class WorkflowTypeDto : BaseDtoReferenceType<WorkflowTypeDto, Entities.WorkflowType>
 {

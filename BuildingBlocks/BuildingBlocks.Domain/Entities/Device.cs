@@ -39,7 +39,7 @@ public partial class Device
 
     public string StatusDescription { get; set; } = null!;
 
-    public string push_token { get; set; } = null!;
+    public string DeviceId { get; set; } = null!;
 
     public bool IsDeleted { get; set; }
 
