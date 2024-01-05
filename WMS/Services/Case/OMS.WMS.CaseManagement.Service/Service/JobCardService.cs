@@ -156,7 +156,9 @@ public sealed class JobCardService : IJobCardService
                                 query => query.Include(e => e.CRMCase)
                                               .Include(e => e.JobCardCaseDetail)
                                               .Include(e => e.JobCardApprovals)
-                                              .Include(e => e.JobCardStatusChanges),
+                                              .Include(e => e.JobCardStatusChanges)
+                                              .Include(e => e.JobCardType)
+                                              .Include(e => e.CurrentStatus),
                                 Pagination.SortBy, token);
     }
 
