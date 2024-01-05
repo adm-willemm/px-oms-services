@@ -10,18 +10,52 @@ public sealed class JobCardService : IJobCardService
 {
     private readonly IRepositoryService<JobCard> _jobCardRepository;
     private readonly IRepositoryService<JobCardCaseDetail> _jobCardCaseDetailRepository;
+    private readonly IRepositoryService<JobCardStatusChange> _jobCardStatusChangeRepository;
+    private readonly IRepositoryService<JobCardOperatingTime> _jobCardOperatingTimeRepository;
 
-    public JobCardService(IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository)
+
+    public JobCardService(IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
+        IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository, IRepositoryService<JobCardOperatingTime> jobCardOperatingTimeRepository)
     {
         _jobCardRepository = jobCardRepository;
         _jobCardCaseDetailRepository = jobCardCaseDetailRepository;
+        _jobCardStatusChangeRepository = jobCardStatusChangeRepository;
+        _jobCardOperatingTimeRepository = jobCardOperatingTimeRepository;
     }
 
     #region JobCard 
     public async Task<SpResponse> CreateJobCardAsync(JobCard jobCard)
     {
+        jobCard.Id = Guid.NewGuid();
+        jobCard.IsActive = true;
+        jobCard.CurrentStatusId = (jobCard.AssignedToId != null) ? (int)JobCardStatusEnum.Assigned : (int)JobCardStatusEnum.Arrived;
+        jobCard.Modified = DateTimeOffset.Now;
+        jobCard.ModifiedBy = Guid.Empty;
+
+
         var result = await _jobCardRepository.CreateAsync(jobCard);
-        return result.GetSpCreateResponse<JobCard>();
+        if (result == 2)
+        {
+            var statusChange = new JobCardStatusChange
+            {
+                IsActive = true,
+                JobCardId = jobCard.Id,
+                JobCardStatusId = jobCard.CurrentStatusId,
+                SortId = 1,
+                Created = DateTimeOffset.Now,
+                CreatedBy = Guid.Empty,
+                Modified = DateTimeOffset.Now,
+                ModifiedBy = Guid.Empty,
+            };
+
+            _ = await _jobCardStatusChangeRepository.InsertAsync(statusChange);
+        }
+        else
+        {
+            throw new InvalidDataException("Job Card could not be added, insert failed!");
+        }
+
+        return result.GetSpCreateResponse<JobCard>(jobCard);
     }
 
     public async Task<SpResponse> UpdateJobCardAsync(JobCard jobCard)  
@@ -158,6 +192,11 @@ public sealed class JobCardService : IJobCardService
         }        
 
         return predicate;
+    }
+
+    public Task<SpResponse> CreateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime)
+    {
+        throw new NotImplementedException();
     }
 
     #endregion
