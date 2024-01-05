@@ -12,5 +12,7 @@ public interface IJobCardService
     Task<SpResponse> UpdateJobCardAsync(JobCard jobCard);
     Task<PageData<JobCard>> GetJobCardsForExportByFilterAsync(JobCardCsvExportInputModel filters);
     Task<JobCard?> GetJobCardAsync(Guid jobCardId);
+
+    Task<SpResponse> CreateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime);
     #endregion
 }

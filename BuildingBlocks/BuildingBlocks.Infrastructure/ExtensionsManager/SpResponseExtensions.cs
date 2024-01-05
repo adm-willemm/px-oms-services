@@ -5,9 +5,9 @@ namespace BuildingBlocks.Infrastructure.ExtensionsManager;
 
 public static class SpResponseExtension
 {
-    public static SpResponse GetSpCreateResponse<T>(this int result) where T : class
+    public static SpResponse GetSpCreateResponse<T>(this int result, T? data = null) where T : class
     {
-        return GetSpCreateResponse<T>(result > 0);
+        return GetSpCreateResponse<T>(result > 0, data);
     }
 
     public static SpResponse GetSpUpdateResponse<T>(this int result) where T : class
@@ -19,7 +19,7 @@ public static class SpResponseExtension
         return GetSpDeleteResponse<T>(result > 0); 
     }
 
-    public static SpResponse GetSpCreateResponse<T>(this bool result) where T : class
+    public static SpResponse GetSpCreateResponse<T>(this bool result, T? data) where T : class
     {
         SpResponse response = new();
         if (result)
@@ -27,6 +27,7 @@ public static class SpResponseExtension
             response.Success = true;
             response.Code = ApiStatusConstants.Created;
             response.Message = $"{GetClassName<T>()} Successfully Created"; 
+            response.Data = data;
         }
         else
         {
