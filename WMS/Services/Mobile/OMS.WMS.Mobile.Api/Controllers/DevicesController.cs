@@ -28,15 +28,10 @@ namespace OMS.WMS.Mobile.Api.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> Get(string id)
-        {
-            if(Guid.TryParse(id, out var deviceId))
-            {
-                var response = await _mediator.Send(new Domain.Models.GetDeviceByIdQuery(Guid.Parse(id)));
-                return StatusCode(response.ResponseCode, response);
-            }
-
-            return BadRequest(new InvalidDataException($"Invalid Device Id specified: {id}"));
+        public async Task<IActionResult> Get(Guid id)
+        {            
+            var response = await _mediator.Send(new Domain.Models.GetDeviceByIdQuery(id));
+            return StatusCode(response.ResponseCode, response);            
         }
 
         [HttpGet, Route("GetWarehouseByPersonId/{personId}")]
