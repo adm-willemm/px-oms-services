@@ -611,7 +611,7 @@ public class DeviceDto : BaseDtoType<DeviceDto, Entities.Device>
     public int DeviceStatusId { get; set; }
     public string SerialNo { get; set; } = null!;
     public string Brand { get; set; } = null!;
-    public string DeviceName { get; set; } = null!;
+    public string? DeviceName { get; set; } = null!;
     public string DeviceType { get; set; } = null!;
     public string YearClass { get; set; } = null!;
     public string Manufacturer { get; set; } = null!;
@@ -910,14 +910,14 @@ public class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public int TitleId { get; set; }
     public int GenderId { get; set; }
     public int? DesignationId { get; set; }
-    public string FirstName { get; set; } = null!;
-    public string Surname { get; set; } = null!;
+    public string? FirstName { get; set; } = null!;
+    public string? Surname { get; set; } = null!;
     public string? OtherName { get; set; } = null!;
     public DateTime? DOB { get; set; }
     public string? IDNumber { get; set; } = null!;
     public string? PassportNumber { get; set; } = null!;
     public string? EmployeeNumber { get; set; } = null!;
-    public string Department { get; set; } = null!;
+    public string? Department { get; set; } = null!;
     public Guid? ids_usr_sub { get; set; }
 
     [JsonIgnore]
