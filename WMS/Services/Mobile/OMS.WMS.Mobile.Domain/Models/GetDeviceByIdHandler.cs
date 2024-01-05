@@ -1,6 +1,7 @@
 ﻿
 using MediatR;
 using Mapster;
+using Microsoft.EntityFrameworkCore;
 
 namespace OMS.WMS.Mobile.Domain.Models;
 
@@ -15,7 +16,8 @@ public class GetDeviceByIdHandler : IRequestHandler<GetDeviceByIdQuery, Building
 
     public async Task<BuildingBlocks.Domain.Models.Response.OMSResponse> Handle(GetDeviceByIdQuery query, CancellationToken cancellationToken)
     {
-        var data = await _deviceService.GetByKeyAsync(e => e.Id == query.DeviceId);
-        return BuildingBlocks.Domain.Models.Response.OMSResponse.CustomExistsResponse(data.Adapt<BuildingBlocks.Domain.Models.DeviceDto>());
+        
+        var data = await _deviceService.GetByKeyAsync(x => x.Id == query.DeviceId, includeFunc: c=> c.Include(x => x.Person));   
+        return BuildingBlocks.Domain.Models.Response.OMSResponse.CustomExistsResponse(data.Adapt<GetDeviceResponse>());
     }
 }
