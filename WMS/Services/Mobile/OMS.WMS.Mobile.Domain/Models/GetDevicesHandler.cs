@@ -30,7 +30,7 @@ public class GetDevicesHandler : IRequestHandler<GetDevicesQuery, BuildingBlocks
         return BuildingBlocks.Domain.Models.Response.OMSResponse.CustomExistsResponse(
                     new
                     {
-                        data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.DeviceDto>>(),
+                        data = response.EntityData?.Adapt<List<GetDeviceResponse>>(),
                         RecordCount = response.TotalCount,
                         CurrentPage = query.pagination.Page,
                         PageSize = query.pagination.PageSize,
