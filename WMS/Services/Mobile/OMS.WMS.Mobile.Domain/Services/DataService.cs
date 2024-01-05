@@ -91,11 +91,11 @@ public class DataService : IDataService
                 transaction.Commit();
 
                 return new Models.PersonDeviceModel
-                                    {
-                                        PersonId = personId,
-                                        WarehouseId = personWarehouse.Id,
-                                        DeviceId = device.Id
-                                    };
+                {
+                    PersonId = personId,
+                    WarehouseId = personWarehouse.Id,
+                    DeviceId = device.Id
+                };
             }
             catch (Exception ex)
             {
@@ -120,7 +120,7 @@ public class DataService : IDataService
                 var dvcOpStatus = await context.DeviceStatuses.SingleAsync(e => e.Code == "OP", token);
                 var person = await context.People.SingleAsync(e => e.Id == request.Model.PersonId);
                 var device = await context.Devices
-                                        .Include (e => e.DeviceStatus)
+                                        .Include(e => e.DeviceStatus)
                                         .SingleAsync(e => e.Id == request.Mapping.DeviceId && e.PersonId == request.Mapping.PersonId && e.DeviceStatus.Code == "DEV-LNK");
 
                 //  update person with ids-usr-sub
@@ -137,6 +137,21 @@ public class DataService : IDataService
                 device.StatusDescription = dvcOpStatus.Description;
                 device.Modified = DateTimeOffset.Now;
                 device.ModifiedBy = Guid.Empty;
+                device.DeviceName = request.Model.DeviceName;
+                device.DeviceType = request.Model.DeviceType;
+                device.Brand = request.Model.Brand;
+                device.BuildId = request.Model.BuildId;
+                device.IMEI_1 = request.Model.IMEI_1;
+                device.IMEI_2 = request.Model.IMEI_2;
+                device.Manufacturer = request.Model.Manufacturer;
+                device.ModelName = request.Model.ModelName;
+                device.OSName = request.Model.OSName;
+                device.OSVersion = request.Model.OSVersion;
+                device.YearClass = request.Model.YearClass;
+                device.WarehouseId = request.Model.WarehouseId;
+                device.SerialNo = request.Model.SerialNo;
+                device.PersonId = request.Model.PersonId;
+
                 context.Devices.Update(device);
 
                 //  commit txn only if txn count matches exactly 2 records
