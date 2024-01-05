@@ -23,6 +23,7 @@ namespace OMS.WMS.Mobile.Api.Controllers
         public async Task<IActionResult> Get([FromBody] Domain.Models.GetDevicesRequest request)
         {
             var response = await _mediator.Send(new Domain.Models.GetDevicesQuery(request.Pagination, request.Filter));
+
             return StatusCode(response.ResponseCode, response);
         }
 
