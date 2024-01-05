@@ -9,6 +9,7 @@ namespace OMS.WMS.Mobile.Domain.Models
 {
     public class GetDeviceResponse
     {
+        public Guid Id { get; set; }
         public Guid PersonId { get; set; }
         public Guid? WarehouseId { get; set; } = null!;
         public int DeviceStatusId { get; set; }
