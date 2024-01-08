@@ -69,6 +69,20 @@ namespace OMS.WMS.StockTicket.API.New.Controllers
         {            
             var response = await _mediator.Send(new GetStockTicketByJobCardIdQuery(jobCardId));
             return StatusCode(response.ResponseCode, response);
-        }        
+        }
+
+        [HttpGet, Route("GetStockTicketTypes")]
+        public async Task<IActionResult> GetStockTicketTypes()
+        {
+            var response = await _mediator.Send(new GetAllStockTicketTypesQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpGet, Route("GetStockTicketStatuses")]
+        public async Task<IActionResult> GetStockTicketStatuses()
+        {
+            var response = await _mediator.Send(new GetAllStockTicketStatusesQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
