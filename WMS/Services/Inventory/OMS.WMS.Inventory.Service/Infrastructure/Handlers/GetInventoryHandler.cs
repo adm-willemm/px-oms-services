@@ -22,7 +22,7 @@ public class GetInventoryHandler : IRequestHandler<Queries.GetInventoryQuery, OM
     {
         Expression<Func<BuildingBlocks.Domain.Entities.Inventory, bool>> query_filter = BuildFilterParams(query.filter);
         var response = await _inventoryService.GetPagedAsync(query.pagination, query_filter, query => query.ExtendInventoriesIncludes(), orderBy: query.pagination.SortBy);
-        var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.InventoryDto>>();
+        var data = response.EntityData?.Adapt<List<BuildingBlocks.Domain.Models.InventoryResponse>>();
 
         return OMSResponse.CustomExistsResponse(
                     new

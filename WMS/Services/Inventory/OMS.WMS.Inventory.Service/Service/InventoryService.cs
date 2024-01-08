@@ -37,7 +37,10 @@ public class InventoryService : IInventoryService
 
     public async Task<Inventory?> GetInventoryByIdAsync(Guid inventoryId)
     {
-        var data = await _inventoryRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == inventoryId, true);
+        var data = await _inventoryRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == inventoryId, true, includeFunc: query => query.Include(a => a.Product)
+                                                                                        .Include(a => a.Warehouse)
+                                                                                        .Include(a => a.UOM)
+                                                                                        .Include(a => a.InventoryStatus));
         return data;
     }
 
