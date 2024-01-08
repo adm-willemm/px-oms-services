@@ -3,5 +3,5 @@ using MediatR;
 
 namespace OMS.WMS.StockTicket.Service.Query.StockTicketItem
 {
-    public record GetStockTicketItemStatussesQuery() : IRequest<OMSResponse> { }
+    public record GetStockTicketItemStatusesQuery() : IRequest<OMSResponse> { }
 }

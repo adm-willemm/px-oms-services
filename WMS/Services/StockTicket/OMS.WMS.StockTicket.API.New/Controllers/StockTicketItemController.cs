@@ -57,10 +57,10 @@ namespace OMS.WMS.StockTicket.API.New.Controllers
             return StatusCode(response.ResponseCode, response);
         }
 
-        [HttpGet, Route("GetStockTicketItemStatusses")]
-        public async Task<IActionResult> GetStockTicketItemStatusses()
+        [HttpGet, Route("GetStockTicketItemStatuses")]
+        public async Task<IActionResult> GetStockTicketItemStatuses()
         {
-            var response = await _mediator.Send(new GetStockTicketItemStatussesQuery());
+            var response = await _mediator.Send(new GetStockTicketItemStatusesQuery());
             return StatusCode(response.ResponseCode, response);
         }
     }
