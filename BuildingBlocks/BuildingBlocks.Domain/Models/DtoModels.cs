@@ -755,6 +755,43 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     [JsonIgnore]
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
 }
+
+public class InventoryResponse : BaseDtoType<InventoryDto, Entities.Inventory>
+{
+    public Guid? ParentId { get; set; }
+    public Guid WarehouseId { get; set; }
+    public Guid WarehouseLocationId { get; set; }
+    public Guid ProductId { get; set; }
+    public int UOMId { get; set; }
+    public int InventoryStatusId { get; set; }
+    public string SerialNumber { get; set; } = null!;
+    public DateTimeOffset? DatePurchased { get; set; }
+    public string? PONumber { get; set; }
+    public string InvoiceNumber { get; set; } = null!;
+    public double InvoiceAmount { get; set; }
+    public double UnitPrice { get; set; }
+    public int QtyOnHand { get; set; }
+    public string? Notes { get; set; }
+    public int MinStockLevel { get; set; }
+    public int MaxStockLevel { get; set; }
+    public int ReOrderLevel { get; set; }
+    public bool IsDiscontinued { get; set; }
+   
+    public InventoryBarcodeDto? InventoryBarcode { get; set; }    
+    public InventoryStatusDto? InventoryStatus { get; set; }    
+    public IList<InventoryWarehouseLocationDto> InventoryWarehouseLocations { get; set; } = new List<InventoryWarehouseLocationDto>();    
+    public IList<InventoryDto> InverseParent { get; set; } = new List<InventoryDto>();    
+    public InventoryDto? Parent { get; set; }    
+    public ProductDto? Product { get; set; }    
+    public IList<StockAdjustmentItemDto> StockAdjustmentItems { get; set; } = new List<StockAdjustmentItemDto>();    
+    public IList<StockTakeItemDto> StockTakeItems { get; set; } = new List<StockTakeItemDto>();    
+    public IList<StockTicketItemDto> StockTicketItems { get; set; } = new List<StockTicketItemDto>();    
+    public IList<StockTransactionDto> StockTransactions { get; set; } = new List<StockTransactionDto>();    
+    public UOMDto? UOM { get; set; }    
+    public WarehouseDto? Warehouse { get; set; }    
+    public WarehouseLocationDto? WarehouseLocation { get; set; }    
+    public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
+}
 public class InventoryBarcodeDto : BaseDtoType<InventoryBarcodeDto, Entities.InventoryBarcode>
 {
     public Guid InventoryId { get; set; }
