@@ -80,6 +80,7 @@ public class DataService : IDataService
                 {
                     Id = Guid.NewGuid(),
                     PersonId = personId,
+                    WarehouseId = personWarehouse.Id,
                     DeviceStatusId = dvcLinkStatus.Id,
                     IsActive = true,
                     StatusDescription = dvcLinkStatus.Description,
