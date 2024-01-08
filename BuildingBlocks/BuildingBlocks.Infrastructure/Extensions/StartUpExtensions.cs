@@ -5,8 +5,12 @@ using System.Text.Json.Serialization;
 
 namespace BuildingBlocks.Infrastructure.Extensions;
 
+using FluentEmail.Smtp;
 using MappingManager;
+using Microsoft.Extensions.Configuration;
 using Microsoft.OpenApi.Models;
+using System.Net;
+using System.Net.Mail;
 
 /// <summary>
 /// global startup-class extension builder
@@ -108,5 +112,27 @@ public static class StartUpExtensions
 
     //    return services;
     //}
+
+    public static void AddFluentEmail(this IServiceCollection services, IConfiguration configuration)
+    {
+        var emailSettings = configuration.GetSection("EmailSettings");
+        var defaultFromEmail = emailSettings["DefaultFromEmail"];
+        var host = emailSettings["Host"];
+        var port = emailSettings.GetValue<int>("Port");
+        var userName = emailSettings["UserName"];
+        var password = emailSettings["Password"];
+        SmtpClient client = new SmtpClient();
+        client.EnableSsl = false;
+        client.Port = port;
+        client.Host = host;
+        client.Credentials = new NetworkCredential()
+        {
+            UserName = userName,
+            Password = password
+        };                
+        services.AddFluentEmail(defaultFromEmail)
+            .AddSmtpSender(client);
+        //return null;
+    }
 }
 
