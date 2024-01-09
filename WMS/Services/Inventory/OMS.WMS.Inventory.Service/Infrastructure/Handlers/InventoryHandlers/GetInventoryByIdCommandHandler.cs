@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Inventory.Service.Infrastructure.Queries.InventoryQueries;
+﻿using BuildingBlocks.Domain.Models;
+using OMS.WMS.Inventory.Service.Infrastructure.Queries.InventoryQueries;
 using OMS.WMS.Inventory.Service.Models.Output;
 
 namespace OMS.WMS.Inventory.Service.Infrastructure.Handlers.InventoryHandlers;
@@ -15,7 +16,7 @@ public class GetInventoryByIdCommandHandler : IRequestHandler<GetInventoryByIdQu
     public async Task<OMSResponse> Handle(GetInventoryByIdQuery query, CancellationToken cancellationToken)
     {
         var data = await _inventoryService.GetInventoryByIdAsync(query.InventoryId);
-        var mappedData = data?.Adapt<InventoryOutputModel>();
+        var mappedData = data?.Adapt<InventoryResponse>();
         return OMSResponse.CustomExistsResponse(mappedData);
     }
 }
