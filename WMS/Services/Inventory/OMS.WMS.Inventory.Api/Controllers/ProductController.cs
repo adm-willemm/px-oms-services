@@ -98,13 +98,13 @@ namespace OMS.WMS.Inventory.Api.Controllers
         /// </summary>
         /// <param name="Id">The ID of the Product.</param>
         /// <returns>The Product.</returns>
-        [HttpGet("GetProductById")]
+        [HttpGet("GetProductById/{id}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(typeof(ProductOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetProductById([FromQuery] Guid Id)
+        public async Task<IActionResult> GetProductById(Guid id)
         {
-            var data = await _mediator.Send(new GetProductByIdQuery(Id));
+            var data = await _mediator.Send(new GetProductByIdQuery(id));
             return StatusCode(data.ResponseCode, data);
         }
 
