@@ -28,13 +28,15 @@ public class PersonService : IPersonService
     private readonly IRepositoryService<Gender> _genderService;     
     private readonly IRepositoryService<Company> _companyService;
     private readonly IRepositoryService<ContactType> _contactTypeService;
+    private readonly IRepositoryService<ContactDetail> _contactDetailService;
 
     public PersonService(
             OMSWMSDbContext context,
             IRepositoryService<Person> repositoryService, IRepositoryService<Designation> designationService, 
             IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService,            
             IRepositoryService<Company> companyService,
-            IRepositoryService<ContactType> contactTypeService)
+            IRepositoryService<ContactType> contactTypeService,
+            IRepositoryService<ContactDetail> contactDetailService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -43,6 +45,7 @@ public class PersonService : IPersonService
         _genderService = genderService;       
         _companyService = companyService;
         _contactTypeService = contactTypeService;
+        _contactDetailService = contactDetailService;
     }
 
     private static Expression<Func<Person, bool>> BuildFilterParams(GetPersonsFilter filter)
@@ -163,5 +166,44 @@ public class PersonService : IPersonService
         _context.Update(person);
         await _context.SaveChangesAsync();
         return person;
+    }
+
+    public async Task<ContactDetail> GetContactDetailById(Guid id)
+     => await _contactDetailService.GetByKeyAsync(filter: e => e.Id == id);
+
+    public async Task<ContactDetail> CreateContactDetail(ContactDetail contactDetail)
+    {
+        if (contactDetail == null)
+            throw new ArgumentNullException(nameof(contactDetail));
+
+        contactDetail.Id = Guid.NewGuid();
+        contactDetail.IsActive = true;
+        contactDetail.Created = DateTimeOffset.Now;
+        contactDetail.CreatedBy = Guid.Empty;
+        contactDetail.Modified = DateTimeOffset.Now;
+        contactDetail.ModifiedBy = Guid.Empty;
+
+        await _context.ContactDetails.AddAsync(contactDetail);
+        await _context.SaveChangesAsync();
+
+        return contactDetail;
+    }
+
+    public async Task<bool> UpdateContactDetail(ContactDetail contactDetail)
+    {
+        if (contactDetail == null)
+            throw new ArgumentNullException(nameof(contactDetail));
+
+        contactDetail.Modified = DateTimeOffset.Now;
+        contactDetail.ModifiedBy = Guid.Empty;
+        _context.ContactDetails.Update(contactDetail);
+
+        return await _context.SaveChangesAsync() > 0;
+    }
+
+    public async Task<IEnumerable<ContactDetail>> GetContactsDetailsByCompanyId(Guid companyId)
+    {
+        List<ContactDetail> contactsDetails = await _contactDetailService.GetAsync(filter: e => e.IsActive && e.CompanyId == companyId, includeFunc: a => a.Include(x => x.Company).Include(x => x.Person).Include(x => x.ContactDetailType).Include(x => x.ContactType));
+        return contactsDetails;
     }
 }
