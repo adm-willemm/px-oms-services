@@ -89,10 +89,10 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="Id">The ID of the CRM case.</param>
         /// <returns>The CRM case.</returns>
-        [HttpGet("GetCaseById")]
-        public async Task<IActionResult> GetCrmCaseById([FromQuery] Guid Id)
+        [HttpGet("GetCaseById/{id}")]
+        public async Task<IActionResult> GetCrmCaseById(Guid id)
         {
-            var data = await _mediator.Send(new GetCaseByIdQuery(Id));
+            var data = await _mediator.Send(new GetCaseByIdQuery(id));
             return StatusCode(data.ResponseCode, data);
         }
 
