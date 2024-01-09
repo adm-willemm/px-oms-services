@@ -184,14 +184,24 @@ public sealed class JobCardService : IJobCardService
         {
             predicate = predicate.And(e => e.CurrentStatusId == filter.CurrentStatusId.Value);
         }
-        if (filter.IsAcive.IsNotNull() && filter.IsAcive.HasValue)
+        if (filter.IsActive.IsNotNull() && filter.IsActive.HasValue)
         {
-            predicate = predicate.And(e => e.IsActive == filter.IsAcive.Value);
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
         }
         if (filter.IsDeleted.IsNotNull() && filter.IsDeleted.HasValue)
         {
             predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
-        }        
+        }
+
+        if (filter.JobCardTypeId.HasValue && filter.JobCardTypeId > 0)
+        {
+            predicate = predicate.And(e => e.JobCardTypeId == filter.JobCardTypeId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.JobCardCaseDetail.Description.Contains(filter.Description));
+        }
 
         return predicate;
     }
