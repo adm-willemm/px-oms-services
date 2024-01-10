@@ -319,8 +319,26 @@ public class ContactDetailDto : BaseDtoType<ContactDetailDto, Entities.ContactDe
     public int ContactDetailTypeId { get; set; }
     public string ContactValue { get; set; } = null!;
 
-    public ContactDetailTypeDto ContactDetailType { get; set; } = null!;
-    //public IList<PersonContactDetailDto> PersonContactDetails { get; set; } = new List<PersonContactDetailDto>();
+    public int? ContactTypeId { get; set; }
+
+    public Guid? PersonId { get; set; }
+
+    public Guid? CompanyId { get; set; }
+
+    [JsonIgnore]
+    public ContactDetailTypeDto? ContactDetailType { get; set; }
+
+    [JsonIgnore]
+    public ContactTypeDto? ContactType { get; set; }
+
+    [JsonIgnore]
+    public Company? Company { get; set; }
+
+    [JsonIgnore]
+    public Person? Person { get; set; }
+
+    public bool IsPrimary { get; set; }
+
     [JsonIgnore]
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
 }
