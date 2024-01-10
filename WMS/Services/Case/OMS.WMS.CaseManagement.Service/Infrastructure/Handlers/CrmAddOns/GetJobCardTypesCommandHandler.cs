@@ -11,7 +11,7 @@ public class GetJobCardTypesCommandHandler : IRequestHandler<GetJobCardTypesQuer
 
     public async Task<OMSResponse> Handle(GetJobCardTypesQuery query, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse((await _addOns.GetAllCaseCategoriesAsync()).Adapt<IEnumerable<JobCardTypeOutputModel>>());
+        return OMSResponse.CustomExistsResponse((await _addOns.GetAllJobCardTypesAsync()).Adapt<IEnumerable<JobCardTypeOutputModel>>());
     }
 }
 
