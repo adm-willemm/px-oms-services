@@ -118,37 +118,6 @@ public sealed class JobCardService : IJobCardService
 
         var result = await _jobCardRepository.UpdateEntityAsync(jobCard);
 
-        if(result)
-        {
-            var jobCardDetail = await _jobCardCaseDetailRepository.GetByKeyAsync(c => c.JobCardId == jobCard.Id);
-            if (jobCardDetail != null)
-            {
-                jobCardDetail.RetailerId = jobCard.JobCardCaseDetail.RetailerId;
-                jobCardDetail.ReferenceNo = jobCard.JobCardCaseDetail.ReferenceNo;
-                jobCardDetail.CustReferenceNo = jobCard.JobCardCaseDetail.CustReferenceNo;
-                jobCardDetail.RouteNumber = jobCard.JobCardCaseDetail.RouteNumber;
-                jobCardDetail.Description = jobCard.JobCardCaseDetail.Description;
-                jobCardDetail.ProblemDetail = jobCard.JobCardCaseDetail.ProblemDetail;
-                jobCardDetail.SalesRegionName = jobCard.JobCardCaseDetail.SalesRegionName;
-                jobCardDetail.TeamName = jobCard.JobCardCaseDetail.TeamName;
-                jobCardDetail.ProblemTypeId = jobCard.JobCardCaseDetail.ProblemTypeId;
-                jobCardDetail.ProblemDescription = jobCard.JobCardCaseDetail.ProblemDescription;
-                jobCardDetail.CompanyName = jobCard.JobCardCaseDetail.CompanyName;
-                jobCardDetail.ContactName = jobCard.JobCardCaseDetail.ContactName;
-                jobCardDetail.ContactNumber = jobCard.JobCardCaseDetail.ContactNumber;
-                jobCardDetail.AddressRegionId = jobCard.JobCardCaseDetail.AddressRegionId;
-                jobCardDetail.AddressLine1 = jobCard.JobCardCaseDetail.AddressLine1;
-                jobCardDetail.AddressLine2 = jobCard.JobCardCaseDetail.AddressLine2;
-                jobCardDetail.AddressLine3 = jobCard.JobCardCaseDetail.AddressLine3;
-                jobCardDetail.AddressLine4 = jobCard.JobCardCaseDetail.AddressLine4;
-                jobCardDetail.AddressPostalCode = jobCard.JobCardCaseDetail.AddressPostalCode;
-                jobCardDetail.AddressCity = jobCard.JobCardCaseDetail.AddressCity;
-                jobCardDetail.GPSCoOrdinates = jobCard.JobCardCaseDetail.GPSCoOrdinates;
-
-                var resultJobCardCaseDetailUpdate = await _jobCardCaseDetailRepository.UpdateEntityAsync(jobCardDetail);
-            }
-        }
-
         return result.GetSpUpdateResponse<JobCard>();
     }
     public async Task<SpResponse> DeleteJobCardAsync(JobCard jobCard) 
