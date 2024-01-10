@@ -41,8 +41,16 @@ public sealed class JobCardService : IJobCardService
         var result = await _jobCardRepository.CreateAsync(jobCard);
         if (result == 1)
         {
-            var crmCase = await _crmCaseRepository.GetByKeyAsync(c => c.Id == jobCard.CRMCaseId);
-            var address = await _addressRepository.GetByKeyAsync(c => c.Id == ((crmCase.CompanyAddressId != null) ? crmCase.CompanyAddressId : Guid.Empty)); 
+            var crmCase = await _crmCaseRepository.GetByKeyAsync(c => c.Id == jobCard.CRMCaseId, query => 
+            query.Include(e => e.CompanyContactPerson)
+                    .ThenInclude(e => e.ContactDetails)
+                    .Include(e => e.Company)
+                    .Include(e => e.CRMCaseAssignedToTeam)
+                    .ThenInclude(e => e.CRMTeam)
+                    .Include(e => e.CompanyAddress)
+                    .Include(e => e.CRMCaseProblemType));
+
+            var address = crmCase.CompanyAddress;
 
             if (crmCase != null)
             {
@@ -57,12 +65,12 @@ public sealed class JobCardService : IJobCardService
                   ProblemDetail = crmCase.ProblemDetail,
                   SalesRegionName = string.Empty,
                   TeamName = (crmCase.CRMCaseAssignedToTeam != null)? crmCase.CRMCaseAssignedToTeam?.CRMTeam.Description : string.Empty,
-                  ProblemShortDescription = string.Empty,
+                  ProblemShortDescription = (crmCase.CRMCaseProblemType != null) ? crmCase.CRMCaseProblemType.Code : string.Empty,
                   ProblemTypeId = crmCase.CRMCaseProblemTypeId,
                   ProblemDescription = (crmCase.CRMCaseProblemType != null) ? crmCase.CRMCaseProblemType.Description : string.Empty,
                   CompanyName = (crmCase.Company != null)? crmCase.Company.CompanyName : string.Empty,
                   ContactName = (crmCase.CompanyContactPerson != null)? crmCase.CompanyContactPerson.FirstName + ' ' + crmCase.CompanyContactPerson.Surname : string.Empty,
-                  ContactNumber = (crmCase.CompanyContactPerson != null) ? ((crmCase.CompanyContactPerson.ContactDetails != null)? crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault(c => c.IsPrimary).ContactValue : string.Empty) : string.Empty,
+                  ContactNumber = (crmCase.CompanyContactPerson != null) ? ((crmCase.CompanyContactPerson.ContactDetails.Count > 0)? crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault(c => c.IsPrimary).ContactValue : string.Empty) : string.Empty,
                   AddressRegionId = (address != null)? address.RegionId : Guid.Empty,
                   AddressLine1 = (address != null) ? address.Line1 : string.Empty,
                   AddressLine2 = (address != null) ? address.Line2 : string.Empty,
