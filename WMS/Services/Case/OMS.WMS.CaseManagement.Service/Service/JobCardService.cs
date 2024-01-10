@@ -12,15 +12,20 @@ public sealed class JobCardService : IJobCardService
     private readonly IRepositoryService<JobCardCaseDetail> _jobCardCaseDetailRepository;
     private readonly IRepositoryService<JobCardStatusChange> _jobCardStatusChangeRepository;
     private readonly IRepositoryService<JobCardOperatingTime> _jobCardOperatingTimeRepository;
+    private readonly IRepositoryService<CRMCase> _crmCaseRepository;
+    private readonly IRepositoryService<Address> _addressRepository;
 
 
     public JobCardService(IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
-        IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository, IRepositoryService<JobCardOperatingTime> jobCardOperatingTimeRepository)
+        IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository, IRepositoryService<JobCardOperatingTime> jobCardOperatingTimeRepository,
+        IRepositoryService<CRMCase> crmCaseRepository, IRepositoryService<Address> addressRepository)
     {
         _jobCardRepository = jobCardRepository;
         _jobCardCaseDetailRepository = jobCardCaseDetailRepository;
         _jobCardStatusChangeRepository = jobCardStatusChangeRepository;
         _jobCardOperatingTimeRepository = jobCardOperatingTimeRepository;
+        _crmCaseRepository = crmCaseRepository;
+        _addressRepository = addressRepository;
     }
 
     #region JobCard 
@@ -36,6 +41,42 @@ public sealed class JobCardService : IJobCardService
         var result = await _jobCardRepository.CreateAsync(jobCard);
         if (result == 1)
         {
+            var crmCase = await _crmCaseRepository.GetByKeyAsync(c => c.Id == jobCard.CRMCaseId);
+            var address = await _addressRepository.GetByKeyAsync(c => c.Id == ((crmCase.CompanyAddressId != null) ? crmCase.CompanyAddressId : Guid.Empty)); 
+
+            if (crmCase != null)
+            {
+                var jobCardCaseDetail = new JobCardCaseDetail
+                {
+                  JobCardId = jobCard.Id,
+                  RetailerId = crmCase.CompanyId.ToString(),
+                  ReferenceNo = crmCase.ReferenceNo,
+                  CustReferenceNo = crmCase.CustReferenceNo,
+                  RouteNumber = string.Empty,
+                  Description = crmCase.Description,
+                  ProblemDetail = crmCase.ProblemDetail,
+                  SalesRegionName = string.Empty,
+                  TeamName = (crmCase.CRMCaseAssignedToTeam != null)? crmCase.CRMCaseAssignedToTeam?.CRMTeam.Description : string.Empty,
+                  ProblemShortDescription = string.Empty,
+                  ProblemTypeId = crmCase.CRMCaseProblemTypeId,
+                  ProblemDescription = (crmCase.CRMCaseProblemType != null) ? crmCase.CRMCaseProblemType.Description : string.Empty,
+                  CompanyName = (crmCase.Company != null)? crmCase.Company.CompanyName : string.Empty,
+                  ContactName = (crmCase.CompanyContactPerson != null)? crmCase.CompanyContactPerson.FirstName + ' ' + crmCase.CompanyContactPerson.Surname : string.Empty,
+                  ContactNumber = (crmCase.CompanyContactPerson != null) ? ((crmCase.CompanyContactPerson.ContactDetails != null)? crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault(c => c.IsPrimary).ContactValue : string.Empty) : string.Empty,
+                  AddressRegionId = (address != null)? address.RegionId : Guid.Empty,
+                  AddressLine1 = (address != null) ? address.Line1 : string.Empty,
+                  AddressLine2 = (address != null) ? address.Line2 : string.Empty,
+                  AddressLine3 = (address != null) ? address.Line3 : string.Empty,
+                  AddressLine4 = (address != null) ? address.Line4 : string.Empty,
+                  AddressPostalCode = (address != null) ? address.PostalCode : string.Empty,
+                  AddressCity = (address != null) ? address.City : string.Empty,
+                  GPSCoOrdinates = (address != null) ? address.GPSCoOrdinates : string.Empty
+                };
+
+                _ = await _jobCardCaseDetailRepository.InsertAsync(jobCardCaseDetail);
+            }
+
+
             var statusChange = new JobCardStatusChange
             {
                 IsActive = true,
