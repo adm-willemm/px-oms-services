@@ -34,7 +34,7 @@ public sealed class JobCardService : IJobCardService
 
 
         var result = await _jobCardRepository.CreateAsync(jobCard);
-        if (result == 2)
+        if (result == 1)
         {
             var statusChange = new JobCardStatusChange
             {
