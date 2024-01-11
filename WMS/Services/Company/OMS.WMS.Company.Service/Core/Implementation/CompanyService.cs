@@ -14,6 +14,7 @@ using OMS.WMS.Company.Data.Filters;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Domain.Enums;
 using System.ComponentModel.Design;
+using System.Data.Common;
 
 public class CompanyService : ICompanyService
 {
@@ -74,13 +75,22 @@ public class CompanyService : ICompanyService
             var contextId = model?.ContextId ?? 0;
             if (contextId == ((int)CompanyContextIdFilter.Retailer))
             {
+                int retailerId = 0;
+                using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+                {
+                    cmd.CommandText = "SELECT dbo.GetNextRetailerProfileStartId()";
+                    await _context.Database.OpenConnectionAsync();
+                    retailerId = (int)await cmd.ExecuteScalarAsync();
+                    await _context.Database.CloseConnectionAsync();
+                }
+                 
                 //*****Add Default Company Context Retailer
                 var retailerProfile = new RetailerProfile()
                 {
                     CompanyId = model.Id,
                     RetailerStatusId = 1,
                     RetailerTypeId = 1,
-                    RetailerId = "00000",
+                    RetailerId = retailerId.ToString(),
                     Code = "000",
                     OnlineTypeId = 3,
                     OnlinePriv = "000",
