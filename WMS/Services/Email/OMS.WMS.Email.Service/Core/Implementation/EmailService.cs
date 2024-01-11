@@ -161,6 +161,8 @@ namespace OMS.WMS.Email.Service.Core.Implementation
                 File.Create(path);
                 await File.AppendAllTextAsync(path, "Date Logged,Email Body,From,To,Subject,Status" + Environment.NewLine);
             }
+
+            
             return true;
         }
     }
