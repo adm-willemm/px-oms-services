@@ -7,16 +7,19 @@ public class AddonsService : IAddonsService
     private readonly IRepositoryService<ProductClass> _productClassRepository;
     private readonly IRepositoryService<ProductType> _productTypeRepository;
     private readonly IRepositoryService<UOMCategory> _uomRepository;
+    private readonly IRepositoryService<InventoryStatus> _inventoryStatusRepository;
     public AddonsService(
         IRepositoryService<ProductCategory> productCatRepository,
         IRepositoryService<ProductClass> productClassRepository,
         IRepositoryService<ProductType> productTypeRepository,
-        IRepositoryService<UOMCategory> uomRepository)
+        IRepositoryService<UOMCategory> uomRepository,
+        IRepositoryService<InventoryStatus> inventoryStatusRepository)
     {
         _productCatRepository = productCatRepository; 
         _productClassRepository = productClassRepository;
         _productTypeRepository = productTypeRepository;
         _uomRepository = uomRepository;
+        _inventoryStatusRepository = inventoryStatusRepository;
     }
 
     public async Task<IEnumerable<ProductCategory>> GetAllProductCategoriesAsync()
@@ -40,6 +43,12 @@ public class AddonsService : IAddonsService
     public async Task<IEnumerable<UOMCategory>> GetAllUOMCategoriesAsync() 
     {
         var data = await _uomRepository.GetAsync(filter: x => x.IsActive); 
+        return data;
+    }
+
+    public async Task<IEnumerable<InventoryStatus>> GetAllInventoryStatusAsync()
+    {
+        var data = await _inventoryStatusRepository.GetAsync(filter: x => x.IsActive);
         return data;
     }
 }
