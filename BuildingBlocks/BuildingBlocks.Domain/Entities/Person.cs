@@ -73,8 +73,6 @@ public partial class Person
 
     public virtual Title Title { get; set; } = null!;
 
-    public virtual UserProfile? UserProfile { get; set; }
-
     public virtual Warehouse? Warehouse { get; set; }
 
     public virtual ICollection<CRMTeam> CRMTeams { get; } = new List<CRMTeam>();

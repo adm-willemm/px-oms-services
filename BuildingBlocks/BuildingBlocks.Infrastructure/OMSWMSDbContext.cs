@@ -198,6 +198,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Region> Regions { get; set; }
 
+    public virtual DbSet<RetailerMaster> RetailerMasters { get; set; }
+
     public virtual DbSet<RetailerNote> RetailerNotes { get; set; }
 
     public virtual DbSet<RetailerProfile> RetailerProfiles { get; set; }
@@ -876,7 +878,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });       
+        });                
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -1618,9 +1620,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.GPSCoOrdinates)
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
-            entity.Property(e => e.ProblemDescription)
-                .HasMaxLength(10)
-                .IsFixedLength();
+            entity.Property(e => e.ProblemDescription).HasMaxLength(150);
             entity.Property(e => e.ProblemDetail).HasMaxLength(150);
             entity.Property(e => e.ProblemShortDescription)
                 .HasMaxLength(10)
@@ -1766,10 +1766,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.TitleId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Person_Title");
-
-            entity.HasOne(d => d.UserProfile).WithMany(p => p.People)
-                .HasForeignKey(d => d.UserProfileId)
-                .HasConstraintName("FK_Person_UserProfile");
         });
 
         modelBuilder.Entity<Photo>(entity =>
@@ -2094,6 +2090,15 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("RegionId", "SuburbId");
                         j.ToTable("RegionSuburb", "crm");
                     });
+        });
+
+        modelBuilder.Entity<RetailerMaster>(entity =>
+        {
+            entity.HasKey(e => new { e.RetailerId, e.CompanyId });
+
+            entity.ToTable("RetailerMaster", "crm");
+
+            entity.Property(e => e.Created).HasColumnType("date");
         });
 
         modelBuilder.Entity<RetailerNote>(entity =>

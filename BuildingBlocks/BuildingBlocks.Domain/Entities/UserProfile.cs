@@ -22,6 +22,4 @@ public partial class UserProfile
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
-
-    public virtual ICollection<Person> People { get; } = new List<Person>();
 }
