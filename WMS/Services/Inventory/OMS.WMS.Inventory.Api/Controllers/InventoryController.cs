@@ -80,10 +80,10 @@ namespace OMS.WMS.Inventory.Api.Controllers
         /// </summary>
         /// <param name="Id">The ID of the Inventory.</param>
         /// <returns>The Inventory.</returns>
-        [HttpGet("GetInventoryById")]
-        public async Task<IActionResult> GetInventoryById([FromQuery] Guid Id)
+        [HttpGet("GetInventoryById/{id}")]
+        public async Task<IActionResult> GetInventoryById(Guid id)
         {
-            var data = await _mediator.Send(new GetInventoryByIdQuery(Id));
+            var data = await _mediator.Send(new GetInventoryByIdQuery(id));
             return StatusCode(data.ResponseCode, data);
         }
 
