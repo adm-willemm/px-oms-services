@@ -91,7 +91,7 @@ public class PersonService : IPersonService
     }
 
     public async Task<Person> GetPersonById(Guid id)
-     => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id);
+     => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: a => a.Include(x => x.Title).Include(x => x.Designation).Include(x => x.Gender));
 
     public async Task<Person> CreatePerson(Person person)
     {
