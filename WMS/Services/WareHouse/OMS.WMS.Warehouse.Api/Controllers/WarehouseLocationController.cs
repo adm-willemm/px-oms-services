@@ -78,4 +78,15 @@ public class WarehouseLocationController : ControllerBase
         var response = await _mediator.Send(new UpdateWarehouseLocationCommand(warehouseLocationDto));
         return StatusCode(response.ResponseCode, response);
     }
+
+    [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [SwaggerResponse(500, type: typeof(OMSResponse))]
+    [HttpGet, Route("GetWarehouseLocationById/{id}")]
+    public async Task<IActionResult> GetWarehouseLocationById(Guid id)
+    {
+        var response = await _mediator.Send(new GetWareHouseLocationByIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
 }
