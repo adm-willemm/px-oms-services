@@ -7,6 +7,8 @@ public class InventoryFilter
 {
     public Guid? Id { get; set; }
     public Guid? WarehouseId { get; set; }
+    public string? WarehouseDescription { get; set; }
+    public string? ProductDescription { get; set; }
     public Guid? ProductId { get; set; }
     public bool? IsDiscontinued { get; set; }
     public bool? IsActive { get; set; }
@@ -33,5 +35,7 @@ public class InventoryFilter
                 !string.IsNullOrEmpty(SerialNumber) ||
                 !string.IsNullOrEmpty(PONumber) ||
                 !string.IsNullOrEmpty(InvoiceNumber) ||
+                !string.IsNullOrEmpty(WarehouseDescription) ||
+                !string.IsNullOrEmpty(ProductDescription) ||
                 !string.IsNullOrEmpty(Notes);
 }

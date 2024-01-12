@@ -150,9 +150,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Email", "Email", "{50E25C5E
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Email.Api", "WMS\Services\Email\OMS.WMS.Email.Api\OMS.WMS.Email.Api.csproj", "{1CD7613E-E841-4334-9206-DAD3C01D6867}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Email.Service", "WMS\Services\Email\OMS.WMS.Email.Service\OMS.WMS.Email.Service.csproj", "{38D390A6-D7CB-4165-B159-2660A0EBD2F0}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Email.Service", "WMS\Services\Email\OMS.WMS.Email.Service\OMS.WMS.Email.Service.csproj", "{38D390A6-D7CB-4165-B159-2660A0EBD2F0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Email.Data", "WMS\Services\Email\OMS.WMS.Email.Data\OMS.WMS.Email.Data.csproj", "{30CE91F2-8113-4E26-8B47-55263D60BBF7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Email.Data", "WMS\Services\Email\OMS.WMS.Email.Data\OMS.WMS.Email.Data.csproj", "{30CE91F2-8113-4E26-8B47-55263D60BBF7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Inventory.Data", "WMS\Services\Inventory\OMS.WMS.Inventory.Data\OMS.WMS.Inventory.Data.csproj", "{2C13396B-3C31-4D88-9878-38AF1A1863A5}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -348,6 +350,10 @@ Global
 		{30CE91F2-8113-4E26-8B47-55263D60BBF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{30CE91F2-8113-4E26-8B47-55263D60BBF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{30CE91F2-8113-4E26-8B47-55263D60BBF7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C13396B-3C31-4D88-9878-38AF1A1863A5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C13396B-3C31-4D88-9878-38AF1A1863A5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C13396B-3C31-4D88-9878-38AF1A1863A5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C13396B-3C31-4D88-9878-38AF1A1863A5}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -421,6 +427,7 @@ Global
 		{1CD7613E-E841-4334-9206-DAD3C01D6867} = {50E25C5E-7AF0-4FE8-A80A-5836234C6EDE}
 		{38D390A6-D7CB-4165-B159-2660A0EBD2F0} = {50E25C5E-7AF0-4FE8-A80A-5836234C6EDE}
 		{30CE91F2-8113-4E26-8B47-55263D60BBF7} = {50E25C5E-7AF0-4FE8-A80A-5836234C6EDE}
+		{2C13396B-3C31-4D88-9878-38AF1A1863A5} = {45E63418-2BCB-4C49-9BDF-E78E4C5836E9}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DB973B00-228F-40A0-B60F-A252F5F9FBF7}
