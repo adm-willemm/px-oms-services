@@ -169,7 +169,7 @@ public class PersonService : IPersonService
     }
 
     public async Task<ContactDetail> GetContactDetailById(Guid id)
-     => await _contactDetailService.GetByKeyAsync(filter: e => e.Id == id);
+     => await _contactDetailService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: a => a.Include(x => x.Company).Include(x => x.Person).Include(x => x.ContactDetailType).Include(x => x.ContactType));
 
     public async Task<ContactDetail> CreateContactDetail(ContactDetail contactDetail)
     {
