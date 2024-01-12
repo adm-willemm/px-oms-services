@@ -29,6 +29,7 @@ public class PersonService : IPersonService
     private readonly IRepositoryService<Company> _companyService;
     private readonly IRepositoryService<ContactType> _contactTypeService;
     private readonly IRepositoryService<ContactDetail> _contactDetailService;
+    private readonly IRepositoryService<ContactDetailType> _contactDetailTypeService;
 
     public PersonService(
             OMSWMSDbContext context,
@@ -36,7 +37,8 @@ public class PersonService : IPersonService
             IRepositoryService<Title> titleService, IRepositoryService<Gender> genderService,            
             IRepositoryService<Company> companyService,
             IRepositoryService<ContactType> contactTypeService,
-            IRepositoryService<ContactDetail> contactDetailService)
+            IRepositoryService<ContactDetail> contactDetailService,
+            IRepositoryService<ContactDetailType> contactDetailTypeService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -46,6 +48,7 @@ public class PersonService : IPersonService
         _companyService = companyService;
         _contactTypeService = contactTypeService;
         _contactDetailService = contactDetailService;
+        _contactDetailTypeService = contactDetailTypeService;
     }
 
     private static Expression<Func<Person, bool>> BuildFilterParams(GetPersonsFilter filter)
@@ -209,4 +212,7 @@ public class PersonService : IPersonService
         List<ContactDetail> contactsDetails = await _contactDetailService.GetAsync(filter: e => e.IsActive && e.CompanyId == companyId, includeFunc: a => a.Include(x => x.Company).Include(x => x.Person).Include(x => x.ContactDetailType).Include(x => x.ContactType));
         return contactsDetails;
     }
+
+    public async Task<IEnumerable<ContactDetailType>> GetContactDetailTypes()
+        => await _contactDetailTypeService.GetAsync(filter: g => g.IsActive);
 }

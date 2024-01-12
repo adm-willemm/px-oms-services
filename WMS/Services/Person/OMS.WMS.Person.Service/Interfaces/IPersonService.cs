@@ -23,4 +23,6 @@ public interface IPersonService
 
     Task<bool> UpdateContactDetail(ContactDetail contactDetail);
     Task<IEnumerable<ContactDetail>> GetContactsDetailsByCompanyId(Guid companyId);
+
+    Task<IEnumerable<ContactDetailType>> GetContactDetailTypes();
 }
