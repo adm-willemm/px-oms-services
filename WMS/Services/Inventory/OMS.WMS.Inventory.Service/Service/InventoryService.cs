@@ -78,8 +78,11 @@ public class InventoryService : IInventoryService
 
     public async Task<SpResponse> UpdateInventoryAsync(Inventory inventory)
     {
+        inventory.Modified = DateTimeOffset.Now;
+        inventory.ModifiedBy = Guid.Empty;
+
         var result = await _inventoryRepository.UpdateEntityAsync(inventory);
-        return result.GetSpUpdateResponse<Inventory>();
+        return result.GetSpUpdateResponse<Inventory>(inventory);
     }
 
     public async Task<SpResponse> UpdateInventoryStatusAsync(Inventory inventory)
