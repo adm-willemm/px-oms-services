@@ -1,6 +1,6 @@
 ﻿namespace OMS.WMS.Inventory.Data.Filters
 {
-    public class Filters
+    public class InventoryFilter
     {
         public Guid? Id { get; set; }
         public Guid? WarehouseId { get; set; }
@@ -25,10 +25,10 @@
                     (WarehouseId.HasValue && (WarehouseId.Value != Guid.Empty)) ||
                     (ProductId.HasValue && (ProductId.Value != Guid.Empty)) ||
                     IsDiscontinued.HasValue || IsActive.HasValue ||
-                    (InventoryStatusId != null && InventoryStatusId.Length == 2 && this.InventoryStatusId.All(e => e != 0)) ||
-                    (DatePurchased != null && DatePurchased.Length == 2) ||
-                    (InvoiceAmount != null && InvoiceAmount.Length == 2 && this.InvoiceAmount.All(e => e != 0)) ||
-                    (UnitPrice != null && UnitPrice.Length == 2 && this.UnitPrice.All(e => e != 0)) ||
+                    (InventoryStatusId != null && InventoryStatusId.Length >= 1 && this.InventoryStatusId.All(e => e != 0)) ||
+                    (DatePurchased != null && DatePurchased.Length >= 1) ||
+                    (InvoiceAmount != null && InvoiceAmount.Length >= 1 && this.InvoiceAmount.All(e => e != 0)) ||
+                    (UnitPrice != null && UnitPrice.Length >= 1 && this.UnitPrice.All(e => e != 0)) ||
                     !string.IsNullOrEmpty(SerialNumber) ||
                     !string.IsNullOrEmpty(PONumber) ||
                     !string.IsNullOrEmpty(InvoiceNumber) ||

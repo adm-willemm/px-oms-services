@@ -57,7 +57,7 @@ public class InventoryService : IInventoryService
                                                                 .Include(e => e.Warehouse)
                                                                 .Include(e => e.WarehouseLocation));
 
-    public async Task<PageData<Inventory>> GetInventoriesByFilterAsync(PaginationModel Pagination, Data.Filters.Filters filter, CancellationToken token = default)  
+    public async Task<PageData<Inventory>> GetInventoriesByFilterAsync(PaginationModel Pagination, Data.Filters.InventoryFilter filter, CancellationToken token = default)  
     {
         Expression<Func<Inventory, bool>> query_filter = BuildFilterParams(filter);
         return await _inventoryRepository.GetPagedAsync(
@@ -83,7 +83,7 @@ public class InventoryService : IInventoryService
         return await _inventoryRepository.GetAsync(filter: filter => filter.IsActive && filter.WarehouseId == warehouseId);
     }
 
-    private static Expression<Func<Inventory, bool>> BuildFilterParams(Filters filter)
+    private static Expression<Func<Inventory, bool>> BuildFilterParams(Data.Filters.InventoryFilter filter)
     {
         if (filter == null || !filter.MustApplyFilter())
             return null;
