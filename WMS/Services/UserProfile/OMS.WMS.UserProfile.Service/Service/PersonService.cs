@@ -20,8 +20,7 @@ public sealed class PersonService : IPersonService
                         filter: filter => filter.IsActive && filter.Id == personId,
                         includeFunc: query => query.Include(e => e.Gender)
                                                 .Include(e => e.Title)
-                                                .Include(e => e.Designation)
-                                                .Include(e => e.UserProfile));
+                                                .Include(e => e.Designation));
 
     public async Task<PageData<Person>> GetAllCrmPersonsByFilterAsync(GetPersonsByFiltersInputModel filters) 
         => await _personRepository.GetPagedAsync(
@@ -29,8 +28,7 @@ public sealed class PersonService : IPersonService
                             filter: filter => string.IsNullOrWhiteSpace(filters.Search) ? filter.IsActive : filter.IsActive && (filter.FirstName.Contains(filters.Search) || filter.Surname.Contains(filters.Search)),
                             includeFunc: query => query.Include(e => e.Gender)
                                                     .Include(e => e.Title)
-                                                    .Include(e => e.Designation)
-                                                    .Include(e => e.UserProfile),
+                                                    .Include(e => e.Designation),
                             orderBy: "Created");
 
 }

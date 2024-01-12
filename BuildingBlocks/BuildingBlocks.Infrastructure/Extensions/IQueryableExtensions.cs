@@ -286,8 +286,8 @@ namespace BuildingBlocks.Infrastructure.Extensions
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.Designation)
                         .Include(c => c.Gender)
-                        .Include(c => c.Title)
-                        .Include(c => c.UserProfile);
+                        .Include(c => c.Title);
+                        //.Include(c => c.UserProfile);
         }
 
         // <summary>
