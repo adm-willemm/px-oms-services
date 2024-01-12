@@ -37,7 +37,7 @@ public class GetInventoryHandler : IRequestHandler<Queries.GetInventoryQuery, OM
 
     }
 
-    private static Expression<Func<BuildingBlocks.Domain.Entities.Inventory, bool>> BuildFilterParams(InventoryFilter filter)
+    private static Expression<Func<BuildingBlocks.Domain.Entities.Inventory, bool>> BuildFilterParams(Data.Filters.InventoryFilter filter)
     {
         if (filter == null || !filter.MustApplyFilter())
             return null;
