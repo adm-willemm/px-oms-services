@@ -72,22 +72,22 @@ public class GetInventoryHandler : IRequestHandler<Queries.GetInventoryQuery, OM
             predicate = predicate.And(e => filter.InventoryStatusId.Contains(e.InventoryStatusId));
         }
 
-       
         if (filter.DatePurchased != null)
         {
             int counter = 0;
-            foreach(var datePurchased in filter.DatePurchased)
+            foreach (var datePurchased in filter.DatePurchased)
             {
                 var dayAddOffset = datePurchased.Value.AddDays(1); //DateTimeOffset
 
-                if (counter  > 0)
+                if (counter > 0)
                 {
                     predicate = predicate.Or(e => e.DatePurchased >= datePurchased & e.DatePurchased < dayAddOffset);
 
-                } else
+                }
+                else
                 {
                     predicate = predicate.And(e => e.DatePurchased >= datePurchased & e.DatePurchased < dayAddOffset);
-                }             
+                }
                 counter++;
             }
         }

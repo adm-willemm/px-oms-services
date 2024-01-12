@@ -71,9 +71,9 @@ namespace OMS.WMS.Inventory.Api.Controllers
         [HttpPost("GetInventory")]
         public async Task<IActionResult> GetInventory([FromBody] GetInventoryRequest request)
         {
-            OMSResponse data = await _mediator.Send(new GetInventoryQuery(request.Pagination, request.Filter));
+            OMSResponse data = await _mediator.Send(new GetInventoryByFiltersQuery(request.Pagination, request.Filter));
             return Ok(data);
-        }
+        }        
 
         /// <summary>
         /// Get a Inventory by its ID.

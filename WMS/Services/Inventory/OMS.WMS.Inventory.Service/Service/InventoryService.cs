@@ -4,7 +4,11 @@ using System.Linq.Expressions;
 
 namespace OMS.WMS.Inventory.Service.Service;
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Inventory.Data.Filters;
+using OMS.WMS.Inventory.Service.Models;
 using System.Collections.Generic;
 
 public class InventoryService : IInventoryService
@@ -53,36 +57,14 @@ public class InventoryService : IInventoryService
                                                                 .Include(e => e.Warehouse)
                                                                 .Include(e => e.WarehouseLocation));
 
-    public async Task<PageData<Inventory>> GetInventoriesByFilterAsync(InventoryFiltersInputModel filters)  
+    public async Task<PageData<Inventory>> GetInventoriesByFilterAsync(PaginationModel Pagination, Data.Filters.Filters filter, CancellationToken token = default)  
     {
-        Expression<Func<Inventory, bool>> filter = p => (!p.IsDeleted && p.IsActive);
-
-        if (!string.IsNullOrWhiteSpace(filters.InventoryStatusIds))
-        {
-            var inventoryStatusIdsArray = filters.InventoryStatusIds.Split(',').Select(int.Parse); 
-            filter = filter.And(p => inventoryStatusIdsArray.Contains(p.InventoryStatusId)); 
-        }
-        if (!string.IsNullOrWhiteSpace(filters.UOMIds)) 
-        {
-            var categoryIdsArray = filters.UOMIds.Split(',').Select(int.Parse);
-            filter = filter.And(p => categoryIdsArray.Contains(p.UOMId));
-        }
-        if (!string.IsNullOrWhiteSpace(filters.Search))
-        { 
-            filter = filter.And(p => p.SerialNumber.Contains(filters.Search));
-        }
-
-        // Include related entities in the query
+        Expression<Func<Inventory, bool>> query_filter = BuildFilterParams(filter);
         return await _inventoryRepository.GetPagedAsync(
-                                pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = filters.PageNumber, PageSize = filters.PageSize },
-                                filter: filter,
-                                includeFunc: query => query.Include(e => e.Product)
-                                                        .Include(e => e.InventoryStatus)
-                                                        .Include(e => e.UOM)
-                                                        .Include(e => e.Warehouse)
-                                                        .Include(e => e.WarehouseLocation),
-                                orderBy: "Created");
-    }
+                                Pagination, query_filter,
+                                query => query.Include(x => x.Warehouse).Include(x => x.Product),
+                                Pagination.SortBy, token);
+    }    
 
     public async Task<SpResponse> UpdateInventoryAsync(Inventory inventory)
     {
@@ -99,5 +81,84 @@ public class InventoryService : IInventoryService
     public async Task<List<Inventory>> GetInventoriesByWarehouseId(Guid warehouseId)
     {
         return await _inventoryRepository.GetAsync(filter: filter => filter.IsActive && filter.WarehouseId == warehouseId);
+    }
+
+    private static Expression<Func<Inventory, bool>> BuildFilterParams(Filters filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<Inventory, bool>> predicate = e => true;
+
+        if (filter.Id.HasValue && filter.Id != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.Id == filter.Id);
+        }
+        if (filter.WarehouseId.HasValue && filter.WarehouseId != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.WarehouseId == filter.WarehouseId);
+        }
+        if (!string.IsNullOrEmpty(filter.WarehouseDescription))
+        {
+            predicate = predicate.And(e => e.Warehouse.Description.Contains(filter.WarehouseDescription));
+        }
+        if (filter.ProductId.HasValue && filter.ProductId != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.ProductId == filter.ProductId);
+        }
+        if (filter.IsDiscontinued.HasValue)
+        {
+            predicate = predicate.And(e => e.IsDiscontinued == filter.IsDiscontinued);
+        }
+        if (filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive);
+        }
+        if (filter.InventoryStatusId != null && filter.InventoryStatusId.Length > 0 && filter.InventoryStatusId.All(e => e != 0))
+        {
+            predicate = predicate.And(e => filter.InventoryStatusId.Contains(e.InventoryStatusId));
+        }
+        if (filter.DatePurchased != null && filter.DatePurchased.Length == 2)
+        {
+            if (filter.DatePurchased[0] < filter.DatePurchased[1])
+                predicate = predicate.And(e => e.DatePurchased >= filter.DatePurchased[0] & e.DatePurchased <= filter.DatePurchased[1]);
+            else
+                predicate = predicate.And(e => e.DatePurchased >= filter.DatePurchased[1] & e.DatePurchased <= filter.DatePurchased[0]);
+        }
+        if (filter.InvoiceAmount != null && filter.InvoiceAmount.Length == 2 && filter.InvoiceAmount.All(e => e != 0))
+        {
+            if (filter.InvoiceAmount[0] < filter.InvoiceAmount[1])
+                predicate = predicate.And(e => e.InvoiceAmount >= filter.InvoiceAmount[0] & e.InvoiceAmount <= filter.InvoiceAmount[1]);
+            else
+                predicate = predicate.And(e => e.InvoiceAmount >= filter.InvoiceAmount[1] & e.InvoiceAmount <= filter.InvoiceAmount[0]);
+        }
+        if (filter.UnitPrice != null && filter.UnitPrice.Length == 2 && filter.UnitPrice.All(e => e != 0))
+        {
+            if (filter.UnitPrice[0] < filter.UnitPrice[1])
+                predicate = predicate.And(e => e.UnitPrice >= filter.UnitPrice[0] & e.UnitPrice <= filter.UnitPrice[1]);
+            else
+                predicate = predicate.And(e => e.UnitPrice >= filter.UnitPrice[1] & e.UnitPrice <= filter.UnitPrice[0]);
+        }
+        if (!string.IsNullOrEmpty(filter.SerialNumber))
+        {
+            predicate = predicate.And(e => e.SerialNumber.Contains(filter.SerialNumber));
+        }
+        if (!string.IsNullOrEmpty(filter.PONumber))
+        {
+            predicate = predicate.And(e => e.PONumber.Contains(filter.PONumber));
+        }
+        if (!string.IsNullOrEmpty(filter.InvoiceNumber))
+        {
+            predicate = predicate.And(e => e.InvoiceNumber.Contains(filter.InvoiceNumber));
+        }
+        if (!string.IsNullOrEmpty(filter.Notes))
+        {
+            predicate = predicate.And(e => e.Notes.Contains(filter.Notes));
+        }
+
+        return predicate;
     }
 }

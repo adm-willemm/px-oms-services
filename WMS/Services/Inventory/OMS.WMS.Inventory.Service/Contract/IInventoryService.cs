@@ -2,11 +2,14 @@
 
 namespace OMS.WMS.Inventory.Service.Contract;
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
+using OMS.WMS.Inventory.Service.Models;
+
 public interface IInventoryService
 {
     Task<SpResponse> CreateInventoryAsync(Inventory inventory);
     Task<SpResponse> UpdateInventoryAsync(Inventory inventory);
-    Task<PageData<Inventory>> GetInventoriesByFilterAsync(InventoryFiltersInputModel filters); 
+    Task<PageData<Inventory>> GetInventoriesByFilterAsync(PaginationModel Pagination, Data.Filters.Filters filter, CancellationToken token = default); 
     Task<Inventory?> GetInventoryAsync(Guid inventoryId); 
     Task<SpResponse> DeleteInventoryAsync(Inventory inventory);
     Task<Inventory?> GetInventoryByIdAsync(Guid inventoryId);
