@@ -9,22 +9,32 @@ using BuildingBlocks.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Inventory.Data.Filters;
 using OMS.WMS.Inventory.Service.Models;
+using System;
 using System.Collections.Generic;
 
 public class InventoryService : IInventoryService
 {
-    private readonly IRepositoryService<Inventory> _inventoryRepository; 
+    private readonly IRepositoryService<Inventory> _inventoryRepository;
     public InventoryService(
         IRepositoryService<Inventory> inventoryRepository
         )
     {
-        _inventoryRepository = inventoryRepository;        
+        _inventoryRepository = inventoryRepository;
     }
 
     public async Task<SpResponse> CreateInventoryAsync(Inventory inventory)
     {
+        inventory.Id = Guid.NewGuid();
+        inventory.InventoryStatusId = (int)InventoryStatusEnum.Active;
+        inventory.Created = DateTimeOffset.Now;
+        inventory.CreatedBy = Guid.Empty;
+        inventory.Modified = DateTimeOffset.Now;
+        inventory.ModifiedBy = Guid.Empty;
+
+
         var result = await _inventoryRepository.CreateAsync(inventory);
-        return result.GetSpCreateResponse<Inventory>();
+
+        return result.GetSpCreateResponse<Inventory>(inventory);
     }
 
     public async Task<SpResponse> DeleteInventoryAsync(Inventory inventory)
