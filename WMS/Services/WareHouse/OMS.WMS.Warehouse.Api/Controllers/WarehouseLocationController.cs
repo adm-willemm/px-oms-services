@@ -61,8 +61,8 @@ public class WarehouseLocationController : ControllerBase
     [Produces("application/json")]
     [SwaggerResponse(200, type: typeof(OMSResponse))]
     [SwaggerResponse(404, type: typeof(OMSResponse))]
-    [HttpGet, Route("GetAllWarehouseLocationsByWarehouseId/{warehouseId}")]
-    public async Task<IActionResult> GetAllWarehouseLocationsByWareHouseId([FromQuery] PaginationModel paginationModel, Guid warehouseId)
+    [HttpPost, Route("GetAllWarehouseLocationsByWarehouseId/{warehouseId}")]
+    public async Task<IActionResult> GetAllWarehouseLocationsByWareHouseId([FromBody] PaginationModel paginationModel, Guid warehouseId)
     {
         var response = await _mediator.Send(new GetWareHouseLocationsByWareHouseIdQuery(paginationModel, warehouseId));
         return StatusCode(response.ResponseCode, response);
