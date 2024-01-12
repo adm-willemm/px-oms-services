@@ -1,5 +1,7 @@
 ﻿using BuildingBlocks.Domain.Enums;
+using BuildingBlocks.Domain.Models;
 using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Inventory.Service.Models.Filters;
 using OMS.WMS.Inventory.Service.Models.Input;
 using System.Linq.Expressions;
 
@@ -48,6 +50,64 @@ public class ProductService : IProductService
                                                             .Include(e => e.ProductType)
                                                             .Include(e => e.Supplier));
 
+    
+
+         public async Task<PageData<Product>> GetProductsByFilterAsync(PaginationModel pagination, GetProductsFilter filters, CancellationToken token = default)
+    {
+        Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);
+
+
+        if (!string.IsNullOrWhiteSpace(filters.ProductStatusName))
+        {
+            filter = filter.And(p => p.ProductStatus.Description.Contains(filters.ProductStatusName));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.ProductClassName))
+        {
+            filter = filter.And(p => p.ProductClass.Description.Contains(filters.ProductClassName));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.ProductTypeName))
+        {
+            filter = filter.And(p => p.ProductType.Description.Contains(filters.ProductTypeName));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.ProductCategoryName))
+        {
+            filter = filter.And(p => p.ProductCategory.Description.Contains(filters.ProductCategoryName));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.ProductCategoryName))
+        {
+            filter = filter.And(p => p.ProductCategory.Description.Contains(filters.ProductCategoryName));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.Search))
+        {
+            filter = filter.And(p => p.Description.Contains(filters.Search));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.Description))
+        {
+            filter = filter.And(p => p.Description.Contains(filters.Description));
+        }
+
+        if (!string.IsNullOrWhiteSpace(filters.SupplierName))
+        {
+            filter = filter.And(p => p.Supplier.Description.Contains(filters.SupplierName));
+        }
+
+        // Include related entities in the query
+        return await _productRepository.GetPagedAsync(
+                            pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = pagination.Page, PageSize = pagination.PageSize },
+                            filter: filter,
+                            includeFunc: query => query.Include(e => e.ProductCategory)
+                                                    .Include(e => e.ProductClass)
+                                                    .Include(e => e.ProductStatus)
+                                                    .Include(e => e.ProductType)
+                                                    .Include(e => e.Supplier),
+                            pagination.SortBy);
+    }
     public async Task<PageData<Product>> GetProductsByFilterAsync(ProductsFiltersInputModel filters)
     {
         Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);

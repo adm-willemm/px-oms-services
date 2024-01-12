@@ -20,7 +20,13 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
     {
         public Guid JobCardId { get; set; }  
         public int CurrentStatusId { get; set; }
-        public CrmJobCardOperatingTime JobCardOperatingTime { get; set; }
+
+        public Guid? AssignedToId { get; set; }
+
+        public int JobCardTypeId { get; set; }
+
+        public CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
+        public CrmJobCardOperatingTime? JobCardOperatingTime { get; set; }
     }
 
     public record DeleteJobCardInputModel : BaseInputModel

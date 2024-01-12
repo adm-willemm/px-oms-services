@@ -1,12 +1,6 @@
-﻿using OMS.WMS.Inventory.Service.Models.Input;
+﻿using OMS.WMS.Inventory.Service.Models;
+using OMS.WMS.Inventory.Service.Models.Input;
 
 namespace OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries;
 
-public record GetProductsByFiltersQuery : IRequest<OMSResponse>
-{
-    public ProductsFiltersInputModel ProductsFiltersInput { get; }
-    public GetProductsByFiltersQuery(ProductsFiltersInputModel model)
-    {
-        ProductsFiltersInput = model;
-    }
-}
+public record GetProductsByFiltersQuery(BuildingBlocks.Domain.Models.PaginationModel pagination, Models.Filters.GetProductsFilter Filter) : IRequest<OMSResponse> { }

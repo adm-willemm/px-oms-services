@@ -13,15 +13,15 @@ using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace OMS.WMS.StockTicket.Service.Handler.StockTicketItem
 {
-    public class GetStockTicketItemStatussesHandler : IRequestHandler<GetStockTicketItemStatussesQuery, OMSResponse>
+    public class GetStockTicketItemStatusesHandler : IRequestHandler<GetStockTicketItemStatusesQuery, OMSResponse>
     {
         IStockTicketService _stockTicketService;
-        public GetStockTicketItemStatussesHandler(IStockTicketService stockTicketService)
+        public GetStockTicketItemStatusesHandler(IStockTicketService stockTicketService)
         {
             _stockTicketService = stockTicketService;
         }
 
-        public async Task<OMSResponse> Handle(GetStockTicketItemStatussesQuery request, CancellationToken cancellationToken)
+        public async Task<OMSResponse> Handle(GetStockTicketItemStatusesQuery request, CancellationToken cancellationToken)
         {
             var response = await _stockTicketService.GetStockTicketItemStatuses();
             var data = response?.Adapt<List<StockTicketItemStatusDto>>();

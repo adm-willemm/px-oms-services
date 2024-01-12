@@ -71,6 +71,7 @@ public class GetInventoryHandler : IRequestHandler<Queries.GetInventoryQuery, OM
         {
             predicate = predicate.And(e => filter.InventoryStatusId.Contains(e.InventoryStatusId));
         }
+
         if (filter.DatePurchased != null)
         {
             int counter = 0;
@@ -124,8 +125,9 @@ public class GetInventoryHandler : IRequestHandler<Queries.GetInventoryQuery, OM
                     predicate = predicate.And(e => e.UnitPrice >= unitPrice & e.UnitPrice <= unitPrice);
                 }
                 counter++;
-            }
+            }        
         }
+
         if (!string.IsNullOrEmpty(filter.SerialNumber))
         {
             predicate = predicate.And(e => e.SerialNumber.Contains(filter.SerialNumber));

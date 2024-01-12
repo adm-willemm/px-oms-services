@@ -18,6 +18,12 @@ public record UpdateJobCardRequest
     public Guid? JobCardId { get; set; } 
     public JobCardStatusEnum CurrentStatusId { get; set; }
     public CrmJobCardOperatingTimeRequest? JobCardOperatingTime { get; set; }
+
+    public Guid? AssignedToId { get; set; }
+
+    public int JobCardTypeId { get; set; }
+
+    public CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
 }
 
 public record CrmJobCardOperatingTimeRequest 

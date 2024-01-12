@@ -61,6 +61,7 @@ public class DataService : IDataService
                     var whCaption = $"{empNo}{person.Surname}, {person.FirstName}";
                     personWarehouse = new BuildingBlocks.Domain.Entities.Warehouse
                     {
+                        Id = Guid.NewGuid(),
                         PersonId = personId,
                         Code = person.Id.ToString(),
                         Description = whCaption,
@@ -77,7 +78,9 @@ public class DataService : IDataService
 
                 var device = new BuildingBlocks.Domain.Entities.Device
                 {
+                    Id = Guid.NewGuid(),
                     PersonId = personId,
+                    WarehouseId = personWarehouse.Id,
                     DeviceStatusId = dvcLinkStatus.Id,
                     IsActive = true,
                     StatusDescription = dvcLinkStatus.Description,

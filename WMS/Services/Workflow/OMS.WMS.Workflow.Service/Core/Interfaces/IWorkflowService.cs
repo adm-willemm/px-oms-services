@@ -4,6 +4,7 @@ using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Domain.Filters;
+using OMS.WMS.Workflow.Data.Models.Responses.StockTickes;
 
 public interface IWorkflowService
 {
@@ -35,4 +36,6 @@ public interface IWorkflowService
     Task<ApprovalEvidenceStatusChange> AddApprovalEvidenceStatusChangeAsync(ApprovalEvidenceStatusChange statusChange);
 
     Task<JobCardStatusChange> AddJobCardStatusChangeAsync(JobCardStatusChange statusChange);
+
+    Task<IEnumerable<ActionResponse>> GetStockTicketWorkflowActions(Guid stockTickeId);
 }

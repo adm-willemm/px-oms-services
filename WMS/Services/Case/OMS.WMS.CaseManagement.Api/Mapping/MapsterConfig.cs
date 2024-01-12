@@ -116,6 +116,21 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                  .Map(dest => dest.ResolutionTypeOther, src => src.ResolutionTypeOther)
                  .Map(dest => dest.Comment, src => src.Comment);
 
+            TypeAdapterConfig<JobCard, JobCardOutputModel>
+               .NewConfig()
+               .Map(dest => dest.Id, src => src.Id)
+               .Map(dest => dest.CRMCaseId, src => src.CRMCaseId)
+               .Map(dest => dest.JobCardTypeId, src => src.JobCardTypeId)
+               .Map(dest => dest.CurrentStatusId, src => src.CurrentStatusId)
+               .Map(dest => dest.AssignedToId, src => src.AssignedToId)
+               .Map(dest => dest.IsActive, src => src.IsActive)
+               .Map(dest => dest.JobCardCaseDetail, src => src.JobCardCaseDetail)
+               .Map(dest => dest.JobCardType, src => src.JobCardType)
+               .Map(dest => dest.CurrentStatus, src => src.CurrentStatus)
+               .Map(dest => dest.JobCardStatusChanges, src => src.JobCardStatusChanges)
+               .Map(dest => dest.JobCardOperatingTimes, src => src.JobCardOperatingTimes)
+               .Map(dest => dest.JobCardStatusChanges, src => src.JobCardStatusChanges);
+
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
         }

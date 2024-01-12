@@ -1,8 +1,11 @@
 ﻿
+using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.CaseManagement.Service.Filters;
 using System.Linq;
+using System.Runtime.Intrinsics.Arm;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -10,23 +13,111 @@ public sealed class JobCardService : IJobCardService
 {
     private readonly IRepositoryService<JobCard> _jobCardRepository;
     private readonly IRepositoryService<JobCardCaseDetail> _jobCardCaseDetailRepository;
+    private readonly IRepositoryService<JobCardStatusChange> _jobCardStatusChangeRepository;
+    private readonly IRepositoryService<JobCardOperatingTime> _jobCardOperatingTimeRepository;
+    private readonly IRepositoryService<CRMCase> _crmCaseRepository;
+    private readonly IRepositoryService<Address> _addressRepository;
 
-    public JobCardService(IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository)
+
+    public JobCardService(IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
+        IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository, IRepositoryService<JobCardOperatingTime> jobCardOperatingTimeRepository,
+        IRepositoryService<CRMCase> crmCaseRepository, IRepositoryService<Address> addressRepository)
     {
         _jobCardRepository = jobCardRepository;
         _jobCardCaseDetailRepository = jobCardCaseDetailRepository;
+        _jobCardStatusChangeRepository = jobCardStatusChangeRepository;
+        _jobCardOperatingTimeRepository = jobCardOperatingTimeRepository;
+        _crmCaseRepository = crmCaseRepository;
+        _addressRepository = addressRepository;
     }
 
     #region JobCard 
     public async Task<SpResponse> CreateJobCardAsync(JobCard jobCard)
     {
+        jobCard.Id = Guid.NewGuid();
+        jobCard.IsActive = true;
+        jobCard.CurrentStatusId = (jobCard.AssignedToId != null) ? (int)JobCardStatusEnum.Assigned : (int)JobCardStatusEnum.Arrived;
+        jobCard.Modified = DateTimeOffset.Now;
+        jobCard.ModifiedBy = Guid.Empty;
+
+
         var result = await _jobCardRepository.CreateAsync(jobCard);
-        return result.GetSpCreateResponse<JobCard>();
+        if (result == 1)
+        {
+            var crmCase = await _crmCaseRepository.GetByKeyAsync(c => c.Id == jobCard.CRMCaseId, query => 
+            query.Include(e => e.CompanyContactPerson)
+                    .ThenInclude(e => e.ContactDetails)
+                    .Include(e => e.Company)
+                    .Include(e => e.CRMCaseAssignedToTeam)
+                    .ThenInclude(e => e.CRMTeam)
+                    .Include(e => e.CompanyAddress)
+                    .Include(e => e.CRMCaseProblemType));
+
+            var address = crmCase.CompanyAddress;
+
+            if (crmCase != null)
+            {
+                var jobCardCaseDetail = new JobCardCaseDetail
+                {
+                  JobCardId = jobCard.Id,
+                  RetailerId = crmCase.CompanyId.ToString(),
+                  ReferenceNo = crmCase.ReferenceNo,
+                  CustReferenceNo = crmCase.CustReferenceNo,
+                  RouteNumber = string.Empty,
+                  Description = crmCase.Description,
+                  ProblemDetail = crmCase.ProblemDetail,
+                  SalesRegionName = string.Empty,
+                  TeamName = (crmCase.CRMCaseAssignedToTeam != null)? crmCase.CRMCaseAssignedToTeam?.CRMTeam.Description : string.Empty,
+                  ProblemShortDescription = (crmCase.CRMCaseProblemType != null) ? crmCase.CRMCaseProblemType.Code : string.Empty,
+                  ProblemTypeId = crmCase.CRMCaseProblemTypeId,
+                  ProblemDescription = (crmCase.CRMCaseProblemType != null) ? crmCase.CRMCaseProblemType.Description : string.Empty,
+                  CompanyName = (crmCase.Company != null)? crmCase.Company.CompanyName : string.Empty,
+                  ContactName = (crmCase.CompanyContactPerson != null)? crmCase.CompanyContactPerson.FirstName + ' ' + crmCase.CompanyContactPerson.Surname : string.Empty,
+                  ContactNumber = (crmCase.CompanyContactPerson != null) ? ((crmCase.CompanyContactPerson.ContactDetails.Count > 0)? crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault(c => c.IsPrimary).ContactValue : string.Empty) : string.Empty,
+                  AddressRegionId = (address != null)? address.RegionId : Guid.Empty,
+                  AddressLine1 = (address != null) ? address.Line1 : string.Empty,
+                  AddressLine2 = (address != null) ? address.Line2 : string.Empty,
+                  AddressLine3 = (address != null) ? address.Line3 : string.Empty,
+                  AddressLine4 = (address != null) ? address.Line4 : string.Empty,
+                  AddressPostalCode = (address != null) ? address.PostalCode : string.Empty,
+                  AddressCity = (address != null) ? address.City : string.Empty,
+                  GPSCoOrdinates = (address != null) ? address.GPSCoOrdinates : string.Empty
+                };
+
+                _ = await _jobCardCaseDetailRepository.InsertAsync(jobCardCaseDetail);
+            }
+
+
+            var statusChange = new JobCardStatusChange
+            {
+                IsActive = true,
+                JobCardId = jobCard.Id,
+                JobCardStatusId = jobCard.CurrentStatusId,
+                SortId = 1,
+                Created = DateTimeOffset.Now,
+                CreatedBy = Guid.Empty,
+                Modified = DateTimeOffset.Now,
+                ModifiedBy = Guid.Empty,
+            };
+
+            _ = await _jobCardStatusChangeRepository.InsertAsync(statusChange);
+        }
+        else
+        {
+            throw new InvalidDataException("Job Card could not be added, insert failed!");
+        }
+
+        return result.GetSpCreateResponse<JobCard>(jobCard);
     }
 
     public async Task<SpResponse> UpdateJobCardAsync(JobCard jobCard)  
     {
+
+        jobCard.Modified = DateTimeOffset.Now;
+        jobCard.ModifiedBy = Guid.Empty;
+
         var result = await _jobCardRepository.UpdateEntityAsync(jobCard);
+
         return result.GetSpUpdateResponse<JobCard>();
     }
     public async Task<SpResponse> DeleteJobCardAsync(JobCard jobCard) 
@@ -122,7 +213,9 @@ public sealed class JobCardService : IJobCardService
                                 query => query.Include(e => e.CRMCase)
                                               .Include(e => e.JobCardCaseDetail)
                                               .Include(e => e.JobCardApprovals)
-                                              .Include(e => e.JobCardStatusChanges),
+                                              .Include(e => e.JobCardStatusChanges)
+                                              .Include(e => e.JobCardType)
+                                              .Include(e => e.CurrentStatus),
                                 Pagination.SortBy, token);
     }
 
@@ -148,16 +241,31 @@ public sealed class JobCardService : IJobCardService
         {
             predicate = predicate.And(e => e.CurrentStatusId == filter.CurrentStatusId.Value);
         }
-        if (filter.IsAcive.IsNotNull() && filter.IsAcive.HasValue)
+        if (filter.IsActive.IsNotNull() && filter.IsActive.HasValue)
         {
-            predicate = predicate.And(e => e.IsActive == filter.IsAcive.Value);
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
         }
         if (filter.IsDeleted.IsNotNull() && filter.IsDeleted.HasValue)
         {
             predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
-        }        
+        }
+
+        if (filter.JobCardTypeId.HasValue && filter.JobCardTypeId > 0)
+        {
+            predicate = predicate.And(e => e.JobCardTypeId == filter.JobCardTypeId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.JobCardCaseDetail.Description.Contains(filter.Description));
+        }
 
         return predicate;
+    }
+
+    public Task<SpResponse> CreateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime)
+    {
+        throw new NotImplementedException();
     }
 
     #endregion

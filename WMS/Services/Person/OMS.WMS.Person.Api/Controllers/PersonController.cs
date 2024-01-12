@@ -98,5 +98,37 @@ namespace OMS.WMS.Person.Api.Controllers
             var response = await _mediator.Send(new GetContactTypeQuery());
             return StatusCode(response.ResponseCode, response);
         }
+
+        [Produces("application/json")]
+        [HttpPost, Route("CreateContactDetail")]
+        public async Task<IActionResult> CreateContactDetail(BuildingBlocks.Domain.Models.ContactDetailDto model)
+        {
+            var response = await _mediator.Send(new CreateContactDetailQuery(model));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [Produces("application/json")]
+        [HttpPatch, Route("UpdateContactDetail")]
+        public async Task<IActionResult> UpdateContactDetail(BuildingBlocks.Domain.Models.ContactDetailDto model)
+        {
+            var response = await _mediator.Send(new UpdateContactDetailQuery(model));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [Produces("application/json")]
+        [HttpGet, Route("GetContactDetailById/{id}")]
+        public async Task<IActionResult> GetContactDetailById(Guid id)
+        {
+            var response = await _mediator.Send(new GetContactDetailByIdQuery(id));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [Produces("application/json")]
+        [HttpGet, Route("GetContactsDetailsByCompanyId/{id}")]
+        public async Task<IActionResult> GetContactsDetailsByCompanyIdQuery(Guid id)
+        {
+            var response = await _mediator.Send(new GetContactsDetailsByCompanyIdQuery(id));
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

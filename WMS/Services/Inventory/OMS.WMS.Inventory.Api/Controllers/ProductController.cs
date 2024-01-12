@@ -4,6 +4,7 @@ using OMS.WMS.Inventory.Api.Filters;
 using OMS.WMS.Inventory.Api.Request;
 using OMS.WMS.Inventory.Service.Infrastructure.Commands.ProductCommands;
 using OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries;
+using OMS.WMS.Inventory.Service.Models;
 using OMS.WMS.Inventory.Service.Models.Input;
 using OMS.WMS.Inventory.Service.Models.Output;
 
@@ -83,13 +84,13 @@ namespace OMS.WMS.Inventory.Api.Controllers
         /// </summary>
         /// <param name="request">The products filter request.</param>
         /// <returns>The paginated Products.</returns>
-        [HttpGet("GetProductsByFilters")]
+        [HttpPost("GetProductsByFilters")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(typeof(ProductOutputPaginatedData), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetProductsByFilters([FromQuery] ProductsFiltersInputModel request)
+        public async Task<IActionResult> GetProductsByFilters([FromBody] GetProductsRequest request, CancellationToken token = default)
         {
-            var data = await _mediator.Send(new GetProductsByFiltersQuery(request));
+            var data = await _mediator.Send(new GetProductsByFiltersQuery(request.Pagination, request.Filter), token);
             return StatusCode(data.ResponseCode, data);
         }
 
@@ -98,13 +99,13 @@ namespace OMS.WMS.Inventory.Api.Controllers
         /// </summary>
         /// <param name="Id">The ID of the Product.</param>
         /// <returns>The Product.</returns>
-        [HttpGet("GetProductById")]
+        [HttpGet("GetProductById/{id}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(typeof(ProductOutputModel), StatusCodes.Status200OK)]
-        public async Task<IActionResult> GetProductById([FromQuery] Guid Id)
+        public async Task<IActionResult> GetProductById(Guid id)
         {
-            var data = await _mediator.Send(new GetProductByIdQuery(Id));
+            var data = await _mediator.Send(new GetProductByIdQuery(id));
             return StatusCode(data.ResponseCode, data);
         }
 

@@ -56,10 +56,10 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="Id">The ID of the CRM jobCard.</param>
         /// <returns>The CRM jobCard.</returns>
-        [HttpGet("GetJobCardById")]        
-        public async Task<IActionResult> GetCrmJobCardById([FromQuery] Guid Id)
+        [HttpGet("GetJobCardById/{id}")]        
+        public async Task<IActionResult> GetCrmJobCardById(Guid id)
         {
-            var data = await _mediator.Send(new GetJobCardByIdQuery(Id));
+            var data = await _mediator.Send(new GetJobCardByIdQuery(id));
             return StatusCode(data.ResponseCode, data);
         }
 
