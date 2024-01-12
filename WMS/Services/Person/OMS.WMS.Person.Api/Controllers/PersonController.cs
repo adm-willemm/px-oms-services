@@ -27,7 +27,7 @@ namespace OMS.WMS.Person.Api.Controllers
         }
 
         [HttpGet, Route("GetPersonById/{id}")]
-        public async Task<IActionResult> GetCompanyById(Guid id)
+        public async Task<IActionResult> GetPersonById(Guid id)
         {
             var response = await _mediator.Send(new GetPersonByIdQuery(id));
             return StatusCode(response.ResponseCode, response);
