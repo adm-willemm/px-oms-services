@@ -1,4 +1,4 @@
-namespace OMS.WMS.StockTicket.API.New;
+namespace OMS.WMS.StockTicket.Api;
 public class Program
 {
     public static async Task Main(string[] args)

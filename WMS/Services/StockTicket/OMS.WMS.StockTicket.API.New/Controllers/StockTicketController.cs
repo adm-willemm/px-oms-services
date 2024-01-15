@@ -11,7 +11,7 @@ using OMS.WMS.StockTicket.Service.Query;
 using OMS.WMS.StockTicket.Service.Query.StockTicket;
 using OMS.WMS.StockTicket.Service.Query.StockTicketItem;
 
-namespace OMS.WMS.StockTicket.API.New.Controllers
+namespace OMS.WMS.StockTicket.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]

@@ -21,7 +21,7 @@ using System.Globalization;
 using OMS.WMS.StockTicket.Service.Handler.StockTicket;
 using OMS.WMS.StockTicket.Service.Handler.StockTicketItem;
 
-namespace OMS.WMS.StockTicket.API.New
+namespace OMS.WMS.StockTicket.Api
 {
     public class StartUp
     {
