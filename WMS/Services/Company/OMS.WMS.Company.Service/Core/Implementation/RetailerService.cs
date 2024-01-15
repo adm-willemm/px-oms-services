@@ -142,4 +142,7 @@ public class RetailerService : IRetailerService
 
     public async Task<IEnumerable<RetailerStatus>> GetRetailerProfileStatuses()
         => await _repositoryStatus.GetAsync(filter: x => x.IsActive);
+
+    public async Task<RetailerTeller> GetRetailerTellerById(Guid id)
+       => await _repositoryTeller.GetSingleAsync(filter: x => x.Id == id, includeFunc: query => query.Include(x => x.Company));
 }

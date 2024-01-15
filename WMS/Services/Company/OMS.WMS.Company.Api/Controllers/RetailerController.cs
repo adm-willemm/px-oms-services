@@ -169,5 +169,12 @@ public class RetailerController : ControllerBase
     {
         var response = await _mediator.Send(new DeleteTerminalCommand(retailerId, tellerId));
         return StatusCode(response.ResponseCode, response);
-    }       
+    }
+
+    [HttpGet, Route("GetRetailerTellerById/{id}")]
+    public async Task<IActionResult> GetTellerById(Guid id)
+    {
+        var response = await _mediator.Send(new GetTellerByIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
 }
