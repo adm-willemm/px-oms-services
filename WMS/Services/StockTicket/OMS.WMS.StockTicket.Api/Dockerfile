@@ -6,20 +6,19 @@ EXPOSE 80
 EXPOSE 443
 
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
-ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 COPY ["WMS/Services/StockTicket/OMS.WMS.StockTicket.Api/OMS.WMS.StockTicket.Api.csproj", "WMS/Services/StockTicket/OMS.WMS.StockTicket.Api/"]
-COPY ["WMS/Services/StockTicket/OMS.WMS.Services.StockTicket/OMS.WMS.Services.StockTicket.csproj", "WMS/Services/StockTicket/OMS.WMS.Services.StockTicket/"]
-COPY ["BuildingBlocks/BuildingBlocks.Infrastructure/BuildingBlocks.Infrastructure.csproj", "BuildingBlocks/BuildingBlocks.Infrastructure/"]
+COPY ["WMS/Services/StockTicket/OMS.WMS.StockTicket.Service/OMS.WMS.StockTicket.Service.csproj", "WMS/Services/StockTicket/OMS.WMS.StockTicket.Service/"]
 COPY ["BuildingBlocks/BuildingBlocks.Domain/BuildingBlocks.Domain.csproj", "BuildingBlocks/BuildingBlocks.Domain/"]
-RUN dotnet restore "./WMS/Services/StockTicket/OMS.WMS.StockTicket.Api/./OMS.WMS.StockTicket.Api.csproj"
+COPY ["BuildingBlocks/BuildingBlocks.Infrastructure/BuildingBlocks.Infrastructure.csproj", "BuildingBlocks/BuildingBlocks.Infrastructure/"]
+COPY ["WMS/Services/StockTicket/OMS.WMS.StockTicket.Data/OMS.WMS.StockTicket.Data.csproj", "WMS/Services/StockTicket/OMS.WMS.StockTicket.Data/"]
+RUN dotnet restore "WMS/Services/StockTicket/OMS.WMS.StockTicket.Api/OMS.WMS.StockTicket.Api.csproj"
 COPY . .
 WORKDIR "/src/WMS/Services/StockTicket/OMS.WMS.StockTicket.Api"
-RUN dotnet build "./OMS.WMS.StockTicket.Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
+RUN dotnet build "OMS.WMS.StockTicket.Api.csproj" -c Release -o /app/build
 
 FROM build AS publish
-ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./OMS.WMS.StockTicket.Api.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "OMS.WMS.StockTicket.Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 WORKDIR /app
