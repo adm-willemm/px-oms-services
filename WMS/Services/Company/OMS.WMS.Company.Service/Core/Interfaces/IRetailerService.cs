@@ -26,4 +26,6 @@ public interface IRetailerService
     Task<IEnumerable<ITCRiskType>> GetITCRiskTypes();
     Task<IEnumerable<OnlineType>> GetOnlineTypes();
     Task<IEnumerable<CashingType>> GetCashingTypes();
+
+    Task<RetailerTeller> GetRetailerTellerById(Guid id);
 }
