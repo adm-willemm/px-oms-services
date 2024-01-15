@@ -118,6 +118,12 @@ public class InventoryService : IInventoryService
         {
             predicate = predicate.And(e => e.Warehouse.Description.Contains(filter.WarehouseDescription));
         }
+
+        if (!string.IsNullOrEmpty(filter.ProductDescription))
+        {
+            predicate = predicate.And(e => e.Product.Description.Contains(filter.ProductDescription));
+        }
+
         if (filter.ProductId.HasValue && filter.ProductId != Guid.Empty)
         {
             predicate = predicate.And(e => e.ProductId == filter.ProductId);
@@ -134,27 +140,63 @@ public class InventoryService : IInventoryService
         {
             predicate = predicate.And(e => filter.InventoryStatusId.Contains(e.InventoryStatusId));
         }
-        if (filter.DatePurchased != null && filter.DatePurchased.Length == 2)
+
+        if (filter.DatePurchased != null)
         {
-            if (filter.DatePurchased[0] < filter.DatePurchased[1])
-                predicate = predicate.And(e => e.DatePurchased >= filter.DatePurchased[0] & e.DatePurchased <= filter.DatePurchased[1]);
-            else
-                predicate = predicate.And(e => e.DatePurchased >= filter.DatePurchased[1] & e.DatePurchased <= filter.DatePurchased[0]);
+            int counter = 0;
+            foreach (var datePurchased in filter.DatePurchased)
+            {
+                var dayAddOffset = datePurchased.Value.AddDays(1); //DateTimeOffset
+
+                if (counter > 0)
+                {
+                    predicate = predicate.Or(e => e.DatePurchased >= datePurchased & e.DatePurchased < dayAddOffset);
+
+                }
+                else
+                {
+                    predicate = predicate.And(e => e.DatePurchased >= datePurchased & e.DatePurchased < dayAddOffset);
+                }
+                counter++;
+            }
         }
-        if (filter.InvoiceAmount != null && filter.InvoiceAmount.Length == 2 && filter.InvoiceAmount.All(e => e != 0))
+
+        if (filter.InvoiceAmount != null)
         {
-            if (filter.InvoiceAmount[0] < filter.InvoiceAmount[1])
-                predicate = predicate.And(e => e.InvoiceAmount >= filter.InvoiceAmount[0] & e.InvoiceAmount <= filter.InvoiceAmount[1]);
-            else
-                predicate = predicate.And(e => e.InvoiceAmount >= filter.InvoiceAmount[1] & e.InvoiceAmount <= filter.InvoiceAmount[0]);
+            int counter = 0;
+            foreach (var invoiceAmount in filter.InvoiceAmount)
+            {
+                if (counter > 0)
+                {
+                    predicate = predicate.Or(e => e.InvoiceAmount >= invoiceAmount & e.InvoiceAmount <= invoiceAmount);
+
+                }
+                else
+                {
+                    predicate = predicate.And(e => e.InvoiceAmount >= invoiceAmount & e.InvoiceAmount <= invoiceAmount);
+                }
+                counter++;
+            }
         }
-        if (filter.UnitPrice != null && filter.UnitPrice.Length == 2 && filter.UnitPrice.All(e => e != 0))
+
+        if (filter.UnitPrice != null)
         {
-            if (filter.UnitPrice[0] < filter.UnitPrice[1])
-                predicate = predicate.And(e => e.UnitPrice >= filter.UnitPrice[0] & e.UnitPrice <= filter.UnitPrice[1]);
-            else
-                predicate = predicate.And(e => e.UnitPrice >= filter.UnitPrice[1] & e.UnitPrice <= filter.UnitPrice[0]);
+            int counter = 0;
+            foreach (var unitPrice in filter.UnitPrice)
+            {
+                if (counter > 0)
+                {
+                    predicate = predicate.Or(e => e.UnitPrice >= unitPrice & e.UnitPrice <= unitPrice);
+
+                }
+                else
+                {
+                    predicate = predicate.And(e => e.UnitPrice >= unitPrice & e.UnitPrice <= unitPrice);
+                }
+                counter++;
+            }
         }
+
         if (!string.IsNullOrEmpty(filter.SerialNumber))
         {
             predicate = predicate.And(e => e.SerialNumber.Contains(filter.SerialNumber));
