@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "OMS.WMS.StockTicket.API.New": {
+    "OMS.WMS.StockTicket.Api": {
       "commandName": "Project",
       "launchBrowser": true,
       "launchUrl": "swagger",
