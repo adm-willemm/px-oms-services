@@ -81,7 +81,7 @@ public class RetailerService : IRetailerService
         => await _repositoryTerminal.GetSingleAsync(filter: x => x.TerminalNumber == terminalNumber);
 
     public async Task<RetailerTerminal> GetRetailerTerminalById(Guid terminalId)
-        => await _repositoryTerminal.GetSingleAsync(filter: x => x.Id == terminalId);
+        => await _repositoryTerminal.GetSingleAsync(filter: x => x.Id == terminalId, includeFunc: query => query.Include(x => x.Company).Include(x => x.TerminalType));
 
     public async Task<RetailerProfile> CreateRetailerProfile(RetailerProfile model)
         => await _repository.InsertAsync(model);
