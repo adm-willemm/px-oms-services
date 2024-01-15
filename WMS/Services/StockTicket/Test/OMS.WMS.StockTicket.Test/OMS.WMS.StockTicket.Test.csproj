@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\OMS.WMS.Services.StockTicket\OMS.WMS.Services.StockTicket.csproj" />
-    <ProjectReference Include="..\..\OMS.WMS.StockTicket.API.New\OMS.WMS.StockTicket.Api.csproj" />
+    <ProjectReference Include="..\..\OMS.WMS.StockTicket.Api\OMS.WMS.StockTicket.Api.csproj" />
   </ItemGroup>
 
 </Project>
