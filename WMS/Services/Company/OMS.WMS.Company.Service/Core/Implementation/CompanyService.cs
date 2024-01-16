@@ -281,6 +281,8 @@ public class CompanyService : ICompanyService
 
     public async Task<IEnumerable<BusinessCategory>> GetBusinessCategories()
         => await _businessCategoriesService.GetAsync(filter: e => e.IsActive);
+    public async Task<IEnumerable<CompanyStatus>> GetCompanyStatuses()
+        => await _context.CompanyStatuses.Where(e => e.IsActive).ToListAsync();
     public async Task<Address> GetCompanyAddress(Guid companyId)
         => await _companyAddressesService.GetSingleAsync(
                             includeFunc: query => query.Include(e => e.Company).Include(e => e.AddressType),
