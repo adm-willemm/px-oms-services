@@ -2,7 +2,7 @@
 
 public enum CompanyContextIdFilter
 {
-    Any,
+    Company,
     Retailer,
     Supplier,
     Courier

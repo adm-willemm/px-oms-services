@@ -135,12 +135,26 @@ public class CompanyService : ICompanyService
             
         }
 
-        var countOfSavedEntities = await _context.SaveChangesAsync();
-
-        if (countOfSavedEntities == 2)
+        if (model.ContextId != null)
         {
-            return model;
-        }   
+            if (model.ContextId == ((int)CompanyContextIdFilter.Company))
+            {
+                var countOfSavedEntities = await _context.SaveChangesAsync();
+                if (countOfSavedEntities == 1)
+                {
+                    return model;
+                }
+            }
+            else
+            {
+                var countOfSavedEntities = await _context.SaveChangesAsync();
+
+                if (countOfSavedEntities == 2)
+                {
+                    return model;
+                }
+            }
+        }
 
         return null;
     }
