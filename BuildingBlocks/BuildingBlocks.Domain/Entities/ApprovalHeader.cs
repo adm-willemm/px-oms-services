@@ -33,6 +33,8 @@ public partial class ApprovalHeader
 
     public virtual ApprovalType ApprovalType { get; set; } = null!;
 
+    public virtual CompanyApprovalHeader? CompanyApprovalHeader { get; set; }
+
     public virtual JobCardApprovalHeader? JobCardApprovalHeader { get; set; }
 
     public virtual ICollection<StockTakeApproval> StockTakeApprovals { get; } = new List<StockTakeApproval>();

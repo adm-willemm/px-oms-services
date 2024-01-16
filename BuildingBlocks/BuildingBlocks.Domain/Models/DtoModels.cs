@@ -69,6 +69,7 @@ public class ApprovalEvidenceDto : BaseDtoType<ApprovalEvidenceDto, Entities.App
     public IList<ApprovalEvidenceStatusChangeDto> ApprovalEvidenceStatusChanges { get; set; } = new List<ApprovalEvidenceStatusChangeDto>();
     public ApprovalHeaderDto ApprovalHeader { get; set; } = null!;
     public ApprovalRequiredAuthDto ApprovalRequiredAuth { get; set; } = null!;
+    public IList<CompanyApprovalDto> CompanyApprovals { get; } = new List<CompanyApprovalDto>();
     public IList<JobCardApprovalDto> JobCardApprovals { get; set; } = new List<JobCardApprovalDto>();
     public IList<StockTakeApprovalDto> StockTakeApprovals { get; set; } = new List<StockTakeApprovalDto>();
     public IList<StockTicketApprovalDto> StockTicketApprovals { get; set; } = new List<StockTicketApprovalDto>();
@@ -109,6 +110,7 @@ public class ApprovalHeaderDto : BaseDtoType<ApprovalHeaderDto, Entities.Approva
     public IList<ApprovalEvidenceDto> ApprovalEvidences { get; set; } = new List<ApprovalEvidenceDto>();
     public IList<ApprovalRequiredAuthDto> ApprovalRequiredAuths { get; set; } = new List<ApprovalRequiredAuthDto>();
     public ApprovalTypeDto ApprovalType { get; set; } = null!;
+    public CompanyApprovalHeaderDto? CompanyApprovalHeader { get; set; }
     public JobCardApprovalHeaderDto? JobCardApprovalHeader { get; set; }
     public IList<StockTakeApprovalDto> StockTakeApprovals { get; set; } = new List<StockTakeApprovalDto>();
     public StockTicketApprovalHeaderDto? StockTicketApprovalHeader { get; set; }
@@ -165,6 +167,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public Guid? ParentCompanyId { get; set; }    
     public Guid? BillToParentCompanyId { get; set; }
     public int ContextId { get; set; } = 0;
+    public int CompanyStatusId { get; set; }
     public int CompanyTypeId { get; set; }
     public string CKRegNo { get; set; } = null!;
     public string Code { get; set; } = null!;
@@ -173,7 +176,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public Guid? RegionId { get; set; }
     public int RouteId { get; set; }
     public string RefCompanyId { get; set; } = null!;
-    public int? BusinessCategoryId { get; set; } = null!;   
+    public int? BusinessCategoryId { get; set; } = null!;
     public bool IsVatRegistered { get; set; }
     public string VatRegNumber { get; set; } = null!;
     public string TaxName { get; set; } = null!;
@@ -204,7 +207,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     //public IList<CompanyContactPersonDto> CompanyContactPeople { get; set; } = new List<CompanyContactPersonDto>();
     [JsonIgnore]
     public IList<CompanyDocumentDto> CompanyDocuments { get; set; } = new List<CompanyDocumentDto>();
-
+    [JsonIgnore]
+    public CompanyStatusDto CompanyStatus { get; set; } = null!;
     [JsonIgnore]
     public CompanyTypeDto? CompanyType { get; set; }
     [JsonIgnore]
@@ -236,6 +240,22 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
+public class CompanyApprovalDto : BaseDtoType<CompanyApprovalDto, Entities.CompanyApproval>
+{
+    public Guid ApprovalHeaderId { get; set; }
+    public Guid ApprovalEvidenceId { get; set; }
+    public Guid CompanyId { get; set; }
+
+    public ApprovalEvidenceDto ApprovalEvidence { get; set; } = null!;
+    public CompanyApprovalHeaderDto ApprovalHeader { get; set; } = null!;
+}
+public class CompanyApprovalHeaderDto : BaseDtoType<CompanyApprovalHeaderDto, Entities.CompanyApprovalHeader>
+{
+    public Guid ApprovalHeaderId { get; set; }
+
+    public ApprovalHeader ApprovalHeader { get; set; } = null!;
+    public IList<CompanyApprovalDto> CompanyApprovals { get; } = new List<CompanyApprovalDto>();
+}
 public class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, Entities.CompanyBankDetail>
 {
 
@@ -251,7 +271,12 @@ public class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, Entities.C
 
     public bool IsVerified { get; set; }
 }
-
+public partial class CompanyDeltaSynchDto : BaseDtoType<CompanyDeltaSynchDto, Entities.CompanyDeltaSynch>
+{
+    public Guid CompanyId { get; set; }
+    public DateTime SynchDate { get; set; }
+    public bool IsComplete { get; set; }
+}
 public class CompanyDocumentDto : BaseDtoType<CompanyDocumentDto, Entities.CompanyDocument>
 {
     public Guid CompanyId { get; set; }
@@ -262,33 +287,37 @@ public class CompanyDocumentDto : BaseDtoType<CompanyDocumentDto, Entities.Compa
     public CompanyDto Company { get; set; } = null!;
     public DocumentDto Document { get; set; } = null!;
 }
+public class CompanyStatusDto : BaseDtoReferenceType<CompanyStatusDto, Entities.CompanyStatus>
+{
+}
 public class CompanyTypeDto : BaseDtoReferenceType<CompanyTypeDto, Entities.CompanyType>
 {
     [JsonIgnore]
     public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
 }
-
-
-public class OnlineTypeDto : BaseDtoReferenceType<OnlineTypeDto, Entities.OnlineType>
+public class CompanyWorkflowDto : BaseDtoType<CompanyWorkflowDto, Entities.CompanyWorkflow>
 {
-    public int Id { get; set; }
-
-    public string Code { get; set; } = null!;
-
+    public Guid WorkflowId { get; set; }
+    public string ProcessTypeCode { get; set; } = null!;
+    public int? ContextId { get; set; }
+    public int? FromStatusId { get; set; }
+    public int CompanyWorkflowActionId { get; set; }
+    public int ToStatusId { get; set; }
+    public bool RequireApproval { get; set; }
+    public string ExtendedActionTypeHandler { get; set; } = null!;
     public string Description { get; set; } = null!;
-
     public int SortId { get; set; }
 
-    public bool IsActive { get; set; }
-
-    public DateTimeOffset Created { get; set; }
-
-    public Guid CreatedBy { get; set; }
-
-    public DateTimeOffset? Modified { get; set; }
-
-    public Guid? ModifiedBy { get; set; }
-
+    public CompanyWorkflowActionDto CompanyWorkflowAction { get; set; } = null!;
+    public WorkflowDto Workflow { get; set; } = null!;
+}
+public class CompanyWorkflowActionDto : BaseDtoReferenceType<CompanyWorkflowActionDto, Entities.CompanyWorkflowAction>
+{
+    [JsonIgnore]
+    public IList<CompanyWorkflow> CompanyWorkflows { get; } = new List<CompanyWorkflow>();
+}
+public class OnlineTypeDto : BaseDtoReferenceType<OnlineTypeDto, Entities.OnlineType>
+{
     [JsonIgnore]
     public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
 }
@@ -1577,6 +1606,7 @@ public class StockTicketWorkflowDto : BaseDtoType<StockTicketWorkflowDto, Entiti
 }
 public class StockTicketWorkflowActionDto : BaseDtoReferenceType<StockTicketWorkflowActionDto, Entities.StockTicketWorkflowAction>
 {
+    [JsonIgnore]
     public IList<StockTicketWorkflowDto> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflowDto>();
 }
 public class StockTransactionDto : BaseDtoType<StockTransactionDto, Entities.StockTransaction>
@@ -1634,6 +1664,8 @@ public class TbldberrorLogDto
 }
 public class TerminalTypeDto : BaseDtoReferenceType<TerminalTypeDto, Entities.TerminalType>
 {
+    public bool IsDefault { get; set; } = false;
+
     [JsonIgnore]
     public IList<RetailerTerminalDto> RetailerTerminals { get; set; } = new List<RetailerTerminalDto>();
 }
@@ -1679,7 +1711,7 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     public bool AllowBinLocations { get; set; }
 
     [JsonIgnore]
-    public virtual PersonDto? Manager { get; set; }
+    public PersonDto? Manager { get; set; }
 }
 public class WarehouseBarcodeDto : BaseDtoType<WarehouseBarcodeDto, Entities.WarehouseBarcode>
 {
@@ -1756,13 +1788,15 @@ public class WorkflowDto : BaseDtoType<WorkflowDto, Entities.Workflow>
     [JsonIgnore]
     public IList<CRMCaseWorkflowDto> CRMCaseWorkflow { get; set; } = new List<CRMCaseWorkflowDto>();
     [JsonIgnore]
+    public IList<CompanyWorkflowDto> CompanyWorkflows { get; } = new List<CompanyWorkflowDto>();
+    [JsonIgnore]
     public WorkflowTypeDto? WorkflowType { get; set; } = null!;
 }
 public class WorkflowTypeDto : BaseDtoReferenceType<WorkflowTypeDto, Entities.WorkflowType>
 {
+    [JsonIgnore]
     public List<WorkflowDto> Workflows { get; set; } = new List<WorkflowDto>();
 }
-
 public class CurrencyDto : BaseDtoReferenceType<CurrencyDto, Entities.Currency>
 {
     public List<CurrencyDto> Currencies { get; set; } = new List<CurrencyDto>();

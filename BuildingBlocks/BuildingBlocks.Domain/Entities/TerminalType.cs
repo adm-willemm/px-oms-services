@@ -11,6 +11,8 @@ public partial class TerminalType
 
     public string Description { get; set; } = null!;
 
+    public bool IsDefault { get; set; }
+
     public int SortId { get; set; }
 
     public bool IsActive { get; set; }
