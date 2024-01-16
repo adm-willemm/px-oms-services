@@ -78,7 +78,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
-    public virtual DbSet<CRMTeam> CRMTeams { get; set; }    
+    public virtual DbSet<CRMTeam> CRMTeams { get; set; }
 
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
@@ -86,11 +86,23 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Company> Companies { get; set; }
 
+    public virtual DbSet<CompanyApproval> CompanyApprovals { get; set; }
+
+    public virtual DbSet<CompanyApprovalHeader> CompanyApprovalHeaders { get; set; }
+
     public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
+
+    public virtual DbSet<CompanyDeltaSynch> CompanyDeltaSynches { get; set; }
 
     public virtual DbSet<CompanyDocument> CompanyDocuments { get; set; }
 
+    public virtual DbSet<CompanyStatus> CompanyStatuses { get; set; }
+
     public virtual DbSet<CompanyType> CompanyTypes { get; set; }
+
+    public virtual DbSet<CompanyWorkflow> CompanyWorkflows { get; set; }
+
+    public virtual DbSet<CompanyWorkflowAction> CompanyWorkflowActions { get; set; }
 
     public virtual DbSet<ContactDetail> ContactDetails { get; set; }
 
@@ -878,7 +890,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("CRMTeamId", "PersonId").HasName("PK_CRMTeamMember_1");
                         j.ToTable("CRMTeamMember", "crm");
                     });
-        });                
+        });
 
         modelBuilder.Entity<CacheKey>(entity =>
         {
@@ -909,6 +921,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.CompanyName).HasMaxLength(150);
+            entity.Property(e => e.CompanyStatusId).HasDefaultValueSql("((1))");
             entity.Property(e => e.ContextId).HasDefaultValueSql("((0))");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.HeadOfficeCompId).HasMaxLength(50);
@@ -944,6 +957,11 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.BusinessCategory).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.BusinessCategoryId)
                 .HasConstraintName("FK_Company_BusinessCategory");
+
+            entity.HasOne(d => d.CompanyStatus).WithMany(p => p.Companies)
+                .HasForeignKey(d => d.CompanyStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Company_CompanyStatus");
 
             entity.HasOne(d => d.CompanyType).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.CompanyTypeId)
@@ -997,6 +1015,39 @@ public partial class OMSWMSDbContext : DbContext
                     });
         });
 
+        modelBuilder.Entity<CompanyApproval>(entity =>
+        {
+            entity.HasKey(e => new { e.ApprovalHeaderId, e.ApprovalEvidenceId, e.CompanyId });
+
+            entity.ToTable("CompanyApproval", "crm");
+
+            entity.Property(e => e.CompanyId).HasDefaultValueSql("(newsequentialid())");
+
+            entity.HasOne(d => d.ApprovalEvidence).WithMany(p => p.CompanyApprovals)
+                .HasForeignKey(d => d.ApprovalEvidenceId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyApproval_ApprovalEvidence");
+
+            entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.CompanyApprovals)
+                .HasForeignKey(d => d.ApprovalHeaderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyApproval_CompanyApprovalHeader");
+        });
+
+        modelBuilder.Entity<CompanyApprovalHeader>(entity =>
+        {
+            entity.HasKey(e => e.ApprovalHeaderId);
+
+            entity.ToTable("CompanyApprovalHeader", "crm");
+
+            entity.Property(e => e.ApprovalHeaderId).ValueGeneratedNever();
+
+            entity.HasOne(d => d.ApprovalHeader).WithOne(p => p.CompanyApprovalHeader)
+                .HasForeignKey<CompanyApprovalHeader>(d => d.ApprovalHeaderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyApprovalHeader_ApprovalHeader");
+        });
+
         modelBuilder.Entity<CompanyBankDetail>(entity =>
         {
             entity.ToTable("CompanyBankDetail", "crm");
@@ -1026,6 +1077,15 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_CompanyBankDetail_Company");
         });
 
+        modelBuilder.Entity<CompanyDeltaSynch>(entity =>
+        {
+            entity.ToTable("CompanyDeltaSynch", "crm");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.SynchDate).HasColumnType("datetime");
+        });
+
         modelBuilder.Entity<CompanyDocument>(entity =>
         {
             entity.HasKey(e => new { e.CompanyId, e.DocumentId });
@@ -1043,9 +1103,52 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_CompanyDocument_Document");
         });
 
+        modelBuilder.Entity<CompanyStatus>(entity =>
+        {
+            entity.ToTable("CompanyStatus", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<CompanyType>(entity =>
         {
             entity.ToTable("CompanyType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<CompanyWorkflow>(entity =>
+        {
+            entity.ToTable("CompanyWorkflow", "crm");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description)
+                .HasMaxLength(150)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.ExtendedActionTypeHandler)
+                .HasMaxLength(150)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.ProcessTypeCode).HasMaxLength(50);
+
+            entity.HasOne(d => d.CompanyWorkflowAction).WithMany(p => p.CompanyWorkflows)
+                .HasForeignKey(d => d.CompanyWorkflowActionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyWorkflow_CompanyWorkflowAction");
+
+            entity.HasOne(d => d.Workflow).WithMany(p => p.CompanyWorkflows)
+                .HasForeignKey(d => d.WorkflowId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyWorkflow_Workflow");
+        });
+
+        modelBuilder.Entity<CompanyWorkflowAction>(entity =>
+        {
+            entity.ToTable("CompanyWorkflowAction", "crm");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");

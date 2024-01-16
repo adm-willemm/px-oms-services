@@ -13,6 +13,8 @@ public partial class Company
 
     public int? ContextId { get; set; }
 
+    public int CompanyStatusId { get; set; }
+
     public int CompanyTypeId { get; set; }
 
     public string CKRegNo { get; set; } = null!;
@@ -104,6 +106,8 @@ public partial class Company
     public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; } = new List<CompanyBankDetail>();
 
     public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();
+
+    public virtual CompanyStatus CompanyStatus { get; set; } = null!;
 
     public virtual CompanyType CompanyType { get; set; } = null!;
 

@@ -37,6 +37,8 @@ public partial class ApprovalEvidence
 
     public virtual ApprovalRequiredAuth ApprovalRequiredAuth { get; set; } = null!;
 
+    public virtual ICollection<CompanyApproval> CompanyApprovals { get; } = new List<CompanyApproval>();
+
     public virtual ICollection<JobCardApproval> JobCardApprovals { get; } = new List<JobCardApproval>();
 
     public virtual ICollection<StockTakeApproval> StockTakeApprovals { get; } = new List<StockTakeApproval>();
