@@ -235,6 +235,11 @@ public class CompanyService : ICompanyService
             predicate = predicate.And(e => e.Id == filter.CompanyId.Value);
         }
 
+        if (filter.ContextId.HasValue && filter.ContextId.Value != null)
+        {
+            predicate = predicate.And(e => e.ContextId == filter.ContextId.Value);
+        }
+
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
             predicate = predicate.And(e =>
