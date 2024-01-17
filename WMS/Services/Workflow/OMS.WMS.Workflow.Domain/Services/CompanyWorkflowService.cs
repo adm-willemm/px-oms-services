@@ -35,7 +35,8 @@ public class CompanyWorkflowService : ICompanyWorkflowService
         var workflow = await _context.CompanyWorkflows
                                 .SingleAsync(e => 
                                         e.FromStatusId == instance.CompanyStatusId && 
-                                        e.CompanyWorkflowActionId == cmd.actid, token);
+                                        e.CompanyWorkflowActionId == cmd.actid &&
+                                        e.ProcessTypeCode == "COMP-VETTING", token);
 
         //  check if company has the first status entry
         if (!_context.CompanyStatusChanges.Any(e => e.CompanyId == cmd.cid))
