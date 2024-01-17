@@ -96,6 +96,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         {
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.CompanyType)
+                        .Include(c => c.CompanyStatus)
                         .Include(c => c.Addresses)                        
                         .Include(c => c.RetailerProfile)
                         .Include(c => c.Supplier)
