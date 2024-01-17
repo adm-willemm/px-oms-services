@@ -1,6 +1,7 @@
 ﻿
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.CaseManagement.Service.Filters;
@@ -272,7 +273,7 @@ public sealed class JobCardService : IJobCardService
 
         if (!string.IsNullOrEmpty(filter.CompanyName))
         {
-            predicate = predicate.And(e => e.CRMCase.Company.CompanyName == filter.CompanyName);
+            predicate = predicate.And(e => e.CRMCase.Company.CompanyName.Contains(filter.CompanyName));
         }
 
         if (filter.CRMCaseTypeId != null && filter.CRMCaseTypeId.HasValue)
