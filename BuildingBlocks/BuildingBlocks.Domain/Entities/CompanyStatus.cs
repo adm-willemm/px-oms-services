@@ -24,4 +24,10 @@ public partial class CompanyStatus
     public Guid? ModifiedBy { get; set; }
 
     public virtual ICollection<Company> Companies { get; } = new List<Company>();
+
+    public virtual ICollection<CompanyStatusChange> CompanyStatusChanges { get; } = new List<CompanyStatusChange>();
+
+    public virtual ICollection<CompanyWorkflow> CompanyWorkflowFromStatuses { get; } = new List<CompanyWorkflow>();
+
+    public virtual ICollection<CompanyWorkflow> CompanyWorkflowToStatuses { get; } = new List<CompanyWorkflow>();
 }

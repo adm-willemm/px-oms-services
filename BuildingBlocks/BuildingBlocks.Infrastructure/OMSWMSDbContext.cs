@@ -98,6 +98,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CompanyStatus> CompanyStatuses { get; set; }
 
+    public virtual DbSet<CompanyStatusChange> CompanyStatusChanges { get; set; }
+
     public virtual DbSet<CompanyType> CompanyTypes { get; set; }
 
     public virtual DbSet<CompanyWorkflow> CompanyWorkflows { get; set; }
@@ -1112,6 +1114,23 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<CompanyStatusChange>(entity =>
+        {
+            entity.ToTable("CompanyStatusChange", "crm");
+
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.Company).WithMany(p => p.CompanyStatusChanges)
+                .HasForeignKey(d => d.CompanyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyStatusChange_Company");
+
+            entity.HasOne(d => d.CompanyStatus).WithMany(p => p.CompanyStatusChanges)
+                .HasForeignKey(d => d.CompanyStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyStatusChange_CompanyStatus");
+        });
+
         modelBuilder.Entity<CompanyType>(entity =>
         {
             entity.ToTable("CompanyType", "crm");
@@ -1139,6 +1158,15 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CompanyWorkflowActionId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyWorkflow_CompanyWorkflowAction");
+
+            entity.HasOne(d => d.FromStatus).WithMany(p => p.CompanyWorkflowFromStatuses)
+                .HasForeignKey(d => d.FromStatusId)
+                .HasConstraintName("FK_CompanyWorkflow_CompanyStatus");
+
+            entity.HasOne(d => d.ToStatus).WithMany(p => p.CompanyWorkflowToStatuses)
+                .HasForeignKey(d => d.ToStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyWorkflow_CompanyStatus1");
 
             entity.HasOne(d => d.Workflow).WithMany(p => p.CompanyWorkflows)
                 .HasForeignKey(d => d.WorkflowId)

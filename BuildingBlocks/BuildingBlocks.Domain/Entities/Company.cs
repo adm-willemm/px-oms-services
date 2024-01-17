@@ -109,6 +109,8 @@ public partial class Company
 
     public virtual CompanyStatus CompanyStatus { get; set; } = null!;
 
+    public virtual ICollection<CompanyStatusChange> CompanyStatusChanges { get; } = new List<CompanyStatusChange>();
+
     public virtual CompanyType CompanyType { get; set; } = null!;
 
     public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();

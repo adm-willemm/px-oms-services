@@ -210,6 +210,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public CompanyStatusDto CompanyStatus { get; set; } = null!;
     [JsonIgnore]
+    public virtual ICollection<CompanyStatusChange> CompanyStatusChanges { get; } = new List<CompanyStatusChange>();
+    [JsonIgnore]
     public CompanyTypeDto? CompanyType { get; set; }
     [JsonIgnore]
     public CourierDto? Courier { get; set; }
@@ -289,6 +291,12 @@ public class CompanyDocumentDto : BaseDtoType<CompanyDocumentDto, Entities.Compa
 }
 public class CompanyStatusDto : BaseDtoReferenceType<CompanyStatusDto, Entities.CompanyStatus>
 {
+    public Guid CompanyId { get; set; }
+    public int CompanyStatusId { get; set; }
+    public bool IsDeleted { get; set; }
+}
+public class CompanyStatusChangeDto : BaseDtoReferenceType<CompanyStatusChangeDto, Entities.CompanyStatusChange>
+{
 }
 public class CompanyTypeDto : BaseDtoReferenceType<CompanyTypeDto, Entities.CompanyType>
 {
@@ -308,8 +316,10 @@ public class CompanyWorkflowDto : BaseDtoType<CompanyWorkflowDto, Entities.Compa
     public string Description { get; set; } = null!;
     public int SortId { get; set; }
 
-    public CompanyWorkflowActionDto CompanyWorkflowAction { get; set; } = null!;
-    public WorkflowDto Workflow { get; set; } = null!;
+    //public CompanyWorkflowActionDto CompanyWorkflowAction { get; set; } = null!;
+    //public virtual CompanyStatus? FromStatus { get; set; }
+    //public virtual CompanyStatus ToStatus { get; set; } = null!;
+    //public WorkflowDto Workflow { get; set; } = null!;
 }
 public class CompanyWorkflowActionDto : BaseDtoReferenceType<CompanyWorkflowActionDto, Entities.CompanyWorkflowAction>
 {
