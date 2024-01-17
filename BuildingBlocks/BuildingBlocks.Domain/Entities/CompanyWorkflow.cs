@@ -41,5 +41,9 @@ public partial class CompanyWorkflow
 
     public virtual CompanyWorkflowAction CompanyWorkflowAction { get; set; } = null!;
 
+    public virtual CompanyStatus? FromStatus { get; set; }
+
+    public virtual CompanyStatus ToStatus { get; set; } = null!;
+
     public virtual Workflow Workflow { get; set; } = null!;
 }

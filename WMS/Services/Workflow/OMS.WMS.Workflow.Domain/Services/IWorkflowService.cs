@@ -1,10 +1,7 @@
-﻿
-namespace OMS.WMS.Workflow.Service.Core.Interfaces;
+﻿namespace OMS.WMS.Workflow.Domain.Services;
+
 using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Models;
-using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Domain.Filters;
-using OMS.WMS.Workflow.Data.Models.Responses.StockTickes;
 
 public interface IWorkflowService
 {
@@ -20,7 +17,7 @@ public interface IWorkflowService
 
     Task<IEnumerable<StockTicketWorkflow>> GetStockTicketWorkflowsByProcessTypeCodeAndFromStatusId(string processTypeCode, int fromStatusId);
 
-    Task<IEnumerable<StockTicketWorkflow>> GetStockTicketWorkflows(BuildingBlocks.Domain.Filters.GetStockTicketWorkflowsFilter filter, CancellationToken token = default);
+    Task<IEnumerable<StockTicketWorkflow>> GetStockTicketWorkflows(GetStockTicketWorkflowsFilter filter, CancellationToken token = default);
 
     Task<IEnumerable<StockTicketWorkflowAction>> GetStockTicketWorkflowActions();
 
@@ -28,7 +25,7 @@ public interface IWorkflowService
 
     Task<IEnumerable<CRMCaseWorkflow>> GetCRMCaseWorkflowsByStepNameAndFromStatusId(string stepName, int fromStatusId);
 
-    Task<IEnumerable<CRMCaseWorkflow>> GetCRMCaseWorkflows(BuildingBlocks.Domain.Filters.GetCRMCaseWorkflowsFilter filter, CancellationToken token = default);
+    Task<IEnumerable<CRMCaseWorkflow>> GetCRMCaseWorkflows(GetCRMCaseWorkflowsFilter filter, CancellationToken token = default);
 
     Task<StockTicketStatusChange> AddStockTicketStatusChangeAsync(StockTicketStatusChange statusChange);
     Task<CRMCaseStatusChange> AddCaseStatusChangeAsync(CRMCaseStatusChange statusChange);
@@ -37,5 +34,5 @@ public interface IWorkflowService
 
     Task<JobCardStatusChange> AddJobCardStatusChangeAsync(JobCardStatusChange statusChange);
 
-    Task<IEnumerable<ActionResponse>> GetStockTicketWorkflowActions(Guid stockTickeId);
+    Task<IEnumerable<Models.Responses.ActionResponse>> GetStockTicketWorkflowActions(Guid stockTickeId);
 }

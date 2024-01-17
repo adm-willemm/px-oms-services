@@ -1,25 +1,20 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using OMS.WMS.Data;
 
-namespace OMS.WMS.Workflow.Service.Core.Implementation;
+namespace OMS.WMS.Workflow.Domain.Services;
+
+using System.Linq.Expressions;
+using System.Threading;
+using System.Collections.Generic;
 
 using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Domain.Entities;
-using BuildingBlocks.Domain.Models;
-using System.Linq.Expressions;
-using MongoDB.Driver.Core.Operations;
-using System.Threading;
-using System.Collections.Generic;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
-using BuildingBlocks.Domain.Enums;
-using OMS.WMS.Workflow.Service.Core.Interfaces;
 using BuildingBlocks.Domain.Filters;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
-using OMS.WMS.Workflow.Data.Models.Responses.StockTickes;
 
 public class WorkflowService : IWorkflowService
 {
-    private readonly OMSWMSDbContext _context;
+    private readonly Data.OMSWMSDbContext _context;
     private readonly IRepositoryService<Workflow> _workflowService;
     private readonly IRepositoryService<WorkflowType> _workflowTypeService;
     private readonly IRepositoryService<StockTicketWorkflowAction> _stockTicketWorkflowActionService;
@@ -28,7 +23,7 @@ public class WorkflowService : IWorkflowService
     private readonly IRepositoryService<StockTicket> _stockTicketService;
 
     public WorkflowService(
-            OMSWMSDbContext context,
+            Data.OMSWMSDbContext context,
             IRepositoryService<Workflow> workflowService,
             IRepositoryService<WorkflowType> workflowTypeService,
             IRepositoryService<StockTicketWorkflowAction> stockTicketWorkflowActionService,
@@ -234,7 +229,7 @@ public class WorkflowService : IWorkflowService
         var result = await _context.JobCardStatusChanges.AddAsync(statusChange);
         return result.Entity;
     }
-    public async Task<IEnumerable<ActionResponse>> GetStockTicketWorkflowActions(Guid stockTicketId)
+    public async Task<IEnumerable<Models.Responses.ActionResponse>> GetStockTicketWorkflowActions(Guid stockTicketId)
     {
         var stockTicket = await _stockTicketService.GetByKeyAsync(a => a.Id == stockTicketId);
         if (stockTicket != null)
@@ -242,16 +237,16 @@ public class WorkflowService : IWorkflowService
             var query = from m in _context.StockTicketWorkflows.Include("StockTicketWorkflowAction")
                         where m.IsActive == true && m.NoteTypeId == stockTicket.StockTicketTypeId
                         && m.FromStatusId == stockTicket.StockTicketStatusId
-                        select new ActionResponse
+                        select new Models.Responses.ActionResponse
                         {
                             Id = m.StockTicketWorkflowAction.Id,
                             Description = m.StockTicketWorkflowAction.Description
                         };
 
-           return await query.ToListAsync();
+            return await query.ToListAsync();
         }
 
-        return new List<ActionResponse>();
+        return new List<Models.Responses.ActionResponse>();
     }
 
 }

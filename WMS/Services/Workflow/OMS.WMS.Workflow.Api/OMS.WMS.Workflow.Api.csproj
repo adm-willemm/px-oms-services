@@ -21,7 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
-    <ProjectReference Include="..\OMS.WMS.Workflow.Service\OMS.WMS.Workflow.Service.csproj" />
+    <ProjectReference Include="..\OMS.WMS.Workflow.Domain\OMS.WMS.Workflow.Domain.csproj" />
   </ItemGroup>
 
 </Project>

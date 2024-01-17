@@ -7,18 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MediatR" Version="12.1.1" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\..\..\..\BuildingBlocks\BuildingBlocks.Infrastructure\BuildingBlocks.Infrastructure.csproj" />
-    <ProjectReference Include="..\OMS.WMS.Workflow.Data\OMS.WMS.Workflow.Data.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Command\CRMCase\" />
-    <Folder Include="Handler\CRMCase\" />
-    <Folder Include="Query\CRMCase\" />
   </ItemGroup>
 
 </Project>

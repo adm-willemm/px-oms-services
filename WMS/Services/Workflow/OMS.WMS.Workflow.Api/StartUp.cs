@@ -17,9 +17,8 @@ using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.MappingManager;
 
 using BuildingBlocks.Domain.Constants;
-using OMS.WMS.Workflow.Service.Handler.StockTicket;
-using OMS.WMS.Workflow.Service.Core.Interfaces;
-using OMS.WMS.Workflow.Service.Core.Implementation;
+using OMS.WMS.Workflow.Domain.Services;
+using OMS.WMS.Workflow.Domain.Models.Handlers;
 
 public class StartUp
 {
@@ -38,7 +37,10 @@ public class StartUp
         services.RegisterDatabaseService(_config);
         services.AddMapster(maxDepth: 2, withPreserve: false);
         services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
+        
         services.AddTransient<IWorkflowService, WorkflowService>();
+        services.AddTransient<ICompanyWorkflowService, CompanyWorkflowService>();
+        
         services.AddTransient<IReportManager, ReportManager>();
         services.AddAuthorization();
 

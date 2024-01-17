@@ -1,4 +1,4 @@
-﻿namespace OMS.WMS.Workflow.Data.Models.Responses.StockTickes;
+﻿namespace OMS.WMS.Workflow.Domain.Models.Responses;
 
 public record ActionResponse
 {

@@ -1,9 +1,9 @@
 ﻿using BuildingBlocks.Domain.Models.Response;
 using MediatR;
-using OMS.WMS.Workflow.Service.Core.Interfaces;
-using OMS.WMS.Workflow.Service.Query.StockTicket;
+using OMS.WMS.Workflow.Domain.Models.Queries;
+using OMS.WMS.Workflow.Domain.Services;
 
-namespace OMS.WMS.Workflow.Service.Handler.StockTicket;
+namespace OMS.WMS.Workflow.Domain.Models.Handlers;
 
 public class GetStockTicketWorkflowsByProcessTypeCodeAndFromStatusIdHandler : IRequestHandler<GetStockTicketWorkflowsByProcessTypeCodeAndFromStatusIdQuery, OMSResponse>
 {
