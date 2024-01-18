@@ -209,24 +209,28 @@ public class WorkflowService : IWorkflowService
     public async Task<StockTicketStatusChange> AddStockTicketStatusChangeAsync(StockTicketStatusChange statusChange)
     {
         var result = await _context.StockTicketStatusChanges.AddAsync(statusChange);
+        await _context.SaveChangesAsync();
         return result.Entity;
     }
 
     public async Task<CRMCaseStatusChange> AddCaseStatusChangeAsync(CRMCaseStatusChange statusChange)
     {
         var result = await _context.CRMCaseStatusChanges.AddAsync(statusChange);
+        await _context.SaveChangesAsync();
         return result.Entity;
     }
 
     public async Task<ApprovalEvidenceStatusChange> AddApprovalEvidenceStatusChangeAsync(ApprovalEvidenceStatusChange statusChange)
     {
         var result = await _context.ApprovalEvidenceStatusChanges.AddAsync(statusChange);
+        await _context.SaveChangesAsync();
         return result.Entity;
     }
 
     public async Task<JobCardStatusChange> AddJobCardStatusChangeAsync(JobCardStatusChange statusChange)
     {
         var result = await _context.JobCardStatusChanges.AddAsync(statusChange);
+        await _context.SaveChangesAsync();
         return result.Entity;
     }
     public async Task<IEnumerable<Models.Responses.ActionResponse>> GetStockTicketWorkflowActions(Guid stockTicketId)
