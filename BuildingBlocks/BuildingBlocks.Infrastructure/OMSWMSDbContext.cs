@@ -86,8 +86,6 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Company> Companies { get; set; }
 
-    public virtual DbSet<CompanyApproval> CompanyApprovals { get; set; }
-
     public virtual DbSet<CompanyApprovalHeader> CompanyApprovalHeaders { get; set; }
 
     public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
@@ -389,7 +387,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.ApprovalEvidences)
                 .HasForeignKey(d => d.ApprovalHeaderId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ApprovalEvidence_ApprovalHeader");
+                .HasConstraintName("FK_ApprovalEvidence_ApprovalHeader2");
 
             entity.HasOne(d => d.ApprovalRequiredAuth).WithMany(p => p.ApprovalEvidences)
                 .HasForeignKey(d => d.ApprovalRequiredAuthId)
@@ -457,6 +455,11 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.Warehouse).WithMany(p => p.ApprovalHeaders)
                 .HasForeignKey(d => d.WarehouseId)
                 .HasConstraintName("FK_ApprovalHeader_Warehouse");
+
+            entity.HasOne(d => d.WorkflowType).WithMany(p => p.ApprovalHeaders)
+                .HasForeignKey(d => d.WorkflowTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_ApprovalHeader_WorkflowType");
         });
 
         modelBuilder.Entity<ApprovalRequiredAuth>(entity =>
@@ -1017,25 +1020,6 @@ public partial class OMSWMSDbContext : DbContext
                     });
         });
 
-        modelBuilder.Entity<CompanyApproval>(entity =>
-        {
-            entity.HasKey(e => new { e.ApprovalHeaderId, e.ApprovalEvidenceId, e.CompanyId });
-
-            entity.ToTable("CompanyApproval", "crm");
-
-            entity.Property(e => e.CompanyId).HasDefaultValueSql("(newsequentialid())");
-
-            entity.HasOne(d => d.ApprovalEvidence).WithMany(p => p.CompanyApprovals)
-                .HasForeignKey(d => d.ApprovalEvidenceId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CompanyApproval_ApprovalEvidence");
-
-            entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.CompanyApprovals)
-                .HasForeignKey(d => d.ApprovalHeaderId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CompanyApproval_CompanyApprovalHeader");
-        });
-
         modelBuilder.Entity<CompanyApprovalHeader>(entity =>
         {
             entity.HasKey(e => e.ApprovalHeaderId);
@@ -1043,11 +1027,17 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("CompanyApprovalHeader", "crm");
 
             entity.Property(e => e.ApprovalHeaderId).ValueGeneratedNever();
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
 
             entity.HasOne(d => d.ApprovalHeader).WithOne(p => p.CompanyApprovalHeader)
                 .HasForeignKey<CompanyApprovalHeader>(d => d.ApprovalHeaderId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyApprovalHeader_ApprovalHeader");
+
+            entity.HasOne(d => d.Company).WithMany(p => p.CompanyApprovalHeaders)
+                .HasForeignKey(d => d.CompanyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyApprovalHeader_Company");
         });
 
         modelBuilder.Entity<CompanyBankDetail>(entity =>

@@ -103,6 +103,8 @@ public partial class Company
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
+    public virtual ICollection<CompanyApprovalHeader> CompanyApprovalHeaders { get; } = new List<CompanyApprovalHeader>();
+
     public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; } = new List<CompanyBankDetail>();
 
     public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();

@@ -7,6 +7,8 @@ public partial class ApprovalHeader
 {
     public Guid Id { get; set; }
 
+    public int WorkflowTypeId { get; set; }
+
     public Guid? WarehouseId { get; set; }
 
     public int ApprovalTypeId { get; set; }
@@ -42,4 +44,6 @@ public partial class ApprovalHeader
     public virtual StockTicketApprovalHeader? StockTicketApprovalHeader { get; set; }
 
     public virtual Warehouse? Warehouse { get; set; }
+
+    public virtual WorkflowType WorkflowType { get; set; } = null!;
 }

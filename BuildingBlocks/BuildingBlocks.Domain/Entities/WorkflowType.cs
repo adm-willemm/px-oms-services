@@ -23,5 +23,7 @@ public partial class WorkflowType
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual ICollection<ApprovalHeader> ApprovalHeaders { get; } = new List<ApprovalHeader>();
+
     public virtual ICollection<Workflow> Workflows { get; } = new List<Workflow>();
 }
