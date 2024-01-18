@@ -212,7 +212,50 @@ public sealed class JobCardService : IJobCardService
 
     public async Task<PageData<JobCard>> GetJobCardsAsync(PaginationModel Pagination, Filters.GetJobCardsFilter filter, CancellationToken token = default)
     {
-        Expression<Func<JobCard, bool>> query_filter = BuildFilterParams(filter, _personRepository);
+        List<Guid> listOfPersonIds = new List<Guid>();
+        if (filter != null)
+        {
+            if (!string.IsNullOrEmpty(filter.FirstName))
+            {
+                var people = await _personRepository.GetAsync(c => c.FirstName.Contains(filter.FirstName));
+                if (people != null)
+                {
+                     listOfPersonIds.AddRange(people.Select(p => p.Id).ToList());
+                }
+            }
+
+            if (!string.IsNullOrEmpty(filter.Surname))
+            {
+                var people = await _personRepository.GetAsync(c => c.Surname.Contains(filter.Surname));
+                if (people != null)
+                {
+                    foreach(var personId in people.Select(p => p.Id).ToList())
+                    {
+                        if (!listOfPersonIds.Contains(personId))
+                        {
+                            listOfPersonIds.Add(personId);
+                        } 
+                    }
+                }
+            }
+
+            if (!string.IsNullOrEmpty(filter.IDNumber))
+            {
+                var people = await _personRepository.GetAsync(c => c.IDNumber == filter.IDNumber);
+                if (people != null)
+                {
+                    foreach (var personId in people.Select(p => p.Id).ToList())
+                    {
+                        if (!listOfPersonIds.Contains(personId))
+                        {
+                            listOfPersonIds.Add(personId);
+                        }
+                    }
+                }
+            }
+        }
+
+        Expression<Func<JobCard, bool>> query_filter = BuildFilterParams(filter, listOfPersonIds);
         return await _jobCardRepository.GetPagedAsync(
                                 Pagination, query_filter,
                                 query => query.Include(e => e.CRMCase)
@@ -224,7 +267,7 @@ public sealed class JobCardService : IJobCardService
                                 Pagination.SortBy, token);
     }
 
-    private static Expression<Func<JobCard, bool>> BuildFilterParams(GetJobCardsFilter filter, IRepositoryService<Person> personRepository)
+    private static Expression<Func<JobCard, bool>> BuildFilterParams(GetJobCardsFilter filter, List<Guid> listOfPersonIds)
     {
         if (filter == null || !filter.MustApplyFilter())
             return null;
@@ -311,32 +354,10 @@ public sealed class JobCardService : IJobCardService
             predicate = predicate.And(e => e.CRMCase.CustReferenceNo == filter.CRMCustReferenceNo);
         }
 
-        if (!string.IsNullOrEmpty(filter.FirstName))
+        if (!string.IsNullOrEmpty(filter.FirstName) || !string.IsNullOrEmpty(filter.Surname) || !string.IsNullOrEmpty(filter.IDNumber))
         {
-            var people = personRepository.GetAsync(c => c.FirstName.Contains(filter.FirstName)).Result;
-            if (people != null)
+            if (listOfPersonIds != null && listOfPersonIds.Count > 0)
             {
-                var listOfPersonIds = people.Select(p => p.Id).ToList();
-                predicate = predicate.And(e => listOfPersonIds.Contains(e.AssignedToId.Value));
-            }
-        }
-
-        if (!string.IsNullOrEmpty(filter.Surname))
-        {
-            var people = personRepository.GetAsync(c => c.Surname.Contains(filter.Surname)).Result;
-            if (people != null)
-            {
-                var listOfPersonIds = people.Select(p => p.Id).ToList();
-                predicate = predicate.And(e => listOfPersonIds.Contains(e.AssignedToId.Value));
-            }
-        }
-
-        if (!string.IsNullOrEmpty(filter.IDNumber))
-        {
-            var people = personRepository.GetAsync(c => c.IDNumber == filter.IDNumber).Result;
-            if (people != null)
-            {
-                var listOfPersonIds = people.Select(p => p.Id).ToList();
                 predicate = predicate.And(e => listOfPersonIds.Contains(e.AssignedToId.Value));
             }
         }
