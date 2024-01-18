@@ -52,7 +52,7 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
                                 StorageContext = command.request.StorageContext,
                                 ReferenceId = command.request.ReferenceId,
                                 DocumentStorageItems = command.request.DocumentStorageItems,
-                                HasErrors = command.request.DocumentStorageItems.Any(item => item.Exception == null)
+                                HasErrors = !command.request.DocumentStorageItems.Any(item => item.Exception == null)
                             };
     }
     /// <summary>
