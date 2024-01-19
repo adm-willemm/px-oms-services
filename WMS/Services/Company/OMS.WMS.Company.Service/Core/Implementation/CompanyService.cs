@@ -67,6 +67,7 @@ public class CompanyService : ICompanyService
             throw new ArgumentNullException(nameof(model));
 
         model.Id = Guid.NewGuid();
+        model.CompanyStatusId = (int)CompanyStatusEnum.InActive;
 
         await _context.Companies.AddAsync(model);
 

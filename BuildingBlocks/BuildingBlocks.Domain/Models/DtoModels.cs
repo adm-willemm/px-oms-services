@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Enums;
 using System.Text.Json.Serialization;
 
 namespace BuildingBlocks.Domain.Models;
@@ -168,7 +169,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public Guid? ParentCompanyId { get; set; }    
     public Guid? BillToParentCompanyId { get; set; }
     public int ContextId { get; set; } = 0;
-    public int CompanyStatusId { get; set; }
+    public int CompanyStatusId { get; set; } = (int)CompanyStatusEnum.InActive;
     public int CompanyTypeId { get; set; }
     public string CKRegNo { get; set; } = null!;
     public string Code { get; set; } = null!;
