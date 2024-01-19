@@ -67,7 +67,8 @@ public class CompanyService : ICompanyService
             throw new ArgumentNullException(nameof(model));
 
         model.Id = Guid.NewGuid();
-        model.CompanyStatusId = 1;
+
+        model.CompanyStatusId = (int)CompanyStatusEnum.InActive;
         model.IsActive = false;
 
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch()

@@ -1,6 +1,7 @@
 ﻿
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.CaseManagement.Service.Filters;
@@ -17,11 +18,14 @@ public sealed class JobCardService : IJobCardService
     private readonly IRepositoryService<JobCardOperatingTime> _jobCardOperatingTimeRepository;
     private readonly IRepositoryService<CRMCase> _crmCaseRepository;
     private readonly IRepositoryService<Address> _addressRepository;
+    private readonly IRepositoryService<Person> _personRepository;
+
 
 
     public JobCardService(IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
         IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository, IRepositoryService<JobCardOperatingTime> jobCardOperatingTimeRepository,
-        IRepositoryService<CRMCase> crmCaseRepository, IRepositoryService<Address> addressRepository)
+        IRepositoryService<CRMCase> crmCaseRepository, IRepositoryService<Address> addressRepository,
+        IRepositoryService<Person> personRepository)
     {
         _jobCardRepository = jobCardRepository;
         _jobCardCaseDetailRepository = jobCardCaseDetailRepository;
@@ -29,6 +33,7 @@ public sealed class JobCardService : IJobCardService
         _jobCardOperatingTimeRepository = jobCardOperatingTimeRepository;
         _crmCaseRepository = crmCaseRepository;
         _addressRepository = addressRepository;
+        _personRepository = personRepository;
     }
 
     #region JobCard 
@@ -207,7 +212,50 @@ public sealed class JobCardService : IJobCardService
 
     public async Task<PageData<JobCard>> GetJobCardsAsync(PaginationModel Pagination, Filters.GetJobCardsFilter filter, CancellationToken token = default)
     {
-        Expression<Func<JobCard, bool>> query_filter = BuildFilterParams(filter);
+        List<Guid> listOfPersonIds = new List<Guid>();
+        if (filter != null)
+        {
+            if (!string.IsNullOrEmpty(filter.FirstName))
+            {
+                var people = await _personRepository.GetAsync(c => c.FirstName.Contains(filter.FirstName));
+                if (people != null)
+                {
+                     listOfPersonIds.AddRange(people.Select(p => p.Id).ToList());
+                }
+            }
+
+            if (!string.IsNullOrEmpty(filter.Surname))
+            {
+                var people = await _personRepository.GetAsync(c => c.Surname.Contains(filter.Surname));
+                if (people != null)
+                {
+                    foreach(var personId in people.Select(p => p.Id).ToList())
+                    {
+                        if (!listOfPersonIds.Contains(personId))
+                        {
+                            listOfPersonIds.Add(personId);
+                        } 
+                    }
+                }
+            }
+
+            if (!string.IsNullOrEmpty(filter.IDNumber))
+            {
+                var people = await _personRepository.GetAsync(c => c.IDNumber == filter.IDNumber);
+                if (people != null)
+                {
+                    foreach (var personId in people.Select(p => p.Id).ToList())
+                    {
+                        if (!listOfPersonIds.Contains(personId))
+                        {
+                            listOfPersonIds.Add(personId);
+                        }
+                    }
+                }
+            }
+        }
+
+        Expression<Func<JobCard, bool>> query_filter = BuildFilterParams(filter, listOfPersonIds);
         return await _jobCardRepository.GetPagedAsync(
                                 Pagination, query_filter,
                                 query => query.Include(e => e.CRMCase)
@@ -219,7 +267,7 @@ public sealed class JobCardService : IJobCardService
                                 Pagination.SortBy, token);
     }
 
-    private static Expression<Func<JobCard, bool>> BuildFilterParams(GetJobCardsFilter filter)
+    private static Expression<Func<JobCard, bool>> BuildFilterParams(GetJobCardsFilter filter, List<Guid> listOfPersonIds)
     {
         if (filter == null || !filter.MustApplyFilter())
             return null;
@@ -258,6 +306,60 @@ public sealed class JobCardService : IJobCardService
         if (!string.IsNullOrEmpty(filter.Description))
         {
             predicate = predicate.And(e => e.JobCardCaseDetail.Description.Contains(filter.Description));
+        }
+
+
+        if (!string.IsNullOrEmpty(filter.CompanyCKRegNo))
+        {
+            predicate = predicate.And(e => e.CRMCase.Company.CKRegNo == filter.CompanyCKRegNo);
+        }
+
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.CRMCase.Company.CompanyName.Contains(filter.CompanyName));
+        }
+
+        if (filter.CRMCaseTypeId != null && filter.CRMCaseTypeId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCase.CRMCaseTypeId == filter.CRMCaseTypeId.Value);
+        }
+
+        if (filter.CRMCaseStatusId != null && filter.CRMCaseStatusId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCase.CRMCaseStatusId == filter.CRMCaseStatusId.Value);
+        }
+
+        if (filter.CRMCaseServiceTypeId != null && filter.CRMCaseServiceTypeId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCase.CRMCaseServiceTypeId == filter.CRMCaseServiceTypeId.Value);
+        }
+
+        if (filter.CRMCaseRequestTypeId != null && filter.CRMCaseRequestTypeId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCase.CRMCaseRequestTypeId == filter.CRMCaseRequestTypeId.Value);
+        }
+
+        if (filter.CRMCaseCategoryId != null && filter.CRMCaseCategoryId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCase.CRMCaseCategoryId == filter.CRMCaseCategoryId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.CRMReferenceNo))
+        {
+            predicate = predicate.And(e => e.CRMCase.ReferenceNo == filter.CRMReferenceNo);
+        }
+
+        if (!string.IsNullOrEmpty(filter.CRMCustReferenceNo))
+        {
+            predicate = predicate.And(e => e.CRMCase.CustReferenceNo == filter.CRMCustReferenceNo);
+        }
+
+        if (!string.IsNullOrEmpty(filter.FirstName) || !string.IsNullOrEmpty(filter.Surname) || !string.IsNullOrEmpty(filter.IDNumber))
+        {
+            if (listOfPersonIds != null && listOfPersonIds.Count > 0)
+            {
+                predicate = predicate.And(e => listOfPersonIds.Contains(e.AssignedToId.Value));
+            }
         }
 
         return predicate;

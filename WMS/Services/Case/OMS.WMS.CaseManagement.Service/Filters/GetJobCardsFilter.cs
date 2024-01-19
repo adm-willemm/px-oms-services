@@ -13,6 +13,29 @@ public class GetJobCardsFilter
 
     public string Description { get; set; } = "";
 
+    public string CompanyCKRegNo { get; set; } = "";
+
+    public string CompanyName { get; set; } = "";
+
+    public int? CRMCaseTypeId { get; set; } = null;
+
+    public int? CRMCaseStatusId { get; set; } = null;
+
+    public int? CRMCaseServiceTypeId { get; set; } = null;
+
+    public int? CRMCaseRequestTypeId { get; set; } = null;
+
+    public int? CRMCaseCategoryId { get; set; } = null;
+
+    public string CRMReferenceNo { get; set; } = "";
+    public string CRMCustReferenceNo { get; set; } = "";
+
+    public string FirstName    { get; set; } = "";
+
+    public string Surname { get; set; } = "";
+
+    public string IDNumber { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
@@ -22,6 +45,18 @@ public class GetJobCardsFilter
             this.IsDeleted.HasValue ||
             (this.AssignedToId.HasValue && this.AssignedToId.Value != Guid.Empty)||
             (this.CurrentStatusId.HasValue && this.CurrentStatusId.Value > 0) ||
-            !string.IsNullOrEmpty(this.Description);
+            !string.IsNullOrEmpty(this.Description) ||
+            !string.IsNullOrEmpty(this.CompanyCKRegNo) ||
+            !string.IsNullOrEmpty(this.CompanyName) ||
+             (this.CRMCaseTypeId.HasValue && this.CRMCaseTypeId.Value != null) ||
+              (this.CRMCaseStatusId.HasValue && this.CRMCaseStatusId.Value != null) ||
+               (this.CRMCaseServiceTypeId.HasValue && this.CRMCaseServiceTypeId.Value != null) ||
+                (this.CRMCaseRequestTypeId.HasValue && this.CRMCaseRequestTypeId.Value != null) ||
+                 (this.CRMCaseCategoryId.HasValue && this.CRMCaseCategoryId.Value != null) ||
+                   !string.IsNullOrEmpty(this.CRMReferenceNo) ||
+            !string.IsNullOrEmpty(this.CRMCustReferenceNo) ||
+            !string.IsNullOrEmpty(this.FirstName) ||
+            !string.IsNullOrEmpty(this.Surname) ||
+            !string.IsNullOrEmpty(this.IDNumber);
     }
 }

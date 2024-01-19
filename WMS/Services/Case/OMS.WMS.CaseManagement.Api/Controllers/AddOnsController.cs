@@ -103,5 +103,15 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var response = await _mediator.Send(new GetCrmCaseServiceTypeQuery());
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet("GetAllCaseStatuses")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CrmCaseStatusOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetCrmCaseStatuses()
+        {
+            var data = await _mediator.Send(new GetCrmCaseStatusesQuery());
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

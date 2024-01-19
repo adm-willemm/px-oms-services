@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Enums;
 using System.Text.Json.Serialization;
 
 namespace BuildingBlocks.Domain.Models;
@@ -69,7 +70,6 @@ public class ApprovalEvidenceDto : BaseDtoType<ApprovalEvidenceDto, Entities.App
     public IList<ApprovalEvidenceStatusChangeDto> ApprovalEvidenceStatusChanges { get; set; } = new List<ApprovalEvidenceStatusChangeDto>();
     public ApprovalHeaderDto ApprovalHeader { get; set; } = null!;
     public ApprovalRequiredAuthDto ApprovalRequiredAuth { get; set; } = null!;
-    public IList<CompanyApprovalDto> CompanyApprovals { get; } = new List<CompanyApprovalDto>();
     public IList<JobCardApprovalDto> JobCardApprovals { get; set; } = new List<JobCardApprovalDto>();
     public IList<StockTakeApprovalDto> StockTakeApprovals { get; set; } = new List<StockTakeApprovalDto>();
     public IList<StockTicketApprovalDto> StockTicketApprovals { get; set; } = new List<StockTicketApprovalDto>();
@@ -102,6 +102,7 @@ public class ApprovalEvidenceStatusChangeDto : BaseDtoType<ApprovalEvidenceStatu
 }
 public class ApprovalHeaderDto : BaseDtoType<ApprovalHeaderDto, Entities.ApprovalHeader>
 {
+    public int WorkflowTypeId { get; set; }
     public Guid? WarehouseId { get; set; }
     public int ApprovalTypeId { get; set; }
     public string? Description { get; set; }
@@ -115,6 +116,7 @@ public class ApprovalHeaderDto : BaseDtoType<ApprovalHeaderDto, Entities.Approva
     public IList<StockTakeApprovalDto> StockTakeApprovals { get; set; } = new List<StockTakeApprovalDto>();
     public StockTicketApprovalHeaderDto? StockTicketApprovalHeader { get; set; }
     public WarehouseDto? Warehouse { get; set; }
+    public WorkflowTypeDto WorkflowType { get; set; } = null!;
 }
 public class ApprovalRequiredAuthDto : BaseDtoType<ApprovalRequiredAuthDto, Entities.ApprovalRequiredAuth>
 {
@@ -167,7 +169,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public Guid? ParentCompanyId { get; set; }    
     public Guid? BillToParentCompanyId { get; set; }
     public int ContextId { get; set; } = 0;
-    public int CompanyStatusId { get; set; }
+    public int CompanyStatusId { get; set; } = (int)CompanyStatusEnum.InActive;
     public int CompanyTypeId { get; set; }
     public string CKRegNo { get; set; } = null!;
     public string Code { get; set; } = null!;
@@ -200,6 +202,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
     [JsonIgnore]
+    public IList<CompanyApprovalHeaderDto> CompanyApprovalHeaders { get; } = new List<CompanyApprovalHeaderDto>();
+    [JsonIgnore]
     public IList<AddressDto> Addresses { get; set; } = new List<AddressDto>();
     [JsonIgnore]
     public IList<CompanyBankDetailDto> CompanyBankDetails { get; set; } = new List<CompanyBankDetailDto>();
@@ -208,9 +212,9 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<CompanyDocumentDto> CompanyDocuments { get; set; } = new List<CompanyDocumentDto>();
     [JsonIgnore]
-    public CompanyStatusDto CompanyStatus { get; set; } = null!;
+    public CompanyStatusDto? CompanyStatus { get; set; }
     [JsonIgnore]
-    public virtual ICollection<CompanyStatusChange> CompanyStatusChanges { get; } = new List<CompanyStatusChange>();
+    public virtual ICollection<CompanyStatusChangeDto> CompanyStatusChanges { get; } = new List<CompanyStatusChangeDto>();
     [JsonIgnore]
     public CompanyTypeDto? CompanyType { get; set; }
     [JsonIgnore]
@@ -242,21 +246,15 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
-public class CompanyApprovalDto : BaseDtoType<CompanyApprovalDto, Entities.CompanyApproval>
-{
-    public Guid ApprovalHeaderId { get; set; }
-    public Guid ApprovalEvidenceId { get; set; }
-    public Guid CompanyId { get; set; }
-
-    public ApprovalEvidenceDto ApprovalEvidence { get; set; } = null!;
-    public CompanyApprovalHeaderDto ApprovalHeader { get; set; } = null!;
-}
 public class CompanyApprovalHeaderDto : BaseDtoType<CompanyApprovalHeaderDto, Entities.CompanyApprovalHeader>
 {
     public Guid ApprovalHeaderId { get; set; }
+    public Guid CompanyId { get; set; }
 
-    public ApprovalHeader ApprovalHeader { get; set; } = null!;
-    public IList<CompanyApprovalDto> CompanyApprovals { get; } = new List<CompanyApprovalDto>();
+    [JsonIgnore]
+    public ApprovalHeaderDto ApprovalHeader { get; set; } = null!;
+    [JsonIgnore]
+    public CompanyDto Company { get; set; } = null!;
 }
 public class CompanyBankDetailDto : BaseDtoType<CompanyBankDetailDto, Entities.CompanyBankDetail>
 {
@@ -1804,6 +1802,8 @@ public class WorkflowDto : BaseDtoType<WorkflowDto, Entities.Workflow>
 }
 public class WorkflowTypeDto : BaseDtoReferenceType<WorkflowTypeDto, Entities.WorkflowType>
 {
+    [JsonIgnore]
+    public IList<ApprovalHeaderDto> ApprovalHeaders { get; } = new List<ApprovalHeaderDto>();
     [JsonIgnore]
     public List<WorkflowDto> Workflows { get; set; } = new List<WorkflowDto>();
 }
