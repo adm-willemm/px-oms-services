@@ -164,7 +164,7 @@ public class CompanyService : ICompanyService
             if (model.ContextId == ((int)CompanyContextIdFilter.Company))
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
-                if (countOfSavedEntities > 0)
+                if (countOfSavedEntities == 3)
                 {
                     return model;
                 }
@@ -173,7 +173,7 @@ public class CompanyService : ICompanyService
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
 
-                if (countOfSavedEntities > 0)
+                if (countOfSavedEntities == 4)
                 {
                     return model;
                 }
