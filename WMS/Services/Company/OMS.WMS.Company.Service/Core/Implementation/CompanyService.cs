@@ -147,12 +147,24 @@ public class CompanyService : ICompanyService
             
         }
 
+        _context.CompanyStatusChanges.Add(new CompanyStatusChange()
+        {
+            CompanyId = model.Id,
+            CompanyStatusId = model.CompanyStatusId,
+            CreatedBy = model.CreatedBy,
+            Created = model.Created,
+            IsActive = model.IsActive.Value,
+            Modified = model.Modified,
+            ModifiedBy = model.ModifiedBy,
+            IsDeleted = model.IsDeleted
+        });
+
         if (model.ContextId != null)
         {
             if (model.ContextId == ((int)CompanyContextIdFilter.Company))
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
-                if (countOfSavedEntities == 2)
+                if (countOfSavedEntities == 3)
                 {
                     return model;
                 }
@@ -161,7 +173,7 @@ public class CompanyService : ICompanyService
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
 
-                if (countOfSavedEntities == 2)
+                if (countOfSavedEntities == 4)
                 {
                     return model;
                 }
@@ -204,6 +216,28 @@ public class CompanyService : ICompanyService
     {        
         if (model == null)
             throw new ArgumentNullException(nameof(model));
+
+        var company = _context.Companies.Where(a => a.Id == model.Id).FirstOrDefault();
+
+        if (company != null)
+        {
+            if (company.CompanyStatusId != model.CompanyStatusId)
+            {
+                //Write to the table
+                _context.CompanyStatusChanges.Add(new CompanyStatusChange()
+                {
+                    CompanyId = model.Id,
+                    CompanyStatusId = model.CompanyStatusId,
+                    CreatedBy = model.CreatedBy,
+                    Created = model.Created,
+                    IsActive = model.IsActive.Value,
+                    Modified = model.Modified,
+                    ModifiedBy = model.ModifiedBy,
+                    IsDeleted = model.IsDeleted
+                });
+            }
+
+        }
 
         _context.Companies.Update(model);
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.Id, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
