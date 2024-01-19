@@ -147,12 +147,24 @@ public class CompanyService : ICompanyService
             
         }
 
+        _context.CompanyStatusChanges.Add(new CompanyStatusChange()
+        {
+            CompanyId = model.Id,
+            CompanyStatusId = model.CompanyStatusId,
+            CreatedBy = model.CreatedBy,
+            Created = model.Created,
+            IsActive = model.IsActive.Value,
+            Modified = model.Modified,
+            ModifiedBy = model.ModifiedBy,
+            IsDeleted = model.IsDeleted
+        });
+
         if (model.ContextId != null)
         {
             if (model.ContextId == ((int)CompanyContextIdFilter.Company))
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
-                if (countOfSavedEntities == 2)
+                if (countOfSavedEntities > 0)
                 {
                     return model;
                 }
@@ -161,7 +173,7 @@ public class CompanyService : ICompanyService
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
 
-                if (countOfSavedEntities == 2)
+                if (countOfSavedEntities > 0)
                 {
                     return model;
                 }
