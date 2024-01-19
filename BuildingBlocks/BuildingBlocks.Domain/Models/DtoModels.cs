@@ -211,7 +211,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<CompanyDocumentDto> CompanyDocuments { get; set; } = new List<CompanyDocumentDto>();
     [JsonIgnore]
-    public CompanyStatusDto CompanyStatus { get; set; } = null!;
+    public CompanyStatusDto? CompanyStatus { get; set; }
     [JsonIgnore]
     public virtual ICollection<CompanyStatusChangeDto> CompanyStatusChanges { get; } = new List<CompanyStatusChangeDto>();
     [JsonIgnore]
