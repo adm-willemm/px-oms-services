@@ -17,6 +17,7 @@ public class RetailerServiceTests
     private readonly Mock<IRepositoryService<OnlineType>> _repositoryOnlineTypeMock;
     private readonly Mock<IRepositoryService<CashingType>> _repositoryCashingTypeMock;
     private readonly IRetailerService _retailerService;
+    private ICompanyDeltaService _companyDeltaService;
     private readonly Mock<OMSWMSDbContext> _contextMock;
 
     public RetailerServiceTests()
@@ -26,9 +27,10 @@ public class RetailerServiceTests
         _repositoryTerminalMock = new Mock<IRepositoryService<RetailerTerminal>>();
         _repositoryStatusMock = new Mock<IRepositoryService<RetailerStatus>>();
         _repositoryITCRiskType = new Mock<IRepositoryService<ITCRiskType>>();
+        _companyDeltaService = new CompanyDeltaService(_contextMock.Object);
         _contextMock = new Mock<OMSWMSDbContext>();
         _retailerService = new RetailerService(_repositoryMock.Object, _repositoryTellerMock.Object, _repositoryTerminalMock.Object, _contextMock.Object,
-                                                _repositoryStatusMock.Object, _repositoryITCRiskType.Object, _repositoryOnlineTypeMock.Object, _repositoryCashingTypeMock.Object);
+                                                _repositoryStatusMock.Object, _repositoryITCRiskType.Object, _repositoryOnlineTypeMock.Object, _repositoryCashingTypeMock.Object, _companyDeltaService);
     }
 
     [Fact]

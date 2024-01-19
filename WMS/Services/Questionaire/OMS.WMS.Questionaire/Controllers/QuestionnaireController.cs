@@ -50,7 +50,7 @@ namespace OMS.WMS.Questionaire.Controllers
         }
 
         [Produces("application/json")]
-        [HttpPut]
+        [HttpPatch]
         public async Task<IActionResult> UpdateQuestionnaire([FromBody]QuestionnaireDto model)
         {
             var response = await _mediator.Send(new UpdateQuestionnaireQuery(model));

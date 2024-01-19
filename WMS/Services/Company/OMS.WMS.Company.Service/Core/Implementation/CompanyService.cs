@@ -30,8 +30,8 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<BankAccountType> _bankAccountTypeService;
     private readonly IRepositoryService<BankBranch> _bankBranchService;
     private readonly IRepositoryService<CompanyBankDetail> _companyBankDetailService;
-    private readonly IRepositoryService<CompanyDocument> _companyDocumentService;
-    private readonly IRepositoryService<Person> _personService;
+    private readonly IRepositoryService<CompanyDocument> _companyDocumentService;    
+    private ICompanyDeltaService _companyDeltaService;
 
     public CompanyService(
             OMSWMSDbContext context,
@@ -44,8 +44,8 @@ public class CompanyService : ICompanyService
             IRepositoryService<BankAccountType> bankAccountTypeService,
             IRepositoryService<BankBranch> bankBranchService,
             IRepositoryService<CompanyBankDetail> companyBankDetailService,
-            IRepositoryService<CompanyDocument> companyDocumentService,
-            IRepositoryService<Person> personService)
+            IRepositoryService<CompanyDocument> companyDocumentService,            
+            ICompanyDeltaService companyDeltaService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -58,7 +58,7 @@ public class CompanyService : ICompanyService
         _companyBankDetailService = companyBankDetailService;
         _businessCategoriesService = businessCategoriesService;
         _companyDocumentService = companyDocumentService;
-        _personService = personService;
+        _companyDeltaService = companyDeltaService;
     }
 
     public async Task<Company> CreateCompany(Company model)
@@ -67,7 +67,18 @@ public class CompanyService : ICompanyService
             throw new ArgumentNullException(nameof(model));
 
         model.Id = Guid.NewGuid();
+
         model.CompanyStatusId = (int)CompanyStatusEnum.InActive;
+        model.IsActive = false;
+
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch()
+        {
+            Created = DateTime.Now,
+            CompanyId = model.Id,
+            IsActive = true,
+            IsComplete = false,
+            CreatedBy = model.CreatedBy
+        });
 
         await _context.Companies.AddAsync(model);
 
@@ -141,7 +152,7 @@ public class CompanyService : ICompanyService
             if (model.ContextId == ((int)CompanyContextIdFilter.Company))
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
-                if (countOfSavedEntities == 1)
+                if (countOfSavedEntities == 2)
                 {
                     return model;
                 }
@@ -164,6 +175,8 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId.Value, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
+
         //await _context.CompanyAddresses.AddAsync(model);
         if (await _context.SaveChangesAsync() == 1)
             return model;
@@ -182,15 +195,18 @@ public class CompanyService : ICompanyService
         var company = await _context.Companies.SingleAsync(e => e.Id == companyId);
         company.People.Add(person);
 
-        return await _context.SaveChangesAsync() == 1;
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = companyId, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
+
+        return await _context.SaveChangesAsync() > 0;
     }
 
     public async Task<bool> UpdateCompany(Company model)
-    {
+    {        
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
         _context.Companies.Update(model);
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.Id, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
 
         return await _context.SaveChangesAsync() > 0;
     }
@@ -199,6 +215,7 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId.Value, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
         _context.Addresses.Update(model);
 
         return await _context.SaveChangesAsync() > 0;
@@ -310,6 +327,9 @@ public class CompanyService : ICompanyService
             throw new ArgumentNullException(nameof(model));
 
         await _context.CompanyBankDetails.AddAsync(model);
+
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
+
         await _context.SaveChangesAsync();
 
         return model;
@@ -321,6 +341,8 @@ public class CompanyService : ICompanyService
             throw new ArgumentNullException(nameof(model));
 
         _context.CompanyBankDetails.Update(model);
+
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
 
         return await _context.SaveChangesAsync() > 0;
     }

@@ -19,8 +19,9 @@ public class RetailerService : IRetailerService
     private readonly IRepositoryService<CashingType> _repositoryCashingType;
     private readonly IRepositoryService<OnlineType> _repositoryOnlineType;    
     private readonly OMSWMSDbContext _context;
+    private ICompanyDeltaService _companyDeltaService;
     public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal, OMSWMSDbContext context,
-        IRepositoryService<RetailerStatus> repositoryStatus, IRepositoryService<ITCRiskType> repositoryITC, IRepositoryService<OnlineType> respositoryOnlineType, IRepositoryService<CashingType> repositoryCashingType)
+        IRepositoryService<RetailerStatus> repositoryStatus, IRepositoryService<ITCRiskType> repositoryITC, IRepositoryService<OnlineType> respositoryOnlineType, IRepositoryService<CashingType> repositoryCashingType, ICompanyDeltaService companyDeltaService)
     {
         _context = context;
         _repository = repository;
@@ -29,7 +30,8 @@ public class RetailerService : IRetailerService
         _repositoryStatus = repositoryStatus;
         _itcRepository = repositoryITC;
         _repositoryOnlineType = respositoryOnlineType;
-        _repositoryCashingType = repositoryCashingType;
+        _repositoryCashingType = repositoryCashingType;        
+        _companyDeltaService = companyDeltaService;
     }
 
     public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter)
@@ -84,22 +86,37 @@ public class RetailerService : IRetailerService
         => await _repositoryTerminal.GetSingleAsync(filter: x => x.Id == terminalId, includeFunc: query => query.Include(x => x.Company).Include(x => x.TerminalType));
 
     public async Task<RetailerProfile> CreateRetailerProfile(RetailerProfile model)
-        => await _repository.InsertAsync(model);
-
+    {
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
+        return await _repository.InsertAsync(model);
+    }
+        
     public async Task<RetailerTeller> CreateRetailerTeller(RetailerTeller model)
-        => await _repositoryTeller.InsertAsync(model);
+    {
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
+        return await _repositoryTeller.InsertAsync(model);
+    }        
 
     public async Task<RetailerTeller> GetRetailerTellerById(Guid id, Guid retailerId)
         => await _repositoryTeller.GetSingleAsync(filter: x => x.Id == id && x.CompanyId == retailerId);
 
     public async Task<bool> UpdateRetailerTeller(RetailerTeller model)
-        => await _repositoryTeller.UpdateAsync(model);
+    {
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
+        return await _repositoryTeller.UpdateAsync(model);
+    }        
 
     public async Task<bool> UpdateRetailerTerminal(RetailerTerminal model)
-        => await _repositoryTerminal.UpdateAsync(model);
+    {
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
+        return await _repositoryTerminal.UpdateAsync(model);
+    }        
 
     public async Task<RetailerTerminal> CreateRetailerTerminal(RetailerTerminal model)
-        => await _repositoryTerminal.InsertAsync(model);
+    {
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
+        return await _repositoryTerminal.InsertAsync(model);
+    }        
 
     public async Task<IEnumerable<ITCRiskType>> GetITCRiskTypes()
         => await _itcRepository.GetAsync(filter: e => e.IsActive);
@@ -138,7 +155,10 @@ public class RetailerService : IRetailerService
     }
 
     public async Task<bool> UpdateRetailerProfile(RetailerProfile model)
-        => await _repository.UpdateAsync(model);
+    {
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
+        return await _repository.UpdateAsync(model);
+    }        
 
     public async Task<IEnumerable<RetailerStatus>> GetRetailerProfileStatuses()
         => await _repositoryStatus.GetAsync(filter: x => x.IsActive);
