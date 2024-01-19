@@ -49,6 +49,7 @@ public class StartUp
         services.AddTransient<IProvinceService, ProvinceService>();
         services.AddTransient<ICountryService, CountryService>();
         services.AddTransient<IReportManager, ReportManager>();
+        services.AddTransient<ICompanyDeltaService, CompanyDeltaService>();
         services.AddAuthorization();
 
         services.AddFluentValidationAutoValidation();

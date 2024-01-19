@@ -132,4 +132,11 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new CreateCompanyPersonCommand(companyId, personId));               
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpPost, Route("SaveDeltaSync")]
+    public async Task<IActionResult> SaveDeltaSync(CompanyDeltaSynchDto dataSync)
+    {
+        var response = await _mediator.Send(new SaveCompanyDeltaCommand(dataSync));
+        return StatusCode(response.ResponseCode, response);
+    }
 }
