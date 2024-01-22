@@ -9,29 +9,30 @@ namespace OMS.WMS.Inventory.Service.Models.Filters
     using OMS.WMS.Inventory.Service.Contract;
     public class GetProductsFilter
     {
-        public string? ProductStatusName { get; set; }
+        public int? ProductStatusId { get; set; }
 
-        public string? ProductClassName { get; set; }
+        public int? ProductClassId { get; set; }
 
-        public string? ProductCategoryName { get; set; }
+        public int? ProductCategoryId { get; set; }
 
-        public string? ProductTypeName { get; set; }
-        public string? Search { get; set; }
+        public int? ProductTypeId { get; set; }
 
-        public string? Description { get; set; }
+        public string? ProductName { get; set; }
+
+        public string? ProductCode { get; set; }
 
         public string? SupplierName { get; set; }
 
         public bool MustApplyFilter()
         {
             return
-                  !string.IsNullOrEmpty(this.ProductStatusName) ||
-                   !string.IsNullOrEmpty(this.ProductClassName) ||
-                    !string.IsNullOrEmpty(this.ProductCategoryName) ||
-                     !string.IsNullOrEmpty(this.ProductTypeName) ||
-                      !string.IsNullOrEmpty(this.Description) ||
-                        !string.IsNullOrEmpty(this.SupplierName) ||
-                !string.IsNullOrEmpty(this.Search);
+                   (this.ProductStatusId.HasValue && this.ProductStatusId.Value > 0) ||
+                   (this.ProductClassId.HasValue && this.ProductClassId.Value > 0) ||
+                   (this.ProductCategoryId.HasValue && this.ProductCategoryId.Value > 0) ||
+                   (this.ProductTypeId.HasValue && this.ProductTypeId.Value > 0) ||
+                   !string.IsNullOrEmpty(this.ProductName) ||
+                     !string.IsNullOrEmpty(this.ProductCode) ||
+                        !string.IsNullOrEmpty(this.SupplierName);
         }
     }
 }
