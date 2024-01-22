@@ -2,7 +2,7 @@
 
 public class GetJobCardsFilter
 {
-    public Guid? CrmCaseId { get; set; } = Guid.Empty;
+    public string? CrmCaseDescription { get; set; }
     public int? JobCardTypeId { get; set; } = null;
 
     public int? CurrentStatusId { get; set; } = null;
@@ -37,11 +37,11 @@ public class GetJobCardsFilter
     public bool MustApplyFilter()
     {
         return
-            (this.CrmCaseId.HasValue && this.CrmCaseId.Value != Guid.Empty) ||
             (this.JobCardTypeId.HasValue && this.JobCardTypeId.Value > 0) ||
             this.IsActive.HasValue ||
             this.IsDeleted.HasValue ||
             (this.CurrentStatusId.HasValue && this.CurrentStatusId.Value > 0) ||
+            !string.IsNullOrEmpty(this.CrmCaseDescription) ||
             !string.IsNullOrEmpty(this.Description) ||
             !string.IsNullOrEmpty(this.CompanyCKRegNo) ||
             !string.IsNullOrEmpty(this.CompanyName) ||
