@@ -241,7 +241,7 @@ public sealed class JobCardService : IJobCardService
 
             if (!string.IsNullOrEmpty(filter.IDNumber))
             {
-                var people = await _personRepository.GetAsync(c => c.IDNumber == filter.IDNumber);
+                var people = await _personRepository.GetAsync(c => c.IDNumber.Contains(filter.IDNumber));
                 if (people != null)
                 {
                     foreach (var personId in people.Select(p => p.Id).ToList())
@@ -277,11 +277,6 @@ public sealed class JobCardService : IJobCardService
 
         Expression<Func<JobCard, bool>> predicate = e => true;
 
-        if (filter.AssignedToId.HasValue && filter.AssignedToId.Value != Guid.Empty)
-        {
-            predicate = predicate.And(e => e.AssignedToId == filter.AssignedToId.Value);
-        }
-
         if (filter.CrmCaseId.HasValue && filter.CrmCaseId.Value != Guid.Empty)
             predicate = predicate.And(e => e.CRMCaseId == filter.CrmCaseId.Value);
 
@@ -311,7 +306,7 @@ public sealed class JobCardService : IJobCardService
 
         if (!string.IsNullOrEmpty(filter.CompanyCKRegNo))
         {
-            predicate = predicate.And(e => e.CRMCase.Company.CKRegNo == filter.CompanyCKRegNo);
+            predicate = predicate.And(e => e.CRMCase.Company.CKRegNo.Contains(filter.CompanyCKRegNo));
         }
 
         if (!string.IsNullOrEmpty(filter.CompanyName))
@@ -346,12 +341,12 @@ public sealed class JobCardService : IJobCardService
 
         if (!string.IsNullOrEmpty(filter.CRMReferenceNo))
         {
-            predicate = predicate.And(e => e.CRMCase.ReferenceNo == filter.CRMReferenceNo);
+            predicate = predicate.And(e => e.CRMCase.ReferenceNo.Contains(filter.CRMReferenceNo));
         }
 
         if (!string.IsNullOrEmpty(filter.CRMCustReferenceNo))
         {
-            predicate = predicate.And(e => e.CRMCase.CustReferenceNo == filter.CRMCustReferenceNo);
+            predicate = predicate.And(e => e.CRMCase.CustReferenceNo.Contains(filter.CRMCustReferenceNo));
         }
 
         if (!string.IsNullOrEmpty(filter.FirstName) || !string.IsNullOrEmpty(filter.Surname) || !string.IsNullOrEmpty(filter.IDNumber))
