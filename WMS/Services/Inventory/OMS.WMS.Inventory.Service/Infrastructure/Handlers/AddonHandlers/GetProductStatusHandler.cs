@@ -14,6 +14,6 @@ public class GetProductStatusHandler : IRequestHandler<GetProductStatusQuery, OM
 
     public async Task<OMSResponse> Handle(GetProductStatusQuery query, CancellationToken cancellationToken)
     {
-        return OMSResponse.CustomExistsResponse((await _addOns.GetAllProductStatusAsync()).Adapt<IEnumerable<InventoryStatusOutputModel>>());
+        return OMSResponse.CustomExistsResponse((await _addOns.GetAllProductStatusAsync()).Adapt<IEnumerable<ProductStatusOutputModel>>());
     }
 }
