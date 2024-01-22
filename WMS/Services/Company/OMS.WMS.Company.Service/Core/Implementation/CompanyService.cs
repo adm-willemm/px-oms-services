@@ -217,7 +217,7 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
-        var company = _context.Companies.Where(a => a.Id == model.Id).FirstOrDefault();
+        var company = _context.Companies.Where(a => a.Id == model.Id).AsNoTracking().FirstOrDefault();
 
         if (company != null)
         {
