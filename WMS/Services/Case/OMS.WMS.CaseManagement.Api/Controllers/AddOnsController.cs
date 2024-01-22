@@ -117,7 +117,7 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [HttpGet("GetAllJobCardStatuses")]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
-        [ProducesResponseType(typeof(CrmCaseStatusOutputModel), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(JobCardStatusOutputModel), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAllJobCardStatuses()
         {
             var data = await _mediator.Send(new GetJobCardStatusQuery());
