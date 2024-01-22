@@ -6,8 +6,6 @@ public class GetJobCardsFilter
     public int? JobCardTypeId { get; set; } = null;
 
     public int? CurrentStatusId { get; set; } = null;
-    public Guid? AssignedToId { get; set; } = Guid.Empty;
-
     public bool? IsActive { get; set; } = true;
     public bool? IsDeleted { get; set; } = false;
 
@@ -43,7 +41,6 @@ public class GetJobCardsFilter
             (this.JobCardTypeId.HasValue && this.JobCardTypeId.Value > 0) ||
             this.IsActive.HasValue ||
             this.IsDeleted.HasValue ||
-            (this.AssignedToId.HasValue && this.AssignedToId.Value != Guid.Empty)||
             (this.CurrentStatusId.HasValue && this.CurrentStatusId.Value > 0) ||
             !string.IsNullOrEmpty(this.Description) ||
             !string.IsNullOrEmpty(this.CompanyCKRegNo) ||
