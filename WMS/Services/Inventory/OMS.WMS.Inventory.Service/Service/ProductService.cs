@@ -56,40 +56,34 @@ public class ProductService : IProductService
     {
         Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
-
-        if (!string.IsNullOrWhiteSpace(filters.ProductStatusName))
+        if (filters.ProductStatusId != null && filters.ProductStatusId.HasValue)
         {
-            filter = filter.And(p => p.ProductStatus.Description.Contains(filters.ProductStatusName));
+            filter = filter.And(p => p.ProductStatusId == filters.ProductStatusId.Value);
         }
 
-        if (!string.IsNullOrWhiteSpace(filters.ProductClassName))
+        if (filters.ProductClassId != null && filters.ProductClassId.HasValue)
         {
-            filter = filter.And(p => p.ProductClass.Description.Contains(filters.ProductClassName));
+            filter = filter.And(p => p.ProductClassId == filters.ProductClassId.Value);
         }
 
-        if (!string.IsNullOrWhiteSpace(filters.ProductTypeName))
+        if (filters.ProductTypeId != null && filters.ProductTypeId.HasValue)
         {
-            filter = filter.And(p => p.ProductType.Description.Contains(filters.ProductTypeName));
+            filter = filter.And(p => p.ProductTypeId == filters.ProductTypeId.Value);
         }
 
-        if (!string.IsNullOrWhiteSpace(filters.ProductCategoryName))
+        if (filters.ProductCategoryId != null && filters.ProductCategoryId.HasValue)
         {
-            filter = filter.And(p => p.ProductCategory.Description.Contains(filters.ProductCategoryName));
+            filter = filter.And(p => p.ProductCategoryId == filters.ProductCategoryId.Value);
         }
 
-        if (!string.IsNullOrWhiteSpace(filters.ProductCategoryName))
+        if (!string.IsNullOrWhiteSpace(filters.ProductCode))
         {
-            filter = filter.And(p => p.ProductCategory.Description.Contains(filters.ProductCategoryName));
+            filter = filter.And(p => p.Code.Contains(filters.ProductCode));
         }
 
-        if (!string.IsNullOrWhiteSpace(filters.Search))
+        if (!string.IsNullOrWhiteSpace(filters.ProductName))
         {
-            filter = filter.And(p => p.Description.Contains(filters.Search));
-        }
-
-        if (!string.IsNullOrWhiteSpace(filters.Description))
-        {
-            filter = filter.And(p => p.Description.Contains(filters.Description));
+            filter = filter.And(p => p.Description.Contains(filters.ProductName));
         }
 
         if (!string.IsNullOrWhiteSpace(filters.SupplierName))
