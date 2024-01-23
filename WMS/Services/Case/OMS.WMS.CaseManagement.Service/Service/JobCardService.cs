@@ -277,6 +277,8 @@ public sealed class JobCardService : IJobCardService
 
         Expression<Func<JobCard, bool>> predicate = e => true;
 
+        if (filter.CrmCaseId.HasValue && filter.CrmCaseId.Value != Guid.Empty)
+            predicate = predicate.And(e => e.CRMCaseId == filter.CrmCaseId.Value);
 
         if (filter.CurrentStatusId.HasValue && filter.CurrentStatusId > 0)
         {
