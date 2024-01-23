@@ -90,7 +90,18 @@ public class RetailerController : ControllerBase
         var response = await _mediator.Send(new GetCashingTypesQuery());
         return StatusCode(response.ResponseCode, response);
     }
-
+    [HttpGet, Route("GetFinancialClasses")]
+    public async Task<IActionResult> GetFinancialClasses()
+    {
+        var response = await _mediator.Send(new Service.Query.RetailerUtilities.GetFinancialClassesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+    [HttpGet, Route("GetCommissionClasses")]
+    public async Task<IActionResult> GetCommissionClasses()
+    {
+        var response = await _mediator.Send(new Service.Query.RetailerUtilities.GetCommissionClassesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
     [Produces("application/json")]
     [HttpPost, Route("CreateRetailer")]
     public async Task<IActionResult> CreateRetailer(BuildingBlocks.Domain.Models.RetailerProfileDto model)
