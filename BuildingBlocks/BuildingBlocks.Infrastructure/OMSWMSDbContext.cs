@@ -18,15 +18,13 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<AddressType> AddressTypes { get; set; }
 
-    public virtual DbSet<ApprovalEvidence> ApprovalEvidences { get; set; }
+    public virtual DbSet<Approval> Approvals { get; set; }
+
+    public virtual DbSet<ApprovalConfig> ApprovalConfigs { get; set; }
 
     public virtual DbSet<ApprovalEvidenceStatus> ApprovalEvidenceStatuses { get; set; }
 
-    public virtual DbSet<ApprovalEvidenceStatusChange> ApprovalEvidenceStatusChanges { get; set; }
-
-    public virtual DbSet<ApprovalHeader> ApprovalHeaders { get; set; }
-
-    public virtual DbSet<ApprovalRequiredAuth> ApprovalRequiredAuths { get; set; }
+    public virtual DbSet<ApprovalPerson> ApprovalPeople { get; set; }
 
     public virtual DbSet<ApprovalType> ApprovalTypes { get; set; }
 
@@ -84,7 +82,13 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
 
+    public virtual DbSet<CommissionClass> CommissionClasses { get; set; }
+
     public virtual DbSet<Company> Companies { get; set; }
+
+    public virtual DbSet<CompanyApprovalEvidence> CompanyApprovalEvidences { get; set; }
+
+    public virtual DbSet<CompanyApprovalEvidenceStatusChange> CompanyApprovalEvidenceStatusChanges { get; set; }
 
     public virtual DbSet<CompanyApprovalHeader> CompanyApprovalHeaders { get; set; }
 
@@ -246,7 +250,9 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<StockTicket> StockTickets { get; set; }
 
-    public virtual DbSet<StockTicketApproval> StockTicketApprovals { get; set; }
+    public virtual DbSet<StockTicketApprovalEvidence> StockTicketApprovalEvidences { get; set; }
+
+    public virtual DbSet<StockTicketApprovalEvidenceChange> StockTicketApprovalEvidenceChanges { get; set; }
 
     public virtual DbSet<StockTicketApprovalHeader> StockTicketApprovalHeaders { get; set; }
 
@@ -368,31 +374,36 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
-        modelBuilder.Entity<ApprovalEvidence>(entity =>
+        modelBuilder.Entity<Approval>(entity =>
         {
-            entity.ToTable("ApprovalEvidence", "wrkflw");
-
-            entity.HasIndex(e => e.ApprovalEvidenceStatusId, "IX_ApprovalEvidence_ApprovalEvidenceStatusId");
-
-            entity.HasIndex(e => e.ApprovalHeaderId, "IX_ApprovalEvidence_ApprovalHeaderId");
-
-            entity.HasIndex(e => e.ApprovalRequiredAuthId, "IX_ApprovalEvidence_ApprovalRequiredAuthId");
+            entity.ToTable("Approval", "wrkflw");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.ActionRequestUrl).HasMaxLength(250);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.DigitalSignature).HasMaxLength(250);
-            entity.Property(e => e.Note).HasMaxLength(250);
+            entity.Property(e => e.Description).HasMaxLength(100);
 
-            entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.ApprovalEvidences)
-                .HasForeignKey(d => d.ApprovalHeaderId)
+            entity.HasOne(d => d.ApprovalType).WithMany(p => p.Approvals)
+                .HasForeignKey(d => d.ApprovalTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ApprovalEvidence_ApprovalHeader2");
+                .HasConstraintName("FK_Approval_ApprovalType");
 
-            entity.HasOne(d => d.ApprovalRequiredAuth).WithMany(p => p.ApprovalEvidences)
-                .HasForeignKey(d => d.ApprovalRequiredAuthId)
+            entity.HasOne(d => d.WorkflowType).WithMany(p => p.Approvals)
+                .HasForeignKey(d => d.WorkflowTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ApprovalEvidence_ApprovalRequiredAuth");
+                .HasConstraintName("FK_Approval_WorkflowType");
+        });
+
+        modelBuilder.Entity<ApprovalConfig>(entity =>
+        {
+            entity.ToTable("ApprovalConfig", "wrkflw");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.Approval).WithMany(p => p.ApprovalConfigs)
+                .HasForeignKey(d => d.ApprovalId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_ApprovalConfig_Approval");
         });
 
         modelBuilder.Entity<ApprovalEvidenceStatus>(entity =>
@@ -404,82 +415,22 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
-        modelBuilder.Entity<ApprovalEvidenceStatusChange>(entity =>
+        modelBuilder.Entity<ApprovalPerson>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK_ApprovalEvidenceStatusChange_1");
-
-            entity.ToTable("ApprovalEvidenceStatusChange", "wrkflw");
-
-            entity.HasIndex(e => e.ApprovalEvidenceId, "IX_ApprovalEvidenceStatusChange_ApprovalEvidenceId");
-
-            entity.HasIndex(e => e.ApprovalEvidenceStatusId, "IX_ApprovalEvidenceStatusChange_ApprovalEvidenceStatusId");
-
-            entity.HasIndex(e => e.ApprovalHeaderId, "IX_ApprovalEvidenceStatusChange_ApprovalHeaderId");
-
-            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.Note).HasMaxLength(250);
-
-            entity.HasOne(d => d.ApprovalEvidence).WithMany(p => p.ApprovalEvidenceStatusChanges)
-                .HasForeignKey(d => d.ApprovalEvidenceId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ApprovalEvidenceStatusChange_ApprovalEvidence");
-
-            entity.HasOne(d => d.ApprovalEvidenceStatus).WithMany(p => p.ApprovalEvidenceStatusChanges)
-                .HasForeignKey(d => d.ApprovalEvidenceStatusId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ApprovalEvidenceStatusChange_ApprovalEvidenceStatus");
-
-            entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.ApprovalEvidenceStatusChanges)
-                .HasForeignKey(d => d.ApprovalHeaderId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ApprovalEvidenceStatusChange_ApprovalHeader");
-        });
-
-        modelBuilder.Entity<ApprovalHeader>(entity =>
-        {
-            entity.ToTable("ApprovalHeader", "wrkflw");
-
-            entity.HasIndex(e => e.ApprovalTypeId, "IX_ApprovalHeader_ApprovalTypeId");
-
-            entity.HasIndex(e => e.WarehouseId, "IX_ApprovalHeader_WarehouseId");
-
-            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.Description).HasMaxLength(100);
-
-            entity.HasOne(d => d.ApprovalType).WithMany(p => p.ApprovalHeaders)
-                .HasForeignKey(d => d.ApprovalTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ApprovalHeader_ApprovalType");
-
-            entity.HasOne(d => d.Warehouse).WithMany(p => p.ApprovalHeaders)
-                .HasForeignKey(d => d.WarehouseId)
-                .HasConstraintName("FK_ApprovalHeader_Warehouse");
-
-            entity.HasOne(d => d.WorkflowType).WithMany(p => p.ApprovalHeaders)
-                .HasForeignKey(d => d.WorkflowTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ApprovalHeader_WorkflowType");
-        });
-
-        modelBuilder.Entity<ApprovalRequiredAuth>(entity =>
-        {
-            entity.ToTable("ApprovalRequiredAuth", "wrkflw");
-
-            entity.HasIndex(e => e.ApprovalHeaderId, "IX_ApprovalRequiredAuth_ApprovalHeaderId");
+            entity.ToTable("ApprovalPerson", "wrkflw");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
 
-            entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.ApprovalRequiredAuths)
-                .HasForeignKey(d => d.ApprovalHeaderId)
+            entity.HasOne(d => d.Approval).WithMany(p => p.ApprovalPeople)
+                .HasForeignKey(d => d.ApprovalId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ApprovalRequiredAuth_ApprovalHeader");
+                .HasConstraintName("FK_ApprovalPerson_Approval");
 
-            entity.HasOne(d => d.Person).WithMany(p => p.ApprovalRequiredAuths)
+            entity.HasOne(d => d.Person).WithMany(p => p.ApprovalPeople)
                 .HasForeignKey(d => d.PersonId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_ApprovalRequiredAuth_Person");
+                .HasConstraintName("FK_ApprovalPerson_Person");
         });
 
         modelBuilder.Entity<ApprovalType>(entity =>
@@ -916,6 +867,15 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<CommissionClass>(entity =>
+        {
+            entity.ToTable("CommissionClass", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<Company>(entity =>
         {
             entity.ToTable("Company", "crm");
@@ -1020,19 +980,58 @@ public partial class OMSWMSDbContext : DbContext
                     });
         });
 
+        modelBuilder.Entity<CompanyApprovalEvidence>(entity =>
+        {
+            entity.ToTable("CompanyApprovalEvidence", "crm");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.ActionRequestUrl).HasMaxLength(250);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Note).HasMaxLength(250);
+
+            entity.HasOne(d => d.ApprovalEvidenceStatus).WithMany(p => p.CompanyApprovalEvidences)
+                .HasForeignKey(d => d.ApprovalEvidenceStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyApprovalEvidence_ApprovalEvidenceStatus1");
+
+            entity.HasOne(d => d.CompanyApprovalHeader).WithMany(p => p.CompanyApprovalEvidences)
+                .HasForeignKey(d => d.CompanyApprovalHeaderId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyApprovalEvidence_CompanyApprovalHeader");
+
+            entity.HasOne(d => d.Person).WithMany(p => p.CompanyApprovalEvidences)
+                .HasForeignKey(d => d.PersonId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyApprovalEvidence_Person");
+        });
+
+        modelBuilder.Entity<CompanyApprovalEvidenceStatusChange>(entity =>
+        {
+            entity.ToTable("CompanyApprovalEvidenceStatusChange", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Note).HasMaxLength(250);
+
+            entity.HasOne(d => d.ApprovalEvidenceStatus).WithMany(p => p.CompanyApprovalEvidenceStatusChanges)
+                .HasForeignKey(d => d.ApprovalEvidenceStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyApprovalEvidenceStatusChange_ApprovalEvidenceStatus");
+        });
+
         modelBuilder.Entity<CompanyApprovalHeader>(entity =>
         {
-            entity.HasKey(e => e.ApprovalHeaderId);
+            entity.HasKey(e => e.CompanyApprovalHeaderId).HasName("PK_CompanyApprovalHeader_1");
 
             entity.ToTable("CompanyApprovalHeader", "crm");
 
-            entity.Property(e => e.ApprovalHeaderId).ValueGeneratedNever();
+            entity.Property(e => e.CompanyApprovalHeaderId).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
 
-            entity.HasOne(d => d.ApprovalHeader).WithOne(p => p.CompanyApprovalHeader)
-                .HasForeignKey<CompanyApprovalHeader>(d => d.ApprovalHeaderId)
+            entity.HasOne(d => d.Approval).WithMany(p => p.CompanyApprovalHeaders)
+                .HasForeignKey(d => d.ApprovalId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CompanyApprovalHeader_ApprovalHeader");
+                .HasConstraintName("FK_CompanyApprovalHeader_Approval");
 
             entity.HasOne(d => d.Company).WithMany(p => p.CompanyApprovalHeaders)
                 .HasForeignKey(d => d.CompanyId)
@@ -1686,11 +1685,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.Property(e => e.JobCardId).HasDefaultValueSql("(newsequentialid())");
 
-            entity.HasOne(d => d.ApprovalEvidence).WithMany(p => p.JobCardApprovals)
-                .HasForeignKey(d => d.ApprovalEvidenceId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_JobCardApproval_ApprovalEvidence");
-
             entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.JobCardApprovals)
                 .HasForeignKey(d => d.ApprovalHeaderId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -1709,11 +1703,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("JobCardApprovalHeader", "wms");
 
             entity.Property(e => e.ApprovalHeaderId).ValueGeneratedNever();
-
-            entity.HasOne(d => d.ApprovalHeader).WithOne(p => p.JobCardApprovalHeader)
-                .HasForeignKey<JobCardApprovalHeader>(d => d.ApprovalHeaderId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_JobCardApprovalHeader_ApprovalHeader");
         });
 
         modelBuilder.Entity<JobCardCaseDetail>(entity =>
@@ -2356,13 +2345,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasIndex(e => e.RetailerTellerId, "IX_RetailerTerminal_RetailerTellerId");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.CommisionClass)
-                .HasMaxLength(20)
-                .HasDefaultValueSql("('')");
+            entity.Property(e => e.CommissionClassId).HasDefaultValueSql("((1))");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.FinancialClass)
-                .HasMaxLength(20)
-                .HasDefaultValueSql("('')");
             entity.Property(e => e.TemplateName).HasMaxLength(50);
             entity.Property(e => e.TerminalNumber).HasMaxLength(50);
             entity.Property(e => e.mig_es_updated).HasMaxLength(50);
@@ -2486,16 +2470,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasIndex(e => e.StockTakeId, "IX_StockTakeApproval_StockTakeId");
 
             entity.Property(e => e.StockTakeId).HasDefaultValueSql("(newsequentialid())");
-
-            entity.HasOne(d => d.ApprovalEvidence).WithMany(p => p.StockTakeApprovals)
-                .HasForeignKey(d => d.ApprovalEvidenceId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_StockTakeApproval_ApprovalEvidence");
-
-            entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.StockTakeApprovals)
-                .HasForeignKey(d => d.ApprovalHeaderId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_StockTakeApproval_ApprovalHeader");
 
             entity.HasOne(d => d.StockTake).WithMany(p => p.StockTakeApprovals)
                 .HasForeignKey(d => d.StockTakeId)
@@ -2623,51 +2597,61 @@ public partial class OMSWMSDbContext : DbContext
                     });
         });
 
-        modelBuilder.Entity<StockTicketApproval>(entity =>
+        modelBuilder.Entity<StockTicketApprovalEvidence>(entity =>
         {
-            entity.HasKey(e => new { e.ApprovalHeaderId, e.ApprovalEvidenceId, e.StockTicketId }).HasName("PK_StockTicketApproval_1");
+            entity.HasKey(e => e.Id).HasName("PK_StockTicketApprovalEvidence_1");
 
-            entity.ToTable("StockTicketApproval", "wms");
+            entity.ToTable("StockTicketApprovalEvidence", "wms");
 
-            entity.HasIndex(e => e.ApprovalEvidenceId, "IX_StockTicketApproval_ApprovalEvidenceId");
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.ActionRequestUrl).HasMaxLength(250);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Note).HasMaxLength(250);
 
-            entity.HasIndex(e => e.StockTicketId, "IX_StockTicketApproval_StockTicketId");
-
-            entity.Property(e => e.StockTicketId).HasDefaultValueSql("(newsequentialid())");
-
-            entity.HasOne(d => d.ApprovalEvidence).WithMany(p => p.StockTicketApprovals)
-                .HasForeignKey(d => d.ApprovalEvidenceId)
+            entity.HasOne(d => d.ApprovalEvidenceStatus).WithMany(p => p.StockTicketApprovalEvidences)
+                .HasForeignKey(d => d.ApprovalEvidenceStatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_StockTicketApproval_ApprovalEvidence");
+                .HasConstraintName("FK_StockTicketApprovalEvidence_ApprovalEvidenceStatus1");
 
-            entity.HasOne(d => d.ApprovalHeader).WithMany(p => p.StockTicketApprovals)
-                .HasForeignKey(d => d.ApprovalHeaderId)
+            entity.HasOne(d => d.Person).WithMany(p => p.StockTicketApprovalEvidences)
+                .HasForeignKey(d => d.PersonId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_StockTicketApproval_StockTicketApprovalHeader");
+                .HasConstraintName("FK_StockTicketApprovalEvidence_Person");
 
-            entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTicketApprovals)
-                .HasForeignKey(d => d.StockTicketId)
+            entity.HasOne(d => d.StockTicketApprovalHeader).WithMany(p => p.StockTicketApprovalEvidences)
+                .HasForeignKey(d => d.StockTicketApprovalHeaderId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_StockTicketApproval_StockTicket");
+                .HasConstraintName("FK_StockTicketApprovalEvidence_StockTicketApprovalHeader");
+        });
+
+        modelBuilder.Entity<StockTicketApprovalEvidenceChange>(entity =>
+        {
+            entity.ToTable("StockTicketApprovalEvidenceChange", "wms");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Note).HasMaxLength(250);
+
+            entity.HasOne(d => d.ApprovalEvidenceStatus).WithMany(p => p.StockTicketApprovalEvidenceChanges)
+                .HasForeignKey(d => d.ApprovalEvidenceStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketApprovalEvidenceChange_ApprovalEvidenceStatus");
         });
 
         modelBuilder.Entity<StockTicketApprovalHeader>(entity =>
         {
-            entity.HasKey(e => e.ApprovalHeaderId);
+            entity.HasKey(e => e.StockTicketApprovalHeaderId).HasName("PK_StockTicketApprovalHeader_1");
 
             entity.ToTable("StockTicketApprovalHeader", "wms");
 
-            entity.Property(e => e.ApprovalHeaderId).ValueGeneratedNever();
+            entity.Property(e => e.StockTicketApprovalHeaderId).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.StockTicketId).HasDefaultValueSql("(newsequentialid())");
 
-            entity.HasOne(d => d.ApprovalHeader).WithOne(p => p.StockTicketApprovalHeader)
-                .HasForeignKey<StockTicketApprovalHeader>(d => d.ApprovalHeaderId)
+            entity.HasOne(d => d.Approval).WithMany(p => p.StockTicketApprovalHeaders)
+                .HasForeignKey(d => d.ApprovalId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_StockTicketApprovalHeader_ApprovalHeader");
-
-            entity.HasOne(d => d.StockTicketType).WithMany(p => p.StockTicketApprovalHeaders)
-                .HasForeignKey(d => d.StockTicketTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_StockTicketApprovalHeader_StockTicketType");
+                .HasConstraintName("FK_StockTicketApprovalHeader_Approval");
         });
 
         modelBuilder.Entity<StockTicketItem>(entity =>

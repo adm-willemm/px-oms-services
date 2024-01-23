@@ -1,6 +1,4 @@
 ﻿
-using BuildingBlocks.Domain.Models.Response;
-
 namespace OMS.WMS.Workflow.Domain.Models.Commands;
 
-public record ProcessCompanyWorkflowCommand(Guid cid, int actid, Guid uid) : MediatR.IRequest<OMSResponse> { }
+public record ProcessCompanyWorkflowCommand(Requests.ProcessWorkflowItemRequest request) : MediatR.IRequest<BuildingBlocks.Domain.Models.Response.OMSResponse> { }

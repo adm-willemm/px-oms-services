@@ -3,19 +3,19 @@ using System.Collections.Generic;
 
 namespace BuildingBlocks.Domain.Entities;
 
-public partial class ApprovalEvidenceStatusChange
+public partial class StockTicketApprovalEvidence
 {
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
-    public Guid ApprovalHeaderId { get; set; }
+    public Guid StockTicketApprovalHeaderId { get; set; }
 
-    public Guid ApprovalEvidenceId { get; set; }
+    public string ActionRequestUrl { get; set; } = null!;
 
-    public int ApprovalEvidenceStatusId { get; set; }
+    public Guid PersonId { get; set; }
 
     public string Note { get; set; } = null!;
 
-    public int SortId { get; set; }
+    public int ApprovalEvidenceStatusId { get; set; }
 
     public bool IsDeleted { get; set; }
 
@@ -29,9 +29,9 @@ public partial class ApprovalEvidenceStatusChange
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ApprovalEvidence ApprovalEvidence { get; set; } = null!;
-
     public virtual ApprovalEvidenceStatus ApprovalEvidenceStatus { get; set; } = null!;
 
-    public virtual ApprovalHeader ApprovalHeader { get; set; } = null!;
+    public virtual Person Person { get; set; } = null!;
+
+    public virtual StockTicketApprovalHeader StockTicketApprovalHeader { get; set; } = null!;
 }

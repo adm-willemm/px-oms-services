@@ -30,8 +30,16 @@ public class RetailerServiceTests
         _repositoryITCRiskType = new Mock<IRepositoryService<ITCRiskType>>();
         _companyDeltaService = new CompanyDeltaService(_contextMock.Object, _companyDeltaServiceInter.Object);
         _contextMock = new Mock<OMSWMSDbContext>();
-        _retailerService = new RetailerService(_repositoryMock.Object, _repositoryTellerMock.Object, _repositoryTerminalMock.Object, _contextMock.Object,
-                                                _repositoryStatusMock.Object, _repositoryITCRiskType.Object, _repositoryOnlineTypeMock.Object, _repositoryCashingTypeMock.Object, _companyDeltaService);
+        _retailerService = new RetailerService(
+                                _repositoryMock.Object, 
+                                _repositoryTellerMock.Object, 
+                                _repositoryTerminalMock.Object, 
+                                _contextMock.Object,
+                                _repositoryStatusMock.Object, 
+                                _repositoryITCRiskType.Object, 
+                                _repositoryOnlineTypeMock.Object, 
+                                _repositoryCashingTypeMock.Object, 
+                                _companyDeltaService);
     }
 
     [Fact]
@@ -236,9 +244,9 @@ public class RetailerServiceTests
         string terminalNumber = "TER-ER2344";
         var terminalResponse = new RetailerTerminal { TerminalNumber = terminalNumber,
             TemplateName = "test",
-            FinancialClass = "123TYS",
+            FinancialClassId = 1,
             ActivationDate = DateTime.Now,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = Guid.NewGuid(),
             TerminalTypeId = 3,
             CompanyId = Guid.NewGuid()
@@ -421,9 +429,9 @@ public class RetailerServiceTests
         var createTerminalRequest = new RetailerTerminal
         {
             TemplateName = "test",
-            FinancialClass = "123TYS",
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -433,9 +441,9 @@ public class RetailerServiceTests
         var expectedResult = new RetailerTerminal
         {
             TemplateName = "test",
-            FinancialClass = "123TYS",
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -463,9 +471,9 @@ public class RetailerServiceTests
         var createTerminalRequest = new RetailerTerminal
         {
             TemplateName = "test",
-            FinancialClass = "123TYS",
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,

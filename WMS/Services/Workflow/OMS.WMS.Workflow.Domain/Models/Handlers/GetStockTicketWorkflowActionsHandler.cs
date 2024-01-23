@@ -7,16 +7,15 @@ namespace OMS.WMS.Workflow.Domain.Models.Handlers;
 
 public class GetStockTicketWorkflowActionsHandler : IRequestHandler<GetStockTicketWorkflowActionsQuery, OMSResponse>
 {
-    private readonly IWorkflowService _workflowService;
+    private readonly IStockTicketWorkflowService _stockTicketWorkflowService;
 
-    public GetStockTicketWorkflowActionsHandler(IWorkflowService workflowService)
+    public GetStockTicketWorkflowActionsHandler(IStockTicketWorkflowService stwfsvc)
     {
-        _workflowService = workflowService;
+        _stockTicketWorkflowService = stwfsvc;
     }
 
     public async Task<OMSResponse> Handle(GetStockTicketWorkflowActionsQuery query, CancellationToken cancellationToken)
     {
-        var data = await _workflowService.GetStockTicketWorkflowActions(query.stockTicketId);
-        return OMSResponse.CustomExistsResponse(data);
+        return OMSResponse.CustomExistsResponse(await _stockTicketWorkflowService.GetWorkflowActions());
     }
 }

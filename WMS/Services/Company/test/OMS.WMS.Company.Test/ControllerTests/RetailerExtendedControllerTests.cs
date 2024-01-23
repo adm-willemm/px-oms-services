@@ -15,9 +15,9 @@ public partial class RetailerControllerTests
         var createTerminalRequest = new RetailerTerminalDto
         {
             TemplateName = "test",
-            FinancialClass = "123TYS",
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -28,9 +28,9 @@ public partial class RetailerControllerTests
         {
             Id = Guid.NewGuid(),
             TemplateName = "test",
-            FinancialClass = "123TYS",
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -62,9 +62,9 @@ public partial class RetailerControllerTests
         var createTerminalRequest = new RetailerTerminalDto
         {
             TemplateName = "test",
-            FinancialClass = "123TYS",
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -75,9 +75,9 @@ public partial class RetailerControllerTests
         {
             Id = Guid.NewGuid(),
             TemplateName = "test",
-            FinancialClass = "123TYS",
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -108,9 +108,9 @@ public partial class RetailerControllerTests
         var createTerminalRequest = new RetailerTerminalDto
         {
             TemplateName = "test",
-            FinancialClass = "123TYS",
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,

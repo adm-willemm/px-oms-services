@@ -3,15 +3,19 @@ using System.Collections.Generic;
 
 namespace BuildingBlocks.Domain.Entities;
 
-public partial class ApprovalRequiredAuth
+public partial class CompanyApprovalEvidence
 {
     public Guid Id { get; set; }
 
-    public Guid ApprovalHeaderId { get; set; }
+    public Guid CompanyApprovalHeaderId { get; set; }
+
+    public string ActionRequestUrl { get; set; } = null!;
 
     public Guid PersonId { get; set; }
 
-    public int Weight { get; set; }
+    public string Note { get; set; } = null!;
+
+    public int ApprovalEvidenceStatusId { get; set; }
 
     public bool IsDeleted { get; set; }
 
@@ -25,9 +29,9 @@ public partial class ApprovalRequiredAuth
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalEvidence> ApprovalEvidences { get; } = new List<ApprovalEvidence>();
+    public virtual ApprovalEvidenceStatus ApprovalEvidenceStatus { get; set; } = null!;
 
-    public virtual ApprovalHeader ApprovalHeader { get; set; } = null!;
+    public virtual CompanyApprovalHeader CompanyApprovalHeader { get; set; } = null!;
 
     public virtual Person Person { get; set; } = null!;
 }

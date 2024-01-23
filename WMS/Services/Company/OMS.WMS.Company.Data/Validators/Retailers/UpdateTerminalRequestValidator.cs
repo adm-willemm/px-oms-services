@@ -8,9 +8,9 @@ public class UpdateTerminalRequestValidator : AbstractValidator<RetailerTerminal
     public UpdateTerminalRequestValidator()
     {
         RuleFor(x => x.TerminalTypeId).GreaterThan(0);
-        RuleFor(x => x.CommisionClass).NotEmpty();
+        RuleFor(x => x.CommissionClassId).GreaterThan(0);
         RuleFor(x => x.TemplateName).NotEmpty();
-        RuleFor(x => x.FinancialClass).NotEmpty();
+        RuleFor(x => x.FinancialClassId).GreaterThan(0);
         RuleFor(x => x.TerminalNumber).NotEmpty();
     }
 }

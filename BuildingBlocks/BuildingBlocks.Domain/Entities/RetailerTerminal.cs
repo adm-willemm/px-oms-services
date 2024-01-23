@@ -17,9 +17,9 @@ public partial class RetailerTerminal
 
     public string TemplateName { get; set; } = null!;
 
-    public string FinancialClass { get; set; } = null!;
+    public int FinancialClassId { get; set; }
 
-    public string CommisionClass { get; set; } = null!;
+    public int CommissionClassId { get; set; }
 
     public DateTimeOffset? ActivationDate { get; set; }
 

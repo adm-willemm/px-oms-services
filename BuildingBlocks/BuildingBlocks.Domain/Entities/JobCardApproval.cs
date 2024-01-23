@@ -11,8 +11,6 @@ public partial class JobCardApproval
 
     public Guid JobCardId { get; set; }
 
-    public virtual ApprovalEvidence ApprovalEvidence { get; set; } = null!;
-
     public virtual JobCardApprovalHeader ApprovalHeader { get; set; } = null!;
 
     public virtual JobCard JobCard { get; set; } = null!;

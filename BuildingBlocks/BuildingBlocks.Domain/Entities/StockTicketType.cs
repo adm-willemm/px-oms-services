@@ -23,8 +23,6 @@ public partial class StockTicketType
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<StockTicketApprovalHeader> StockTicketApprovalHeaders { get; } = new List<StockTicketApprovalHeader>();
-
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; } = new List<StockTicketWorkflow>();
 
     public virtual ICollection<StockTicket> StockTickets { get; } = new List<StockTicket>();

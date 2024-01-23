@@ -38,7 +38,7 @@ public class StartUp
         services.AddMapster(maxDepth: 2, withPreserve: false);
         services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
         
-        services.AddTransient<IWorkflowService, WorkflowService>();
+        services.AddTransient<IStockTicketWorkflowService, StockTicketWorkflowService>();
         services.AddTransient<ICompanyWorkflowService, CompanyWorkflowService>();
         
         services.AddTransient<IReportManager, ReportManager>();

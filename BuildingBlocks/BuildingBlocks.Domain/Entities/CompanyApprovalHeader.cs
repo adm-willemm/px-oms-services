@@ -5,7 +5,9 @@ namespace BuildingBlocks.Domain.Entities;
 
 public partial class CompanyApprovalHeader
 {
-    public Guid ApprovalHeaderId { get; set; }
+    public Guid CompanyApprovalHeaderId { get; set; }
+
+    public Guid ApprovalId { get; set; }
 
     public Guid CompanyId { get; set; }
 
@@ -21,7 +23,9 @@ public partial class CompanyApprovalHeader
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ApprovalHeader ApprovalHeader { get; set; } = null!;
+    public virtual Approval Approval { get; set; } = null!;
 
     public virtual Company Company { get; set; } = null!;
+
+    public virtual ICollection<CompanyApprovalEvidence> CompanyApprovalEvidences { get; } = new List<CompanyApprovalEvidence>();
 }

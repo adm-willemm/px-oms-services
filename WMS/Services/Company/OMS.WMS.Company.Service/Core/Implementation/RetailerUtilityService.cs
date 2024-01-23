@@ -1,34 +1,26 @@
-﻿namespace OMS.WMS.Company.Service.Core.Implementation;
+﻿using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Data;
+
+namespace OMS.WMS.Company.Service.Core.Implementation;
 
 public class RetailerUtilityService : IRetailerUtilityService
 {
-    private readonly IRepositoryService<FinancialClass> _repositoryFinancialClass;
-    private readonly IRepositoryService<PaymentMethod> _repositoryPaymentMethod;
-    private readonly IRepositoryService<RetailerType> _repositoryRetailerType;
-    private readonly IRepositoryService<StoreType> _repositoryStoreType;
-    private readonly IRepositoryService<TerminalType> _repositoryTerminalType;
-    public RetailerUtilityService(IRepositoryService<FinancialClass> repositoryFinancialClass,
-        IRepositoryService<PaymentMethod> repositoryPaymentMethod, IRepositoryService<RetailerType> repositoryRetailerType,
-        IRepositoryService<StoreType> repositoryStoreType, IRepositoryService<TerminalType> repositoryTerminalType)
+    private readonly OMSWMSDbContext _context;
+    public RetailerUtilityService(OMSWMSDbContext context)
     {
-        _repositoryFinancialClass = repositoryFinancialClass;
-        _repositoryPaymentMethod = repositoryPaymentMethod;
-        _repositoryRetailerType = repositoryRetailerType;
-        _repositoryStoreType = repositoryStoreType;
-        _repositoryTerminalType = repositoryTerminalType;
+        _context = context;
     }
+
     public async Task<IEnumerable<FinancialClass>> GetFinancialClasses()
-        => await _repositoryFinancialClass.GetAsync(filter: x => x.IsActive);
-
+        => await _context.FinancialClasses.Where(e => e.IsActive).ToListAsync();
+    public async Task<IEnumerable<CommissionClass>> GetCommissionClasses()
+        => await _context.CommissionClasses.Where(e => e.IsActive).ToListAsync();
     public async Task<IEnumerable<PaymentMethod>> GetPaymentMethods()
-        => await _repositoryPaymentMethod.GetAsync(filter: x => x.IsActive);
-
+        => await _context.PaymentMethods.Where(e => e.IsActive).ToListAsync();
     public async Task<IEnumerable<RetailerType>> GetRetailerTypes()
-        => await _repositoryRetailerType.GetAsync(filter: x => x.IsActive);
-
+        => await _context.RetailerTypes.Where(e => e.IsActive).ToListAsync();
     public async Task<IEnumerable<StoreType>> GetStoreTypes()
-        => await _repositoryStoreType.GetAsync(filter: x => x.IsActive);
-
+        => await _context.StoreTypes.Where(e => e.IsActive).ToListAsync();
     public async Task<IEnumerable<TerminalType>> GetTerminalTypes()
-        => await _repositoryTerminalType.GetAsync(filter: x => x.IsActive);
+        => await _context.TerminalTypes.Where(e => e.IsActive).ToListAsync();
 }
