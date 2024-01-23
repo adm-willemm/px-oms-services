@@ -16,6 +16,10 @@ public class GetStockTicketsFilter
     public Guid? FromWarehouseId { get; set; } = null;
     public Guid? ToWarehouseId { get; set; } = null;
 
+    public string FromWarehouseName { get; set; } = "";
+
+    public string ToWarehouseName { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
@@ -27,6 +31,8 @@ public class GetStockTicketsFilter
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.TrackingNo) ||
             !string.IsNullOrEmpty(this.Description) ||
+             !string.IsNullOrEmpty(this.FromWarehouseName) ||
+              !string.IsNullOrEmpty(this.ToWarehouseName) ||
             !string.IsNullOrEmpty(this.TicketNo);
     }
 }
