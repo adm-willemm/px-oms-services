@@ -167,6 +167,16 @@ public class StockTicketService : IStockTicketService
             predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
         }
 
+        if (!string.IsNullOrEmpty(filter.FromWarehouseName))
+        {
+            predicate = predicate.And(e => e.FromWarehouse.Description.Contains(filter.FromWarehouseName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.ToWarehouseName))
+        {
+            predicate = predicate.And(e => e.ToWarehouse.Description.Contains(filter.ToWarehouseName));
+        }
+
         return predicate;
     }
 
