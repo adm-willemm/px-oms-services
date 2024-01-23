@@ -11,9 +11,5 @@ public partial class StockTakeApproval
 
     public Guid StockTakeId { get; set; }
 
-    public virtual ApprovalEvidence ApprovalEvidence { get; set; } = null!;
-
-    public virtual ApprovalHeader ApprovalHeader { get; set; } = null!;
-
     public virtual StockTake StockTake { get; set; } = null!;
 }

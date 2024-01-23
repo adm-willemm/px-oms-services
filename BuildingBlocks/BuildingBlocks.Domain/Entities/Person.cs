@@ -53,13 +53,15 @@ public partial class Person
 
     public virtual ICollection<Address> Addresses { get; } = new List<Address>();
 
-    public virtual ICollection<ApprovalRequiredAuth> ApprovalRequiredAuths { get; } = new List<ApprovalRequiredAuth>();
+    public virtual ICollection<ApprovalPerson> ApprovalPeople { get; } = new List<ApprovalPerson>();
 
     public virtual ICollection<CRMCaseAssignedToUser> CRMCaseAssignedToUsers { get; } = new List<CRMCaseAssignedToUser>();
 
     public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChange>();
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+
+    public virtual ICollection<CompanyApprovalEvidence> CompanyApprovalEvidences { get; } = new List<CompanyApprovalEvidence>();
 
     public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
 
@@ -70,6 +72,8 @@ public partial class Person
     public virtual ICollection<Device> Devices { get; } = new List<Device>();
 
     public virtual Gender Gender { get; set; } = null!;
+
+    public virtual ICollection<StockTicketApprovalEvidence> StockTicketApprovalEvidences { get; } = new List<StockTicketApprovalEvidence>();
 
     public virtual Title Title { get; set; } = null!;
 
