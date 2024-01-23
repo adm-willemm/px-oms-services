@@ -59,8 +59,6 @@ public partial class Warehouse
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalHeader> ApprovalHeaders { get; } = new List<ApprovalHeader>();
-
     public virtual Company? Company { get; set; }
 
     public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();

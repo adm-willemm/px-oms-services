@@ -23,5 +23,11 @@ public partial class ApprovalEvidenceStatus
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalEvidenceStatusChange> ApprovalEvidenceStatusChanges { get; } = new List<ApprovalEvidenceStatusChange>();
+    public virtual ICollection<CompanyApprovalEvidenceStatusChange> CompanyApprovalEvidenceStatusChanges { get; } = new List<CompanyApprovalEvidenceStatusChange>();
+
+    public virtual ICollection<CompanyApprovalEvidence> CompanyApprovalEvidences { get; } = new List<CompanyApprovalEvidence>();
+
+    public virtual ICollection<StockTicketApprovalEvidenceChange> StockTicketApprovalEvidenceChanges { get; } = new List<StockTicketApprovalEvidenceChange>();
+
+    public virtual ICollection<StockTicketApprovalEvidence> StockTicketApprovalEvidences { get; } = new List<StockTicketApprovalEvidence>();
 }
