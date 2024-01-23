@@ -17,7 +17,7 @@ public class CompanyWorkflowService : ICompanyWorkflowService
     {
         return await _context.CompanyWorkflowActions.Where(e => e.IsActive).ToListAsync();
     }
-    public async Task<List<Entities.CompanyWorkflowAction>> GetWorkflowActionsForCompany(Guid cid)
+    public async Task<List<Entities.CompanyWorkflowAction>> GetWorkflowActions(Guid cid)
     {
         return await (from c in _context.Companies
                           join cwf in _context.CompanyWorkflows on c.CompanyStatusId equals cwf.FromStatusId
@@ -29,39 +29,39 @@ public class CompanyWorkflowService : ICompanyWorkflowService
     }
     public async Task<bool> ProcessWorkflow(Models.Commands.ProcessCompanyWorkflowCommand cmd, CancellationToken token = default)
     {
-        //  fetch specified company instance
-        var instance = await _context.Companies.SingleAsync(c => c.Id == cmd.cid);
+        //  fetch specified item instance
+        var instance = await _context.Companies.SingleAsync(c => c.Id == cmd.request.Id);
         //  find related workflow step
         var workflow = await _context.CompanyWorkflows
                                 .SingleAsync(e => 
                                         e.FromStatusId == instance.CompanyStatusId && 
-                                        e.CompanyWorkflowActionId == cmd.actid &&
+                                        e.CompanyWorkflowActionId == cmd.request.ActionId &&
                                         e.ProcessTypeCode == "COMP-VETTING", token);
 
-        //  check if company has the first status entry
-        if (!_context.CompanyStatusChanges.Any(e => e.CompanyId == cmd.cid))
+        //  check for first status-change entry
+        if (!_context.CompanyStatusChanges.Any(e => e.CompanyId == cmd.request.Id))
         {
             await _context.CompanyStatusChanges.AddAsync(
                         new Entities.CompanyStatusChange
                                 {
-                                    CompanyId = cmd.cid,
+                                    CompanyId = cmd.request.Id,
                                     CompanyStatusId = instance.CompanyStatusId,
-                                    CreatedBy = cmd.uid,
+                                    CreatedBy = cmd.request.UserId,
                                 }, token);
         }
 
         //  apply next w/f step
         instance.CompanyStatusId = workflow.ToStatusId;
         instance.Modified = DateTime.Now;
-        instance.ModifiedBy = cmd.uid;
+        instance.ModifiedBy = cmd.request.UserId;
 
         //  create status-change entry
         await _context.CompanyStatusChanges.AddAsync(
                     new Entities.CompanyStatusChange
                             {
-                                CompanyId = cmd.cid,
+                                CompanyId = cmd.request.Id,
                                 CompanyStatusId = workflow.ToStatusId,
-                                CreatedBy = cmd.uid,
+                                CreatedBy = cmd.request.UserId,
                             }, token);
 
         return await _context.SaveChangesAsync(token) > 0;

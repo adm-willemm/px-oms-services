@@ -4,10 +4,10 @@ using MediatR;
 
 namespace OMS.WMS.Workflow.Domain.Models.Handlers;
 
-public class ProcessCompanyWorkflowCommandHandler : IRequestHandler<Commands.ProcessCompanyWorkflowCommand, BuildingBlocks.Domain.Models.Response.OMSResponse>
+public class ProcessCompanyWorkflowHandler : IRequestHandler<Commands.ProcessCompanyWorkflowCommand, BuildingBlocks.Domain.Models.Response.OMSResponse>
 {
     private readonly Services.ICompanyWorkflowService _companyWorkflowService;
-    public ProcessCompanyWorkflowCommandHandler(Services.ICompanyWorkflowService compWfSvc)
+    public ProcessCompanyWorkflowHandler(Services.ICompanyWorkflowService compWfSvc)
     {
         _companyWorkflowService = compWfSvc;
     }

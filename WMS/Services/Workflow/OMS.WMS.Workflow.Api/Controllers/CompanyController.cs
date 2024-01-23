@@ -1,6 +1,4 @@
-﻿using Azure.Core;
-using MediatR;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace OMS.WMS.Workflow.Api.Controllers;
 
@@ -8,8 +6,8 @@ namespace OMS.WMS.Workflow.Api.Controllers;
 [ApiController]
 public class CompanyController : ControllerBase
 {
-    private readonly IMediator _mediator;
-    public CompanyController(IMediator mediator)
+    private readonly MediatR.IMediator _mediator;
+    public CompanyController(MediatR.IMediator mediator)
     {
         _mediator = mediator;
     }
@@ -17,7 +15,7 @@ public class CompanyController : ControllerBase
     [HttpGet, Route("GetWorkflowActions")]
     public async Task<IActionResult> GetWorkflowActions(CancellationToken token = default)
     {
-        var response = await _mediator.Send(new Domain.Models.Queries.GetWorkflowActionsQuery(), token);
+        var response = await _mediator.Send(new Domain.Models.Queries.GetCompanyWorkflowActionsQuery(), token);
         return StatusCode(response.ResponseCode, response);
     }
     [HttpGet, Route("GetWorkflowActionsForCompany/cid")]
@@ -26,11 +24,10 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new Domain.Models.Queries.GetWorkflowActionsForCompanyQuery(cid), token);
         return StatusCode(response.ResponseCode, response);
     }
-
     [HttpPost, Route("Process")]
-    public async Task<IActionResult> Process([FromBody] Domain.Models.Queries.ProcessCompanyWorkflowQuery request, CancellationToken token = default)
+    public async Task<IActionResult> Process([FromBody] Domain.Models.Requests.ProcessWorkflowItemRequest request, CancellationToken token = default)
     {
-        var response = await _mediator.Send(new Domain.Models.Commands.ProcessCompanyWorkflowCommand(request.CompanyId, request.ActionId, request.UserId), token);
+        var response = await _mediator.Send(new Domain.Models.Commands.ProcessCompanyWorkflowCommand(request), token);
         return StatusCode(response.ResponseCode, response);
     }
 }

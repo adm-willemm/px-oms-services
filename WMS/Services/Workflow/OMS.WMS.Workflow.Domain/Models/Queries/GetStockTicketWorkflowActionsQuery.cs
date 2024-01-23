@@ -3,4 +3,4 @@ using MediatR;
 
 namespace OMS.WMS.Workflow.Domain.Models.Queries;
 
-public record GetStockTicketWorkflowActionsQuery(Guid stockTicketId) : IRequest<OMSResponse> { }
+public record GetStockTicketWorkflowActionsQuery() : IRequest<OMSResponse> { }
