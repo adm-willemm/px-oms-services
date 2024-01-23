@@ -327,6 +327,9 @@ public class CashingTypeDto : BaseDtoReferenceType<CashingTypeDto, Entities.Cash
     [JsonIgnore]
     public IList<RetailerProfileDto> Retailers { get; set; } = new List<RetailerProfileDto>();
 }
+public class CommissionClassDto : BaseDtoReferenceType<CommissionClassDto, Entities.CommissionClass>
+{
+}
 public class BusinessCategoryDto : BaseDtoReferenceType<BusinessCategoryDto, Entities.BusinessCategory>
 {
     [JsonIgnore]
@@ -1369,8 +1372,8 @@ public class RetailerTerminalDto : BaseDtoType<RetailerTerminalDto, Entities.Ret
     public Guid? RetailerTellerId { get; set; }
     public string TerminalNumber { get; set; } = null!;
     public string TemplateName { get; set; } = null!;
-    public string FinancialClass { get; set; } = null!;
-    public string CommisionClass { get; set; } = null!;
+    public int FinancialClassId { get; set; }
+    public int CommissionClassId { get; set; }
     public DateTimeOffset? ActivationDate { get; set; }
 
     [JsonIgnore]

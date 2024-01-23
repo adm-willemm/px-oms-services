@@ -20,8 +20,16 @@ public class RetailerService : IRetailerService
     private readonly IRepositoryService<OnlineType> _repositoryOnlineType;    
     private readonly OMSWMSDbContext _context;
     private ICompanyDeltaService _companyDeltaService;
-    public RetailerService(IRepositoryService<RetailerProfile> repository, IRepositoryService<RetailerTeller> repositoryTeller, IRepositoryService<RetailerTerminal> repositoryTerminal, OMSWMSDbContext context,
-        IRepositoryService<RetailerStatus> repositoryStatus, IRepositoryService<ITCRiskType> repositoryITC, IRepositoryService<OnlineType> respositoryOnlineType, IRepositoryService<CashingType> repositoryCashingType, ICompanyDeltaService companyDeltaService)
+    public RetailerService(
+                IRepositoryService<RetailerProfile> repository, 
+                IRepositoryService<RetailerTeller> repositoryTeller, 
+                IRepositoryService<RetailerTerminal> repositoryTerminal, 
+                OMSWMSDbContext context,
+                IRepositoryService<RetailerStatus> repositoryStatus, 
+                IRepositoryService<ITCRiskType> repositoryITC, 
+                IRepositoryService<OnlineType> respositoryOnlineType, 
+                IRepositoryService<CashingType> repositoryCashingType, 
+                ICompanyDeltaService companyDeltaService)
     {
         _context = context;
         _repository = repository;

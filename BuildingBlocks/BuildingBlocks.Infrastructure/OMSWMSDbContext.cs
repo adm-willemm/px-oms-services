@@ -82,6 +82,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CashingType> CashingTypes { get; set; }
 
+    public virtual DbSet<CommissionClass> CommissionClasses { get; set; }
+
     public virtual DbSet<Company> Companies { get; set; }
 
     public virtual DbSet<CompanyApprovalEvidence> CompanyApprovalEvidences { get; set; }
@@ -859,6 +861,15 @@ public partial class OMSWMSDbContext : DbContext
         modelBuilder.Entity<CashingType>(entity =>
         {
             entity.ToTable("CashingType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<CommissionClass>(entity =>
+        {
+            entity.ToTable("CommissionClass", "crm");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
@@ -2334,13 +2345,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasIndex(e => e.RetailerTellerId, "IX_RetailerTerminal_RetailerTellerId");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.CommisionClass)
-                .HasMaxLength(20)
-                .HasDefaultValueSql("('')");
+            entity.Property(e => e.CommissionClassId).HasDefaultValueSql("((1))");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.FinancialClass)
-                .HasMaxLength(20)
-                .HasDefaultValueSql("('')");
             entity.Property(e => e.TemplateName).HasMaxLength(50);
             entity.Property(e => e.TerminalNumber).HasMaxLength(50);
             entity.Property(e => e.mig_es_updated).HasMaxLength(50);
