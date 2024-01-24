@@ -257,4 +257,70 @@ public class StockTicketService : IStockTicketService
     {
         return await _stockTicketRepository.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendStockTicketsIncludes());
     }
+
+    public async Task<PageData<StockTicketItem>> GetAllStockTicketItemsAsync(Guid stockTicketId, PaginationModel Pagination, GetStockTicketItemsFilter filter, CancellationToken token = default)
+    {
+        filter.StockTicketId = stockTicketId;
+        Expression<Func<StockTicketItem, bool>> query_filter = BuildFilterParams(filter);
+        return await _stockTicketItemRepository.GetPagedAsync(
+                                Pagination, query_filter,
+                                query => query.Include(e => e.Inventory)
+                                              .Include(e => e.Inventory.Product)
+                                              .Include(e => e.StockTicket)
+                                              .Include(e => e.StockTicketItemStatus),
+                                Pagination.SortBy, token);
+    }
+
+    private static Expression<Func<StockTicketItem, bool>> BuildFilterParams(GetStockTicketItemsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<StockTicketItem, bool>> predicate = e => true;
+
+        if (filter.StockTicketId.HasValue && filter.StockTicketId.Value != Guid.Empty)
+            predicate = predicate.And(e => e.StockTicketId == filter.StockTicketId.Value);
+
+        if (filter.InventoryId.HasValue && filter.InventoryId.Value != Guid.Empty)
+            predicate = predicate.And(e => e.InventoryId == filter.InventoryId.Value);
+
+        if (filter.StockTicketItemStatusId.HasValue && filter.StockTicketItemStatusId > 0)
+        {
+            predicate = predicate.And(e => e.StockTicketItemStatusId == filter.StockTicketItemStatusId.Value);
+        }
+
+        if (filter.IsActive.IsNotNull() && filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+        if (filter.IsDeleted.IsNotNull() && filter.IsDeleted.HasValue)
+        {
+            predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+        }
+
+        if (filter.Quantity.HasValue && filter.Quantity > 0)
+        {
+            predicate = predicate.And(e => e.Quantity == filter.Quantity.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e => e.StockTicket.Description.Contains(filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.StockTicketDescription))
+        {
+            predicate = predicate.And(e => e.StockTicket.Description.Contains(filter.StockTicketDescription));
+        }
+
+        if (!string.IsNullOrEmpty(filter.ProductName))
+        {
+            predicate = predicate.And(e => e.Inventory.Product.Description.Contains(filter.ProductName));
+        }
+
+        return predicate;
+    }
 }

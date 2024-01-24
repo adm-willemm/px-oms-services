@@ -123,3 +123,33 @@ public class GetCRMDocumentFilter
     }
 }
 
+public class GetStockTicketItemsFilter
+{
+    public Guid? StockTicketId { get; set; } = null;
+    public string StockTicketDescription { get; set; } = "";
+    public Guid? InventoryId { get; set; } = null;
+    public int? StockTicketItemStatusId { get; set; } = null;
+    public int? Quantity { get; set; } = null;
+    public bool? IsActive { get; set; } = null;
+
+    public bool? IsDeleted { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+    public string ProductName { get; set; } = "";
+
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.StockTicketId.HasValue && (this.StockTicketId.Value != null) ||
+            this.InventoryId.HasValue && (this.InventoryId.Value != null) ||
+            this.StockTicketId.HasValue && (this.StockTicketId.Value != null) ||
+            this.StockTicketItemStatusId.HasValue && (this.StockTicketItemStatusId.Value != null) ||
+            this.IsActive.HasValue ||
+            this.IsDeleted.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.ProductName) ||
+            !string.IsNullOrEmpty(this.StockTicketDescription);
+    }
+}
+
