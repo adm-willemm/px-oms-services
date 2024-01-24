@@ -2,6 +2,7 @@
 using BuildingBlocks.Domain.Models.Response;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Warehouse.Data.Models.Requests;
 using OMS.WMS.WareHouse.Service.Commands.WarehouseLocations;
 using OMS.WMS.WareHouse.Service.Query.WarehouseLocations;
 using Swashbuckle.AspNetCore.Annotations;
@@ -51,10 +52,10 @@ public class WarehouseLocationController : ControllerBase
     [Produces("application/json")]
     [SwaggerResponse(200, type: typeof(OMSResponse))]
     [SwaggerResponse(404, type: typeof(OMSResponse))]
-    [HttpGet, Route("GetAllWarehouseLocations")]
-    public async Task<IActionResult> GetAllWarehouseLocations([FromQuery] PaginationModel paginationModel)
+    [HttpPost, Route("GetAllWarehouseLocations")]
+    public async Task<IActionResult> GetAllWarehouseLocations([FromBody] GetWarehouseLocationsRequest request)
     {
-        var response = await _mediator.Send(new GetAllWareHouseLocationsQuery(paginationModel));
+        var response = await _mediator.Send(new GetAllWareHouseLocationsQuery(request.Pagination, request.Filter));
         return StatusCode(response.ResponseCode, response);
     }
 

@@ -20,4 +20,8 @@
     <ProjectReference Include="..\OMS.WMS.Warehouse.Data\OMS.WMS.Warehouse.Data.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Couriers\" />
+  </ItemGroup>
+
 </Project>

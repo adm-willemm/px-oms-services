@@ -153,3 +153,43 @@ public class GetStockTicketItemsFilter
     }
 }
 
+public class GetWarehouseLocationsFilter
+{
+    public Guid? WarehouseId { get; set; } = null;
+
+    public Guid? WarehouseLocationId { get; set; } = null;
+    public string Code { get; set; } = "";
+    public string Description { get; set; } = "";
+
+    public string Store { get; set; } = "";
+
+    public string BinNumber { get; set; } = "";
+
+    public bool? IsActive { get; set; } = null;
+
+    public bool? IsDeleted { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+    public string WarehouseName { get; set; } = "";
+
+    public string WarehouseCode { get; set; } = "";
+
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.WarehouseId.HasValue && (this.WarehouseId.Value != null) ||
+            this.WarehouseLocationId.HasValue && (this.WarehouseLocationId.Value != null) ||
+            this.IsActive.HasValue ||
+            this.IsDeleted.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.WarehouseName) ||
+            !string.IsNullOrEmpty(this.WarehouseCode) ||
+            !string.IsNullOrEmpty(this.Description) ||
+            !string.IsNullOrEmpty(this.Store) ||
+            !string.IsNullOrEmpty(this.BinNumber) ||
+            !string.IsNullOrEmpty(this.Code);
+    }
+}
+
+
