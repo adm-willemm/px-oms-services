@@ -22,7 +22,7 @@ public class GetAllWareHouseLocationsHandler : IRequestHandler<GetAllWareHouseLo
         return OMSResponse.CustomExistsResponse(
         new
         {
-            Data = result,
+            Data = result.EntityData.Adapt<List<WarehouseLocationDto>>(),
             CurrentPage = request.pagination.Page,
             PageSize = request.pagination.PageSize,
             OrderBy = request.pagination.SortBy,
