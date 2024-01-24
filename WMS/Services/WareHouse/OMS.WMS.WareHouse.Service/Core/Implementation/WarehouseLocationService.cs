@@ -1,6 +1,8 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Filters;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.Extensions;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using System.Linq.Expressions;
@@ -23,6 +25,77 @@ public class WarehouseLocationService : IWarehouseLocationService
         Expression<Func<WarehouseLocation, bool>> query_filter = null;
         return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendWarehouseLocationIncludes());        
     }
+
+    public async Task<PageData<BuildingBlocks.Domain.Entities.WarehouseLocation>> GetAllWareHouseLocations(PaginationModel pagination, GetWarehouseLocationsFilter filter)
+    {
+        Expression<Func<BuildingBlocks.Domain.Entities.WarehouseLocation, bool>> query_filter = BuildFilterParams(filter);
+        return await this._repositoryService.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendWarehouseLocationsIncludes(),
+                                pagination.SortBy);
+    }
+
+    private static Expression<Func<BuildingBlocks.Domain.Entities.WarehouseLocation, bool>> BuildFilterParams(GetWarehouseLocationsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        Expression<Func<BuildingBlocks.Domain.Entities.WarehouseLocation, bool>> predicate = e => true;
+
+        if (filter.WarehouseId.HasValue && filter.WarehouseId.Value != null)
+        {
+            predicate = predicate.And(e => e.WarehouseId == filter.WarehouseId.Value);
+        }
+
+        if (filter.WarehouseLocationId.HasValue && filter.WarehouseLocationId.Value != null)
+        {
+            predicate = predicate.And(e => e.Id == filter.WarehouseLocationId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.WarehouseName))
+        {
+            predicate = predicate.And(e => e.Warehouse.Description.Contains(filter.WarehouseName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Code))
+        {
+            predicate = predicate.And(e => e.Code.Contains(filter.Code));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Store))
+        {
+            predicate = predicate.And(e => e.Store.Contains(filter.Store));
+        }
+
+        if (!string.IsNullOrEmpty(filter.BinNumber))
+        {
+            predicate = predicate.And(e => e.BinNumber.Contains(filter.BinNumber));
+        }
+
+        if (filter.IsActive.HasValue && filter.IsActive.Value != null)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        if (filter.IsDeleted.HasValue && filter.IsDeleted.Value != null)
+        {
+            predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+        }
+
+        return predicate;
+    }
+
+
 
     public async Task<WarehouseLocation> GetWareHouseLocationById(Guid id)
     => await _repositoryService.GetSingleAsync(filter: x => x.Id == id);      

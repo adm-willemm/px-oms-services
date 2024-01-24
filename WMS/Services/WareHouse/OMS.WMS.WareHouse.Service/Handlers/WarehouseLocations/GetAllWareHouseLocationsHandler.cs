@@ -3,6 +3,7 @@ using Mapster;
 using OMS.WMS.Warehouse.Data.Models.Responses.WarehouseLocation;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using OMS.WMS.WareHouse.Service.Query.WarehouseLocations;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace OMS.WMS.WareHouse.Service.Handlers.WarehouseLocations;
 
@@ -16,13 +17,16 @@ public class GetAllWareHouseLocationsHandler : IRequestHandler<GetAllWareHouseLo
 
     public async Task<OMSResponse> Handle(GetAllWareHouseLocationsQuery request, CancellationToken cancellationToken)
     {
-        var result = await _locationService.GetAllWareHouseLocations(request.PaginationModel);
-        return OMSResponse.CustomExistsResponse(new WarehouseLocationListResponse
+        var result = await _locationService.GetAllWareHouseLocations(request.pagination, request.Filter);
+
+        return OMSResponse.CustomExistsResponse(
+        new
         {
-            WarehouseLocations = result.EntityData?.Adapt<List<WarehouseLocationDto>>(),
-            CurrentPage = request.PaginationModel.Page,
-            PageSize = request.PaginationModel.PageSize,
-            TotalPages = (int)Math.Ceiling(result.TotalCount / (double)request.PaginationModel.PageSize)
-        });
+            Data = result.EntityData.Adapt<List<WarehouseLocationDto>>(),
+            CurrentPage = request.pagination.Page,
+            PageSize = request.pagination.PageSize,
+            OrderBy = request.pagination.SortBy,
+            TotalPages = (int)Math.Ceiling(result.TotalCount / (double)request.pagination.PageSize)
+            });
     }
 }

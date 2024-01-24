@@ -424,5 +424,11 @@ namespace BuildingBlocks.Infrastructure.Extensions
             return query.Include(c => c.Document).ThenInclude(c => c.DocumentCategory)
                         .Include(c => c.Document).ThenInclude(c => c.DocumentType);
         }
+
+        public static IQueryable<WarehouseLocation> ExtendWarehouseLocationsIncludes(this IQueryable<WarehouseLocation> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Warehouse);
+        }
     }
 }
