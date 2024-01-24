@@ -17,12 +17,14 @@ public class GetWareHouseLocationsByWareHouseIdHandler : IRequestHandler<GetWare
     public async Task<OMSResponse> Handle(GetWareHouseLocationsByWareHouseIdQuery request, CancellationToken cancellationToken)
     {
         var result = await _locationService.GetWarehouseLocationByWarehouseId(request.PaginationModel, request.WarehouseId);
-        return OMSResponse.CustomExistsResponse(new WarehouseLocationListResponse
-        {
-            WarehouseLocations = result.EntityData?.Adapt<List<WarehouseLocationDto>>(),
-            CurrentPage = request.PaginationModel.Page,
-            PageSize = request.PaginationModel.PageSize,
-            TotalPages = (int)Math.Ceiling(result.TotalCount / (double)request.PaginationModel.PageSize)
-        });
+        return OMSResponse.CustomExistsResponse(
+       new
+       {
+           Data = result.EntityData.Adapt<List<WarehouseLocationDto>>(),
+           CurrentPage = request.PaginationModel.Page,
+           PageSize = request.PaginationModel.PageSize,
+           OrderBy = request.PaginationModel.SortBy,
+           TotalPages = (int)Math.Ceiling(result.TotalCount / (double)request.PaginationModel.PageSize)
+       });
     }
 }
