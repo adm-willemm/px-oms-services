@@ -2,6 +2,7 @@
 using BuildingBlocks.Domain.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.StockTicket.Data.Models.Requests;
 using OMS.WMS.StockTicket.Service.Query;
 using OMS.WMS.StockTicket.Service.Query.StockTicketItem;
 
@@ -33,6 +34,13 @@ namespace OMS.WMS.StockTicket.Api.Controllers
         public async Task<IActionResult> GetAllStockTicketItems(Guid stockTicketId)
         {
             var response = await _mediator.Send(new GetAllStockTicketItemsQuery(stockTicketId));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpPost, Route("GetAllStockTicketItemsByStockTicketId/{stockTicketId}")]
+        public async Task<IActionResult> GetAllStockTicketItemsByStockTicketId(Guid stockTicketId, [FromBody] GetStockTicketItemsRequest request, CancellationToken token = default)
+        {
+            var response = await _mediator.Send(new GetAllStockTicketItemsByStockTicketIdQuery(stockTicketId, request.Pagination, request.Filter), token);
             return StatusCode(response.ResponseCode, response);
         }
 
