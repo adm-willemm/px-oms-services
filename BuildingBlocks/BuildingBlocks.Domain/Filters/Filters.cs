@@ -192,4 +192,64 @@ public class GetWarehouseLocationsFilter
     }
 }
 
+public class GetWarehousesFilter
+{
+    public Guid? CompanyId { get; set; } = null;
+    public string CompanyDescription { get; set; } = "";
+    public Guid? RegionId { get; set; } = null;
+
+    public string RegionDescription { get; set; } = "";
+    public int? WarehouseTypeId { get; set; } = null;
+
+    public string Code { get; set; } = "";
+
+    public string Description { get; set; } = "";
+
+    public bool? CanReceivePR { get; set; } = null;
+    public bool? CanReceive { get; set; } = null;
+
+    public bool? CanDispatch { get; set; } = null;
+
+    public bool? AllowBuyInto { get; set; } = null;
+
+    public bool? AllowSellFrom { get; set; } = null;
+
+    public bool? AllowNegativeStock { get; set; } = null;
+
+    public bool? AllowBinLocations { get; set; } = null;
+
+    public bool? IsActive { get; set; } = null;
+
+    public bool? IsDeleted { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+
+    public Guid? ReferenceId { get; set; } = null;
+
+
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.CompanyId.HasValue && (this.CompanyId.Value != null) ||
+            this.ReferenceId.HasValue && (this.ReferenceId.Value != null) ||
+            this.RegionId.HasValue && (this.RegionId.Value != null) ||
+            this.WarehouseTypeId.HasValue && (this.WarehouseTypeId.Value != null) ||
+            this.IsActive.HasValue ||
+            this.IsDeleted.HasValue ||
+            this.CanReceivePR.HasValue ||
+            this.CanReceive.HasValue ||
+            this.CanDispatch.HasValue ||
+            this.AllowBuyInto.HasValue ||
+            this.AllowSellFrom.HasValue ||
+            this.AllowNegativeStock.HasValue ||
+            this.AllowBinLocations.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.Code) ||
+             !string.IsNullOrEmpty(this.Description) ||
+                 !string.IsNullOrEmpty(this.CompanyDescription) ||
+            !string.IsNullOrEmpty(this.RegionDescription);
+    }
+}
+
 

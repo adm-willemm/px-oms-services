@@ -1,7 +1,9 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Warehouse.Data.Models.Requests;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Query.Warehouses;
 using Swashbuckle.AspNetCore.Annotations;
@@ -19,7 +21,7 @@ public class WarehouseController : ControllerBase
     }
 
     [HttpPost, Route("GetAllWarehouses")]
-    public async Task<IActionResult> GetAllWarehouses([FromBody] BaseRequest request)
+    public async Task<IActionResult> GetAllWarehouses([FromBody] GetWarehousesRequest request)
     {
         var response = await _mediator.Send(new GetAllWarehousesQuery(request.Pagination, request.Filter));
         return StatusCode(response.ResponseCode, response);
@@ -79,10 +81,10 @@ public class WarehouseController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
-    [HttpGet, Route("ExportWarehouse")]
-    public async Task<IActionResult> ExportWarehouse([FromQuery] PaginationModel paginationModel, [FromQuery] BaseFilter getWarehousesFilter)
+    [HttpPost, Route("ExportWarehouse")]
+    public async Task<IActionResult> ExportWarehouse([FromBody] GetWarehousesRequest request)
     {
-        var response = await _mediator.Send(new ExportWarehouseCsvQuery(paginationModel, getWarehousesFilter));
+        var response = await _mediator.Send(new ExportWarehouseCsvQuery(request.Pagination, request.Filter));
         return File(response.Content, response.ContentType, response.FileName);
     }
 
