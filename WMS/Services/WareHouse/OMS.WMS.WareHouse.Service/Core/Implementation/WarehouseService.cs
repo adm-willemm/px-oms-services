@@ -113,6 +113,26 @@ public class WarehouseService : IWarehouseService
                 e.Region!=null && e.Region.Description.Contains(filter.TryMatch));
         }
 
+        if (!string.IsNullOrEmpty(filter.Code))
+        {
+            predicate = predicate.And(e => e.Code.Contains(filter.Code));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+        }
+
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.Company != null && e.Company.CompanyName.Contains(filter.CompanyName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.RegionName))
+        {
+            predicate = predicate.And(e => e.Region != null && e.Region.Description.Contains(filter.RegionName));
+        }
+
         return predicate;
     }
 

@@ -195,10 +195,11 @@ public class GetWarehouseLocationsFilter
 public class GetWarehousesFilter
 {
     public Guid? CompanyId { get; set; } = null;
-    public string CompanyDescription { get; set; } = "";
+    public string CompanyName { get; set; } = "";
     public Guid? RegionId { get; set; } = null;
 
-    public string RegionDescription { get; set; } = "";
+    public string RegionName { get; set; } = "";
+
     public int? WarehouseTypeId { get; set; } = null;
 
     public string Code { get; set; } = "";
@@ -247,8 +248,8 @@ public class GetWarehousesFilter
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.Code) ||
              !string.IsNullOrEmpty(this.Description) ||
-                 !string.IsNullOrEmpty(this.CompanyDescription) ||
-            !string.IsNullOrEmpty(this.RegionDescription);
+                 !string.IsNullOrEmpty(this.CompanyName) ||
+            !string.IsNullOrEmpty(this.RegionName);
     }
 }
 
