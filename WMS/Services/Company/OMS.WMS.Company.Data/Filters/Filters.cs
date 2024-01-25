@@ -16,18 +16,62 @@ public class GetCompaniesFilter
     public string VatRegNumber { get; set; } = "";
     public string RetailerId { get; set; } = "";
 
+    public int? CompanyStatusId { get; set; }
+
+    public Guid? RegionId { get; set; }
+
+    public string RegionName { get; set; } = "";
+
+    public string TaxName { get; set; } = "";
+    public int? BusinessCategoryId { get; set; }
+
+    public int? CompanyTypeId { get; set; }
+
+    public bool? IsVATRegistered { get; set; }
+
+    public bool? BBBEECertificate { get; set; }
+
+    public bool? BBBEEAffidavit { get; set; }
+
+    public int? BBBEECertificateLevel { get; set; }
+
+    public int? BBBEEAffidavitLevel { get; set; }
+
+    public DateTimeOffset? BBBEECertificateDate { get; set; }
+
+    public DateTimeOffset? BBBEECertificateExpiryDate { get; set; }
+
+    public DateTimeOffset? BBBEEAffidavitDate { get; set; }
+
+    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
+
     public bool MustApplyFilter()
     {
         return
             this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
+            this.BusinessCategoryId.HasValue && (this.BusinessCategoryId.Value > 0) ||
+            this.CompanyStatusId.HasValue && (this.CompanyStatusId.Value > 0) ||
+             this.CompanyTypeId.HasValue && (this.CompanyTypeId.Value > 0) ||
+             this.BBBEECertificateLevel.HasValue && (this.BBBEECertificateLevel.Value > 0) ||
+             this.BBBEEAffidavitLevel.HasValue && (this.BBBEEAffidavitLevel.Value > 0) ||
+            this.RegionId.HasValue && (this.RegionId.Value != Guid.Empty) ||
             this.IsActive.HasValue ||
+             this.IsVATRegistered.HasValue ||
+              this.BBBEECertificate.HasValue ||
+              this.BBBEEAffidavit.HasValue ||
+              this.BBBEECertificateDate.HasValue ||
+              this.BBBEECertificateExpiryDate.HasValue ||
+              this.BBBEEAffidavitDate.HasValue ||
+              this.BBBEEAffidavitExpiryDate.HasValue ||
             this.ContextId.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.TradingAs) ||
             !string.IsNullOrEmpty(this.CompanyName) ||            
             !string.IsNullOrEmpty(this.CKRegNo) ||
             !string.IsNullOrEmpty(this.VatRegNumber) ||
-            !string.IsNullOrEmpty(this.RetailerId);
+            !string.IsNullOrEmpty(this.RetailerId) ||
+                 !string.IsNullOrEmpty(this.RegionName) ||
+                 !string.IsNullOrEmpty(this.TaxName);
     }
 }
 public class GetRetailerProfileFilter

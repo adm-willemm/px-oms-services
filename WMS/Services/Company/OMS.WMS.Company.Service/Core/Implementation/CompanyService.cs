@@ -328,6 +328,75 @@ public class CompanyService : ICompanyService
             predicate = predicate.And(e => e.RetailerProfile != null && e.RetailerProfile.RetailerId.Contains(filter.RetailerId));
         }
 
+        if (filter.BBBEEAffidavitDate != null)
+        {
+            var dayAddOffset = filter.BBBEEAffidavitDate.Value.AddDays(1);
+            predicate = predicate.And(e => e.BBBEEAffidavitDate >= filter.BBBEEAffidavitDate & e.BBBEEAffidavitDate < dayAddOffset);
+        }
+
+        if (filter.BBBEEAffidavitExpiryDate != null)
+        {
+            var dayAddOffset = filter.BBBEEAffidavitExpiryDate.Value.AddDays(1);
+            predicate = predicate.And(e => e.BBBEEAffidavitExpiryDate >= filter.BBBEEAffidavitExpiryDate & e.BBBEEAffidavitExpiryDate < dayAddOffset);
+        }
+
+        if (filter.BBBEECertificateDate != null)
+        {
+            var dayAddOffset = filter.BBBEECertificateDate.Value.AddDays(1);
+            predicate = predicate.And(e => e.BBBEECertificateDate >= filter.BBBEECertificateDate & e.BBBEECertificateDate < dayAddOffset);
+        }
+
+        if (filter.BBBEECertificateExpiryDate != null)
+        {
+            var dayAddOffset = filter.BBBEECertificateExpiryDate.Value.AddDays(1);
+            predicate = predicate.And(e => e.BBBEECertificateExpiryDate >= filter.BBBEECertificateExpiryDate & e.BBBEECertificateExpiryDate < dayAddOffset);
+        }
+
+        if (filter.IsVATRegistered.HasValue)
+        {
+            predicate = predicate.And(e => e.IsVatRegistered == filter.IsVATRegistered.Value);
+        }
+
+        if (filter.BBBEECertificate.HasValue)
+        {
+            predicate = predicate.And(e => e.BBBEECertificate == filter.BBBEECertificate.Value);
+        }
+
+        if (filter.BBBEEAffidavit.HasValue)
+        {
+            predicate = predicate.And(e => e.BBBEEAffidavit == filter.BBBEEAffidavit.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TaxName))
+        {
+            predicate = predicate.And(e => e.TaxName.Contains(filter.TaxName));
+        }
+
+        if (filter.RegionId.HasValue && filter.RegionId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.RegionId == filter.RegionId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.RegionName))
+        {
+            predicate = predicate.And(e => e.Region != null && e.Region.Description.Contains(filter.RegionName));
+        }
+
+        if (filter.BusinessCategoryId.HasValue && filter.BusinessCategoryId.Value > 0)
+        {
+            predicate = predicate.And(e => e.BusinessCategoryId == filter.BusinessCategoryId.Value);
+        }
+
+        if (filter.CompanyStatusId.HasValue && filter.CompanyStatusId.Value > 0)
+        {
+            predicate = predicate.And(e => e.CompanyStatusId == filter.CompanyStatusId.Value);
+        }
+
+        if (filter.CompanyTypeId.HasValue && filter.CompanyTypeId.Value > 0)
+        {
+            predicate = predicate.And(e => e.CompanyTypeId == filter.CompanyTypeId.Value);
+        }
+
 
         return predicate;
     }
