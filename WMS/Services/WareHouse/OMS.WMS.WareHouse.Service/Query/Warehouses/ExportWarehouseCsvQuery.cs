@@ -1,5 +1,6 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.WareHouse.Service.Query.Warehouses;
 
-public record ExportWarehouseCsvQuery(PaginationModel PaginationModel, BaseFilter GetWarehousesFilter = null) : IRequest<ReportResponse>;
+public record ExportWarehouseCsvQuery(PaginationModel PaginationModel, GetWarehousesFilter GetWarehousesFilter = null) : IRequest<ReportResponse>;

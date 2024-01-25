@@ -10,6 +10,7 @@ using BuildingBlocks.Domain.Models;
 
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Domain.Filters;
 
 public class WarehouseService : IWarehouseService
 {
@@ -23,12 +24,12 @@ public class WarehouseService : IWarehouseService
     public async Task<Warehouse> CreateWarehouse(Warehouse warehouse)
        => await _repositoryService.InsertAsync(warehouse);
 
-    public async Task<PageData<Warehouse>> GetAllWarehouses(PaginationModel paginationModel, BaseFilter filter)
+    public async Task<PageData<Warehouse>> GetAllWarehouses(PaginationModel paginationModel, GetWarehousesFilter filter)
     {
         Expression<Func<Warehouse, bool>> query_filter = BuildFilterParams(filter);
         return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendWarehouseIncludes());
     }
-    private static Expression<Func<Warehouse, bool>> BuildFilterParams(BaseFilter filter)
+    private static Expression<Func<Warehouse, bool>> BuildFilterParams(GetWarehousesFilter filter)
     {
         if (filter == null || !filter.MustApplyFilter())
             return null;
@@ -42,10 +43,67 @@ public class WarehouseService : IWarehouseService
         {
             predicate = predicate.And(e => e.Id == filter.ReferenceId.Value);
         }
-        if(filter.IsActive.HasValue)
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
+        }
+
+        if (filter.RegionId.HasValue && filter.RegionId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.RegionId == filter.RegionId.Value);
+        }
+
+        if (filter.WarehouseTypeId.HasValue && filter.WarehouseTypeId.Value > 0)
+        {
+            predicate = predicate.And(e => e.WarehouseTypeId == filter.WarehouseTypeId.Value);
+        }
+
+        if (filter.IsActive.HasValue)
         {
             predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
         }
+
+        if (filter.IsDeleted.HasValue)
+        {
+            predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+        }
+
+        if (filter.CanReceivePR.HasValue)
+        {
+            predicate = predicate.And(e => e.CanReceivePR == filter.CanReceivePR.Value);
+        }
+
+        if (filter.CanReceive.HasValue)
+        {
+            predicate = predicate.And(e => e.CanReceive == filter.CanReceive.Value);
+        }
+
+        if (filter.CanDispatch.HasValue)
+        {
+            predicate = predicate.And(e => e.CanDispatch == filter.CanDispatch.Value);
+        }
+
+        if (filter.AllowBuyInto.HasValue)
+        {
+            predicate = predicate.And(e => e.AllowBuyInto == filter.AllowBuyInto.Value);
+        }
+
+        if (filter.AllowSellFrom.HasValue)
+        {
+            predicate = predicate.And(e => e.AllowSellFrom == filter.AllowSellFrom.Value);
+        }
+
+        if (filter.AllowNegativeStock.HasValue)
+        {
+            predicate = predicate.And(e => e.AllowNegativeStock == filter.AllowNegativeStock.Value);
+        }
+
+        if (filter.AllowBinLocations.HasValue)
+        {
+            predicate = predicate.And(e => e.AllowBinLocations == filter.AllowBinLocations.Value);
+        }
+
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
             predicate = predicate.And(e =>
