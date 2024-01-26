@@ -13,6 +13,8 @@ public partial class StockTicketApprovalEvidence
 
     public Guid PersonId { get; set; }
 
+    public Guid WarehouseId { get; set; }
+
     public string Note { get; set; } = null!;
 
     public int ApprovalEvidenceStatusId { get; set; }
@@ -33,5 +35,9 @@ public partial class StockTicketApprovalEvidence
 
     public virtual Person Person { get; set; } = null!;
 
+    public virtual ICollection<StockTicketApprovalEvidenceChange> StockTicketApprovalEvidenceChanges { get; } = new List<StockTicketApprovalEvidenceChange>();
+
     public virtual StockTicketApprovalHeader StockTicketApprovalHeader { get; set; } = null!;
+
+    public virtual Warehouse Warehouse { get; set; } = null!;
 }

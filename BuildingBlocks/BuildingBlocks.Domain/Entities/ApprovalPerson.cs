@@ -11,6 +11,8 @@ public partial class ApprovalPerson
 
     public Guid PersonId { get; set; }
 
+    public Guid WarehouseID { get; set; }
+
     public int Weight { get; set; }
 
     public bool IsDeleted { get; set; }
@@ -28,4 +30,6 @@ public partial class ApprovalPerson
     public virtual Approval Approval { get; set; } = null!;
 
     public virtual Person Person { get; set; } = null!;
+
+    public virtual Warehouse Warehouse { get; set; } = null!;
 }

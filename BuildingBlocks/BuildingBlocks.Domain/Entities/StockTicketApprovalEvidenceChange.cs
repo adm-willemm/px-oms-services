@@ -28,4 +28,6 @@ public partial class StockTicketApprovalEvidenceChange
     public Guid? ModifiedBy { get; set; }
 
     public virtual ApprovalEvidenceStatus ApprovalEvidenceStatus { get; set; } = null!;
+
+    public virtual StockTicketApprovalEvidence StockTicketApprovalEvidence { get; set; } = null!;
 }

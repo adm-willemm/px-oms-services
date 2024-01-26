@@ -431,6 +431,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.PersonId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_ApprovalPerson_Person");
+
+            entity.HasOne(d => d.Warehouse).WithMany(p => p.ApprovalPeople)
+                .HasForeignKey(d => d.WarehouseID)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_ApprovalPerson_Warehouse");
         });
 
         modelBuilder.Entity<ApprovalType>(entity =>
@@ -1017,6 +1022,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.ApprovalEvidenceStatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyApprovalEvidenceStatusChange_ApprovalEvidenceStatus");
+
+            entity.HasOne(d => d.CompanyApprovalEvidence).WithMany(p => p.CompanyApprovalEvidenceStatusChanges)
+                .HasForeignKey(d => d.CompanyApprovalEvidenceId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyApprovalEvidenceStatusChange_CompanyApprovalEvidence");
         });
 
         modelBuilder.Entity<CompanyApprovalHeader>(entity =>
@@ -1925,6 +1935,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.ManufacturerId)
                 .HasConstraintName("FK_Product_Manufacturer");
 
+            entity.HasOne(d => d.ParentProduct).WithMany(p => p.InverseParentProduct)
+                .HasForeignKey(d => d.ParentProductId)
+                .HasConstraintName("FK_Product_Product");
+
             entity.HasOne(d => d.ProductCategory).WithMany(p => p.Products)
                 .HasForeignKey(d => d.ProductCategoryId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -2622,6 +2636,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.StockTicketApprovalHeaderId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicketApprovalEvidence_StockTicketApprovalHeader");
+
+            entity.HasOne(d => d.Warehouse).WithMany(p => p.StockTicketApprovalEvidences)
+                .HasForeignKey(d => d.WarehouseId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketApprovalEvidence_Warehouse");
         });
 
         modelBuilder.Entity<StockTicketApprovalEvidenceChange>(entity =>
@@ -2636,6 +2655,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.ApprovalEvidenceStatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicketApprovalEvidenceChange_ApprovalEvidenceStatus");
+
+            entity.HasOne(d => d.StockTicketApprovalEvidence).WithMany(p => p.StockTicketApprovalEvidenceChanges)
+                .HasForeignKey(d => d.StockTicketApprovalEvidenceId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketApprovalEvidenceChange_StockTicketApprovalEvidence");
         });
 
         modelBuilder.Entity<StockTicketApprovalHeader>(entity =>

@@ -28,4 +28,6 @@ public partial class CompanyApprovalEvidenceStatusChange
     public Guid? ModifiedBy { get; set; }
 
     public virtual ApprovalEvidenceStatus ApprovalEvidenceStatus { get; set; } = null!;
+
+    public virtual CompanyApprovalEvidence CompanyApprovalEvidence { get; set; } = null!;
 }

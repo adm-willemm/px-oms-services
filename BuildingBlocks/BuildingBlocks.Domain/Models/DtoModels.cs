@@ -62,7 +62,7 @@ public class ApprovalDto : BaseDtoType<ApprovalDto, Entities.Approval>
 {
     public int WorkflowTypeId { get; set; }
     public int ApprovalTypeId { get; set; }
-    public string? Description { get; set; }
+    public string Description { get; set; } = null!;
 
     public IList<ApprovalConfigDto> ApprovalConfigs { get; } = new List<ApprovalConfigDto>();
     public IList<ApprovalPersonDto> ApprovalPeople { get; } = new List<ApprovalPersonDto>();
@@ -82,10 +82,12 @@ public class ApprovalPersonDto : BaseDtoType<ApprovalPersonDto, Entities.Approva
 {
     public Guid ApprovalId { get; set; }
     public Guid PersonId { get; set; }
+    public Guid WarehouseID { get; set; }
     public int Weight { get; set; } = 0;
 
     public ApprovalDto Approval { get; set; } = null!;
     public PersonDto Person { get; set; } = null!;
+    public WarehouseDto Warehouse { get; set; } = null!;
 }
 public class ApprovalTypeDto : BaseDtoReferenceType<ApprovalTypeDto, Entities.ApprovalType>
 {
@@ -213,6 +215,8 @@ public class CompanyApprovalEvidenceDto : BaseDtoType<CompanyApprovalEvidenceDto
     public int ApprovalEvidenceStatusId { get; set; }
 
     [JsonIgnore]
+    public IList<CompanyApprovalEvidenceStatusChangeDto> CompanyApprovalEvidenceStatusChanges { get; } = new List<CompanyApprovalEvidenceStatusChangeDto>();
+    [JsonIgnore]
     public ApprovalEvidenceStatusDto ApprovalEvidenceStatus { get; set; } = null!;
     [JsonIgnore]
     public CompanyApprovalHeaderDto CompanyApprovalHeader { get; set; } = null!;
@@ -228,6 +232,8 @@ public class CompanyApprovalEvidenceStatusChangeDto : BaseDtoReferenceType<Compa
 
     [JsonIgnore]
     public ApprovalEvidenceStatusDto ApprovalEvidenceStatus { get; set; } = null!;
+    [JsonIgnore]
+    public CompanyApprovalEvidenceDto CompanyApprovalEvidence { get; set; } = null!;
 }
 public class CompanyApprovalHeaderDto : BaseDtoType<CompanyApprovalHeaderDto, Entities.CompanyApprovalHeader>
 {
@@ -1037,6 +1043,7 @@ public class PhotoTagDto : BaseDtoType<PhotoTagDto, Entities.PhotoTag>
 }
 public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
 {
+    public Guid? ParentProductId { get; set; }
     public Guid SupplierId { get; set; }
     public int ProductClassId { get; set; }
     public int ProductStatusId { get; set; }
@@ -1054,7 +1061,11 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     [JsonIgnore]
     public IList<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
     [JsonIgnore]
+    public IList<ProductDto> InverseParentProduct { get; } = new List<ProductDto>();
+    [JsonIgnore]
     public ManufacturerDto? Manufacturer { get; set; }
+    [JsonIgnore]
+    public ProductDto? ParentProduct { get; set; }
     [JsonIgnore]
     public ProductCategoryDto ProductCategory { get; set; } = null!;
     [JsonIgnore]
@@ -1508,6 +1519,7 @@ public class StockTicketApprovalEvidenceDto : BaseDtoType<StockTicketApprovalEvi
     public Guid StockTicketApprovalHeaderId { get; set; }
     public string ActionRequestUrl { get; set; } = null!;
     public Guid PersonId { get; set; }
+    public Guid WarehouseId { get; set; }
     public string Note { get; set; } = null!;
     public int ApprovalEvidenceStatusId { get; set; }
 
@@ -1516,7 +1528,11 @@ public class StockTicketApprovalEvidenceDto : BaseDtoType<StockTicketApprovalEvi
     [JsonIgnore]
     public PersonDto Person { get; set; } = null!;
     [JsonIgnore]
+    public IList<StockTicketApprovalEvidenceChangeDto> StockTicketApprovalEvidenceChanges { get; } = new List<StockTicketApprovalEvidenceChangeDto>();
+    [JsonIgnore]
     public StockTicketApprovalHeaderDto StockTicketApprovalHeader { get; set; } = null!;
+    [JsonIgnore]
+    public WarehouseDto Warehouse { get; set; } = null!;
 }
 public class StockTicketApprovalEvidenceChangeDto : BaseDtoReferenceType<StockTicketApprovalEvidenceChangeDto, Entities.StockTicketApprovalEvidenceChange>
 {
@@ -1526,6 +1542,7 @@ public class StockTicketApprovalEvidenceChangeDto : BaseDtoReferenceType<StockTi
     public bool IsDeleted { get; set; }
 
     public ApprovalEvidenceStatusDto ApprovalEvidenceStatus { get; set; } = null!;
+    public StockTicketApprovalEvidence StockTicketApprovalEvidence { get; set; } = null!;
 }
 public class StockTicketApprovalHeaderDto : BaseDtoType<StockTicketApprovalHeaderDto, Entities.StockTicketApprovalHeader>
 {

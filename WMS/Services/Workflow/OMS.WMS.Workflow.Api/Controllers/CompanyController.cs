@@ -18,7 +18,7 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new Domain.Models.Queries.GetCompanyWorkflowActionsQuery(), token);
         return StatusCode(response.ResponseCode, response);
     }
-    [HttpGet, Route("GetWorkflowActionsForCompany/cid")]
+    [HttpGet, Route("GetWorkflowActionsForCompany/{cid}")]
     public async Task<IActionResult> GetWorkflowActionsForCompany(Guid cid, CancellationToken token = default)
     {
         var response = await _mediator.Send(new Domain.Models.Queries.GetWorkflowActionsForCompanyQuery(cid), token);
