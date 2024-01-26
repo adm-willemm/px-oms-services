@@ -19,10 +19,10 @@ public class StockTicketController : ControllerBase
         var response = await _mediator.Send(new Domain.Models.Queries.GetStockTicketWorkflowActionsQuery(), token);
         return StatusCode(response.ResponseCode, response);
     }
-    [HttpGet, Route("GetWorkflowActionsForStockTicket/cid")]
-    public async Task<IActionResult> GetWorkflowActionsForStockTicket(Guid cid, CancellationToken token = default)
+    [HttpGet, Route("GetWorkflowActionsForStockTicket/{stid}")]
+    public async Task<IActionResult> GetWorkflowActionsForStockTicket(Guid stid, CancellationToken token = default)
     {
-        var response = await _mediator.Send(new Domain.Models.Queries.GetWorkflowActionsForStockTicketQuery(cid), token);
+        var response = await _mediator.Send(new Domain.Models.Queries.GetWorkflowActionsForStockTicketQuery(stid), token);
         return StatusCode(response.ResponseCode, response);
     }
     [HttpPost, Route("Process")]

@@ -7,6 +7,8 @@ public partial class Product
 {
     public Guid Id { get; set; }
 
+    public Guid? ParentProductId { get; set; }
+
     public Guid SupplierId { get; set; }
 
     public int ProductClassId { get; set; }
@@ -49,7 +51,11 @@ public partial class Product
 
     public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
 
+    public virtual ICollection<Product> InverseParentProduct { get; } = new List<Product>();
+
     public virtual Manufacturer? Manufacturer { get; set; }
+
+    public virtual Product? ParentProduct { get; set; }
 
     public virtual ProductCategory ProductCategory { get; set; } = null!;
 

@@ -31,6 +31,8 @@ public partial class CompanyApprovalEvidence
 
     public virtual ApprovalEvidenceStatus ApprovalEvidenceStatus { get; set; } = null!;
 
+    public virtual ICollection<CompanyApprovalEvidenceStatusChange> CompanyApprovalEvidenceStatusChanges { get; } = new List<CompanyApprovalEvidenceStatusChange>();
+
     public virtual CompanyApprovalHeader CompanyApprovalHeader { get; set; } = null!;
 
     public virtual Person Person { get; set; } = null!;

@@ -59,6 +59,8 @@ public partial class Warehouse
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual ICollection<ApprovalPerson> ApprovalPeople { get; } = new List<ApprovalPerson>();
+
     public virtual Company? Company { get; set; }
 
     public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
@@ -74,6 +76,8 @@ public partial class Warehouse
     public virtual Region? Region { get; set; }
 
     public virtual ICollection<StockTake> StockTakes { get; } = new List<StockTake>();
+
+    public virtual ICollection<StockTicketApprovalEvidence> StockTicketApprovalEvidences { get; } = new List<StockTicketApprovalEvidence>();
 
     public virtual ICollection<StockTicket> StockTicketFromWarehouses { get; } = new List<StockTicket>();
 

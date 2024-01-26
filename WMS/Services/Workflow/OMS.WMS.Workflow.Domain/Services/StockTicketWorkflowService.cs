@@ -27,43 +27,57 @@ public class StockTicketWorkflowService : IStockTicketWorkflowService
                       select cwfa
                      ).ToListAsync();
     }
-    public async Task<bool> ProcessWorkflow(Models.Commands.ProcessStockTicketWorkflowCommand cmd, CancellationToken token = default)
+    public async Task<(bool success, bool approvalRequired)> TryProcessWorkflow(Models.Commands.ProcessStockTicketWorkflowCommand cmd, CancellationToken token = default)
     {
-        //  fetch specified item instance
-        var instance = await _context.StockTickets.SingleAsync(c => c.Id == cmd.request.Id);
-        //  find related workflow step
-        var workflow = await _context.StockTicketWorkflows
-                                .SingleAsync(e =>
-                                        e.FromStatusId == instance.StockTicketStatusId &&
-                                        e.NoteTypeId == instance.StockTicketTypeId &&
-                                        e.StockTicketWorkflowActionId == cmd.request.ActionId, token);
-
-        //  check for first status-change entry
-        if (!_context.StockTicketStatusChanges.Any(e => e.StockTicketId == cmd.request.Id))
+        using (var transaction = _context.Database.BeginTransaction())
         {
-            await _context.StockTicketStatusChanges.AddAsync(
-                        new Entities.StockTicketStatusChange
-                        {
-                            StockTicketId = cmd.request.Id,
-                            StockTicketStatusId = instance.StockTicketStatusId,
-                            CreatedBy = cmd.request.UserId,
-                        }, token);
+            try
+            {
+                //  fetch specified item instance
+                var instance = await _context.StockTickets.SingleAsync(c => c.Id == cmd.request.Id);
+                //  find related workflow step
+                var workflow = await _context.StockTicketWorkflows
+                                        .SingleAsync(e =>
+                                                e.FromStatusId == instance.StockTicketStatusId &&
+                                                e.NoteTypeId == instance.StockTicketTypeId &&
+                                                e.StockTicketWorkflowActionId == cmd.request.ActionId, token);
+
+                //  check for first status-change entry
+                if (!_context.StockTicketStatusChanges.Any(e => e.StockTicketId == cmd.request.Id))
+                {
+                    await _context.StockTicketStatusChanges.AddAsync(
+                                new Entities.StockTicketStatusChange
+                                {
+                                    StockTicketId = cmd.request.Id,
+                                    StockTicketStatusId = instance.StockTicketStatusId,
+                                    CreatedBy = cmd.request.UserId,
+                                }, token);
+                }
+
+                //  apply next w/f step
+                instance.StockTicketStatusId = workflow.ToStatusId.Value;
+                instance.Modified = DateTime.Now;
+                instance.ModifiedBy = cmd.request.UserId;
+
+                //  create status-change entry
+                await _context.StockTicketStatusChanges.AddAsync(
+                            new Entities.StockTicketStatusChange
+                            {
+                                StockTicketId = cmd.request.Id,
+                                StockTicketStatusId = workflow.ToStatusId.Value,
+                                CreatedBy = cmd.request.UserId,
+                            }, token);
+
+                var result = await _context.SaveChangesAsync(token) > 0;
+
+                return (result, workflow.RequireApproval);
+            }
+            catch (Exception)
+            {
+                // Rollback the transaction in case of an exception
+                transaction.Rollback();
+                throw;
+            }
         }
-
-        //  apply next w/f step
-        instance.StockTicketStatusId = workflow.ToStatusId.Value;
-        instance.Modified = DateTime.Now;
-        instance.ModifiedBy = cmd.request.UserId;
-
-        //  create status-change entry
-        await _context.StockTicketStatusChanges.AddAsync(
-                    new Entities.StockTicketStatusChange
-                    {
-                        StockTicketId = cmd.request.Id,
-                        StockTicketStatusId = workflow.ToStatusId.Value,
-                        CreatedBy = cmd.request.UserId,
-                    }, token);
-
-        return await _context.SaveChangesAsync(token) > 0;
     }
 }

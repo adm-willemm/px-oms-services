@@ -12,13 +12,8 @@ namespace OMS.WMS.Workflow.Api;
 using BuildingBlocks.Infrastructure;
 using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.Middleware;
-using BuildingBlocks.Infrastructure.Report;
-using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Infrastructure.MappingManager;
-
-using BuildingBlocks.Domain.Constants;
-using OMS.WMS.Workflow.Domain.Services;
-using OMS.WMS.Workflow.Domain.Models.Handlers;
+using BuildingBlocks.Domain.Entities;
 
 public class StartUp
 {
@@ -33,15 +28,16 @@ public class StartUp
         services.AddHttpContextAccessor();
         services.AddResponseCaching();
         services.AddDefaultCorsPolicy();
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<ProcessStockTicketWorkflowHandler>());
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<Domain.Models.Handlers.ProcessStockTicketWorkflowHandler>());
         services.RegisterDatabaseService(_config);
         services.AddMapster(maxDepth: 2, withPreserve: false);
-        services.AddScoped(typeof(IRepositoryService<>), typeof(RepositoryService<>));
-        
-        services.AddTransient<IStockTicketWorkflowService, StockTicketWorkflowService>();
-        services.AddTransient<ICompanyWorkflowService, CompanyWorkflowService>();
-        
-        services.AddTransient<IReportManager, ReportManager>();
+        services.AddScoped(typeof(BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services.IRepositoryService<>), typeof(BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services.RepositoryService<>));
+
+        services.AddTransient<Approval.Domain.Services.IApprovalService, Approval.Domain.Services.ApprovalService>();
+        services.AddTransient<Domain.Services.IStockTicketWorkflowService, Domain.Services.StockTicketWorkflowService>();
+        services.AddTransient<Domain.Services.ICompanyWorkflowService, Domain.Services.CompanyWorkflowService>();
+
+        services.AddTransient<BuildingBlocks.Infrastructure.Report.IReportManager, BuildingBlocks.Infrastructure.Report.ReportManager>();
         services.AddAuthorization();
 
         services.AddFluentValidationAutoValidation();
@@ -82,7 +78,7 @@ public class StartUp
         //app.UseHttpsRedirection();
         app.UseResponseCaching();
         app.UseAuthorization();
-        app.UseCors(GlobalConstants.DefaultCorsPolicyName);
+        app.UseCors(BuildingBlocks.Domain.Constants.GlobalConstants.DefaultCorsPolicyName);
         app.UseEndpoints(endpoints =>
         {
             endpoints.MapHealthChecks("/health", new HealthCheckOptions

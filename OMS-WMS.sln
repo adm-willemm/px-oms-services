@@ -150,6 +150,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Inventory.Data", "W
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Workflow.Domain", "WMS\Services\Workflow\OMS.WMS.Workflow.Domain\OMS.WMS.Workflow.Domain.csproj", "{0A1BEEF7-122F-4D2C-80B9-C24AC1837C14}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Approval.Domain", "WMS\Services\Approval\OMS.WMS.Approval.Domain\OMS.WMS.Approval.Domain.csproj", "{530B8A4D-C27B-4D0C-B465-4A4F01ED30D1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -336,6 +338,10 @@ Global
 		{0A1BEEF7-122F-4D2C-80B9-C24AC1837C14}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0A1BEEF7-122F-4D2C-80B9-C24AC1837C14}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0A1BEEF7-122F-4D2C-80B9-C24AC1837C14}.Release|Any CPU.Build.0 = Release|Any CPU
+		{530B8A4D-C27B-4D0C-B465-4A4F01ED30D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{530B8A4D-C27B-4D0C-B465-4A4F01ED30D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{530B8A4D-C27B-4D0C-B465-4A4F01ED30D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{530B8A4D-C27B-4D0C-B465-4A4F01ED30D1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -407,6 +413,7 @@ Global
 		{30CE91F2-8113-4E26-8B47-55263D60BBF7} = {50E25C5E-7AF0-4FE8-A80A-5836234C6EDE}
 		{5D689CA1-17D9-4207-9B3C-147FA7C24413} = {45E63418-2BCB-4C49-9BDF-E78E4C5836E9}
 		{0A1BEEF7-122F-4D2C-80B9-C24AC1837C14} = {D4FEBC59-7A5D-40D3-B803-3881B65C21E1}
+		{530B8A4D-C27B-4D0C-B465-4A4F01ED30D1} = {F4F8F995-78B8-4135-9140-591869061F72}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DB973B00-228F-40A0-B60F-A252F5F9FBF7}
