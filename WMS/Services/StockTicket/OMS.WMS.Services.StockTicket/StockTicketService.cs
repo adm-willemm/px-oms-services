@@ -56,7 +56,7 @@ public class StockTicketService : IStockTicketService
     {
         model.Id = Guid.NewGuid();
         model.IsActive = true;
-        model.StockTicketStatusId = (int)StockTicketStatusEnum.New;
+        model.StockTicketStatusId = 1;
         var instance = await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance == null)
         {

@@ -33,7 +33,7 @@ public class StartUp
         services.AddMapster(maxDepth: 2, withPreserve: false);
         services.AddScoped(typeof(BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services.IRepositoryService<>), typeof(BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services.RepositoryService<>));
 
-        services.AddTransient<Approval.Domain.Services.IApprovalService, Approval.Domain.Services.ApprovalService>();
+        services.AddTransient<WMS.Approval.Domain.Services.IApprovalService, WMS.Approval.Domain.Services.ApprovalService>();
         services.AddTransient<Domain.Services.IStockTicketWorkflowService, Domain.Services.StockTicketWorkflowService>();
         services.AddTransient<Domain.Services.ICompanyWorkflowService, Domain.Services.CompanyWorkflowService>();
 
