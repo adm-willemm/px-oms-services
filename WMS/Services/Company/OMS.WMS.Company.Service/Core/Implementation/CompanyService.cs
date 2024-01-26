@@ -621,6 +621,11 @@ public class CompanyService : ICompanyService
             predicate = predicate.And(e => e.CompanyId == filter.CompanyId);
         }
 
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.Company.CompanyName.Contains(filter.CompanyName));
+        }
+
         if (filter.DocumentTypeId.HasValue && filter.DocumentTypeId.Value != null)
         {
             predicate = predicate.And(e => e.Document.DocumentTypeId == filter.DocumentTypeId.Value);
@@ -643,6 +648,13 @@ public class CompanyService : ICompanyService
         {
             predicate = predicate.And(e => e.Document.IsActive == filter.IsActive.Value);
         }
+
+
+        if (filter.IsDeleted.HasValue)
+        {
+            predicate = predicate.And(e => e.Document.IsDeleted == filter.IsDeleted.Value);
+        }
+
         if (!string.IsNullOrEmpty(filter.Description))
         {
             predicate = predicate.And(e => e.Document.Description.Contains(filter.Description));
@@ -650,6 +662,11 @@ public class CompanyService : ICompanyService
         if (!string.IsNullOrEmpty(filter.FileName))
         {
             predicate = predicate.And(e => e.Document.FileName.Contains(filter.FileName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.MimeType))
+        {
+            predicate = predicate.And(e => e.Document.MimeType.Contains(filter.MimeType));
         }
 
         return predicate;

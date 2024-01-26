@@ -190,13 +190,19 @@ public class GetRegionsFilter
 public class GetCompanyDocumentsFilter
 {
     public Guid? CompanyId { get; set; } = null;
+
+    public string CompanyName { get; set; } = "";
     public int? DocumentCategoryId { get; set; }
     public int? DocumentTypeId { get; set; }
     public bool? IsActive { get; set; } = null;
+
+    public bool? IsDeleted { get; set; } = null;
     public string TryMatch { get; set; } = "";
 
     public string Description { get; set; } = "";
     public string FileName { get; set; } = "";
+
+    public string MimeType { get; set; } = "";
 
 
     public bool MustApplyFilter()
@@ -206,8 +212,11 @@ public class GetCompanyDocumentsFilter
              this.DocumentCategoryId.HasValue && (this.DocumentCategoryId.Value != null) ||
               this.DocumentTypeId.HasValue && (this.DocumentTypeId.Value != null) ||
             this.IsActive.HasValue ||
+             this.IsDeleted.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.Description) ||
+            !string.IsNullOrEmpty(this.CompanyName) ||
+             !string.IsNullOrEmpty(this.MimeType) ||
             !string.IsNullOrEmpty(this.FileName);
     }
 }
