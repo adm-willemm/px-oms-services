@@ -5,28 +5,55 @@ namespace OMS.WMS.Person.Data.Filters;
 
 public class GetPersonsFilter
 {
-    public Guid? PersonId { get; set; } = Guid.Empty;
-    public bool? IsActive { get; set; } = null;    
-    public int? ContextId { get; set; } = null;   
-    public string FirstName { get; set; } = "";    
-    public string Surname { get; set; } = "";
-    public string IDNumber { get; set; } = "";
-    public string EmployeeNumber { get; set; } = "";
-    public string Company { get; set; } = "";
+    public Guid? PersonId { get; set; } = null;
+    public Guid? CompanyId { get; set; } = null;
+    public bool? IsActive { get; set; } = null;
 
-    public Guid? CompanyId { get; set; } = Guid.Empty;
+    public bool? IsDeleted { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+
+    public string FirstName { get; set; } = "";
+    public string Surname { get; set; } = "";
+
+    public string OtherName { get; set; } = "";
+
+    public string EmployeeNumber { get; set; } = "";
+
+    public string CompanyName { get; set; } = "";
+
+    public string IDNumber { get; set; } = "";
+
+    public string PassportNumber { get; set; } = "";
+
+    public string Department { get; set; } = "";
+
+    public int? DesignationId { get; set; } = null;
+
+    public int? GenderId { get; set; } = null;
+
+    public int? TitleId { get; set; } = null;
+
+    public DateTime? DateOfBirth { get; set; }
 
     public bool MustApplyFilter()
     {
         return
-            this.PersonId.HasValue && (this.PersonId.Value != Guid.Empty) ||
-            this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
+            this.PersonId.HasValue && (this.PersonId.Value != null) ||
+            this.CompanyId.HasValue && (this.CompanyId.Value != null) ||
+             this.DesignationId.HasValue && (this.DesignationId.Value > 0) ||
+              this.GenderId.HasValue && (this.GenderId.Value > 0) ||
+               this.TitleId.HasValue && (this.TitleId.Value > 0) ||
             this.IsActive.HasValue ||
-            this.ContextId.HasValue||            
-            !string.IsNullOrEmpty(this.FirstName) ||            
+             this.IsDeleted.HasValue ||
+            this.DateOfBirth.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.FirstName) ||
             !string.IsNullOrEmpty(this.Surname) ||
-            !string.IsNullOrEmpty(this.IDNumber) ||
+            !string.IsNullOrEmpty(this.OtherName) ||
             !string.IsNullOrEmpty(this.EmployeeNumber) ||
-            !string.IsNullOrEmpty(this.Company);
+            !string.IsNullOrEmpty(this.CompanyName) ||
+            !string.IsNullOrEmpty(this.IDNumber) ||
+            !string.IsNullOrEmpty(this.PassportNumber) ||
+            !string.IsNullOrEmpty(this.Department);
     }
 }
