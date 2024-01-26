@@ -85,9 +85,62 @@ public class PersonService : IPersonService
         {
             predicate = predicate.And(e => e.IDNumber.Contains(filter.IDNumber));
         }        
-        if (!string.IsNullOrEmpty(filter.Company))
+        if (!string.IsNullOrEmpty(filter.CompanyName))
         {
-            predicate = predicate.And(e => e.Companies.Any(cp => cp.CompanyName.Contains(filter.Company)));
+            predicate = predicate.And(e => e.Companies.Any(cp => cp.CompanyName.Contains(filter.CompanyName)));
+        }
+
+        if (!string.IsNullOrEmpty(filter.OtherName))
+        {
+            predicate = predicate.And(e => e.OtherName.Contains(filter.OtherName));
+        }
+
+        if (filter.IsActive.HasValue && filter.IsActive.Value != null)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        if (filter.IsDeleted.HasValue && filter.IsDeleted.Value != null)
+        {
+            predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+        }
+
+
+        if (!string.IsNullOrEmpty(filter.PassportNumber))
+        {
+            predicate = predicate.And(e => e.PassportNumber.Contains(filter.PassportNumber));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Department))
+        {
+            predicate = predicate.And(e => e.Department.Contains(filter.Department));
+        }
+
+
+        if (filter.DesignationId.HasValue && filter.DesignationId.Value > 0)
+        {
+            predicate = predicate.And(e => e.DesignationId == filter.DesignationId.Value);
+        }
+
+        if (filter.GenderId.HasValue && filter.GenderId.Value > 0)
+        {
+            predicate = predicate.And(e => e.GenderId == filter.GenderId.Value);
+        }
+
+        if (filter.TitleId.HasValue && filter.TitleId.Value > 0)
+        {
+            predicate = predicate.And(e => e.TitleId == filter.TitleId.Value);
+        }
+
+        if (filter.DateOfBirth != null)
+        {
+            predicate = predicate.And(e => e.DOB >= filter.DateOfBirth & e.DOB <= filter.DateOfBirth);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+                e.FirstName.Contains(filter.TryMatch) || e.Surname.Contains(filter.TryMatch) || e.OtherName.Contains(filter.TryMatch));
         }
 
         return predicate;
