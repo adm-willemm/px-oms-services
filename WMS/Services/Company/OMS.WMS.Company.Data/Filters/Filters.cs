@@ -114,10 +114,17 @@ public class GetCompanyBankDetailsFilter
 
     public int? BankBranchId { get; set; } = null;
     public bool? IsActive { get; set; } = null;
+
+    public bool? IsDeleted { get; set; } = null;
+
+    public bool? IsVerified { get; set; } = null;
     public string TryMatch { get; set; } = "";
-    public int? ContextId { get; set; } = null;
 
     public string AccountNo { get; set; } = "";
+
+    public string BankName { get; set; } = "";
+
+    public string BankBranchName { get; set; } = "";
 
     public bool MustApplyFilter()
     {
@@ -128,8 +135,11 @@ public class GetCompanyBankDetailsFilter
             this.BankAccountTypeId.HasValue && (this.BankAccountTypeId.Value != null) ||
             this.BankBranchId.HasValue && (this.BankBranchId.Value != null) ||
             this.IsActive.HasValue ||
-            this.ContextId.HasValue ||
+            this.IsDeleted.HasValue ||
+            this.IsVerified.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
+             !string.IsNullOrEmpty(this.BankName) ||
+             !string.IsNullOrEmpty(this.BankBranchName) ||
             !string.IsNullOrEmpty(this.AccountNo);
     }
 }
