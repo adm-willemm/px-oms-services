@@ -53,7 +53,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <returns>modified query</returns>
         public static IQueryable<T> ExtendOrderBy<T>(this IQueryable<T> query, string sortString)
         {
-            if(string.IsNullOrEmpty(sortString))
+            if (string.IsNullOrEmpty(sortString))
                 return query;
 
             //  parse sorting instruction
@@ -97,7 +97,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.CompanyType)
                         .Include(c => c.CompanyStatus)
-                        .Include(c => c.Addresses)                        
+                        .Include(c => c.Addresses)
                         .Include(c => c.RetailerProfile)
                         .Include(c => c.Supplier)
                         .Include(c => c.Courier)
@@ -110,10 +110,10 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         //.Include(c => c.CompanyContactPeople)
                         //.Include(c => c.CompanyAddresses).ThenInclude(c => c.AddressType)
                         .Include(c => c.CompanyBankDetails)
-                        .Include(c=> c.BusinessCategory)                        
+                        .Include(c => c.BusinessCategory)
                         .Include(c => c.CRMCases)
                         .Include(c => c.People);
-                        
+
         }
 
         public static IQueryable<Person> ExtendPersonIncludes(this IQueryable<Person> query)
@@ -288,7 +288,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
             return query.Include(c => c.Designation)
                         .Include(c => c.Gender)
                         .Include(c => c.Title);
-                        //.Include(c => c.UserProfile);
+            //.Include(c => c.UserProfile);
         }
 
         // <summary>
@@ -453,6 +453,21 @@ namespace BuildingBlocks.Infrastructure.Extensions
         {
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.Company);
+        }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<ContactDetail> ExtendContactDetailIncludes(this IQueryable<ContactDetail> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(x => x.Company).Include(x => x.Person).ThenInclude(x => x.Title)
+            .Include(x => x.Person).ThenInclude(x => x.Designation)
+             .Include(x => x.Person).ThenInclude(x => x.Gender)
+                .Include(x => x.ContactDetailType).Include(x => x.ContactType);
         }
     }
 }

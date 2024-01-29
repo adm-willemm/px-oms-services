@@ -137,5 +137,12 @@ namespace OMS.WMS.Person.Api.Controllers
             var response = await _mediator.Send(new GetContactDetailTypesQuery());
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpPost, Route("GetContactDetails")]
+        public async Task<IActionResult> GetContactDetails([FromBody] GetContactDetailsRequest request, CancellationToken token = default)
+        {
+            var response = await _mediator.Send(new GetAllContactsDetailsQuery(request.Pagination, request.Filter), token);
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
