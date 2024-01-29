@@ -66,9 +66,6 @@ namespace OMS.WMS.Inventory.Service.Models.Output
         public ProductTypeOutputModel? ProductType { get; set; }
 
         public SupplierOutputModel? Supplier { get; set; }
-
-        public ProductOutputModel ParentProduct { get; } = new ProductOutputModel();
-        public IList<ProductOutputModel> ChildProducts { get; } = new List<ProductOutputModel>();
     }
 
     public record ProductExportOutputModel 

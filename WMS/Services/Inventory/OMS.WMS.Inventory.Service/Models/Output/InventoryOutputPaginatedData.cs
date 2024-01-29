@@ -44,9 +44,6 @@ namespace OMS.WMS.Inventory.Service.Models.Output
         public InventoryStatusOutputModel? InventoryStatus { get; set; }
         //public InventoryTypeOutputModel? InventoryType { get; set; }
         public SupplierOutputModel? Supplier { get; set; }
-
-        public InventoryOutputModel ParentInventory { get; } = new InventoryOutputModel();
-        public IList<InventoryOutputModel> ChildInventory { get; } = new List<InventoryOutputModel>();
     }
 
     public record InventoryStatusOutputModel : BaseOutputModel
