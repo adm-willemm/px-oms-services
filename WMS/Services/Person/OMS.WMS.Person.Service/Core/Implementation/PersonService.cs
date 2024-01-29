@@ -146,6 +146,115 @@ public class PersonService : IPersonService
         return predicate;
     }
 
+    private static Expression<Func<ContactDetail, bool>> BuildFilterParams(GetContactsDetailsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<ContactDetail, bool>> predicate = e => true;
+
+        if (filter.PersonId.HasValue && filter.PersonId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.Id == filter.PersonId.Value);
+        }
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
+            predicate = predicate.And(e => e.Company.Id == filter.CompanyId.Value);
+
+        if (!string.IsNullOrEmpty(filter.FirstName))
+        {
+            predicate = predicate.And(e => e.Person.FirstName.Contains(filter.FirstName));
+        }
+        if (!string.IsNullOrEmpty(filter.Surname))
+        {
+            predicate = predicate.And(e => e.Person.Surname.Contains(filter.Surname));
+        }
+        if (!string.IsNullOrEmpty(filter.EmployeeNumber))
+        {
+            predicate = predicate.And(e => e.Person.EmployeeNumber.Contains(filter.EmployeeNumber));
+        }
+        if (!string.IsNullOrEmpty(filter.IDNumber))
+        {
+            predicate = predicate.And(e => e.Person.IDNumber.Contains(filter.IDNumber));
+        }
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.Company.CompanyName.Contains(filter.CompanyName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.OtherName))
+        {
+            predicate = predicate.And(e => e.Person.OtherName.Contains(filter.OtherName));
+        }
+
+        if (filter.IsActive.HasValue && filter.IsActive.Value != null)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        if (filter.IsDeleted.HasValue && filter.IsDeleted.Value != null)
+        {
+            predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.ContactValue))
+        {
+            predicate = predicate.And(e => e.ContactValue.Contains(filter.ContactValue));
+        }
+
+        if (filter.ContactDetailTypeId.HasValue && filter.ContactDetailTypeId.Value > 0)
+        {
+            predicate = predicate.And(e => e.ContactDetailTypeId == filter.ContactDetailTypeId.Value);
+        }
+
+        if (filter.ContactTypeId.HasValue && filter.ContactTypeId.Value > 0)
+        {
+            predicate = predicate.And(e => e.ContactTypeId == filter.ContactTypeId.Value);
+        }
+
+
+        if (!string.IsNullOrEmpty(filter.PassportNumber))
+        {
+            predicate = predicate.And(e => e.Person.PassportNumber.Contains(filter.PassportNumber));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Department))
+        {
+            predicate = predicate.And(e => e.Person.Department.Contains(filter.Department));
+        }
+
+        if (filter.GenderId.HasValue && filter.GenderId.Value > 0)
+        {
+            predicate = predicate.And(e => e.Person.GenderId == filter.GenderId.Value);
+        }
+
+        if (filter.TitleId.HasValue && filter.TitleId.Value > 0)
+        {
+            predicate = predicate.And(e => e.Person.TitleId == filter.TitleId.Value);
+        }
+
+        if (filter.DateOfBirth != null)
+        {
+            predicate = predicate.And(e => e.Person.DOB >= filter.DateOfBirth & e.Person.DOB <= filter.DateOfBirth);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+                e.Person.FirstName.Contains(filter.TryMatch) || e.Person.Surname.Contains(filter.TryMatch) || e.Person.OtherName.Contains(filter.TryMatch));
+        }
+
+        if (filter.IsPrimary.HasValue && filter.IsPrimary.Value != null)
+        {
+            predicate = predicate.And(e => e.IsPrimary == filter.IsPrimary.Value);
+        }
+
+        return predicate;
+    }
+
     public async Task<Person> GetPersonById(Guid id)
      => await _repositoryService.GetByKeyAsync(filter: e => e.Id == id, includeFunc: a => a.Include(x => x.Title).Include(x => x.Designation).Include(x => x.Gender));
 
@@ -169,6 +278,15 @@ public class PersonService : IPersonService
         return await _repositoryService.GetPagedAsync(
                                 Pagination, query_filter,
                                 query => query.ExtendPersonIncludes(),
+                                Pagination.SortBy, token);
+    }
+
+    public async Task<PageData<ContactDetail>> GetAllContactsDetails(PaginationModel Pagination, GetContactsDetailsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<ContactDetail, bool>> query_filter = BuildFilterParams(filter);
+        return await _contactDetailService.GetPagedAsync(
+                                Pagination, query_filter,
+                                query => query.ExtendContactDetailIncludes(),
                                 Pagination.SortBy, token);
     }
 
