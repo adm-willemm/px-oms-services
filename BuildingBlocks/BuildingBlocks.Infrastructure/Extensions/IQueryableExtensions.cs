@@ -430,5 +430,29 @@ namespace BuildingBlocks.Infrastructure.Extensions
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.Warehouse);
         }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<RetailerTerminal> ExtendRetailerTerminalIncludes(this IQueryable<RetailerTerminal> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.TerminalType);
+        }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<RetailerTeller> ExtendRetaileTellerIncludes(this IQueryable<RetailerTeller> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Company);
+        }
     }
 }
