@@ -25,4 +25,6 @@ public interface IPersonService
     Task<IEnumerable<ContactDetail>> GetContactsDetailsByCompanyId(Guid companyId);
 
     Task<IEnumerable<ContactDetailType>> GetContactDetailTypes();
+
+    Task<PageData<ContactDetail>> GetAllContactsDetails(PaginationModel Pagination, Data.Filters.GetContactsDetailsFilter filter, CancellationToken token = default);
 }
