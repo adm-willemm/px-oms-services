@@ -220,3 +220,85 @@ public class GetCompanyDocumentsFilter
             !string.IsNullOrEmpty(this.FileName);
     }
 }
+
+
+public class GetRetailerTerminalsFilter
+{
+    public Guid? ReferenceId { get; set; } = null;
+    public Guid? CompanyId { get; set; } = null;
+    public string CompanyName { get; set; } = "";
+
+    public string TerminalNumber { get; set; } = "";
+
+    public string TemplateName { get; set; } = "";
+
+    public int? TerminalTypeId { get; set; }
+
+    public int? FinancialClassId { get; set; }
+
+    public int? CommissionClassId { get; set; }
+
+    public DateTimeOffset? ActivationDate { get; set; }
+
+    public bool? IsActive { get; set; } = null;
+
+    public bool? IsDeleted { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.ReferenceId.HasValue && (this.ReferenceId.Value != Guid.Empty) ||
+            this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
+             this.TerminalTypeId.HasValue && (this.TerminalTypeId.Value != null) ||
+              this.FinancialClassId.HasValue && (this.FinancialClassId.Value != null) ||
+               this.CommissionClassId.HasValue && (this.CommissionClassId.Value != null) ||
+               this.ActivationDate.HasValue && (this.ActivationDate.Value != null) ||
+            this.IsActive.HasValue ||
+             this.IsDeleted.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.TerminalNumber) ||
+            !string.IsNullOrEmpty(this.TemplateName) ||
+            !string.IsNullOrEmpty(this.CompanyName);
+    }
+}
+
+public class GetRetailerTellersFilter
+{
+    public Guid? ReferenceId { get; set; } = null;
+    public Guid? CompanyId { get; set; } = null;
+    public string CompanyName { get; set; } = "";
+
+    public string TellerType { get; set; } = "";
+    public string TellerNumber { get; set; } = "";
+    public string TemplateName { get; set; } = "";
+
+    public string DefaultLangCode { get; set; } = "";
+    public bool? IsActive { get; set; } = null;
+
+    public bool? IsDeleted { get; set; } = null;
+
+    public bool? IsSST { get; set; } = null;
+
+    public int? FinancialClassId { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.ReferenceId.HasValue && (this.ReferenceId.Value != Guid.Empty) ||
+            this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
+              this.FinancialClassId.HasValue && (this.FinancialClassId.Value != null) ||
+            this.IsActive.HasValue ||
+             this.IsDeleted.HasValue ||
+             this.IsSST.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.DefaultLangCode) ||
+            !string.IsNullOrEmpty(this.TellerType) ||
+             !string.IsNullOrEmpty(this.TellerNumber) ||
+              !string.IsNullOrEmpty(this.TemplateName) ||
+            !string.IsNullOrEmpty(this.CompanyName);
+    }
+}

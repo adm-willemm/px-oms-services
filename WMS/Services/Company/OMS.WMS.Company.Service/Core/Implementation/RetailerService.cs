@@ -6,6 +6,8 @@ using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using OMS.WMS.Company.Data.Filters;
 using BuildingBlocks.Domain.Entities;
+using System.Linq.Expressions;
+using BuildingBlocks.Infrastructure.Extensions;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -162,6 +164,169 @@ public class RetailerService : IRetailerService
         return terminal;
     }
 
+    public async Task<PageData<RetailerTerminal>> GetAllRetailerTerminals(PaginationModel pagination, Data.Filters.GetRetailerTerminalsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<RetailerTerminal, bool>> query_filter = BuildFilterParams(filter);
+        return await _repositoryTerminal.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendRetailerTerminalIncludes(),
+                                pagination.SortBy, token);
+    }
+    private static Expression<Func<RetailerTerminal, bool>> BuildFilterParams(GetRetailerTerminalsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<RetailerTerminal, bool>> predicate = e => true;
+
+        if (filter.ReferenceId.HasValue && filter.ReferenceId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.Id == filter.ReferenceId.Value);
+        }
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+
+                e.TerminalNumber.Contains(filter.TryMatch) ||
+                e.TemplateName.Contains(filter.TryMatch));
+        }
+
+        if (filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        if (filter.IsDeleted.HasValue)
+        {
+            predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.Company.Company.CompanyName.Contains(filter.CompanyName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.TerminalNumber))
+        {
+            predicate = predicate.And(e => e.TerminalNumber.Contains(filter.TerminalNumber));
+        }
+        if (!string.IsNullOrEmpty(filter.TemplateName))
+        {
+            predicate = predicate.And(e => e.TemplateName.Contains(filter.TemplateName));
+        }
+
+        if (filter.FinancialClassId.HasValue && filter.FinancialClassId.Value > 0)
+        {
+            predicate = predicate.And(e => e.FinancialClassId == filter.FinancialClassId.Value);
+        }
+
+        if (filter.CommissionClassId.HasValue && filter.CommissionClassId.Value > 0)
+        {
+            predicate = predicate.And(e => e.CommissionClassId == filter.CommissionClassId.Value);
+        }
+
+        if (filter.ActivationDate != null)
+        {
+            var dayAddOffset = filter.ActivationDate.Value.AddDays(1);
+            predicate = predicate.And(e => e.ActivationDate >= filter.ActivationDate & e.ActivationDate < dayAddOffset);
+        }
+
+        return predicate;
+    }
+
+    public async Task<PageData<RetailerTeller>> GetAllRetailerTellers(PaginationModel pagination, Data.Filters.GetRetailerTellersFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<RetailerTeller, bool>> query_filter = BuildFilterParams(filter);
+        return await _repositoryTeller.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query,
+                                pagination.SortBy, token);
+    }
+    private static Expression<Func<RetailerTeller, bool>> BuildFilterParams(GetRetailerTellersFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<RetailerTeller, bool>> predicate = e => true;
+
+        if (filter.ReferenceId.HasValue && filter.ReferenceId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.Id == filter.ReferenceId.Value);
+        }
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+
+                e.TellerNumber.Contains(filter.TryMatch) ||
+                e.TemplateName.Contains(filter.TryMatch));
+        }
+
+        if (filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        if (filter.IsDeleted.HasValue)
+        {
+            predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.Company.Company.CompanyName.Contains(filter.CompanyName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.TellerNumber))
+        {
+            predicate = predicate.And(e => e.TellerNumber.Contains(filter.TellerNumber));
+        }
+
+        if (!string.IsNullOrEmpty(filter.TellerType))
+        {
+            predicate = predicate.And(e => e.TellerType.Contains(filter.TellerType));
+        } 
+
+        if (!string.IsNullOrEmpty(filter.TemplateName))
+        {
+            predicate = predicate.And(e => e.TemplateName.Contains(filter.TemplateName));
+        }
+
+        if (filter.FinancialClassId.HasValue && filter.FinancialClassId.Value > 0)
+        {
+            predicate = predicate.And(e => e.FinancialClass == filter.FinancialClassId.Value.ToString());
+        }
+
+        if (filter.IsSST.HasValue)
+        {
+            predicate = predicate.And(e => e.IsSST == filter.IsSST.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.DefaultLangCode))
+        {
+            predicate = predicate.And(e => e.DefaultLangCode.Contains(filter.DefaultLangCode));
+        }
+
+        return predicate;
+    }
+
     public async Task<bool> UpdateRetailerProfile(RetailerProfile model)
     {
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
@@ -173,4 +338,5 @@ public class RetailerService : IRetailerService
 
     public async Task<RetailerTeller> GetRetailerTellerById(Guid id)
        => await _repositoryTeller.GetSingleAsync(filter: x => x.Id == id, includeFunc: query => query.Include(x => x.Company));
+
 }
