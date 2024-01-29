@@ -454,5 +454,20 @@ namespace BuildingBlocks.Infrastructure.Extensions
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.Company);
         }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<ContactDetail> ExtendContactDetailIncludes(this IQueryable<ContactDetail> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(x => x.Company).Include(x => x.Person).ThenInclude(x => x.Title)
+            .Include(x => x.Person).ThenInclude(x => x.Designation)
+             .Include(x => x.Person).ThenInclude(x => x.Gender)
+                .Include(x => x.ContactDetailType).Include(x => x.ContactType);
+        }
     }
 }
