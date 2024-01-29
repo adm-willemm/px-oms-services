@@ -116,5 +116,15 @@ namespace OMS.WMS.Inventory.Api.Controllers
             var response = await _mediator.Send(new GetProductsExportFilterQuery(request));
             return File(response.Content!, response.ContentType!, response.FileName); 
         }
+
+        [HttpPost("GetChildProducts")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(typeof(ProductOutputPaginatedData), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetChildProducts([FromBody] GetProductsRequest request, Guid parentProductId)
+        {
+            var data = await _mediator.Send(new GetChildProductsQuery(request.Pagination, parentProductId));
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

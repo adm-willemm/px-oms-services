@@ -190,4 +190,18 @@ public class ProductService : IProductService
         var result = await _productRepository.UpdateEntityAsync(product);
         return result.GetSpStatusSetResponse<Product>(product.ProductStatusId.ToEnumString<ProductStatusEnum>());
     }
+
+    public async Task<PageData<Product>> GetChildProducts(PaginationModel pagination, Guid parentProductId)
+    {
+        Expression<Func<Product, bool>> filter = p => (p.ParentProductId == parentProductId);
+        return await _productRepository.GetPagedAsync(
+                            pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = pagination.Page, PageSize = pagination.PageSize },
+                            filter: filter,
+                            includeFunc: query => query.Include(e => e.ProductCategory)
+                                                    .Include(e => e.ProductClass)
+                                                    .Include(e => e.ProductStatus)
+                                                    .Include(e => e.ProductType)
+                                                    .Include(e => e.Supplier),
+                            pagination.SortBy);
+    }
 }
