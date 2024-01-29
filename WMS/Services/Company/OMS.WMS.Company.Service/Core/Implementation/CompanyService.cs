@@ -526,6 +526,16 @@ public class CompanyService : ICompanyService
             predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
         }
 
+        if (filter.IsDeleted.HasValue)
+        {
+            predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+        }
+
+        if (filter.IsVerified.HasValue)
+        {
+            predicate = predicate.And(e => e.IsVerified == filter.IsVerified.Value);
+        }
+
         if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)
         {
             predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
@@ -550,6 +560,16 @@ public class CompanyService : ICompanyService
         {
             predicate = predicate.And(e =>
                 e.AccountNo.Contains(filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.BankName))
+        {
+            predicate = predicate.And(e => e.Bank.Description.Contains(filter.BankName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.BankBranchName))
+        {
+            predicate = predicate.And(e => e.BankBranch.Description.Contains(filter.BankBranchName));
         }
 
         if (!string.IsNullOrEmpty(filter.AccountNo))
