@@ -1,7 +1,9 @@
 ﻿using BuildingBlocks.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Data.Filters;
+using OMS.WMS.Company.Data.Requests;
 using OMS.WMS.Company.Service.Command.Retailer;
+using OMS.WMS.Company.Service.Query.Company;
 using OMS.WMS.Company.Service.Query.Retailer;
 using OMS.WMS.Company.Service.Query.RetailerUtilities;
 
@@ -186,6 +188,20 @@ public class RetailerController : ControllerBase
     public async Task<IActionResult> GetTellerById(Guid id)
     {
         var response = await _mediator.Send(new GetTellerByIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpPost, Route("GetRetailerTerminals")]
+    public async Task<IActionResult> GetRetailerTerminals([FromBody] GetRetailerTerminalsRequest request, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetAllRetailerTerminalsQuery(request.Pagination, request.Filter), token);
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpPost, Route("GetRetailerTellers")]
+    public async Task<IActionResult> GetRetailerTellers([FromBody] GetRetailerTellersRequest request, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetAllRetailerTellersQuery(request.Pagination, request.Filter), token);
         return StatusCode(response.ResponseCode, response);
     }
 }

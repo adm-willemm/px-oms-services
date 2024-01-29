@@ -28,4 +28,7 @@ public interface IRetailerService
     Task<IEnumerable<CashingType>> GetCashingTypes();
 
     Task<RetailerTeller> GetRetailerTellerById(Guid id);
+
+    Task<PageData<RetailerTerminal>> GetAllRetailerTerminals(PaginationModel Pagination, Data.Filters.GetRetailerTerminalsFilter filter, CancellationToken token = default);
+    Task<PageData<RetailerTeller>> GetAllRetailerTellers(PaginationModel Pagination, Data.Filters.GetRetailerTellersFilter filter, CancellationToken token = default);
 }
