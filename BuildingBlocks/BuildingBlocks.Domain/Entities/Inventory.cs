@@ -15,6 +15,8 @@ public partial class Inventory
 
     public Guid ProductId { get; set; }
 
+    public bool IsComposite { get; set; }
+
     public int UOMId { get; set; }
 
     public int InventoryStatusId { get; set; }
@@ -80,6 +82,10 @@ public partial class Inventory
     public virtual Warehouse Warehouse { get; set; } = null!;
 
     public virtual WarehouseLocation WarehouseLocation { get; set; } = null!;
+
+    public virtual ICollection<Inventory> ChildInventories { get; } = new List<Inventory>();
+
+    public virtual ICollection<Inventory> ParentInventories { get; } = new List<Inventory>();
 
     public virtual ICollection<Photo> Photos { get; } = new List<Photo>();
 }

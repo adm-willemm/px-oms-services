@@ -761,6 +761,7 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public Guid WarehouseId { get; set; }
     public Guid WarehouseLocationId { get; set; }
     public Guid ProductId { get; set; }
+    public bool IsComposite { get; set; } = false;
     public int UOMId { get; set; }
     public int InventoryStatusId { get; set; }
     public string SerialNumber { get; set; } = null!;
@@ -802,6 +803,11 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public WarehouseDto? Warehouse { get; set; }
     [JsonIgnore]
     public WarehouseLocationDto? WarehouseLocation { get; set; }
+    [JsonIgnore]
+    public IList<InventoryDto> ChildInventories { get; } = new List<InventoryDto>();
+    [JsonIgnore]
+    public IList<InventoryDto> ParentInventories { get; } = new List<InventoryDto>();
+
     [JsonIgnore]
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
 }
@@ -1050,6 +1056,7 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     public int ProductTypeId { get; set; }
     public int ProductCategoryId { get; set; }
     public Guid? ManufacturerId { get; set; }
+    public bool IsComposite { get; set; } = false;
     public string Code { get; set; } = null!;
     public string Description { get; set; } = null!;
     public double UnitPrice { get; set; }
@@ -1080,6 +1087,11 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     public CurrencyDto Currency { get; set; } = null!;
     [JsonIgnore]
     public IList<BarcodeDto> Barcodes { get; set; } = new List<BarcodeDto>();
+    [JsonIgnore]
+    public IList<ProductDto> ChildProducts { get; } = new List<ProductDto>();
+    [JsonIgnore]
+    public IList<ProductDto> ParentProducts { get; } = new List<ProductDto>();
+
     [JsonIgnore]
     public IList<PhotoDto> Photos { get; set; } = new List<PhotoDto>();
   

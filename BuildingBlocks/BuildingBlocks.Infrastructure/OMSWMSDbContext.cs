@@ -1505,7 +1505,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasIndex(e => e.WarehouseId, "IX_Inventory_WarehouseId");
 
             entity.HasIndex(e => e.WarehouseLocationId, "IX_Inventory_WarehouseLocationId");
-
+            entity.Property(e => e.IsComposite).HasDefaultValue(false);
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.InvoiceAmount).HasDefaultValueSql("((0.00))");
@@ -1550,6 +1550,40 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.WarehouseLocationId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Inventory_WarehouseLocation");
+
+            entity.HasMany(d => d.ChildInventories).WithMany(p => p.ParentInventories)
+                .UsingEntity<Dictionary<string, object>>(
+                    "CompositeInventory",
+                    r => r.HasOne<Inventory>().WithMany()
+                        .HasForeignKey("ChildInventoryId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__Composite__Child__35D46EA8"),
+                    l => l.HasOne<Inventory>().WithMany()
+                        .HasForeignKey("ParentInventoryId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__Composite__Paren__34E04A6F"),
+                    j =>
+                    {
+                        j.HasKey("ParentInventoryId", "ChildInventoryId").HasName("PK__Composit__0FAC268EAEF3ABAA");
+                        j.ToTable("CompositeInventory", "wms");
+                    });
+
+            entity.HasMany(d => d.ParentInventories).WithMany(p => p.ChildInventories)
+                .UsingEntity<Dictionary<string, object>>(
+                    "CompositeInventory",
+                    r => r.HasOne<Inventory>().WithMany()
+                        .HasForeignKey("ParentInventoryId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__Composite__Paren__34E04A6F"),
+                    l => l.HasOne<Inventory>().WithMany()
+                        .HasForeignKey("ChildInventoryId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__Composite__Child__35D46EA8"),
+                    j =>
+                    {
+                        j.HasKey("ParentInventoryId", "ChildInventoryId").HasName("PK__Composit__0FAC268EAEF3ABAA");
+                        j.ToTable("CompositeInventory", "wms");
+                    });
 
             entity.HasMany(d => d.Photos).WithMany(p => p.Inventories)
                 .UsingEntity<Dictionary<string, object>>(
@@ -1925,6 +1959,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(200);
             entity.Property(e => e.UnitPrice).HasDefaultValueSql("((0.00))");
+            entity.Property(e => e.IsComposite).HasDefaultValue(false);
 
             entity.HasOne(d => d.Currency).WithMany(p => p.Products)
                 .HasForeignKey(d => d.CurrencyId)
@@ -1980,6 +2015,40 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("ProductId", "BarcodeId");
                         j.ToTable("ProductBarcode", "wms");
                         j.HasIndex(new[] { "BarcodeId" }, "IX_ProductBarcode_BarcodeId");
+                    });
+
+            entity.HasMany(d => d.ChildProducts).WithMany(p => p.ParentProducts)
+                .UsingEntity<Dictionary<string, object>>(
+                    "CompositeProduct",
+                    r => r.HasOne<Product>().WithMany()
+                        .HasForeignKey("ChildProductId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__Composite__Child__39A4FF8C"),
+                    l => l.HasOne<Product>().WithMany()
+                        .HasForeignKey("ParentProductId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__Composite__Paren__38B0DB53"),
+                    j =>
+                    {
+                        j.HasKey("ParentProductId", "ChildProductId").HasName("PK__Composit__8803D4BA8635AA83");
+                        j.ToTable("CompositeProduct", "wms");
+                    });
+
+            entity.HasMany(d => d.ParentProducts).WithMany(p => p.ChildProducts)
+                .UsingEntity<Dictionary<string, object>>(
+                    "CompositeProduct",
+                    r => r.HasOne<Product>().WithMany()
+                        .HasForeignKey("ParentProductId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__Composite__Paren__38B0DB53"),
+                    l => l.HasOne<Product>().WithMany()
+                        .HasForeignKey("ChildProductId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__Composite__Child__39A4FF8C"),
+                    j =>
+                    {
+                        j.HasKey("ParentProductId", "ChildProductId").HasName("PK__Composit__8803D4BA8635AA83");
+                        j.ToTable("CompositeProduct", "wms");
                     });
 
             entity.HasMany(d => d.Photos).WithMany(p => p.Products)

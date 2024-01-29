@@ -21,6 +21,8 @@ public partial class Product
 
     public Guid? ManufacturerId { get; set; }
 
+    public bool IsComposite { get; set; }
+
     public string Code { get; set; } = null!;
 
     public string Description { get; set; } = null!;
@@ -68,6 +70,10 @@ public partial class Product
     public virtual Supplier Supplier { get; set; } = null!;
 
     public virtual ICollection<Barcode> Barcodes { get; } = new List<Barcode>();
+
+    public virtual ICollection<Product> ChildProducts { get; } = new List<Product>();
+
+    public virtual ICollection<Product> ParentProducts { get; } = new List<Product>();
 
     public virtual ICollection<Photo> Photos { get; } = new List<Photo>();
 }

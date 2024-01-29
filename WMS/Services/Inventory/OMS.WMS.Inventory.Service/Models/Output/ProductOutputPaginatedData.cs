@@ -15,6 +15,7 @@ namespace OMS.WMS.Inventory.Service.Models.Output
     public record ProductOutputModel
     {
         public Guid? Id { get; set; }
+        public bool IsComposite { get; set; } = false;
 
         public Guid? SupplierId { get; set; }
 
@@ -66,8 +67,10 @@ namespace OMS.WMS.Inventory.Service.Models.Output
 
         public SupplierOutputModel? Supplier { get; set; }
 
+        public ProductOutputModel ParentProduct { get; } = new ProductOutputModel();
+        public IList<ProductOutputModel> ChildProducts { get; } = new List<ProductOutputModel>();
     }
-    
+
     public record ProductExportOutputModel 
     {
         public Guid? Id { get; set; }
