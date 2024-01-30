@@ -42,6 +42,7 @@ public class CreateWarehouseHandler : IRequestHandler<CreateWarehouseCommand, OM
         }
 
         request.WarehouseDto.Id = Guid.NewGuid();
+        request.WarehouseDto.IsActive = true;
         var createWareHouseResponse = await _warehouseService.CreateWarehouse(request.WarehouseDto.Adapt<Warehouse>());
         if (createWareHouseResponse.IsNull())
             return OMSResponse.CustomResponse(false);
