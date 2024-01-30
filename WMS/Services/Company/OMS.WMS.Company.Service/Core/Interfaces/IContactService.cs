@@ -22,4 +22,6 @@ public interface IContactService
     Task<IEnumerable<ContactType>> GetContactTypes();
     Task<ContactType> GetContactTypeById(int id);
     Task<PageData<Person>> GetAllPersons(PaginationModel pagination, GetPersonsFilter filter, CancellationToken token = default);
+
+    Task<PageData<Address>> GetAddresses(PaginationModel Pagination, Data.Filters.GetAddressesFilter filter, CancellationToken token = default);
 }

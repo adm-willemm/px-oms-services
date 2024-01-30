@@ -469,5 +469,21 @@ namespace BuildingBlocks.Infrastructure.Extensions
              .Include(x => x.Person).ThenInclude(x => x.Gender)
                 .Include(x => x.ContactDetailType).Include(x => x.ContactType);
         }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Address> ExtendAddressIncludes(this IQueryable<Address> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.AddressType)
+                        .Include(c => c.Company)
+                        .Include(c => c.Person)
+                        .Include(c => c.Province);
+            //.Include(c => c.UserProfile);
+        }
     }
 }

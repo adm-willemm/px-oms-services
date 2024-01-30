@@ -312,3 +312,61 @@ public class GetRetailerTellersFilter
             !string.IsNullOrEmpty(this.CompanyName);
     }
 }
+public class GetAddressesFilter
+{
+    public Guid? ReferenceId { get; set; } = null;
+    public Guid? CompanyId { get; set; } = null;
+    public string CompanyName { get; set; } = "";
+    public Guid? PersonId { get; set; } = null;
+
+    public Guid? RegionId { get; set; } = null;
+
+    public string RegionName { get; set; } = "";
+    public string City { get; set; } = "";
+    public string SalesArea { get; set; } = "";
+    public bool? IsActive { get; set; } = null;
+
+    public bool? IsDeleted { get; set; } = null;
+
+    public int? ProvinceId { get; set; } = null;
+
+    public int? AddressTypeId { get; set; } = null;
+    public bool? IsPrimary { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+
+    public string PostalCode { get; set; } = "";
+
+    public string GPSCoOrdinates { get; set; } = "";
+
+    public string Line1 { get; set; } = "";
+
+    public string Line2 { get; set; } = "";
+    public string Line3 { get; set; } = "";
+    public string Line4 { get; set; } = "";
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.ReferenceId.HasValue && (this.ReferenceId.Value != Guid.Empty) ||
+            this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
+              this.PersonId.HasValue && (this.PersonId.Value != null) ||
+              this.RegionId.HasValue && (this.RegionId.Value != null) ||
+              this.ProvinceId.HasValue && (this.ProvinceId.Value > 0) ||
+              this.AddressTypeId.HasValue && (this.AddressTypeId.Value > 0) ||
+            this.IsActive.HasValue ||
+             this.IsDeleted.HasValue ||
+             this.IsPrimary.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.RegionName) ||
+            !string.IsNullOrEmpty(this.City) ||
+             !string.IsNullOrEmpty(this.SalesArea) ||
+              !string.IsNullOrEmpty(this.PostalCode) ||
+              !string.IsNullOrEmpty(this.GPSCoOrdinates) ||
+              !string.IsNullOrEmpty(this.Line1) ||
+              !string.IsNullOrEmpty(this.Line2) ||
+              !string.IsNullOrEmpty(this.Line3) ||
+              !string.IsNullOrEmpty(this.Line4) ||
+            !string.IsNullOrEmpty(this.CompanyName);
+    }
+}

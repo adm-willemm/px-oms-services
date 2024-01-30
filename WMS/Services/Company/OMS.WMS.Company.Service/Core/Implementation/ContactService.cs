@@ -151,4 +151,109 @@ public class ContactService : IContactService
 
         return predicate;
     }
+
+    public async Task<PageData<Address>> GetAddresses(PaginationModel pagination, Data.Filters.GetAddressesFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<Address, bool>> query_filter = BuildFilterParams(filter);
+        return await _addressRepository.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendAddressIncludes(),
+                                pagination.SortBy, token);
+    }
+
+    private static Expression<Func<Address, bool>> BuildFilterParams(GetAddressesFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        Expression<Func<Address, bool>> predicate = e => true;
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != null)
+        {
+            predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
+        }
+
+        if (filter.PersonId.HasValue && filter.PersonId.Value != null)
+        {
+            predicate = predicate.And(e => e.PersonId == filter.PersonId.Value);
+        }
+
+        if (filter.AddressTypeId.HasValue && filter.AddressTypeId.Value > 0)
+        {
+            predicate = predicate.And(e => e.AddressTypeId == filter.AddressTypeId.Value);
+        }
+
+        if (filter.ProvinceId.HasValue && filter.ProvinceId.Value > 0)
+        {
+            predicate = predicate.And(e => e.ProvinceId == filter.ProvinceId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+                e.City.Contains(filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.City))
+        {
+            predicate = predicate.And(e => e.City.Contains(filter.City));
+        }
+
+        if (!string.IsNullOrEmpty(filter.PostalCode))
+        {
+            predicate = predicate.And(e => e.PostalCode.Contains(filter.PostalCode));
+        }
+
+        if (!string.IsNullOrEmpty(filter.SalesArea))
+        {
+            predicate = predicate.And(e => e.SalesArea.Contains(filter.SalesArea));
+        }
+
+        if (!string.IsNullOrEmpty(filter.GPSCoOrdinates))
+        {
+            predicate = predicate.And(e => e.GPSCoOrdinates.Contains(filter.GPSCoOrdinates));
+        }
+
+        if (filter.IsActive.HasValue && filter.IsActive.Value != null)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        if (filter.IsDeleted.HasValue && filter.IsDeleted.Value != null)
+        {
+            predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+        }
+
+        if (filter.IsPrimary.HasValue && filter.IsPrimary.Value != null)
+        {
+            predicate = predicate.And(e => e.IsPrimary == filter.IsPrimary.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.Company.CompanyName.Contains(filter.CompanyName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Line1))
+        {
+            predicate = predicate.And(e => e.Line1.Contains(filter.Line1));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Line2))
+        {
+            predicate = predicate.And(e => e.Line2.Contains(filter.Line2));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Line3))
+        {
+            predicate = predicate.And(e => e.Line3.Contains(filter.Line3));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Line4))
+        {
+            predicate = predicate.And(e => e.Line4.Contains(filter.Line4));
+        }
+
+        return predicate;
+    }
 }
