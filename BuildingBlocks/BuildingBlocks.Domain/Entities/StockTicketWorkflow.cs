@@ -11,11 +11,11 @@ public partial class StockTicketWorkflow
 
     public int? WarehouseTypeID { get; set; }
 
-    public string ProcessTypeCode { get; set; } = null!;
+    public string? ProcessTypeCode { get; set; }
 
     public string TypicalRoleType { get; set; } = null!;
 
-    public int NoteTypeId { get; set; }
+    public int? NoteTypeId { get; set; }
 
     public int? FromStatusId { get; set; }
 
@@ -47,7 +47,7 @@ public partial class StockTicketWorkflow
 
     public virtual StockTicketStatus? FromStatus { get; set; }
 
-    public virtual StockTicketType NoteType { get; set; } = null!;
+    public virtual StockTicketType? NoteType { get; set; }
 
     public virtual StockTicketWorkflowAction? StockTicketWorkflowAction { get; set; }
 

@@ -1505,7 +1505,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasIndex(e => e.WarehouseId, "IX_Inventory_WarehouseId");
 
             entity.HasIndex(e => e.WarehouseLocationId, "IX_Inventory_WarehouseLocationId");
-            entity.Property(e => e.IsComposite).HasDefaultValue(false);
+
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.InvoiceAmount).HasDefaultValueSql("((0.00))");
@@ -1959,7 +1959,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(200);
             entity.Property(e => e.UnitPrice).HasDefaultValueSql("((0.00))");
-            entity.Property(e => e.IsComposite).HasDefaultValue(false);
 
             entity.HasOne(d => d.Currency).WithMany(p => p.Products)
                 .HasForeignKey(d => d.CurrencyId)
@@ -2854,7 +2853,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.NoteType).WithMany(p => p.StockTicketWorkflows)
                 .HasForeignKey(d => d.NoteTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicketWorkflow_StockTicketType");
 
             entity.HasOne(d => d.StockTicketWorkflowAction).WithMany(p => p.StockTicketWorkflows)

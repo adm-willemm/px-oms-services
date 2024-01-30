@@ -1606,9 +1606,10 @@ public class StockTicketWorkflowDto : BaseDtoType<StockTicketWorkflowDto, Entiti
 {
     public Guid WorkflowId { get; set; }
     public int? WarehouseTypeID { get; set; }
-    public string ProcessTypeCode { get; set; } = null!;
+    public string? ProcessTypeCode { get; set; }
     public string TypicalRoleType { get; set; } = null!;
-    public int NoteTypeId { get; set; }
+    public int? NoteTypeId { get; set; }
+
     public int? FromStatusId { get; set; }
     public int? StockTicketWorkflowActionId { get; set; }
     public int? ToStatusId { get; set; }
@@ -1621,7 +1622,7 @@ public class StockTicketWorkflowDto : BaseDtoType<StockTicketWorkflowDto, Entiti
     [JsonIgnore]
     public StockTicketStatusDto? FromStatus { get; set; }
     [JsonIgnore]
-    public StockTicketTypeDto? NoteType { get; set; } = null!;
+    public StockTicketTypeDto? NoteType { get; set; }
     [JsonIgnore]
     public StockTicketWorkflowActionDto? StockTicketWorkflowAction { get; set; }
     [JsonIgnore]
