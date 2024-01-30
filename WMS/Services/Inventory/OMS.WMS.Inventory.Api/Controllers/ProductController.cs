@@ -126,5 +126,39 @@ namespace OMS.WMS.Inventory.Api.Controllers
             var data = await _mediator.Send(new GetChildProductsQuery(request.Pagination, parentProductId));
             return StatusCode(data.ResponseCode, data);
         }
+
+        [HttpPost("CreateCompositeProduct")]
+        [ServiceFilter(typeof(ValidationFilter))]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(ProductCategoryOutputModel), StatusCodes.Status201Created)]
+        public async Task<IActionResult> CreateCompositeProduct(CreateCompositeProductRequest request)
+        {
+            var data = await _mediator.Send(new CreateCompositeProductCommand(request.ParentProductId, request.ChildProductId, request.IsParent));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetChildProductsByParentId/{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(typeof(SpResponse), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetChildProductsByParentId(Guid parentProductId)
+        {
+            var data = await _mediator.Send(new GetChildProductsByParentIdQuery(parentProductId));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetParentProductsByChildId/{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(typeof(SpResponse), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetParentProductsByChildId(Guid childProductId)
+        {
+            var data = await _mediator.Send(new GetParentProductsByChildIdQuery(childProductId));
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

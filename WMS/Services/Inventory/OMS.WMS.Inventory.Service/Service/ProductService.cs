@@ -1,6 +1,7 @@
 ﻿using BuildingBlocks.Domain.Enums;
 using BuildingBlocks.Domain.Models;
 using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Data;
 using OMS.WMS.Inventory.Service.Models.Filters;
 using OMS.WMS.Inventory.Service.Models.Input;
 using System.Linq.Expressions;
@@ -10,11 +11,14 @@ namespace OMS.WMS.Inventory.Service.Service;
 public class ProductService : IProductService
 {
     private readonly IRepositoryService<Product> _productRepository;
+    private readonly OMSWMSDbContext _context;
     public ProductService(
-        IRepositoryService<Product> productRepository
+        IRepositoryService<Product> productRepository,
+        OMSWMSDbContext context
         )
     {
         _productRepository = productRepository;
+        _context = context;
     }
 
     public async Task<SpResponse> CreateProductAsync(Product product)
@@ -29,19 +33,19 @@ public class ProductService : IProductService
         return result.GetSpDeleteResponse<Product>();
     }
 
-    public async Task<Product?> GetOneProductAsync(Guid productId)  
+    public async Task<Product?> GetOneProductAsync(Guid productId)
     {
         var data = await _productRepository.GetOneAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId);
         return data;
-    }    
-    
+    }
+
     public async Task<Product?> GetProductByIdAsync(Guid productId)
     {
         var data = await _productRepository.GetSingleAsync(x => x.IsActive && !x.IsDeleted && x.Id == productId, true);
         return data;
     }
 
-    public async Task<Product?> GetProductAsync(Guid productId) 
+    public async Task<Product?> GetProductAsync(Guid productId)
         => await _productRepository.GetByKeyAsync(
                                     filter: filter => filter.IsActive && filter.Id == productId,
                                     includeFunc: query => query.Include(e => e.ProductCategory)
@@ -50,9 +54,9 @@ public class ProductService : IProductService
                                                             .Include(e => e.ProductType)
                                                             .Include(e => e.Supplier));
 
-    
 
-         public async Task<PageData<Product>> GetProductsByFilterAsync(PaginationModel pagination, GetProductsFilter filters, CancellationToken token = default)
+
+    public async Task<PageData<Product>> GetProductsByFilterAsync(PaginationModel pagination, GetProductsFilter filters, CancellationToken token = default)
     {
         Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);
 
@@ -142,7 +146,7 @@ public class ProductService : IProductService
                                                     .Include(e => e.Supplier),
                             orderBy: "Created");
     }
-    
+
     public async Task<PageData<Product>> GetProductsForExportByFilterAsync(ProductCsvExportInputModel filters)
     {
         Expression<Func<Product, bool>> filter = p => (!p.IsDeleted && p.IsActive);
@@ -150,7 +154,7 @@ public class ProductService : IProductService
         if (filters.ProductStatusIds.IsNotNullOrEmpty())
         {
             var productStatusIdsArray = filters.ProductStatusIds.Split(',').Select(int.Parse);
-            filter = filter.And(p => productStatusIdsArray.Contains(p.ProductStatusId)); 
+            filter = filter.And(p => productStatusIdsArray.Contains(p.ProductStatusId));
         }
         if (filters.ProductTypeIds.IsNotNullOrEmpty())
         {
@@ -203,5 +207,41 @@ public class ProductService : IProductService
                                                     .Include(e => e.ProductType)
                                                     .Include(e => e.Supplier),
                             pagination.SortBy);
+    }
+
+    public async Task<SpResponse> CreateParentCompositeProductAsync(Guid ParentProductId, Guid ChildProductId)
+    {
+        var parentProduct = await _productRepository.GetOneAsync(c => c.Id == ParentProductId);
+        var childProduct = await _productRepository.GetOneAsync(c => c.Id == ChildProductId);
+        
+        if(parentProduct.IsComposite == true)
+            parentProduct.ChildProducts.Add(childProduct);
+
+        var result = await _productRepository.UpdateEntityAsync(parentProduct);
+        return result.GetSpUpdateResponse<Product>();
+    }
+
+    public async Task<SpResponse> CreateChildCompositeProductAsync(Guid ChildProductId, Guid ParentProductId)
+    {
+        var childProduct = await _productRepository.GetOneAsync(c => c.Id == ChildProductId);
+        var parentProduct = await _productRepository.GetOneAsync(c => c.Id == ParentProductId);
+
+        if (parentProduct.IsComposite)
+        childProduct.ParentProducts.Add(parentProduct);
+
+        var result = await _productRepository.UpdateEntityAsync(childProduct);
+        return result.GetSpUpdateResponse<Product>();
+    }
+
+    public async Task<IEnumerable<Product>> GetChildProductsByParentId(Guid ParentProductId)
+    {
+        var parentProduct = await _productRepository.GetOneAsync(c => c.Id == ParentProductId);
+        return parentProduct.ChildProducts;
+    }
+
+    public async Task<IEnumerable<Product>> GetParentProductsByChildId(Guid ChildProductId)
+    {
+        var parentProduct = await _productRepository.GetOneAsync(c => c.Id == ChildProductId);
+        return parentProduct.ParentProducts;
     }
 }
