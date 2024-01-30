@@ -204,4 +204,11 @@ public class RetailerController : ControllerBase
         var response = await _mediator.Send(new GetAllRetailerTellersQuery(request.Pagination, request.Filter), token);
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpGet, Route("GetRetailerTerminalTellerCountByCompanyId/{id}")]
+    public async Task<IActionResult> GetRetailerTerminalTellerCountByCompanyId(Guid id)
+    {
+        var response = await _mediator.Send(new GetRetailerTerminalTellerCountByCompanyIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
 }
