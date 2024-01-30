@@ -8,6 +8,7 @@ using OMS.WMS.Company.Data.Filters;
 using BuildingBlocks.Domain.Entities;
 using System.Linq.Expressions;
 using BuildingBlocks.Infrastructure.Extensions;
+using OMS.WMS.Company.Data.Responses.Retailers;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -338,5 +339,16 @@ public class RetailerService : IRetailerService
 
     public async Task<RetailerTeller> GetRetailerTellerById(Guid id)
        => await _repositoryTeller.GetSingleAsync(filter: x => x.Id == id, includeFunc: query => query.Include(x => x.Company));
+
+    public async Task<RetailerTerminalTellerCountResponse> GetRetailerTerminalTellerCountByCompanyId(Guid companyId)
+    {
+        var responseTerminals = _context.RetailerTerminals.Where(x => x.CompanyId == companyId).AsQueryable();
+        var terminalCount = await responseTerminals.CountAsync();
+
+        var responseTellers = _context.RetailerTellers.Where(x => x.CompanyId == companyId).AsQueryable();
+        var tellerCount = await responseTellers.CountAsync();
+
+        return new RetailerTerminalTellerCountResponse { TerminalCount = terminalCount, TellerCount = tellerCount };
+    }
 
 }

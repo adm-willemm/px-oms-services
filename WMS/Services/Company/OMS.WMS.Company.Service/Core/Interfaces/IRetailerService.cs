@@ -1,5 +1,6 @@
 ﻿using BuildingBlocks.Domain.Models;
 using OMS.WMS.Company.Data.Filters;
+using OMS.WMS.Company.Data.Responses.Retailers;
 
 namespace OMS.WMS.Company.Service.Core.Interfaces;
 
@@ -31,4 +32,6 @@ public interface IRetailerService
 
     Task<PageData<RetailerTerminal>> GetAllRetailerTerminals(PaginationModel Pagination, Data.Filters.GetRetailerTerminalsFilter filter, CancellationToken token = default);
     Task<PageData<RetailerTeller>> GetAllRetailerTellers(PaginationModel Pagination, Data.Filters.GetRetailerTellersFilter filter, CancellationToken token = default);
+
+    Task<RetailerTerminalTellerCountResponse> GetRetailerTerminalTellerCountByCompanyId(Guid companyId);
 }
