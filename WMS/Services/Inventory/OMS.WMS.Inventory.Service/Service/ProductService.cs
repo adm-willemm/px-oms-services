@@ -235,13 +235,19 @@ public class ProductService : IProductService
 
     public async Task<IEnumerable<Product>> GetChildProductsByParentId(Guid ParentProductId)
     {
-        var parentProduct = await _productRepository.GetOneAsync(c => c.Id == ParentProductId);
+        var parentProduct = await _productRepository.GetByKeyAsync(
+                                    filter: filter => filter.Id == ParentProductId,
+                                    includeFunc: query => query.Include(e => e.ChildProducts)
+                                                            .Include(e => e.ParentProducts));
         return parentProduct.ChildProducts;
     }
 
     public async Task<IEnumerable<Product>> GetParentProductsByChildId(Guid ChildProductId)
     {
-        var parentProduct = await _productRepository.GetOneAsync(c => c.Id == ChildProductId);
+        var parentProduct = await _productRepository.GetByKeyAsync(
+                                    filter: filter => filter.Id == ChildProductId,
+                                    includeFunc: query => query.Include(e => e.ChildProducts)
+                                                            .Include(e => e.ParentProducts));
         return parentProduct.ParentProducts;
     }
 }
