@@ -23,9 +23,10 @@ public class StockTicketWorkflowService : IStockTicketWorkflowService
                       join cwf in _context.StockTicketWorkflows on c.StockTicketStatusId equals cwf.FromStatusId
                       join cwfa in _context.StockTicketWorkflowActions on cwf.StockTicketWorkflowActionId equals cwfa.Id
                       where c.Id == cid && !c.IsDeleted &&
+                            cwf.NoteTypeId == c.StockTicketTypeId &&
                             cwf.IsActive && cwfa.IsActive
                       select cwfa
-                     ).ToListAsync();
+                     ).Distinct().ToListAsync();
     }
     public async Task<(bool success, bool approvalRequired)> TryProcessWorkflow(Models.Commands.ProcessStockTicketWorkflowCommand cmd, CancellationToken token = default)
     {
