@@ -36,7 +36,10 @@ public class CreateWarehouseHandler : IRequestHandler<CreateWarehouseCommand, OM
 
         var result = await _warehouseService.GetWarehouseByGps(request.WarehouseDto.GPSLocation, request.WarehouseDto.CompanyId.Value);
         if (result.IsNotNull())
-            return OMSResponse.CustomExistsResponse(result, CustomResponseMessages.AlreadyExists("Warehouse"));
+        {
+            Warehouse nullWarehouse = null;
+            return OMSResponse.CustomExistsResponse(nullWarehouse, CustomResponseMessages.AlreadyExists("Warehouse"));
+        }
 
         request.WarehouseDto.Id = Guid.NewGuid();
         var createWareHouseResponse = await _warehouseService.CreateWarehouse(request.WarehouseDto.Adapt<Warehouse>());
