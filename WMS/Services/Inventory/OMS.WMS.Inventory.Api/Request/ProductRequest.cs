@@ -44,7 +44,7 @@ namespace OMS.WMS.Inventory.Api.Request
 
         public Guid ChildProductId { get; set; }
 
-        public bool IsParent { get => true; }
+        public bool IsParent { get; set; }
 
     }
 }
