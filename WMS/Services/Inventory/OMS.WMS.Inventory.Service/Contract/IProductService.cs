@@ -17,4 +17,11 @@ public interface IProductService
     Task<PageData<Product>> GetProductsForExportByFilterAsync(ProductCsvExportInputModel filters);
     Task<Product?> GetOneProductAsync(Guid productId);
     Task<PageData<Product>> GetChildProducts(PaginationModel pagination, Guid parentProductId);
+
+    Task<SpResponse> CreateParentCompositeProductAsync(Guid ParentProductId, Guid ChildProductId);
+
+    Task<SpResponse> CreateChildCompositeProductAsync(Guid ChildProductId, Guid ParentProductId);
+
+    Task<IEnumerable<Product>> GetChildProductsByParentId(Guid ParentProductId);
+    Task<IEnumerable<Product>> GetParentProductsByChildId(Guid ChildProductId);
 }
