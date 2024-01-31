@@ -19,9 +19,9 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public bool IsDeleted { get => false; }
         public bool IsActive { get => true; }
 
-        public bool IsComposite { get => false; }
+        public bool IsComposite { get; set; }
 
-        
+
     }
 
     public record UpdateProductInputModel : BaseInputModel
@@ -49,7 +49,7 @@ namespace OMS.WMS.Inventory.Service.Models.Input
 
         public virtual Supplier Supplier { get; set; } = null!;
 
-        public bool IsComposite { get => false; }
+        public bool IsComposite { get; set; }
 
     }
 

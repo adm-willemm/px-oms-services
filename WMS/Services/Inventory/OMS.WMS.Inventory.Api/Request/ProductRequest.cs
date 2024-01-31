@@ -13,7 +13,7 @@ namespace OMS.WMS.Inventory.Api.Request
         public int ProductTypeId { get; set; }
         public int ProductCategoryId { get; set; }
         public double UnitPrice { get; set; }
-        public bool IsComposite { get => false; }
+        public bool IsComposite { get; set; }
 
     }
     public class UpdateProductRequest
@@ -28,7 +28,7 @@ namespace OMS.WMS.Inventory.Api.Request
         public int? ProductTypeId { get; set; }
         public int? ProductCategoryId { get; set; }
         public double? UnitPrice { get; set; }
-        public bool IsComposite { get => false; }
+        public bool IsComposite { get; set; }
     }
     public record DeleteProductRequest { public Guid ProductId { get; set; } }
 

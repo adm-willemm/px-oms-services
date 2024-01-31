@@ -214,7 +214,7 @@ public class ProductService : IProductService
         var parentProduct = await _productRepository.GetOneAsync(c => c.Id == ParentProductId);
         var childProduct = await _productRepository.GetOneAsync(c => c.Id == ChildProductId);
         
-        if(parentProduct.IsComposite == true)
+        if(parentProduct.IsComposite)
             parentProduct.ChildProducts.Add(childProduct);
 
         var result = await _productRepository.UpdateEntityAsync(parentProduct);

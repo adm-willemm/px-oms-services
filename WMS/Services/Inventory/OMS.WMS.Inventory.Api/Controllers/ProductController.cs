@@ -128,14 +128,13 @@ namespace OMS.WMS.Inventory.Api.Controllers
         }
 
         [HttpPost("CreateCompositeProduct")]
-        [ServiceFilter(typeof(ValidationFilter))]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
         [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
-        [ProducesResponseType(typeof(SpResponse), StatusCodes.Status201Created)]
-        public async Task<IActionResult> CreateCompositeProduct(CreateCompositeProductRequest request)
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
+        public async Task<IActionResult> CreateCompositeProduct([FromBody] CreateCompositeProductRequest request)
         {
             var data = await _mediator.Send(new CreateCompositeProductCommand(request.ParentProductId, request.ChildProductId, request.IsParent));
             return StatusCode(data.ResponseCode, data);
