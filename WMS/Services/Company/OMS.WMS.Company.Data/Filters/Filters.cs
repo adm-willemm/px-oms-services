@@ -105,8 +105,8 @@ public class GetBanksFilter
 public class GetCompanyBankDetailsFilter
 {
 
-    public Guid? Id { get; set; } = Guid.Empty;
-    public Guid? CompanyId { get; set; } = Guid.Empty;
+    public Guid? Id { get; set; }
+    public Guid? CompanyId { get; set; }
 
     public int? BankId { get; set; } = null;
 
