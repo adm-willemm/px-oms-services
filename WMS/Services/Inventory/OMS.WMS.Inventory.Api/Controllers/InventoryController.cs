@@ -4,8 +4,10 @@ using Microsoft.AspNetCore.Authorization;
 using OMS.WMS.Inventory.Api.Filters;
 using OMS.WMS.Inventory.Api.Request;
 using OMS.WMS.Inventory.Service.Infrastructure.Commands.InventoryCommands;
+using OMS.WMS.Inventory.Service.Infrastructure.Commands.ProductCommands;
 using OMS.WMS.Inventory.Service.Infrastructure.Queries;
 using OMS.WMS.Inventory.Service.Infrastructure.Queries.InventoryQueries;
+using OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries;
 using OMS.WMS.Inventory.Service.Models;
 using OMS.WMS.Inventory.Service.Models.Input;
 using OMS.WMS.Inventory.Service.Models.Output;
@@ -84,6 +86,39 @@ namespace OMS.WMS.Inventory.Api.Controllers
         public async Task<IActionResult> GetInventoryById(Guid id)
         {
             var data = await _mediator.Send(new GetInventoryByIdQuery(id));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpPost("CreateCompositeInventory")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status422UnprocessableEntity)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status409Conflict)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status201Created)]
+        public async Task<IActionResult> CreateCompositeInventory([FromBody] CreateCompositeInventoryRequest request)
+        {
+            var data = await _mediator.Send(new CreateCompositeInventoryCommand(request.ParentProductId, request.ChildProductId, request.IsParent));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetChildInventoriesByParentId/{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(typeof(SpResponse), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetChildInventoriesByParentId(Guid id)
+        {
+            var data = await _mediator.Send(new GetChildInventoriesByParentIdQuery(id));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetParentInventoriesByChildId/{id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        [ProducesResponseType(typeof(SpResponse), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetParentInventoriesByChildId(Guid id)
+        {
+            var data = await _mediator.Send(new GetParentInventoriesByChildIdQuery(id));
             return StatusCode(data.ResponseCode, data);
         }
 

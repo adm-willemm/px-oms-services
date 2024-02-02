@@ -16,4 +16,11 @@ public interface IInventoryService
     Task<List<Inventory>> GetInventoriesByWarehouseId(Guid warehouseId);
     Task<SpResponse> UpdateInventoryStatusAsync(Inventory inventory);
     Task<Inventory?> GetOneInventoryAsync(Guid inventoryId);
+
+    Task<SpResponse> CreateParentCompositeInventoryAsync(Guid ParentInventoryId, Guid ChildInventoryId);
+
+    Task<SpResponse> CreateChildCompositeInventoryAsync(Guid ChildInventoryId, Guid ParentInventoryId);
+
+    Task<IEnumerable<Inventory>> GetChildInventoriesByParentId(Guid ParentInventoryId);
+    Task<IEnumerable<Inventory>> GetParentInventoriesByChildId(Guid ChildInventoryId);
 }

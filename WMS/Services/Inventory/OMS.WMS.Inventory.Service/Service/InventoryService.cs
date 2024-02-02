@@ -216,4 +216,46 @@ public class InventoryService : IInventoryService
 
         return predicate;
     }
+
+    public async Task<SpResponse> CreateParentCompositeInventoryAsync(Guid ParentInventoryId, Guid ChildInventoryId)
+    {
+        var parentInventory = await _inventoryRepository.GetOneAsync(c => c.Id == ParentInventoryId);
+        var childInventory = await _inventoryRepository.GetOneAsync(c => c.Id == ChildInventoryId);
+
+        if (parentInventory.IsComposite)
+            parentInventory.ChildInventories.Add(childInventory);
+
+        var result = await _inventoryRepository.UpdateEntityAsync(parentInventory);
+        return result.GetSpUpdateResponse<Inventory>();
+    }
+
+    public async Task<SpResponse> CreateChildCompositeInventoryAsync(Guid ChildInventoryId, Guid ParentInventoryId)
+    {
+        var childInventory = await _inventoryRepository.GetOneAsync(c => c.Id == ChildInventoryId);
+        var parentInventory = await _inventoryRepository.GetOneAsync(c => c.Id == ParentInventoryId);
+
+        if (parentInventory.IsComposite)
+            childInventory.ParentInventories.Add(parentInventory);
+
+        var result = await _inventoryRepository.UpdateEntityAsync(childInventory);
+        return result.GetSpUpdateResponse<Inventory>();
+    }
+
+    public async Task<IEnumerable<Inventory>> GetChildInventoriesByParentId(Guid ParentInventoryId)
+    {
+        var parentInventory = await _inventoryRepository.GetByKeyAsync(
+                                    filter: filter => filter.Id == ParentInventoryId,
+                                    includeFunc: query => query.Include(e => e.ChildInventories)
+                                                            .Include(e => e.ParentInventories));
+        return parentInventory.ChildInventories;
+    }
+
+    public async Task<IEnumerable<Inventory>> GetParentInventoriesByChildId(Guid ChildInventoryId)
+    {
+        var parentInventory = await _inventoryRepository.GetByKeyAsync(
+                                    filter: filter => filter.Id == ChildInventoryId,
+                                    includeFunc: query => query.Include(e => e.ChildInventories)
+                                                            .Include(e => e.ParentInventories));
+        return parentInventory.ParentInventories;
+    }
 }
