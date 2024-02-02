@@ -20,11 +20,13 @@
         public float[] InvoiceAmount { get; set; } = new float[0] { };
         public float[] UnitPrice { get; set; } = new float[0] { };
 
+        public bool? IsComposite { get; set; }
+
         public bool MustApplyFilter()
             => Id.HasValue && (Id.Value != Guid.Empty) ||
                     (WarehouseId.HasValue && (WarehouseId.Value != Guid.Empty)) ||
                     (ProductId.HasValue && (ProductId.Value != Guid.Empty)) ||
-                    IsDiscontinued.HasValue || IsActive.HasValue ||
+                    IsDiscontinued.HasValue || IsActive.HasValue || IsComposite.HasValue ||
                     (InventoryStatusId != null && InventoryStatusId.Length >= 1 && this.InventoryStatusId.All(e => e != 0)) ||
                     (DatePurchased != null && DatePurchased.Length >= 1) ||
                     (InvoiceAmount != null && InvoiceAmount.Length >= 1 && this.InvoiceAmount.All(e => e != 0)) ||

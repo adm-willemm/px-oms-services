@@ -23,9 +23,14 @@ namespace OMS.WMS.Inventory.Service.Models.Filters
 
         public string? SupplierName { get; set; }
 
+        public bool? IsComposite { get; set; }
+
+        
+
         public bool MustApplyFilter()
         {
             return
+                    IsComposite.HasValue ||
                    (this.ProductStatusId.HasValue && this.ProductStatusId.Value > 0) ||
                    (this.ProductClassId.HasValue && this.ProductClassId.Value > 0) ||
                    (this.ProductCategoryId.HasValue && this.ProductCategoryId.Value > 0) ||
