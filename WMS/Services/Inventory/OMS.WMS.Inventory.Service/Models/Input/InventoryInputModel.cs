@@ -25,6 +25,8 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public int InventoryStatusId { get => 1; }
         public bool IsDeleted { get => false; }
         public bool IsActive { get => true; }
+
+        public bool IsComposite { get; set; }
     }
 
     public record UpdateInventoryInputModel : BaseInputModel
@@ -47,6 +49,8 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public int? MinStockLevel { get; set; }
         public int? MaxStockLevel { get; set; }
         public int? ReOrderLevel { get; set; }
+
+        public bool IsComposite { get; set; }
     }
 
     public record DeleteInventoryInputModel : BaseInputModel { public Guid InventoryId { get; set; } }

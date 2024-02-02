@@ -20,6 +20,8 @@ namespace OMS.WMS.Inventory.Api.Request
         public int? MinStockLevel { get; set; }
         public int? MaxStockLevel { get; set; }
         public int? ReOrderLevel { get; set; }
+
+        public bool IsComposite { get; set; }
     }
     public class UpdateInventoryRequest
     {
@@ -41,7 +43,19 @@ namespace OMS.WMS.Inventory.Api.Request
         public int? MinStockLevel { get; set; }
         public int? MaxStockLevel { get; set; }
         public int? ReOrderLevel { get; set; }
+
+        public bool IsComposite { get; set; }
     }
     public record DeleteInventoryRequest { public Guid InventoryId { get; set; } }
+
+    public record CreateCompositeInventoryRequest
+    {
+        public Guid ParentProductId { get; set; }
+
+        public Guid ChildProductId { get; set; }
+
+        public bool IsParent { get; set; }
+
+    }
 
 }
