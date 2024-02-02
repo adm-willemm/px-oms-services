@@ -145,6 +145,11 @@ public class GetInventoryHandler : IRequestHandler<Queries.GetInventoryQuery, OM
             predicate = predicate.And(e => e.Notes.Contains(filter.Notes));
         }
 
+        if (filter.IsComposite.HasValue)
+        {
+            predicate = predicate.And(e => e.IsComposite == filter.IsComposite);
+        }
+
         return predicate;
     }
 }

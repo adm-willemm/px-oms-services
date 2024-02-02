@@ -95,6 +95,10 @@ public class ProductService : IProductService
             filter = filter.And(p => p.Supplier.Description.Contains(filters.SupplierName));
         }
 
+        if (filters.IsComposite.HasValue)
+        {
+            filter = filter.And(e => e.IsComposite == filters.IsComposite);
+        }
         // Include related entities in the query
         return await _productRepository.GetPagedAsync(
                             pagination: new BuildingBlocks.Domain.Models.PaginationModel { Page = pagination.Page, PageSize = pagination.PageSize },
