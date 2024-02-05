@@ -11,6 +11,8 @@ using OMS.WMS.Inventory.Data.Filters;
 using OMS.WMS.Inventory.Service.Models;
 using System;
 using System.Collections.Generic;
+using Microsoft.Data;
+using System.Linq;
 
 public class InventoryService : IInventoryService
 {
@@ -250,17 +252,32 @@ public class InventoryService : IInventoryService
     {
         var parentInventory = await _inventoryRepository.GetByKeyAsync(
                                     filter: filter => filter.Id == ParentInventoryId,
-                                    includeFunc: query => query.Include(x => x.Warehouse).Include(x => x.Product).Include(e => e.ChildInventories)
-                                                            .Include(e => e.ParentInventories));
-        return parentInventory.ChildInventories;
+                                    includeFunc: query => query.Include(e => e.ChildInventories));
+
+        List<Guid> listChildInventoriesIds = new List<Guid>();
+        listChildInventoriesIds = parentInventory.ChildInventories.Select(x => x.Id).ToList();
+
+        var childInventories = await _inventoryRepository.GetAsync(
+                                    filter: filter => listChildInventoriesIds.Contains(filter.Id),
+                                    includeFunc: query => query.Include(x => x.Warehouse).Include(x => x.Product).Include(e => e.ChildInventories));
+
+        return childInventories;
     }
 
     public async Task<IEnumerable<Inventory>> GetParentInventoriesByChildId(Guid ChildInventoryId)
     {
-        var parentInventory = await _inventoryRepository.GetByKeyAsync(
+        var childInventory = await _inventoryRepository.GetByKeyAsync(
                                     filter: filter => filter.Id == ChildInventoryId,
+                                    includeFunc: query => query
+                                                            .Include(e => e.ParentInventories));
+        List<Guid> listParentInventoriesIds = new List<Guid>();
+        listParentInventoriesIds = childInventory.ParentInventories.Select(x => x.Id).ToList();
+
+        var parentInventories = await _inventoryRepository.GetAsync(
+                                    filter: filter => listParentInventoriesIds.Contains(filter.Id),
                                     includeFunc: query => query.Include(x => x.Warehouse).Include(x => x.Product).Include(e => e.ChildInventories)
                                                             .Include(e => e.ParentInventories));
-        return parentInventory.ParentInventories;
+
+        return parentInventories;
     }
 }
