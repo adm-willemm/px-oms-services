@@ -235,6 +235,11 @@ public class RetailerService : IRetailerService
             predicate = predicate.And(e => e.CommissionClassId == filter.CommissionClassId.Value);
         }
 
+        if (filter.TerminalTypeId.HasValue && filter.TerminalTypeId.Value > 0)
+        {
+            predicate = predicate.And(e => e.TerminalTypeId == filter.TerminalTypeId.Value);
+        }
+
         if (filter.ActivationDate != null)
         {
             var dayAddOffset = filter.ActivationDate.Value.AddDays(1);
