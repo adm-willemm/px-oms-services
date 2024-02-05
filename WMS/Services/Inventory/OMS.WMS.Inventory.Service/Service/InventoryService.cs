@@ -250,7 +250,7 @@ public class InventoryService : IInventoryService
     {
         var parentInventory = await _inventoryRepository.GetByKeyAsync(
                                     filter: filter => filter.Id == ParentInventoryId,
-                                    includeFunc: query => query.Include(e => e.ChildInventories)
+                                    includeFunc: query => query.Include(x => x.Warehouse).Include(x => x.Product).Include(e => e.ChildInventories)
                                                             .Include(e => e.ParentInventories));
         return parentInventory.ChildInventories;
     }
@@ -259,7 +259,7 @@ public class InventoryService : IInventoryService
     {
         var parentInventory = await _inventoryRepository.GetByKeyAsync(
                                     filter: filter => filter.Id == ChildInventoryId,
-                                    includeFunc: query => query.Include(e => e.ChildInventories)
+                                    includeFunc: query => query.Include(x => x.Warehouse).Include(x => x.Product).Include(e => e.ChildInventories)
                                                             .Include(e => e.ParentInventories));
         return parentInventory.ParentInventories;
     }
