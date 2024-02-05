@@ -11,6 +11,8 @@ using BuildingBlocks.Domain.Models;
 using OMS.WMS.WareHouse.Service.Core.Interfaces;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Domain.Filters;
+using System.Collections.Generic;
+using System.ComponentModel.Design;
 
 public class WarehouseService : IWarehouseService
 {
@@ -154,4 +156,20 @@ public class WarehouseService : IWarehouseService
     
     public async Task<Warehouse> GetWarehouseById(Guid id)      
     => await _repositoryService.GetSingleAsync(filter: x => x.Id == id);
+
+    public async Task<List<Warehouse>> GetChildWarehousesByParentId(Guid parentId)
+    => await _repositoryService.GetAsync(filter: x => x.ParentWarehouseId == parentId, query => query.ExtendWarehouseIncludes());
+
+    public async Task<Warehouse> GetParentWarehouseByChildId(Guid childId)
+    {
+        var childWarehouse = await _repositoryService.GetByKeyAsync(filter: x => x.Id == childId);
+        var parentWarehouseId = childWarehouse.ParentWarehouseId;
+
+        if (parentWarehouseId != null)
+        {
+            return await _repositoryService.GetByKeyAsync(filter: x => x.Id == parentWarehouseId, query => query.ExtendWarehouseIncludes());
+        }
+
+        throw new NotImplementedException();
+    }
 }

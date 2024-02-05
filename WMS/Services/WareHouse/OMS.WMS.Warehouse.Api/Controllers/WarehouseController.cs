@@ -94,5 +94,25 @@ public class WarehouseController : ControllerBase
     {
         var response = await _mediator.Send(new GetManagerByWarehouseIdQuery(warehouseId));
         return StatusCode(response.ResponseCode, response);
-    }   
+    }
+
+    [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [HttpGet, Route("GetChildWarehousesByParentId/{id}")]
+    public async Task<IActionResult> GetChildWarehousesByParentId(Guid id)
+    {
+        var response = await _mediator.Send(new GetChildWarehousesByParentIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [HttpGet, Route("GetParentWarehouseByChildIdQuery/{id}")]
+    public async Task<IActionResult> GetParentWarehouseByChildId(Guid id)
+    {
+        var response = await _mediator.Send(new GetParentWarehouseByChildIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
 }
