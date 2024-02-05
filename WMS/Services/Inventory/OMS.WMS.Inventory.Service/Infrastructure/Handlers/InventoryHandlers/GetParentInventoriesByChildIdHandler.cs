@@ -16,7 +16,7 @@ public class GetParentInventoriesByChildIdHandler : IRequestHandler<GetParentInv
     public async Task<OMSResponse> Handle(GetParentInventoriesByChildIdQuery query, CancellationToken cancellationToken)
     {
         var data = await _inventoryService.GetParentInventoriesByChildId(query.childProductId);
-        var mappedData = data?.Adapt<InventoryResponse>();
+        var mappedData = data?.Adapt<List<InventoryResponse>>();
         return OMSResponse.CustomExistsResponse(mappedData);
     }
 }
