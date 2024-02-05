@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries;
+﻿using BuildingBlocks.Domain.Models;
+using OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries;
 using OMS.WMS.Inventory.Service.Models.Output;
 
 namespace OMS.WMS.Inventory.Service.Infrastructure.Handlers.ProductHandlers;
@@ -15,8 +16,8 @@ public class GetChildInventoriesByParentIdHandler : IRequestHandler<GetChildInve
     public async Task<OMSResponse> Handle(GetChildInventoriesByParentIdQuery query, CancellationToken cancellationToken)
     {
         var data = await _inventoryService.GetChildInventoriesByParentId(query.parentProductId);
-        //var mappedData = data?.Adapt<ProductOutputModel>();
-        return OMSResponse.CustomExistsResponse(data);
+        var mappedData = data?.Adapt<InventoryResponse>();
+        return OMSResponse.CustomExistsResponse(mappedData);
     }
 }
 

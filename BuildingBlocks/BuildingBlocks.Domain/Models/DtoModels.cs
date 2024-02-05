@@ -832,7 +832,9 @@ public class InventoryResponse : BaseDtoType<InventoryDto, Entities.Inventory>
     public int MaxStockLevel { get; set; }
     public int ReOrderLevel { get; set; }
     public bool IsDiscontinued { get; set; }
-   
+
+    public bool IsComposite { get; set; } = false;
+
     public InventoryBarcodeDto? InventoryBarcode { get; set; }    
     public InventoryStatusDto? InventoryStatus { get; set; }    
     public IList<InventoryWarehouseLocationDto> InventoryWarehouseLocations { get; set; } = new List<InventoryWarehouseLocationDto>();    
