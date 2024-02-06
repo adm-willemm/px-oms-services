@@ -13,5 +13,9 @@ public interface IWarehouseService
     Task<Entities.Warehouse> GetWarehouse(Guid id, Guid companyId);
     Task<Entities.Warehouse> GetWarehouseById(Guid id);
     Task<Entities.Warehouse> GetWarehouseByGps(string gpsLocation, Guid companyId);
-    Task<Entities.Warehouse> CreateWarehouse(Entities.Warehouse warehouse);  
+    Task<Entities.Warehouse> CreateWarehouse(Entities.Warehouse warehouse);
+
+    Task<List<Entities.Warehouse>> GetChildWarehousesByParentId(Guid parentId);
+
+    Task<Entities.Warehouse> GetParentWarehouseByChildId(Guid childId);
 }
