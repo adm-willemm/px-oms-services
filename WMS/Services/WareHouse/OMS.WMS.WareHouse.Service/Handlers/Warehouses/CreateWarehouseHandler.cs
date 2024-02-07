@@ -37,13 +37,25 @@ public class CreateWarehouseHandler : IRequestHandler<CreateWarehouseCommand, OM
         if (regionExists.IsNull())
             return OMSResponse.CustomExistsResponse(regionExists, CustomResponseMessages.NotFound("Region"));
 
-        var result = await _warehouseService.GetWarehouseByGps(request.WarehouseDto.GPSLocation, request.WarehouseDto.CompanyId.Value);
-        if (result.IsNotNull())
+        if (request.WarehouseDto.CompanyId != null && request.WarehouseDto.CompanyId.HasValue)
         {
-            Warehouse nullWarehouse = null;
-            return OMSResponse.CustomExistsResponse(nullWarehouse, CustomResponseMessages.AlreadyExists("Warehouse"));
+            var result = await _warehouseService.GetWarehouseByGps(request.WarehouseDto.GPSLocation, request.WarehouseDto.CompanyId.Value);
+            if (result.IsNotNull())
+            {
+                Warehouse nullWarehouse = null;
+                return OMSResponse.CustomExistsResponse(nullWarehouse, CustomResponseMessages.AlreadyExists("Warehouse"));
+            }
         }
-
+        else
+        {
+            var result = await _warehouseService.GetWarehouseByGps(request.WarehouseDto.GPSLocation);
+            if (result.IsNotNull())
+            {
+                Warehouse nullWarehouse = null;
+                return OMSResponse.CustomExistsResponse(nullWarehouse, CustomResponseMessages.AlreadyExists("Warehouse"));
+            }
+        }
+            
         request.WarehouseDto.Id = Guid.NewGuid();
         request.WarehouseDto.IsActive = true;
         var createWareHouseResponse = await _warehouseService.CreateWarehouse(request.WarehouseDto.Adapt<Warehouse>());

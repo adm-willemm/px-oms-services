@@ -151,6 +151,9 @@ public class WarehouseService : IWarehouseService
     public async Task<Warehouse> GetWarehouseByGps(string gpsLocation, Guid companyId)
     => await _repositoryService.GetSingleAsync(filter: x => x.GPSLocation == gpsLocation && x.CompanyId == companyId);
 
+    public async Task<Warehouse> GetWarehouseByGps(string gpsLocation)
+    => await _repositoryService.GetSingleAsync(filter: x => x.GPSLocation == gpsLocation);
+
     public async Task<bool> UpdateWarehouse(Warehouse warehouse)
     => await _repositoryService.UpdateAsync(warehouse);       
     
