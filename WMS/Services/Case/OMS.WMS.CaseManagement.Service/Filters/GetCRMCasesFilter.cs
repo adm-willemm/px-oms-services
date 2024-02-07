@@ -20,12 +20,24 @@ public class GetCRMCasesFilter
     public int? CRMCaseProblemReasonId { get; set; } = null;
     public int? CRMCaseResolutionTypeId { get; set; } = null;
 
+    public Guid? AssignedToTeamId { get; set; } = Guid.Empty;
+
+    public string AssignedToUserFirstName { get; set; } = "";
+
+    public string AssignedToUserSurname { get; set; } = "";
+
+    public string AssignedToUserEmployeeNumber { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
             this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
+            this.AssignedToTeamId.HasValue && (this.AssignedToTeamId.Value != Guid.Empty) ||
             this.IsActive.HasValue ||
             !string.IsNullOrEmpty(this.TradingAs) ||
+            !string.IsNullOrEmpty(this.AssignedToUserFirstName) ||
+            !string.IsNullOrEmpty(this.AssignedToUserSurname) ||
+            !string.IsNullOrEmpty(this.AssignedToUserEmployeeNumber) ||
             !string.IsNullOrEmpty(this.ReferenceNo) ||
             !string.IsNullOrEmpty(this.CustReferenceNo) ||
             !string.IsNullOrEmpty(this.Description) ||
