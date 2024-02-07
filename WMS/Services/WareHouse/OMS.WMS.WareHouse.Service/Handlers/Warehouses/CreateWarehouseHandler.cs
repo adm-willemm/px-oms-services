@@ -26,13 +26,16 @@ public class CreateWarehouseHandler : IRequestHandler<CreateWarehouseCommand, OM
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        var companyExists = await _companyService.GetCompanyById(request.WarehouseDto.CompanyId.Value);
-        if (companyExists.IsNull())
-            return OMSResponse.CustomExistsResponse(companyExists, CustomResponseMessages.NotFound("Company"));
+        if (request.WarehouseDto.CompanyId != null && request.WarehouseDto.CompanyId.HasValue)
+        {
+            var companyExists = await _companyService.GetCompanyById(request.WarehouseDto.CompanyId.Value);
+            if (companyExists.IsNull())
+                return OMSResponse.CustomExistsResponse(companyExists, CustomResponseMessages.NotFound("Company"));
+        }
 
         var regionExists = await _regionService.GetRegionById(request.WarehouseDto.RegionId);
         if (regionExists.IsNull())
-            return OMSResponse.CustomExistsResponse(companyExists, CustomResponseMessages.NotFound("Region"));
+            return OMSResponse.CustomExistsResponse(regionExists, CustomResponseMessages.NotFound("Region"));
 
         var result = await _warehouseService.GetWarehouseByGps(request.WarehouseDto.GPSLocation, request.WarehouseDto.CompanyId.Value);
         if (result.IsNotNull())
