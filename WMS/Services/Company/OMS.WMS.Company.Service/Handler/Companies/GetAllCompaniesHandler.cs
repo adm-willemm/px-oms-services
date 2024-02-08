@@ -20,7 +20,7 @@ public class GetAllCompaniesHandler : IRequestHandler<Query.Company.GetAllCompan
         return OMSResponse.CustomExistsResponse(
                     new
                     {
-                        Companies = data,
+                        Companies = response.EntityData,
                         CurrentPage = query.pagination.Page,
                         PageSize = query.pagination.PageSize,
                         OrderBy = query.pagination.SortBy,
