@@ -15,12 +15,14 @@ public sealed class CRMCaseService : ICRMCaseService
     private readonly IRepositoryService<CRMCaseAssignedToUser> _caseAssignedToUserRepository;
     private readonly IRepositoryService<CRMCaseStatusChange> _caseStatusChangeRepository;
     private readonly IRepositoryService<CRMCaseDocument> _caseDocumentRepository;
+    private readonly IRepositoryService<Person> _personRepository;
 
     public CRMCaseService(OMSWMSDbContext context, IRepositoryService<CRMCase> caseRepository, 
         IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, 
         IRepositoryService<CRMCaseAssignedToUser> caseAssignedToUserRepository, 
         IRepositoryService<CRMCaseStatusChange> caseStatusChangeRepository,
-        IRepositoryService<CRMCaseDocument> caseDocumentRepository)
+        IRepositoryService<CRMCaseDocument> caseDocumentRepository,
+        IRepositoryService<Person> personRepository)
     {
         _context = context;
         _caseRepository = caseRepository;
@@ -28,6 +30,7 @@ public sealed class CRMCaseService : ICRMCaseService
         _caseAssignedToUserRepository = caseAssignedToUserRepository;
         _caseStatusChangeRepository = caseStatusChangeRepository;
         _caseDocumentRepository = caseDocumentRepository;
+        _personRepository = personRepository;
     }
 
     #region Case
@@ -92,7 +95,50 @@ public sealed class CRMCaseService : ICRMCaseService
     //public async Task<PageData<Company>> GetAllCompanies(PaginationModel pagination, GetCompaniesFilter filter, CancellationToken token = default)
     public async Task<PageData<CRMCase>> GetCasesByFilterAsync(PaginationModel pagination, Filters.GetCRMCasesFilter filter, CancellationToken token = default)
     {
-        Expression<Func<CRMCase, bool>> query_filter = BuildFilterParams(filter);
+        List<Guid> listOfPersonIds = new List<Guid>();
+        if (filter != null)
+        {
+            if (!string.IsNullOrEmpty(filter.AssignedToUserFirstName))
+            {
+                var people = await _personRepository.GetAsync(c => c.FirstName.Contains(filter.AssignedToUserFirstName));
+                if (people != null)
+                {
+                    listOfPersonIds.AddRange(people.Select(p => p.Id).ToList());
+                }
+            }
+
+            if (!string.IsNullOrEmpty(filter.AssignedToUserSurname))
+            {
+                var people = await _personRepository.GetAsync(c => c.Surname.Contains(filter.AssignedToUserSurname));
+                if (people != null)
+                {
+                    foreach (var personId in people.Select(p => p.Id).ToList())
+                    {
+                        if (!listOfPersonIds.Contains(personId))
+                        {
+                            listOfPersonIds.Add(personId);
+                        }
+                    }
+                }
+            }
+
+            if (!string.IsNullOrEmpty(filter.AssignedToUserEmployeeNumber))
+            {
+                var people = await _personRepository.GetAsync(c => c.EmployeeNumber.Contains(filter.AssignedToUserEmployeeNumber));
+                if (people != null)
+                {
+                    foreach (var personId in people.Select(p => p.Id).ToList())
+                    {
+                        if (!listOfPersonIds.Contains(personId))
+                        {
+                            listOfPersonIds.Add(personId);
+                        }
+                    }
+                }
+            }
+        }
+
+        Expression<Func<CRMCase, bool>> query_filter = BuildFilterParams(filter, listOfPersonIds);
         return await _caseRepository.GetPagedAsync(
                             pagination, query_filter,
                             query => query.ExtendCRMCaseIncludes(),
@@ -107,7 +153,7 @@ public sealed class CRMCaseService : ICRMCaseService
                                 query => query.Include(x => x.CRMCase).ThenInclude(x => x.CRMCaseDocuments),
                                 pagination.SortBy, token);
     }
-    private static Expression<Func<CRMCase, bool>> BuildFilterParams(Filters.GetCRMCasesFilter filter)
+    private static Expression<Func<CRMCase, bool>> BuildFilterParams(Filters.GetCRMCasesFilter filter, List<Guid> listOfPersonIds)
     {
         if (filter == null || !filter.MustApplyFilter())
             return null;
@@ -173,6 +219,19 @@ public sealed class CRMCaseService : ICRMCaseService
         if (filter.CRMCaseResolutionTypeId.HasValue)
         {
             predicate = predicate.And(e => e.CRMCaseResolutionTypeId == filter.CRMCaseResolutionTypeId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.AssignedToUserFirstName) || !string.IsNullOrEmpty(filter.AssignedToUserSurname) || !string.IsNullOrEmpty(filter.AssignedToUserEmployeeNumber))
+        {
+            if (listOfPersonIds != null && listOfPersonIds.Count > 0)
+            {
+                predicate = predicate.And(e => listOfPersonIds.Contains(e.CRMCaseAssignedToUser.PersonId));
+            }
+        }
+
+        if (filter.AssignedToTeamId.HasValue && filter.AssignedToTeamId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.CRMCaseAssignedToTeam.CRMTeamId == filter.AssignedToTeamId.Value);
         }
 
         return predicate;
