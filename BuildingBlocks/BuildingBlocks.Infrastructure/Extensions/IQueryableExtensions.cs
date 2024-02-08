@@ -112,7 +112,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.CompanyBankDetails)
                         .Include(c => c.BusinessCategory)
                         .Include(c => c.CRMCases)
-                        .Include(c => c.People);
+                        .Include(c => c.CompanyPersons);
 
         }
 
