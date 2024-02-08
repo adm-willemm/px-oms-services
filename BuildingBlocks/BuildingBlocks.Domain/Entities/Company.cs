@@ -71,6 +71,10 @@ public partial class Company
 
     public string? mig_svc_tech_id { get; set; }
 
+    public string? mig_sales_sup { get; set; }
+
+    public string? mig_keyacc_mngr { get; set; }
+
     public int? mig_prim_pers_id { get; set; }
 
     public int? mig_prim_add_id { get; set; }
@@ -137,7 +141,7 @@ public partial class Company
 
     public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 
-    public virtual ICollection<Person> People { get; } = new List<Person>();
+    public virtual ICollection<Person> CompanyPersons { get; } = new List<Person>();
 
-    public virtual ICollection<Person> PeopleNavigation { get; } = new List<Person>();
+    public virtual ICollection<Person> PersonCompanyAccess { get; } = new List<Person>();
 }

@@ -153,8 +153,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public DateTimeOffset? BBBEECertificateDate { get; set; }
     public DateTimeOffset? BBBEECertificateExpiryDate { get; set; }
     public DateTimeOffset? BBBEEAffidavitDate { get; set; }
-    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; } 
-    public int? mig_comp_id { get; set; }
+    public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
     public bool IsExported { get; set; }
     
     [JsonIgnore]
@@ -204,7 +203,9 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<ContactDetailDto> ContactDetails { get; set; } = new List<ContactDetailDto>();
     [JsonIgnore]
-    public IList<PersonDto> People { get; set; } = new List<PersonDto>();
+    public IList<PersonDto> CompanyPersons { get; } = new List<PersonDto>();
+    [JsonIgnore]
+    public IList<PersonDto> PersonCompanyAccess { get; } = new List<PersonDto>();
 }
 public class CompanyApprovalEvidenceDto : BaseDtoType<CompanyApprovalEvidenceDto, Entities.CompanyApprovalEvidence>
 {
@@ -346,6 +347,22 @@ public class CacheKeyDto : BaseDtoType<CacheKeyDto, Entities.CacheKey>
     public string KeyName { get; set; } = null!;
     public string KeyValue { get; set; } = null!;
 }
+public partial class CallCycleDto : BaseDtoType<CallCycleDto, Entities.CallCycle>
+{
+    public int CycleNo { get; set; }
+    public string Description { get; set; } = null!;
+    public DateTime FromDate { get; set; }
+    public DateTime ToDate { get; set; }
+    public bool IsComplete { get; set; }
+    public bool IncludeWeekend { get; set; }
+}
+public partial class CallCycleRouteDto : BaseDtoType<CallCycleRouteDto, Entities.CallCycleRoute>
+{
+    public Guid CallCycleId { get; set; }
+    public DateTime RouteDate { get; set; }
+    public int RouteNo { get; set; }
+}
+
 public class ContactDetailDto : BaseDtoType<ContactDetailDto, Entities.ContactDetail>
 {
     public int ContactDetailTypeId { get; set; }
@@ -1020,6 +1037,12 @@ public class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public TitleDto? Title { get; set; } = null!;
     [JsonIgnore]
     public WarehouseDto? Warehouse { get; set; }
+    [JsonIgnore]
+    public IList<CompanyDto> Companies { get; } = new List<CompanyDto>();
+    [JsonIgnore]
+    public IList<CompanyDto> PersonCompanyAccess { get; } = new List<CompanyDto>();
+    [JsonIgnore]
+    public IList<WarehouseDto> PersonWarehouseAccess { get; } = new List<WarehouseDto>();
 }
 public class PhotoDto : BaseDtoType<PhotoDto, Entities.Photo>
 {
@@ -1227,7 +1250,7 @@ public class RegionDto : BaseDtoType<RegionDto, Entities.Region>
     //public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
     //public CountryDto Country { get; set; } = null!;
     //public ProvinceDto Province { get; set; } = null!;
-    //public IList<WarehouseDto> Warehouses { get; set; } = new List<WarehouseDto>();
+    //public IList<WarehouseDto> PersonWarehouseAccess { get; set; } = new List<WarehouseDto>();
     //public IList<SuburbDto> Suburbs { get; set; } = new List<SuburbDto>();
 }
 public class RetailerNoteDto : BaseDtoType<RetailerNoteDto, Entities.RetailerNote>
@@ -1742,6 +1765,8 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
 
     [JsonIgnore]
     public PersonDto? Manager { get; set; }
+    [JsonIgnore]
+    public IList<PersonDto> PersonWarehouseAccess { get; } = new List<PersonDto>();
 }
 public class WarehouseBarcodeDto : BaseDtoType<WarehouseBarcodeDto, Entities.WarehouseBarcode>
 {

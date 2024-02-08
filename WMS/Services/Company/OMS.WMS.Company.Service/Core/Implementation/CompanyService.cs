@@ -205,7 +205,7 @@ public class CompanyService : ICompanyService
 
         var person = await _context.People.SingleAsync(e => e.Id == personId);
         var company = await _context.Companies.SingleAsync(e => e.Id == companyId);
-        company.People.Add(person);
+        company.CompanyPersons.Add(person);
 
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = companyId, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
 
@@ -623,9 +623,9 @@ public class CompanyService : ICompanyService
 
     public async Task<IEnumerable<Company>> GetCompaniesByPersonId(Guid personId)
     {
-        List<Company> companies = await _repositoryService.GetAsync(filter: e => e.IsActive.Value, includeFunc: a => a.Include(x => x.People));
+        List<Company> companies = await _repositoryService.GetAsync(filter: e => e.IsActive.Value, includeFunc: a => a.Include(x => x.CompanyPersons));
         companies = companies
-                .Where(s => s.People
+                .Where(s => s.CompanyPersons
                 .Any(x => x.Id == personId)).ToList();
         return companies;
     }

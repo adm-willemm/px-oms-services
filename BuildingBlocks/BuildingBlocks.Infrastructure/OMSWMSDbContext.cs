@@ -80,6 +80,10 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
 
+    public virtual DbSet<CallCycle> CallCycles { get; set; }
+
+    public virtual DbSet<CallCycleRoute> CallCycleRoutes { get; set; }
+
     public virtual DbSet<CashingType> CashingTypes { get; set; }
 
     public virtual DbSet<CommissionClass> CommissionClasses { get; set; }
@@ -863,6 +867,27 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.KeyValue).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<CallCycle>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_CallCycle_1");
+
+            entity.ToTable("CallCycle", "crm");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.FromDate).HasColumnType("date");
+            entity.Property(e => e.ToDate).HasColumnType("date");
+        });
+
+        modelBuilder.Entity<CallCycleRoute>(entity =>
+        {
+            entity.ToTable("CallCycleRoute", "crm");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.RouteDate).HasColumnType("date");
+        });
+
         modelBuilder.Entity<CashingType>(entity =>
         {
             entity.ToTable("CashingType", "crm");
@@ -913,11 +938,13 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.mig_bus_cat).HasMaxLength(50);
+            entity.Property(e => e.mig_keyacc_mngr).HasMaxLength(50);
             entity.Property(e => e.mig_prim_user_id)
                 .HasMaxLength(10)
                 .IsFixedLength();
             entity.Property(e => e.mig_retailer_id).HasMaxLength(50);
             entity.Property(e => e.mig_sales_person).HasMaxLength(50);
+            entity.Property(e => e.mig_sales_sup).HasMaxLength(50);
             entity.Property(e => e.mig_svc_tech_id).HasMaxLength(50);
 
             entity.HasOne(d => d.BillToParentCompany).WithMany(p => p.InverseBillToParentCompany)
@@ -950,7 +977,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.RouteId)
                 .HasConstraintName("FK_Company_Route");
 
-            entity.HasMany(d => d.People).WithMany(p => p.Companies)
+            entity.HasMany(d => d.CompanyPersons).WithMany(p => p.Companies)
                 .UsingEntity<Dictionary<string, object>>(
                     "CompanyPerson",
                     r => r.HasOne<Person>().WithMany()
@@ -965,23 +992,6 @@ public partial class OMSWMSDbContext : DbContext
                     {
                         j.HasKey("CompanyId", "PersonId").HasName("PK_CompanyPerson_1");
                         j.ToTable("CompanyPerson", "crm");
-                    });
-
-            entity.HasMany(d => d.PeopleNavigation).WithMany(p => p.CompaniesNavigation)
-                .UsingEntity<Dictionary<string, object>>(
-                    "Employee",
-                    r => r.HasOne<Person>().WithMany()
-                        .HasForeignKey("PersonId")
-                        .OnDelete(DeleteBehavior.ClientSetNull)
-                        .HasConstraintName("FK_Employee_Person"),
-                    l => l.HasOne<Company>().WithMany()
-                        .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.ClientSetNull)
-                        .HasConstraintName("FK_Employee_Company"),
-                    j =>
-                    {
-                        j.HasKey("CompanyId", "PersonId");
-                        j.ToTable("Employee", "crm");
                     });
         });
 
@@ -1920,6 +1930,40 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.TitleId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Person_Title");
+
+            entity.HasMany(d => d.PersonCompanyAccess).WithMany(p => p.PersonCompanyAccess)
+                .UsingEntity<Dictionary<string, object>>(
+                    "PersonCompanyAccess",
+                    r => r.HasOne<Company>().WithMany()
+                        .HasForeignKey("CompanyId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__PersonCom__Compa__4D76EE0F"),
+                    l => l.HasOne<Person>().WithMany()
+                        .HasForeignKey("PersonId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__PersonCom__Perso__4C82C9D6"),
+                    j =>
+                    {
+                        j.HasKey("PersonId", "CompanyId").HasName("PK__PersonCo__78F68A2FEA3FF654");
+                        j.ToTable("PersonCompanyAccess", "crm");
+                    });
+
+            entity.HasMany(d => d.PersonWarehouseAccess).WithMany(p => p.PersonWarehouseAccess)
+                .UsingEntity<Dictionary<string, object>>(
+                    "PersonWarehouseAccess",
+                    r => r.HasOne<Warehouse>().WithMany()
+                        .HasForeignKey("WarehouseId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__PersonWar__Wareh__55180FD7"),
+                    l => l.HasOne<Person>().WithMany()
+                        .HasForeignKey("PersonId")
+                        .OnDelete(DeleteBehavior.ClientSetNull)
+                        .HasConstraintName("FK__PersonWar__Perso__5423EB9E"),
+                    j =>
+                    {
+                        j.HasKey("PersonId", "WarehouseId").HasName("PK__PersonWa__284F711ADFAC440D");
+                        j.ToTable("PersonWarehouseAccess", "wms");
+                    });
         });
 
         modelBuilder.Entity<Photo>(entity =>

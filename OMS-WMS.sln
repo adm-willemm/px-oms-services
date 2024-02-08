@@ -150,7 +150,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Inventory.Data", "W
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Workflow.Domain", "WMS\Services\Workflow\OMS.WMS.Workflow.Domain\OMS.WMS.Workflow.Domain.csproj", "{0A1BEEF7-122F-4D2C-80B9-C24AC1837C14}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.Approval.Domain", "WMS\Services\Approval\OMS.WMS.Approval.Domain\OMS.WMS.Approval.Domain.csproj", "{530B8A4D-C27B-4D0C-B465-4A4F01ED30D1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.Approval.Domain", "WMS\Services\Approval\OMS.WMS.Approval.Domain\OMS.WMS.Approval.Domain.csproj", "{530B8A4D-C27B-4D0C-B465-4A4F01ED30D1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
