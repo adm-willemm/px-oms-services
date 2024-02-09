@@ -29,11 +29,13 @@ public class GetJobCardsFilter
     public string CRMReferenceNo { get; set; } = "";
     public string CRMCustReferenceNo { get; set; } = "";
 
-    public string FirstName    { get; set; } = "";
+    public string FirstName { get; set; } = "";
 
     public string Surname { get; set; } = "";
 
     public string IDNumber { get; set; } = "";
+    public string PassportNumber { get; set; } = "";
+    public string EmployeeNumber { get; set; } = "";
 
     public bool MustApplyFilter()
     {
@@ -56,6 +58,8 @@ public class GetJobCardsFilter
             !string.IsNullOrEmpty(this.CRMCustReferenceNo) ||
             !string.IsNullOrEmpty(this.FirstName) ||
             !string.IsNullOrEmpty(this.Surname) ||
-            !string.IsNullOrEmpty(this.IDNumber);
+            !string.IsNullOrEmpty(this.IDNumber) ||
+            !string.IsNullOrEmpty(this.PassportNumber) ||
+            !string.IsNullOrEmpty(this.EmployeeNumber);
     }
 }

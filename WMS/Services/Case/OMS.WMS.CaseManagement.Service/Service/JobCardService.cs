@@ -253,6 +253,36 @@ public sealed class JobCardService : IJobCardService
                     }
                 }
             }
+
+            if (!string.IsNullOrEmpty(filter.PassportNumber))
+            {
+                var people = await _personRepository.GetAsync(c => c.PassportNumber.Contains(filter.PassportNumber));
+                if (people != null)
+                {
+                    foreach (var personId in people.Select(p => p.Id).ToList())
+                    {
+                        if (!listOfPersonIds.Contains(personId))
+                        {
+                            listOfPersonIds.Add(personId);
+                        }
+                    }
+                }
+            }
+
+            if (!string.IsNullOrEmpty(filter.EmployeeNumber))
+            {
+                var people = await _personRepository.GetAsync(c => c.EmployeeNumber.Contains(filter.EmployeeNumber));
+                if (people != null)
+                {
+                    foreach (var personId in people.Select(p => p.Id).ToList())
+                    {
+                        if (!listOfPersonIds.Contains(personId))
+                        {
+                            listOfPersonIds.Add(personId);
+                        }
+                    }
+                }
+            }
         }
 
         Expression<Func<JobCard, bool>> query_filter = BuildFilterParams(filter, listOfPersonIds);
@@ -354,7 +384,8 @@ public sealed class JobCardService : IJobCardService
             predicate = predicate.And(e => e.CRMCase.CustReferenceNo.Contains(filter.CRMCustReferenceNo));
         }
 
-        if (!string.IsNullOrEmpty(filter.FirstName) || !string.IsNullOrEmpty(filter.Surname) || !string.IsNullOrEmpty(filter.IDNumber))
+        if (!string.IsNullOrEmpty(filter.FirstName) || !string.IsNullOrEmpty(filter.Surname) || !string.IsNullOrEmpty(filter.IDNumber)
+            || !string.IsNullOrEmpty(filter.PassportNumber) || !string.IsNullOrEmpty(filter.EmployeeNumber))
         {
             if (listOfPersonIds != null && listOfPersonIds.Count > 0)
             {
