@@ -28,6 +28,10 @@ public class GetCRMCasesFilter
 
     public string AssignedToUserEmployeeNumber { get; set; } = "";
 
+    public string AssignedToUserIDNumber { get; set; } = "";
+
+    public string AssignedToUserPassportNumber { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
@@ -38,6 +42,8 @@ public class GetCRMCasesFilter
             !string.IsNullOrEmpty(this.AssignedToUserFirstName) ||
             !string.IsNullOrEmpty(this.AssignedToUserSurname) ||
             !string.IsNullOrEmpty(this.AssignedToUserEmployeeNumber) ||
+            !string.IsNullOrEmpty(this.AssignedToUserIDNumber) ||
+            !string.IsNullOrEmpty(this.AssignedToUserPassportNumber) ||
             !string.IsNullOrEmpty(this.ReferenceNo) ||
             !string.IsNullOrEmpty(this.CustReferenceNo) ||
             !string.IsNullOrEmpty(this.Description) ||

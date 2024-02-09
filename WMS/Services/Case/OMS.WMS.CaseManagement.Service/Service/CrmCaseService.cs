@@ -136,6 +136,36 @@ public sealed class CRMCaseService : ICRMCaseService
                     }
                 }
             }
+
+            if (!string.IsNullOrEmpty(filter.AssignedToUserIDNumber))
+            {
+                var people = await _personRepository.GetAsync(c => c.IDNumber.Contains(filter.AssignedToUserIDNumber));
+                if (people != null)
+                {
+                    foreach (var personId in people.Select(p => p.Id).ToList())
+                    {
+                        if (!listOfPersonIds.Contains(personId))
+                        {
+                            listOfPersonIds.Add(personId);
+                        }
+                    }
+                }
+            }
+
+            if (!string.IsNullOrEmpty(filter.AssignedToUserPassportNumber))
+            {
+                var people = await _personRepository.GetAsync(c => c.PassportNumber.Contains(filter.AssignedToUserPassportNumber));
+                if (people != null)
+                {
+                    foreach (var personId in people.Select(p => p.Id).ToList())
+                    {
+                        if (!listOfPersonIds.Contains(personId))
+                        {
+                            listOfPersonIds.Add(personId);
+                        }
+                    }
+                }
+            }
         }
 
         Expression<Func<CRMCase, bool>> query_filter = BuildFilterParams(filter, listOfPersonIds);
@@ -221,7 +251,8 @@ public sealed class CRMCaseService : ICRMCaseService
             predicate = predicate.And(e => e.CRMCaseResolutionTypeId == filter.CRMCaseResolutionTypeId.Value);
         }
 
-        if (!string.IsNullOrEmpty(filter.AssignedToUserFirstName) || !string.IsNullOrEmpty(filter.AssignedToUserSurname) || !string.IsNullOrEmpty(filter.AssignedToUserEmployeeNumber))
+        if (!string.IsNullOrEmpty(filter.AssignedToUserFirstName) || !string.IsNullOrEmpty(filter.AssignedToUserSurname) || !string.IsNullOrEmpty(filter.AssignedToUserEmployeeNumber)
+            || !string.IsNullOrEmpty(filter.AssignedToUserIDNumber) || !string.IsNullOrEmpty(filter.AssignedToUserPassportNumber))
         {
             if (listOfPersonIds != null && listOfPersonIds.Count > 0)
             {
