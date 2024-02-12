@@ -1,4 +1,6 @@
-﻿using OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries;
+﻿using Azure.Core;
+using Azure;
+using OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries;
 using OMS.WMS.Inventory.Service.Models.Output;
 
 namespace OMS.WMS.Inventory.Service.Infrastructure.Handlers.ProductHandlers;
@@ -24,17 +26,10 @@ public class GetProductsFilterCommandHandler : IRequestHandler<GetProductsByFilt
             ProductData = mappedData
         };
 
-        var details = PagedList<ProductOutputModel>.Create(mappedData!, query.pagination.Page, query.pagination.PageSize, pagedData.TotalProducts);
-
-        if (details.IsNull())
-        {
-            return OMSResponse.CustomExistsResponse(details);
-        }
-
-        pagedData.TotalPages = details.TotalPages;
-        pagedData.TotalProducts = details.TotalCount;
-        pagedData.CurrentPage = details.CurrentPage; 
-        pagedData.PageSize = details.PageSize;
+        pagedData.TotalPages = (int)Math.Ceiling(data.TotalCount / (double)query.pagination.PageSize);
+        pagedData.TotalProducts = data.TotalCount;
+        pagedData.CurrentPage = query.pagination.Page; 
+        pagedData.PageSize = query.pagination.PageSize;
 
         //pagedData.ProductData!.SortByProperty(c => c.Created, sortBy: query.pagination.SortBy);
         return OMSResponse.CustomExistsResponse(pagedData);
