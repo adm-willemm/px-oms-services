@@ -112,7 +112,7 @@ public class CompanyService : ICompanyService
                     CashingTypeId = 1,
                     MagisterialDistrict = "0",
                     ITCRiskTypeId = 1,
-                    IsActive = true,
+                    IsActive = false,
                     Created = model.Created,
                     CreatedBy = model.CreatedBy,
                     Modified = model.Modified,
@@ -144,7 +144,6 @@ public class CompanyService : ICompanyService
                 };
                 await _context.Couriers.AddAsync(courierProfile);
             }
-            
         }
 
         _context.CompanyStatusChanges.Add(new CompanyStatusChange()
@@ -158,6 +157,7 @@ public class CompanyService : ICompanyService
             ModifiedBy = model.ModifiedBy,
             IsDeleted = model.IsDeleted
         });
+
 
         if (model.ContextId != null)
         {
@@ -277,12 +277,14 @@ public class CompanyService : ICompanyService
         if (filter == null || !filter.MustApplyFilter())
             return null;
 
-        //if (filter == null)
-        //    return null;
-
         Expression<Func<Company, bool>> predicate = e => true;
 
-        if (filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
+        if (!filter.CurrentUserId.Equals(Guid.Empty))
+        {
+            predicate = predicate.And(e => e.PersonCompanyAccess.Any(pca => pca.ids_usr_sub == filter.CurrentUserId));
+        }
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Equals(Guid.Empty))
         {
             predicate = predicate.And(e => e.Id == filter.CompanyId.Value);
         }
@@ -295,7 +297,6 @@ public class CompanyService : ICompanyService
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
             predicate = predicate.And(e =>
-                
                 e.CompanyName.Contains(filter.TryMatch) ||
                 e.TradingAs.Contains(filter.TryMatch) ||
                 e.CKRegNo.Contains(filter.TryMatch) ||

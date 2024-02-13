@@ -28,6 +28,7 @@ using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using MongoDB.Bson.IO;
 using OMS.WMS.Company.Service.Core.Implementation;
 using OMS.WMS.Company.Service.Core.Interfaces;
+using OMS.WMS.Utilities.Service.Services;
 using System.Text.Json;
 using Validators;
 
@@ -75,6 +76,7 @@ public class StartUp
         services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
         services.AddScoped<Service.Services.IDocumentService, Service.Services.DocumentService>();
         services.AddScoped<IDocumentManagementService, Service.Service.DocumentManagementService>();
+        services.AddScoped<IPersonAccessService, PersonAccessService>();
 
         services.AddControllers().AddJsonOptions(options =>
         {

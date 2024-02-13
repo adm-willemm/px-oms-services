@@ -6,6 +6,7 @@ namespace OMS.WMS.Company.Data.Filters;
 public class GetCompaniesFilter
 {
     public Guid? CompanyId { get; set; } = Guid.Empty;
+    public Guid CurrentUserId { get; set; } = Guid.Empty;
     public bool? IsActive { get; set; } = null;
     public string TryMatch { get; set; } = "";
     public int? ContextId { get; set; } = null;
@@ -48,7 +49,8 @@ public class GetCompaniesFilter
     public bool MustApplyFilter()
     {
         return
-            this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
+            !this.CurrentUserId.Equals(Guid.Empty) ||
+            this.CompanyId.HasValue && this.CompanyId.Equals(Guid.Empty) ||
             this.BusinessCategoryId.HasValue && (this.BusinessCategoryId.Value > 0) ||
             this.CompanyStatusId.HasValue && (this.CompanyStatusId.Value > 0) ||
              this.CompanyTypeId.HasValue && (this.CompanyTypeId.Value > 0) ||
@@ -141,31 +143,6 @@ public class GetCompanyBankDetailsFilter
              !string.IsNullOrEmpty(this.BankName) ||
              !string.IsNullOrEmpty(this.BankBranchName) ||
             !string.IsNullOrEmpty(this.AccountNo);
-    }
-}
-
-public class GetPersonsFilter
-{
-    public Guid? CompanyId { get; set; } = null;
-    public bool? IsActive { get; set; } = null;
-    public string TryMatch { get; set; } = "";
-    public int? ContextId { get; set; } = null;
-
-    public string FirstName { get; set; } = "";
-    public string Surname { get; set; } = "";
-
-    public string OtherName { get; set; } = "";
-
-    public bool MustApplyFilter()
-    {
-        return
-            this.CompanyId.HasValue && (this.CompanyId.Value != null) ||
-            this.IsActive.HasValue ||
-            this.ContextId.HasValue ||
-            !string.IsNullOrEmpty(this.TryMatch) ||
-            !string.IsNullOrEmpty(this.FirstName) ||
-            !string.IsNullOrEmpty(this.Surname) ||
-            !string.IsNullOrEmpty(this.OtherName);
     }
 }
 
