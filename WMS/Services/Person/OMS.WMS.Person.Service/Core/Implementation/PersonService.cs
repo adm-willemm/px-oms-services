@@ -260,6 +260,14 @@ public class PersonService : IPersonService
 
     public async Task<Person> CreatePerson(Person person)
     {
+        if (person.mig_pers_id == null || !person.mig_pers_id.HasValue || person.mig_pers_id <= 0)
+        {
+            int? migId = _context.People.Max(x => x.mig_pers_id);
+
+            if (migId.HasValue)
+                person.mig_pers_id = migId.Value + 1;
+        }
+
         if (person == null)
             throw new ArgumentNullException(nameof(person));
 
