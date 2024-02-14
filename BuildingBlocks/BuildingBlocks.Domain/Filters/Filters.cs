@@ -194,6 +194,7 @@ public class GetWarehouseLocationsFilter
 
 public class GetWarehousesFilter
 {
+    public Guid[] WarehouseId { get; set; } = new Guid[] { };
     public Guid? CompanyId { get; set; } = null;
     public Guid CurrentUserId { get; set; } = Guid.Empty;
     public string CompanyName { get; set; } = "";
@@ -227,13 +228,11 @@ public class GetWarehousesFilter
 
     public Guid? ReferenceId { get; set; } = null;
 
-
-
-
     public bool MustApplyFilter()
     {
         return
             !this.CurrentUserId.Equals(Guid.Empty) ||
+            this.WarehouseId.Length>0 && WarehouseId.All(e => !e.Equals(Guid.Empty)) ||
             this.CompanyId.HasValue && (this.CompanyId.Value != null) ||
             this.ReferenceId.HasValue && (this.ReferenceId.Value != null) ||
             this.RegionId.HasValue && (this.RegionId.Value != null) ||

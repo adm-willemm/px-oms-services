@@ -284,9 +284,9 @@ public class CompanyService : ICompanyService
             predicate = predicate.And(e => e.PersonCompanyAccess.Any(pca => pca.ids_usr_sub == filter.CurrentUserId));
         }
 
-        if (filter.CompanyId.HasValue && filter.CompanyId.Equals(Guid.Empty))
+        if (filter.CompanyId.Length > 0 && filter.CompanyId.All(e => !e.Equals(Guid.Empty)))
         {
-            predicate = predicate.And(e => e.Id == filter.CompanyId.Value);
+            predicate = predicate.And(e => filter.CompanyId.Contains(e.Id));
         }
 
         if (filter.ContextId.HasValue && filter.ContextId.Value != null)

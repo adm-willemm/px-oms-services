@@ -1,11 +1,12 @@
 ﻿
+using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Enums;
 
 namespace OMS.WMS.Company.Data.Filters;
 
 public class GetCompaniesFilter
 {
-    public Guid? CompanyId { get; set; } = Guid.Empty;
+    public Guid[] CompanyId { get; set; } = new Guid[] { };
     public Guid CurrentUserId { get; set; } = Guid.Empty;
     public bool? IsActive { get; set; } = null;
     public string TryMatch { get; set; } = "";
@@ -50,7 +51,7 @@ public class GetCompaniesFilter
     {
         return
             !this.CurrentUserId.Equals(Guid.Empty) ||
-            this.CompanyId.HasValue && this.CompanyId.Equals(Guid.Empty) ||
+            this.CompanyId.Length > 0 && CompanyId.All(e => !e.Equals(Guid.Empty)) ||
             this.BusinessCategoryId.HasValue && (this.BusinessCategoryId.Value > 0) ||
             this.CompanyStatusId.HasValue && (this.CompanyStatusId.Value > 0) ||
              this.CompanyTypeId.HasValue && (this.CompanyTypeId.Value > 0) ||

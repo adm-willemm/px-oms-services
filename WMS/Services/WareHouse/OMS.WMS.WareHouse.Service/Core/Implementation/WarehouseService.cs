@@ -46,6 +46,11 @@ public class WarehouseService : IWarehouseService
             predicate = predicate.And(e => e.PersonWarehouseAccess.Any(pc => pc.ids_usr_sub == filter.CurrentUserId));
         }
 
+        if (filter.WarehouseId.Length > 0 && filter.WarehouseId.All(e => !e.Equals(Guid.Empty)))
+        {
+            predicate = predicate.And(e => filter.WarehouseId.Contains(e.Id));
+        }
+
         if (filter.ReferenceId.HasValue && filter.ReferenceId.Value != Guid.Empty)
         {
             predicate = predicate.And(e => e.Id == filter.ReferenceId.Value);
