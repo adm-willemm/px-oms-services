@@ -173,6 +173,6 @@ public class WarehouseService : IWarehouseService
             return await _repositoryService.GetByKeyAsync(filter: x => x.Id == parentWarehouseId, query => query.ExtendWarehouseIncludes());
         }
 
-        throw new NotImplementedException();
+       return null;
     }
 }
