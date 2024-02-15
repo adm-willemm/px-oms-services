@@ -20,7 +20,7 @@ public class GetPersonAccessListHandler : IRequestHandler<GetPersonAccessListQue
         return OMSResponse.CustomExistsResponse(
                     new
                     {
-                        Persons = response.EntityData,
+                        Data = response.EntityData,
                         CurrentPage = query.request.Pagination.Page,
                         PageSize = query.request.Pagination.PageSize,
                         OrderBy = query.request.Pagination.SortBy,

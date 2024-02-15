@@ -17,68 +17,95 @@ public class StockTicketWorkflowService : IStockTicketWorkflowService
     {
         return await _context.StockTicketWorkflowActions.Where(e => e.IsActive).ToListAsync();
     }
-    public async Task<List<Entities.StockTicketWorkflowAction>> GetWorkflowActions(Guid cid)
+    public async Task<List<Entities.StockTicketWorkflowAction>> GetWorkflowActions(Guid stid)
     {
-        return await (from c in _context.StockTickets
-                      join cwf in _context.StockTicketWorkflows on c.StockTicketStatusId equals cwf.FromStatusId
-                      join cwfa in _context.StockTicketWorkflowActions on cwf.StockTicketWorkflowActionId equals cwfa.Id
-                      where c.Id == cid && !c.IsDeleted &&
-                            cwf.NoteTypeId == c.StockTicketTypeId &&
-                            cwf.IsActive && cwfa.IsActive
-                      select cwfa
+        return await (from stkt in _context.StockTickets
+                      join stkwf in _context.StockTicketWorkflows on stkt.StockTicketStatusId equals stkwf.FromStatusId
+                      join stkwfa in _context.StockTicketWorkflowActions on stkwf.StockTicketWorkflowActionId equals stkwfa.Id
+                      where stkt.Id == stid && !stkt.IsDeleted &&
+                            stkwf.NoteTypeId == stkt.StockTicketTypeId &&
+                            stkwf.IsActive && stkwfa.IsActive
+                      select stkwfa
                      ).Distinct().ToListAsync();
+    }
+    public async Task<Entities.StockTicketWorkflow?> GetCurrentWorkflowActionForStockTicket(Guid id, int actid, CancellationToken token = default)
+    {
+        return await (from stkt in _context.StockTickets
+                                                .AsNoTracking()
+                                                .Include(e => e.StockTicketType)
+                                                .Include(e => e.StockTicketType)
+                                                .Include(e => e.FromWarehouse).ThenInclude(e => e.WarehouseType)
+                                                .Include(e => e.ToWarehouse).ThenInclude(e => e.WarehouseType)
+                      join stkwf in _context.StockTicketWorkflows
+                                                .AsNoTracking()
+                                                .Include(e => e.StockTicketWorkflowAction)
+                                on new { TypeId = (int?)stkt.StockTicketTypeId, StatusId = (int?)stkt.StockTicketStatusId } equals new { TypeId = stkwf.NoteTypeId, StatusId = stkwf.FromStatusId }
+                        where stkt.Id == id && !stkt.IsDeleted && stkwf.StockTicketWorkflowActionId == actid
+                        select stkwf).SingleOrDefaultAsync(token);
+    }
+    public async Task<Entities.StockTicket?> GetStockTicket(Guid id, CancellationToken token = default)
+    {
+        return await _context.StockTickets
+                                .AsNoTracking()
+                                .Include(e => e.StockTicketType)
+                                .Include(e => e.StockTicketType)
+                                .Include(e => e.FromWarehouse).ThenInclude(e => e.WarehouseType)
+                                .Include(e => e.ToWarehouse).ThenInclude(e => e.WarehouseType)
+                                .SingleAsync(e => e.Id == id);
     }
     public async Task<(bool success, bool approvalRequired)> TryProcessWorkflow(Models.Commands.ProcessStockTicketWorkflowCommand cmd, CancellationToken token = default)
     {
-        using (var transaction = _context.Database.BeginTransaction())
-        {
-            try
-            {
-                //  fetch specified item instance
-                var instance = await _context.StockTickets.SingleAsync(c => c.Id == cmd.request.Id);
-                //  find related workflow step
-                var workflow = await _context.StockTicketWorkflows
-                                        .SingleAsync(e =>
-                                                e.FromStatusId == instance.StockTicketStatusId &&
-                                                e.NoteTypeId == instance.StockTicketTypeId &&
-                                                e.StockTicketWorkflowActionId == cmd.request.ActionId, token);
+        throw new NotImplementedException();
 
-                //  check for first status-change entry
-                if (!_context.StockTicketStatusChanges.Any(e => e.StockTicketId == cmd.request.Id))
-                {
-                    await _context.StockTicketStatusChanges.AddAsync(
-                                new Entities.StockTicketStatusChange
-                                {
-                                    StockTicketId = cmd.request.Id,
-                                    StockTicketStatusId = instance.StockTicketStatusId,
-                                    CreatedBy = cmd.request.UserId,
-                                }, token);
-                }
+        //using (var transaction = _context.Database.BeginTransaction())
+        //{
+        //    try
+        //    {
+        //        //  fetch specified item instance
+        //        var instance = await _context.StockTickets.SingleAsync(e => e.Id == cmd.request.Id);
+        //        //  find related workflow step
+        //        var workflow = await _context.StockTicketWorkflows
+        //                                .SingleAsync(e =>
+        //                                        e.FromStatusId == instance.StockTicketStatusId &&
+        //                                        e.NoteTypeId == instance.StockTicketTypeId &&
+        //                                        e.StockTicketWorkflowActionId == cmd.request.ActionId, token);
 
-                //  apply next w/f step
-                instance.StockTicketStatusId = workflow.ToStatusId.Value;
-                instance.Modified = DateTime.Now;
-                instance.ModifiedBy = cmd.request.UserId;
+        //        //  check for first status-change entry
+        //        if (!_context.StockTicketStatusChanges.Any(e => e.StockTicketId == cmd.request.Id))
+        //        {
+        //            await _context.StockTicketStatusChanges.AddAsync(
+        //                        new Entities.StockTicketStatusChange
+        //                        {
+        //                            StockTicketId = cmd.request.Id,
+        //                            StockTicketStatusId = instance.StockTicketStatusId,
+        //                            CreatedBy = cmd.request.UserId,
+        //                        }, token);
+        //        }
 
-                //  create status-change entry
-                await _context.StockTicketStatusChanges.AddAsync(
-                            new Entities.StockTicketStatusChange
-                            {
-                                StockTicketId = cmd.request.Id,
-                                StockTicketStatusId = workflow.ToStatusId.Value,
-                                CreatedBy = cmd.request.UserId,
-                            }, token);
+        //        //  apply next w/f step
+        //        instance.StockTicketStatusId = workflow.ToStatusId.Value;
+        //        instance.Modified = DateTime.Now;
+        //        instance.ModifiedBy = cmd.request.UserId;
 
-                var result = await _context.SaveChangesAsync(token) > 0;
+        //        //  create status-change entry
+        //        await _context.StockTicketStatusChanges.AddAsync(
+        //                    new Entities.StockTicketStatusChange
+        //                    {
+        //                        StockTicketId = cmd.request.Id,
+        //                        StockTicketStatusId = workflow.ToStatusId.Value,
+        //                        CreatedBy = cmd.request.UserId,
+        //                    }, token);
 
-                return (result, workflow.RequireApproval);
-            }
-            catch (Exception)
-            {
-                // Rollback the transaction in case of an exception
-                transaction.Rollback();
-                throw;
-            }
-        }
+        //        var result = await _context.SaveChangesAsync(token) > 0;
+
+        //        return (result, workflow.RequireApproval);
+        //    }
+        //    catch (Exception)
+        //    {
+        //        // Rollback the transaction in case of an exception
+        //        transaction.Rollback();
+        //        throw;
+        //    }
+        //}
     }
 }
