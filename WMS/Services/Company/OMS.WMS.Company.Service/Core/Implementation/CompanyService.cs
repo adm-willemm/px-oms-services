@@ -122,6 +122,24 @@ public class CompanyService : ICompanyService
                 };
                 await _context.RetailerProfiles.AddAsync(retailerProfile);
 
+                var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "RET");
+                _context.Warehouses.Add(new Warehouse()
+                {
+                    Id = Guid.NewGuid(),
+                    CompanyId = model.Id,
+                    WarehouseTypeId = warehouseType.Id,
+                    SageEvoTypeId = 1,
+                    Code = retailerId.ToString(),
+                    Description = model.CompanyName,
+                    GPSLocation = "0.00,0.00",
+                    CreatedBy = model.CreatedBy,
+                    Created = model.Created,
+                    IsActive = model.IsActive.Value,
+                    Modified = model.Modified,
+                    ModifiedBy = model.ModifiedBy,
+                    IsDeleted = model.IsDeleted
+                });
+
             }
             else if (contextId == ((int)CompanyContextIdFilter.Supplier))
             {
@@ -133,6 +151,24 @@ public class CompanyService : ICompanyService
                     Description = model.CompanyName
                 };
                 await _context.Suppliers.AddAsync(supplierProfile);
+
+                var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "DEP");
+                _context.Warehouses.Add(new Warehouse()
+                {
+                    Id = Guid.NewGuid(),
+                    CompanyId = model.Id,
+                    WarehouseTypeId = warehouseType.Id,
+                    SageEvoTypeId = 1,
+                    Code = model.Code,
+                    Description = model.CompanyName,
+                    GPSLocation = "0.00,0.00",
+                    CreatedBy = model.CreatedBy,
+                    Created = model.Created,
+                    IsActive = model.IsActive.Value,
+                    Modified = model.Modified,
+                    ModifiedBy = model.ModifiedBy,
+                    IsDeleted = model.IsDeleted
+                });
             }
             else if (contextId == ((int)CompanyContextIdFilter.Courier))
             {
@@ -143,6 +179,44 @@ public class CompanyService : ICompanyService
                     HasSLA = false
                 };
                 await _context.Couriers.AddAsync(courierProfile);
+
+                var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "MOBC");
+                _context.Warehouses.Add(new Warehouse()
+                {
+                    Id = Guid.NewGuid(),
+                    CompanyId = model.Id,
+                    WarehouseTypeId = warehouseType.Id,
+                    SageEvoTypeId = 1,
+                    Code = model.Code,
+                    Description = model.CompanyName,
+                    GPSLocation = "0.00,0.00",
+                    CreatedBy = model.CreatedBy,
+                    Created = model.Created,
+                    IsActive = model.IsActive.Value,
+                    Modified = model.Modified,
+                    ModifiedBy = model.ModifiedBy,
+                    IsDeleted = model.IsDeleted
+                });
+            }
+            else
+            {
+                var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "DEP");
+                _context.Warehouses.Add(new Warehouse()
+                {
+                    Id = Guid.NewGuid(),
+                    CompanyId = model.Id,
+                    WarehouseTypeId = warehouseType.Id,
+                    SageEvoTypeId = 1,
+                    Code = model.Code,
+                    Description = model.CompanyName,
+                    GPSLocation = "0.00,0.00",
+                    CreatedBy = model.CreatedBy,
+                    Created = model.Created,
+                    IsActive = model.IsActive.Value,
+                    Modified = model.Modified,
+                    ModifiedBy = model.ModifiedBy,
+                    IsDeleted = model.IsDeleted
+                });
             }
             
         }
@@ -157,14 +231,14 @@ public class CompanyService : ICompanyService
             Modified = model.Modified,
             ModifiedBy = model.ModifiedBy,
             IsDeleted = model.IsDeleted
-        });
+        });             
 
         if (model.ContextId != null)
         {
             if (model.ContextId == ((int)CompanyContextIdFilter.Company))
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
-                if (countOfSavedEntities == 3)
+                if (countOfSavedEntities == 4)
                 {
                     return model;
                 }
@@ -173,7 +247,7 @@ public class CompanyService : ICompanyService
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
 
-                if (countOfSavedEntities == 4)
+                if (countOfSavedEntities == 5)
                 {
                     return model;
                 }
