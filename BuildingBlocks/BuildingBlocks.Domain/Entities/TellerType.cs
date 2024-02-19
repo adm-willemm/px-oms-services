@@ -22,4 +22,6 @@ public partial class TellerType
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<RetailerTeller> RetailerTellers { get; } = new List<RetailerTeller>();
 }

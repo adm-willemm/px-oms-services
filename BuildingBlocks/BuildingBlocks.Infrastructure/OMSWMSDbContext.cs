@@ -2458,6 +2458,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerTeller_RetailerProfile");
+
+            entity.HasOne(d => d.TellerType).WithMany(p => p.RetailerTellers)
+                .HasForeignKey(d => d.TellerTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_RetailerTeller_TellerType");
         });
 
         modelBuilder.Entity<RetailerTerminal>(entity =>

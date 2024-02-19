@@ -93,5 +93,5 @@ public partial class Warehouse
 
     public virtual WarehouseType WarehouseType { get; set; } = null!;
 
-    public virtual ICollection<Person> PersonWarehouseAccess { get; } = new List<Person>();
+    public virtual ICollection<Person> People { get; } = new List<Person>();
 }

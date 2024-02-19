@@ -46,4 +46,6 @@ public partial class RetailerTeller
     public Guid? ModifiedBy { get; set; }
 
     public virtual RetailerProfile Company { get; set; } = null!;
+
+    public virtual TellerType TellerType { get; set; } = null!;
 }
