@@ -102,7 +102,7 @@ public class CompanyService : ICompanyService
                     CompanyId = model.Id,
                     RetailerStatusId = 1,
                     RetailerTypeId = 1,
-                    RetailerId = retailerId.ToString(),
+                    RetailerId = retailerId.ToString().PadLeft(6, '0'),
                     Code = "000",
                     OnlineTypeId = 3,
                     OnlinePriv = "000",
