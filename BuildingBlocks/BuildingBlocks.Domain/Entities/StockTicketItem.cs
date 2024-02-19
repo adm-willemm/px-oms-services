@@ -13,6 +13,10 @@ public partial class StockTicketItem
 
     public Guid InventoryId { get; set; }
 
+    public string? SerialNumber { get; set; }
+
+    public string? Barcode { get; set; }
+
     public int Quantity { get; set; }
 
     public string? Notes { get; set; }

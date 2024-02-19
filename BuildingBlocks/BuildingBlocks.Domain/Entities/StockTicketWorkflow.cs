@@ -27,6 +27,10 @@ public partial class StockTicketWorkflow
 
     public bool WriteTransaction { get; set; }
 
+    public int TransactEndPoint { get; set; }
+
+    public bool CanEdit { get; set; }
+
     public string ExtendedActionTypeHandler { get; set; } = null!;
 
     public string Description { get; set; } = null!;

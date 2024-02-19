@@ -1,7 +1,10 @@
 ﻿
+using BuildingBlocks.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace OMS.WMS.Approval.Domain.Services;
+
+using Entities = BuildingBlocks.Domain.Entities;
 
 /// <summary>
 /// data service for creating approval submissions from workflow components
@@ -14,15 +17,58 @@ public class ApprovalService : IApprovalService
         _context = ctxt;
     }
 
+    ////  submit a stock-ticket for approval
+    //public async Task<bool> AutoApproveStockTicket(Guid stid, CancellationToken token = default)
+    //{
+    //            //  fetch stock-ticket instance & its current workflow position!
+    //            var instance = await _context.StockTickets
+    //                                            .AsNoTracking()
+    //                                            .Include(e => e.StockTicketType)
+    //                                            .Include(e => e.StockTicketType)
+    //                                            .Include(e => e.FromWarehouse).ThenInclude(e => e.WarehouseType)
+    //                                            .Include(e => e.ToWarehouse).ThenInclude(e => e.WarehouseType)
+    //                                            .SingleAsync(e => e.Id == stid);
+    //            var workflow = await _context.StockTicketWorkflows
+    //                                    .SingleOrDefaultAsync(e =>
+    //                                        e.ProcessTypeCode == "APPR" &&
+    //                                        e.NoteTypeId == instance.StockTicketTypeId &&
+    //                                        e.FromStatusId == instance.StockTicketStatusId);
+    //    if ((workflow != null) && workflow.RequireApproval)
+    //    {
+    //        // checked source-wh is of type MOB
+    //        if(instance.FromWarehouse.WarehouseType.Code=="MOB")
+    //        {
+    //            var approveStatus = await _context.StockTicketStatuses.SingleAsync(e => e.Code == "APPR");
+    //            instance.StockTicketStatusId = approveStatus.Id;
+
+    //            await _context.StockTicketStatusChanges.AddAsync(
+    //                        new Entities.StockTicketStatusChange
+    //                        {
+    //                            StockTicketId = stid,
+    //                            StockTicketStatusId = instance.StockTicketStatusId,
+    //                            CreatedBy = cmd.request.UserId,
+    //                        }, token);
+    //        }
+    //        //  modify stock-ticket status to approve
+    //    }
+
+    //    return false;
+    //}
     //  submit a stock-ticket for approval
-    public async Task<bool> SubmitStockTicket(Guid stid, CancellationToken token = default)
+    public async Task<bool> SubmitStockTicket(Guid stid, Guid userId, CancellationToken token = default)
     {
         using (var transaction = _context.Database.BeginTransaction())
         {
             try
             {
                 //  fetch stock-ticket instance & its current workflow position!
-                var instance = await _context.StockTickets.SingleAsync(e => e.Id == stid);
+                var instance = await _context.StockTickets
+                                                .AsNoTracking()
+                                                .Include(e => e.StockTicketType)
+                                                .Include(e => e.StockTicketType)
+                                                .Include(e => e.FromWarehouse).ThenInclude(e => e.WarehouseType)
+                                                .Include(e => e.ToWarehouse).ThenInclude(e => e.WarehouseType)
+                                                .SingleAsync(e => e.Id == stid);
                 var workflow = await _context.StockTicketWorkflows
                                         .SingleOrDefaultAsync(e =>
                                             e.ProcessTypeCode == "APPR" &&
@@ -30,6 +76,21 @@ public class ApprovalService : IApprovalService
                                             e.FromStatusId == instance.StockTicketStatusId);
                 if ((workflow != null) && workflow.RequireApproval)
                 {
+                    //  if stk-tkt source wh is MOB then operator is also manager, auto-approve
+                    if(instance.FromWarehouse.WarehouseType.Code == "")
+                    {
+                        var approveStatus = await _context.StockTicketStatuses.SingleAsync(e => e.Code == "APPR");
+                        instance.StockTicketStatusId = approveStatus.Id;
+
+                        await _context.StockTicketStatusChanges.AddAsync(
+                                    new Entities.StockTicketStatusChange
+                                    {
+                                        StockTicketId = stid,
+                                        StockTicketStatusId = instance.StockTicketStatusId,
+                                        CreatedBy = userId,
+                                    }, token);
+                    }
+
                     //  NB! we have a workflow step that requires approval!
                     //  step #1:    collect the configured approval!
                     //  step #2:    create a stockticketapproval-header!

@@ -23,4 +23,6 @@ public class RetailerUtilityService : IRetailerUtilityService
         => await _context.StoreTypes.Where(e => e.IsActive).ToListAsync();
     public async Task<IEnumerable<TerminalType>> GetTerminalTypes()
         => await _context.TerminalTypes.Where(e => e.IsActive).ToListAsync();
+    public async Task<IEnumerable<TellerType>> GetTellerTypes()
+        => await _context.TellerTypes.Where(e => e.IsActive).ToListAsync();
 }

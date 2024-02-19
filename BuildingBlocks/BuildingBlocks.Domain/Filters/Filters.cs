@@ -194,7 +194,9 @@ public class GetWarehouseLocationsFilter
 
 public class GetWarehousesFilter
 {
+    public Guid[] WarehouseId { get; set; } = new Guid[] { };
     public Guid? CompanyId { get; set; } = null;
+    public Guid CurrentUserId { get; set; } = Guid.Empty;
     public string CompanyName { get; set; } = "";
     public Guid? RegionId { get; set; } = null;
 
@@ -226,12 +228,11 @@ public class GetWarehousesFilter
 
     public Guid? ReferenceId { get; set; } = null;
 
-
-
-
     public bool MustApplyFilter()
     {
         return
+            !this.CurrentUserId.Equals(Guid.Empty) ||
+            this.WarehouseId.Length>0 && WarehouseId.All(e => !e.Equals(Guid.Empty)) ||
             this.CompanyId.HasValue && (this.CompanyId.Value != null) ||
             this.ReferenceId.HasValue && (this.ReferenceId.Value != null) ||
             this.RegionId.HasValue && (this.RegionId.Value != null) ||
@@ -253,4 +254,28 @@ public class GetWarehousesFilter
     }
 }
 
+public class GetPersonsFilter
+{
+    public Guid[] CompanyId { get; set; } = new Guid[] { };
+    public string TryMatch { get; set; } = "";
+
+    public string FirstName { get; set; } = "";
+    public string Surname { get; set; } = "";
+    public string OtherName { get; set; } = "";
+
+    public bool? IsActive { get; set; } = null;
+    public int? ContextId { get; set; } = null;
+
+    public bool MustApplyFilter()
+    {
+        return 
+            CompanyId.Length > 0 && CompanyId.All(e => !e.Equals(Guid.Empty)) ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            this.IsActive.HasValue ||
+            this.ContextId.HasValue ||
+            !string.IsNullOrEmpty(this.FirstName) ||
+            !string.IsNullOrEmpty(this.Surname) ||
+            !string.IsNullOrEmpty(this.OtherName);
+    }
+}
 

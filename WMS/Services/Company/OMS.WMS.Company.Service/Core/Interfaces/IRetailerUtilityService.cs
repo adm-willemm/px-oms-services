@@ -8,4 +8,5 @@ public interface IRetailerUtilityService
     Task<IEnumerable<FinancialClass>> GetFinancialClasses();
     Task<IEnumerable<CommissionClass>> GetCommissionClasses();
     Task<IEnumerable<TerminalType>> GetTerminalTypes();
+    Task<IEnumerable<TellerType>> GetTellerTypes();
 }

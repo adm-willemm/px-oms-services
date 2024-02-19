@@ -284,6 +284,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<TbldberrorLog> TbldberrorLogs { get; set; }
 
+    public virtual DbSet<TellerType> TellerTypes { get; set; }
+
     public virtual DbSet<TerminalType> TerminalTypes { get; set; }
 
     public virtual DbSet<Title> Titles { get; set; }
@@ -2307,7 +2309,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.Province).WithMany(p => p.Regions)
                 .HasForeignKey(d => d.ProvinceId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Region_Province");
 
             entity.HasMany(d => d.Suburbs).WithMany(p => p.Regions)
@@ -2444,9 +2445,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.TellerNumber).HasMaxLength(50);
-            entity.Property(e => e.TellerType)
-                .HasMaxLength(20)
-                .HasDefaultValueSql("('')");
             entity.Property(e => e.TemplateName)
                 .HasMaxLength(20)
                 .IsUnicode(false)
@@ -2799,12 +2797,18 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasIndex(e => e.StockTicketId, "IX_StockTicketItem_StockTicketId");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.Barcode)
+                .HasMaxLength(250)
+                .HasDefaultValueSql("('')");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.IsActive)
                 .IsRequired()
                 .HasDefaultValueSql("((1))");
             entity.Property(e => e.Notes)
                 .HasMaxLength(250)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.SerialNumber)
+                .HasMaxLength(150)
                 .HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.Inventory).WithMany(p => p.StockTicketItems)
@@ -3005,6 +3009,15 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(100)
                 .IsUnicode(false);
             entity.Property(e => e.DbErrorMsg).IsUnicode(false);
+        });
+
+        modelBuilder.Entity<TellerType>(entity =>
+        {
+            entity.ToTable("TellerType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
         });
 
         modelBuilder.Entity<TerminalType>(entity =>

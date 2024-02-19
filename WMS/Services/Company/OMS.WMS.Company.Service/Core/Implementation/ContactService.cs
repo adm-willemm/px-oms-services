@@ -102,7 +102,7 @@ public class ContactService : IContactService
     public async Task<bool> UpdatePerson(Person model)
         => await _personRepository.UpdateAsync(model);
 
-    public async Task<PageData<Person>> GetAllPersons(PaginationModel pagination, GetPersonsFilter filter, CancellationToken token = default)
+    public async Task<PageData<Person>> GetAllPersons(PaginationModel pagination, BuildingBlocks.Domain.Filters.GetPersonsFilter filter, CancellationToken token = default)
     {
         Expression<Func<Person, bool>> query_filter = BuildFilterParams(filter);
         return await _personRepository.GetPagedAsync(
@@ -111,7 +111,7 @@ public class ContactService : IContactService
                                 pagination.SortBy, token);
     }
 
-    private static Expression<Func<Person, bool>> BuildFilterParams(GetPersonsFilter filter)
+    private static Expression<Func<Person, bool>> BuildFilterParams(BuildingBlocks.Domain.Filters.GetPersonsFilter filter)
     {
         if (filter == null || !filter.MustApplyFilter())
             return null;
