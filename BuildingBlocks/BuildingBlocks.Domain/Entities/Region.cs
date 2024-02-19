@@ -13,7 +13,7 @@ public partial class Region
 
     public string Description { get; set; } = null!;
 
-    public int ProvinceId { get; set; }
+    public int? ProvinceId { get; set; }
 
     public string? SubDistrict { get; set; }
 
@@ -43,7 +43,7 @@ public partial class Region
 
     public virtual Country Country { get; set; } = null!;
 
-    public virtual Province Province { get; set; } = null!;
+    public virtual Province? Province { get; set; }
 
     public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 

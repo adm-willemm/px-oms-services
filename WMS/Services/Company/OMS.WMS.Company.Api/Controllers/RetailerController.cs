@@ -1,5 +1,4 @@
-﻿using BuildingBlocks.Domain.Models;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Data.Filters;
 using OMS.WMS.Company.Data.Requests;
 using OMS.WMS.Company.Service.Command.Retailer;
@@ -209,6 +208,13 @@ public class RetailerController : ControllerBase
     public async Task<IActionResult> GetRetailerTerminalTellerCountByCompanyId(Guid id)
     {
         var response = await _mediator.Send(new GetRetailerTerminalTellerCountByCompanyIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetTellerTypes")]
+    public async Task<IActionResult> GetTellerTypes(CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetRetailerTellerTypesQuery(), token);
         return StatusCode(response.ResponseCode, response);
     }
 }

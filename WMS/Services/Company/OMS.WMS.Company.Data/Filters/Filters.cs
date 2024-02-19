@@ -258,7 +258,7 @@ public class GetRetailerTellersFilter
     public Guid? CompanyId { get; set; } = null;
     public string CompanyName { get; set; } = "";
 
-    public string TellerType { get; set; } = "";
+    public int[] TellerTypeId { get; set; } = new int[] { };
     public string TellerNumber { get; set; } = "";
     public string TemplateName { get; set; } = "";
 
@@ -278,13 +278,13 @@ public class GetRetailerTellersFilter
         return
             this.ReferenceId.HasValue && (this.ReferenceId.Value != Guid.Empty) ||
             this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
+            this.TellerTypeId.Length > 0 && TellerTypeId.All(e => !e.Equals(0)) ||
               this.FinancialClassId.HasValue && (this.FinancialClassId.Value != null) ||
             this.IsActive.HasValue ||
              this.IsDeleted.HasValue ||
              this.IsSST.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.DefaultLangCode) ||
-            !string.IsNullOrEmpty(this.TellerType) ||
              !string.IsNullOrEmpty(this.TellerNumber) ||
               !string.IsNullOrEmpty(this.TemplateName) ||
             !string.IsNullOrEmpty(this.CompanyName);

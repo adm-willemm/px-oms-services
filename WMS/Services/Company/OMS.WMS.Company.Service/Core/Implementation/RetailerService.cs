@@ -9,6 +9,7 @@ using BuildingBlocks.Domain.Entities;
 using System.Linq.Expressions;
 using BuildingBlocks.Infrastructure.Extensions;
 using OMS.WMS.Company.Data.Responses.Retailers;
+using System.Linq;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -305,10 +306,10 @@ public class RetailerService : IRetailerService
             predicate = predicate.And(e => e.TellerNumber.Contains(filter.TellerNumber));
         }
 
-        if (!string.IsNullOrEmpty(filter.TellerType))
+        if (filter.TellerTypeId.Length > 0 && filter.TellerTypeId.All(e => !e.Equals(0)))
         {
-            predicate = predicate.And(e => e.TellerType.Contains(filter.TellerType));
-        } 
+            predicate = predicate.And(e => filter.TellerTypeId.Contains(e.TellerTypeId));
+        }
 
         if (!string.IsNullOrEmpty(filter.TemplateName))
         {

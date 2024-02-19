@@ -11,7 +11,7 @@ public partial class RetailerTeller
 
     public string TellerNumber { get; set; } = null!;
 
-    public string TellerType { get; set; } = null!;
+    public int TellerTypeId { get; set; }
 
     public string TemplateName { get; set; } = null!;
 

@@ -1236,7 +1236,7 @@ public class QuestionSectionDto : BaseDtoReferenceType<QuestionSectionDto, Entit
 public class RegionDto : BaseDtoType<RegionDto, Entities.Region>
 {
     public int CountryId { get; set; }
-    public int ProvinceId { get; set; }
+    public int? ProvinceId { get; set; }
     public string? SubDistrict { get; set; }
     public string Code { get; set; } = null!;
     public string Description { get; set; } = null!;
@@ -1597,6 +1597,8 @@ public class StockTicketItemDto : BaseDtoType<StockTicketItemDto, Entities.Stock
     public Guid StockTicketId { get; set; }
     public int? StockTicketItemStatusId { get; set; }
     public Guid InventoryId { get; set; }
+    public string? SerialNumber { get; set; }
+    public string? Barcode { get; set; }
     public int Quantity { get; set; }
 
     [JsonIgnore]
@@ -1640,6 +1642,8 @@ public class StockTicketWorkflowDto : BaseDtoType<StockTicketWorkflowDto, Entiti
     public int? ToStatusId { get; set; }
     public bool RequireApproval { get; set; }
     public bool WriteTransaction { get; set; }
+    public int TransactEndPoint { get; set; }
+    public bool CanEdit { get; set; }
     public string ExtendedActionTypeHandler { get; set; } = null!;
     public string Description { get; set; } = null!;
     public int SortId { get; set; }
@@ -1714,6 +1718,11 @@ public class TbldberrorLogDto
     public DateTime DbErrorDate { get; set; }
 
     public string? DbErrorLocation { get; set; }
+}
+public class TellerTypeDto : BaseDtoReferenceType<TellerTypeDto, Entities.TellerType>
+{
+    [JsonIgnore]
+    public IList<RetailerTellerDto> RetailerTellers { get; set; } = new List<RetailerTellerDto>();
 }
 public class TerminalTypeDto : BaseDtoReferenceType<TerminalTypeDto, Entities.TerminalType>
 {
