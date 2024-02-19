@@ -168,7 +168,7 @@ public class WarehouseService : IWarehouseService
     => await _repositoryService.UpdateAsync(warehouse);       
     
     public async Task<Warehouse> GetWarehouseById(Guid id)      
-    => await _repositoryService.GetSingleAsync(filter: x => x.Id == id);
+    => await _repositoryService.GetSingleAsync(filter: x => x.Id == id, includeFunc: query => query.ExtendWarehouseIncludes());
 
     public async Task<List<Warehouse>> GetChildWarehousesByParentId(Guid parentId)
     => await _repositoryService.GetAsync(filter: x => x.ParentWarehouseId == parentId, query => query.ExtendWarehouseIncludes());
