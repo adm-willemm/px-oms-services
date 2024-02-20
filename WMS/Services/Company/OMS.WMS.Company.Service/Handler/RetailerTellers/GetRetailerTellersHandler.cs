@@ -19,7 +19,7 @@ public class GetRetailerTellersHandler : IRequestHandler<GetAllRetailerTellersQu
     public async Task<OMSResponse> Handle(GetAllRetailerTellersQuery query, CancellationToken cancellationToken)
     {
         var result = await _retailerService.GetAllRetailerTellers(query.pagination, query.Filter, cancellationToken);
-        var data = result.EntityData?.Adapt<List<RetailerTellerDto>>();
+        var data = result.EntityData;
 
         return OMSResponse.CustomExistsResponse(
                     new
