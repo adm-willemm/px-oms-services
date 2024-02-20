@@ -306,9 +306,9 @@ public class RetailerService : IRetailerService
             predicate = predicate.And(e => e.TellerNumber.Contains(filter.TellerNumber));
         }
 
-        if (filter.TellerTypeId.Length > 0 && filter.TellerTypeId.All(e => !e.Equals(0)))
+        if (filter.TellerTypeId.HasValue && filter.TellerTypeId.Value > 0)
         {
-            predicate = predicate.And(e => filter.TellerTypeId.Contains(e.TellerTypeId));
+            predicate = predicate.And(e => filter.TellerTypeId == filter.TellerTypeId.Value);
         }
 
         if (!string.IsNullOrEmpty(filter.TemplateName))
