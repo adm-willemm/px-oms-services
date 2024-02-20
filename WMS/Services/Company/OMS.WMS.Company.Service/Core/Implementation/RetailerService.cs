@@ -255,7 +255,7 @@ public class RetailerService : IRetailerService
         Expression<Func<RetailerTeller, bool>> query_filter = BuildFilterParams(filter);
         return await _repositoryTeller.GetPagedAsync(
                                 pagination, query_filter,
-                                query => query,
+                                query => query.ExtendRetaileTellerIncludes(),
                                 pagination.SortBy, token);
     }
     private static Expression<Func<RetailerTeller, bool>> BuildFilterParams(GetRetailerTellersFilter filter)
@@ -344,7 +344,7 @@ public class RetailerService : IRetailerService
         => await _repositoryStatus.GetAsync(filter: x => x.IsActive);
 
     public async Task<RetailerTeller> GetRetailerTellerById(Guid id)
-       => await _repositoryTeller.GetSingleAsync(filter: x => x.Id == id, includeFunc: query => query.Include(x => x.Company));
+       => await _repositoryTeller.GetSingleAsync(filter: x => x.Id == id, includeFunc: query => query.ExtendRetaileTellerIncludes());
 
     public async Task<RetailerTerminalTellerCountResponse> GetRetailerTerminalTellerCountByCompanyId(Guid companyId)
     {

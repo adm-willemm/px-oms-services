@@ -452,7 +452,8 @@ namespace BuildingBlocks.Infrastructure.Extensions
         public static IQueryable<RetailerTeller> ExtendRetaileTellerIncludes(this IQueryable<RetailerTeller> query)
         {
             var wer = query.ExtendOrderBy(e => e.Created);
-            return query.Include(c => c.Company);
+            return query.Include(c => c.Company)
+                        .Include(c => c.TellerType);
         }
 
         // <summary>
