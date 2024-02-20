@@ -180,7 +180,7 @@ public class RetailerServiceTests
             FinancialClass = "12SD",
             IsSST = false,
             TellerNumber = tellerNumber,
-            TellerType = "ClAS12",
+            TellerTypeId = 1,
             TemplateName = "Ind",
             CompanyId = Guid.NewGuid()
         };
@@ -369,7 +369,7 @@ public class RetailerServiceTests
             FinancialClass = "12SD",
             IsSST = false,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
+            TellerTypeId = 1,
             TemplateName = "Ind"
         };
 
@@ -380,7 +380,7 @@ public class RetailerServiceTests
             FinancialClass = "12SD",
             IsSST = false,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
+            TellerTypeId = 1,
             TemplateName = "Ind",
             CompanyId = companyId
         };
@@ -407,7 +407,7 @@ public class RetailerServiceTests
             FinancialClass = "12SD",
             IsSST = false,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
+            TellerTypeId = 1,
             TemplateName = "Ind"
         };
 
