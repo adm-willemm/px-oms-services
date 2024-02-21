@@ -36,6 +36,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
 
     public record CrmJobCardOperatingTime 
     {
+        public Guid? Id { get; set; }
         public Guid JobCardId { get; set; }
         public int JobCardStatusId { get; set; }
         public DateTimeOffset RecordedAt { get; set; }

@@ -107,5 +107,29 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var data = await _mediator.Send(new CreateJobCardOperatingTimeCommand(request));
             return StatusCode(data.ResponseCode, data);
         }
+
+        /// <summary>
+        /// Update job Card operating time details. 
+        /// </summary>
+        /// <param name="request">The request body containing job Card operating time details.</param>
+        /// <returns>The result of job Card operating time update.</returns>
+        [HttpPut("UpdateJobCardOperatingTime")]
+        public async Task<IActionResult> UpdateJobCardOperatingTime([FromBody] Service.Models.Input.CrmJobCardOperatingTime request)
+        {
+            var data = await _mediator.Send(new UpdateJobCardOperatingTimeCommand(request));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        /// <summary>
+        /// Get a CRM job Card operating time by its ID.
+        /// </summary>
+        /// <param name="Id">The ID of the CRM jobCard.</param>
+        /// <returns>The CRM jobCard operating time.</returns>
+        [HttpGet("GetJobCardOperatingTimeById/{id}")]
+        public async Task<IActionResult> GetJobCardOperatingTimeById(Guid id)
+        {
+            var data = await _mediator.Send(new GetJobCardOperatingTimeByIdQuery(id));
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

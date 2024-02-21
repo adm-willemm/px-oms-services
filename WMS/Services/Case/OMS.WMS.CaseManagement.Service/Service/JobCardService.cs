@@ -404,6 +404,19 @@ public sealed class JobCardService : IJobCardService
         return result.GetSpCreateResponse<JobCardOperatingTime>(operatingTime);
     }
 
+    public async Task<SpResponse> UpdateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime)
+    {
+        var result = await _jobCardOperatingTimeRepository.UpdateEntityAsync(operatingTime);
+
+        return result.GetSpUpdateResponse<JobCardOperatingTime>();
+    }
+
+    public async Task<JobCardOperatingTime?> GetJobCardOperatingTimeByIdAsync(Guid jobCardOperatingTimeId)
+        => await _jobCardOperatingTimeRepository.GetByKeyAsync(
+                                    filter =>  filter.Id == jobCardOperatingTimeId,
+                                    query => query.Include(e => e.JobCard)
+                                                .Include(e => e.JobCardStatus));
+
     #endregion
 
 }

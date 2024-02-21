@@ -14,5 +14,7 @@ public interface IJobCardService
     Task<JobCard?> GetJobCardAsync(Guid jobCardId);
 
     Task<SpResponse> CreateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime);
+    Task<SpResponse> UpdateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime);
+    Task<JobCardOperatingTime?> GetJobCardOperatingTimeByIdAsync(Guid jobCardOperatingTimeId);
     #endregion
 }
