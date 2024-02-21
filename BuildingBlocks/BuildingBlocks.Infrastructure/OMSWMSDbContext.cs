@@ -1805,10 +1805,11 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<JobCardOperatingTime>(entity =>
         {
-            entity.HasKey(e => new { e.JobCardId, e.JobCardStatusId });
+            entity.HasKey(e => e.Id).HasName("PK_JobCardOperatingTime_1");
 
             entity.ToTable("JobCardOperatingTime", "crm");
 
+            entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.GPSCoOrdinates).HasMaxLength(50);
             entity.Property(e => e.OdometerReading).HasMaxLength(50);
 
