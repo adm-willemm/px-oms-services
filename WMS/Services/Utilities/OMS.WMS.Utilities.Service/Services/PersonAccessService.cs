@@ -51,6 +51,68 @@ public class PersonAccessService : IPersonAccessService
             predicate = predicate.And(e => e.Companies.All(c => filter.CompanyId.Contains(c.Id)));
         }
 
+        if (!string.IsNullOrEmpty(filter.FirstName))
+        {
+            predicate = predicate.And(e => e.FirstName.Contains(filter.FirstName));
+        }
+        if (!string.IsNullOrEmpty(filter.Surname))
+        {
+            predicate = predicate.And(e => e.Surname.Contains(filter.Surname));
+        }
+        if (!string.IsNullOrEmpty(filter.EmployeeNumber))
+        {
+            predicate = predicate.And(e => e.EmployeeNumber.Contains(filter.EmployeeNumber));
+        }
+        if (!string.IsNullOrEmpty(filter.IDNumber))
+        {
+            predicate = predicate.And(e => e.IDNumber.Contains(filter.IDNumber));
+        }
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.Companies.Any(cp => cp.CompanyName.Contains(filter.CompanyName)));
+        }
+
+        if (!string.IsNullOrEmpty(filter.OtherName))
+        {
+            predicate = predicate.And(e => e.OtherName.Contains(filter.OtherName));
+        }
+
+        if (filter.IsActive.HasValue && filter.IsActive.Value != null)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.PassportNumber))
+        {
+            predicate = predicate.And(e => e.PassportNumber.Contains(filter.PassportNumber));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Department))
+        {
+            predicate = predicate.And(e => e.Department.Contains(filter.Department));
+        }
+
+
+        if (filter.DesignationId.HasValue && filter.DesignationId.Value > 0)
+        {
+            predicate = predicate.And(e => e.DesignationId == filter.DesignationId.Value);
+        }
+
+        if (filter.GenderId.HasValue && filter.GenderId.Value > 0)
+        {
+            predicate = predicate.And(e => e.GenderId == filter.GenderId.Value);
+        }
+
+        if (filter.TitleId.HasValue && filter.TitleId.Value > 0)
+        {
+            predicate = predicate.And(e => e.TitleId == filter.TitleId.Value);
+        }
+
+        if (filter.DateOfBirth != null)
+        {
+            predicate = predicate.And(e => e.DOB >= filter.DateOfBirth & e.DOB <= filter.DateOfBirth);
+        }
+
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
             predicate = predicate.And(e => 

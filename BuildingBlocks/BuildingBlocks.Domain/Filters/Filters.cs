@@ -263,6 +263,24 @@ public class GetPersonsFilter
     public string Surname { get; set; } = "";
     public string OtherName { get; set; } = "";
 
+    public string EmployeeNumber { get; set; } = "";
+
+    public string CompanyName { get; set; } = "";
+
+    public string IDNumber { get; set; } = "";
+
+    public string PassportNumber { get; set; } = "";
+
+    public string Department { get; set; } = "";
+
+    public int? DesignationId { get; set; } = null;
+
+    public int? GenderId { get; set; } = null;
+
+    public int? TitleId { get; set; } = null;
+
+    public DateTime? DateOfBirth { get; set; }
+
     public bool? IsActive { get; set; } = null;
     public int? ContextId { get; set; } = null;
 
@@ -273,9 +291,20 @@ public class GetPersonsFilter
             !string.IsNullOrEmpty(this.TryMatch) ||
             this.IsActive.HasValue ||
             this.ContextId.HasValue ||
+            this.DesignationId.HasValue && (this.DesignationId.Value > 0) ||
+            this.GenderId.HasValue && (this.GenderId.Value > 0) ||
+            this.TitleId.HasValue && (this.TitleId.Value > 0) ||
+            this.IsActive.HasValue ||
+            this.DateOfBirth.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.FirstName) ||
             !string.IsNullOrEmpty(this.Surname) ||
-            !string.IsNullOrEmpty(this.OtherName);
+            !string.IsNullOrEmpty(this.OtherName) ||
+            !string.IsNullOrEmpty(this.EmployeeNumber) ||
+            !string.IsNullOrEmpty(this.CompanyName) ||
+            !string.IsNullOrEmpty(this.IDNumber) ||
+            !string.IsNullOrEmpty(this.PassportNumber) ||
+            !string.IsNullOrEmpty(this.Department);
     }
 }
 
