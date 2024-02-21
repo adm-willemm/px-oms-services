@@ -94,6 +94,18 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var model = request.Adapt<DeleteJobCardInputModel>();
             var data = await _mediator.Send(new DeleteJobCardCommand(model));
             return StatusCode(data.ResponseCode, data);
-        }       
+        }
+
+        /// <summary>
+        /// Creates job Card operating time details.
+        /// </summary>
+        /// <param name="request">The request body containing job Card operating time details.</param>
+        /// <returns>The result of job Card operating time creation.</returns>
+        [HttpPost("CreateJobCardOperatingTime")]
+        public async Task<IActionResult> CreateJobCardOperatingTime([FromBody] Service.Models.Input.CrmJobCardOperatingTime request)
+        {
+            var data = await _mediator.Send(new CreateJobCardOperatingTimeCommand(request));
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

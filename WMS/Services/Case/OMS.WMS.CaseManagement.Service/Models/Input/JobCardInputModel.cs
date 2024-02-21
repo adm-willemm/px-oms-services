@@ -38,7 +38,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
     {
         public Guid JobCardId { get; set; }
         public int JobCardStatusId { get; set; }
-        public static DateTimeOffset RecordedAt { get => DateTimeOffset.UtcNow; }
+        public DateTimeOffset RecordedAt { get; set; }
         public string OdometerReading { get; set; } = string.Empty;
         public string GPSCoOrdinates { get; set; } = string.Empty;
     }
