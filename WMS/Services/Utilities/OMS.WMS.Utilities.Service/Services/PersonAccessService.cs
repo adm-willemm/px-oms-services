@@ -128,7 +128,15 @@ public class PersonAccessService : IPersonAccessService
     }
     #endregion
 
+    public async Task<bool> UpdatePersonSub(UpdatePersonSubRequest request, CancellationToken token = default)
+    {
+        var instance = await _context.People.SingleAsync(e => e.Id == request.PersonId, token);
+        instance.ids_usr_sub = request.SubId;
+        instance.Modified = DateTimeOffset.Now;
+        instance.ModifiedBy = request.CurrentUserId;
 
+        return (await _context.SaveChangesAsync(token)) == 1 ? true : false;
+    }
     public async Task<PageData<AccessLookUpModel>> GetAccessListForPerson(GetPersonAccessListRequest request, CancellationToken token = default)
     {
         switch (request.Type)

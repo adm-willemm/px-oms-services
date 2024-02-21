@@ -24,6 +24,18 @@ public class PersonAccessController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
     /// <summary>
+    /// get list of persons to manage access for
+    /// </summary>
+    /// <param name="request"></param>
+    /// <param name="token"></param>
+    /// <returns></returns>
+    [HttpPost("UpdatePersonSub")]
+    public async Task<IActionResult> UpdatePersonSub([FromBody] BuildingBlocks.Domain.Models.Request.UpdatePersonSubRequest request, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new Service.Infrastructure.Commands.UpdatePersonSubCommand(request, token));
+        return StatusCode(ApiStatusConstants.OK, response);
+    }
+    /// <summary>
     /// get access-list for specified person-id
     /// </summary>
     /// <param name="request"></param>
