@@ -396,9 +396,10 @@ public sealed class JobCardService : IJobCardService
         return predicate;
     }
 
-    public Task<SpResponse> CreateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime)
+    public async Task<SpResponse> CreateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime)
     {
-        throw new NotImplementedException();
+        var result = await _jobCardOperatingTimeRepository.CreateAsync(operatingTime);
+        return result.GetSpCreateResponse<JobCardOperatingTime>(operatingTime);
     }
 
     #endregion
