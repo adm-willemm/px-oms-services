@@ -293,7 +293,8 @@ public sealed class JobCardService : IJobCardService
                                               .Include(e => e.JobCardApprovals)
                                               .Include(e => e.JobCardStatusChanges)
                                               .Include(e => e.JobCardType)
-                                              .Include(e => e.CurrentStatus),
+                                              .Include(e => e.CurrentStatus)
+                                              .Include(e => e.JobCardOperatingTimes),
                                 Pagination.SortBy, token);
     }
 
@@ -398,6 +399,7 @@ public sealed class JobCardService : IJobCardService
 
     public async Task<SpResponse> CreateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime)
     {
+        operatingTime.Id = Guid.NewGuid();
         var result = await _jobCardOperatingTimeRepository.CreateAsync(operatingTime);
         return result.GetSpCreateResponse<JobCardOperatingTime>(operatingTime);
     }
