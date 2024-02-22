@@ -58,6 +58,7 @@ public class StartUp
 
         services.RegisterDatabaseService(_config);
         services.AddMapster(maxDepth: 2, withPreserve: false);
+        Service.Config.MapsterConfig.RegisterMapsterConfiguration(services);
         services.AddTransient(typeof(IRepositoryService<>), typeof(RepositoryService<>));
         services.AddSingleton<ICreateUpdateQuery, BaseQuery>();
         services.AddSingleton<IGetQuery, BaseQuery>();

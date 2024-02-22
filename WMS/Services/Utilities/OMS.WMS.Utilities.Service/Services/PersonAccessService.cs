@@ -14,6 +14,8 @@ using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using Mapster;
+using OMS.WMS.Utilities.Service.Models;
 using Entities = BuildingBlocks.Domain.Entities;
 using Filters = BuildingBlocks.Domain.Filters;
 
@@ -208,7 +210,7 @@ public class PersonAccessService : IPersonAccessService
 
     public async Task<bool> ModifyPersonAccessAsync(Models.PersonAccessModifyRequest request, CancellationToken token = default)
     {
-        var accessListXml = System.Text.Json.JsonSerializer.Serialize(request);
+        var accessList = System.Text.Json.JsonSerializer.Serialize(request.Adapt<PersonAccessRequestJsonModel>());
         var resultParameter = new SqlParameter("@Result", SqlDbType.Int)
         {
             Direction = ParameterDirection.Output,
@@ -217,7 +219,7 @@ public class PersonAccessService : IPersonAccessService
 
         try
         {
-            await _context.Database.ExecuteSqlInterpolatedAsync($"EXEC dbo.PersonAccess_Modify @AccessList={accessListXml}, @Result={resultParameter} OUTPUT");
+            await _context.Database.ExecuteSqlInterpolatedAsync($"EXEC dbo.PersonAccess_Modify @AccessList={accessList}, @Result={resultParameter} OUTPUT");
 
             return ((int)resultParameter.Value) == 1 ? true : false;
         }
