@@ -208,7 +208,7 @@ public class PersonAccessService : IPersonAccessService
 
     public async Task<bool> ModifyPersonAccessAsync(Models.PersonAccessModifyRequest request, CancellationToken token = default)
     {
-        var accessListXml = SerializeToXml(request).ToString();
+        var accessListXml = System.Text.Json.JsonSerializer.Serialize(request);
         var resultParameter = new SqlParameter("@Result", SqlDbType.Int)
         {
             Direction = ParameterDirection.Output,
@@ -224,17 +224,6 @@ public class PersonAccessService : IPersonAccessService
         catch (Exception ex)
         {
             throw;
-        }
-    }
-    public static string SerializeToXml(Models.PersonAccessModifyRequest request)
-    {
-        using (StringWriter writer = new StringWriter())
-        {
-            using (XmlWriter xmlWriter = XmlWriter.Create(writer))
-            {
-                new XmlSerializer(typeof(Models.PersonAccessModifyRequest)).Serialize(xmlWriter, request);
-                return writer.ToString();
-            }
         }
     }
 }
