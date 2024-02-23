@@ -34,7 +34,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public Guid JobCardId { get; set; } 
     }
 
-    public record CrmJobCardOperatingTime 
+    public record CrmJobCardOperatingTime : BaseInputModel
     {
         public Guid? Id { get; set; }
         public Guid JobCardId { get; set; }
