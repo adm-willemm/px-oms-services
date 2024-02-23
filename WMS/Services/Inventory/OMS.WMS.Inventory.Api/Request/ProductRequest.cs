@@ -15,6 +15,14 @@ namespace OMS.WMS.Inventory.Api.Request
         public double UnitPrice { get; set; }
         public bool IsComposite { get; set; }
 
+        public Guid CreatedBy { get; set; }
+
+        public DateTimeOffset Created { get; set; }
+
+        public Guid ModifiedBy { get; set; }
+
+        public DateTimeOffset Modified { get; set; }
+
     }
     public class UpdateProductRequest
     {
@@ -29,6 +37,10 @@ namespace OMS.WMS.Inventory.Api.Request
         public int? ProductCategoryId { get; set; }
         public double? UnitPrice { get; set; }
         public bool IsComposite { get; set; }
+
+        public Guid ModifiedBy { get; set; }
+
+        public DateTimeOffset Modified { get; set; }
     }
     public record DeleteProductRequest { public Guid ProductId { get; set; } }
 
@@ -36,6 +48,14 @@ namespace OMS.WMS.Inventory.Api.Request
     {
         public Guid ProductId { get; set; }
         public ProductStatusEnum ProductStatusId { get; set; }
+
+        public Guid CreatedBy { get; set; }
+
+        public DateTimeOffset Created { get; set; }
+
+        public Guid ModifiedBy { get; set; }
+
+        public DateTimeOffset Modified { get; set; }
     }
 
     public record CreateCompositeProductRequest

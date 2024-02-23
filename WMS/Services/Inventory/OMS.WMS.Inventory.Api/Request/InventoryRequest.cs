@@ -58,7 +58,17 @@ namespace OMS.WMS.Inventory.Api.Request
 
         public DateTimeOffset Modified { get; set; }
     }
-    public record DeleteInventoryRequest { public Guid InventoryId { get; set; } }
+    public record DeleteInventoryRequest { 
+        public Guid InventoryId { get; set; }
+
+        public Guid CreatedBy { get; set; }
+
+        public DateTimeOffset Created { get; set; }
+
+        public Guid ModifiedBy { get; set; }
+
+        public DateTimeOffset Modified { get; set; }
+    }
 
     public record CreateCompositeInventoryRequest
     {

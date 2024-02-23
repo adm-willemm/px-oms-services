@@ -23,6 +23,7 @@ public class UpdateWarehouseHandler : IRequestHandler<UpdateWarehouseCommand, OM
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
+        request.WarehouseDto.Modified = DateTimeOffset.Now;
         if (!await _warehouseService.UpdateWarehouse(request.WarehouseDto.Adapt<Warehouse>()))
             return OMSResponse.CustomResponse(false);
 
