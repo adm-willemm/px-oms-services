@@ -29,9 +29,7 @@ public class InventoryService : IInventoryService
         inventory.Id = Guid.NewGuid();
         inventory.InventoryStatusId = (int)InventoryStatusEnum.Active;
         inventory.Created = DateTimeOffset.Now;
-        inventory.CreatedBy = Guid.Empty;
         inventory.Modified = DateTimeOffset.Now;
-        inventory.ModifiedBy = Guid.Empty;
 
 
         var result = await _inventoryRepository.CreateAsync(inventory);
@@ -41,6 +39,7 @@ public class InventoryService : IInventoryService
 
     public async Task<SpResponse> DeleteInventoryAsync(Inventory inventory)
     {
+        inventory.Modified = DateTimeOffset.Now;
         var result = await _inventoryRepository.UpdateAsync(inventory);
         return result.GetSpDeleteResponse<Inventory>();
     }
@@ -81,7 +80,6 @@ public class InventoryService : IInventoryService
     public async Task<SpResponse> UpdateInventoryAsync(Inventory inventory)
     {
         inventory.Modified = DateTimeOffset.Now;
-        inventory.ModifiedBy = Guid.Empty;
 
         var result = await _inventoryRepository.UpdateEntityAsync(inventory);
         return result.GetSpUpdateResponse<Inventory>(inventory);
@@ -89,6 +87,7 @@ public class InventoryService : IInventoryService
 
     public async Task<SpResponse> UpdateInventoryStatusAsync(Inventory inventory)
     {
+        inventory.Modified = DateTimeOffset.Now;
         var result = await _inventoryRepository.UpdateEntityAsync(inventory);
         return result.GetSpStatusSetResponse<Inventory>(inventory.InventoryStatusId.ToEnumString<InventoryStatusEnum>());
     }

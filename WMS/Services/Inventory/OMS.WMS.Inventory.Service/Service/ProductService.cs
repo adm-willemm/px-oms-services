@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Enums;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Enums;
 using BuildingBlocks.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
@@ -23,12 +24,16 @@ public class ProductService : IProductService
 
     public async Task<SpResponse> CreateProductAsync(Product product)
     {
+        product.Id = Guid.NewGuid();
+        product.Created = DateTimeOffset.Now;
+        product.Modified = DateTimeOffset.Now;
         var result = await _productRepository.CreateAsync(product);
         return result.GetSpCreateResponse<Product>(product);
     }
 
     public async Task<SpResponse> DeleteProductAsync(Product product)
     {
+        product.Modified = DateTimeOffset.Now;
         var result = await _productRepository.UpdateAsync(product);
         return result.GetSpDeleteResponse<Product>();
     }
@@ -189,12 +194,14 @@ public class ProductService : IProductService
 
     public async Task<SpResponse> UpdateProductAsync(Product product)
     {
+        product.Modified = DateTimeOffset.Now;
         var result = await _productRepository.UpdateEntityAsync(product);
         return result.GetSpUpdateResponse<Product>(product);
     }
 
     public async Task<SpResponse> UpdateProductStatusAsync(Product product)
     {
+        product.Modified = DateTimeOffset.Now;
         var result = await _productRepository.UpdateEntityAsync(product);
         return result.GetSpStatusSetResponse<Product>(product.ProductStatusId.ToEnumString<ProductStatusEnum>());
     }
