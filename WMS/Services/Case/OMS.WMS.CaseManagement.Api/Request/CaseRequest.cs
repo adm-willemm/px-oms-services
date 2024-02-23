@@ -40,6 +40,14 @@ public record CreateCaseRequest
     public string? ProblemDetail { get; set; }
 
     public Guid? ReferenceCRMCaseId { get; set; } = Guid.Empty;
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid ModifiedBy { get; set; }
+
+    public DateTimeOffset Modified { get; set; }
 }
 
 public record UpdateCaseRequest
@@ -63,10 +71,22 @@ public record UpdateCaseRequest
     public string? Description { get; set; }
     public string? ProblemDetail { get; set; }
     public Guid? ReferenceCRMCaseId { get; set; }
+
+    public Guid ModifiedBy { get; set; }
+
+    public DateTimeOffset Modified { get; set; }
 }
 
 public record DeleteCaseRequest
 {
     public Guid? CaseId { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid ModifiedBy { get; set; }
+
+    public DateTimeOffset Modified { get; set; }
 }
 

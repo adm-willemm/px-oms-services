@@ -45,8 +45,10 @@ public sealed class CRMCaseService : ICRMCaseService
         if (crmCase == null)
             throw new ArgumentNullException(nameof(crmCase));
 
-        crmCase.Id = Guid.NewGuid();
+        
         crmCase.IsActive = true;
+        crmCase.Created = DateTimeOffset.Now;
+        crmCase.Modified = DateTimeOffset.Now;
 
         await _context.CRMCases.AddAsync(crmCase);
         await _context.SaveChangesAsync();
@@ -59,6 +61,7 @@ public sealed class CRMCaseService : ICRMCaseService
         if (crmCase == null)
             throw new ArgumentNullException(nameof(crmCase));
 
+        crmCase.Modified = DateTimeOffset.Now;
         _context.CRMCases.Update(crmCase);
 
         return await _context.SaveChangesAsync() > 0;

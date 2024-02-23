@@ -22,6 +22,14 @@ namespace OMS.WMS.Inventory.Api.Request
         public int? ReOrderLevel { get; set; }
 
         public bool IsComposite { get; set; }
+
+        public Guid CreatedBy { get; set; }
+
+        public DateTimeOffset Created { get; set; }
+
+        public Guid ModifiedBy { get; set; }
+
+        public DateTimeOffset Modified { get; set; }
     }
     public class UpdateInventoryRequest
     {
@@ -45,6 +53,10 @@ namespace OMS.WMS.Inventory.Api.Request
         public int? ReOrderLevel { get; set; }
 
         public bool IsComposite { get; set; }
+
+        public Guid ModifiedBy { get; set; }
+
+        public DateTimeOffset Modified { get; set; }
     }
     public record DeleteInventoryRequest { public Guid InventoryId { get; set; } }
 

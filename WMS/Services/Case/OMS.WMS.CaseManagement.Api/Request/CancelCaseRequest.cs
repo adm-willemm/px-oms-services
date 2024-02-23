@@ -6,6 +6,14 @@ public record CancelCaseRequest
     public int ResolutionTypeId { get; set; }
     public string? ResolutionTypeOther { get; set; }
     public string? Comment { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid ModifiedBy { get; set; }
+
+    public DateTimeOffset Modified { get; set; }
 }
 
 
