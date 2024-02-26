@@ -23,9 +23,15 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
 
         if (existingJobCard.IsNotNull())
         {
+            var created = existingJobCard.Created;
+            var createdBy = existingJobCard.CreatedBy;
+
             var data = existingJobCard;
             int oldStatusId = data.CurrentStatusId;
             var mappedJobCard = command.Model.Adapt(data);
+
+            mappedJobCard.Created = created;
+            mappedJobCard.CreatedBy = createdBy;
 
             if (newStatusId !=oldStatusId)
             {
@@ -34,8 +40,8 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
                     IsActive = true,
                     JobCardId = mappedJobCard.Id,
                     JobCardStatusId = mappedJobCard.CurrentStatusId,
-                    CreatedBy = command.Model.ActionBy,
-                    Created = command.Model.ActionDate,
+                    CreatedBy = command.Model.ModifiedBy,
+                    Created = DateTimeOffset.Now,
                 };
 
                 var operatingTime = command.Model.JobCardOperatingTime.Adapt<JobCardOperatingTime>();

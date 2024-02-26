@@ -11,8 +11,6 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public Guid? AssignedToId { get; set; }
         public bool IsDeleted { get => false; }
         public bool IsActive { get => true; }
-        public DateTimeOffset Created { get => ActionDate; }
-        public Guid CreatedBy { get => ActionBy; }
         public CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
     }
 
