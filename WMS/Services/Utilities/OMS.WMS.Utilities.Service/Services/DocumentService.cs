@@ -42,17 +42,17 @@ public class DocumentService : IDocumentService
             MimeType = storedItem.MimeType,
             HashSignature = storedItem.HashId,
             ReferenceNo = storedItem.ReferenceId.Value,
-            StorageDate = DateTime.Now,
+            StorageDate = DateTimeOffset.Now,
             StorageDirectory = storedItem.StorePath,
-            UploadedBy = Guid.Empty,
+            UploadedBy = storedItem.UploadedBy,
 
             //EncryptionSalt = null,
             //StorageDirectory = "",
             //SourcedFrom = "",
             IsDeleted = false,
             IsActive = true,
-            Created = DateTime.Now,
-            CreatedBy = Guid.Empty
+            Created = DateTimeOffset.Now,
+            CreatedBy = storedItem.UploadedBy
         };
 
         var document = await _context.Documents.AddAsync(newDocument);
@@ -89,16 +89,16 @@ public class DocumentService : IDocumentService
                 MimeType = storedItem.MimeType,
                 HashSignature = storedItem.HashId,
                 ReferenceNo = storedItem.ReferenceId.Value,
-                StorageDate = DateTime.Now,
-                UploadedBy = Guid.Empty,
+                StorageDate = DateTimeOffset.Now,
+                UploadedBy = storedItem.UploadedBy,
 
                 //EncryptionSalt = null,
                 StorageDirectory = storedItem.StorePath,
                 //SourcedFrom = "",
                 IsDeleted = false,
                 IsActive = true,
-                Created = DateTime.Now,
-                CreatedBy = Guid.Empty
+                Created = DateTimeOffset.Now,
+                CreatedBy = storedItem.UploadedBy
             }
         };
 

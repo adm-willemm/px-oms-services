@@ -18,8 +18,14 @@ public class UpdateAddressHandler : IRequestHandler<UpdateAddressCommand, OMSRes
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        if (await _contactService.GetAddressById(command.model.Id) == null)
+        var address = await _contactService.GetAddressById(command.model.Id);
+        if (address == null)
             return OMSResponse.CustomExistsResponse(command.model, "Could not find Address record to update!");
+
+        command.model.Created = address.Created;
+        command.model.CreatedBy = address.CreatedBy;
+
+        command.model.Modified = DateTimeOffset.Now;
 
         if (await _contactService.UpdateAddress(command.model.Adapt<Address>()))
             return OMSResponse.SuccessResponse(command.model);
