@@ -23,8 +23,15 @@ namespace OMS.WMS.StockTicket.Service.Handler.StockTicket
 
         public async Task<OMSResponse> Handle(UpdateStockTicketCommand query, CancellationToken cancellationToken)
         {
-            if (await _stockTicketService.GetStockTicketById(query.stockTicket.Id) == null)
+            var existingStockTicket = await _stockTicketService.GetStockTicketById(query.stockTicket.Id);
+
+            if (existingStockTicket == null)
                 return OMSResponse.CustomExistsResponse(query.stockTicket, "Could not find a Stock Ticket record to update!");
+
+            query.stockTicket.Created = existingStockTicket.Created;
+            query.stockTicket.CreatedBy = existingStockTicket.CreatedBy;
+            query.stockTicket.IsActive = true;
+
 
             if (await _stockTicketService.UpdateStockTicket(query.stockTicket.Adapt<BuildingBlocks.Domain.Entities.StockTicket>()))
                 return OMSResponse.SuccessResponse(query.stockTicket);
