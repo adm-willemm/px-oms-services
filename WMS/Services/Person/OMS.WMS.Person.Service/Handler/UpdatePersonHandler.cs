@@ -23,12 +23,16 @@ namespace OMS.WMS.Person.Service.Handler
 
         public async Task<OMSResponse> Handle(UpdatePersonQuery query, CancellationToken cancellationToken)
         {
-            if (await _personService.GetPersonById(query.model.Id) == null)
+            var person = await _personService.GetPersonById(query.model.Id);
+            if (person == null)
                 return OMSResponse.CustomExistsResponse(query.model, "Could not find a Person record to update!");
 
             var validationResult = new CreatePersonRequestValidator().Validate(query.model);
             if (!validationResult.IsValid)
                 return OMSResponse.BadRequestResponse(validationResult.Errors);
+
+            query.model.CreatedBy = person.CreatedBy;
+            query.model.Created = person.Created;
 
             if (await _personService.UpdatePerson(query.model.Adapt<BuildingBlocks.Domain.Entities.Person>()))
                 return OMSResponse.SuccessResponse(query.model);

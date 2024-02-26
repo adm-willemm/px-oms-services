@@ -273,6 +273,8 @@ public class PersonService : IPersonService
 
         person.Id = Guid.NewGuid();
         person.IsActive = true;
+        person.Created = DateTimeOffset.Now;
+        person.Modified = DateTimeOffset.Now;
 
         await _context.AddAsync(person);
         await _context.SaveChangesAsync();
@@ -302,6 +304,8 @@ public class PersonService : IPersonService
     {
         if (person == null)
             throw new ArgumentNullException(nameof(person));
+
+        person.Modified = DateTimeOffset.Now;
 
         _context.Update(person);
 
@@ -362,9 +366,8 @@ public class PersonService : IPersonService
         contactDetail.Id = Guid.NewGuid();
         contactDetail.IsActive = true;
         contactDetail.Created = DateTimeOffset.Now;
-        contactDetail.CreatedBy = Guid.Empty;
         contactDetail.Modified = DateTimeOffset.Now;
-        contactDetail.ModifiedBy = Guid.Empty;
+
 
         await _context.ContactDetails.AddAsync(contactDetail);
         await _context.SaveChangesAsync();
@@ -378,7 +381,7 @@ public class PersonService : IPersonService
             throw new ArgumentNullException(nameof(contactDetail));
 
         contactDetail.Modified = DateTimeOffset.Now;
-        contactDetail.ModifiedBy = Guid.Empty;
+
         _context.ContactDetails.Update(contactDetail);
 
         return await _context.SaveChangesAsync() > 0;
