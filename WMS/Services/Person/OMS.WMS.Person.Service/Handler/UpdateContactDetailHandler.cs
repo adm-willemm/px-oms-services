@@ -23,12 +23,16 @@ namespace OMS.WMS.Person.Service.Handler
 
         public async Task<OMSResponse> Handle(UpdateContactDetailQuery query, CancellationToken cancellationToken)
         {
-            if (await _personService.GetContactDetailById(query.model.Id) == null)
+            var contactDetail = await _personService.GetContactDetailById(query.model.Id);
+            if (contactDetail == null)
                 return OMSResponse.CustomExistsResponse(query.model, "Could not find a Contact Detail record to update!");
 
             var validationResult = new CreateContactDetailRequestValidator().Validate(query.model);
             if (!validationResult.IsValid)
                 return OMSResponse.BadRequestResponse(validationResult.Errors);
+
+            query.model.Created = contactDetail.Created;
+            query.model.CreatedBy = contactDetail.CreatedBy;
 
             if (await _personService.UpdateContactDetail(query.model.Adapt<BuildingBlocks.Domain.Entities.ContactDetail>()))
                 return OMSResponse.SuccessResponse(query.model);
