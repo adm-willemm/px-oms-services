@@ -42,8 +42,8 @@ public sealed class JobCardService : IJobCardService
         jobCard.Id = Guid.NewGuid();
         jobCard.IsActive = true;
         jobCard.CurrentStatusId = (jobCard.AssignedToId != null) ? (int)JobCardStatusEnum.Assigned : (int)JobCardStatusEnum.Arrived;
+        jobCard.Created = DateTimeOffset.Now;
         jobCard.Modified = DateTimeOffset.Now;
-        jobCard.ModifiedBy = Guid.Empty;
 
 
         var result = await _jobCardRepository.CreateAsync(jobCard);
@@ -100,9 +100,9 @@ public sealed class JobCardService : IJobCardService
                 JobCardStatusId = jobCard.CurrentStatusId,
                 SortId = 1,
                 Created = DateTimeOffset.Now,
-                CreatedBy = Guid.Empty,
+                CreatedBy = jobCard.CreatedBy,
                 Modified = DateTimeOffset.Now,
-                ModifiedBy = Guid.Empty,
+                ModifiedBy = jobCard.ModifiedBy,
             };
 
             _ = await _jobCardStatusChangeRepository.InsertAsync(statusChange);
@@ -119,7 +119,6 @@ public sealed class JobCardService : IJobCardService
     {
 
         jobCard.Modified = DateTimeOffset.Now;
-        jobCard.ModifiedBy = Guid.Empty;
 
         var result = await _jobCardRepository.UpdateEntityAsync(jobCard);
 
