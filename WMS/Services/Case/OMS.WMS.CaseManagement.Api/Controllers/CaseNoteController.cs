@@ -95,13 +95,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         /// </summary>
         /// <param name="CaseId">The ID of the CRM Case Note.</param>
         /// <returns>The CRM Case Notes.</returns>
-        [HttpGet("GetCaseNotesByCaseId")]
+        [HttpGet("GetCaseNotesByCaseId/{id}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<CrmCaseNoteOutputModel>))]
-        public async Task<IActionResult> GetCaseNotesByCaseId([FromQuery] Guid CaseId)
+        public async Task<IActionResult> GetCaseNotesByCaseId(Guid id)
         {
-            var data = await _mediator.Send(new GetCaseNotesByCaseIdQuery(CaseId));
+            var data = await _mediator.Send(new GetCaseNotesByCaseIdQuery(id));
             return StatusCode(data.ResponseCode, data);
         }
     }
