@@ -20,6 +20,8 @@ public class UpdateCaseNoteCommandHandler : IRequestHandler<UpdateCaseNoteComman
         {
             var mappedCaseNote = command.UpdateCaseNoteInputModel.Adapt((CRMCaseNote)existingCaseNote);
 
+            mappedCaseNote.Modified = DateTimeOffset.Now;
+
             operation = await _crmCaseNoteService.UpdateCaseNoteAsync(mappedCaseNote);
         }
         return OMSResponse.UpdateResponse(operation);
