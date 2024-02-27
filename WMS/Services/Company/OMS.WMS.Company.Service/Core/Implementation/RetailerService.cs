@@ -336,7 +336,7 @@ public class RetailerService : IRetailerService
 
     public async Task<bool> UpdateRetailerProfile(RetailerProfile model)
     {
-        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTimeOffset.Now });
         return await _repository.UpdateAsync(model);
     }        
 
