@@ -278,9 +278,9 @@ public sealed class CRMCaseService : ICRMCaseService
 
         Expression<Func<CRMCaseDocument, bool>> predicate = e => true;
 
-        if (filter.CrmCaseId.HasValue && filter.CrmCaseId.Value != null && filter.CrmCaseId.Value != Guid.Empty)
+        if (filter.CaseId.HasValue && filter.CaseId.Value != null && filter.CaseId.Value != Guid.Empty)
         {
-            predicate = predicate.And(e => e.CRMCaseId == filter.CrmCaseId);
+            predicate = predicate.And(e => e.CRMCaseId == filter.CaseId);
         }
 
         if (filter.DocumentId.HasValue && filter.DocumentId.Value != null && filter.DocumentId.Value != Guid.Empty)
