@@ -302,8 +302,8 @@ public class CompanyService : ICompanyService
                 {
                     CompanyId = model.Id,
                     CompanyStatusId = model.CompanyStatusId,
-                    CreatedBy = model.CreatedBy,
-                    Created = model.Created,
+                    CreatedBy = model.ModifiedBy.Value,
+                    Created = model.Modified.Value,
                     IsActive = model.IsActive.Value,
                     Modified = model.Modified,
                     ModifiedBy = model.ModifiedBy,
