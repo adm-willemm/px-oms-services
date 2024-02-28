@@ -50,6 +50,8 @@ public class CancelCaseCommandHandler : IRequestHandler<CancelCaseCommand, OMSRe
             castedCase.ModifiedBy = caseCancelInput.ModifiedBy;
             if(await _crmCaseService.UpdateCaseAsync(castedCase))
                 operation.Message = "Case Successfully Cancelled";
+
+           return OMSResponse.CustomResponse(true, castedCase, operation.Message);
         }
         return OMSResponse.UpdateResponse(operation);
     }
