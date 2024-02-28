@@ -32,6 +32,8 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
 
             mappedJobCard.Created = created;
             mappedJobCard.CreatedBy = createdBy;
+            mappedJobCard.ModifiedBy = command.Model.ModifiedBy;
+            mappedJobCard.Modified = DateTimeOffset.Now;
 
             if (newStatusId !=oldStatusId)
             {
