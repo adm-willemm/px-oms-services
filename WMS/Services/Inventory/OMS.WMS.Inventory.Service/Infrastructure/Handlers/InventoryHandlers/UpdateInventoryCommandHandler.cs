@@ -20,10 +20,19 @@ public class UpdateInventoryCommandHandler : IRequestHandler<UpdateInventoryComm
 
         if (existingInventory.IsNotNull())
         {
-            var mappedInventory = command.UpdateInventoryInputModel.Adapt((Inventory)existingInventory);
+
+            var created = existingInventory.Created;
+            var createdBy = existingInventory.CreatedBy;
+
+            var mappedInventory = command.UpdateInventoryInputModel.Adapt(existingInventory);
+
+            mappedInventory.Created = created;
+            mappedInventory.CreatedBy = createdBy;
+            mappedInventory.Modified = DateTimeOffset.Now;
 
             operation = await _inventoryService.UpdateInventoryAsync(mappedInventory);
         }
+
         return OMSResponse.UpdateResponse(operation);
     }
 }

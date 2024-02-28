@@ -23,7 +23,14 @@ public class UpdateWarehouseHandler : IRequestHandler<UpdateWarehouseCommand, OM
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
+        var existingInventory = await _warehouseService.GetWarehouseById(request.WarehouseDto.Id);
+        if (existingInventory == null)
+            return OMSResponse.CustomExistsResponse(request.WarehouseDto, "Could not find Warehouse record to update!");
+
+        request.WarehouseDto.Created = existingInventory.Created;
+        request.WarehouseDto.CreatedBy = existingInventory.CreatedBy;
         request.WarehouseDto.Modified = DateTimeOffset.Now;
+
         if (!await _warehouseService.UpdateWarehouse(request.WarehouseDto.Adapt<Warehouse>()))
             return OMSResponse.CustomResponse(false);
 

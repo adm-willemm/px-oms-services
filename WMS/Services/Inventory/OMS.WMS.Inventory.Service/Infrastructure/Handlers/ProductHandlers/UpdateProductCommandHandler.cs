@@ -16,11 +16,19 @@ public class UpdateProductCommandHandler : IRequestHandler<UpdateProductCommand,
         SpResponse operation = new();
         HttpContext context = HttpContextHelper.Current;
 
-        var existingProduct = context.Items["product"];
+        var existingProduct = context.Items["product"];   
 
         if (existingProduct.IsNotNull())
         {
-            var mappedProduct = command.UpdateProductInputModel.Adapt((Product)existingProduct);
+            var actualProduct = (Product)existingProduct;
+
+            var created = actualProduct.Created;
+            var createdBy = actualProduct.CreatedBy;
+            var mappedProduct = command.UpdateProductInputModel.Adapt(actualProduct);
+
+            mappedProduct.Created = created;
+            mappedProduct.CreatedBy = createdBy;
+            mappedProduct.Modified = DateTimeOffset.Now;
 
             operation = await _productService.UpdateProductAsync(mappedProduct);
         }
