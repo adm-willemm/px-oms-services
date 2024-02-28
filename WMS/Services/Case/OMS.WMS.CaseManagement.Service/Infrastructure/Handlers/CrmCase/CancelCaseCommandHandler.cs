@@ -21,6 +21,9 @@ public class CancelCaseCommandHandler : IRequestHandler<CancelCaseCommand, OMSRe
         {
             var castedCase = (CRMCase)existingCase;
 
+            var created = castedCase.Created;
+            var createdBy = castedCase.CreatedBy;
+
             if (castedCase.CRMCaseStatusId == (int)CrmCaseStatusEnum.Cancelled || castedCase.CRMCaseStatusId == (int)CrmCaseStatusEnum.Closed ||
                 castedCase.CRMCaseStatusId == (int)CrmCaseStatusEnum.Resolved)
                 return OMSResponse.CustomResponse(false, castedCase, "This case cannot be cancelled");
@@ -31,8 +34,8 @@ public class CancelCaseCommandHandler : IRequestHandler<CancelCaseCommand, OMSRe
                 CRMCaseId = caseCancelInput.CaseId,
                 CRMCaseStatusId = (int)CrmCaseStatusEnum.Cancelled,
                 Comment = caseCancelInput.Comment,
-                Created = caseCancelInput.ActionDate,
-                CreatedBy = caseCancelInput.ActionBy,
+                Created = DateTimeOffset.Now,
+                CreatedBy = caseCancelInput.ModifiedBy,
                 IsDeleted = false
             };
         
@@ -41,8 +44,10 @@ public class CancelCaseCommandHandler : IRequestHandler<CancelCaseCommand, OMSRe
             castedCase.CRMCaseStatusId = (int)CrmCaseStatusEnum.Cancelled;
             castedCase.CRMCaseResolutionTypeId = caseCancelInput.ResolutionTypeId;
             castedCase.CRMCaseResolutionTypeOther = (caseCancelInput.ResolutionTypeOther != null)? caseCancelInput.ResolutionTypeOther : string.Empty;
-            castedCase.Modified = caseCancelInput.ActionDate;
-            castedCase.ModifiedBy = caseCancelInput.ActionBy;
+            castedCase.Created = created;
+            castedCase.CreatedBy = createdBy;
+            castedCase.Modified = DateTimeOffset.Now;
+            castedCase.ModifiedBy = caseCancelInput.ModifiedBy;
             if(await _crmCaseService.UpdateCaseAsync(castedCase))
                 operation.Message = "Case Successfully Cancelled";
         }
