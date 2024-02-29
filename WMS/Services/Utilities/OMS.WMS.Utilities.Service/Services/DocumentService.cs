@@ -52,7 +52,9 @@ public class DocumentService : IDocumentService
             IsDeleted = false,
             IsActive = true,
             Created = DateTimeOffset.Now,
-            CreatedBy = storedItem.UploadedBy
+            CreatedBy = storedItem.UploadedBy,
+            Modified = DateTimeOffset.Now,
+            ModifiedBy = storedItem.UploadedBy
         };
 
         var document = await _context.Documents.AddAsync(newDocument);
@@ -98,7 +100,9 @@ public class DocumentService : IDocumentService
                 IsDeleted = false,
                 IsActive = true,
                 Created = DateTimeOffset.Now,
-                CreatedBy = storedItem.UploadedBy
+                CreatedBy = storedItem.UploadedBy,
+                Modified = DateTimeOffset.Now,
+                ModifiedBy = storedItem.UploadedBy
             }
         };
 
