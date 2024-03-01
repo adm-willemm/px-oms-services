@@ -13,10 +13,3 @@ public class DispatchActionModel : WorkflowActionModel
     public Guid ToWarehouseId { get; set; } = Guid.Empty;
     public new bool IsValid() => base.IsValid() && !ToWarehouseId.Equals(Guid.Empty);
 }
-public class ProcessWorkflowItemRequest
-{
-    public Guid Id { get; set; }
-    public int ActionId { get; set; }
-    public Guid UserId { get; set; }
-    public JsonElement? ActionModel { get; set; }
-}

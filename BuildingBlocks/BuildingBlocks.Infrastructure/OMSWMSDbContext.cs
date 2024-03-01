@@ -1026,7 +1026,6 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.ToTable("CompanyApprovalEvidenceStatusChange", "crm");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Note).HasMaxLength(250);
 
@@ -2763,7 +2762,6 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.ToTable("StockTicketApprovalEvidenceChange", "wms");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Note).HasMaxLength(250);
 

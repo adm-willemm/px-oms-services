@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.Workflow.Domain.Models.Requests;
 
 namespace OMS.WMS.Workflow.Api.Controllers;
 

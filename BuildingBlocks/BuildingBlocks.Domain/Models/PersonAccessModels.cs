@@ -14,9 +14,7 @@ public class GetPersonAccessListFilter
 
     public bool MustApplyFilter()
     {
-        return
-            !this.PersonId.Equals(Guid.Empty) ||
-            !string.IsNullOrEmpty(this.TryMatch);
+        return !string.IsNullOrEmpty(this.TryMatch);
     }
 }
 public class AccessLookUpModel

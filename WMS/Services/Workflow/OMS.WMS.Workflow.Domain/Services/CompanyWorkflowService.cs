@@ -1,4 +1,5 @@
 ﻿
+using Mapster;
 using Microsoft.EntityFrameworkCore;
 
 namespace OMS.WMS.Workflow.Domain.Services;
@@ -27,55 +28,20 @@ public class CompanyWorkflowService : ICompanyWorkflowService
                       select cwfa
                      ).ToListAsync();
     }
-    public async Task<bool> ProcessWorkflow(Models.Commands.ProcessCompanyWorkflowCommand cmd, CancellationToken token = default)
+    public async Task<BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse> ProcessWorkflow(Models.Commands.ProcessCompanyWorkflowCommand cmd, CancellationToken token = default)
     {
-        using (var transaction = _context.Database.BeginTransaction())
+        var model = System.Text.Json.JsonSerializer.Serialize(cmd.request.Adapt<Models.Requests.ProcessWorkflowItemJson>());
+        try
         {
-            try
-            {
-                //  fetch specified item instance
-                var instance = await _context.Companies.SingleAsync(c => c.Id == cmd.request.Id);
-                //  find related workflow step
-                var workflow = await _context.CompanyWorkflows
-                                        .SingleAsync(e =>
-                                                e.FromStatusId == instance.CompanyStatusId &&
-                                                e.CompanyWorkflowActionId == cmd.request.ActionId &&
-                                                e.ProcessTypeCode == "COMP-VETTING", token);
+            var result = (await _context.ProcessWorkflowProcedureResult
+                                            .FromSqlInterpolated($"EXEC wrkflw.ProcessCompanyWorkflow @ProcessWorkflowModel={model}")
+                                            .ToListAsync(token)).FirstOrDefault();
 
-                //  check for first status-change entry
-                if (!_context.CompanyStatusChanges.Any(e => e.CompanyId == cmd.request.Id))
-                {
-                    await _context.CompanyStatusChanges.AddAsync(
-                                new Entities.CompanyStatusChange
-                                {
-                                    CompanyId = cmd.request.Id,
-                                    CompanyStatusId = instance.CompanyStatusId,
-                                    CreatedBy = cmd.request.UserId,
-                                }, token);
-                }
-
-                //  apply next w/f step
-                instance.CompanyStatusId = workflow.ToStatusId;
-                instance.Modified = DateTime.Now;
-                instance.ModifiedBy = cmd.request.UserId;
-
-                //  create status-change entry
-                await _context.CompanyStatusChanges.AddAsync(
-                            new Entities.CompanyStatusChange
-                            {
-                                CompanyId = cmd.request.Id,
-                                CompanyStatusId = workflow.ToStatusId,
-                                CreatedBy = cmd.request.UserId,
-                            }, token);
-
-                return await _context.SaveChangesAsync(token) > 0;
-            }
-            catch (Exception)
-            {
-                // Rollback the transaction in case of an exception
-                transaction.Rollback();
-                throw;
-            }
+            return result ?? new BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse { ResultId = 0, Code = "ERROR", Description = "No response from stored procedure." };
+        }
+        catch (Exception ex)
+        {
+            throw;
         }
     }
 }
