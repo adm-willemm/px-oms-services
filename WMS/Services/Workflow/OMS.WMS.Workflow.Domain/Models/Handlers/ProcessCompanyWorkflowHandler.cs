@@ -14,8 +14,10 @@ public class ProcessCompanyWorkflowHandler : IRequestHandler<Commands.ProcessCom
 
     public async Task<BuildingBlocks.Domain.Models.Response.OMSResponse> Handle(Commands.ProcessCompanyWorkflowCommand cmd, CancellationToken cancellationToken)
     {
-        if (await _companyWorkflowService.ProcessWorkflow(cmd, cancellationToken))
-            return OMSResponse.CustomResponse(true);
+        //  get stock-ticket being processed & the workflow step (action-id) being executed!
+        var result = await _companyWorkflowService.ProcessWorkflow(cmd);
+        if (result != null)
+            return BuildingBlocks.Domain.Models.Response.OMSResponse.CustomResponse(true, result);
 
         return OMSResponse.CustomResponse(false);
     }

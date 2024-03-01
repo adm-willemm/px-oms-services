@@ -151,13 +151,16 @@ public class PersonAccessService : IPersonAccessService
                                                 .Include(e => e.PersonCompanyAccess)
                                                 .AsQueryable();
 
-                    if (!string.IsNullOrWhiteSpace(request.Filter.TryMatch))
+                    if (request.Filter.MustApplyFilter())
                     {
-                        var tryMatchLower = request.Filter.TryMatch.ToLower().Trim();
-                        query = query.Where(e =>
-                                                e.Code.ToLower().Contains(tryMatchLower) ||
-                                                e.CompanyName.ToLower().Contains(tryMatchLower) ||
-                                                (e.RetailerProfile != null && e.RetailerProfile.RetailerId == tryMatchLower));
+                        if (!string.IsNullOrWhiteSpace(request.Filter.TryMatch))
+                        {
+                            var tryMatchLower = request.Filter.TryMatch.ToLower().Trim();
+                            query = query.Where(e =>
+                                                    e.Code.ToLower().Contains(tryMatchLower) ||
+                                                    e.CompanyName.ToLower().Contains(tryMatchLower) ||
+                                                    (e.RetailerProfile != null && e.RetailerProfile.RetailerId == tryMatchLower));
+                        }
                     }
 
                     var recordCount = query.Count();
@@ -181,12 +184,15 @@ public class PersonAccessService : IPersonAccessService
                                                 .Include(e => e.PersonWarehouseAccess)
                                                 .AsQueryable();
 
-                    if (!string.IsNullOrWhiteSpace(request.Filter.TryMatch))
+                    if (request.Filter.MustApplyFilter())
                     {
-                        var tryMatchLower = request.Filter.TryMatch.ToLower().Trim();
-                        query = query.Where(e =>
-                                                e.Code.ToLower().Contains(tryMatchLower) ||
-                                                e.Description.ToLower().Contains(tryMatchLower));
+                        if (!string.IsNullOrWhiteSpace(request.Filter.TryMatch))
+                        {
+                            var tryMatchLower = request.Filter.TryMatch.ToLower().Trim();
+                            query = query.Where(e =>
+                                                    e.Code.ToLower().Contains(tryMatchLower) ||
+                                                    e.Description.ToLower().Contains(tryMatchLower));
+                        }
                     }
 
                     var recordCount = query.Count();

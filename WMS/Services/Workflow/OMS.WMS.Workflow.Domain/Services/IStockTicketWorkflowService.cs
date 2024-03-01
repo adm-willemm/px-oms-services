@@ -1,5 +1,7 @@
 ﻿namespace OMS.WMS.Workflow.Domain.Services;
 
+using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models.Response;
 using OMS.WMS.Workflow.Domain.Models.Requests;
 using Entities = BuildingBlocks.Domain.Entities;
 
@@ -7,7 +9,7 @@ public interface IStockTicketWorkflowService
 {
     Task<List<Entities.StockTicketWorkflowAction>> GetWorkflowActions();
     Task<List<Entities.StockTicketWorkflowAction>> GetWorkflowActions(Guid cid);
+    Task<StockTicketWorkflow> GetCurrentWorkflowStep(Guid stid, CancellationToken token = default);
     Task<Entities.StockTicket?> GetStockTicket(Guid id, CancellationToken token = default);
-    Task<Entities.StockTicketWorkflow?> GetCurrentWorkflowActionForStockTicket(Guid id, int actid, CancellationToken token = default);
-    Task<(bool success, bool approvalRequired)> TryProcessWorkflow(Models.Commands.ProcessStockTicketWorkflowCommand cmd, CancellationToken token = default);
+    Task<ProcessWorkflowResponse> ProcessWorkflow(Models.Commands.ProcessStockTicketWorkflowCommand cmd, CancellationToken token = default);
 }

@@ -31,9 +31,10 @@ public class StartUp
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<Domain.Models.Handlers.ProcessStockTicketWorkflowHandler>());
         services.RegisterDatabaseService(_config);
         services.AddMapster(maxDepth: 2, withPreserve: false);
+        Config.MapsterConfig.RegisterMapsterConfiguration(services);
         services.AddScoped(typeof(BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services.IRepositoryService<>), typeof(BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services.RepositoryService<>));
 
-        services.AddTransient<WMS.Approval.Domain.Services.IApprovalService, WMS.Approval.Domain.Services.ApprovalService>();
+        services.AddTransient<Domain.Services.IApprovalService, Domain.Services.ApprovalService>();
         services.AddTransient<Domain.Services.IStockTicketWorkflowService, Domain.Services.StockTicketWorkflowService>();
         services.AddTransient<Domain.Services.ICompanyWorkflowService, Domain.Services.CompanyWorkflowService>();
 

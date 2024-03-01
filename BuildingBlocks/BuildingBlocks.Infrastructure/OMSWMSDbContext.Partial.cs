@@ -1,10 +1,25 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
 namespace OMS.WMS.Data;
 
 public partial class OMSWMSDbContext
 {
+    public virtual DbSet<BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse> ProcessWorkflowProcedureResult { get; set; }
+    public virtual DbSet<BuildingBlocks.Domain.Models.Response.GetApprovalsForUserResponse> GetApprovalsForUserResponse { get; set; }
+
+    /// <summary>
+    /// NB! DO NOT REMOVE!
+    /// to prevent overwriting during context regeneration...
+    /// </summary>
+    /// <param name="modelBuilder">modelBuilder instance</param>
+    partial void OnModelCreatingPartial(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse>().HasNoKey();
+        modelBuilder.Entity<BuildingBlocks.Domain.Models.Response.GetApprovalsForUserResponse>().HasNoKey();
+    }
+
     public async Task<T?> GetAsync<T>(Expression<Func<T, bool>> filter) where T : class
     {
         return await this.Set<T>().FirstOrDefaultAsync(filter);

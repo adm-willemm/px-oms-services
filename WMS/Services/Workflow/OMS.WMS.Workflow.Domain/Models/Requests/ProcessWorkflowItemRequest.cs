@@ -1,11 +1,10 @@
 ﻿
 namespace OMS.WMS.Workflow.Domain.Models.Requests;
 
-//public class ProcessWorkflowItemRequest<T> where T : WorkflowActionModel
-//{
-//    public Guid Id { get; set; }
-//    public int ActionId { get; set; }
-//    public Guid UserId { get; set; }
-
-//    public T? ActionModel { get; set; }
-//}
+public class ProcessWorkflowItemRequest
+{
+    public Guid ContextId { get; set; }
+    public int WorkflowActionId { get; set; }
+    public Guid CurrentUserId { get; set; }
+    public System.Text.Json.JsonElement? ActionModel { get; set; }
+}
