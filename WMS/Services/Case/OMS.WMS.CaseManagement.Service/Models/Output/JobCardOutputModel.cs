@@ -104,6 +104,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public Guid? Id { get; set; }
         public Guid? JobCardId { get; set; }
         public int? JobCardStatusId { get; set; }
+        public virtual JobCardStatus? JobCardStatus { get; set; }
         public DateTimeOffset RecordedAt { get; set; }
         public string? OdometerReading { get; set; }
         public string? GPSCoOrdinates { get; set; }
