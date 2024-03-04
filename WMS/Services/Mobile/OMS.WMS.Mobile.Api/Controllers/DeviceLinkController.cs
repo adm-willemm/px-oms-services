@@ -28,12 +28,12 @@ public class DeviceLinkController : ControllerBase
 
     #endregion
 
-    [HttpPost("Initiate/{pid}")]
-    public async Task<IActionResult> Initiate(string pid, CancellationToken token = default)
+    [HttpPost("Initiate")]
+    public async Task<IActionResult> Initiate(InitDeviceLinkRequest request, CancellationToken token = default)
     {
         try
         {
-            var result = await _mediator.Send(new Domain.Models.InitDeviceLinkCommand(Guid.Parse(pid)), token);
+            var result = await _mediator.Send(new Domain.Models.InitDeviceLinkCommand(request), token);
 
             return Ok(new
             {

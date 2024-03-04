@@ -43,15 +43,15 @@ public class DataService : IDataService
     /// <param name="personId"></param>
     /// <param name="token"></param>
     /// <returns></returns>
-    public async Task<Models.PersonDeviceModel> CreateDeviceLink(Guid personId, CancellationToken token = default)
+    public async Task<Models.PersonDeviceModel> CreateDeviceLink(InitDeviceLinkRequest request, CancellationToken token = default)
     {
         using (var transaction = context.Database.BeginTransaction())
         {
             try
             {
                 var dvcLinkStatus = await context.DeviceStatuses.SingleAsync(e => e.Code == "DEV-LNK", token);
-                var person = await context.People.Include(e => e.Companies).SingleAsync(e => e.Id == personId, token);
-                var personWarehouse = await context.Warehouses.SingleOrDefaultAsync(e => e.PersonId == personId, token);
+                var person = await context.People.Include(e => e.Companies).SingleAsync(e => e.Id == request.PersonId, token);
+                var personWarehouse = await context.Warehouses.SingleOrDefaultAsync(e => e.PersonId == request.PersonId, token);
 
                 if (personWarehouse == null)
                 {
@@ -62,15 +62,17 @@ public class DataService : IDataService
                     personWarehouse = new BuildingBlocks.Domain.Entities.Warehouse
                     {
                         Id = Guid.NewGuid(),
-                        PersonId = personId,
+                        PersonId = request.PersonId,
                         Code = person.Id.ToString(),
                         Description = whCaption,
                         GPSLocation = string.Empty,
                         WarehouseTypeId = mobWHType.Id,
-                        ManagerId = personId,
+                        ManagerId = request.PersonId,
                         IsActive = true,
                         Created = DateTimeOffset.Now,
-                        CreatedBy = Guid.Empty
+                        CreatedBy = request.CreatedBy,
+                        Modified = DateTimeOffset.Now,
+                        ModifiedBy = request.ModifiedBy
                     };
 
                     await context.Warehouses.AddAsync(personWarehouse, token);
@@ -79,13 +81,15 @@ public class DataService : IDataService
                 var device = new BuildingBlocks.Domain.Entities.Device
                 {
                     Id = Guid.NewGuid(),
-                    PersonId = personId,
+                    PersonId = request.PersonId,
                     WarehouseId = personWarehouse.Id,
                     DeviceStatusId = dvcLinkStatus.Id,
                     IsActive = true,
                     StatusDescription = dvcLinkStatus.Description,
                     Created = DateTimeOffset.Now,
-                    CreatedBy = Guid.Empty
+                    CreatedBy = request.CreatedBy,
+                    Modified = DateTimeOffset.Now,
+                    ModifiedBy = request.ModifiedBy
                 };
 
                 await context.Devices.AddAsync(device, token);
@@ -95,7 +99,7 @@ public class DataService : IDataService
 
                 return new Models.PersonDeviceModel
                 {
-                    PersonId = personId,
+                    PersonId = request.PersonId,
                     WarehouseId = personWarehouse.Id,
                     DeviceId = device.Id
                 };
@@ -129,7 +133,7 @@ public class DataService : IDataService
                 //  update person with ids-usr-sub
                 person.ids_usr_sub = request.Mapping.ids_usr_sub;
                 person.Modified = DateTimeOffset.Now;
-                person.ModifiedBy = Guid.Empty;
+                person.ModifiedBy = request.ModifiedBy;
                 context.People.Update(person);
 
                 //  upate device record details
@@ -139,7 +143,7 @@ public class DataService : IDataService
                 device.DeviceStatusId = dvcOpStatus.Id;
                 device.StatusDescription = dvcOpStatus.Description;
                 device.Modified = DateTimeOffset.Now;
-                device.ModifiedBy = Guid.Empty;
+                device.ModifiedBy = request.ModifiedBy;
                 device.DeviceName = request.Model.DeviceName;
                 device.DeviceType = request.Model.DeviceType;
                 device.Brand = request.Model.Brand;
