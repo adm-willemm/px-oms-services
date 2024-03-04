@@ -228,6 +228,8 @@ public class GetWarehousesFilter
 
     public Guid? ReferenceId { get; set; } = null;
 
+    public int? ProvinceId { get; set; }
+
     public bool MustApplyFilter()
     {
         return
@@ -237,6 +239,7 @@ public class GetWarehousesFilter
             this.ReferenceId.HasValue && (this.ReferenceId.Value != null) ||
             this.RegionId.HasValue && (this.RegionId.Value != null) ||
             this.WarehouseTypeId.HasValue && (this.WarehouseTypeId.Value != null) ||
+            this.ProvinceId.HasValue && (this.ProvinceId.Value > 0) ||
             this.IsActive.HasValue ||
             this.IsDeleted.HasValue ||
             this.CanReceivePR.HasValue ||

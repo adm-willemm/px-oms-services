@@ -146,6 +146,11 @@ public class WarehouseService : IWarehouseService
             predicate = predicate.And(e => e.Region != null && e.Region.Description.Contains(filter.RegionName));
         }
 
+        if (filter.ProvinceId.HasValue && filter.ProvinceId.Value > 0)
+        {
+            predicate = predicate.And(e => e.Region.Province != null && e.Region.Province.Id == filter.ProvinceId.Value);
+        }
+
         return predicate;
     }
 
