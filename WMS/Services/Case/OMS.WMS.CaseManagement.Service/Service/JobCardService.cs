@@ -142,7 +142,7 @@ public sealed class JobCardService : IJobCardService
                                                 .Include(e => e.JobCardCaseDetail)
                                                 .Include(e => e.JobCardType)
                                                 .Include(e => e.JobCardStatusChanges)
-                                                .Include(e => e.JobCardOperatingTimes));
+                                                .Include(e => e.JobCardOperatingTimes).ThenInclude(e => e.JobCardStatus));
 
     public async Task<PageData<JobCard>> GetJobCardsByFilterAsync(GetJobCardByFiltersInputModel filters) 
     {
