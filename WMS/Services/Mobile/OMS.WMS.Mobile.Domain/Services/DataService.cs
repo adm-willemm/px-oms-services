@@ -124,26 +124,32 @@ public class DataService : IDataService
         {
             try
             {
-                var dvcOpStatus = await context.DeviceStatuses.SingleAsync(e => e.Code == "OP", token);
-                var person = await context.People.SingleAsync(e => e.Id == request.Model.PersonId);
+                var dvcOpStatus = await context.DeviceStatuses.FirstOrDefaultAsync(e => e.Code == "OP", token);
+                var person = await context.People.FirstOrDefaultAsync(e => e.Id == request.Model.PersonId);
                 var device = await context.Devices
                                         .Include(e => e.DeviceStatus)
-                                        .SingleAsync(e => e.Id == request.Mapping.DeviceId && e.PersonId == request.Mapping.PersonId && e.DeviceStatus.Code == "DEV-LNK");
+                                        .FirstOrDefaultAsync(e => e.Id == request.Mapping.DeviceId && e.PersonId == request.Mapping.PersonId && e.DeviceStatus.Code == "DEV-LNK");
 
                 //  update person with ids-usr-sub
                 person.ids_usr_sub = request.Mapping.ids_usr_sub;
                 person.Modified = DateTimeOffset.Now;
-                person.ModifiedBy = request.ModifiedBy;
+                person.ModifiedBy = request.Model.ModifiedBy;
                 context.People.Update(person);
 
-                //  upate device record details
+                //  update device record details
+
+                var createdBy = device.CreatedBy;
+                var created = device.Created;
+
                 request.Adapt(device);
                 //device.Id = request.Mapping.DeviceId;
                 device.DeviceId = request.Model.DeviceId;
                 device.DeviceStatusId = dvcOpStatus.Id;
                 device.StatusDescription = dvcOpStatus.Description;
+                device.Created = created;
+                device.CreatedBy = createdBy;
                 device.Modified = DateTimeOffset.Now;
-                device.ModifiedBy = request.ModifiedBy;
+                device.ModifiedBy = request.Model.ModifiedBy;
                 device.DeviceName = request.Model.DeviceName;
                 device.DeviceType = request.Model.DeviceType;
                 device.Brand = request.Model.Brand;
