@@ -18,7 +18,7 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
     {
         var instance = await _retailerService.GetRetailerTellerByTellerNumber(command.model.TellerNumber);
         if (instance != null)
-            return OMSResponse.RecordExistsConflictResponse(instance.Adapt<RetailerTellerDto>(), "Retailer Teller already exists!");
+            return OMSResponse.CustomResponse(false, instance.Adapt<RetailerTellerDto>(), "Retailer Teller already exists!");
 
         var model = command.model.Adapt<RetailerTeller>();
         model.Id = Guid.NewGuid();
