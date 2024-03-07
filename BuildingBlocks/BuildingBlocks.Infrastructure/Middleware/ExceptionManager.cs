@@ -39,7 +39,7 @@ namespace BuildingBlocks.Infrastructure.Middleware
                             {
                                 // Handle other exceptions
                                 await context.Response.WriteAsync(
-                                    OMSResponse.ExceptionResponse("Unable to process your request at this time.").ToString());
+                                    OMSResponse.ExceptionResponse(exception.Message).ToString());
                             }
                         }
                     });
