@@ -14,7 +14,7 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
     }
 
     public async Task<OMSResponse> Handle(CreateTerminalCommand command, CancellationToken cancellationToken)
-    {
+    {        
         var validationResult = new CreateTerminalRequestValidator().Validate(command.model);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
@@ -25,7 +25,7 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
 
         var model = command.model.Adapt<RetailerTerminal>();
         model.Id = Guid.NewGuid();
-
+        model.TerminalNumber = command.model.RetailerId;
         instance = await _retailerService.CreateRetailerTerminal(model);
         if (instance != null)
             return OMSResponse.SuccessResponse(instance.Adapt<RetailerTerminalDto>());

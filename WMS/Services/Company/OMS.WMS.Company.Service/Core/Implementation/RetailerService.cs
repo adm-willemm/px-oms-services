@@ -104,7 +104,8 @@ public class RetailerService : IRetailerService
     }
         
     public async Task<RetailerTeller> CreateRetailerTeller(RetailerTeller model)
-    {
+    {        
+        model.TellerNumber = _context.RetailerTellers.Select(u => OMSWMSDbContext.fn_GetNextTellerNumber(model.TellerNumber)).FirstOrDefault();         
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
         return await _repositoryTeller.InsertAsync(model);
     }        
@@ -126,6 +127,8 @@ public class RetailerService : IRetailerService
 
     public async Task<RetailerTerminal> CreateRetailerTerminal(RetailerTerminal model)
     {
+        //Add the functionality to add the Terminal number
+        model.TerminalNumber = _context.RetailerTellers.Select(u => OMSWMSDbContext.fn_GetNextTerminalNumber(model.TerminalNumber)).FirstOrDefault(); 
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
         return await _repositoryTerminal.InsertAsync(model);
     }        
