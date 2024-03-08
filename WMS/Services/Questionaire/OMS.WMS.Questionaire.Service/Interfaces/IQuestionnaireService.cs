@@ -12,5 +12,6 @@ namespace OMS.WMS.Questionnaire.Service.Interfaces
         Task<bool> DeleteQuestionnaire(BuildingBlocks.Domain.Entities.Questionnaire questionnaire);
         Task<QuestionSection> CreateQuestionnaireSection(QuestionSection questionSection);
         Task<IEnumerable<QuestionSection>> GetQuestionnaireSections(Guid questionnaireId);
+        Task<IEnumerable<BuildingBlocks.Domain.Entities.Questionnaire>> GetQuestionnairesByJobCardTypeId(int jobCardTypeId);
     }
 }

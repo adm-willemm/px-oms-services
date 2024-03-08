@@ -72,5 +72,13 @@ namespace OMS.WMS.Questionaire.Controllers
             var response = await _mediator.Send(new GetQuestionnaireSectionsQuery(questionnaireId));
             return StatusCode(response.ResponseCode, response);
         }
+
+        [Produces("application/json")]
+        [HttpGet, Route("GetQuestionnairesByJobcardTypeId/{jobcardTypeId}")]
+        public async Task<IActionResult> GetQuestionnairesByJobcardTypeId(int jobcardTypeId)
+        {
+            var response = await _mediator.Send(new GetQuestionnairesByJobcardTypeIdQuery(jobcardTypeId));
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

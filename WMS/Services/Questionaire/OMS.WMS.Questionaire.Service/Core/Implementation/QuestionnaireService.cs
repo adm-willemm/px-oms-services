@@ -113,5 +113,8 @@ namespace OMS.WMS.Questionnaire.Service.Core.Implementation
 
         public async Task<IEnumerable<QuestionSection>> GetQuestionnaireSections(Guid questionnaireId)
             => await _questionSectionRespository.GetAsync(filter: e => e.QuestionnaireId == questionnaireId);
+
+        public async Task<IEnumerable<BuildingBlocks.Domain.Entities.Questionnaire>> GetQuestionnairesByJobCardTypeId(int jobCardTypeId)
+            => await _repositoryService.GetAsync(filter: e => e.JobCardTypeId == jobCardTypeId);
     }
 }
