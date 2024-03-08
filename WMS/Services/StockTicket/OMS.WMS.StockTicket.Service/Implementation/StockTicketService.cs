@@ -219,6 +219,11 @@ public class StockTicketService : IStockTicketService
         if (stockTicketItem == null)
             throw new ArgumentNullException(nameof(stockTicketItem));
 
+        var inventory = context.Inventories.Where(a => a.Id == stockTicketItem.InventoryId).FirstOrDefault();
+
+        if (inventory != null && inventory.QtyOnHand < stockTicketItem.Quantity)
+            throw new Exception("Quantity on hand is less than quantity requested");
+
         stockTicketItem.Id = Guid.NewGuid();
         stockTicketItem.IsActive = true;
 
