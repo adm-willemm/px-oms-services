@@ -104,4 +104,16 @@ public partial class OMSWMSDbContext
 
     #endregion
 
+    [DbFunction("fn_GetNextTellerNumber", "dbo")]
+    public static string fn_GetNextTellerNumber(string input)
+    {
+        throw new NotImplementedException();
+    }
+
+    [DbFunction("fn_GetNextTerminalNumber", "dbo")]
+    public static string fn_GetNextTerminalNumber(string input)
+    {
+        throw new NotImplementedException();
+    }
+
 }

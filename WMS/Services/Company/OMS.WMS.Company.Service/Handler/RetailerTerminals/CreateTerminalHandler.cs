@@ -14,7 +14,7 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
     }
 
     public async Task<OMSResponse> Handle(CreateTerminalCommand command, CancellationToken cancellationToken)
-    {        
+    {
         var validationResult = new CreateTerminalRequestValidator().Validate(command.model);
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
@@ -23,13 +23,36 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
         if (instance != null)
             return OMSResponse.CustomResponse(false, instance.Adapt<RetailerTerminalDto>(), CustomResponseMessages.AlreadyExists("Terminal"));
 
-        var model = command.model.Adapt<RetailerTerminal>();
-        model.Id = Guid.NewGuid();
-        model.TerminalNumber = command.model.RetailerId;
-        instance = await _retailerService.CreateRetailerTerminal(model);
+        var model = command.model.Adapt<RetailerTerminal>();        
+
+        for (int i = command.model.FromId; i <= command.model.ToId; i++)
+        {
+
+            if (i.ToString().Length < 2)
+            {
+                var item = await _retailerService.GetRetailerTerminalByTerminalNumber(command.model.RetailerId + "0" + i);
+                if (item == null)
+                {
+                    model.Id = Guid.NewGuid();
+                    model.TerminalNumber = command.model.RetailerId + "0" + i;
+                    instance = await _retailerService.CreateRetailerTerminal(model);
+                }
+            }
+            else
+            {
+                var item = await _retailerService.GetRetailerTerminalByTerminalNumber(command.model.RetailerId + i);
+                if (item == null)
+                {
+                    model.Id = Guid.NewGuid();                    
+                    model.TerminalNumber = command.model.RetailerId + i;
+                    instance = await _retailerService.CreateRetailerTerminal(model);
+                }                    
+            }                                        
+        }
+
         if (instance != null)
             return OMSResponse.SuccessResponse(instance.Adapt<RetailerTerminalDto>());
-
-        return OMSResponse.CustomResponse(false);
+        else
+            return OMSResponse.CustomResponse(true, message: "All items have been created already");
     }
 }

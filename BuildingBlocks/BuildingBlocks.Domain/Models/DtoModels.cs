@@ -1408,6 +1408,8 @@ public class RetailerTellerDto : BaseDtoType<RetailerTellerDto, Entities.Retaile
     public string? TellerNumber { get; set; } = null!;
     public string? RetailerId { get; set;} = null!;
     public int TellerTypeId { get; set; } = 0!;
+    public int FromId { get; set; } = 0;
+    public int ToId { get; set; } = 0;
     public string TemplateName { get; set; } = null!;
     public string DefaultLangCode { get; set; } = null!;
     public string FinancialClass { get; set; } = null!;
@@ -1426,6 +1428,8 @@ public class RetailerTerminalDto : BaseDtoType<RetailerTerminalDto, Entities.Ret
     public Guid? RetailerTellerId { get; set; }
     public string? RetailerId { get; set; } = null!;
     public string? TerminalNumber { get; set; } = null!;
+    public int FromId { get; set; } = 0!;
+    public int ToId { get; set; } = 0!;
     public string TemplateName { get; set; } = null!;
     public int FinancialClassId { get; set; }
     public int CommissionClassId { get; set; }
