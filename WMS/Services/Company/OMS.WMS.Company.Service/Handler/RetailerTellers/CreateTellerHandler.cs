@@ -24,10 +24,34 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
         model.Id = Guid.NewGuid();
         model.TellerNumber = command.model.RetailerId;
 
-        instance = await _retailerService.CreateRetailerTeller(model);
+        for (int i = command.model.FromId; i <= command.model.ToId; i++)
+        {
+
+            if (i.ToString().Length < 2)
+            {
+                var item = await _retailerService.GetRetailerTellerByTellerNumber(command.model.RetailerId + "0" + i);
+                if (item == null)
+                {
+                    model.Id = Guid.NewGuid();
+                    model.TellerNumber = command.model.RetailerId + "0" + i;
+                    instance = await _retailerService.CreateRetailerTeller(model);
+                }
+            }
+            else
+            {
+                var item = await _retailerService.GetRetailerTellerByTellerNumber(command.model.RetailerId + i);
+                if (item == null)
+                {
+                    model.Id = Guid.NewGuid();
+                    model.TellerNumber = command.model.RetailerId + i;
+                    instance = await _retailerService.CreateRetailerTerminal(model);
+                }
+            }
+        }
+
         if (instance != null)
             return OMSResponse.SuccessResponse(instance.Adapt<RetailerTellerDto>());
-
-        return OMSResponse.CustomResponse(false);
+        else
+            return OMSResponse.CustomResponse(true, message: "All items have been created already");
     }
 }
