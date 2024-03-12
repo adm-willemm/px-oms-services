@@ -44,7 +44,7 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
                 {
                     model.Id = Guid.NewGuid();
                     model.TellerNumber = command.model.RetailerId + i;
-                    instance = await _retailerService.CreateRetailerTerminal(model);
+                    instance = await _retailerService.CreateRetailerTeller(model);
                 }
             }
         }
