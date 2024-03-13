@@ -122,6 +122,44 @@ public class CompanyService : ICompanyService
                 };
                 await _context.RetailerProfiles.AddAsync(retailerProfile);
 
+                //Add the default tellers
+                for (int i = 0; i <= 1; i++)
+                {
+                    var retailerTeller = new RetailerTeller()
+                    {
+                        CompanyId = model.Id,
+                        Created = DateTime.Now,
+                        CreatedBy = model.CreatedBy,
+                        DefaultLangCode = "en",
+                        FinancialClass = "3",
+                        IsSST = true,
+                        TellerTypeId = 1,
+                        TellerNumber = retailerProfile.RetailerId + "0" + i.ToString()
+                    };
+
+                    await _context.RetailerTellers.AddAsync(retailerTeller);
+                }
+
+                //Add the default terminals
+                for (int i = 0; i <= 1; i++)
+                {
+                    var retailerTerminal = new RetailerTerminal()
+                    {
+                        CompanyId = model.Id,
+                        Created = DateTime.Now,
+                        TemplateName = "Teller",
+                        FinancialClassId = 4,
+                        CommissionClassId = 1,
+                        ActivationDate = DateTime.Now,
+                        CreatedBy = model.CreatedBy,
+                        IsActive = false,
+                        RetailerTellerId = new Guid(),
+                        TerminalNumber = retailerProfile.RetailerId + "0" + i.ToString()                                               
+                    };
+
+                    await _context.RetailerTerminals.AddAsync(retailerTerminal);
+                }
+
                 var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "RET");
                 _context.Warehouses.Add(new Warehouse()
                 {
@@ -247,10 +285,10 @@ public class CompanyService : ICompanyService
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
 
-                if (countOfSavedEntities == 5)
-                {
+                if (countOfSavedEntities == 5)                
+                    return model;                
+                else if (countOfSavedEntities == 9)
                     return model;
-                }
             }
         }
 
