@@ -38,7 +38,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<BarcodeType> BarcodeTypes { get; set; }
 
-    public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }
+    public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }    
 
     public virtual DbSet<CRMCase> CRMCases { get; set; }
 
@@ -96,7 +96,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CompanyApprovalHeader> CompanyApprovalHeaders { get; set; }
 
-    public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
+    public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }   
 
     public virtual DbSet<CompanyDeltaSynch> CompanyDeltaSynches { get; set; }
 
@@ -142,7 +142,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<DocumentType> DocumentTypes { get; set; }
 
-    public virtual DbSet<EventType> EventTypes { get; set; }
+    public virtual DbSet<EventType> EventTypes { get; set; } 
 
     public virtual DbSet<FinancialClass> FinancialClasses { get; set; }
 
@@ -233,6 +233,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<RetailerType> RetailerTypes { get; set; }
 
     public virtual DbSet<Route> Routes { get; set; }
+
+    public virtual DbSet<SequenceNumber> SequenceNumbers { get; set; }
 
     public virtual DbSet<StockAdjustmentHeader> StockAdjustmentHeaders { get; set; }
 
@@ -1088,7 +1090,7 @@ public partial class OMSWMSDbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyBankDetail_Company");
         });
-
+       
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
         {
             entity.ToTable("CompanyDeltaSynch", "crm");
@@ -2162,7 +2164,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CountryId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Province_Country");
-        });
+        });      
 
         modelBuilder.Entity<PushNotification>(entity =>
         {
@@ -2515,6 +2517,15 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<SequenceNumber>(entity =>
+        {
+            entity.ToTable("SequenceNumber", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
@@ -3247,11 +3258,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
         });
-
         OnModelCreatingPartial(modelBuilder);
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
-
-    
 }
