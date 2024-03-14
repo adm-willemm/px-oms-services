@@ -23,6 +23,7 @@ public interface ICompanyService
     //Task<IEnumerable<CompanyContactPerson>> GetAllCompanyContacts(Guid companyId);
     Task<IEnumerable<CompanyType>> GetCompanyTypes();
     Task<IEnumerable<BusinessCategory>> GetBusinessCategories();
+    Task<IEnumerable<SequenceNumber>> GetSequenceNumbers();
     Task<IEnumerable<CompanyStatus>> GetCompanyStatuses();
 
     Task<Bank> GetBankById(int id);

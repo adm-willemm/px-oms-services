@@ -742,6 +742,12 @@ public class CompanyService : ICompanyService
                 .Any(x => x.Id == personId)).ToList();
         return companies;
     }
+    public async Task<IEnumerable<SequenceNumber>> GetSequenceNumbers()
+    {
+        List<SequenceNumber> sequenceNumbers = await _context.SequenceNumbers.OrderBy(a => a.Id).ToListAsync();
+        return sequenceNumbers;
+    }
+
     private static Expression<Func<CompanyDocument, bool>> BuildFilterParams(GetCompanyDocumentsFilter filter)
     {
         if (filter == null || !filter.MustApplyFilter())
@@ -805,4 +811,5 @@ public class CompanyService : ICompanyService
         return predicate;
     }
 
+    
 }
