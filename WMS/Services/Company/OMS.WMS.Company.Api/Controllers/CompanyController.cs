@@ -139,4 +139,11 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new SaveCompanyDeltaCommand(dataSync));
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpGet, Route("GetSequenceNumbers")]
+    public async Task<IActionResult> GetSequenceNumbers()
+    {
+        var response = await _mediator.Send(new GetSequenceNumbersQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
 }
