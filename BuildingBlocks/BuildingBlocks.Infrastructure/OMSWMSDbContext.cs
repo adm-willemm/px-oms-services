@@ -38,7 +38,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<BarcodeType> BarcodeTypes { get; set; }
 
-    public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }    
+    public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }
 
     public virtual DbSet<CRMCase> CRMCases { get; set; }
 
@@ -96,7 +96,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CompanyApprovalHeader> CompanyApprovalHeaders { get; set; }
 
-    public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }   
+    public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
 
     public virtual DbSet<CompanyDeltaSynch> CompanyDeltaSynches { get; set; }
 
@@ -142,7 +142,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<DocumentType> DocumentTypes { get; set; }
 
-    public virtual DbSet<EventType> EventTypes { get; set; } 
+    public virtual DbSet<EventType> EventTypes { get; set; }
 
     public virtual DbSet<FinancialClass> FinancialClasses { get; set; }
 
@@ -297,6 +297,10 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<UOMCategory> UOMCategories { get; set; }
 
     public virtual DbSet<UserProfile> UserProfiles { get; set; }
+
+    public virtual DbSet<WHTClass> WHTClasses { get; set; }
+
+    public virtual DbSet<WHTType> WHTTypes { get; set; }
 
     public virtual DbSet<Warehouse> Warehouses { get; set; }
 
@@ -981,6 +985,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.RouteId)
                 .HasConstraintName("FK_Company_Route");
 
+            entity.HasOne(d => d.WHTClass).WithMany(p => p.Companies)
+                .HasForeignKey(d => d.WHTClassId)
+                .HasConstraintName("FK_Company_WHTClass");
+
             entity.HasMany(d => d.CompanyPersons).WithMany(p => p.Companies)
                 .UsingEntity<Dictionary<string, object>>(
                     "CompanyPerson",
@@ -1090,7 +1098,7 @@ public partial class OMSWMSDbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyBankDetail_Company");
         });
-       
+
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
         {
             entity.ToTable("CompanyDeltaSynch", "crm");
@@ -2164,7 +2172,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CountryId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Province_Country");
-        });      
+        });
 
         modelBuilder.Entity<PushNotification>(entity =>
         {
@@ -3079,6 +3087,31 @@ public partial class OMSWMSDbContext : DbContext
         modelBuilder.Entity<UserProfile>(entity =>
         {
             entity.ToTable("UserProfile", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<WHTClass>(entity =>
+        {
+            entity.ToTable("WHTClass", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.WHTValAmount).HasDefaultValueSql("((0.00))");
+            entity.Property(e => e.WHTWagerAmount).HasDefaultValueSql("((0.00))");
+
+            entity.HasOne(d => d.WHTType).WithMany(p => p.WHTClasses)
+                .HasForeignKey(d => d.WHTTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_WHTClass_WHTType");
+        });
+
+        modelBuilder.Entity<WHTType>(entity =>
+        {
+            entity.ToTable("WHTType", "crm");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");

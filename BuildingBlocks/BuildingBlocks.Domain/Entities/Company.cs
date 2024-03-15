@@ -39,6 +39,12 @@ public partial class Company
 
     public string TaxName { get; set; } = null!;
 
+    public int? WHTClassId { get; set; }
+
+    public DateTimeOffset? WHTFromDate { get; set; }
+
+    public DateTimeOffset? WHTToDate { get; set; }
+
     public string MerchantId { get; set; } = null!;
 
     public string? HeadOfficeCompId { get; set; }
@@ -138,6 +144,8 @@ public partial class Company
     public virtual Route? Route { get; set; }
 
     public virtual Supplier? Supplier { get; set; }
+
+    public virtual WHTClass? WHTClass { get; set; }
 
     public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 
