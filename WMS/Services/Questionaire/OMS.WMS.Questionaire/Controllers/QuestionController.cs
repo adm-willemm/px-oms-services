@@ -58,5 +58,21 @@ namespace OMS.WMS.Questionnaire.Controllers
             var response = await _mediator.Send(new CreateQuestionResponseCommand(questionResponse));
             return StatusCode(response.ResponseCode, response);
         }
+
+        [Produces("application/json")]
+        [HttpPost, Route("CreateQuestionResponsesBulk")]
+        public async Task<IActionResult> CreateQuestionResponses([FromBody] List<QuestionResponseDto> questionResponse)
+        {
+            var response = await _mediator.Send(new CreateQuestionResponsesBulkCommand(questionResponse));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [Produces("application/json")]
+        [HttpPost, Route("GetQuestionResponses")]
+        public async Task<IActionResult> GetQuestionResponses(Guid createdBy, Guid jobcardId)
+        {
+            var response = await _mediator.Send(new GetQuestionResponsesQuery(createdBy, jobcardId));
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

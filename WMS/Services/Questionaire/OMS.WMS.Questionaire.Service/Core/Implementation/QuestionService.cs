@@ -22,13 +22,15 @@ namespace OMS.WMS.Questionnaire.Service.Core.Implementation
         private readonly OMSWMSDbContext _context;
         private readonly IRepositoryService<Question> _repositoryService;  
         private readonly IRepositoryService<Response> _responseService;
+        private readonly IRepositoryService<QuestionResponse> _questionResponseService;
 
         public QuestionService(OMSWMSDbContext context, IRepositoryService<Question> repositoryService,
-            IRepositoryService<Response> responseService)
+            IRepositoryService<Response> responseService, IRepositoryService<QuestionResponse> questionResponseService)
         {
             _repositoryService = repositoryService;
             _context = context;
             _responseService = responseService;
+            _questionResponseService = questionResponseService;
         }
         public async Task<PageData<Question>> GetAllQuestions(PaginationModel Pagination, GetQuestionFilter filter, CancellationToken token = default)
         {
@@ -119,6 +121,22 @@ namespace OMS.WMS.Questionnaire.Service.Core.Implementation
             await _context.QuestionResponses.AddAsync(questionResponse);
             await _context.SaveChangesAsync();
             return questionResponse;
+        }
+
+        public async Task<IEnumerable<QuestionResponse>> CreateQuestionResponses(IEnumerable<QuestionResponse> questionResponses)
+        {
+            if (questionResponses == null && questionResponses!.Count() > 0)
+            {
+                await _context.QuestionResponses.AddRangeAsync(questionResponses!);
+                await _context.SaveChangesAsync();
+            }
+            return questionResponses!;
+        }
+
+        public async Task<IEnumerable<QuestionResponse>> GetQuestionResponses(Guid createdBy, Guid jobCardId)
+        {
+            var question = await _questionResponseService.GetAsync(x => x.CreatedBy == createdBy && x.JobCardId == jobCardId);
+            return question.ToList();
         }
     }
 }
