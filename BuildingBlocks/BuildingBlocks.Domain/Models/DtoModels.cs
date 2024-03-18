@@ -1221,6 +1221,7 @@ public class QuestionResponseDto : BaseDtoType<QuestionResponseDto, Entities.Que
 {
     public Guid QuestionId { get; set; }
     public Guid QuestionnaireResponseId { get; set; }
+    public Guid JobCardId { get; set; }
     public string Description { get; set; } = null!;
 
     [JsonIgnore]
