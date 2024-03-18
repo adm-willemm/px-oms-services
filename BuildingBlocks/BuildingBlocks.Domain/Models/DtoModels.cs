@@ -146,6 +146,9 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public string? HeadOfficeCompId { get; set; }
     public string? SequenceNumber { get; set; }
     public string LibraryDir { get; set; } = null!;
+    public int? WHTClassId { get; set; }
+    public DateTimeOffset? WHTFromDate { get; set; }
+    public DateTimeOffset? WHTToDate { get; set; }
     public bool BBBEECertificate { get; set; }
     public bool BBBEEAffidavit { get; set; }
     public int BBBEECertificateLevel { get; set; }
@@ -1853,6 +1856,16 @@ public class WarehouseTypeDto : BaseDtoReferenceType<WarehouseTypeDto, Entities.
     public IList<StockTicketWorkflowDto> StockTicketWorkflows { get; set; } = new List<StockTicketWorkflowDto>();
     [JsonIgnore]
     public List<WarehouseDto> Warehouses { get; set; } = new List<WarehouseDto>();
+}
+
+public partial class WHTClassDto : BaseDtoReferenceType<WHTClassDto, Entities.WHTClass>
+{
+    public int WHTTypeId { get; set; }
+    public double WHTWagerAmount { get; set; }
+    public double WHTValAmount { get; set; }
+}
+public partial class WHTTypeDto : BaseDtoReferenceType<WHTTypeDto, Entities.WHTType>
+{
 }
 public class WorkflowDto : BaseDtoType<WorkflowDto, Entities.Workflow>
 {
