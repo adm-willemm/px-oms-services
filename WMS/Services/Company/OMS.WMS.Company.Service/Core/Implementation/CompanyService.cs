@@ -15,6 +15,7 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Domain.Enums;
 using System.ComponentModel.Design;
 using System.Data.Common;
+using OMS.WMS.Company.Data.Responses.Retailers;
 
 public class CompanyService : ICompanyService
 {
@@ -33,6 +34,9 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<CompanyDocument> _companyDocumentService;    
     private ICompanyDeltaService _companyDeltaService;
 
+    private readonly IRepositoryService<WHTClass> _whtClassService;
+    private readonly IRepositoryService<WHTType> _whtTypeService;
+
     public CompanyService(
             OMSWMSDbContext context,
             IRepositoryService<Company> repositoryService,
@@ -45,7 +49,9 @@ public class CompanyService : ICompanyService
             IRepositoryService<BankBranch> bankBranchService,
             IRepositoryService<CompanyBankDetail> companyBankDetailService,
             IRepositoryService<CompanyDocument> companyDocumentService,            
-            ICompanyDeltaService companyDeltaService)
+            ICompanyDeltaService companyDeltaService,
+            IRepositoryService<WHTClass> whtClassService,
+            IRepositoryService<WHTType> whtTypeService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -59,6 +65,8 @@ public class CompanyService : ICompanyService
         _businessCategoriesService = businessCategoriesService;
         _companyDocumentService = companyDocumentService;
         _companyDeltaService = companyDeltaService;
+        _whtClassService = whtClassService;
+        _whtTypeService = whtTypeService;
     }
 
     public async Task<Company> CreateCompany(Company model)
@@ -811,5 +819,13 @@ public class CompanyService : ICompanyService
         return predicate;
     }
 
-    
+    public async Task<IEnumerable<WHTClassTypeResponse>> GetAllWHTClassWHTType(CancellationToken token = default)
+    {
+          var r = await (from type in _context.WHTTypes
+                   join cls in _context.WHTClasses on type.Id equals cls.WHTTypeId
+            orderby type.SortId, cls.SortId
+            select new WHTClassTypeResponse { Id = cls.Id, WHTTypeId = type.Id, WHTCode = type.Code, Code = cls.Code, Description = cls.Description, WHTWagerAmount = cls.WHTWagerAmount, WHTValAmount = cls.WHTValAmount }).ToListAsync();
+        return r;
+    }
+
 }
