@@ -3,6 +3,7 @@ namespace OMS.WMS.Company.Service.Core.Interfaces;
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using OMS.WMS.Company.Data.Filters;
+using OMS.WMS.Company.Data.Responses.Retailers;
 
 public interface ICompanyService
 {
@@ -52,4 +53,6 @@ public interface ICompanyService
     Task<PageData<CompanyDocument>> GetAllCompanyDocuments(PaginationModel pagination, GetCompanyDocumentsFilter filter, CancellationToken token = default);
 
     Task<IEnumerable<Company>> GetCompaniesByPersonId(Guid personId);
+
+    Task<IEnumerable<WHTClassTypeResponse>> GetAllWHTClassWHTType(CancellationToken token = default);
 }

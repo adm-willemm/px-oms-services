@@ -6,6 +6,7 @@ namespace OMS.WMS.Company.Api.Controllers;
 
 using BuildingBlocks.Domain.Models;
 using Data.Requests;
+using OMS.WMS.Company.Service.Query.Retailer;
 using Service.Command.Company;
 using Service.Query.Company;
 using Utilities.Service.Extensions;
@@ -144,6 +145,13 @@ public class CompanyController : ControllerBase
     public async Task<IActionResult> GetSequenceNumbers()
     {
         var response = await _mediator.Send(new GetSequenceNumbersQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllWHTClassesWHTType")]
+    public async Task<IActionResult> GetAllWHTClassesWHTType()
+    {
+        var response = await _mediator.Send(new GetAllWHTClassesWHTTypeQuery());
         return StatusCode(response.ResponseCode, response);
     }
 }
