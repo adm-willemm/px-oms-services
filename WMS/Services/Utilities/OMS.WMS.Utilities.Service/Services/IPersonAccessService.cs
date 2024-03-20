@@ -1,4 +1,5 @@
 ﻿
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Request;
 
 namespace OMS.WMS.Utilities.Service.Services;
@@ -10,4 +11,6 @@ public interface IPersonAccessService
     Task<bool> UpdatePersonSub(UpdatePersonSubRequest request, CancellationToken token = default);
     Task<PageData<AccessLookUpModel>> GetAccessListForPerson(GetPersonAccessListRequest request, CancellationToken token = default);
     Task<bool> ModifyPersonAccessAsync(Models.PersonAccessModifyRequest request, CancellationToken token = default);
+
+    Task<IEnumerable<RoleClaimDto>> GetRoleClaims(string roleName, string connectionString);
 }

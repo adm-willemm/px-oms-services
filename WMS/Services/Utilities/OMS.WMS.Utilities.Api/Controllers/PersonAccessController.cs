@@ -1,4 +1,6 @@
 ﻿
+using OMS.WMS.Utilities.Query;
+
 namespace OMS.WMS.Utilities.Api.Controllers;
 
 [Route("api/[controller]")]
@@ -6,9 +8,12 @@ namespace OMS.WMS.Utilities.Api.Controllers;
 public class PersonAccessController : ControllerBase
 {
     private readonly MediatR.IMediator _mediator;
-    public PersonAccessController(MediatR.IMediator mediator)
+    private readonly IConfiguration _configuration;
+
+    public PersonAccessController(MediatR.IMediator mediator, IConfiguration configuration)
     {
         _mediator = mediator;
+        _configuration = configuration; 
     }
 
     /// <summary>
@@ -57,6 +62,15 @@ public class PersonAccessController : ControllerBase
     public async Task<IActionResult> ModifyForPerson([FromBody] Service.Models.PersonAccessModifyRequest request, CancellationToken token = default)
     {
         var response = await _mediator.Send(new Service.Infrastructure.Commands.ModifyPersonAccessCommand(request), token);
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet("GetRoleClaims")]
+    public async Task<IActionResult> GetRoleClaims(string roleName)
+    {
+        string conn = _configuration.GetConnectionString("ids-conn");
+        var response = await _mediator.Send(new GetRoleClaimsQuery(roleName, conn));
+        
         return StatusCode(response.ResponseCode, response);
     }
 }

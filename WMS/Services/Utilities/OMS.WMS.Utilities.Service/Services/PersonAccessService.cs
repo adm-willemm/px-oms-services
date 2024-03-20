@@ -9,13 +9,16 @@ using System.Xml.Serialization;
 namespace OMS.WMS.Utilities.Service.Services;
 
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Request;
 using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Mapster;
+using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Utilities.Service.Models;
+using System.Data.SqlClient;
 using Entities = BuildingBlocks.Domain.Entities;
 using Filters = BuildingBlocks.Domain.Filters;
 
@@ -232,6 +235,54 @@ public class PersonAccessService : IPersonAccessService
         catch (Exception ex)
         {
             throw;
+        }
+    }
+
+    public async Task<IEnumerable<RoleClaimDto>> GetRoleClaims(string roleName, string connectionString)
+    {
+        SqlConnection conn = null;
+        try
+        {            
+
+            if (!string.IsNullOrEmpty(connectionString))
+            {
+                List<RoleClaimDto> roleClaimDtos = new List<RoleClaimDto>();
+
+                conn = new SqlConnection(connectionString);
+                SqlCommand sqlCommand = new SqlCommand("SELECT RC.* FROM Roles R JOIN RoleClaims RC on R.Id = RC.RoleId WHERE R.Name LIKE '%' + @RoleName + '%'", conn);
+                sqlCommand.Parameters.AddWithValue("@RoleName", roleName);
+                if (conn.State != ConnectionState.Open)
+                {
+                    conn.Open();
+                }
+
+                SqlDataReader adapter = await sqlCommand.ExecuteReaderAsync();
+
+                while (adapter.Read())
+                {
+                    RoleClaimDto dto = new RoleClaimDto();
+                    dto.Id = int.Parse(adapter["Id"].ToString());
+                    dto.ClaimType = adapter["ClaimType"].ToString();
+                    dto.RoleId = Guid.Parse(adapter["RoleId"].ToString());
+                    dto.ClaimValue = adapter["ClaimValue"].ToString();
+
+                    roleClaimDtos.Add(dto);
+                }
+
+                return roleClaimDtos;
+            }
+
+            return null;
+        }
+        catch
+        { throw; }
+        finally
+        {
+            if(conn != null && conn.State != ConnectionState.Closed)
+            {
+                conn.Close();
+                conn.Dispose();
+            }
         }
     }
 }
