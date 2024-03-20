@@ -12,5 +12,5 @@ public interface IPersonAccessService
     Task<PageData<AccessLookUpModel>> GetAccessListForPerson(GetPersonAccessListRequest request, CancellationToken token = default);
     Task<bool> ModifyPersonAccessAsync(Models.PersonAccessModifyRequest request, CancellationToken token = default);
 
-    Task<IEnumerable<RoleClaimDto>> GetRoleClaims(string roleName, string connectionString);
+    Task<IEnumerable<RoleClaimDto>> GetRoleClaims(List<string> roleName, string connectionString);
 }

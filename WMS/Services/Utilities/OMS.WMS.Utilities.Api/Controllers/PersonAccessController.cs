@@ -65,8 +65,8 @@ public class PersonAccessController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
-    [HttpGet("GetRoleClaims")]
-    public async Task<IActionResult> GetRoleClaims(string roleName)
+    [HttpPost("GetRoleClaims")]
+    public async Task<IActionResult> GetRoleClaims([FromBody] List<string> roleName)
     {
         string conn = _configuration.GetConnectionString("ids-conn");
         var response = await _mediator.Send(new GetRoleClaimsQuery(roleName, conn));
