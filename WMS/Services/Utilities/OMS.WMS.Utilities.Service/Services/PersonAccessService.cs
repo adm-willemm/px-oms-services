@@ -238,7 +238,7 @@ public class PersonAccessService : IPersonAccessService
         }
     }
 
-    public async Task<IEnumerable<RoleClaimDto>> GetRoleClaims(string roleName, string connectionString)
+    public async Task<IEnumerable<RoleClaimDto>> GetRoleClaims(List<string> roleName, string connectionString)
     {
         SqlConnection conn = null;
         try
@@ -249,8 +249,19 @@ public class PersonAccessService : IPersonAccessService
                 List<RoleClaimDto> roleClaimDtos = new List<RoleClaimDto>();
 
                 conn = new SqlConnection(connectionString);
-                SqlCommand sqlCommand = new SqlCommand("SELECT RC.* FROM Roles R JOIN RoleClaims RC on R.Id = RC.RoleId WHERE R.Name LIKE '%' + @RoleName + '%'", conn);
-                sqlCommand.Parameters.AddWithValue("@RoleName", roleName);
+               
+
+                string query = "SELECT RC.* FROM Roles R JOIN RoleClaims RC on R.Id = RC.RoleId WHERE R.Name in (";
+                
+
+                foreach (string s in roleName)
+                {
+                    query += "'" + s + "',";
+                }
+                query = query.Remove(query.Length - 1, 1) + ")" ;
+
+
+                SqlCommand sqlCommand = new SqlCommand(query, conn);
                 if (conn.State != ConnectionState.Open)
                 {
                     conn.Open();

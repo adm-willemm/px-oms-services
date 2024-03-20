@@ -1,3 +1,3 @@
 ﻿namespace OMS.WMS.Utilities.Query;
 
-public record GetRoleClaimsQuery(string roleName, string connectionString) : IRequest<OMSResponse>;
+public record GetRoleClaimsQuery(List<string> roleName, string connectionString) : IRequest<OMSResponse>;
