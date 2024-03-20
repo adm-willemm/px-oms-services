@@ -1875,3 +1875,14 @@ public class CurrencyDto : BaseDtoReferenceType<CurrencyDto, Entities.Currency>
 {
     public List<CurrencyDto> Currencies { get; set; } = new List<CurrencyDto>();
 }
+
+public class RoleClaimDto
+{
+    public int Id { get; set; }
+
+    public Guid RoleId { get; set; }
+
+    public string? ClaimType { get; set; }
+
+    public string? ClaimValue { get; set; }
+}
