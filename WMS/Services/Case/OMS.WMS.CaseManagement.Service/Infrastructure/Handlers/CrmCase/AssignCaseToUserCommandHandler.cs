@@ -69,6 +69,13 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
             }
             else
             {
+                var newCRMCaseAssignedToUser = new CRMCaseAssignedToUser()
+                {
+                   CRMCaseId = caseAssgnInput.CaseId, PersonId = caseAssgnInput.AssignToUserId
+                };
+
+                operation = await _crmCaseService.AddCaseAssignedToUserAsync(newCRMCaseAssignedToUser, castedCase);
+
                 castedCase.CRMCaseStatusId = (int)CrmCaseStatusEnum.Assigned;
                 castedCase.CRMCaseStatusChanges.Add(statusChange);
                 castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
