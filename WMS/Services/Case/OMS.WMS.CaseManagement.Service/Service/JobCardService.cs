@@ -78,7 +78,7 @@ public sealed class JobCardService : IJobCardService
                   ProblemDescription = (crmCase.CRMCaseProblemType != null) ? crmCase.CRMCaseProblemType.Description : string.Empty,
                   CompanyName = (crmCase.Company != null)? crmCase.Company.CompanyName : string.Empty,
                   ContactName = (crmCase.CompanyContactPerson != null)? crmCase.CompanyContactPerson.FirstName + ' ' + crmCase.CompanyContactPerson.Surname : string.Empty,
-                  ContactNumber = (crmCase.CompanyContactPerson != null) ? ((crmCase.CompanyContactPerson.ContactDetails.Count > 0)? crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault(c => c.IsPrimary).ContactValue : string.Empty) : string.Empty,
+                  ContactNumber = (crmCase.CompanyContactPerson != null) ? ((crmCase.CompanyContactPerson.ContactDetails.Count > 0)? ((crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault(c => c.IsPrimary)?.ContactValue !=null)? crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault(c => c.IsPrimary).ContactValue : crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault().ContactValue) : string.Empty) : string.Empty,
                   AddressRegionId = (address != null)? address.RegionId : Guid.Empty,
                   AddressLine1 = (address != null) ? address.Line1 : string.Empty,
                   AddressLine2 = (address != null) ? address.Line2 : string.Empty,
