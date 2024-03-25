@@ -3,5 +3,5 @@ using MediatR;
 
 namespace OMS.WMS.Questionnaire.Service.Query
 {
-    public record GetQuestionResponsesQuery(Guid createdBy, Guid jobcardId) : IRequest<OMSResponse>{}
+    public record GetQuestionResponsesByCreatedByQuery(Guid createdBy, Guid jobcardId) : IRequest<OMSResponse>{}
 }

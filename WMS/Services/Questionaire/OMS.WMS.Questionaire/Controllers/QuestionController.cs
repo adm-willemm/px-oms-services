@@ -68,10 +68,10 @@ namespace OMS.WMS.Questionnaire.Controllers
         }
 
         [Produces("application/json")]
-        [HttpPost, Route("GetQuestionResponses")]
-        public async Task<IActionResult> GetQuestionResponses(Guid createdBy, Guid jobcardId)
+        [HttpPost, Route("GetQuestionResponsesByCreatedBy")]
+        public async Task<IActionResult> GetQuestionResponsesByCreatedBy(Guid createdBy, Guid jobcardId)
         {
-            var response = await _mediator.Send(new GetQuestionResponsesQuery(createdBy, jobcardId));
+            var response = await _mediator.Send(new GetQuestionResponsesByCreatedByQuery(createdBy, jobcardId));
             return StatusCode(response.ResponseCode, response);
         }
     }
