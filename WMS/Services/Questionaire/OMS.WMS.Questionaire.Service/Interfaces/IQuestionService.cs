@@ -14,7 +14,7 @@ namespace OMS.WMS.Questionnaire.Service.Interfaces
         Task<IEnumerable<Question>> GetQuestionsByQuestionnaireId(Guid questionnaireId);
         Task<IEnumerable<QuestionResponse>> GetQuestionResponses(Guid questionId);
         Task<QuestionResponse> CreateQuestionResponse(QuestionResponse questionResponse);
-        Task<IEnumerable<QuestionResponse>> CreateQuestionResponses(IEnumerable<QuestionResponse> questionResponses);
+        Task<IEnumerable<QuestionResponse>> CreateQuestionResponses(List<QuestionResponse> questionResponses);
         Task<IEnumerable<QuestionResponse>> GetQuestionResponses(Guid createdBy, Guid jobCardId);
     }
 }

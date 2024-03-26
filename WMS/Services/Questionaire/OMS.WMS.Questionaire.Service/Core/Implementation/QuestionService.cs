@@ -1,4 +1,5 @@
 ﻿using Azure;
+using Azure.Core;
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
@@ -123,12 +124,30 @@ namespace OMS.WMS.Questionnaire.Service.Core.Implementation
             return questionResponse;
         }
 
-        public async Task<IEnumerable<QuestionResponse>> CreateQuestionResponses(IEnumerable<QuestionResponse> questionResponses)
+        public async Task<IEnumerable<QuestionResponse>> CreateQuestionResponses(List<QuestionResponse> questionResponses)
         {
-            if (questionResponses == null && questionResponses!.Count() > 0)
+           
+            
+            if (questionResponses != null && questionResponses!.Count() > 0)
             {
-                await _context.QuestionResponses.AddRangeAsync(questionResponses!);
-                await _context.SaveChangesAsync();
+                               
+                try
+                {
+                    foreach (var item in questionResponses)
+                    {
+                        item.QuestionnaireResponse = new QuestionnaireResponse()
+                        {
+                            JobCardId = item.JobCardId,
+                            QuestionnaireId = item.QuestionnaireId
+                        };                        
+                    }
+                    await _context.QuestionResponses.AddRangeAsync(questionResponses!);
+                    await _context.SaveChangesAsync();
+                }
+                catch (Exception ex)
+                {
+                    Console.Write(ex.Message);
+                }
             }
             return questionResponses!;
         }
