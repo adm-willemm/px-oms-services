@@ -37,16 +37,24 @@ public class CreateTerminalHandler : IRequestHandler<CreateTerminalCommand, OMSR
                     model.TerminalNumber = command.model.RetailerId + "0" + i;
                     instance = await _retailerService.CreateRetailerTerminal(model);
                 }
+                else
+                {
+                    return OMSResponse.CustomResponse(false, instance.Adapt<RetailerTerminalDto>(), CustomResponseMessages.AlreadyExists("Terminal: " + command.model.RetailerId + "0" + i));
+                }
             }
             else
             {
                 var item = await _retailerService.GetRetailerTerminalByTerminalNumber(command.model.RetailerId + i);
                 if (item == null)
                 {
-                    model.Id = Guid.NewGuid();                    
+                    model.Id = Guid.NewGuid();
                     model.TerminalNumber = command.model.RetailerId + i;
                     instance = await _retailerService.CreateRetailerTerminal(model);
-                }                    
+                }
+                else
+                {
+                    return OMSResponse.CustomResponse(false, instance.Adapt<RetailerTerminalDto>(), CustomResponseMessages.AlreadyExists("Terminal: " + command.model.RetailerId + i));
+                }                
             }                                        
         }
 
