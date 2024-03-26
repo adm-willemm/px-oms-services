@@ -18,7 +18,7 @@ using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Mapster;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Utilities.Service.Models;
-using System.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Entities = BuildingBlocks.Domain.Entities;
 using Filters = BuildingBlocks.Domain.Filters;
 
