@@ -36,6 +36,10 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
                     model.TellerNumber = command.model.RetailerId + "0" + i;
                     instance = await _retailerService.CreateRetailerTeller(model);
                 }
+                else
+                {
+                    return OMSResponse.CustomResponse(false, instance.Adapt<RetailerTellerDto>(), CustomResponseMessages.AlreadyExists("Teller: " + command.model.RetailerId + "0" + i));
+                }
             }
             else
             {
@@ -45,6 +49,10 @@ public class CreateTellerHandler : IRequestHandler<CreateTellerCommand, OMSRespo
                     model.Id = Guid.NewGuid();
                     model.TellerNumber = command.model.RetailerId + i;
                     instance = await _retailerService.CreateRetailerTeller(model);
+                }
+                else
+                {
+                    return OMSResponse.CustomResponse(false, instance.Adapt<RetailerTellerDto>(), CustomResponseMessages.AlreadyExists("Teller: " + command.model.RetailerId + i));
                 }
             }
         }
