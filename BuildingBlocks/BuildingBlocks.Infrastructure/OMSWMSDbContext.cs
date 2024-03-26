@@ -1529,6 +1529,9 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Extended1).HasMaxLength(200);
+            entity.Property(e => e.Extended2).HasMaxLength(200);
+            entity.Property(e => e.Extended3).HasMaxLength(200);
             entity.Property(e => e.InvoiceAmount).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.InvoiceNumber)
                 .HasMaxLength(50)

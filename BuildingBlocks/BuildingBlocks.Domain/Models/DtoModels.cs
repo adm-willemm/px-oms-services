@@ -792,6 +792,9 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public double UnitPrice { get; set; }
     public int QtyOnHand { get; set; }
     public string? Notes { get; set; }
+    public string? Extended1 { get; set; }
+    public string? Extended2 { get; set; }
+    public string? Extended3 { get; set; }
     public int MinStockLevel { get; set; }
     public int MaxStockLevel { get; set; }
     public int ReOrderLevel { get; set; }

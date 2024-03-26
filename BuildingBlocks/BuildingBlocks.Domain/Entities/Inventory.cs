@@ -37,6 +37,12 @@ public partial class Inventory
 
     public string? Notes { get; set; }
 
+    public string? Extended1 { get; set; }
+
+    public string? Extended2 { get; set; }
+
+    public string? Extended3 { get; set; }
+
     public int MinStockLevel { get; set; }
 
     public int MaxStockLevel { get; set; }
