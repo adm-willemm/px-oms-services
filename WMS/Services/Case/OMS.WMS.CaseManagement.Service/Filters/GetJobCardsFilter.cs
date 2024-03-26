@@ -37,6 +37,8 @@ public class GetJobCardsFilter
     public string PassportNumber { get; set; } = "";
     public string EmployeeNumber { get; set; } = "";
 
+    public Guid? AssignedToId { get; set; }
+
     public bool MustApplyFilter()
     {
         return
@@ -60,6 +62,7 @@ public class GetJobCardsFilter
             !string.IsNullOrEmpty(this.Surname) ||
             !string.IsNullOrEmpty(this.IDNumber) ||
             !string.IsNullOrEmpty(this.PassportNumber) ||
-            !string.IsNullOrEmpty(this.EmployeeNumber);
+            !string.IsNullOrEmpty(this.EmployeeNumber) ||
+             this.AssignedToId.HasValue && (this.AssignedToId.Value != Guid.Empty);
     }
 }

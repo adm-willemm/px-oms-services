@@ -393,6 +393,9 @@ public sealed class JobCardService : IJobCardService
             }
         }
 
+        if (filter.AssignedToId.HasValue && filter.AssignedToId.Value != Guid.Empty)
+            predicate = predicate.And(e => e.AssignedToId == filter.AssignedToId.Value);
+
         return predicate;
     }
 
