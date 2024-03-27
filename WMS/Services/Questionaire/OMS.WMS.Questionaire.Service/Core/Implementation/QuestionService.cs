@@ -133,13 +133,13 @@ namespace OMS.WMS.Questionnaire.Service.Core.Implementation
                                
                 try
                 {
+                    QuestionnaireResponse response = new QuestionnaireResponse();
+                    response.JobCardId = questionResponses.First().JobCardId;
+                    response.QuestionnaireId = questionResponses.First().QuestionnaireId;
                     foreach (var item in questionResponses)
                     {
-                        item.QuestionnaireResponse = new QuestionnaireResponse()
-                        {
-                            JobCardId = item.JobCardId,
-                            QuestionnaireId = item.QuestionnaireId
-                        };                        
+                        item.QuestionnaireResponse = response;
+                        break;
                     }
                     await _context.QuestionResponses.AddRangeAsync(questionResponses!);
                     await _context.SaveChangesAsync();
