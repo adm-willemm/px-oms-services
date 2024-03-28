@@ -137,15 +137,15 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public string TradingAs { get; set; } = null!;
     public Guid? RegionId { get; set; }
     public int RouteId { get; set; }
-    public string RefCompanyId { get; set; } = null!;
+    public string? RefCompanyId { get; set; } = null!;
     public int? BusinessCategoryId { get; set; } = null!;
     public bool IsVatRegistered { get; set; }
     public string VatRegNumber { get; set; } = null!;
     public string TaxName { get; set; } = null!;
-    public string MerchantId { get; set; } = null!;
+    public string? MerchantId { get; set; } = null!;
     public string? HeadOfficeCompId { get; set; }
     public string? SequenceNumber { get; set; }
-    public string LibraryDir { get; set; } = null!;
+    public string? LibraryDir { get; set; } = null!;
     public int? WHTClassId { get; set; }
     public DateTimeOffset? WHTFromDate { get; set; }
     public DateTimeOffset? WHTToDate { get; set; }
