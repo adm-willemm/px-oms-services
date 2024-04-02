@@ -16,9 +16,9 @@ public class CreateCompanyRequestValidator : AbstractValidator<BuildingBlocks.Do
         RuleFor(x => x.BusinessCategoryId).GreaterThanOrEqualTo(1);
         RuleFor(x => x.VatRegNumber).NotEmpty().MaximumLength(100).When(x => x.IsVatRegistered);
         RuleFor(x => x.TaxName).NotEmpty().MaximumLength(100);
-        RuleFor(x => x.MerchantId).NotEmpty().MaximumLength(20);
-        RuleFor(x => x.SequenceNumber).MaximumLength(10);
-        RuleFor(x => x.LibraryDir).NotEmpty().MaximumLength(150);
+        //RuleFor(x => x.MerchantId).NotEmpty().MaximumLength(20);
+        //RuleFor(x => x.SequenceNumber).MaximumLength(10);
+        //RuleFor(x => x.LibraryDir).NotEmpty().MaximumLength(150);
         RuleFor(x => x.BBBEECertificateLevel).GreaterThanOrEqualTo(1).When(x => x.BBBEECertificate);
         RuleFor(x => x.BBBEEAffidavitLevel).GreaterThanOrEqualTo(1).When(x => x.BBBEEAffidavit);
         RuleFor(x => x.BBBEECertificateDate).NotEmpty().When(x => x.BBBEECertificate);
