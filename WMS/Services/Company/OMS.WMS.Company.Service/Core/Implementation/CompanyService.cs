@@ -76,7 +76,7 @@ public class CompanyService : ICompanyService
 
         model.Id = Guid.NewGuid();
 
-        model.CompanyStatusId = (int)CompanyStatusEnum.InActive;
+        model.CompanyStatusId = (int)CompanyStatusEnum.InProgress;
         model.IsActive = false;
 
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch()
