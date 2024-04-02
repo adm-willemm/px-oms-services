@@ -11,7 +11,7 @@ public class CreateCompanyRequestValidator : AbstractValidator<BuildingBlocks.Do
         RuleFor(x => x.Code).NotEmpty().MaximumLength(50);
         RuleFor(x => x.CompanyName).NotEmpty().MaximumLength(150);
         RuleFor(x => x.TradingAs).NotEmpty().MaximumLength(150);
-        RuleFor(x => x.RefCompanyId).MaximumLength(50).When(x => !string.IsNullOrEmpty(x.RefCompanyId) || !string.IsNullOrWhiteSpace(x.RefCompanyId));
+        //RuleFor(x => x.RefCompanyId).MaximumLength(50).When(x => !string.IsNullOrEmpty(x.RefCompanyId) || !string.IsNullOrWhiteSpace(x.RefCompanyId));
         RuleFor(x => x.RegionId).NotEqual(Guid.Empty);
         RuleFor(x => x.BusinessCategoryId).GreaterThanOrEqualTo(1);
         RuleFor(x => x.VatRegNumber).NotEmpty().MaximumLength(100).When(x => x.IsVatRegistered);

@@ -126,7 +126,7 @@ public class BarcodeTypeDto : BaseDtoReferenceType<BarcodeTypeDto, Entities.Barc
 public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 {
     public new bool IsActive { get; set; } = true;
-    public Guid? ParentCompanyId { get; set; }    
+    public Guid? ParentCompanyId { get; set; }
     public Guid? BillToParentCompanyId { get; set; }
     public int ContextId { get; set; } = 0;
     public int CompanyStatusId { get; set; } = (int)CompanyStatusEnum.InActive;
@@ -137,15 +137,15 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public string TradingAs { get; set; } = null!;
     public Guid? RegionId { get; set; }
     public int RouteId { get; set; }
-    public string? RefCompanyId { get; set; } = null!;
+    public string RefCompanyId { get; set; } = null!;
     public int? BusinessCategoryId { get; set; } = null!;
     public bool IsVatRegistered { get; set; }
     public string VatRegNumber { get; set; } = null!;
     public string TaxName { get; set; } = null!;
-    public string? MerchantId { get; set; } = null!;
+    public string MerchantId { get; set; } = null!;
     public string? HeadOfficeCompId { get; set; }
     public string? SequenceNumber { get; set; }
-    public string? LibraryDir { get; set; } = null!;
+    public string LibraryDir { get; set; } = null!;
     public int? WHTClassId { get; set; }
     public DateTimeOffset? WHTFromDate { get; set; }
     public DateTimeOffset? WHTToDate { get; set; }
@@ -158,7 +158,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public DateTimeOffset? BBBEEAffidavitDate { get; set; }
     public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
     public bool IsExported { get; set; }
-    
+
     [JsonIgnore]
     public BusinessCategoryDto? BusinessCategory { get; set; }
     [JsonIgnore]

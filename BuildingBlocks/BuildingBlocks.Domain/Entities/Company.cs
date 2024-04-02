@@ -31,7 +31,7 @@ public partial class Company
 
     public int? RouteId { get; set; }
 
-    public string? RefCompanyId { get; set; }
+    public string RefCompanyId { get; set; } = null!;
 
     public bool IsVatRegistered { get; set; }
 
@@ -45,13 +45,13 @@ public partial class Company
 
     public DateTimeOffset? WHTToDate { get; set; }
 
-    public string? MerchantId { get; set; }
+    public string MerchantId { get; set; } = null!;
 
     public string? HeadOfficeCompId { get; set; }
 
     public string? SequenceNumber { get; set; }
 
-    public string? LibraryDir { get; set; }
+    public string LibraryDir { get; set; } = null!;
 
     public bool BBBEECertificate { get; set; }
 
