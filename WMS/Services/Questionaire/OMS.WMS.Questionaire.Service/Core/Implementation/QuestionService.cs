@@ -141,7 +141,16 @@ namespace OMS.WMS.Questionnaire.Service.Core.Implementation
                         item.QuestionnaireResponse = response;
                         break;
                     }
-                    await _context.QuestionResponses.AddRangeAsync(questionResponses!);
+
+                    if (!_context.QuestionnaireResponses.Contains(response))
+                    {
+                        await _context.QuestionResponses.AddRangeAsync(questionResponses!);
+                        
+                    }
+                    else
+                    {
+                        _context.QuestionResponses.UpdateRange(questionResponses);
+                    }
                     await _context.SaveChangesAsync();
                 }
                 catch (Exception ex)
