@@ -16,6 +16,12 @@ public class GetDevicesFilter
     public string PersonName { get; set; } = "";
     public string WarehouseName { get; set; } = "";
 
+    public string Brand { get; set; } = "";
+
+    public string PersonFirstName { get; set; } = "";
+
+    public string PersonSurname { get; set; } = "";
+
     public bool MustApplyFilter()
         => Id.HasValue && (Id.Value != Guid.Empty) ||
             WarehouseId.HasValue && (WarehouseId.Value != Guid.Empty) ||
@@ -26,5 +32,8 @@ public class GetDevicesFilter
             !string.IsNullOrEmpty(DeviceName) ||
             !string.IsNullOrEmpty(SerialNo) ||
             !string.IsNullOrEmpty(IMEI_1) ||
-            !string.IsNullOrEmpty(IMEI_2);
+            !string.IsNullOrEmpty(IMEI_2) ||
+            !string.IsNullOrEmpty(Brand) ||
+            !string.IsNullOrEmpty(PersonFirstName) ||
+            !string.IsNullOrEmpty(PersonSurname);
 }

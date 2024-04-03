@@ -86,10 +86,26 @@ public class GetDevicesHandler : IRequestHandler<GetDevicesQuery, BuildingBlocks
             predicate = predicate.And(e => e.Person.FirstName.ToLower().Contains(filter.PersonName.ToLower()) ||
                                             e.Person.Surname.ToLower().Contains(filter.PersonName.ToLower()));
         }
+
         if (!string.IsNullOrEmpty(filter.WarehouseName))
         {
             predicate = predicate.And(
                             e => e.Person.Warehouse != null && e.Person.Warehouse.Description.ToLower().Contains(filter.WarehouseName.ToLower()));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Brand))
+        {
+            predicate = predicate.And(e => e.Brand.Contains(filter.Brand));
+        }
+
+        if (!string.IsNullOrEmpty(filter.PersonFirstName))
+        {
+            predicate = predicate.And(e => e.Person.FirstName.ToLower().Contains(filter.PersonFirstName.ToLower()));
+        }
+
+        if (!string.IsNullOrEmpty(filter.PersonSurname))
+        {
+            predicate = predicate.And(e => e.Person.Surname.ToLower().Contains(filter.PersonSurname.ToLower()));
         }
 
         return predicate;
