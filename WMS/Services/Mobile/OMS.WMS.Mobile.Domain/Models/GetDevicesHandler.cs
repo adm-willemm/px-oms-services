@@ -60,10 +60,12 @@ public class GetDevicesHandler : IRequestHandler<GetDevicesQuery, BuildingBlocks
             {
                 predicate = predicate.And(e => e.Person.Warehouse != null && e.Person.Warehouse.Id == filter.WarehouseId);
         }
+
         if (filter.DeviceStatusId != null && filter.DeviceStatusId.Length > 0 && filter.DeviceStatusId.All(e => e != 0))
         {
             predicate = predicate.And(e => filter.DeviceStatusId.Contains(e.DeviceStatusId));
         }
+
         if (!string.IsNullOrEmpty(filter.DeviceName))
         {
             predicate = predicate.And(e => e.DeviceName.Contains(filter.DeviceName));
