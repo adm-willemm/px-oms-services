@@ -5,7 +5,7 @@
         Task<SpResponse> AddCaseNoteAsync(CRMCaseNote crmCaseNote);
         Task<SpResponse> DeleteCaseNoteAsync(CRMCaseNote crmCaseNote);
         Task<CRMCaseNote?> GetCaseNoteByIdAsync(Guid noteId);
-        Task<IEnumerable<CRMCaseNote?>> GetCaseNotesByCaseIdAsync(Guid caseId);
+        Task<IEnumerable<CrmCaseNoteOutputWithPersonModel?>> GetCaseNotesByCaseIdAsync(Guid caseId);
         Task<SpResponse> UpdateCaseNoteAsync(CRMCaseNote crmCaseNote);
     }
 }

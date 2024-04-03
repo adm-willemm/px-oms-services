@@ -98,7 +98,6 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         [HttpGet("GetCaseNotesByCaseId/{id}")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
         [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
-        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<CrmCaseNoteOutputModel>))]
         public async Task<IActionResult> GetCaseNotesByCaseId(Guid id)
         {
             var data = await _mediator.Send(new GetCaseNotesByCaseIdQuery(id));

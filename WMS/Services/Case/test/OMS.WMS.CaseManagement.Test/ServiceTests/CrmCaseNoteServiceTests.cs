@@ -8,17 +8,20 @@ using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 using Moq;
+using OMS.WMS.Data;
 using Xunit;
 
 public class CrmCaseNoteServiceTests
 {
     private readonly Mock<IRepositoryService<CRMCaseNote>> _mockCaseNoteRepository;
+    private readonly Mock<OMSWMSDbContext> _omsWMSDbContext;
     private readonly CrmCaseNoteService _crmCaseNoteService;
 
     public CrmCaseNoteServiceTests()
     {
         _mockCaseNoteRepository = new Mock<IRepositoryService<CRMCaseNote>>();
-        _crmCaseNoteService = new CrmCaseNoteService(_mockCaseNoteRepository.Object);
+        _omsWMSDbContext = new Mock<OMSWMSDbContext>();
+        _crmCaseNoteService = new CrmCaseNoteService(_mockCaseNoteRepository.Object, _omsWMSDbContext.Object);
     }
 
     [Fact]
