@@ -40,5 +40,12 @@ namespace OMS.WMS.Mobile.Api.Controllers
             var response = await _mediator.Send(new Domain.Models.GetWarehouseByPersonIdQuery(personId));
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet, Route("GetAllDeviceStatuses")]
+        public async Task<IActionResult> GetAllDeviceStatuses()
+        {
+            var response = await _mediator.Send(new Domain.Models.GetAllDeviceStatusesQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
