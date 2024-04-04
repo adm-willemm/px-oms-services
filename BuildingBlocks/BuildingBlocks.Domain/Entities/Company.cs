@@ -13,17 +13,17 @@ public partial class Company
 
     public int? ContextId { get; set; }
 
-    public int CompanyStatusId { get; set; }
+    public int? CompanyStatusId { get; set; }
 
-    public int CompanyTypeId { get; set; }
+    public int? CompanyTypeId { get; set; }
 
-    public string CKRegNo { get; set; } = null!;
+    public string? CKRegNo { get; set; }
 
-    public string Code { get; set; } = null!;
+    public string? Code { get; set; }
 
     public string CompanyName { get; set; } = null!;
 
-    public string TradingAs { get; set; } = null!;
+    public string? TradingAs { get; set; }
 
     public Guid? RegionId { get; set; }
 
@@ -31,13 +31,13 @@ public partial class Company
 
     public int? RouteId { get; set; }
 
-    public string RefCompanyId { get; set; } = null!;
+    public string? RefCompanyId { get; set; }
 
-    public bool IsVatRegistered { get; set; }
+    public bool? IsVatRegistered { get; set; }
 
-    public string VatRegNumber { get; set; } = null!;
+    public string? VatRegNumber { get; set; }
 
-    public string TaxName { get; set; } = null!;
+    public string? TaxName { get; set; }
 
     public int? WHTClassId { get; set; }
 
@@ -45,21 +45,21 @@ public partial class Company
 
     public DateTimeOffset? WHTToDate { get; set; }
 
-    public string MerchantId { get; set; } = null!;
+    public string? MerchantId { get; set; }
 
     public string? HeadOfficeCompId { get; set; }
 
     public string? SequenceNumber { get; set; }
 
-    public string LibraryDir { get; set; } = null!;
+    public string? LibraryDir { get; set; }
 
-    public bool BBBEECertificate { get; set; }
+    public bool? BBBEECertificate { get; set; }
 
-    public bool BBBEEAffidavit { get; set; }
+    public bool? BBBEEAffidavit { get; set; }
 
-    public int BBBEECertificateLevel { get; set; }
+    public int? BBBEECertificateLevel { get; set; }
 
-    public int BBBEEAffidavitLevel { get; set; }
+    public int? BBBEEAffidavitLevel { get; set; }
 
     public DateTimeOffset? BBBEECertificateDate { get; set; }
 
@@ -89,9 +89,9 @@ public partial class Company
 
     public string? mig_bus_cat { get; set; }
 
-    public bool IsDeleted { get; set; }
+    public bool? IsDeleted { get; set; }
 
-    public bool IsExported { get; set; }
+    public bool? IsExported { get; set; }
 
     public bool? IsActive { get; set; }
 
@@ -116,14 +116,14 @@ public partial class Company
     public virtual ICollection<CompanyApprovalHeader> CompanyApprovalHeaders { get; } = new List<CompanyApprovalHeader>();
 
     public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; } = new List<CompanyBankDetail>();
-
+ 
     public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();
 
-    public virtual CompanyStatus CompanyStatus { get; set; } = null!;
+    public virtual CompanyStatus? CompanyStatus { get; set; }
 
     public virtual ICollection<CompanyStatusChange> CompanyStatusChanges { get; } = new List<CompanyStatusChange>();
 
-    public virtual CompanyType CompanyType { get; set; } = null!;
+    public virtual CompanyType? CompanyType { get; set; }
 
     public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
 

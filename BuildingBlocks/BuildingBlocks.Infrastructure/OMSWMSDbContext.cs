@@ -38,7 +38,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<BarcodeType> BarcodeTypes { get; set; }
 
-    public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }
+    public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }   
 
     public virtual DbSet<CRMCase> CRMCases { get; set; }
 
@@ -919,6 +919,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("Company", "crm");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.BBBEEAffidavit).HasDefaultValueSql("((0))");
+            entity.Property(e => e.BBBEEAffidavitLevel).HasDefaultValueSql("((0))");
+            entity.Property(e => e.BBBEECertificate).HasDefaultValueSql("((0))");
+            entity.Property(e => e.BBBEECertificateLevel).HasDefaultValueSql("((0))");
             entity.Property(e => e.CKRegNo).HasMaxLength(100);
             entity.Property(e => e.Code)
                 .HasMaxLength(50)
@@ -928,6 +932,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.ContextId).HasDefaultValueSql("((0))");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.HeadOfficeCompId).HasMaxLength(50);
+            entity.Property(e => e.IsExported).HasDefaultValueSql("((0))");
             entity.Property(e => e.LibraryDir).HasMaxLength(150);
             entity.Property(e => e.MerchantId)
                 .HasMaxLength(20)
@@ -965,12 +970,10 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.CompanyStatus).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.CompanyStatusId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Company_CompanyStatus");
 
             entity.HasOne(d => d.CompanyType).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.CompanyTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Company_CompanyType");
 
             entity.HasOne(d => d.ParentCompany).WithMany(p => p.InverseParentCompany)
