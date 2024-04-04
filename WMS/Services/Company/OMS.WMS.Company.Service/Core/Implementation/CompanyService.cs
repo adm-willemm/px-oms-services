@@ -183,7 +183,7 @@ public class CompanyService : ICompanyService
                     IsActive = model.IsActive.Value,
                     Modified = model.Modified,
                     ModifiedBy = model.ModifiedBy,
-                    IsDeleted = model.IsDeleted
+                    IsDeleted = model.IsDeleted.Value
                 });
 
             }
@@ -213,7 +213,7 @@ public class CompanyService : ICompanyService
                     IsActive = model.IsActive.Value,
                     Modified = model.Modified,
                     ModifiedBy = model.ModifiedBy,
-                    IsDeleted = model.IsDeleted
+                    IsDeleted = model.IsDeleted.Value
                 });
             }
             else if (contextId == ((int)CompanyContextIdFilter.Courier))
@@ -241,7 +241,7 @@ public class CompanyService : ICompanyService
                     IsActive = model.IsActive.Value,
                     Modified = model.Modified,
                     ModifiedBy = model.ModifiedBy,
-                    IsDeleted = model.IsDeleted
+                    IsDeleted = model.IsDeleted.Value
                 });
             }
             else
@@ -261,7 +261,7 @@ public class CompanyService : ICompanyService
                     IsActive = model.IsActive.Value,
                     Modified = model.Modified,
                     ModifiedBy = model.ModifiedBy,
-                    IsDeleted = model.IsDeleted
+                    IsDeleted = model.IsDeleted.Value
                 });
             }
         }
@@ -269,13 +269,13 @@ public class CompanyService : ICompanyService
         _context.CompanyStatusChanges.Add(new CompanyStatusChange()
         {
             CompanyId = model.Id,
-            CompanyStatusId = model.CompanyStatusId,
+            CompanyStatusId = model.CompanyStatusId.Value,
             CreatedBy = model.CreatedBy,
             Created = model.Created,
             IsActive = model.IsActive.Value,
             Modified = model.Modified,
             ModifiedBy = model.ModifiedBy,
-            IsDeleted = model.IsDeleted
+            IsDeleted = model.IsDeleted.Value
         });             
 
 
@@ -347,13 +347,13 @@ public class CompanyService : ICompanyService
                 _context.CompanyStatusChanges.Add(new CompanyStatusChange()
                 {
                     CompanyId = model.Id,
-                    CompanyStatusId = model.CompanyStatusId,
+                    CompanyStatusId = model.CompanyStatusId.Value,
                     CreatedBy = model.ModifiedBy.Value,
                     Created = model.Modified.Value,
                     IsActive = model.IsActive.Value,
                     Modified = model.Modified,
                     ModifiedBy = model.ModifiedBy,
-                    IsDeleted = model.IsDeleted
+                    IsDeleted = model.IsDeleted.Value
                 });
             }
 

@@ -23,7 +23,7 @@ public class CompanyWorkflowService : ICompanyWorkflowService
         return await (from c in _context.Companies
                       join cwf in _context.CompanyWorkflows on c.CompanyStatusId equals cwf.FromStatusId
                       join cwfa in _context.CompanyWorkflowActions on cwf.CompanyWorkflowActionId equals cwfa.Id
-                      where c.Id == cid && !c.IsDeleted &&
+                      where c.Id == cid && !c.IsDeleted.Value &&
                             cwf.IsActive && cwfa.IsActive
                       select cwfa
                      ).ToListAsync();
