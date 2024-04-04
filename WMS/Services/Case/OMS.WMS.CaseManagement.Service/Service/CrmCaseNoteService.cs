@@ -48,6 +48,7 @@ public sealed class CrmCaseNoteService : ICrmCaseNoteService
                             join per in _context.People on crmNote.CreatedBy equals per.ids_usr_sub into tmp
                             from s in tmp.DefaultIfEmpty()
                             where crmNote.IsActive && crmNote.CRMCaseId == caseId
+                            orderby crmNote.Created descending
                             select new CrmCaseNoteOutputWithPersonModel
                             {
                                 NoteId = crmNote.Id,
