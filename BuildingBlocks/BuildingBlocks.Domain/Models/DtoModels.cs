@@ -128,31 +128,31 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public new bool IsActive { get; set; } = true;
     public Guid? ParentCompanyId { get; set; }
     public Guid? BillToParentCompanyId { get; set; }
-    public int ContextId { get; set; } = 0;
-    public int CompanyStatusId { get; set; } = (int)CompanyStatusEnum.InActive;
-    public int CompanyTypeId { get; set; }
-    public string CKRegNo { get; set; } = null!;
-    public string Code { get; set; } = null!;
+    public int? ContextId { get; set; } = 0;
+    public int? CompanyStatusId { get; set; } = (int)CompanyStatusEnum.InActive;
+    public int? CompanyTypeId { get; set; }
+    public string? CKRegNo { get; set; }
+    public string? Code { get; set; }
     public string CompanyName { get; set; } = null!;
-    public string TradingAs { get; set; } = null!;
+    public string? TradingAs { get; set; }
     public Guid? RegionId { get; set; }
-    public int RouteId { get; set; }
-    public string RefCompanyId { get; set; } = null!;
-    public int? BusinessCategoryId { get; set; } = null!;
+    public int? RouteId { get; set; }
+    public string? RefCompanyId { get; set; }
+    public int? BusinessCategoryId { get; set; }
     public bool IsVatRegistered { get; set; }
-    public string VatRegNumber { get; set; } = null!;
-    public string TaxName { get; set; } = null!;
-    public string MerchantId { get; set; } = null!;
+    public string? VatRegNumber { get; set; }
+    public string? TaxName { get; set; }
+    public string? MerchantId { get; set; }
     public string? HeadOfficeCompId { get; set; }
     public string? SequenceNumber { get; set; }
-    public string LibraryDir { get; set; } = null!;
+    public string? LibraryDir { get; set; }
     public int? WHTClassId { get; set; }
     public DateTimeOffset? WHTFromDate { get; set; }
     public DateTimeOffset? WHTToDate { get; set; }
     public bool BBBEECertificate { get; set; }
     public bool BBBEEAffidavit { get; set; }
-    public int BBBEECertificateLevel { get; set; }
-    public int BBBEEAffidavitLevel { get; set; }
+    public int? BBBEECertificateLevel { get; set; }
+    public int? BBBEEAffidavitLevel { get; set; }
     public DateTimeOffset? BBBEECertificateDate { get; set; }
     public DateTimeOffset? BBBEECertificateExpiryDate { get; set; }
     public DateTimeOffset? BBBEEAffidavitDate { get; set; }
