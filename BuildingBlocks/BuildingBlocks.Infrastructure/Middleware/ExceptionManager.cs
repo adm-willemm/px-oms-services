@@ -37,6 +37,9 @@ namespace BuildingBlocks.Infrastructure.Middleware
                             }
                             else
                             {
+                                string errorMessage = "Exception Message: " + exception.Message;
+                                if (exception.InnerException != null)
+                                    errorMessage += " Inner Exception: " + exception.InnerException.Message;
                                 // Handle other exceptions
                                 await context.Response.WriteAsync(
                                     OMSResponse.ExceptionResponse(exception.Message).ToString());
