@@ -298,6 +298,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<UserProfile> UserProfiles { get; set; }
 
+    public virtual DbSet<VATStatus> VATStatuses { get; set; }
+
     public virtual DbSet<WHTClass> WHTClasses { get; set; }
 
     public virtual DbSet<WHTType> WHTTypes { get; set; }
@@ -1407,9 +1409,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Density).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.Description).HasMaxLength(100);
-            entity.Property(e => e.IsMetro)
-                .HasMaxLength(10)
-                .IsFixedLength();
             entity.Property(e => e.MIIFClass).HasMaxLength(50);
             entity.Property(e => e.Population).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.Seat).HasMaxLength(100);

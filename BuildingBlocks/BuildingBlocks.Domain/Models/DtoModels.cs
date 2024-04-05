@@ -714,7 +714,7 @@ public class DistrictDto : BaseDtoReferenceType<DistrictDto, Entities.District>
     public double Population { get; set; }
     public double Density { get; set; }
     public bool IsDistrict { get; set; }
-    public string? IsMetro { get; set; }
+    public bool? IsMetro { get; set; }
     public int ProvinceId { get; set; }
     public int? ParentDistrictId { get; set; }
 }
