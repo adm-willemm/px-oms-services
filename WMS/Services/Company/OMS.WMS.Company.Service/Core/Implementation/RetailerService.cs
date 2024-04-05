@@ -175,7 +175,7 @@ public class RetailerService : IRetailerService
         return await _repositoryTerminal.GetPagedAsync(
                                 pagination, query_filter,
                                 query => query.ExtendRetailerTerminalIncludes(),
-                                pagination.SortBy, token);
+                                ((pagination.SortBy != string.Empty) ? pagination.SortBy : "TerminalNumber"), token);
     }
     private static Expression<Func<RetailerTerminal, bool>> BuildFilterParams(GetRetailerTerminalsFilter filter)
     {
@@ -259,7 +259,7 @@ public class RetailerService : IRetailerService
         return await _repositoryTeller.GetPagedAsync(
                                 pagination, query_filter,
                                 query => query.ExtendRetaileTellerIncludes(),
-                                pagination.SortBy, token);
+                                ((pagination.SortBy != string.Empty)? pagination.SortBy : "TellerNumber"), token);
     }
     private static Expression<Func<RetailerTeller, bool>> BuildFilterParams(GetRetailerTellersFilter filter)
     {
