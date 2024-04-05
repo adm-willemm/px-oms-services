@@ -42,7 +42,7 @@ namespace BuildingBlocks.Infrastructure.Middleware
                                     errorMessage += " Inner Exception: " + exception.InnerException.Message;
                                 // Handle other exceptions
                                 await context.Response.WriteAsync(
-                                    OMSResponse.ExceptionResponse(exception.Message).ToString());
+                                    OMSResponse.ExceptionResponse(errorMessage).ToString());
                             }
                         }
                     });
