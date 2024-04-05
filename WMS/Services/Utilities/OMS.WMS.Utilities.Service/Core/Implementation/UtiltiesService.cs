@@ -3,22 +3,121 @@ using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Filters;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using BuildingBlocks.Domain.Entities;
 using OMS.WMS.Company.Service.Core.Interfaces;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using System.Linq.Expressions;
+using System.Diagnostics.Metrics;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
 public class UtiltiesService : IUtilitiesService
 {
-    private readonly IRepositoryService<Currency> _repository;       
-    public UtiltiesService(IRepositoryService<Currency> repository)
+    private readonly IRepositoryService<Currency> _repository;
+    private readonly IRepositoryService<District> _repositoryDistrict;
+    public UtiltiesService(IRepositoryService<Currency> repository, IRepositoryService<District> repositoryDistrict)
     {        
-        _repository = repository;        
+        _repository = repository;
+        _repositoryDistrict = repositoryDistrict;
     }
 
     public async Task<IEnumerable<Currency>> GetCurrencies()
     => await _repository.GetAsync(filter: x => x.IsActive);
-    
+
+    public async Task<PageData<District>> GetMagisterialDistricts(PaginationModel pagination, GetMagisterialDistrictsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<District, bool>> query_filter = BuildFilterParams(filter);
+        return await _repositoryDistrict.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query,
+                                ((pagination.SortBy != string.Empty) ? pagination.SortBy : "Description"), token);
+    }
+    private static Expression<Func<District, bool>> BuildFilterParams(GetMagisterialDistrictsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<District, bool>> predicate = e => true;
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e =>
+
+                e.Description.Contains(filter.TryMatch) ||
+                e.Code.Contains(filter.TryMatch));
+        }
+
+        if (filter.IsActive.HasValue)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        if (filter.IsDistrict.HasValue)
+        {
+            predicate = predicate.And(e => e.IsDistrict == filter.IsDistrict.Value);
+        }
+
+        if (filter.IsMetro.HasValue)
+        {
+            //predicate = predicate.And(e => e.IsMetro == filter.IsMetro.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.Code))
+        {
+            predicate = predicate.And(e => e.Code.Contains(filter.Code));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Seat))
+        {
+            predicate = predicate.And(e => e.Seat.Contains(filter.Seat));
+        }
+
+        if (!string.IsNullOrEmpty(filter.MIIFClass))
+        {
+            predicate = predicate.And(e => e.MIIFClass.Contains(filter.MIIFClass));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+        }
+
+        if (filter.Area.HasValue)
+        {
+            predicate = predicate.And(e => e.Area == filter.Area.Value);
+        }
+
+        if (filter.Population.HasValue)
+        {
+            predicate = predicate.And(e => e.Population == filter.Population.Value);
+        }
+
+        if (filter.Density.HasValue)
+        {
+            predicate = predicate.And(e => e.Density == filter.Density.Value);
+        }
+
+        if (filter.ProvinceId.HasValue && (filter.ProvinceId.Value > 0))
+        {
+            predicate = predicate.And(e => e.ProvinceId == filter.ProvinceId.Value);
+        }
+
+        if (filter.ParentDistrictId.HasValue && (filter.ParentDistrictId.Value > 0))
+        {
+            predicate = predicate.And(e => e.ParentDistrictId == filter.ParentDistrictId.Value);
+        }
+
+        return predicate;
+    }
+
 }

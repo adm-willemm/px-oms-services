@@ -1,12 +1,14 @@
 ﻿using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Request;
 using Mapster;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using OMS.WMS.Company.Service.Query.Retailer;
 using OMS.WMS.Data;
+using OMS.WMS.Utilities.Service.Query;
 using System.Linq.Expressions;
 using System.Reflection;
 
@@ -114,6 +116,13 @@ namespace OMS.WMS.Utilities.Api.Controllers
         public async Task<IActionResult> GetCurrencies()
         {
             var response = await _mediator.Send(new GetCurrenciesQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpGet("GetMagisterialDistricts")]
+        public async Task<IActionResult> GetMagisterialDistricts(GetMagisterialDistrictsRequest request)
+        {
+            var response = await _mediator.Send(new GetMagisterialDistrictsQuery(request.Pagination, request.Filter));
             return StatusCode(response.ResponseCode, response);
         }
     }
