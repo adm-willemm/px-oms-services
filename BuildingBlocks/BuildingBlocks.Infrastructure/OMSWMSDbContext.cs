@@ -38,7 +38,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<BarcodeType> BarcodeTypes { get; set; }
 
-    public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }   
+    public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }
 
     public virtual DbSet<CRMCase> CRMCases { get; set; }
 
@@ -3097,6 +3097,15 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<VATStatus>(entity =>
+        {
+            entity.ToTable("VATStatus");
+
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.Name).HasMaxLength(30);
         });
 
         modelBuilder.Entity<WHTClass>(entity =>
