@@ -1905,3 +1905,12 @@ public class RoleClaimDto
 
     public string? ClaimValue { get; set; }
 }
+
+public class VATStatusDTO : BaseDtoType<VATStatusDTO, Entities.VATStatus>
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = null!;
+    public string? Description { get; set; }
+    public DateTime Created { get; set; }
+    public Guid CreatedBy { get; set; }
+}
