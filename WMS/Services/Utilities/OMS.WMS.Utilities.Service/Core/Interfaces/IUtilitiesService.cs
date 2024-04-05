@@ -1,9 +1,12 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Filters;
 
 namespace OMS.WMS.Company.Service.Core.Interfaces;
 
 public interface IUtilitiesService
 {  
     Task<IEnumerable<Currency>> GetCurrencies();
+
+    Task<PageData<District>> GetMagisterialDistricts(PaginationModel Pagination, GetMagisterialDistrictsFilter filter, CancellationToken token = default);
 }

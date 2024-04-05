@@ -310,4 +310,50 @@ public class GetPersonsFilter
             !string.IsNullOrEmpty(this.Department);
     }
 }
+public class GetMagisterialDistrictsFilter
+{
+    public string TryMatch { get; set; } = "";
 
+    public string Code { get; set; } = "";
+    public string Description { get; set; } = "";
+    public string Seat { get; set; } = "";
+
+    public string MIIFClass { get; set; } = "";
+
+    public double? Area { get; set; }
+
+    public double? Population { get; set; }
+
+    public double? Density { get; set; }
+
+    public bool? IsDistrict { get; set; }
+
+    public bool? IsMetro { get; set; }
+
+    public int? ProvinceId { get; set; }
+
+    public int? ParentDistrictId { get; set; }
+
+    public bool? IsActive { get; set; } = null;
+
+
+    public bool MustApplyFilter()
+    {
+        return
+
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            this.ProvinceId.HasValue && (this.ProvinceId.Value > 0) ||
+            this.ParentDistrictId.HasValue && (this.ParentDistrictId.Value > 0) ||
+            this.IsDistrict.HasValue ||
+            this.IsMetro.HasValue ||
+            this.IsActive.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.Code) ||
+            !string.IsNullOrEmpty(this.Description) ||
+            !string.IsNullOrEmpty(this.Seat) ||
+            !string.IsNullOrEmpty(this.MIIFClass) ||
+            this.Area.HasValue ||
+            this.Population.HasValue ||
+            this.Density.HasValue;
+    }
+}
