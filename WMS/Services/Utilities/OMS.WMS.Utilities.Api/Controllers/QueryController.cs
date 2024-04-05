@@ -119,8 +119,8 @@ namespace OMS.WMS.Utilities.Api.Controllers
             return StatusCode(response.ResponseCode, response);
         }
 
-        [HttpGet("GetMagisterialDistricts")]
-        public async Task<IActionResult> GetMagisterialDistricts(GetMagisterialDistrictsRequest request)
+        [HttpPost("GetMagisterialDistricts")]
+        public async Task<IActionResult> GetMagisterialDistricts([FromBody] GetMagisterialDistrictsRequest request)
         {
             var response = await _mediator.Send(new GetMagisterialDistrictsQuery(request.Pagination, request.Filter));
             return StatusCode(response.ResponseCode, response);

@@ -64,7 +64,7 @@ public class UtiltiesService : IUtilitiesService
 
         if (filter.IsMetro.HasValue)
         {
-            //predicate = predicate.And(e => e.IsMetro == filter.IsMetro.Value);
+            predicate = predicate.And(e => e.IsMetro == filter.IsMetro.Value);
         }
 
         if (!string.IsNullOrEmpty(filter.Code))
