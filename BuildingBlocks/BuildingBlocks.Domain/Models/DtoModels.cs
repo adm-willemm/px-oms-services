@@ -1281,9 +1281,9 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 {
     public Guid CompanyId { get; set; }
 
-    public int RetailerStatusId { get; set; }
+    public int? RetailerStatusId { get; set; }
 
-    public int RetailerTypeId { get; set; }
+    public int? RetailerTypeId { get; set; }
 
     public string RetailerId { get; set; } = null!;
 
@@ -1291,19 +1291,19 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public string? BillToRetailerId { get; set; }
 
-    public string Code { get; set; } = null!;
+    public string? Code { get; set; } = null!;
 
-    public int OnlineTypeId { get; set; }
+    public int? OnlineTypeId { get; set; }
 
     public string? ESConnectId { get; set; }
 
-    public string OnlinePriv { get; set; } = null!;
+    public string? OnlinePriv { get; set; } = null!;
 
     public int? ITCRiskTypeId { get; set; }
 
     public double? ITCRiskScore { get; set; }
 
-    public string DepositAmount { get; set; } = null!;
+    public string? DepositAmount { get; set; } = null!;
 
     public DateTime? DepositPaid { get; set; }
 
@@ -1317,7 +1317,7 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public int? CommissionClassId { get; set; }
 
-    public int CashingTypeId { get; set; }
+    public int? CashingTypeId { get; set; }
 
     public int? StoreTypeId { get; set; }
 
@@ -1327,7 +1327,7 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public string? ApprovedBy { get; set; }
 
-    public string MagisterialDistrict { get; set; } = null!;
+    public string? MagisterialDistrict { get; set; } = null!;
 
     public string? SalesClass { get; set; }
 

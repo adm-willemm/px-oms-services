@@ -7,9 +7,9 @@ public partial class RetailerProfile
 {
     public Guid CompanyId { get; set; }
 
-    public int RetailerStatusId { get; set; }
+    public int? RetailerStatusId { get; set; }
 
-    public int RetailerTypeId { get; set; }
+    public int? RetailerTypeId { get; set; }
 
     public string RetailerId { get; set; } = null!;
 
@@ -17,19 +17,19 @@ public partial class RetailerProfile
 
     public string? BillToRetailerId { get; set; }
 
-    public string Code { get; set; } = null!;
+    public string? Code { get; set; }
 
-    public int OnlineTypeId { get; set; }
+    public int? OnlineTypeId { get; set; }
 
     public string? ESConnectId { get; set; }
 
-    public string OnlinePriv { get; set; } = null!;
+    public string? OnlinePriv { get; set; }
 
     public int? ITCRiskTypeId { get; set; }
 
     public double? ITCRiskScore { get; set; }
 
-    public string DepositAmount { get; set; } = null!;
+    public string? DepositAmount { get; set; }
 
     public DateTime? DepositPaid { get; set; }
 
@@ -43,7 +43,7 @@ public partial class RetailerProfile
 
     public int? CommissionClassId { get; set; }
 
-    public int CashingTypeId { get; set; }
+    public int? CashingTypeId { get; set; }
 
     public int? StoreTypeId { get; set; }
 
@@ -53,7 +53,7 @@ public partial class RetailerProfile
 
     public string? ApprovedBy { get; set; }
 
-    public string MagisterialDistrict { get; set; } = null!;
+    public string? MagisterialDistrict { get; set; }
 
     public string? SalesClass { get; set; }
 
@@ -119,7 +119,7 @@ public partial class RetailerProfile
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual CashingType CashingType { get; set; } = null!;
+    public virtual CashingType? CashingType { get; set; }
 
     public virtual Company Company { get; set; } = null!;
 
@@ -127,17 +127,17 @@ public partial class RetailerProfile
 
     public virtual ITCRiskType? ITCRiskType { get; set; }
 
-    public virtual OnlineType OnlineType { get; set; } = null!;
+    public virtual OnlineType? OnlineType { get; set; }
 
     public virtual ICollection<RetailerNote> RetailerNotes { get; } = new List<RetailerNote>();
 
-    public virtual RetailerStatus RetailerStatus { get; set; } = null!;
+    public virtual RetailerStatus? RetailerStatus { get; set; }
 
     public virtual ICollection<RetailerTeller> RetailerTellers { get; } = new List<RetailerTeller>();
 
     public virtual ICollection<RetailerTerminal> RetailerTerminals { get; } = new List<RetailerTerminal>();
 
-    public virtual RetailerType RetailerType { get; set; } = null!;
+    public virtual RetailerType? RetailerType { get; set; }
 
     public virtual StoreType? StoreTypeNavigation { get; set; }
 }

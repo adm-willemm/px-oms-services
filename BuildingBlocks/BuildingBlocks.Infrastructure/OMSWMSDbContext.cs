@@ -2182,7 +2182,7 @@ public partial class OMSWMSDbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Province_Country");
         });
-
+     
         modelBuilder.Entity<PushNotification>(entity =>
         {
             entity.ToTable("PushNotification", "wms");
@@ -2405,7 +2405,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.CashingType).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.CashingTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerProfile_CashingType");
 
             entity.HasOne(d => d.Company).WithOne(p => p.RetailerProfile)
@@ -2423,17 +2422,14 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.OnlineType).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.OnlineTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerProfile_OnlineType");
 
             entity.HasOne(d => d.RetailerStatus).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.RetailerStatusId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerProfile_RetailerStatus");
 
             entity.HasOne(d => d.RetailerType).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.RetailerTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerProfile_RetailerType");
 
             entity.HasOne(d => d.StoreTypeNavigation).WithMany(p => p.RetailerProfiles)
