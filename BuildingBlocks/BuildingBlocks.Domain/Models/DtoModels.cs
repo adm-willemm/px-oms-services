@@ -1311,7 +1311,7 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public DateTimeOffset? ContractExpiryDate { get; set; }
 
-    public string? CommissionClass { get; set; }
+    public int? CommissionClassId { get; set; }
 
     public int CashingTypeId { get; set; }
 
