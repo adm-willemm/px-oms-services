@@ -1969,7 +1969,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.ToTable("PersonCompanyAccess", "crm");
                     });
 
-            entity.HasMany(d => d.PersonWarehouseAccess).WithMany(p => p.People)
+            entity.HasMany(d => d.PersonWarehouseAccess).WithMany(p => p.PersonWarehouseAccess)
                 .UsingEntity<Dictionary<string, object>>(
                     "PersonWarehouseAccess",
                     r => r.HasOne<Warehouse>().WithMany()
