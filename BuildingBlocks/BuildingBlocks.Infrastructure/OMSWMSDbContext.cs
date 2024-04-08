@@ -1969,7 +1969,7 @@ public partial class OMSWMSDbContext : DbContext
                         j.ToTable("PersonCompanyAccess", "crm");
                     });
 
-            entity.HasMany(d => d.PersonWarehouseAccess).WithMany(p => p.PersonWarehouseAccess)
+            entity.HasMany(d => d.PersonWarehouseAccess).WithMany(p => p.People)
                 .UsingEntity<Dictionary<string, object>>(
                     "PersonWarehouseAccess",
                     r => r.HasOne<Warehouse>().WithMany()
@@ -2385,7 +2385,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code)
                 .HasMaxLength(20)
                 .HasDefaultValueSql("('')");
-            entity.Property(e => e.CommissionClass).HasMaxLength(50);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DDRID).HasMaxLength(20);
             entity.Property(e => e.DepositAmount).HasMaxLength(50);
@@ -3104,8 +3103,6 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<VATType>(entity =>
         {
-            entity.HasKey(e => e.Id).HasName("PK_VATType");
-
             entity.ToTable("VATType");
 
             entity.Property(e => e.Created).HasColumnType("datetime");
