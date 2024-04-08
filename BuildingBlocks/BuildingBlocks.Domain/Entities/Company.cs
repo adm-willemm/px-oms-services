@@ -105,6 +105,8 @@ public partial class Company
 
     public int? BusinessCategoryId { get; set; }
 
+    public int? VATTypeId { get; set; }
+
     public virtual ICollection<Address> Addresses { get; } = new List<Address>();
 
     public virtual Company? BillToParentCompany { get; set; }
@@ -116,7 +118,7 @@ public partial class Company
     public virtual ICollection<CompanyApprovalHeader> CompanyApprovalHeaders { get; } = new List<CompanyApprovalHeader>();
 
     public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; } = new List<CompanyBankDetail>();
- 
+
     public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();
 
     public virtual CompanyStatus? CompanyStatus { get; set; }
@@ -144,6 +146,8 @@ public partial class Company
     public virtual Route? Route { get; set; }
 
     public virtual Supplier? Supplier { get; set; }
+
+    public virtual VATType? VATType { get; set; }
 
     public virtual WHTClass? WHTClass { get; set; }
 
