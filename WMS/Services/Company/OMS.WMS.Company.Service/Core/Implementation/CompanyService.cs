@@ -116,7 +116,7 @@ public class CompanyService : ICompanyService
                     OnlinePriv = "000",
                     DepositAmount = "0",
 
-                    CommissionClassId = 0,
+                    CommissionClassId = 1,
                     CashingTypeId = 1,
                     MagisterialDistrict = "0",
                     ITCRiskTypeId = 1,
