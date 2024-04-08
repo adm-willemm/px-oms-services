@@ -159,6 +159,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
     public bool IsExported { get; set; }
 
+    public int? VATTypeId { get; set; }
+
     [JsonIgnore]
     public BusinessCategoryDto? BusinessCategory { get; set; }
     [JsonIgnore]
@@ -209,6 +211,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public IList<PersonDto> CompanyPersons { get; } = new List<PersonDto>();
     [JsonIgnore]
     public IList<PersonDto> PersonCompanyAccess { get; } = new List<PersonDto>();
+    [JsonIgnore]
+    public VATTypeDto? VATType { get; set; }
 }
 public class CompanyApprovalEvidenceDto : BaseDtoType<CompanyApprovalEvidenceDto, Entities.CompanyApprovalEvidence>
 {
@@ -1906,7 +1910,7 @@ public class RoleClaimDto
     public string? ClaimValue { get; set; }
 }
 
-public class VATTypeDTO : BaseDtoType<VATTypeDTO, Entities.VATType>
+public class VATTypeDto : BaseDtoType<VATTypeDto, Entities.VATType>
 {
     public int Id { get; set; }
     public string Name { get; set; } = null!;
