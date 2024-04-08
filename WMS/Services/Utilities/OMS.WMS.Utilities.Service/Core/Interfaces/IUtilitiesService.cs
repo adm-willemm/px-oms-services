@@ -9,4 +9,6 @@ public interface IUtilitiesService
     Task<IEnumerable<Currency>> GetCurrencies();
 
     Task<PageData<District>> GetMagisterialDistricts(PaginationModel Pagination, GetMagisterialDistrictsFilter filter, CancellationToken token = default);
+
+    Task<IEnumerable<VATStatus>> GetVATStatusesTypes();
 }
