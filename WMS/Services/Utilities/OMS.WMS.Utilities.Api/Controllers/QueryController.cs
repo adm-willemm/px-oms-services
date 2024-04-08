@@ -126,10 +126,10 @@ namespace OMS.WMS.Utilities.Api.Controllers
             return StatusCode(response.ResponseCode, response);
         }
 
-        [HttpGet("GetVATStatusesTypes")]
-        public async Task<IActionResult> GetVATStatusesTypes()
+        [HttpGet("GetVATTypes")]
+        public async Task<IActionResult> GetVATTypes()
         {
-            var response = await _mediator.Send(new GetVATStatusesTypesQuery());
+            var response = await _mediator.Send(new GetVATTypesQuery());
             return StatusCode(response.ResponseCode, response);
         }
     }
