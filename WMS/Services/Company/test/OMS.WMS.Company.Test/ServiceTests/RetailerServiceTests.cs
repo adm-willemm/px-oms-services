@@ -47,7 +47,7 @@ public class RetailerServiceTests
     {
         // Arrange
         string retailerId = "123";
-        var retailerProfile = new RetailerProfile { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClass = "S234" };
+        var retailerProfile = new RetailerProfile { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClassId = 1 };
 
         //_repositoryMock.Setup(repo => repo.GetAsync(
         //                                    It.IsAny<Expression<Func<RetailerProfile, bool>>>(),
@@ -114,7 +114,7 @@ public class RetailerServiceTests
         // Arrange
         string retailerId = "123";
         var id = Guid.NewGuid();
-        var retailerProfile = new RetailerProfile { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = id, AgeComplianceSticker = 2, CommissionClass = "S234" };
+        var retailerProfile = new RetailerProfile { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = id, AgeComplianceSticker = 2, CommissionClassId = 1 };
 
         _repositoryMock.Setup(repo =>
                         repo.GetSingleAsync(
@@ -315,7 +315,7 @@ public class RetailerServiceTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234",
+            CommissionClassId = 1,
             CompanyId = companyId
         };
 
@@ -324,7 +324,7 @@ public class RetailerServiceTests
             A3Frame = 3,
             CompanyId = companyId,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClassId = 1
         };
         _repositoryMock
             .Setup(repo => repo.InsertAsync(It.IsAny<RetailerProfile>(), default))
@@ -346,7 +346,7 @@ public class RetailerServiceTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234",
+            CommissionClassId = 1,
             CompanyId = companyId
         };
         
@@ -495,7 +495,7 @@ public class RetailerServiceTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClassId = 1
         };
 
         _repositoryMock.Setup(repo => repo.UpdateAsync(It.IsAny<RetailerProfile>(), default)).ReturnsAsync(true);
@@ -515,7 +515,7 @@ public class RetailerServiceTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClassId = 1
         };
 
         _repositoryMock.Setup(repo => repo.UpdateAsync(It.IsAny<RetailerProfile>(), default)).ReturnsAsync(false);
@@ -535,7 +535,7 @@ public class RetailerServiceTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClassId = 1
         };                 
         
         _repositoryMock.Setup(repo => repo.UpdateAsync(It.IsAny<RetailerProfile>(), default))

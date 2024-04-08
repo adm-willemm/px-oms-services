@@ -13,7 +13,7 @@ public class CreateRetailerProfileRequestValidator : AbstractValidator<BuildingB
         //RuleFor(x => x.ITCRiskType).NotEmpty();
         RuleFor(x => x.ITCRiskScore).GreaterThan(0);
         RuleFor(x => x.DepositAmount).NotEmpty();
-        RuleFor(x => x.CommissionClass).NotEmpty();
+        RuleFor(x => x.CommissionClassId).NotEmpty();
         //RuleFor(x => x.CashingType).NotEmpty();
         RuleFor(x => x.StoreTypeId).GreaterThan(0);
         RuleFor(x => x.StoreType).NotEmpty();
