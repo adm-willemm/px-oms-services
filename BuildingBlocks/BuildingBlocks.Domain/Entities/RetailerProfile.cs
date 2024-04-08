@@ -41,7 +41,7 @@ public partial class RetailerProfile
 
     public DateTimeOffset? ContractExpiryDate { get; set; }
 
-    public string CommissionClass { get; set; } = null!;
+    public string? CommissionClass { get; set; }
 
     public int CashingTypeId { get; set; }
 
