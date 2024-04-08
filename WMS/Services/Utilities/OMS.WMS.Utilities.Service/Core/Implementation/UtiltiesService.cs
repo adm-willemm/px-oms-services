@@ -17,10 +17,13 @@ public class UtiltiesService : IUtilitiesService
 {
     private readonly IRepositoryService<Currency> _repository;
     private readonly IRepositoryService<District> _repositoryDistrict;
-    public UtiltiesService(IRepositoryService<Currency> repository, IRepositoryService<District> repositoryDistrict)
+    private readonly IRepositoryService<VATStatus> _repositoryVATStatusesTypes;
+    public UtiltiesService(IRepositoryService<Currency> repository, IRepositoryService<District> repositoryDistrict,
+        IRepositoryService<VATStatus> repositoryVATStatusesTypes)
     {        
         _repository = repository;
         _repositoryDistrict = repositoryDistrict;
+        _repositoryVATStatusesTypes = repositoryVATStatusesTypes;
     }
 
     public async Task<IEnumerable<Currency>> GetCurrencies()
@@ -119,5 +122,8 @@ public class UtiltiesService : IUtilitiesService
 
         return predicate;
     }
+
+    public async Task<IEnumerable<VATStatus>> GetVATStatusesTypes()
+    => await _repositoryVATStatusesTypes.GetAsync(filter: (c => c.Name != string.Empty));
 
 }

@@ -125,5 +125,12 @@ namespace OMS.WMS.Utilities.Api.Controllers
             var response = await _mediator.Send(new GetMagisterialDistrictsQuery(request.Pagination, request.Filter));
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet("GetVATStatusesTypes")]
+        public async Task<IActionResult> GetVATStatusesTypes()
+        {
+            var response = await _mediator.Send(new GetVATStatusesTypesQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
