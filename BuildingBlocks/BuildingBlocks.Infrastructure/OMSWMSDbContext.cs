@@ -298,7 +298,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<UserProfile> UserProfiles { get; set; }
 
-    public virtual DbSet<VATStatus> VATStatuses { get; set; }
+    public virtual DbSet<VATType> VATTypes { get; set; }
 
     public virtual DbSet<WHTClass> WHTClasses { get; set; }
 
@@ -989,6 +989,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.Route).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.RouteId)
                 .HasConstraintName("FK_Company_Route");
+
+            entity.HasOne(d => d.VATType).WithMany(p => p.Companies)
+                .HasForeignKey(d => d.VATTypeId)
+                .HasConstraintName("FK_Company_VATType");
 
             entity.HasOne(d => d.WHTClass).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.WHTClassId)
@@ -3098,12 +3102,15 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
-        modelBuilder.Entity<VATStatus>(entity =>
+        modelBuilder.Entity<VATType>(entity =>
         {
-            entity.ToTable("VATStatus");
+            entity.HasKey(e => e.Id).HasName("PK_VATType");
+
+            entity.ToTable("VATType");
 
             entity.Property(e => e.Created).HasColumnType("datetime");
             entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.Modified).HasColumnType("datetime");
             entity.Property(e => e.Name).HasMaxLength(30);
         });
 
