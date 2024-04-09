@@ -170,7 +170,8 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.WarehouseBarcodes)
                         .Include(c => c.WarehouseCertificates)
                         .Include(c => c.WarehouseLocations)
-                        .Include(c => c.WarehouseType);
+                        .Include(c => c.WarehouseType)
+                        .Include(c => c.Company).ThenInclude(c => c.RetailerProfile);
         }
 
         /// <summary>
