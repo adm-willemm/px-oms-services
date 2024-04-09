@@ -2419,6 +2419,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.ITCRiskTypeId)
                 .HasConstraintName("FK_RetailerProfile_ITCRiskType");
 
+            entity.HasOne(d => d.MagisterialDistrict).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.MagisterialDistrictId)
+                .HasConstraintName("FK_RetailerProfile_District");
+
             entity.HasOne(d => d.OnlineType).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.OnlineTypeId)
                 .HasConstraintName("FK_RetailerProfile_OnlineType");

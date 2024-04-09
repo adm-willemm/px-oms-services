@@ -721,6 +721,8 @@ public class DistrictDto : BaseDtoReferenceType<DistrictDto, Entities.District>
     public bool? IsMetro { get; set; }
     public int ProvinceId { get; set; }
     public int? ParentDistrictId { get; set; }
+
+    public virtual ICollection<RetailerProfileDto> RetailerProfiles { get; } = new List<RetailerProfileDto>();
 }
 public class DocumentDto : BaseDtoType<DocumentDto, Entities.Document>
 {
@@ -1392,6 +1394,8 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual DistrictDto? MagisterialDistrict { get; set; }
 
     //[JsonIgnore]
     //public ITCRiskTypeDto? ITCRiskType { get; set; } = null!;
