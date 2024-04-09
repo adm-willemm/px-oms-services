@@ -98,7 +98,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
             return query.Include(c => c.CompanyType)
                         .Include(c => c.CompanyStatus)
                         .Include(c => c.Addresses)
-                        .Include(c => c.RetailerProfile)
+                        .Include(c => c.RetailerProfile).ThenInclude(c => c.MagisterialDistrict)
                         .Include(c => c.Supplier)
                         .Include(c => c.Courier)
                         .Include(c => c.ParentCompany)
