@@ -1,0 +1,23 @@
+﻿CREATE SCHEMA [crm]
+    AUTHORIZATION [dbo];
+
+
+GO
+GRANT ALTER
+    ON SCHEMA::[crm] TO [SQLDev];
+
+
+GO
+GRANT EXECUTE
+    ON SCHEMA::[crm] TO [SQLDev];
+
+
+GO
+DENY INSERT
+    ON SCHEMA::[crm] TO [SQLDev];
+
+
+GO
+GRANT UPDATE
+    ON SCHEMA::[crm] TO [SQLDev];
+

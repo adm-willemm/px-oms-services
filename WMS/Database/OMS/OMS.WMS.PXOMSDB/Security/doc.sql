@@ -1,0 +1,23 @@
+﻿CREATE SCHEMA [doc]
+    AUTHORIZATION [dbo];
+
+
+GO
+DENY ALTER
+    ON SCHEMA::[doc] TO [SQLDev];
+
+
+GO
+DENY DELETE
+    ON SCHEMA::[doc] TO [SQLDev];
+
+
+GO
+DENY INSERT
+    ON SCHEMA::[doc] TO [SQLDev];
+
+
+GO
+DENY UPDATE
+    ON SCHEMA::[doc] TO [SQLDev];
+

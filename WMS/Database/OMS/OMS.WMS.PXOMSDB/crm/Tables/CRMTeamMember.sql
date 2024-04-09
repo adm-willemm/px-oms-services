@@ -1,0 +1,8 @@
+﻿CREATE TABLE [crm].[CRMTeamMember] (
+    [CRMTeamId] UNIQUEIDENTIFIER NOT NULL,
+    [PersonId]  UNIQUEIDENTIFIER NOT NULL,
+    CONSTRAINT [PK_CRMTeamMember_1] PRIMARY KEY CLUSTERED ([CRMTeamId] ASC, [PersonId] ASC),
+    CONSTRAINT [FK_CRMTeamMember_CRMTeam] FOREIGN KEY ([CRMTeamId]) REFERENCES [crm].[CRMTeam] ([Id]),
+    CONSTRAINT [FK_CRMTeamMember_Person] FOREIGN KEY ([PersonId]) REFERENCES [crm].[Person] ([Id])
+);
+
