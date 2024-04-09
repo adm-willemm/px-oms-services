@@ -40,4 +40,6 @@ public partial class District
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<RetailerProfile> RetailerProfiles { get; } = new List<RetailerProfile>();
 }

@@ -127,6 +127,8 @@ public partial class RetailerProfile
 
     public virtual ITCRiskType? ITCRiskType { get; set; }
 
+    public virtual District? MagisterialDistrict { get; set; }
+
     public virtual OnlineType? OnlineType { get; set; }
 
     public virtual ICollection<RetailerNote> RetailerNotes { get; } = new List<RetailerNote>();
