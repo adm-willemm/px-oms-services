@@ -34,7 +34,7 @@ public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
     public string PostalCode { get; set; } = null!;
     public string? City { get; set; }
     public int? ProvinceId { get; set; }
-    public string GPSCoOrdinates { get; set; } = null!;
+    public string? GPSCoOrdinates { get; set; }
     public string? SalesArea { get; set; } = null!;
     public int? mig_addr_id { get; set; }
     public Guid? CompanyId { get; set; }
@@ -1327,7 +1327,7 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public string? ApprovedBy { get; set; }
 
-    public string? MagisterialDistrict { get; set; } = null!;
+    public int? MagisterialDistrictId { get; set; }
 
     public string? SalesClass { get; set; }
 

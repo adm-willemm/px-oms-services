@@ -118,7 +118,7 @@ public class CompanyService : ICompanyService
 
                     CommissionClassId = 0,
                     CashingTypeId = 1,
-                    MagisterialDistrict = "0",
+                    MagisterialDistrictId = 1,
                     ITCRiskTypeId = 1,
                     IsActive = false,
                     Created = model.Created,

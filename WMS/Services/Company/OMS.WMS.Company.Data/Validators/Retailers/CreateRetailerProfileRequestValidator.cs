@@ -18,7 +18,7 @@ public class CreateRetailerProfileRequestValidator : AbstractValidator<BuildingB
         RuleFor(x => x.StoreTypeId).GreaterThan(0);
         RuleFor(x => x.StoreType).NotEmpty();
         RuleFor(x => x.PaymentTypeId).GreaterThan(0);
-        RuleFor(x => x.MagisterialDistrict).NotEmpty();
+        //RuleFor(x => x.MagisterialDistrictId).NotEmpty();
         RuleFor(x => x.Code).NotEmpty();
         RuleFor(x => x.CompanyId).NotEmpty();        
     }
