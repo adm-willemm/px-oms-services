@@ -2182,7 +2182,7 @@ public partial class OMSWMSDbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Province_Country");
         });
-     
+
         modelBuilder.Entity<PushNotification>(entity =>
         {
             entity.ToTable("PushNotification", "wms");
@@ -2392,7 +2392,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.ESConnectId).HasMaxLength(20);
             entity.Property(e => e.ITCRiskScore).HasDefaultValueSql("((0))");
             entity.Property(e => e.ITCRiskTypeId).HasDefaultValueSql("('')");
-            entity.Property(e => e.MagisterialDistrict).HasMaxLength(20);
             entity.Property(e => e.OnlinePriv).HasMaxLength(20);
             entity.Property(e => e.ReportToRetailerId).HasMaxLength(50);
             entity.Property(e => e.RetailerId).HasMaxLength(50);
