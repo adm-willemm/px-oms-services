@@ -53,7 +53,7 @@ public partial class RetailerProfile
 
     public string? ApprovedBy { get; set; }
 
-    public string? MagisterialDistrict { get; set; }
+    public int? MagisterialDistrictId { get; set; }
 
     public string? SalesClass { get; set; }
 

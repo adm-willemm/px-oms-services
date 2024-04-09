@@ -31,7 +31,7 @@ public partial class Address
 
     public int? ProvinceId { get; set; }
 
-    public string GPSCoOrdinates { get; set; } = null!;
+    public string? GPSCoOrdinates { get; set; }
 
     public string SalesArea { get; set; } = null!;
 
