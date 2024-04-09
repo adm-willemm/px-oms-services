@@ -230,6 +230,8 @@ public class GetWarehousesFilter
 
     public int? ProvinceId { get; set; }
 
+    public string RetailerId { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
@@ -253,7 +255,8 @@ public class GetWarehousesFilter
             !string.IsNullOrEmpty(this.Code) ||
              !string.IsNullOrEmpty(this.Description) ||
                  !string.IsNullOrEmpty(this.CompanyName) ||
-            !string.IsNullOrEmpty(this.RegionName);
+            !string.IsNullOrEmpty(this.RegionName) ||
+            !string.IsNullOrEmpty(this.RetailerId);
     }
 }
 
