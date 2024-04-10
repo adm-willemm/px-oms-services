@@ -33,7 +33,7 @@ public partial class Address
 
     public string? GPSCoOrdinates { get; set; }
 
-    public int SalesAreaId { get; set; }
+    public int? SalesAreaId { get; set; } = null!;
 
     public int? mig_addr_id { get; set; }
 
@@ -59,5 +59,5 @@ public partial class Address
 
     public virtual Province? Province { get; set; }
 
-    public virtual SalesArea SalesArea { get; set; } = null!;
+    public virtual SalesArea? SalesArea { get; set; } = null!;
 }
