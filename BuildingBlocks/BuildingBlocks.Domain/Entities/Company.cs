@@ -119,6 +119,8 @@ public partial class Company
 
     public virtual ICollection<CompanyBankDetail> CompanyBankDetails { get; } = new List<CompanyBankDetail>();
 
+    public virtual ICollection<CompanyBusinessHour> CompanyBusinessHours { get; } = new List<CompanyBusinessHour>();
+
     public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();
 
     public virtual CompanyStatus? CompanyStatus { get; set; }
@@ -140,9 +142,7 @@ public partial class Company
     public virtual Company? ParentCompany { get; set; }
 
     public virtual Region? Region { get; set; }
-
     public virtual RetailerProfile? RetailerProfile { get; set; }
-
     public virtual Route? Route { get; set; }
 
     public virtual Supplier? Supplier { get; set; }

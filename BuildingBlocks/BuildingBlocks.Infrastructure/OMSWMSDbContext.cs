@@ -28,6 +28,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<ApprovalType> ApprovalTypes { get; set; }
 
+    public virtual DbSet<B2BChannel> B2BChannels { get; set; }
+
     public virtual DbSet<Bank> Banks { get; set; }
 
     public virtual DbSet<BankAccountType> BankAccountTypes { get; set; }
@@ -39,6 +41,10 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<BarcodeType> BarcodeTypes { get; set; }
 
     public virtual DbSet<BusinessCategory> BusinessCategories { get; set; }
+
+    public virtual DbSet<BusinessDay> BusinessDays { get; set; }
+
+    public virtual DbSet<BusinessHour> BusinessHours { get; set; }
 
     public virtual DbSet<CRMCase> CRMCases { get; set; }
 
@@ -97,6 +103,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<CompanyApprovalHeader> CompanyApprovalHeaders { get; set; }
 
     public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
+
+    public virtual DbSet<CompanyBusinessHour> CompanyBusinessHours { get; set; }
 
     public virtual DbSet<CompanyDeltaSynch> CompanyDeltaSynches { get; set; }
 
@@ -199,6 +207,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<ProductType> ProductTypes { get; set; }
 
     public virtual DbSet<Province> Provinces { get; set; }
+
+    public virtual DbSet<PublicHoliday> PublicHolidays { get; set; }
 
     public virtual DbSet<PushNotification> PushNotifications { get; set; }
 
@@ -461,6 +471,16 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<B2BChannel>(entity =>
+        {
+            entity.ToTable("B2BChannel");
+
+            entity.Property(e => e.Code).HasMaxLength(10);
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.Modified).HasColumnType("datetime");
+        });
+
         modelBuilder.Entity<Bank>(entity =>
         {
             entity.ToTable("Bank", "crm");
@@ -542,6 +562,32 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<BusinessDay>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_Days");
+
+            entity.ToTable("BusinessDay", "crm");
+
+            entity.Property(e => e.Created)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.CreatedBy).HasDefaultValueSql("('00000000-0000-0000-0000-000000000000')");
+            entity.Property(e => e.Day)
+                .HasMaxLength(100)
+                .HasDefaultValueSql("('')");
+            entity.Property(e => e.Modified).HasColumnType("datetime");
+        });
+
+        modelBuilder.Entity<BusinessHour>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_Times");
+
+            entity.ToTable("BusinessHours", "crm");
+
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Modified).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<CRMCase>(entity =>
@@ -1106,6 +1152,31 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyBankDetail_Company");
+        });
+
+        modelBuilder.Entity<CompanyBusinessHour>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_BusinessHours");
+
+            entity.ToTable("CompanyBusinessHours", "crm");
+
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Modified).HasColumnType("datetime");
+
+            entity.HasOne(d => d.BusinessDay).WithMany(p => p.CompanyBusinessHours)
+                .HasForeignKey(d => d.BusinessDayId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyBusinessHours_BusinessDay");
+
+            entity.HasOne(d => d.BusinessHour).WithMany(p => p.CompanyBusinessHours)
+                .HasForeignKey(d => d.BusinessHourId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CompanyBusinessHours_BusinessHours");
+
+            entity.HasOne(d => d.Company).WithMany(p => p.CompanyBusinessHours)
+                .HasForeignKey(d => d.CompanyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_BusinessHours_Company");
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -2183,6 +2254,16 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_Province_Country");
         });
 
+        modelBuilder.Entity<PublicHoliday>(entity =>
+        {
+            entity.ToTable("PublicHoliday", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.HolidayDate).HasColumnType("date");
+        });
+
         modelBuilder.Entity<PushNotification>(entity =>
         {
             entity.ToTable("PushNotification", "wms");
@@ -2401,7 +2482,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.mig_b2b_alias).HasMaxLength(20);
             entity.Property(e => e.mig_store_typ).HasMaxLength(50);
-
             entity.HasOne(d => d.CashingType).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.CashingTypeId)
                 .HasConstraintName("FK_RetailerProfile_CashingType");
