@@ -2482,6 +2482,42 @@ public partial class OMSWMSDbContext : DbContext
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.mig_b2b_alias).HasMaxLength(20);
             entity.Property(e => e.mig_store_typ).HasMaxLength(50);
+            entity.HasOne(d => d.CashingType).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.CashingTypeId)
+                .HasConstraintName("FK_RetailerProfile_CashingType");
+
+            entity.HasOne(d => d.Company).WithOne(p => p.RetailerProfile)
+                .HasForeignKey<RetailerProfile>(d => d.CompanyId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_RetailerProfile_Company");
+
+            entity.HasOne(d => d.FinancialClass).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.FinancialClassId)
+                .HasConstraintName("FK_RetailerProfile_FinancialClass");
+
+            entity.HasOne(d => d.ITCRiskType).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.ITCRiskTypeId)
+                .HasConstraintName("FK_RetailerProfile_ITCRiskType");
+
+            entity.HasOne(d => d.MagisterialDistrict).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.MagisterialDistrictId)
+                .HasConstraintName("FK_RetailerProfile_District");
+
+            entity.HasOne(d => d.OnlineType).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.OnlineTypeId)
+                .HasConstraintName("FK_RetailerProfile_OnlineType");
+
+            entity.HasOne(d => d.RetailerStatus).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.RetailerStatusId)
+                .HasConstraintName("FK_RetailerProfile_RetailerStatus");
+
+            entity.HasOne(d => d.RetailerType).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.RetailerTypeId)
+                .HasConstraintName("FK_RetailerProfile_RetailerType");
+
+            entity.HasOne(d => d.StoreTypeNavigation).WithMany(p => p.RetailerProfiles)
+                .HasForeignKey(d => d.StoreTypeId)
+                .HasConstraintName("FK_RetailerProfile_StoreType");
         });
 
         modelBuilder.Entity<RetailerStatus>(entity =>
