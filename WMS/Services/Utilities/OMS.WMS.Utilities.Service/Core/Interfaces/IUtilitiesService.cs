@@ -13,4 +13,6 @@ public interface IUtilitiesService
     Task<IEnumerable<VATType>> GetVATTypes();
 
     Task<IEnumerable<B2BChannel>> GetB2BChannels();
+
+    Task<IEnumerable<BusinessDay>> GetBusinessDays();
 }
