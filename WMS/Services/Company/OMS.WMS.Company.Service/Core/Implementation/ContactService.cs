@@ -204,9 +204,9 @@ public class ContactService : IContactService
             predicate = predicate.And(e => e.PostalCode.Contains(filter.PostalCode));
         }
 
-        if (!string.IsNullOrEmpty(filter.SalesArea))
+        if (filter.SalesAreaId > 0)
         {
-            predicate = predicate.And(e => e.SalesArea.Contains(filter.SalesArea));
+            predicate = predicate.And(e => e.SalesAreaId == filter.SalesAreaId);
         }
 
         if (!string.IsNullOrEmpty(filter.GPSCoOrdinates))

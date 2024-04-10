@@ -242,6 +242,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Route> Routes { get; set; }
 
+    public virtual DbSet<SalesArea> SalesAreas { get; set; }
+
     public virtual DbSet<SequenceNumber> SequenceNumbers { get; set; }
 
     public virtual DbSet<StockAdjustmentHeader> StockAdjustmentHeaders { get; set; }
@@ -366,9 +368,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.PostalCode)
                 .HasMaxLength(20)
                 .HasDefaultValueSql("('')");
-            entity.Property(e => e.SalesArea)
-                .HasMaxLength(50)
-                .HasDefaultValueSql("('')");
+            entity.Property(e => e.SalesAreaId).HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.AddressType).WithMany(p => p.Addresses)
                 .HasForeignKey(d => d.AddressTypeId)
@@ -385,6 +385,11 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.Province).WithMany(p => p.Addresses)
                 .HasForeignKey(d => d.ProvinceId)
                 .HasConstraintName("FK_Address_Province");
+
+            entity.HasOne(d => d.SalesArea).WithMany(p => p.Addresses)
+                .HasForeignKey(d => d.SalesAreaId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Address_SalesArea");
         });
 
         modelBuilder.Entity<AddressType>(entity =>
@@ -2596,6 +2601,16 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<SalesArea>(entity =>
+        {
+            entity.ToTable("SalesArea");
+
+            entity.Property(e => e.Code).HasMaxLength(10);
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.Modified).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<SequenceNumber>(entity =>
