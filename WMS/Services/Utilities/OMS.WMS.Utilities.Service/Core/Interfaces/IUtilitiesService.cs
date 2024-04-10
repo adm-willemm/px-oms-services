@@ -11,4 +11,6 @@ public interface IUtilitiesService
     Task<PageData<District>> GetMagisterialDistricts(PaginationModel Pagination, GetMagisterialDistrictsFilter filter, CancellationToken token = default);
 
     Task<IEnumerable<VATType>> GetVATTypes();
+
+    Task<IEnumerable<B2BChannel>> GetB2BChannels();
 }

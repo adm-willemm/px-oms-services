@@ -132,5 +132,12 @@ namespace OMS.WMS.Utilities.Api.Controllers
             var response = await _mediator.Send(new GetVATTypesQuery());
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet("GetB2BChannels")]
+        public async Task<IActionResult> GetB2BChannels()
+        {
+            var response = await _mediator.Send(new GetB2BChannelsQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
