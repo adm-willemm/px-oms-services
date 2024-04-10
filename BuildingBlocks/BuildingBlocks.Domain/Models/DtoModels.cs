@@ -1951,3 +1951,55 @@ public class B2BChannelDto : BaseDtoType<B2BChannelDto, Entities.B2BChannel>
     public Guid? ModifiedBy { get; set; }
 
 }
+
+public class BusinessDayDto : BaseDtoType<BusinessDayDto, Entities.BusinessDay>
+{
+    public int Id { get; set; }
+
+    public string Day { get; set; } = null!;
+
+    public bool? IsActive { get; set; }
+
+    public bool? IsDeleted { get; set; }
+
+    public DateTime? Created { get; set; }
+
+    public Guid? CreatedBy { get; set; }
+
+    public DateTime? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<CompanyBusinessHourDto> CompanyBusinessHours { get; } = new List<CompanyBusinessHourDto>();
+
+}
+
+public class CompanyBusinessHourDto : BaseDtoType<CompanyBusinessHourDto, Entities.CompanyBusinessHour>
+{
+    public int Id { get; set; }
+
+    public int BusinessDayId { get; set; }
+
+    public Guid CompanyId { get; set; }
+
+    public TimeSpan? OpenTime { get; set; }
+
+    public TimeSpan? CloseTime { get; set; }
+
+    public bool? IsActive { get; set; }
+
+    public bool? IsDeleted { get; set; }
+
+    public DateTime? Created { get; set; }
+
+    public Guid? CreatedBy { get; set; }
+
+    public DateTime? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    //public virtual BusinessDayDto BusinessDay { get; set; } = null!;
+
+    //public virtual CompanyDto Company { get; set; } = null!;
+
+}

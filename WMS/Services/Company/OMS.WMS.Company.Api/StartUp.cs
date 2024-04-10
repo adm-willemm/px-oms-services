@@ -50,6 +50,7 @@ public class StartUp
         services.AddTransient<ICountryService, CountryService>();
         services.AddTransient<IReportManager, ReportManager>();
         services.AddTransient<ICompanyDeltaService, CompanyDeltaService>();
+        services.AddTransient<IBusinessHourService, BusinessHourService>();
         services.AddAuthorization();
 
         services.AddFluentValidationAutoValidation();
