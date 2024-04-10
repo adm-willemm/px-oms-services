@@ -301,7 +301,7 @@ public class GetAddressesFilter
 
     public string RegionName { get; set; } = "";
     public string City { get; set; } = "";
-    public string SalesArea { get; set; } = "";
+    public int SalesAreaId { get; set; } = 1;
     public bool? IsActive { get; set; } = null;
 
     public bool? IsDeleted { get; set; } = null;
@@ -332,13 +332,14 @@ public class GetAddressesFilter
               this.RegionId.HasValue && (this.RegionId.Value != null) ||
               this.ProvinceId.HasValue && (this.ProvinceId.Value > 0) ||
               this.AddressTypeId.HasValue && (this.AddressTypeId.Value > 0) ||
+              (this.SalesAreaId > 0) ||
             this.IsActive.HasValue ||
              this.IsDeleted.HasValue ||
              this.IsPrimary.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.RegionName) ||
             !string.IsNullOrEmpty(this.City) ||
-             !string.IsNullOrEmpty(this.SalesArea) ||
+             
               !string.IsNullOrEmpty(this.PostalCode) ||
               !string.IsNullOrEmpty(this.GPSCoOrdinates) ||
               !string.IsNullOrEmpty(this.Line1) ||
