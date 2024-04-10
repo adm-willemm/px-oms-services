@@ -44,8 +44,6 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<BusinessDay> BusinessDays { get; set; }
 
-    public virtual DbSet<BusinessHour> BusinessHours { get; set; }
-
     public virtual DbSet<CRMCase> CRMCases { get; set; }
 
     public virtual DbSet<CRMCaseAssignedToTeam> CRMCaseAssignedToTeams { get; set; }
@@ -577,16 +575,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Day)
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
-            entity.Property(e => e.Modified).HasColumnType("datetime");
-        });
-
-        modelBuilder.Entity<BusinessHour>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK_Times");
-
-            entity.ToTable("BusinessHours", "crm");
-
-            entity.Property(e => e.Created).HasColumnType("datetime");
             entity.Property(e => e.Modified).HasColumnType("datetime");
         });
 
@@ -1167,11 +1155,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.BusinessDayId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyBusinessHours_BusinessDay");
-
-            entity.HasOne(d => d.BusinessHour).WithMany(p => p.CompanyBusinessHours)
-                .HasForeignKey(d => d.BusinessHourId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CompanyBusinessHours_BusinessHours");
 
             entity.HasOne(d => d.Company).WithMany(p => p.CompanyBusinessHours)
                 .HasForeignKey(d => d.CompanyId)
@@ -2461,7 +2444,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.CompanyId).ValueGeneratedNever();
             entity.Property(e => e.APPC).HasMaxLength(10);
             entity.Property(e => e.ApprovedBy).HasMaxLength(20);
-            entity.Property(e => e.B2BChannelId).HasMaxLength(50);
             entity.Property(e => e.BillToRetailerId).HasMaxLength(50);
             entity.Property(e => e.Code)
                 .HasMaxLength(20)
@@ -2482,6 +2464,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.mig_b2b_alias).HasMaxLength(20);
             entity.Property(e => e.mig_store_typ).HasMaxLength(50);
+
             entity.HasOne(d => d.CashingType).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.CashingTypeId)
                 .HasConstraintName("FK_RetailerProfile_CashingType");

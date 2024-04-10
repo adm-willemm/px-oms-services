@@ -49,7 +49,7 @@ public partial class RetailerProfile
 
     public string? StoreType { get; set; }
 
-    public string? B2BChannelId { get; set; }
+    public int? B2BChannelId { get; set; }
 
     public string? ApprovedBy { get; set; }
 
@@ -118,6 +118,7 @@ public partial class RetailerProfile
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
     public virtual CashingType? CashingType { get; set; }
 
     public virtual Company Company { get; set; } = null!;
@@ -129,11 +130,15 @@ public partial class RetailerProfile
     public virtual District? MagisterialDistrict { get; set; }
 
     public virtual OnlineType? OnlineType { get; set; }
+
     public virtual ICollection<RetailerNote> RetailerNotes { get; } = new List<RetailerNote>();
+
     public virtual RetailerStatus? RetailerStatus { get; set; }
+
     public virtual ICollection<RetailerTeller> RetailerTellers { get; } = new List<RetailerTeller>();
 
     public virtual ICollection<RetailerTerminal> RetailerTerminals { get; } = new List<RetailerTerminal>();
+
     public virtual RetailerType? RetailerType { get; set; }
 
     public virtual StoreType? StoreTypeNavigation { get; set; }

@@ -9,6 +9,10 @@ public partial class BusinessDay
 
     public string Day { get; set; } = null!;
 
+    public bool? IsActive { get; set; }
+
+    public bool? IsDeleted { get; set; }
+
     public DateTime? Created { get; set; }
 
     public Guid? CreatedBy { get; set; }
