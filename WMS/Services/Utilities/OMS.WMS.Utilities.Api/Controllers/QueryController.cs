@@ -146,5 +146,12 @@ namespace OMS.WMS.Utilities.Api.Controllers
             var response = await _mediator.Send(new GetBusinessDaysQuery());
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet("GetSalesAreas")]
+        public async Task<IActionResult> GetSalesAreas()
+        {
+            var response = await _mediator.Send(new GetSalesAreasQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
