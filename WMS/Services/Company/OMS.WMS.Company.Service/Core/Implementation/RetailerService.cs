@@ -197,12 +197,16 @@ public class RetailerService : IRetailerService
             predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
         }
 
+
+        if (filter.TemplateId.HasValue && filter.TemplateId.Value != 0)
+        {
+            predicate = predicate.And(e => e.TemplateId == filter.TemplateId.Value);
+        }
+
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
             predicate = predicate.And(e =>
-
-                e.TerminalNumber.Contains(filter.TryMatch) ||
-                e.TemplateName.Contains(filter.TryMatch));
+                e.TerminalNumber.Contains(filter.TryMatch));
         }
 
         if (filter.IsActive.HasValue)
@@ -223,10 +227,11 @@ public class RetailerService : IRetailerService
         if (!string.IsNullOrEmpty(filter.TerminalNumber))
         {
             predicate = predicate.And(e => e.TerminalNumber.Contains(filter.TerminalNumber));
-        }
-        if (!string.IsNullOrEmpty(filter.TemplateName))
+        }       
+
+        if (filter.TemplateId.HasValue && filter.TemplateId.Value > 0)
         {
-            predicate = predicate.And(e => e.TemplateName.Contains(filter.TemplateName));
+            predicate = predicate.And(e => e.TemplateId == filter.TemplateId.Value);
         }
 
         if (filter.FinancialClassId.HasValue && filter.FinancialClassId.Value > 0)
@@ -281,12 +286,16 @@ public class RetailerService : IRetailerService
             predicate = predicate.And(e => e.CompanyId == filter.CompanyId.Value);
         }
 
+        if (filter.TemplateId.HasValue && filter.TemplateId.Value != 0)
+        {
+            predicate = predicate.And(e => e.TemplateId == filter.TemplateId.Value);
+        }
+
         if (!string.IsNullOrEmpty(filter.TryMatch))
         {
             predicate = predicate.And(e =>
 
-                e.TellerNumber.Contains(filter.TryMatch) ||
-                e.TemplateName.Contains(filter.TryMatch));
+                e.TellerNumber.Contains(filter.TryMatch));
         }
 
         if (filter.IsActive.HasValue)
@@ -314,10 +323,10 @@ public class RetailerService : IRetailerService
             predicate = predicate.And(e => e.TellerTypeId == filter.TellerTypeId.Value);
         }
 
-        if (!string.IsNullOrEmpty(filter.TemplateName))
+        if (filter.TemplateId.HasValue && filter.TellerTypeId.Value > 0)
         {
-            predicate = predicate.And(e => e.TemplateName.Contains(filter.TemplateName));
-        }
+            predicate = predicate.And(e => e.TellerTypeId == filter.TellerTypeId.Value);
+        }        
 
         if (filter.FinancialClassId.HasValue && filter.FinancialClassId.Value > 0)
         {

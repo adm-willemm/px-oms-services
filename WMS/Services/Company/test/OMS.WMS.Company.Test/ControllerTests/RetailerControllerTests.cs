@@ -241,7 +241,7 @@ public partial class RetailerControllerTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
-            TemplateName = "Ind",
+            TemplateId = 3,
             CompanyId = companyId
         };
 
@@ -253,7 +253,7 @@ public partial class RetailerControllerTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
-            TemplateName = "Ind",
+            TemplateId = 3,
             CompanyId = companyId
         };
 
@@ -283,7 +283,7 @@ public partial class RetailerControllerTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
-            TemplateName = "Ind",
+            TemplateId = 3,
             CompanyId = companyId
         };
 
@@ -295,7 +295,7 @@ public partial class RetailerControllerTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
-            TemplateName = "Ind",
+            TemplateId = 3,
             CompanyId = companyId
         };
 
@@ -324,7 +324,7 @@ public partial class RetailerControllerTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
-            TemplateName = "Ind",
+            TemplateId = 3,
             CompanyId = retailerId
         };
 

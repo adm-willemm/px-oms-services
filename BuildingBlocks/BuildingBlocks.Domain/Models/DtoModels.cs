@@ -160,6 +160,9 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public bool IsExported { get; set; }
 
     public int? VATTypeId { get; set; }
+    public string? GroupOption { get; set; }
+
+    public string? KeyAccountOption { get; set; }
 
     [JsonIgnore]
     public BusinessCategoryDto? BusinessCategory { get; set; }
@@ -1394,6 +1397,7 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+    public string? DepositReference { get; set; }
 
     public virtual DistrictDto? MagisterialDistrict { get; set; }
 
@@ -1428,7 +1432,7 @@ public class RetailerTellerDto : BaseDtoType<RetailerTellerDto, Entities.Retaile
     public int TellerTypeId { get; set; } = 0!;
     public int FromId { get; set; } = 0;
     public int ToId { get; set; } = 0;
-    public string TemplateName { get; set; } = null!;
+    public int? TemplateId { get; set; } = null!;
     public string DefaultLangCode { get; set; } = null!;
     public string FinancialClass { get; set; } = null!;
     public bool IsSST { get; set; }
@@ -1448,7 +1452,7 @@ public class RetailerTerminalDto : BaseDtoType<RetailerTerminalDto, Entities.Ret
     public string? TerminalNumber { get; set; } = null!;
     public int FromId { get; set; } = 0!;
     public int ToId { get; set; } = 0!;
-    public string TemplateName { get; set; } = null!;
+    public int? TemplateId { get; set; } = null!;
     public int FinancialClassId { get; set; }
     public int CommissionClassId { get; set; }
     public DateTimeOffset? ActivationDate { get; set; }
@@ -1457,6 +1461,33 @@ public class RetailerTerminalDto : BaseDtoType<RetailerTerminalDto, Entities.Ret
     public RetailerProfileDto? RetailerProfile { get; set; }
     [JsonIgnore]
     public TerminalTypeDto? TerminalType { get; set; }
+
+    public virtual TemplateNameDTO? Template { get; set; }
+}
+
+public class TemplateNameDTO : BaseDtoReferenceType<TemplateNameDTO, Entities.TemplateName>
+{
+    public int Id { get; set; }
+
+    public string? Code { get; set; }
+
+    public string? Description { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public DateTime Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTime? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<RetailerTellerDto> RetailerTellers { get; } = new List<RetailerTellerDto>();
+
+    public virtual ICollection<RetailerTerminalDto> RetailerTerminals { get; } = new List<RetailerTerminalDto>();
 }
 public class RetailerTypeDto : BaseDtoReferenceType<RetailerTypeDto, Entities.RetailerType>
 {

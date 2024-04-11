@@ -218,7 +218,7 @@ public class GetRetailerTerminalsFilter
 
     public string TerminalNumber { get; set; } = "";
 
-    public string TemplateName { get; set; } = "";
+    public int? TemplateId { get; set; }
 
     public int? TerminalTypeId { get; set; }
 
@@ -245,9 +245,9 @@ public class GetRetailerTerminalsFilter
                this.ActivationDate.HasValue && (this.ActivationDate.Value != null) ||
             this.IsActive.HasValue ||
              this.IsDeleted.HasValue ||
+             this.TemplateId.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
-            !string.IsNullOrEmpty(this.TerminalNumber) ||
-            !string.IsNullOrEmpty(this.TemplateName) ||
+            !string.IsNullOrEmpty(this.TerminalNumber) ||            
             !string.IsNullOrEmpty(this.CompanyName);
     }
 }
@@ -260,7 +260,7 @@ public class GetRetailerTellersFilter
 
     public int? TellerTypeId { get; set; } = null;
     public string TellerNumber { get; set; } = "";
-    public string TemplateName { get; set; } = "";
+    public int? TemplateId { get; set; } = null!;
 
     public string DefaultLangCode { get; set; } = "";
     public bool? IsActive { get; set; } = null;
@@ -283,10 +283,10 @@ public class GetRetailerTellersFilter
             this.IsActive.HasValue ||
              this.IsDeleted.HasValue ||
              this.IsSST.HasValue ||
+             this.TemplateId.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.DefaultLangCode) ||
-             !string.IsNullOrEmpty(this.TellerNumber) ||
-              !string.IsNullOrEmpty(this.TemplateName) ||
+             !string.IsNullOrEmpty(this.TellerNumber) ||              
             !string.IsNullOrEmpty(this.CompanyName);
     }
 }

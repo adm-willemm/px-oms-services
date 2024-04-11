@@ -107,6 +107,10 @@ public partial class Company
 
     public int? VATTypeId { get; set; }
 
+    public string? GroupOption { get; set; }
+
+    public string? KeyAccountOption { get; set; }
+
     public virtual ICollection<Address> Addresses { get; } = new List<Address>();
 
     public virtual Company? BillToParentCompany { get; set; }
@@ -142,7 +146,9 @@ public partial class Company
     public virtual Company? ParentCompany { get; set; }
 
     public virtual Region? Region { get; set; }
+
     public virtual RetailerProfile? RetailerProfile { get; set; }
+
     public virtual Route? Route { get; set; }
 
     public virtual Supplier? Supplier { get; set; }
