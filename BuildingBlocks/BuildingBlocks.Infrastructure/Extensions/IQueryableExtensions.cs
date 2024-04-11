@@ -485,7 +485,8 @@ namespace BuildingBlocks.Infrastructure.Extensions
             return query.Include(c => c.AddressType)
                         .Include(c => c.Company)
                         .Include(c => c.Person)
-                        .Include(c => c.Province);
+                        .Include(c => c.Province)
+                        .Include(c => c.SalesArea);
             //.Include(c => c.UserProfile);
         }
 
