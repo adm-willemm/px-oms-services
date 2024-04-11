@@ -35,7 +35,7 @@ public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
     public string? City { get; set; }
     public int? ProvinceId { get; set; }
     public string? GPSCoOrdinates { get; set; }
-    public string? SalesArea { get; set; } = null!;
+    public int? SalesAreaId { get; set; }
     public int? mig_addr_id { get; set; }
     public Guid? CompanyId { get; set; }
     public Guid? PersonId { get; set; }
@@ -52,6 +52,9 @@ public class AddressDto : BaseDtoType<AddressDto, Entities.Address>
     public PersonDto? Person { get; set; }
     [JsonIgnore]
     public AddressTypeDto? AddressType { get; set; }
+
+    [JsonIgnore]
+    public SalesArea? SalesArea { get; set; }
 }
 public class AddressTypeDto : BaseDtoReferenceType<AddressTypeDto, Entities.AddressType>
 {

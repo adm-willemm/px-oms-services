@@ -64,7 +64,7 @@ public class ContactService : IContactService
     public async Task<Address> GetAddressById(Guid addressId)
     {
         Address addressResponse = new();
-        var result = await _addressRepository.GetSingleAsync(includeFunc: x => x.Include(a => a.AddressType), filter: x => x.Id == addressId);
+        var result = await _addressRepository.GetSingleAsync(includeFunc: query => query.ExtendAddressIncludes(), filter: x => x.Id == addressId);
 
         if (result.IsNull())
             return addressResponse;
