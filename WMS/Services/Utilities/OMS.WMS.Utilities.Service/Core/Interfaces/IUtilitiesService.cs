@@ -17,4 +17,6 @@ public interface IUtilitiesService
     Task<IEnumerable<BusinessDay>> GetBusinessDays();
 
     Task<IEnumerable<SalesArea>> GetSalesAreas();
+
+    Task<IEnumerable<TemplateName>> GetTemplateNames();
 }

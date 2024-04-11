@@ -19,13 +19,13 @@ public class UtiltiesService : IUtilitiesService
     private readonly IRepositoryService<District> _repositoryDistrict;
     private readonly IRepositoryService<VATType> _repositoryVATTypes;
     private readonly IRepositoryService<B2BChannel> _repositoryB2BChannels;
-
     private readonly IRepositoryService<BusinessDay> _repositoryBusinessDays;
-
-    private readonly IRepositoryService<SalesArea> _repositorySalesAreas;
+    private readonly IRepositoryService<SalesArea> _repositorySalesAreas; 
+    private readonly IRepositoryService<TemplateName> _repositoryTemplateNames;
     public UtiltiesService(IRepositoryService<Currency> repository, IRepositoryService<District> repositoryDistrict,
         IRepositoryService<VATType> repositoryVATTypes, IRepositoryService<B2BChannel> repositoryB2BChannels,
-        IRepositoryService<BusinessDay> repositoryBusinessDays, IRepositoryService<SalesArea> repositorySalesAreas)
+        IRepositoryService<BusinessDay> repositoryBusinessDays, IRepositoryService<SalesArea> repositorySalesAreas,
+        IRepositoryService<TemplateName> repositoryTemplateNames)
     {        
         _repository = repository;
         _repositoryDistrict = repositoryDistrict;
@@ -33,6 +33,7 @@ public class UtiltiesService : IUtilitiesService
         _repositoryB2BChannels = repositoryB2BChannels;
         _repositoryBusinessDays = repositoryBusinessDays;
         _repositorySalesAreas = repositorySalesAreas;
+        _repositoryTemplateNames = repositoryTemplateNames;
     }
 
     public async Task<IEnumerable<Currency>> GetCurrencies()
@@ -143,5 +144,8 @@ public class UtiltiesService : IUtilitiesService
 
     public async Task<IEnumerable<SalesArea>> GetSalesAreas()
    => await _repositorySalesAreas.GetAsync(filter: c => c.IsActive);
+
+    public async Task<IEnumerable<TemplateName>> GetTemplateNames()
+   => await _repositoryTemplateNames.GetAsync(filter: c => c.IsActive);
 
 }
