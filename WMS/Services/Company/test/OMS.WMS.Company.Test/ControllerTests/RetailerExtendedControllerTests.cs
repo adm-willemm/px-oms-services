@@ -14,7 +14,7 @@ public partial class RetailerControllerTests
 
         var createTerminalRequest = new RetailerTerminalDto
         {
-            TemplateName = "test",
+            TemplateId = 2,
             FinancialClassId = 1,
             ActivationDate = activationDate,
             CommissionClassId = 1,
@@ -27,7 +27,7 @@ public partial class RetailerControllerTests
         var expectedResult = new RetailerTerminalDto
         {
             Id = Guid.NewGuid(),
-            TemplateName = "test",
+            TemplateId = 2,
             FinancialClassId = 1,
             ActivationDate = activationDate,
             CommissionClassId = 1,
@@ -61,7 +61,7 @@ public partial class RetailerControllerTests
 
         var createTerminalRequest = new RetailerTerminalDto
         {
-            TemplateName = "test",
+            TemplateId = 2,
             FinancialClassId = 1,
             ActivationDate = activationDate,
             CommissionClassId = 1,
@@ -74,7 +74,7 @@ public partial class RetailerControllerTests
         var expectedResult = new RetailerTerminalDto
         {
             Id = Guid.NewGuid(),
-            TemplateName = "test",
+            TemplateId = 2,
             FinancialClassId = 1,
             ActivationDate = activationDate,
             CommissionClassId = 1,
@@ -107,7 +107,7 @@ public partial class RetailerControllerTests
 
         var createTerminalRequest = new RetailerTerminalDto
         {
-            TemplateName = "test",
+            TemplateId = 2,
             FinancialClassId = 1,
             ActivationDate = activationDate,
             CommissionClassId = 1,

@@ -15,7 +15,7 @@ public partial class RetailerTerminal
 
     public string TerminalNumber { get; set; } = null!;
 
-    public string TemplateName { get; set; } = null!;
+    public int? TemplateId { get; set; }
 
     public int FinancialClassId { get; set; }
 
@@ -62,6 +62,8 @@ public partial class RetailerTerminal
     public Guid? ModifiedBy { get; set; }
 
     public virtual RetailerProfile Company { get; set; } = null!;
+
+    public virtual TemplateName? Template { get; set; }
 
     public virtual TerminalType? TerminalType { get; set; }
 }

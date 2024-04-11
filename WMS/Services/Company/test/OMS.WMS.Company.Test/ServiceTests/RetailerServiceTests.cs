@@ -181,7 +181,7 @@ public class RetailerServiceTests
             IsSST = false,
             TellerNumber = tellerNumber,
             TellerTypeId = 1,
-            TemplateName = "Ind",
+            TemplateId = 3,
             CompanyId = Guid.NewGuid()
         };
 
@@ -243,7 +243,7 @@ public class RetailerServiceTests
         // Arrange
         string terminalNumber = "TER-ER2344";
         var terminalResponse = new RetailerTerminal { TerminalNumber = terminalNumber,
-            TemplateName = "test",
+            TemplateId = 2,
             FinancialClassId = 1,
             ActivationDate = DateTime.Now,
             CommissionClassId = 1,
@@ -370,7 +370,7 @@ public class RetailerServiceTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
-            TemplateName = "Ind"
+            TemplateId = 3
         };
 
         var expectedResult = new RetailerTeller
@@ -381,7 +381,7 @@ public class RetailerServiceTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
-            TemplateName = "Ind",
+            TemplateId = 3,
             CompanyId = companyId
         };
 
@@ -408,7 +408,7 @@ public class RetailerServiceTests
             IsSST = false,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
-            TemplateName = "Ind"
+            TemplateId = 3
         };
 
         _repositoryTellerMock
@@ -428,7 +428,7 @@ public class RetailerServiceTests
         var tellerId = Guid.NewGuid();
         var createTerminalRequest = new RetailerTerminal
         {
-            TemplateName = "test",
+            TemplateId = 2,
             FinancialClassId = 1,
             ActivationDate = activationDate,
             CommissionClassId = 1,
@@ -440,7 +440,7 @@ public class RetailerServiceTests
 
         var expectedResult = new RetailerTerminal
         {
-            TemplateName = "test",
+            TemplateId = 2,
             FinancialClassId = 1,
             ActivationDate = activationDate,
             CommissionClassId = 1,
@@ -470,7 +470,7 @@ public class RetailerServiceTests
 
         var createTerminalRequest = new RetailerTerminal
         {
-            TemplateName = "test",
+            TemplateId = 2,
             FinancialClassId = 1,
             ActivationDate = activationDate,
             CommissionClassId = 1,

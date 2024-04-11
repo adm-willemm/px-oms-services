@@ -9,7 +9,7 @@ public class UpdateTerminalRequestValidator : AbstractValidator<RetailerTerminal
     {
         RuleFor(x => x.TerminalTypeId).GreaterThan(0);
         RuleFor(x => x.CommissionClassId).GreaterThan(0);
-        RuleFor(x => x.TemplateName).NotEmpty();
+        //RuleFor(x => x.TemplateId).NotEmpty();
         RuleFor(x => x.FinancialClassId).GreaterThan(0);
         RuleFor(x => x.TerminalNumber).NotEmpty().Must(x => int.TryParse(x, out var val) && val > 0)
                         .WithMessage("Invalid Terminal Number.");

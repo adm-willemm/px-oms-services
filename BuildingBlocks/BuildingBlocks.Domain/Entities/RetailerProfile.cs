@@ -119,6 +119,8 @@ public partial class RetailerProfile
 
     public Guid? ModifiedBy { get; set; }
 
+    public string? DepositReference { get; set; }
+
     public virtual CashingType? CashingType { get; set; }
 
     public virtual Company Company { get; set; } = null!;

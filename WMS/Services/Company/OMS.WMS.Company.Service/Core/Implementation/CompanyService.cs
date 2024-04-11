@@ -138,7 +138,7 @@ public class CompanyService : ICompanyService
                         CompanyId = model.Id,
                         Created = DateTime.Now,
                         CreatedBy = model.CreatedBy,
-                        TemplateName = "Teller",
+                        TemplateId = 3,
                         DefaultLangCode = "en",
                         FinancialClass = "3",
                         IsSST = true,
@@ -156,7 +156,7 @@ public class CompanyService : ICompanyService
                     {
                         CompanyId = model.Id,
                         Created = DateTime.Now,
-                        TemplateName = "Terminal",
+                        TemplateId = 2,
                         FinancialClassId = 4,
                         CommissionClassId = 1,
                         ActivationDate = DateTime.Now,

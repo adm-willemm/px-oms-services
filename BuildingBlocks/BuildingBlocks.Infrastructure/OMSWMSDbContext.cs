@@ -298,6 +298,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<TellerType> TellerTypes { get; set; }
 
+    public virtual DbSet<TemplateName> TemplateNames { get; set; }
+
     public virtual DbSet<TerminalType> TerminalTypes { get; set; }
 
     public virtual DbSet<Title> Titles { get; set; }
@@ -388,7 +390,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.SalesArea).WithMany(p => p.Addresses)
                 .HasForeignKey(d => d.SalesAreaId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Address_SalesArea");
         });
 
@@ -972,8 +973,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.CompanyStatusId).HasDefaultValueSql("((1))");
             entity.Property(e => e.ContextId).HasDefaultValueSql("((0))");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.GroupOption).HasMaxLength(100);
             entity.Property(e => e.HeadOfficeCompId).HasMaxLength(50);
             entity.Property(e => e.IsExported).HasDefaultValueSql("((0))");
+            entity.Property(e => e.KeyAccountOption).HasMaxLength(100);
             entity.Property(e => e.LibraryDir).HasMaxLength(150);
             entity.Property(e => e.MerchantId)
                 .HasMaxLength(20)
@@ -1164,7 +1167,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.Company).WithMany(p => p.CompanyBusinessHours)
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_BusinessHours_Company");
+                .HasConstraintName("FK_CompanyBusinessHours_Company");
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -2457,6 +2460,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.DDRID).HasMaxLength(20);
             entity.Property(e => e.DepositAmount).HasMaxLength(50);
             entity.Property(e => e.DepositPaid).HasColumnType("datetime");
+            entity.Property(e => e.DepositReference).HasMaxLength(150);
             entity.Property(e => e.ESConnectId).HasMaxLength(20);
             entity.Property(e => e.ITCRiskScore).HasDefaultValueSql("((0))");
             entity.Property(e => e.ITCRiskTypeId).HasDefaultValueSql("('')");
@@ -2530,10 +2534,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.TellerNumber).HasMaxLength(50);
-            entity.Property(e => e.TemplateName)
-                .HasMaxLength(20)
-                .IsUnicode(false)
-                .HasDefaultValueSql("('')");
+            entity.Property(e => e.TemplateId).HasDefaultValueSql("('')");
             entity.Property(e => e.mig_pwd).HasMaxLength(50);
             entity.Property(e => e.mig_status).HasMaxLength(50);
             entity.Property(e => e.mig_user_id).HasMaxLength(50);
@@ -2548,6 +2549,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.TellerTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerTeller_TellerType");
+
+            entity.HasOne(d => d.Template).WithMany(p => p.RetailerTellers)
+                .HasForeignKey(d => d.TemplateId)
+                .HasConstraintName("FK_RetailerTeller_TemplateName");
         });
 
         modelBuilder.Entity<RetailerTerminal>(entity =>
@@ -2561,7 +2566,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.CommissionClassId).HasDefaultValueSql("((1))");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.TemplateName).HasMaxLength(50);
             entity.Property(e => e.TerminalNumber).HasMaxLength(50);
             entity.Property(e => e.mig_es_updated).HasMaxLength(50);
             entity.Property(e => e.mig_esconnectid).HasMaxLength(50);
@@ -2579,6 +2583,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerTerminal_RetailerProfile");
+
+            entity.HasOne(d => d.Template).WithMany(p => p.RetailerTerminals)
+                .HasForeignKey(d => d.TemplateId)
+                .HasConstraintName("FK_RetailerTerminal_TemplateName");
 
             entity.HasOne(d => d.TerminalType).WithMany(p => p.RetailerTerminals)
                 .HasForeignKey(d => d.TerminalTypeId)
@@ -3126,6 +3134,16 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<TemplateName>(entity =>
+        {
+            entity.ToTable("TemplateName");
+
+            entity.Property(e => e.Code).HasMaxLength(10);
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.Modified).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<TerminalType>(entity =>

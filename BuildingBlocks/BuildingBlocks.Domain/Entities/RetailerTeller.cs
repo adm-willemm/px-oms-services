@@ -13,7 +13,7 @@ public partial class RetailerTeller
 
     public int TellerTypeId { get; set; }
 
-    public string TemplateName { get; set; } = null!;
+    public int? TemplateId { get; set; }
 
     public string DefaultLangCode { get; set; } = null!;
 
@@ -48,4 +48,6 @@ public partial class RetailerTeller
     public virtual RetailerProfile Company { get; set; } = null!;
 
     public virtual TellerType TellerType { get; set; } = null!;
+
+    public virtual TemplateName? Template { get; set; }
 }
