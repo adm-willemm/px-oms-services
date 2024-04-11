@@ -153,5 +153,12 @@ namespace OMS.WMS.Utilities.Api.Controllers
             var response = await _mediator.Send(new GetSalesAreasQuery());
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet("GetTemplateNames")]
+        public async Task<IActionResult> GetTemplateNames()
+        {
+            var response = await _mediator.Send(new GetTemplateNamesQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
