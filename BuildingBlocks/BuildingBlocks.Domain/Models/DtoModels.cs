@@ -1998,8 +1998,10 @@ public class CompanyBusinessHourDto : BaseDtoType<CompanyBusinessHourDto, Entiti
 
     public Guid? ModifiedBy { get; set; }
 
-    //public virtual BusinessDayDto BusinessDay { get; set; } = null!;
+    [JsonIgnore]
+    public virtual BusinessDayDto? BusinessDay { get; set; }
 
-    //public virtual CompanyDto Company { get; set; } = null!;
+    [JsonIgnore]
+    public virtual CompanyDto? Company { get; set; }
 
 }

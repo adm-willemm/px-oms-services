@@ -8,6 +8,7 @@ namespace BuildingBlocks.Infrastructure.Extensions;
 using FluentEmail.Smtp;
 using MappingManager;
 using Microsoft.Extensions.Configuration;
+using Microsoft.OpenApi.Any;
 using Microsoft.OpenApi.Models;
 using System.Net;
 using System.Net.Mail;
@@ -51,6 +52,12 @@ public static class StartUpExtensions
             });
             c.CustomSchemaIds(x => x.FullName);
             c.ResolveConflictingActions(apiDescriptions => apiDescriptions.First());
+
+            c.MapType<TimeSpan>(() => new OpenApiSchema
+            {
+                Type = "string",
+                Example = new OpenApiString("00:00:00")
+            });
         });
 
         return services;

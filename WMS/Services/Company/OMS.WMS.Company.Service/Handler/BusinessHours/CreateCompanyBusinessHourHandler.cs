@@ -19,13 +19,13 @@ public class CreateCompanyBusinessHourHandler : IRequestHandler<CreateCompanyBus
     {
         var exist = await _businessHourService.GetCompanyBusinessHourByCompanyIdAndBusinessDayId(command.model.CompanyId, command.model.BusinessDayId);
         if (exist != null)
-            return OMSResponse.CustomResponse(false, exist.Adapt<CompanyBusinessHourDto>(), "Company Business Hour already exists!");
+            return OMSResponse.CustomResponse(false, exist, "Company Business Hour already exists!");
 
         command.model.IsActive = true;
 
         var instance = await _businessHourService.CreateCompanyBusinessHour(command.model.Adapt<CompanyBusinessHour>());
         if (instance.IsNotNull())
-            return OMSResponse.SuccessResponse(instance.Adapt<CompanyBusinessHourDto>());
+            return OMSResponse.SuccessResponse(instance);
 
         return OMSResponse.CustomResponse(false);
     }

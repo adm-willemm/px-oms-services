@@ -29,11 +29,11 @@ public class BusinessHourService : IBusinessHourService
      => await _companyBusinessHour.UpdateAsync(model);
 
     public async Task<CompanyBusinessHour> GetCompanyBusinessHourById(int id)
-     => await _companyBusinessHour.GetSingleAsync(filter: x => x.Id == id);   
+     => await _companyBusinessHour.GetSingleAsync(filter: x => x.Id == id, includeFunc: query => query.ExtendCompanyBusinessHoursIncludes());   
 
     public async Task<CompanyBusinessHour> GetCompanyBusinessHourByCompanyIdAndBusinessDayId(Guid companyId, int businessDayId)
-    => await _companyBusinessHour.GetSingleAsync(filter: x => x.CompanyId == companyId && x.BusinessDayId == businessDayId);
+    => await _companyBusinessHour.GetSingleAsync(filter: x => x.CompanyId == companyId && x.BusinessDayId == businessDayId, includeFunc: query => query.ExtendCompanyBusinessHoursIncludes());
 
     public async Task<IEnumerable<CompanyBusinessHour>> GetCompanyBusinessHoursByCompanyId(Guid companyId)
-    => await _companyBusinessHour.GetAsync(filter: x => x.CompanyId == companyId);
+    => await _companyBusinessHour.GetAsync(filter: x => x.CompanyId == companyId, includeFunc: query => query.ExtendCompanyBusinessHoursIncludes());
 }
