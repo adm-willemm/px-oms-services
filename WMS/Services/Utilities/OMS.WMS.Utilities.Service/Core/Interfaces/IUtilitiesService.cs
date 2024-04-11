@@ -15,4 +15,6 @@ public interface IUtilitiesService
     Task<IEnumerable<B2BChannel>> GetB2BChannels();
 
     Task<IEnumerable<BusinessDay>> GetBusinessDays();
+
+    Task<IEnumerable<SalesArea>> GetSalesAreas();
 }
