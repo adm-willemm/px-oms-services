@@ -144,7 +144,6 @@
     <Folder Include="dbo\Stored Procedures\" />
     <Folder Include="mob\Stored Procedures\" />
     <Folder Include="wrkflw\Stored Procedures\" />
-    <Folder Include="ids" />
   </ItemGroup>
   <ItemGroup>
     <Build Include="doc\Tables\DocumentType.sql">
