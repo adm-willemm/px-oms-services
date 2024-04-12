@@ -1,0 +1,43 @@
+CREATE SCHEMA [wms]
+    AUTHORIZATION [dbo];
+
+
+
+
+GO
+
+
+
+GO
+DENY DELETE
+    ON SCHEMA::[wms] TO [SQLDev];
+
+
+GO
+
+
+
+GO
+GRANT UPDATE
+    ON SCHEMA::[wms] TO [SQLDev];
+
+
+GO
+GRANT SELECT
+    ON SCHEMA::[wms] TO [SQLDev];
+
+
+GO
+GRANT INSERT
+    ON SCHEMA::[wms] TO [SQLDev];
+
+
+GO
+GRANT EXECUTE
+    ON SCHEMA::[wms] TO [SQLDev];
+
+
+GO
+GRANT ALTER
+    ON SCHEMA::[wms] TO [SQLDev];
+

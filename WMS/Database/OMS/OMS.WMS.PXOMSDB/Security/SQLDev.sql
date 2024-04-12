@@ -1,0 +1,3 @@
+﻿
+CREATE USER [SQLDev] FOR LOGIN [SQLDev]
+
