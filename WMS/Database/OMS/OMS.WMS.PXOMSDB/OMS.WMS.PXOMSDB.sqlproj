@@ -1153,4 +1153,19 @@
     <Build Include="Security\wrkflw.sql" />
     <Build Include="Security\Permissions.sql" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\OMS.WMS.PXIDSDB\OMS.WMS.PXIDSDB.sqlproj">
+      <Name>OMS.WMS.PXIDSDB</Name>
+      <Project>{aca97c4d-2916-4958-bf52-7705eb3cad15}</Project>
+      <Private>True</Private>
+      <SuppressMissingDependenciesErrors>True</SuppressMissingDependenciesErrors>
+      <DatabaseSqlCmdVariable>PX_IDS</DatabaseSqlCmdVariable>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <SqlCmdVariable Include="PX_IDS">
+      <DefaultValue>OMS.WMS.PXIDSDB</DefaultValue>
+      <Value>$(SqlCmdVar__1)</Value>
+    </SqlCmdVariable>
+  </ItemGroup>
 </Project>

@@ -13,17 +13,17 @@
 CREATE view [dbo].[ids_user_roles]
 as
 	with cte_oms_users as (	select distinct ur.UserId, u.UserName
-							from [PX_IDS].dbo.Users							u with(nolock, readuncommitted)
-								inner join [PX_IDS].dbo.UserRoles			ur with(nolock, readuncommitted)
+							from [$(PX_IDS)].dbo.Users							u with(nolock, readuncommitted)
+								inner join [$(PX_IDS)].dbo.UserRoles			ur with(nolock, readuncommitted)
 									on u.Id=ur.UserId
-								inner join [PX_IDS].dbo.Roles				r with(nolock, readuncommitted)
+								inner join [$(PX_IDS)].dbo.Roles				r with(nolock, readuncommitted)
 									on ur.RoleId=r.Id
 							where lower(r.[Name])='ith.oms.user')
 
 	select ur.UserId, cte.UserName, r.Id AS RoleId, r.[Name] RoleName
 	from cte_oms_users				cte
-		inner join [PX_IDS].dbo.UserRoles			ur with(nolock, readuncommitted)
+		inner join [$(PX_IDS)].dbo.UserRoles			ur with(nolock, readuncommitted)
 			on cte.UserId=ur.UserId
-		inner join [PX_IDS].dbo.Roles				r with(nolock, readuncommitted)
+		inner join [$(PX_IDS)].dbo.Roles				r with(nolock, readuncommitted)
 			on ur.RoleId=r.Id
 	where left(lower(r.[Name]), 8)='ith.oms.'
