@@ -142,7 +142,7 @@ public class CompanyService : ICompanyService
                         DefaultLangCode = "en",
                         FinancialClass = "3",
                         IsSST = true,
-                        TellerTypeId = 1,
+                        TellerTypeId = 3,
                         TellerNumber = retailerProfile.RetailerId + "0" + i.ToString()
                     };
 
@@ -163,7 +163,8 @@ public class CompanyService : ICompanyService
                         CreatedBy = model.CreatedBy,
                         IsActive = false,
                         RetailerTellerId = new Guid(),
-                        TerminalNumber = retailerProfile.RetailerId + "0" + i.ToString()                                               
+                        TerminalNumber = retailerProfile.RetailerId + "0" + i.ToString(),
+                        TerminalTypeId = 2
                     };
 
                     await _context.RetailerTerminals.AddAsync(retailerTerminal);
