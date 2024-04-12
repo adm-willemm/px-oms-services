@@ -1,10 +1,11 @@
-﻿CREATE SCHEMA [wms]
+CREATE SCHEMA [wms]
     AUTHORIZATION [dbo];
 
 
+
+
 GO
-DENY ALTER
-    ON SCHEMA::[wms] TO [SQLDev];
+
 
 
 GO
@@ -13,11 +14,30 @@ DENY DELETE
 
 
 GO
-DENY INSERT
+
+
+
+GO
+GRANT UPDATE
     ON SCHEMA::[wms] TO [SQLDev];
 
 
 GO
-DENY UPDATE
+GRANT SELECT
+    ON SCHEMA::[wms] TO [SQLDev];
+
+
+GO
+GRANT INSERT
+    ON SCHEMA::[wms] TO [SQLDev];
+
+
+GO
+GRANT EXECUTE
+    ON SCHEMA::[wms] TO [SQLDev];
+
+
+GO
+GRANT ALTER
     ON SCHEMA::[wms] TO [SQLDev];
 

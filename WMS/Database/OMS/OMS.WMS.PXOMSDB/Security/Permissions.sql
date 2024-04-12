@@ -22,21 +22,38 @@ GRANT CONNECT TO [SQLDev];
 
 
 GO
-DENY ALTER
+
+
+
+GO
+
+
+
+GO
+
+
+
+GO
+GRANT UPDATE
     ON SCHEMA::[dbo] TO [SQLDev];
 
 
 GO
-DENY DELETE
+GRANT SELECT
     ON SCHEMA::[dbo] TO [SQLDev];
 
 
 GO
-DENY INSERT
+GRANT INSERT
     ON SCHEMA::[dbo] TO [SQLDev];
 
 
 GO
-DENY UPDATE
+GRANT EXECUTE
+    ON SCHEMA::[dbo] TO [SQLDev];
+
+
+GO
+GRANT ALTER
     ON SCHEMA::[dbo] TO [SQLDev];
 

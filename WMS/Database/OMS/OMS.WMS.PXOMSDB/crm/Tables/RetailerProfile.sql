@@ -21,9 +21,9 @@
     [CashingTypeId]          INT                NULL,
     [StoreTypeId]            INT                NULL,
     [StoreType]              NVARCHAR (100)     CONSTRAINT [DF_RetailerProfile_StoreType] DEFAULT ('') NULL,
-    [B2BChannelId]           NVARCHAR (50)      NULL,
+    [B2BChannelId]           INT                NULL,
     [ApprovedBy]             NVARCHAR (20)      NULL,
-    [MagisterialDistrict]    NVARCHAR (20)      NULL,
+    [MagisterialDistrictId]  INT                NULL,
     [SalesClass]             NVARCHAR (20)      NULL,
     [ParticipateCodeOfPract] INT                NULL,
     [APPC]                   NVARCHAR (10)      NULL,
@@ -56,9 +56,11 @@
     [CreatedBy]              UNIQUEIDENTIFIER   NOT NULL,
     [Modified]               DATETIMEOFFSET (7) NULL,
     [ModifiedBy]             UNIQUEIDENTIFIER   NULL,
+    [DepositReference]       NVARCHAR (150)     NULL,
     CONSTRAINT [PK_RetailerProfile] PRIMARY KEY CLUSTERED ([CompanyId] ASC),
     CONSTRAINT [FK_RetailerProfile_CashingType] FOREIGN KEY ([CashingTypeId]) REFERENCES [crm].[CashingType] ([Id]),
     CONSTRAINT [FK_RetailerProfile_Company] FOREIGN KEY ([CompanyId]) REFERENCES [crm].[Company] ([Id]),
+    CONSTRAINT [FK_RetailerProfile_District] FOREIGN KEY ([MagisterialDistrictId]) REFERENCES [crm].[District] ([Id]),
     CONSTRAINT [FK_RetailerProfile_FinancialClass] FOREIGN KEY ([FinancialClassId]) REFERENCES [crm].[FinancialClass] ([Id]),
     CONSTRAINT [FK_RetailerProfile_ITCRiskType] FOREIGN KEY ([ITCRiskTypeId]) REFERENCES [crm].[ITCRiskType] ([Id]),
     CONSTRAINT [FK_RetailerProfile_OnlineType] FOREIGN KEY ([OnlineTypeId]) REFERENCES [crm].[OnlineType] ([Id]),
@@ -66,4 +68,6 @@
     CONSTRAINT [FK_RetailerProfile_RetailerType] FOREIGN KEY ([RetailerTypeId]) REFERENCES [crm].[RetailerType] ([Id]),
     CONSTRAINT [FK_RetailerProfile_StoreType] FOREIGN KEY ([StoreTypeId]) REFERENCES [crm].[StoreType] ([Id])
 );
+
+
 

@@ -2,6 +2,8 @@
     AUTHORIZATION [dbo];
 
 
+
+
 GO
 GRANT ALTER
     ON SCHEMA::[crm] TO [SQLDev];
@@ -13,11 +15,20 @@ GRANT EXECUTE
 
 
 GO
-DENY INSERT
-    ON SCHEMA::[crm] TO [SQLDev];
+
 
 
 GO
 GRANT UPDATE
+    ON SCHEMA::[crm] TO [SQLDev];
+
+
+GO
+GRANT SELECT
+    ON SCHEMA::[crm] TO [SQLDev];
+
+
+GO
+GRANT INSERT
     ON SCHEMA::[crm] TO [SQLDev];
 

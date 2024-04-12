@@ -50,6 +50,8 @@
     [ModifiedBy]                 UNIQUEIDENTIFIER   NULL,
     [BusinessCategoryId]         INT                NULL,
     [VATTypeId]                  INT                NULL,
+    [GroupOption]                NVARCHAR (100)     NULL,
+    [KeyAccountOption]           NVARCHAR (100)     NULL,
     CONSTRAINT [PK_Company] PRIMARY KEY CLUSTERED ([Id] ASC),
     CONSTRAINT [FK_Company_BusinessCategory] FOREIGN KEY ([BusinessCategoryId]) REFERENCES [crm].[BusinessCategory] ([Id]),
     CONSTRAINT [FK_Company_Company] FOREIGN KEY ([ParentCompanyId]) REFERENCES [crm].[Company] ([Id]),
@@ -61,4 +63,6 @@
     CONSTRAINT [FK_Company_VATType] FOREIGN KEY ([VATTypeId]) REFERENCES [dbo].[VATType] ([Id]),
     CONSTRAINT [FK_Company_WHTClass] FOREIGN KEY ([WHTClassId]) REFERENCES [crm].[WHTClass] ([Id])
 );
+
+
 

@@ -4,7 +4,7 @@
     [TerminalTypeId]        INT                NULL,
     [RetailerTellerId]      UNIQUEIDENTIFIER   NULL,
     [TerminalNumber]        NVARCHAR (50)      NOT NULL,
-    [TemplateName]          NVARCHAR (50)      NOT NULL,
+    [TemplateId]            INT                NULL,
     [FinancialClassId]      INT                NOT NULL,
     [CommissionClassId]     INT                CONSTRAINT [DF_RetailerTerminal_CommissionClassId] DEFAULT ((1)) NOT NULL,
     [ActivationDate]        DATETIMEOFFSET (7) NULL,
@@ -29,8 +29,11 @@
     [ModifiedBy]            UNIQUEIDENTIFIER   NULL,
     CONSTRAINT [PK_RetailerTerminal_1] PRIMARY KEY CLUSTERED ([Id] ASC),
     CONSTRAINT [FK_RetailerTerminal_RetailerProfile] FOREIGN KEY ([CompanyId]) REFERENCES [crm].[RetailerProfile] ([CompanyId]),
+    CONSTRAINT [FK_RetailerTerminal_TemplateName] FOREIGN KEY ([TemplateId]) REFERENCES [dbo].[TemplateName] ([Id]),
     CONSTRAINT [FK_RetailerTerminal_TerminalType] FOREIGN KEY ([TerminalTypeId]) REFERENCES [wms].[TerminalType] ([Id])
 );
+
+
 
 
 GO

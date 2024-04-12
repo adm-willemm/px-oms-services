@@ -1,8 +1,9 @@
-﻿CREATE VIEW dbo.vExportData
+﻿
+CREATE VIEW [dbo].[vExportData]
 AS
 SELECT DISTINCT 
                   C.Id, C.CompanyName, C.VatRegNumber, Business.ContactValue AS Business, Email.ContactValue AS Email, Mobile.ContactValue AS Mobile, BusAddress.City, BusAddress.GPSCoOrdinates, BusAddress.Line1, BusAddress.Line2, 
-                  BusAddress.Line3, BusAddress.PostalCode, RT.FinancialClassId, RT.TerminalNumber, Teller.TellerNumber AS teller_id, Teller.TemplateName AS template_name, Teller.IsActive AS Teller_status, 'English' AS language, 
+                  BusAddress.Line3, BusAddress.PostalCode, RT.FinancialClassId, RT.TerminalNumber, Teller.TellerNumber AS teller_id, TN.Description AS template_name, Teller.IsActive AS Teller_status, 'English' AS language, 
                   Teller.Modified AS status_chg_datetime, Teller.Modified AS teller_chg_datetime, Teller.FinancialClass AS teller_fin_class, Teller.IsSST AS sst_flag, BH.OpenTime AS MondayOpen, BH.CloseTime AS MondayClose, 
                   BH.OpenTime AS TuesdayOpen, BH.CloseTime AS TuesdayClose, BH.OpenTime AS WedOpen, BH.CloseTime AS WedClose, BH.OpenTime AS ThuOpen, BH.CloseTime AS ThuClose, BH.OpenTime AS FriOpen, BH.CloseTime AS FriClose, 
                   BH.OpenTime AS SatOpen, BH.CloseTime AS SatClose, BH.OpenTime AS SunOpen, BH.CloseTime AS SunClose
@@ -14,8 +15,9 @@ FROM     crm.Company AS C INNER JOIN
                   crm.ContactDetail AS Fax ON Fax.CompanyId = C.Id AND Fax.ContactDetailTypeId = 3 LEFT OUTER JOIN
                   crm.Address AS BusAddress ON BusAddress.CompanyId = C.Id AND BusAddress.AddressTypeId = 3 LEFT OUTER JOIN
                   crm.RetailerTeller AS Teller ON C.Id = Teller.CompanyId LEFT OUTER JOIN
+				  dbo.TemplateName TN on Teller.TemplateId = TN.Id LEFT OUTER JOIN
                   crm.RetailerTerminal AS RT ON C.Id = RT.CompanyId LEFT OUTER JOIN
-                  crm.BusinessHours AS BH ON BH.Id IN (2) LEFT OUTER JOIN
+                  crm.CompanyBusinessHours AS BH ON BH.Id IN (2) LEFT OUTER JOIN
                   crm.ExportHistory AS EH ON C.Id = EH.CompanyId
 WHERE  (C.IsDeleted = 0) AND (C.IsActive = 1) AND (ISNULL(C.Modified, '1900-01-01') >= ISNULL(EH.Modified, '1900-01-01') OR
                   ISNULL(RP.Modified, '1900-01-01') >= ISNULL(EH.Modified, '1900-01-01') OR

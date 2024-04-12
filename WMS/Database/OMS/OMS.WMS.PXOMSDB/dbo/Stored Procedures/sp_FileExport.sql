@@ -52,8 +52,19 @@ BEGIN
 				   isnull(Agent.FinancialClassId, 0) [financial_class], isnull(Agent.B2BChannelId, 0) [b2b_channelid], Agent.outlet_type [outlet_type], Agent.outlet_status,
 				   Agent.status_chg_datetime, Agent.outlet_chg_datetime, Agent.rpt_to_outlet_id, Agent.outlet_id [bill_to_outlet_id],
 				   '3' business_type , Agent.online_privileges, Agent.contract_expiration_date, isnull(Agent.store_number, '') [store_number],
+
        (
-	   SELECT  DISTINCT addressType [address_type], Addr_Address1 [address1], Addr_Address2 [address2], Addr_Address3 [address3], Addr_City [city], Addr_PostCode [postal_code], 
+	   SELECT WC.Description WHT_Type, case when WC.Description LIKE '%Exempt%' then C.WHTFromDate 
+	                                   else ''
+									   end as 'from_date', 
+									   case when WC.Description LIKE '%Exempt%' then C.WHTToDate 
+	                                   else ''
+									   end as 'to_date'	                                   	  	  
+	   FROM #Agent A
+	   JOIN crm.Company C on A.CompanyId = C.Id
+	   JOIN crm.WHTClass WC on C.WHTClassId = WC.Id
+	   FOR XML PATH('WHT'), TYPE, ELEMENTS),
+	   (SELECT  DISTINCT addressType [address_type], Addr_Address1 [address1], Addr_Address2 [address2], Addr_Address3 [address3], Addr_City [city], Addr_PostCode [postal_code], 
 	   Addr_Country [country], Phon_Number [email_address], primLong [address_longitude], primLat [address_latitude]  FROM (
 		   SELECT 'Primary' primType,
 		   PrimaryAddress.Addr_Address1 primAddress1, PrimaryAddress.Addr_Address2 primAddress2,PrimaryAddress. Addr_Address3 primAddress3, PrimaryAddress.Addr_City primCity, PrimaryAddress.Addr_PostCode primPostal_code, ISNULL(PrimaryAddress.Addr_Country, 'South Africa') primCountry, isNull(email.Phon_Number, '') primEmail_address ,
@@ -120,12 +131,13 @@ BEGIN
 
 			   (
 			   SELECT * FROM(
-					SELECT BD.[day] [weekday], ISNULL(BH.OpenTime, '09:00:00') open_time, ISNULL(BH.CloseTime, '17:00:00') close_time--, CP.CompanyId
-					FROM					 					
-					crm.BusinessHours BH
-					LEFT JOIN crm.CompanyBusinessHours CBH on CBH.BusinessHourId = BH.Id
-					RIGHT JOIN crm.BusinessDay BD on CBH.BusinessDayId = BD.Id
-					--WHERE CBH.CompanyId = '77A6443E-F36B-1410-86C6-009F302A92A7'
+					SELECT DISTINCT BD.[day] [weekday], '09:00:00' open_time, '17:00:00' close_time--, CP.CompanyId
+					FROM
+					--crm.CompanyBusinessHours BH
+					--crm.BusinessHours BH
+					crm.BusinessDay BD
+					LEFT JOIN  crm.CompanyBusinessHours CBH on CBH.BusinessDayId = BD.Id										
+					--WHERE CBH.CompanyId = 'AFA6ABB0-30BF-4FF0-B25E-00383841012E'
 					) as hours
 					FOR XML AUTO, ROOT('Business_hours'), TYPE),
 					--(),
@@ -176,20 +188,22 @@ BEGIN
 		FROM crm.Company comp1
 		WHERE comp1.Id = Agent.CompanyId
 		FOR XML PATH('Financial_info'), TYPE, ELEMENTS),
-		(SELECT terminal.TerminalNumber [device_id], terminal.TemplateName [template_name], 
+		(SELECT terminal.TerminalNumber [device_id], TN.Description [template_name], 
 		 case when terminal.IsActive = 1 then 'Active' 
 		 when terminal.IsActive = 0 then 'InActive' 
 		 end as [device_status], terminal.Modified [status_chg_datetime],
 		 terminal.Modified [device_chg_datetime], ISNULL(terminal.FinancialClassId, 0) [device_fin_class], 
-		 isnull(terminal.CommissionClassId, 0) [comission_class], isnull(terminal.ActivationDate, '') [activation_date], terminal.TemplateName [device_type]
-		FROM crm.RetailerTerminal Terminal, wms.TerminalType TT
+		 isnull(terminal.CommissionClassId, 0) [comission_class], isnull(terminal.ActivationDate, '') [activation_date], TN.Description [device_type]
+		FROM crm.RetailerTerminal Terminal
+		JOIN dbo.TemplateName TN on Terminal.TemplateId = TN.Id, wms.TerminalType TT
 		WHERE terminal.CompanyId = Agent.CompanyId AND
 		      terminal.TerminalTypeId = TT.Id AND ISNUMERIC(terminal.TerminalNumber) > 0 AND ISNUMERIC(terminal.CommissionClassId) > 0 AND ISNUMERIC(terminal.FinancialClassId) > 0 
 		FOR XML auto, ROOT('Terminals'), TYPE, ELEMENTS),
-		(SELECT Teller.TellerNumber [teller_id], Teller.TemplateName [template_name], case when Teller.IsActive = 1 then 'Active' else 'Disabled' end as  [Teller_status], 'English' [language], isnull(Teller.Modified, getdate()) [status_chg_datetime],
+		(SELECT Teller.TellerNumber [teller_id], TN.Description [template_name], case when Teller.IsActive = 1 then 'Active' else 'Disabled' end as  [Teller_status], 'English' [language], isnull(Teller.Modified, getdate()) [status_chg_datetime],
 		 isnull(Teller.Modified, CONVERT(varchar,getdate(),20)) [teller_chg_datetime], Teller.FinancialClass [teller_fin_class], 
 		 Teller.IsSST [sst_flag]		
 		FROM crm.RetailerTeller Teller
+		JOIN dbo.TemplateName TN on Teller.TemplateId = TN.Id
 		WHERE Teller.CompanyId = Agent.CompanyId AND ISNUMERIC(Teller.TellerNumber) > 0 and len(Teller.TellerNumber) = 8
 		FOR XML auto, ROOT('Tellers'), TYPE, ELEMENTS)
 	FROM 
