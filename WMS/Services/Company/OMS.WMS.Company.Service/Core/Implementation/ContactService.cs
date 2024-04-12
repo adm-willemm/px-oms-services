@@ -254,6 +254,12 @@ public class ContactService : IContactService
             predicate = predicate.And(e => e.Line4.Contains(filter.Line4));
         }
 
+
+        if (filter.SalesAreaId.HasValue && filter.SalesAreaId.Value > 0)
+        {
+            predicate = predicate.And(e => e.SalesAreaId == filter.SalesAreaId.Value);
+        }
+
         return predicate;
     }
 }
