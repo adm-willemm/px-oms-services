@@ -24,9 +24,11 @@ DECLARE @Offset INT = (@PageNumber - 1) * @PageSize;
 				LEFT JOIN crm.Gender G
 				ON P.GenderId = G.Id
 				LEFT JOIN crm.Designation D
-				ON P.GenderId = G.Id
+				ON P.DesignationId = G.Id
+				LEFT JOIN crm.CompanyPerson CP
+				ON P.Id = CP.PersonId
 
-    WHERE CompanyId = @CompanyId
+    WHERE CP.CompanyId = @CompanyId
         AND (@Search IS NULL OR
             CAST(P.Id AS VARCHAR(36)) = @Search OR
             FirstName LIKE '%' + @Search + '%' OR

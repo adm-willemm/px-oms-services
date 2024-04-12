@@ -1152,6 +1152,9 @@
     <Build Include="Security\wms.sql" />
     <Build Include="Security\wrkflw.sql" />
     <Build Include="Security\Permissions.sql" />
+    <Build Include="Security\oms_mig1.sql" />
+    <Build Include="Security\oms_web1.sql" />
+    <Build Include="Security\SQLDev1.sql" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\OMS.WMS.PXIDSDB\OMS.WMS.PXIDSDB.sqlproj">
@@ -1167,5 +1170,12 @@
       <DefaultValue>OMS.WMS.PXIDSDB</DefaultValue>
       <Value>$(SqlCmdVar__1)</Value>
     </SqlCmdVariable>
+  </ItemGroup>
+  <ItemGroup>
+    <ArtifactReference Include="$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\160\SqlSchemas\master.dacpac">
+      <HintPath>$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\160\SqlSchemas\master.dacpac</HintPath>
+      <SuppressMissingDependenciesErrors>True</SuppressMissingDependenciesErrors>
+      <DatabaseVariableLiteralValue>master</DatabaseVariableLiteralValue>
+    </ArtifactReference>
   </ItemGroup>
 </Project>
