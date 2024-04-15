@@ -6,11 +6,13 @@ namespace OMS.WMS.CaseManagement.Test.ControllerTests
     {
         private readonly CrmTeamController _controller;
         private readonly Mock<ICrmTeamService> _crmTeamMock;
+        private readonly Mock<IMediator> _mediator;
 
         public CrmTeamControllerTests()
         {
             _crmTeamMock = new Mock<ICrmTeamService>();
-            _controller = new CrmTeamController(_crmTeamMock.Object);
+            _mediator = new Mock<IMediator>();
+            _controller = new CrmTeamController(_crmTeamMock.Object, _mediator.Object);
         }
 
         [Fact]
