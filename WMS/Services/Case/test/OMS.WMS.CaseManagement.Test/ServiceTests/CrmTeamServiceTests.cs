@@ -1,16 +1,22 @@
-﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmTeam;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmTeam;
+using OMS.WMS.Data;
 
 namespace OMS.WMS.CaseManagement.Test.ServiceTests;
 
 public class CrmTeamServiceTests
 {
     private Mock<IMediator> _mediatorMock;
+    private Mock<IRepositoryService<CRMTeam>> _crmTeamMock;
+    private Mock<OMSWMSDbContext> _context;
     private CrmTeamService _crmTeamService;
 
     public CrmTeamServiceTests()
     {
         _mediatorMock = new Mock<IMediator>();
-        _crmTeamService = new CrmTeamService(_mediatorMock.Object);
+        _context = new Mock<OMSWMSDbContext>();
+        _crmTeamService = new CrmTeamService(_mediatorMock.Object, _crmTeamMock.Object, _context.Object);
     }
 
     [Fact]
