@@ -31,7 +31,7 @@ public partial class RetailerProfile
 
     public string? DepositAmount { get; set; }
 
-    public decimal? PrefundDespotit { get; set; }
+    public decimal? PrefundDeposit { get; set; }
 
     public DateTime? DepositPaid { get; set; }
 
