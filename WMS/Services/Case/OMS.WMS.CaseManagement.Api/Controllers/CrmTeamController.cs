@@ -117,5 +117,19 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var data = await _mediator.Send(new RemoveUserFromCrmTeamCommand(request));
             return StatusCode(data.ResponseCode, data);
         }
+
+        /// <summary>
+        /// Get a CRM Team Members by its Team ID.
+        /// </summary>
+        /// <param name="Id">The ID of the CRM Team.</param>
+        /// <returns>The CRM Team Members.</returns>
+        [HttpGet("GetCRMTeamMembersByTeamId/{Id}")]
+        [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(OMSResponse))]
+        [ProducesResponseType(StatusCodes.Status404NotFound, Type = typeof(OMSResponse))]
+        public async Task<IActionResult> GetCRMTeamMembersByTeamId(Guid Id)
+        {
+            var data = await _mediator.Send(new GetCRMTeamMembersByTeamIdQuery(Id));
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }
