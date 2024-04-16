@@ -114,7 +114,7 @@ public class CompanyService : ICompanyService
                     Code = "000",
                     OnlineTypeId = 3,
                     OnlinePriv = "000",
-                    DepositAmount = "0",
+                    DepositAmount = 0,
 
                     CommissionClassId = 1,
                     CashingTypeId = 1,
