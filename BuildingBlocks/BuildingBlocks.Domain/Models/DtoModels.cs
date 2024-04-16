@@ -1047,7 +1047,11 @@ public class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public string? OtherName { get; set; } = null!;
     public DateTime? DOB { get; set; }
     public string? IDNumber { get; set; } = null!;
-    public string? PassportNumber { get; set; } = null!;
+    public string? PassportNumber { get; set; } = null!;    
+    public DateTime? PassportExpiryDate { get; set; }
+    public string? PermitType { get; set; }
+    public DateTime? PermitExpiryDate { get; set; }
+    public string? PermitConditions { get; set; }
     public string? EmployeeNumber { get; set; } = null!;
     public string? Department { get; set; } = null!;
     public Guid? ids_usr_sub { get; set; }
@@ -1315,6 +1319,12 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public DateTime? DepositPaid { get; set; }
 
+    public decimal? PrefundDespotit { get; set; }
+
+    public string? DepositReference { get; set; }
+
+    public DateTime? TerminalInstructionDate { get; set; }
+
     public string? DDRID { get; set; }
 
     public int? RouteNumber { get; set; }
@@ -1399,8 +1409,7 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public DateTimeOffset? Modified { get; set; }
 
-    public Guid? ModifiedBy { get; set; }
-    public string? DepositReference { get; set; }
+    public Guid? ModifiedBy { get; set; }    
 
     public virtual DistrictDto? MagisterialDistrict { get; set; }
 

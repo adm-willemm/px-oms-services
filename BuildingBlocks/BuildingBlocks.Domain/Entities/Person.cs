@@ -29,7 +29,7 @@ public partial class Person
 
     public DateTime? PassportExpiryDate { get; set; }
 
-    public int? PermitTypeId { get; set; }
+    public string? PermitType { get; set; }
 
     public DateTime? PermitExpiryDate { get; set; }
 
