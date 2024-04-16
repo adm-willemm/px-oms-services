@@ -1409,8 +1409,7 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public DateTimeOffset? Modified { get; set; }
 
-    public Guid? ModifiedBy { get; set; }
-    public string? DepositReference { get; set; }
+    public Guid? ModifiedBy { get; set; }    
 
     public virtual DistrictDto? MagisterialDistrict { get; set; }
 
