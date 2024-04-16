@@ -29,7 +29,7 @@ public partial class RetailerProfile
 
     public double? ITCRiskScore { get; set; }
 
-    public string? DepositAmount { get; set; }
+    public decimal? DepositAmount { get; set; }
 
     public decimal? PrefundDeposit { get; set; }
 
