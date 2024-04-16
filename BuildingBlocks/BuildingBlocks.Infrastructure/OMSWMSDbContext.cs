@@ -1552,7 +1552,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
         });
-
+      
         modelBuilder.Entity<FinancialClass>(entity =>
         {
             entity.ToTable("FinancialClass", "crm");
@@ -2462,9 +2462,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DDRID).HasMaxLength(20);
-            entity.Property(e => e.DepositAmount)
-                .HasMaxLength(50)
-                .IsUnicode(false);
+            entity.Property(e => e.DepositAmount).HasColumnType("money");
             entity.Property(e => e.DepositPaid).HasColumnType("datetime");
             entity.Property(e => e.DepositReference).HasMaxLength(150);
             entity.Property(e => e.ESConnectId).HasMaxLength(20);

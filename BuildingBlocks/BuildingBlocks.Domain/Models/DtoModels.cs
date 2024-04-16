@@ -1316,7 +1316,7 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public double? ITCRiskScore { get; set; }
 
-    public string? DepositAmount { get; set; } = null!;
+    public decimal? DepositAmount { get; set; } = null!;
 
     public DateTime? DepositPaid { get; set; }
 
