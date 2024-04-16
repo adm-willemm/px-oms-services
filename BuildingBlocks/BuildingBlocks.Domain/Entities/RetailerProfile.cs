@@ -33,6 +33,8 @@ public partial class RetailerProfile
 
     public DateTime? DepositPaid { get; set; }
 
+    public string? DepositReference { get; set; }
+
     public string? DDRID { get; set; }
 
     public int? RouteNumber { get; set; }
@@ -118,8 +120,6 @@ public partial class RetailerProfile
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
-
-    public string? DepositReference { get; set; }
 
     public virtual CashingType? CashingType { get; set; }
 

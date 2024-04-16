@@ -188,6 +188,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<PaymentMethod> PaymentMethods { get; set; }
 
+    public virtual DbSet<PermitType> PermitTypes { get; set; }
+
     public virtual DbSet<Person> People { get; set; }
 
     public virtual DbSet<Photo> Photos { get; set; }
@@ -370,7 +372,6 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.PostalCode)
                 .HasMaxLength(20)
                 .HasDefaultValueSql("('')");
-            entity.Property(e => e.SalesAreaId).HasDefaultValueSql("('')");
 
             entity.HasOne(d => d.AddressType).WithMany(p => p.Addresses)
                 .HasForeignKey(d => d.AddressTypeId)
@@ -1982,6 +1983,16 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<PermitType>(entity =>
+        {
+            entity.ToTable("PermitType");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.Modified).HasColumnType("datetime");
+        });
+
         modelBuilder.Entity<Person>(entity =>
         {
             entity.ToTable("Person", "crm");
@@ -1994,7 +2005,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.FirstName).HasMaxLength(100);
             entity.Property(e => e.IDNumber).HasMaxLength(50);
             entity.Property(e => e.OtherName).HasMaxLength(100);
+            entity.Property(e => e.PassportExpiryDate).HasColumnType("date");
             entity.Property(e => e.PassportNumber).HasMaxLength(50);
+            entity.Property(e => e.PermitConditions).HasMaxLength(150);
+            entity.Property(e => e.PermitExpiryDate).HasColumnType("date");
             entity.Property(e => e.Surname).HasMaxLength(100);
             entity.Property(e => e.mig_pers_type)
                 .HasMaxLength(50)
@@ -2534,7 +2548,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.TellerNumber).HasMaxLength(50);
-            entity.Property(e => e.TemplateId).HasDefaultValueSql("('')");
             entity.Property(e => e.mig_pwd).HasMaxLength(50);
             entity.Property(e => e.mig_status).HasMaxLength(50);
             entity.Property(e => e.mig_user_id).HasMaxLength(50);
