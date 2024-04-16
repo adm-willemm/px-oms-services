@@ -31,9 +31,13 @@ public partial class RetailerProfile
 
     public string? DepositAmount { get; set; }
 
+    public decimal? PrefundDespotit { get; set; }
+
     public DateTime? DepositPaid { get; set; }
 
     public string? DepositReference { get; set; }
+
+    public DateTime? TerminalInstructionDate { get; set; }
 
     public string? DDRID { get; set; }
 
