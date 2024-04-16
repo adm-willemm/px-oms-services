@@ -2471,7 +2471,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.ITCRiskScore).HasDefaultValueSql("((0))");
             entity.Property(e => e.ITCRiskTypeId).HasDefaultValueSql("('')");
             entity.Property(e => e.OnlinePriv).HasMaxLength(20);
-            entity.Property(e => e.PrefundDespotit).HasColumnType("money");
+            entity.Property(e => e.PrefundDeposit).HasColumnType("money");
             entity.Property(e => e.ReportToRetailerId).HasMaxLength(50);
             entity.Property(e => e.RetailerId).HasMaxLength(50);
             entity.Property(e => e.SalesClass).HasMaxLength(20);
