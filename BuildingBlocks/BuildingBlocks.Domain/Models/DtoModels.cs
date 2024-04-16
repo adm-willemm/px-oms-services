@@ -1052,6 +1052,7 @@ public class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public string? PermitType { get; set; }
     public DateTime? PermitExpiryDate { get; set; }
     public string? PermitConditions { get; set; }
+    public DateTime? PermitDateIssued { get; set; }
     public string? EmployeeNumber { get; set; } = null!;
     public string? Department { get; set; } = null!;
     public Guid? ids_usr_sub { get; set; }
