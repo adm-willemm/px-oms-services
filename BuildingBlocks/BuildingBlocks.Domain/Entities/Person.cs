@@ -27,6 +27,14 @@ public partial class Person
 
     public string? PassportNumber { get; set; }
 
+    public DateTime? PassportExpiryDate { get; set; }
+
+    public int? PermitTypeId { get; set; }
+
+    public DateTime? PermitExpiryDate { get; set; }
+
+    public string? PermitConditions { get; set; }
+
     public string? EmployeeNumber { get; set; }
 
     public string? Department { get; set; }
