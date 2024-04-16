@@ -19,4 +19,6 @@ public interface ICrmTeamService
     Task<SpResponse> RemoveUserFromCrmTeamAsync(Guid crmTeamId, Guid teamMemberId);
 
     Task<bool> GetCheckIfUserIsATeamMemberAsync(Guid crmTeamId, Guid teamMemberId);
+
+    Task<IEnumerable<Person>> GetCRMTeamMembersByTeamIdAsync(Guid teamId);
 }

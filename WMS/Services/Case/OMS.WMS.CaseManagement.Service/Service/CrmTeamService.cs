@@ -117,4 +117,10 @@ public sealed class CrmTeamService : ICrmTeamService
         return isTeamMember;
     }
 
+    public async Task<IEnumerable<Person>> GetCRMTeamMembersByTeamIdAsync(Guid teamId)
+    {
+        var team = await _context.CRMTeams.Include(c => c.People).FirstOrDefaultAsync(c => c.Id == teamId);
+        return team.People.ToList();
+    }
+
 }
