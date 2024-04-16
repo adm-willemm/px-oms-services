@@ -35,6 +35,8 @@ public partial class Person
 
     public string? PermitConditions { get; set; }
 
+    public DateTime? PermitDateIssued { get; set; }
+
     public string? EmployeeNumber { get; set; }
 
     public string? Department { get; set; }

@@ -1996,6 +1996,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.PassportExpiryDate).HasColumnType("date");
             entity.Property(e => e.PassportNumber).HasMaxLength(50);
             entity.Property(e => e.PermitConditions).HasMaxLength(150);
+            entity.Property(e => e.PermitDateIssued).HasColumnType("datetime");
             entity.Property(e => e.PermitExpiryDate).HasColumnType("date");
             entity.Property(e => e.PermitType).HasMaxLength(150);
             entity.Property(e => e.Surname).HasMaxLength(100);
