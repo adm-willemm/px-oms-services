@@ -399,10 +399,34 @@ public sealed class JobCardService : IJobCardService
         return predicate;
     }
 
-    public async Task<SpResponse> CreateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime)
+    public async Task<SpResponse> CreateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime, Guid createdBy)
     {
         operatingTime.Id = Guid.NewGuid();
         var result = await _jobCardOperatingTimeRepository.CreateAsync(operatingTime);
+        var jobCard = await _jobCardRepository.GetByKeyAsync(c => c.Id == operatingTime.JobCardId);
+
+        var statusChange = new JobCardStatusChange
+        {
+            IsActive = true,
+            JobCardId = operatingTime.JobCardId,
+            JobCardStatusId = operatingTime.JobCardStatusId,
+            SortId = 1,
+            Created = DateTimeOffset.Now,
+            CreatedBy = createdBy,
+            Modified = DateTimeOffset.Now,
+            ModifiedBy = createdBy,
+        };
+
+        _ = await _jobCardStatusChangeRepository.InsertAsync(statusChange);
+
+        if (jobCard != null)
+        {
+            jobCard.CurrentStatusId = operatingTime.JobCardStatusId;
+            jobCard.Modified = DateTimeOffset.Now;
+            jobCard.ModifiedBy = createdBy;
+            var statusUpdateResult = await _jobCardRepository.UpdateEntityAsync(jobCard);
+        }
+
         return result.GetSpCreateResponse<JobCardOperatingTime>(operatingTime);
     }
 
