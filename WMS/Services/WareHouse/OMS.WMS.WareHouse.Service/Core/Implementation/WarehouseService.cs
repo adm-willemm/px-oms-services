@@ -29,7 +29,7 @@ public class WarehouseService : IWarehouseService
     public async Task<PageData<Warehouse>> GetAllWarehouses(PaginationModel paginationModel, GetWarehousesFilter filter)
     {
         Expression<Func<Warehouse, bool>> query_filter = BuildFilterParams(filter);
-        return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendWarehouseIncludes(),
+        return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendLeanWarehouseIncludes(),
                                                         paginationModel.SortBy);
     }
     private static Expression<Func<Warehouse, bool>> BuildFilterParams(GetWarehousesFilter filter)
