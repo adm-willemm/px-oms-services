@@ -514,5 +514,22 @@ namespace BuildingBlocks.Infrastructure.Extensions
             var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.Bank);
         }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<Company> ExtendLeanCompanyIncludes(this IQueryable<Company> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.CompanyType)
+                        .Include(c => c.CompanyStatus)
+                        .Include(c => c.RetailerProfile)
+                        .Include(c => c.Region)
+                        .Include(c => c.BusinessCategory);
+
+        }
     }
 }
