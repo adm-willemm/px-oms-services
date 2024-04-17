@@ -391,7 +391,7 @@ public class CompanyService : ICompanyService
         Expression<Func<Company, bool>> query_filter = BuildFilterParams(filter);
         return await _repositoryService.GetPagedAsync(
                                 pagination, query_filter,
-                                query => query.ExtendCompanyIncludes(),
+                                query => query.ExtendLeanCompanyIncludes(),
                                 pagination.SortBy, token);
     }
     private static Expression<Func<Company, bool>> BuildFilterParams(GetCompaniesFilter filter)
