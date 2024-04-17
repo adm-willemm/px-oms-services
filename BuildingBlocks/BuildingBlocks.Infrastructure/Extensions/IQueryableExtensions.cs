@@ -502,5 +502,17 @@ namespace BuildingBlocks.Infrastructure.Extensions
             return query.Include(c => c.Company)
                         .Include(c => c.BusinessDay);
         }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<BankBranch> ExtendBankBranchIncludes(this IQueryable<BankBranch> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Bank);
+        }
     }
 }

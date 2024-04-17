@@ -107,6 +107,14 @@ public class BankAccountTypeDto : BaseDtoReferenceType<BankAccountTypeDto, Entit
 }
 public class BankBranchDto : BaseDtoReferenceType<BankBranchDto, Entities.BankBranch>
 {
+    public int Id { get; set; }
+
+    public int BankId { get; set; }
+    public bool IsDefault { get; set; }
+
+    [JsonIgnore]
+    public BankDto? Bank { get; set; }
+    [JsonIgnore]
     public IList<CompanyBankDetailDto> CompanyBankDetails { get; set; } = new List<CompanyBankDetailDto>();
 }
 public class BarcodeDto : BaseDtoType<BarcodeDto, Entities.Barcode>
