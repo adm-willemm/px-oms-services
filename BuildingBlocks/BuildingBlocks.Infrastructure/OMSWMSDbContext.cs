@@ -100,6 +100,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CompanyApprovalHeader> CompanyApprovalHeaders { get; set; }
 
+    public virtual DbSet<CompanyAudit> CompanyAudits { get; set; }
+
     public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
 
     public virtual DbSet<CompanyBusinessHour> CompanyBusinessHours { get; set; }
@@ -231,6 +233,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<RetailerNote> RetailerNotes { get; set; }
 
     public virtual DbSet<RetailerProfile> RetailerProfiles { get; set; }
+
+    public virtual DbSet<RetailerProfileAudit> RetailerProfileAudits { get; set; }
 
     public virtual DbSet<RetailerStatus> RetailerStatuses { get; set; }
 
@@ -1120,6 +1124,37 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_CompanyApprovalHeader_Company");
         });
 
+        modelBuilder.Entity<CompanyAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("CompanyAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.CKRegNo).HasMaxLength(100);
+            entity.Property(e => e.Code).HasMaxLength(50);
+            entity.Property(e => e.CompanyName).HasMaxLength(150);
+            entity.Property(e => e.GroupOption).HasMaxLength(100);
+            entity.Property(e => e.HeadOfficeCompId).HasMaxLength(50);
+            entity.Property(e => e.KeyAccountOption).HasMaxLength(100);
+            entity.Property(e => e.LibraryDir).HasMaxLength(150);
+            entity.Property(e => e.MerchantId).HasMaxLength(20);
+            entity.Property(e => e.RefCompanyId).HasMaxLength(50);
+            entity.Property(e => e.SequenceNumber).HasMaxLength(10);
+            entity.Property(e => e.TaxName).HasMaxLength(100);
+            entity.Property(e => e.TradingAs).HasMaxLength(150);
+            entity.Property(e => e.VatRegNumber).HasMaxLength(100);
+            entity.Property(e => e.mig_bus_cat).HasMaxLength(50);
+            entity.Property(e => e.mig_keyacc_mngr).HasMaxLength(50);
+            entity.Property(e => e.mig_prim_user_id)
+                .HasMaxLength(10)
+                .IsFixedLength();
+            entity.Property(e => e.mig_retailer_id).HasMaxLength(50);
+            entity.Property(e => e.mig_sales_person).HasMaxLength(50);
+            entity.Property(e => e.mig_sales_sup).HasMaxLength(50);
+            entity.Property(e => e.mig_svc_tech_id).HasMaxLength(50);
+        });
+
         modelBuilder.Entity<CompanyBankDetail>(entity =>
         {
             entity.ToTable("CompanyBankDetail", "crm");
@@ -1552,7 +1587,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
         });
-      
+
         modelBuilder.Entity<FinancialClass>(entity =>
         {
             entity.ToTable("FinancialClass", "crm");
@@ -2516,6 +2551,33 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.StoreTypeNavigation).WithMany(p => p.RetailerProfiles)
                 .HasForeignKey(d => d.StoreTypeId)
                 .HasConstraintName("FK_RetailerProfile_StoreType");
+        });
+
+        modelBuilder.Entity<RetailerProfileAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("RetailerProfileAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.APPC).HasMaxLength(10);
+            entity.Property(e => e.ApprovedBy).HasMaxLength(20);
+            entity.Property(e => e.BillToRetailerId).HasMaxLength(50);
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.DDRID).HasMaxLength(20);
+            entity.Property(e => e.DepositAmount).HasColumnType("money");
+            entity.Property(e => e.DepositPaid).HasColumnType("datetime");
+            entity.Property(e => e.DepositReference).HasMaxLength(150);
+            entity.Property(e => e.ESConnectId).HasMaxLength(20);
+            entity.Property(e => e.OnlinePriv).HasMaxLength(20);
+            entity.Property(e => e.PrefundDeposit).HasColumnType("money");
+            entity.Property(e => e.ReportToRetailerId).HasMaxLength(50);
+            entity.Property(e => e.RetailerId).HasMaxLength(50);
+            entity.Property(e => e.SalesClass).HasMaxLength(20);
+            entity.Property(e => e.StoreType).HasMaxLength(100);
+            entity.Property(e => e.TerminalInstructionDate).HasColumnType("datetime");
+            entity.Property(e => e.mig_b2b_alias).HasMaxLength(20);
+            entity.Property(e => e.mig_store_typ).HasMaxLength(50);
         });
 
         modelBuilder.Entity<RetailerStatus>(entity =>
