@@ -13,9 +13,9 @@ public partial class WHTClass
 
     public string Description { get; set; } = null!;
 
-    public double WHTWagerAmount { get; set; }
+    public double WHTSalesAmount { get; set; }
 
-    public double WHTValAmount { get; set; }
+    public double WHTValidationAmount { get; set; }
 
     public int SortId { get; set; }
 

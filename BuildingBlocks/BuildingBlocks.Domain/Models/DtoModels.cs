@@ -1927,12 +1927,55 @@ public class WarehouseTypeDto : BaseDtoReferenceType<WarehouseTypeDto, Entities.
 
 public partial class WHTClassDto : BaseDtoReferenceType<WHTClassDto, Entities.WHTClass>
 {
+    public int Id { get; set; }
+
     public int WHTTypeId { get; set; }
-    public double WHTWagerAmount { get; set; }
-    public double WHTValAmount { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string Description { get; set; } = null!;
+
+    public double WHTSalesAmount { get; set; }
+
+    public double WHTValidationAmount { get; set; }
+
+    public int SortId { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<Company> Companies { get; } = new List<Company>();
+
+    public virtual WHTType WHTType { get; set; } = null!;
 }
 public partial class WHTTypeDto : BaseDtoReferenceType<WHTTypeDto, Entities.WHTType>
 {
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string Description { get; set; } = null!;
+
+    public int SortId { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<WHTClass> WHTClasses { get; } = new List<WHTClass>();
 }
 public class WorkflowDto : BaseDtoType<WorkflowDto, Entities.Workflow>
 {

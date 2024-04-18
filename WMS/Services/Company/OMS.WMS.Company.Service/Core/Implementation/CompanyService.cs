@@ -826,7 +826,7 @@ public class CompanyService : ICompanyService
           var r = await (from type in _context.WHTTypes
                    join cls in _context.WHTClasses on type.Id equals cls.WHTTypeId
             orderby type.SortId, cls.SortId
-            select new WHTClassTypeResponse { Id = cls.Id, WHTTypeId = type.Id, WHTCode = type.Code, Code = cls.Code, Description = cls.Description, WHTWagerAmount = cls.WHTWagerAmount, WHTValAmount = cls.WHTValAmount }).ToListAsync();
+            select new WHTClassTypeResponse { Id = cls.Id, WHTTypeId = type.Id, WHTCode = type.Code, Code = cls.Code, Description = cls.Description, WHTSalesAmount = cls.WHTSalesAmount, WHTValidationAmount = cls.WHTValidationAmount }).ToListAsync();
         return r;
     }
 

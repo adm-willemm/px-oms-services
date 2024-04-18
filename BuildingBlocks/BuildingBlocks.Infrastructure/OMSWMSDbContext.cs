@@ -606,7 +606,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.MTTRES).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.MTTRSLV).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.MTTVRFY).HasDefaultValueSql("((0.00))");
-            entity.Property(e => e.ProblemDetail).HasMaxLength(150);
+            entity.Property(e => e.ProblemDetail).HasMaxLength(300);
             entity.Property(e => e.ReferenceNo).HasMaxLength(50);
 
             entity.HasOne(d => d.CRMCaseCategory).WithMany(p => p.CRMCases)
@@ -1901,7 +1901,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.ProblemDescription).HasMaxLength(150);
-            entity.Property(e => e.ProblemDetail).HasMaxLength(150);
+            entity.Property(e => e.ProblemDetail).HasMaxLength(300);
             entity.Property(e => e.ProblemShortDescription)
                 .HasMaxLength(10)
                 .IsFixedLength();
@@ -3280,8 +3280,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-            entity.Property(e => e.WHTValAmount).HasDefaultValueSql("((0.00))");
-            entity.Property(e => e.WHTWagerAmount).HasDefaultValueSql("((0.00))");
+            entity.Property(e => e.WHTSalesAmount).HasDefaultValueSql("((0.00))");
+            entity.Property(e => e.WHTValidationAmount).HasDefaultValueSql("((0.00))");
 
             entity.HasOne(d => d.WHTType).WithMany(p => p.WHTClasses)
                 .HasForeignKey(d => d.WHTTypeId)
