@@ -22,10 +22,11 @@ public class UtiltiesService : IUtilitiesService
     private readonly IRepositoryService<BusinessDay> _repositoryBusinessDays;
     private readonly IRepositoryService<SalesArea> _repositorySalesAreas; 
     private readonly IRepositoryService<TemplateName> _repositoryTemplateNames;
+    private readonly IRepositoryService<WHTClass> _repositoryWHTClass;
     public UtiltiesService(IRepositoryService<Currency> repository, IRepositoryService<District> repositoryDistrict,
         IRepositoryService<VATType> repositoryVATTypes, IRepositoryService<B2BChannel> repositoryB2BChannels,
         IRepositoryService<BusinessDay> repositoryBusinessDays, IRepositoryService<SalesArea> repositorySalesAreas,
-        IRepositoryService<TemplateName> repositoryTemplateNames)
+        IRepositoryService<TemplateName> repositoryTemplateNames, IRepositoryService<WHTClass> repositoryWHTClass)
     {        
         _repository = repository;
         _repositoryDistrict = repositoryDistrict;
@@ -34,6 +35,7 @@ public class UtiltiesService : IUtilitiesService
         _repositoryBusinessDays = repositoryBusinessDays;
         _repositorySalesAreas = repositorySalesAreas;
         _repositoryTemplateNames = repositoryTemplateNames;
+        _repositoryWHTClass = repositoryWHTClass;
     }
 
     public async Task<IEnumerable<Currency>> GetCurrencies()
@@ -147,5 +149,8 @@ public class UtiltiesService : IUtilitiesService
 
     public async Task<IEnumerable<TemplateName>> GetTemplateNames()
    => await _repositoryTemplateNames.GetAsync(filter: c => c.IsActive);
+
+    public async Task<IEnumerable<WHTClass>> GetWHTClasses()
+   => await _repositoryWHTClass.GetAsync(filter: c => c.IsActive, query => query.Include(c => c.WHTType));
 
 }

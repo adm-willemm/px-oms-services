@@ -19,4 +19,6 @@ public interface IUtilitiesService
     Task<IEnumerable<SalesArea>> GetSalesAreas();
 
     Task<IEnumerable<TemplateName>> GetTemplateNames();
+
+    Task<IEnumerable<WHTClass>> GetWHTClasses();
 }
