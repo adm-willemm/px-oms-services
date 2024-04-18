@@ -10,6 +10,9 @@ using System.Linq.Expressions;
 using BuildingBlocks.Infrastructure.Extensions;
 using OMS.WMS.Company.Data.Responses.Retailers;
 using System.Linq;
+using Microsoft.Data.SqlClient;
+using System.Data;
+using System.Data.Common;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -348,7 +351,32 @@ public class RetailerService : IRetailerService
 
     public async Task<bool> UpdateRetailerProfile(RetailerProfile model)
     {
+        int retailerProfileVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextRPAuditVersionId(@companyId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@companyId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = model.CompanyId;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            retailerProfileVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var retailerProfileAudit = model.Adapt<RetailerProfileAudit>();
+        retailerProfileAudit.HistoryId = Guid.NewGuid();
+        retailerProfileAudit.VersionId = retailerProfileVersionId;
+
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTimeOffset.Now });
+
+        _context.RetailerProfileAudits.Add(retailerProfileAudit);
+
         return await _repository.UpdateAsync(model);
     }        
 
