@@ -3280,8 +3280,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-            entity.Property(e => e.WHTValAmount).HasDefaultValueSql("((0.00))");
-            entity.Property(e => e.WHTWagerAmount).HasDefaultValueSql("((0.00))");
+            entity.Property(e => e.WHTSalesAmount).HasDefaultValueSql("((0.00))");
+            entity.Property(e => e.WHTValidationAmount).HasDefaultValueSql("((0.00))");
 
             entity.HasOne(d => d.WHTType).WithMany(p => p.WHTClasses)
                 .HasForeignKey(d => d.WHTTypeId)
