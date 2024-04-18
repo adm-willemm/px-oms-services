@@ -16,6 +16,9 @@ using BuildingBlocks.Domain.Enums;
 using System.ComponentModel.Design;
 using System.Data.Common;
 using OMS.WMS.Company.Data.Responses.Retailers;
+using Mapster;
+using Microsoft.Data.SqlClient;
+using System.Data;
 
 public class CompanyService : ICompanyService
 {
@@ -361,8 +364,34 @@ public class CompanyService : ICompanyService
 
         }
 
+        int companyVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextCompanyVersionId(@companyId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@companyId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = model.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            companyVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var companyAudit = model.Adapt<CompanyAudit>();
+        companyAudit.HistoryId = Guid.NewGuid();
+        companyAudit.VersionId = companyVersionId;
+
+
+
         _context.Companies.Update(model);
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.Id, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
+
+        _context.CompanyAudits.Add(companyAudit);
 
         return await _context.SaveChangesAsync() > 0;
     }
