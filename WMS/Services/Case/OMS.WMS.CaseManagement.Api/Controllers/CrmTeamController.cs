@@ -131,5 +131,15 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var data = await _mediator.Send(new GetCRMTeamMembersByTeamIdQuery(Id));
             return StatusCode(data.ResponseCode, data);
         }
+
+        [HttpGet("GetCrmTeams")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(CrmTeamOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetCrmTeams()
+        {
+            var data = await _mediator.Send(new GetCrmTeamsQuery());
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

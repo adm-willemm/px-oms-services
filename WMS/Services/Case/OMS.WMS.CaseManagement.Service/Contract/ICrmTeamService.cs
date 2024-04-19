@@ -21,4 +21,6 @@ public interface ICrmTeamService
     Task<bool> GetCheckIfUserIsATeamMemberAsync(Guid crmTeamId, Guid teamMemberId);
 
     Task<IEnumerable<Person>> GetCRMTeamMembersByTeamIdAsync(Guid teamId);
+
+    Task<IEnumerable<CRMTeam>> GetCRMTeamsAsync();
 }
