@@ -123,4 +123,10 @@ public sealed class CrmTeamService : ICrmTeamService
         return team.People.ToList();
     }
 
+    public async Task<IEnumerable<CRMTeam>> GetCRMTeamsAsync()
+    {
+        var teams = await _context.CRMTeams.Where(c=> c.IsActive).Include(c => c.People).ToListAsync();
+        return teams;
+    }
+
 }
