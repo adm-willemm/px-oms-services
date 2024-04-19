@@ -32,10 +32,19 @@ public sealed class CrmTeamService : ICrmTeamService
     {
         return await _mediator.Send(new GetAllCrmTeamMembersQuery(teamId));
     }
-    public async Task<SpResponse> AddCrmTeamAsync(CRMTeam crmTeam)
+    public async Task<CRMTeam> AddCrmTeamAsync(CRMTeam crmTeam)
     {
-        var result = await _caseCrmTeamRepository.CreateAsync(crmTeam);
-        return result.GetSpCreateResponse<CRMTeam>();
+        //var result = await _caseCrmTeamRepository.CreateAsync(crmTeam);
+        //return result.GetSpCreateResponse<CRMTeam>();
+
+        if (crmTeam == null)
+            throw new ArgumentNullException(nameof(crmTeam));
+
+        await _context.CRMTeams.AddAsync(crmTeam);
+
+        await _context.SaveChangesAsync();
+
+        return crmTeam;
     }
 
     public async Task<SpResponse> UpdateCrmTeamAsync(CRMTeam crmTeam)
