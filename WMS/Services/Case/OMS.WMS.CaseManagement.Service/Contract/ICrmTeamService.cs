@@ -6,7 +6,7 @@ public interface ICrmTeamService
     Task<OMSResponse> GetAllCrmTeamAsync();
     Task<OMSResponse> GetAllCrmTeamMembersByTeamIdAsync(Guid teamId);
 
-    Task<SpResponse> AddCrmTeamAsync(CRMTeam crmTeam);
+    Task<CRMTeam> AddCrmTeamAsync(CRMTeam crmTeam);
 
     Task<SpResponse> UpdateCrmTeamAsync(CRMTeam crmTeam);
 

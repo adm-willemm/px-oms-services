@@ -21,8 +21,8 @@ public class AddCrmTeamCommandHandler : IRequestHandler<AddCrmTeamCommand, OMSRe
         command.AddCrmTeamInputModel.Id = Guid.NewGuid();
         command.AddCrmTeamInputModel.Created = DateTimeOffset.Now;
         command.AddCrmTeamInputModel.Modified = DateTimeOffset.Now;
-        var operation = await _crmTeamService.AddCrmTeamAsync(command.AddCrmTeamInputModel.Adapt<CRMTeam>());
-        return OMSResponse.CreateResponse(operation);
+        var team = await _crmTeamService.AddCrmTeamAsync(command.AddCrmTeamInputModel.Adapt<CRMTeam>());
+        return OMSResponse.SuccessResponse(team);
     }
 }
 
