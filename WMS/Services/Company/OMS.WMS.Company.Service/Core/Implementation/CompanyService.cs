@@ -93,6 +93,13 @@ public class CompanyService : ICompanyService
 
         await _context.Companies.AddAsync(model);
 
+        // Add Initial Company Audit or History Record
+        var companyAudit = model.Adapt<CompanyAudit>();
+        companyAudit.HistoryId = Guid.NewGuid();
+        companyAudit.VersionId = 1;
+        _context.CompanyAudits.Add(companyAudit);
+
+
         if (model.ContextId != null)
         {
             var contextId = model?.ContextId ?? 0;
@@ -132,6 +139,12 @@ public class CompanyService : ICompanyService
 
                 };
                 await _context.RetailerProfiles.AddAsync(retailerProfile);
+
+                // Add Initial Retailer Profile Audit or History Record
+                var retailerProfileAudit = retailerProfile.Adapt<RetailerProfileAudit>();
+                retailerProfileAudit.HistoryId = Guid.NewGuid();
+                retailerProfileAudit.VersionId = 1;
+                _context.RetailerProfileAudits.Add(retailerProfileAudit);
 
                 //Add the default tellers
                 for (int i = 0; i <= 1; i++)
@@ -289,7 +302,7 @@ public class CompanyService : ICompanyService
             if (model.ContextId == ((int)CompanyContextIdFilter.Company))
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
-                if (countOfSavedEntities == 4)
+                if (countOfSavedEntities == 5)
                 {
                     return model;
                 }
@@ -298,9 +311,9 @@ public class CompanyService : ICompanyService
             {
                 var countOfSavedEntities = await _context.SaveChangesAsync();
 
-                if (countOfSavedEntities == 5)                
+                if (countOfSavedEntities == 6)                
                     return model;                
-                else if (countOfSavedEntities == 9)
+                else if (countOfSavedEntities == 11)
                     return model;
             }
         }
