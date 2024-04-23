@@ -47,8 +47,8 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                 CRMCaseId = caseAssgnInput.CaseId,
                 CRMCaseStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1,
                 Comment = caseAssgnInput.Comment,
-                Created = caseAssgnInput.ActionDate,
-                CreatedBy = caseAssgnInput.ActionBy,
+                Created = DateTimeOffset.Now,
+                CreatedBy = caseAssgnInput.CreatedBy,
                 IsDeleted = false
             };
 
@@ -57,7 +57,9 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                 if (castedCase.CRMCaseStatusId == (int)CrmCaseStatusEnum.ReAssign)
                 {
                     castedCase.CRMCaseStatusChanges.Add(statusChange);                    
-                    operation = await _crmCaseService.UpdateCaseAssignedToUserAsync(caseAssgnInput.Adapt(existingAssgn), castedCase);                    
+                    operation = await _crmCaseService.UpdateCaseAssignedToUserAsync(caseAssgnInput.Adapt(existingAssgn), castedCase);
+                    operation.Message = "Case Successfully Reassigned to User";
+                    return OMSResponse.UpdateResponse(operation);
                 }
                 else
                 {
@@ -65,6 +67,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                     castedCase.CRMCaseStatusChanges.Add(statusChange);
                     castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                     await _crmCaseService.UpdateCaseAsync(castedCase);
+                    return OMSResponse.UpdateResponse(new SpResponse() { Code = 200, Data = castedCase, Message = "Case Successfully Reassigned to User", Success = true });
                 }
             }
             else
@@ -80,8 +83,9 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                 castedCase.CRMCaseStatusChanges.Add(statusChange);
                 castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                 await _crmCaseService.UpdateCaseAsync(castedCase);
+                operation.Message = "Case Successfully Assigned to User";
+                return OMSResponse.UpdateResponse(operation);
             }
-            operation.Message = "Case Successfully Assigned to User";
         } 
         return OMSResponse.UpdateResponse(operation);
     }
