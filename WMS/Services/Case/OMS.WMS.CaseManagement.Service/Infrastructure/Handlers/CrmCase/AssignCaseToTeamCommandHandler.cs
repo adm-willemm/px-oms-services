@@ -47,8 +47,8 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                 CRMCase = castedCase,
                 CRMCaseStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1,
                 Comment = caseAssgnInput.Comment,
-                Created = caseAssgnInput.ActionDate,
-                CreatedBy = caseAssgnInput.ActionBy,
+                Created = DateTimeOffset.Now,
+                CreatedBy = caseAssgnInput.CreatedBy,
                 IsDeleted = false
             };
 
@@ -58,6 +58,8 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                 {
                     castedCase.CRMCaseStatusChanges.Add(statusChange);                    
                     operation = await _crmCaseService.UpdateCaseAssignedToTeamAsync(caseAssgnInput.Adapt(existingAssgn), castedCase);
+                    operation.Message = "Case Successfully Reassigned to Team";
+                    return OMSResponse.UpdateResponse(operation);
                 }
                 else
                 {
@@ -65,6 +67,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                     castedCase.CRMCaseStatusChanges.Add(statusChange);
                     castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                     await _crmCaseService.UpdateCaseAsync(castedCase);
+                    return OMSResponse.UpdateResponse(new SpResponse() { Code = 200, Data = castedCase, Message = "Case Successfully Reassigned to Team", Success = true });
                 }
             }
             else
@@ -73,8 +76,9 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                 castedCase.CRMCaseStatusChanges.Add(statusChange);
                 castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                 await _crmCaseService.UpdateCaseAsync(castedCase);
+                return OMSResponse.UpdateResponse(new SpResponse() { Code = 200, Data = castedCase, Message = "Case Successfully Assigned to Team", Success = true });
             }
-            operation.Message = "Case Successfully Assigned to Team";
+           
         }
         return OMSResponse.UpdateResponse(operation);
     }
