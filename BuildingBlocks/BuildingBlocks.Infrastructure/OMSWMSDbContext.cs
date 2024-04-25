@@ -160,6 +160,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Inventory> Inventories { get; set; }
 
+    public virtual DbSet<InventoryAudit> InventoryAudits { get; set; }
+
     public virtual DbSet<InventoryBarcode> InventoryBarcodes { get; set; }
 
     public virtual DbSet<InventoryStatus> InventoryStatuses { get; set; }
@@ -1727,6 +1729,24 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("InventoryId", "PhotoId");
                         j.ToTable("InventoryPhoto", "media");
                     });
+        });
+
+        modelBuilder.Entity<InventoryAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("InventoryAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.Extended1).HasMaxLength(200);
+            entity.Property(e => e.Extended2).HasMaxLength(200);
+            entity.Property(e => e.Extended3).HasMaxLength(200);
+            entity.Property(e => e.InvoiceNumber).HasMaxLength(50);
+            entity.Property(e => e.Notes)
+                .HasMaxLength(250)
+                .IsFixedLength();
+            entity.Property(e => e.PONumber).HasMaxLength(50);
+            entity.Property(e => e.SerialNumber).HasMaxLength(150);
         });
 
         modelBuilder.Entity<InventoryBarcode>(entity =>
