@@ -13,15 +13,22 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Data;
 using System.Linq;
+using System.Data.Common;
+using OMS.WMS.Data;
+using System.Data;
+using Microsoft.Data.SqlClient;
 
 public class InventoryService : IInventoryService
 {
     private readonly IRepositoryService<Inventory> _inventoryRepository;
+    private readonly OMSWMSDbContext _context;
     public InventoryService(
-        IRepositoryService<Inventory> inventoryRepository
+        IRepositoryService<Inventory> inventoryRepository,
+        OMSWMSDbContext context
         )
     {
         _inventoryRepository = inventoryRepository;
+        _context = context;
     }
 
     public async Task<SpResponse> CreateInventoryAsync(Inventory inventory)
@@ -30,6 +37,12 @@ public class InventoryService : IInventoryService
         inventory.InventoryStatusId = (int)InventoryStatusEnum.Active;
         inventory.Created = DateTimeOffset.Now;
         inventory.Modified = DateTimeOffset.Now;
+
+        // Add Initial Inventory Audit or History Record
+        var inventoryAudit = inventory.Adapt<InventoryAudit>();
+        inventoryAudit.HistoryId = Guid.NewGuid();
+        inventoryAudit.VersionId = 1;
+        _context.InventoryAudits.Add(inventoryAudit);
 
 
         var result = await _inventoryRepository.CreateAsync(inventory);
@@ -80,6 +93,30 @@ public class InventoryService : IInventoryService
     public async Task<SpResponse> UpdateInventoryAsync(Inventory inventory)
     {
         inventory.Modified = DateTimeOffset.Now;
+
+        int inventoryVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextInventoryAuditVersionId(@inventoryId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@inventoryId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = inventory.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            inventoryVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var inventoryAudit = inventory.Adapt<InventoryAudit>();
+        inventoryAudit.HistoryId = Guid.NewGuid();
+        inventoryAudit.VersionId = inventoryVersionId;
+
+        _context.InventoryAudits.Add(inventoryAudit);
 
         var result = await _inventoryRepository.UpdateEntityAsync(inventory);
         return result.GetSpUpdateResponse<Inventory>(inventory);
