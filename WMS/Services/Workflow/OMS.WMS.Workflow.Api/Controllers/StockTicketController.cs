@@ -1,5 +1,6 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Workflow.Service.Command.StockTicketWorkflow;
 
 namespace OMS.WMS.Workflow.Api.Controllers;
 
@@ -35,6 +36,35 @@ public class StockTicketController : ControllerBase
     public async Task<IActionResult> Process([FromBody] Domain.Models.Requests.ProcessWorkflowItemRequest request, CancellationToken token = default)
     {
         var response = await _mediator.Send(new Domain.Models.Commands.ProcessStockTicketWorkflowCommand(request), token);
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetStockTicketWorkflows")]
+    public async Task<IActionResult> GetStockTicketWorkflows(CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new Domain.Models.Queries.GetStockTicketWorkflowsQuery(), token);
+        return StatusCode(response.ResponseCode, response);
+    }
+    [HttpGet, Route("GetStockTicketWorkflowById/{id}")]
+    public async Task<IActionResult> GetStockTicketWorkflowById(Guid id)
+    {
+        var response = await _mediator.Send(new Domain.Models.Queries.GetStockTicketWorkflowByIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateStockTicketWorkflow")]
+    public async Task<IActionResult> CreateStockTicketWorkflow(BuildingBlocks.Domain.Models.StockTicketWorkflowDto model)
+    {
+        var response = await _mediator.Send(new CreateStockTicketWorkflowCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateStockTicketWorkflow")]
+    public async Task<IActionResult> UpdateStockTicketWorkflow(BuildingBlocks.Domain.Models.StockTicketWorkflowDto model)
+    {
+        var response = await _mediator.Send(new UpdateStockTicketWorkflowCommand(model));
         return StatusCode(response.ResponseCode, response);
     }
 }
