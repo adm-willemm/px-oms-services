@@ -12,4 +12,11 @@ public interface IStockTicketWorkflowService
     Task<StockTicketWorkflow> GetCurrentWorkflowStep(Guid stid, CancellationToken token = default);
     Task<Entities.StockTicket?> GetStockTicket(Guid id, CancellationToken token = default);
     Task<ProcessWorkflowResponse> ProcessWorkflow(Models.Commands.ProcessStockTicketWorkflowCommand cmd, CancellationToken token = default);
+
+    Task<Entities.StockTicketWorkflow> AddStockTicketWorkflow(Entities.StockTicketWorkflow model);
+    Task<bool> UpdateStockTicketWorkflow(Entities.StockTicketWorkflow model);
+
+    Task<Entities.StockTicketWorkflow> GetStockTicketWorkflowById(Guid cid);
+
+    Task<List<Entities.StockTicketWorkflow>> GetStockTicketWorkflows();
 }

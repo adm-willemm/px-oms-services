@@ -3,6 +3,8 @@ using Entities = BuildingBlocks.Domain.Entities;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
+using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 
 namespace OMS.WMS.Workflow.Domain.Services;
 
@@ -10,14 +12,34 @@ namespace OMS.WMS.Workflow.Domain.Services;
 public class StockTicketWorkflowService : IStockTicketWorkflowService
 {
     private readonly Data.OMSWMSDbContext _context;
-    public StockTicketWorkflowService(Data.OMSWMSDbContext ctxt)
+
+    private readonly IRepositoryService<StockTicketWorkflow> _stockTicketWorkflowService;
+    public StockTicketWorkflowService(Data.OMSWMSDbContext ctxt, IRepositoryService<StockTicketWorkflow> stockTicketWorkflowService)
     {
         _context = ctxt;
+        _stockTicketWorkflowService = stockTicketWorkflowService;
     }
+
+    public async Task<StockTicketWorkflow> AddStockTicketWorkflow(StockTicketWorkflow model)
+     => await _stockTicketWorkflowService.InsertAsync(model);
+
+    public async Task<bool> UpdateStockTicketWorkflow(StockTicketWorkflow model)
+     => await _stockTicketWorkflowService.UpdateAsync(model);
 
     public async Task<List<Entities.StockTicketWorkflowAction>> GetWorkflowActions()
     {
         return await _context.StockTicketWorkflowActions.Where(e => e.IsActive).ToListAsync();
+    }
+
+    public async Task<List<Entities.StockTicketWorkflow>> GetStockTicketWorkflows()
+    {
+        return await _context.StockTicketWorkflows
+            .Where(e => e.IsActive).ToListAsync();
+    }
+
+    public async Task<Entities.StockTicketWorkflow> GetStockTicketWorkflowById(Guid cid)
+    {
+        return await _context.StockTicketWorkflows.AsNoTracking().Where(e => e.Id == cid).FirstOrDefaultAsync();
     }
     public async Task<List<Entities.StockTicketWorkflowAction>> GetWorkflowActions(Guid stid)
     {
