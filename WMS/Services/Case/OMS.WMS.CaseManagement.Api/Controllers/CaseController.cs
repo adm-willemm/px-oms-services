@@ -137,6 +137,21 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
+        // <summary>
+        /// Remove User From Case
+        /// </summary>
+        /// <param name="request">The request body containing case assigned.</param>
+        /// <returns>The result of case user removal.</returns>
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
+        [HttpPost("RemoveUserFromCase")]
+        public async Task<IActionResult> RemoveUserFromCase([FromBody] RemoveUserFromCaseRequest request)
+        {
+            var model = request.Adapt<RemoveUserFromCaseInputModel>();
+            var data = await _mediator.Send(new RemoveUserFromCaseCommand(model));
+
+            return StatusCode(data.ResponseCode, data);
+        }
+
         [HttpGet, Route("ExportCrmCases")]
         [ProducesResponseType(typeof(FileContentResult), StatusCodes.Status200OK)] 
         public async Task<IActionResult> ExportCrmCases([FromQuery] CaseCsvExportInputModel request)  
