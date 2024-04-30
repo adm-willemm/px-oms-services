@@ -382,6 +382,13 @@ public sealed class CRMCaseService : ICRMCaseService
                                 pagination.SortBy, token);
     }
 
+    public async Task<SpResponse> RemoveAssignedUserFromCaseAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase)
+    {
+        _context.CRMCaseAssignedToUsers.Remove(assignedToUser);
+        var result = await _context.SaveChangesAsync();
+        return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.Value.ToEnumString<CrmCaseStatusEnum>());
+    }
+
     //public async Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId)
     //{
     //    return await _mediator.Send(new GetCaseOverviewByIdQuery(caseId));

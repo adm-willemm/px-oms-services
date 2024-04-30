@@ -13,4 +13,11 @@
         public Guid AssignToUserId { get; set; }
         public string? Comment { get; set; } 
     }
+
+    public record RemoveUserFromCaseInputModel : BaseInputModel
+    {
+        public Guid CaseId { get; set; }
+        public Guid AssignedToUserId { get; set; }
+        public string? Comment { get; set; }
+    }
 }

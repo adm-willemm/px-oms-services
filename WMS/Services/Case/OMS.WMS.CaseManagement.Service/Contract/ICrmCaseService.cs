@@ -25,6 +25,8 @@ public interface ICRMCaseService
     Task<CRMCase?> GetCaseAsync(Guid caseId);
     Task<PageData<CRMCaseDocument>> GetAllCrmCaseDocuments(PaginationModel pagination, GetCRMDocumentFilter filter, CancellationToken token = default);
 
+    Task<SpResponse> RemoveAssignedUserFromCaseAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase);
+
     #endregion
 
 }
