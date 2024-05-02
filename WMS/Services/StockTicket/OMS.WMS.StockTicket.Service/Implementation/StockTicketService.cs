@@ -328,4 +328,17 @@ public class StockTicketService : IStockTicketService
 
         return predicate;
     }
+
+    public async Task<bool> DeleteStockTicketItemAsync(Guid id, CancellationToken token = default)
+    {
+        var instance = await this.context.StockTicketItems.SingleOrDefaultAsync(m => m.Id == id);
+        if (instance != null)
+        {
+            this.context.StockTicketItems.Remove(instance);
+
+            return await this.context.SaveChangesAsync() > 0;
+        }
+
+        throw new InvalidDataException("No matching record for specified Id, delete failed!");
+    }
 }
