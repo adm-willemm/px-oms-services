@@ -27,11 +27,18 @@ namespace OMS.WMS.StockTicket.Service.Handler.StockTicketItem
             var instance = await _stockTicketService.GetStockTicketItemById(query.stockTicketItemId);
 
             if (instance.IsNull())
-                return OMSResponse.CustomExistsResponse(query, "Could not find a Person record to delete!");
+                return OMSResponse.CustomExistsResponse(query, "Could not find a Stock Ticket Item record to delete!");
 
 
-            instance.IsDeleted = true;
-            var result = await _stockTicketService.UpdateStockTicketItem(instance);
+            var stockTicket = await _stockTicketService.GetStockTicketById(instance.StockTicketId);
+
+            if (stockTicket.IsNull())
+                return OMSResponse.CustomExistsResponse(query, "Could not find a Stock Ticket Linked to Item record to delete!");
+
+            if (stockTicket.StockTicketStatusId != 1) //New
+                return OMSResponse.CustomExistsResponse(query, "Stock Ticket status needs to be New");
+
+            var result = await _stockTicketService.DeleteStockTicketItemAsync(instance.Id);
 
             return OMSResponse.CustomResponse(result);
         }

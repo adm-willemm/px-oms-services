@@ -22,4 +22,5 @@ public interface IStockTicketService: IBaseService<BuildingBlocks.Domain.Entitie
     Task<bool> UpdateStockTicketItem(StockTicketItem stockTicket);
 
     Task<PageData<StockTicketItem>> GetAllStockTicketItemsAsync(Guid stockTicketId, PaginationModel Pagination, BuildingBlocks.Domain.Filters.GetStockTicketItemsFilter filter, CancellationToken token = default);
+    Task<bool> DeleteStockTicketItemAsync(Guid id, CancellationToken token = default);
 }
