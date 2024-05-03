@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
+
+public partial class DocumentAudit
+{
+    public Guid HistoryId { get; set; }
+
+    public int? VersionId { get; set; }
+
+    public Guid Id { get; set; }
+
+    public int? DocumentCategoryId { get; set; }
+
+    public int DocumentTypeId { get; set; }
+
+    public string Description { get; set; } = null!;
+
+    public string? Comment { get; set; }
+
+    public string FileName { get; set; } = null!;
+
+    public string MimeType { get; set; } = null!;
+
+    public string? HashSignature { get; set; }
+
+    public Guid? ReferenceNo { get; set; }
+
+    public Guid? EncryptionSalt { get; set; }
+
+    public DateTimeOffset StorageDate { get; set; }
+
+    public string StorageDirectory { get; set; } = null!;
+
+    public string SourcedFrom { get; set; } = null!;
+
+    public Guid UploadedBy { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+}

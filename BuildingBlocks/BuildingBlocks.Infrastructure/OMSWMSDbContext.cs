@@ -16,6 +16,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Address> Addresses { get; set; }
 
+    public virtual DbSet<AddressAudit> AddressAudits { get; set; }
+
     public virtual DbSet<AddressType> AddressTypes { get; set; }
 
     public virtual DbSet<Approval> Approvals { get; set; }
@@ -104,11 +106,17 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CompanyBankDetail> CompanyBankDetails { get; set; }
 
+    public virtual DbSet<CompanyBankDetailAudit> CompanyBankDetailAudits { get; set; }
+
     public virtual DbSet<CompanyBusinessHour> CompanyBusinessHours { get; set; }
+
+    public virtual DbSet<CompanyBusinessHoursAudit> CompanyBusinessHoursAudits { get; set; }
 
     public virtual DbSet<CompanyDeltaSynch> CompanyDeltaSynches { get; set; }
 
     public virtual DbSet<CompanyDocument> CompanyDocuments { get; set; }
+
+    public virtual DbSet<CompanyDocumentAudit> CompanyDocumentAudits { get; set; }
 
     public virtual DbSet<CompanyStatus> CompanyStatuses { get; set; }
 
@@ -121,6 +129,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<CompanyWorkflowAction> CompanyWorkflowActions { get; set; }
 
     public virtual DbSet<ContactDetail> ContactDetails { get; set; }
+
+    public virtual DbSet<ContactDetailAudit> ContactDetailAudits { get; set; }
 
     public virtual DbSet<ContactDetailType> ContactDetailTypes { get; set; }
 
@@ -143,6 +153,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<District> Districts { get; set; }
 
     public virtual DbSet<Document> Documents { get; set; }
+
+    public virtual DbSet<DocumentAudit> DocumentAudits { get; set; }
 
     public virtual DbSet<DocumentBarcode> DocumentBarcodes { get; set; }
 
@@ -193,6 +205,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<PaymentMethod> PaymentMethods { get; set; }
 
     public virtual DbSet<Person> People { get; set; }
+
+    public virtual DbSet<PersonAudit> PersonAudits { get; set; }
 
     public virtual DbSet<Photo> Photos { get; set; }
 
@@ -396,6 +410,22 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.SalesArea).WithMany(p => p.Addresses)
                 .HasForeignKey(d => d.SalesAreaId)
                 .HasConstraintName("FK_Address_SalesArea");
+        });
+
+        modelBuilder.Entity<AddressAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("AddressAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.City).HasMaxLength(100);
+            entity.Property(e => e.GPSCoOrdinates).HasMaxLength(100);
+            entity.Property(e => e.Line1).HasMaxLength(200);
+            entity.Property(e => e.Line2).HasMaxLength(100);
+            entity.Property(e => e.Line3).HasMaxLength(100);
+            entity.Property(e => e.Line4).HasMaxLength(100);
+            entity.Property(e => e.PostalCode).HasMaxLength(20);
         });
 
         modelBuilder.Entity<AddressType>(entity =>
@@ -1186,6 +1216,16 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_CompanyBankDetail_Company");
         });
 
+        modelBuilder.Entity<CompanyBankDetailAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("CompanyBankDetailAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.AccountNo).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<CompanyBusinessHour>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK_BusinessHours");
@@ -1204,6 +1244,18 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyBusinessHours_Company");
+        });
+
+        modelBuilder.Entity<CompanyBusinessHoursAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId).HasName("PK_BusinessHoursAudit");
+
+            entity.ToTable("CompanyBusinessHoursAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Id).ValueGeneratedOnAdd();
+            entity.Property(e => e.Modified).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -1230,6 +1282,15 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.DocumentId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CompanyDocument_Document");
+        });
+
+        modelBuilder.Entity<CompanyDocumentAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("CompanyDocumentAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<CompanyStatus>(entity =>
@@ -1336,6 +1397,16 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.Person).WithMany(p => p.ContactDetails)
                 .HasForeignKey(d => d.PersonId)
                 .HasConstraintName("FK_ContactDetail_Person");
+        });
+
+        modelBuilder.Entity<ContactDetailAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("ContactDetailAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.ContactValue).HasMaxLength(150);
         });
 
         modelBuilder.Entity<ContactDetailType>(entity =>
@@ -1541,6 +1612,21 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.DocumentTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Document_DocumentType");
+        });
+
+        modelBuilder.Entity<DocumentAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("DocumentAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.Comment).HasMaxLength(250);
+            entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.FileName).HasMaxLength(100);
+            entity.Property(e => e.HashSignature).HasMaxLength(150);
+            entity.Property(e => e.MimeType).HasMaxLength(50);
+            entity.Property(e => e.SourcedFrom).HasMaxLength(150);
         });
 
         modelBuilder.Entity<DocumentBarcode>(entity =>
@@ -2106,6 +2192,29 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("PersonId", "WarehouseId").HasName("PK__PersonWa__284F711ADFAC440D");
                         j.ToTable("PersonWarehouseAccess", "wms");
                     });
+        });
+
+        modelBuilder.Entity<PersonAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("PersonAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.DOB).HasColumnType("datetime");
+            entity.Property(e => e.Department).HasMaxLength(50);
+            entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
+            entity.Property(e => e.FirstName).HasMaxLength(100);
+            entity.Property(e => e.IDNumber).HasMaxLength(50);
+            entity.Property(e => e.OtherName).HasMaxLength(100);
+            entity.Property(e => e.PassportExpiryDate).HasColumnType("date");
+            entity.Property(e => e.PassportNumber).HasMaxLength(50);
+            entity.Property(e => e.PermitConditions).HasMaxLength(150);
+            entity.Property(e => e.PermitDateIssued).HasColumnType("datetime");
+            entity.Property(e => e.PermitExpiryDate).HasColumnType("date");
+            entity.Property(e => e.PermitType).HasMaxLength(150);
+            entity.Property(e => e.Surname).HasMaxLength(100);
+            entity.Property(e => e.mig_pers_type).HasMaxLength(50);
         });
 
         modelBuilder.Entity<Photo>(entity =>
