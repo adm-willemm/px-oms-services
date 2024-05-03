@@ -5,6 +5,13 @@ using Microsoft.EntityFrameworkCore;
 using System.Data;
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Domain.Models;
+using System.Linq.Expressions;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Extensions;
+using System.Linq;
 
 namespace OMS.WMS.Workflow.Domain.Services;
 
@@ -13,18 +20,18 @@ public class StockTicketWorkflowService : IStockTicketWorkflowService
 {
     private readonly Data.OMSWMSDbContext _context;
 
-    private readonly IRepositoryService<StockTicketWorkflow> _stockTicketWorkflowService;
-    public StockTicketWorkflowService(Data.OMSWMSDbContext ctxt, IRepositoryService<StockTicketWorkflow> stockTicketWorkflowService)
+    private readonly IRepositoryService<StockTicketWorkflow> _stockTicketWorkflowRepository;
+    public StockTicketWorkflowService(Data.OMSWMSDbContext ctxt, IRepositoryService<StockTicketWorkflow> stockTicketWorkflowRepository)
     {
         _context = ctxt;
-        _stockTicketWorkflowService = stockTicketWorkflowService;
+        _stockTicketWorkflowRepository = stockTicketWorkflowRepository;
     }
 
     public async Task<StockTicketWorkflow> AddStockTicketWorkflow(StockTicketWorkflow model)
-     => await _stockTicketWorkflowService.InsertAsync(model);
+     => await _stockTicketWorkflowRepository.InsertAsync(model);
 
     public async Task<bool> UpdateStockTicketWorkflow(StockTicketWorkflow model)
-     => await _stockTicketWorkflowService.UpdateAsync(model);
+     => await _stockTicketWorkflowRepository.UpdateAsync(model);
 
     public async Task<List<Entities.StockTicketWorkflowAction>> GetWorkflowActions()
     {
@@ -94,5 +101,90 @@ public class StockTicketWorkflowService : IStockTicketWorkflowService
         {
             throw;
         }
+    }
+
+    public async Task<PageData<StockTicketWorkflow>> GetAllStockTicketWorkFlows(PaginationModel pagination, GetStockTicketWorkflowsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<StockTicketWorkflow, bool>> query_filter = BuildFilterParams(filter);
+        return await this._stockTicketWorkflowRepository.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendStockTicketWorkflowIncludes(),
+                                pagination.SortBy, token);
+    }
+
+    private static Expression<Func<StockTicketWorkflow, bool>> BuildFilterParams(GetStockTicketWorkflowsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        Expression<Func<StockTicketWorkflow, bool>> predicate = e => true;
+
+        if (filter.WorkflowId.HasValue && filter.WorkflowId.Value != null)
+        {
+            predicate = predicate.And(e => e.WorkflowId == filter.WorkflowId.Value);
+        }
+
+        if (filter.WarehouseTypeId.HasValue && filter.WarehouseTypeId.Value != null)
+        {
+            predicate = predicate.And(e => e.WarehouseTypeID == filter.WarehouseTypeId.Value);
+        }
+
+        if (filter.IsActive.HasValue && filter.IsActive.Value != null)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.ProcessTypeCode))
+        {
+            predicate = predicate.And(e => e.ProcessTypeCode.Contains(filter.ProcessTypeCode));
+        }
+
+        if (!string.IsNullOrEmpty(filter.TypicalRoleType))
+        {
+            predicate = predicate.And(e => e.TypicalRoleType.Contains(filter.TypicalRoleType));
+        }
+
+        if (filter.StockTicketTypeId.HasValue && filter.StockTicketTypeId.Value != null)
+        {
+            predicate = predicate.And(e => e.NoteTypeId == filter.StockTicketTypeId.Value);
+        }
+
+        if (filter.StockTicketWorkflowActionId.HasValue && filter.StockTicketWorkflowActionId.Value != null)
+        {
+            predicate = predicate.And(e => e.StockTicketWorkflowActionId == filter.StockTicketWorkflowActionId.Value);
+        }
+
+        if (filter.FromStatusId.HasValue && filter.FromStatusId.Value != null)
+        {
+            predicate = predicate.And(e => e.FromStatusId == filter.FromStatusId.Value);
+        }
+
+        if (filter.ToStatusId.HasValue && filter.ToStatusId.Value != null)
+        {
+            predicate = predicate.And(e => e.ToStatusId == filter.ToStatusId.Value);
+        }
+
+        if (filter.RequireApproval.HasValue && filter.RequireApproval.Value != null)
+        {
+            predicate = predicate.And(e => e.RequireApproval == filter.RequireApproval.Value);
+        }
+
+        if (filter.WriteTransaction.HasValue && filter.WriteTransaction.Value != null)
+        {
+            predicate = predicate.And(e => e.WriteTransaction == filter.WriteTransaction.Value);
+        }
+
+        if (filter.CanEdit.HasValue && filter.CanEdit.Value != null)
+        {
+            predicate = predicate.And(e => e.CanEdit == filter.CanEdit.Value);
+        }
+
+        if (filter.TransactEndPoint.HasValue && filter.TransactEndPoint.Value != null)
+        {
+            predicate = predicate.And(e => e.TransactEndPoint == filter.TransactEndPoint.Value);
+        }
+
+
+        return predicate;
     }
 }

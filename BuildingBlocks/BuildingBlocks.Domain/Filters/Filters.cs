@@ -48,7 +48,6 @@ public class GetStockTicketWorkflowsFilter
     public string TypicalRoleType { get; set; } = "";
 
     public int? FromStatusId { get; set; } = null;
-
     public int? StockTicketWorkflowActionId { get; set; } = null;
 
     public int? ToStatusId { get; set; } = null;
@@ -56,6 +55,15 @@ public class GetStockTicketWorkflowsFilter
     public string Description { get; set; } = "";
 
     public string ExtendedActionTypeHandler { get; set; } = "";
+
+    public int? StockTicketTypeId { get; set; } = null;
+
+    public bool? RequireApproval { get; set; } = null;
+
+    public bool? WriteTransaction { get; set; } = null;
+
+    public int? TransactEndPoint { get; set; } = null;
+    public bool? CanEdit { get; set; } = null;
 
 
     public bool MustApplyFilter()
@@ -66,7 +74,12 @@ public class GetStockTicketWorkflowsFilter
              this.FromStatusId.HasValue && (this.FromStatusId.Value != null) ||
               this.StockTicketWorkflowActionId.HasValue && (this.StockTicketWorkflowActionId.Value != null) ||
                this.ToStatusId.HasValue && (this.ToStatusId.Value != null) ||
+               this.StockTicketTypeId.HasValue && (this.StockTicketTypeId.Value != null) ||
             this.IsActive.HasValue ||
+            this.RequireApproval.HasValue ||
+            this.WriteTransaction.HasValue ||
+            this.TransactEndPoint.HasValue && (this.TransactEndPoint.Value != null) ||
+            this.CanEdit.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.ProcessTypeCode) ||
             !string.IsNullOrEmpty(this.Description) ||
