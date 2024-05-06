@@ -598,6 +598,13 @@ public class CompanyService : ICompanyService
 
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
 
+        // Add Initial Company Bank Detail Audit or History Record
+        var companyBankDetailAudit = model.Adapt<CompanyBankDetailAudit>();
+        companyBankDetailAudit.HistoryId = Guid.NewGuid();
+        companyBankDetailAudit.VersionId = 1;
+        _context.CompanyBankDetailAudits.Add(companyBankDetailAudit);
+
+
         await _context.SaveChangesAsync();
 
         return model;
@@ -611,6 +618,32 @@ public class CompanyService : ICompanyService
         _context.CompanyBankDetails.Update(model);
 
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
+
+        // Add Next Company Bank Detail VersionId Audit or History Record
+        int companyBankDetailVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextCompanyBankDetailAuditVersionId(@id)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@id";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = model.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            companyBankDetailVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var companyBankDetailAudit = model.Adapt<CompanyBankDetailAudit>();
+        companyBankDetailAudit.HistoryId = Guid.NewGuid();
+        companyBankDetailAudit.VersionId = companyBankDetailVersionId;
+
+        _context.CompanyBankDetailAudits.Add(companyBankDetailAudit);
+
 
         return await _context.SaveChangesAsync() > 0;
     }

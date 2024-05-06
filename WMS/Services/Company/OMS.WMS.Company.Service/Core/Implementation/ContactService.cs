@@ -5,8 +5,11 @@ using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Company.Data.Filters;
 using OMS.WMS.Data;
+using System.Data.Common;
+using System.Data;
 using System.Linq.Expressions;
 using static OMS.WMS.Company.Data.Filters.GetCompanyBankDetailsFilter;
+using Microsoft.Data.SqlClient;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
 
@@ -29,7 +32,19 @@ public class ContactService : IContactService
     }
 
     public async Task<Address> CreateAddress(Address model)
-        => await _addressRepository.InsertAsync(model);
+    {
+        await _context.Addresses.AddAsync(model);
+
+        // Add Initial Address Audit or History Record
+        var addressAudit = model.Adapt<AddressAudit>();
+        addressAudit.HistoryId = Guid.NewGuid();
+        addressAudit.VersionId = 1;
+        _context.AddressAudits.Add(addressAudit);
+
+        await _context.SaveChangesAsync();
+        return model;
+        //=> await _addressRepository.InsertAsync(model);
+    }
 
     public async Task<Tuple<List<Address>, int>> GetAddresses(int page, int pageSize)
     {
@@ -97,7 +112,40 @@ public class ContactService : IContactService
         => await _contactTypeRepository.GetAsync(filter: x => x.IsActive);
 
     public async Task<bool> UpdateAddress(Address model)
-        => await _addressRepository.UpdateAsync(model);
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        _context.Addresses.Update(model);
+
+        // Add Next Addresses Audit or History Record
+        int addressVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextAddressAuditVersionId(@addressId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@addressId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = model.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            addressVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var addressAudit = model.Adapt<AddressAudit>();
+        addressAudit.HistoryId = Guid.NewGuid();
+        addressAudit.VersionId = addressVersionId;
+
+        _context.AddressAudits.Add(addressAudit);
+
+        return await _context.SaveChangesAsync() > 0;
+        //=> await _addressRepository.UpdateAsync(model);
+    }
 
     public async Task<bool> UpdatePerson(Person model)
         => await _personRepository.UpdateAsync(model);

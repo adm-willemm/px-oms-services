@@ -1,6 +1,7 @@
 ﻿
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+using Mapster;
 using OMS.WMS.Utilities.Service.Models;
 
 
@@ -67,6 +68,19 @@ public class DocumentService : IDocumentService
         };
 
         var result = await _context.CompanyDocuments.AddAsync(companyDocument);
+
+        // Add Initial Document Audit or History Record
+        var documentAudit = newDocument.Adapt<DocumentAudit>();
+        documentAudit.HistoryId = Guid.NewGuid();
+        documentAudit.VersionId = 1;
+        _context.DocumentAudits.Add(documentAudit);
+
+        // Add Initial Company Document Audit or History Record
+        var companyDocumentAudit = companyDocument.Adapt<CompanyDocumentAudit>();
+        companyDocumentAudit.HistoryId = Guid.NewGuid();
+        companyDocumentAudit.VersionId = 1;
+        _context.CompanyDocumentAudits.Add(companyDocumentAudit);
+
 
         var countOfSavedEntities = await _context.SaveChangesAsync();
 
