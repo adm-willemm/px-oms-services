@@ -2,6 +2,7 @@
 using BuildingBlocks.Domain.Models.Response;
 using Mapster;
 using MediatR;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using OMS.WMS.Person.Data.Validators.Company;
 using OMS.WMS.Person.Service.Core.Interfaces;
 using OMS.WMS.Person.Service.Query;
@@ -34,7 +35,15 @@ namespace OMS.WMS.Person.Service.Handler
             query.model.CreatedBy = person.CreatedBy;
             query.model.Created = person.Created;
 
-            if (await _personService.UpdatePerson(query.model.Adapt<BuildingBlocks.Domain.Entities.Person>()))
+            if (query.model.ids_usr_sub == null)
+                query.model.ids_usr_sub = person.ids_usr_sub;
+
+
+            var updatedPerson = query.model.Adapt<BuildingBlocks.Domain.Entities.Person>();
+            if (updatedPerson.mig_pers_id == null)
+                updatedPerson.mig_pers_id = person.mig_pers_id;
+
+            if (await _personService.UpdatePerson(updatedPerson))
                 return OMSResponse.SuccessResponse(query.model);
 
             return OMSResponse.CustomResponse(false);

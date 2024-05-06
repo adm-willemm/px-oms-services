@@ -73,12 +73,18 @@ public class DocumentService : IDocumentService
         var documentAudit = newDocument.Adapt<DocumentAudit>();
         documentAudit.HistoryId = Guid.NewGuid();
         documentAudit.VersionId = 1;
+
+        if (documentAudit.SourcedFrom == null)
+            documentAudit.SourcedFrom = string.Empty;
+
         _context.DocumentAudits.Add(documentAudit);
 
         // Add Initial Company Document Audit or History Record
         var companyDocumentAudit = companyDocument.Adapt<CompanyDocumentAudit>();
         companyDocumentAudit.HistoryId = Guid.NewGuid();
         companyDocumentAudit.VersionId = 1;
+        companyDocumentAudit.Created = documentAudit.Created;
+        companyDocumentAudit.CreatedBy = documentAudit.CreatedBy;
         _context.CompanyDocumentAudits.Add(companyDocumentAudit);
 
 
