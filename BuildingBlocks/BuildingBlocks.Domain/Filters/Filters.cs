@@ -373,3 +373,48 @@ public class GetMagisterialDistrictsFilter
             this.Density.HasValue;
     }
 }
+public class GetCompanyWorkflowsFilter
+{
+    public Guid? WorkflowId { get; set; } = null;
+    public bool? IsActive { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+    public string ProcessTypeCode { get; set; } = "";
+
+    public int? FromStatusId { get; set; } = null;
+    public int? CompanyWorkflowActionId { get; set; } = null;
+
+    public int? ToStatusId { get; set; } = null;
+
+    public string Description { get; set; } = "";
+
+    public string ExtendedActionTypeHandler { get; set; } = "";
+
+    public int? StockTicketTypeId { get; set; } = null;
+
+    public bool? RequireApproval { get; set; } = null;
+
+    public bool? WriteTransaction { get; set; } = null;
+
+    public int? TransactEndPoint { get; set; } = null;
+    public int? ContextId { get; set; }
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.WorkflowId.HasValue && (this.WorkflowId.Value != null) ||
+             this.FromStatusId.HasValue && (this.FromStatusId.Value != null) ||
+              this.CompanyWorkflowActionId.HasValue && (this.CompanyWorkflowActionId.Value != null) ||
+               this.ToStatusId.HasValue && (this.ToStatusId.Value != null) ||
+               this.StockTicketTypeId.HasValue && (this.StockTicketTypeId.Value != null) ||
+            this.IsActive.HasValue ||
+            this.RequireApproval.HasValue ||
+            this.WriteTransaction.HasValue ||
+            this.TransactEndPoint.HasValue && (this.TransactEndPoint.Value != null) ||
+            this.ContextId.HasValue && (this.ContextId.Value != null) ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.ProcessTypeCode) ||
+            !string.IsNullOrEmpty(this.Description) ||
+            !string.IsNullOrEmpty(this.ExtendedActionTypeHandler);
+    }
+}
