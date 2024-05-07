@@ -17,6 +17,10 @@ using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using BuildingBlocks.Domain.Models.Response;
 using System.Linq;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Mapster;
+using System.Data.Common;
+using System.Data;
+using Microsoft.Data.SqlClient;
 
 public class PersonService : IPersonService
 {
@@ -277,6 +281,13 @@ public class PersonService : IPersonService
         person.Modified = DateTimeOffset.Now;
 
         await _context.AddAsync(person);
+
+        // Add Initial Person Audit or History Record
+        var personAudit = person.Adapt<PersonAudit>();
+        personAudit.HistoryId = Guid.NewGuid();
+        personAudit.VersionId = 1;
+        _context.PersonAudits.Add(personAudit);
+
         await _context.SaveChangesAsync();
 
         return person;
@@ -308,6 +319,31 @@ public class PersonService : IPersonService
         person.Modified = DateTimeOffset.Now;
 
         _context.Update(person);
+
+        // Add Next Person Audit or History Record
+        int personVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextPersonAuditVersionId(@personId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@personId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = person.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            personVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var personAudit = person.Adapt<PersonAudit>();
+        personAudit.HistoryId = Guid.NewGuid();
+        personAudit.VersionId = personVersionId;
+
+        _context.PersonAudits.Add(personAudit);
 
         return await _context.SaveChangesAsync() > 0;
     }
@@ -370,6 +406,14 @@ public class PersonService : IPersonService
 
 
         await _context.ContactDetails.AddAsync(contactDetail);
+
+        // Add Initial Contact Detail Audit or History Record
+        var contactDetailAudit = contactDetail.Adapt<ContactDetailAudit>();
+        contactDetailAudit.HistoryId = Guid.NewGuid();
+        contactDetailAudit.VersionId = 1;
+        _context.ContactDetailAudits.Add(contactDetailAudit);
+
+
         await _context.SaveChangesAsync();
 
         return contactDetail;
@@ -383,6 +427,32 @@ public class PersonService : IPersonService
         contactDetail.Modified = DateTimeOffset.Now;
 
         _context.ContactDetails.Update(contactDetail);
+
+        // Add Next Contact Detail Audit or History Record
+        int contactDetailVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextContactDetailAuditVersionId(@id)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@id";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = contactDetail.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            contactDetailVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var contactDetailAudit = contactDetail.Adapt<ContactDetailAudit>();
+        contactDetailAudit.HistoryId = Guid.NewGuid();
+        contactDetailAudit.VersionId = contactDetailVersionId;
+
+        _context.ContactDetailAudits.Add(contactDetailAudit);
+
 
         return await _context.SaveChangesAsync() > 0;
     }
