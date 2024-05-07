@@ -164,6 +164,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<EventType> EventTypes { get; set; }
 
+    public virtual DbSet<ExportHistory> ExportHistories { get; set; }
+
     public virtual DbSet<FinancialClass> FinancialClasses { get; set; }
 
     public virtual DbSet<Gender> Genders { get; set; }
@@ -626,7 +628,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.CRMCaseProblemReasonOther).HasMaxLength(50);
             entity.Property(e => e.CRMCaseProblemTypeOther)
-                .HasMaxLength(50)
+                .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.CRMCaseResolutionTypeOther).HasMaxLength(50);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
@@ -1254,7 +1256,7 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.Property(e => e.HistoryId).ValueGeneratedNever();
             entity.Property(e => e.Created).HasColumnType("datetime");
-            entity.Property(e => e.Id).ValueGeneratedOnAdd();
+            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Modified).HasColumnType("datetime");
         });
 
@@ -1674,6 +1676,17 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<ExportHistory>(entity =>
+        {
+            entity.ToTable("ExportHistory", "crm");
+
+            entity.Property(e => e.Id)
+                .ValueGeneratedOnAdd()
+                .HasColumnType("numeric(18, 0)");
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Modified).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<FinancialClass>(entity =>
