@@ -33,7 +33,7 @@ public partial class CompanyApprovalEvidence
 
     public string? EntityReferenceId { get; set; }
 
-    public int EntityVersion { get; set; }
+    public int EntityVersionId { get; set; }
 
     public virtual ApprovalEvidenceStatus ApprovalEvidenceStatus { get; set; } = null!;
 

@@ -1114,7 +1114,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.CompanyApprovalEntityCode).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.EntityReferenceId).HasMaxLength(100);
-            entity.Property(e => e.EntityVersion).HasDefaultValueSql("((1))");
+            entity.Property(e => e.EntityVersionId).HasDefaultValueSql("((1))");
             entity.Property(e => e.Note).HasMaxLength(250);
 
             entity.HasOne(d => d.ApprovalEvidenceStatus).WithMany(p => p.CompanyApprovalEvidences)
@@ -1267,7 +1267,7 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();            
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
