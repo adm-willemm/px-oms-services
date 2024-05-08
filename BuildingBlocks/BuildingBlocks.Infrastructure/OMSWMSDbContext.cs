@@ -96,6 +96,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Company> Companies { get; set; }
 
+    public virtual DbSet<CompanyApprovalEntity> CompanyApprovalEntities { get; set; }
+
     public virtual DbSet<CompanyApprovalEvidence> CompanyApprovalEvidences { get; set; }
 
     public virtual DbSet<CompanyApprovalEvidenceStatusChange> CompanyApprovalEvidenceStatusChanges { get; set; }
@@ -1095,13 +1097,24 @@ public partial class OMSWMSDbContext : DbContext
                     });
         });
 
+        modelBuilder.Entity<CompanyApprovalEntity>(entity =>
+        {
+            entity.ToTable("CompanyApprovalEntity", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<CompanyApprovalEvidence>(entity =>
         {
             entity.ToTable("CompanyApprovalEvidence", "crm");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.ActionRequestUrl).HasMaxLength(250);
+            entity.Property(e => e.CompanyApprovalEntityCode).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.EntityReferenceId).HasMaxLength(100);
+            entity.Property(e => e.EntityVersion).HasDefaultValueSql("((1))");
             entity.Property(e => e.Note).HasMaxLength(250);
 
             entity.HasOne(d => d.ApprovalEvidenceStatus).WithMany(p => p.CompanyApprovalEvidences)
