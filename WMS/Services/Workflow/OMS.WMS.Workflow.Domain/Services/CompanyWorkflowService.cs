@@ -1,6 +1,14 @@
 ﻿
+using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Mapster;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
+using BuildingBlocks.Infrastructure.Extensions;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 
 namespace OMS.WMS.Workflow.Domain.Services;
 
@@ -9,9 +17,12 @@ using Entities = BuildingBlocks.Domain.Entities;
 public class CompanyWorkflowService : ICompanyWorkflowService
 {
     private readonly Data.OMSWMSDbContext _context;
-    public CompanyWorkflowService(Data.OMSWMSDbContext ctxt)
+
+    private readonly IRepositoryService<CompanyWorkflow> _companyWorkflowRepository;
+    public CompanyWorkflowService(Data.OMSWMSDbContext ctxt, IRepositoryService<CompanyWorkflow> companyWorkflowRepository)
     {
         _context = ctxt;
+        _companyWorkflowRepository = companyWorkflowRepository;
     }
 
     public async Task<List<Entities.CompanyWorkflowAction>> GetWorkflowActions()
@@ -44,5 +55,75 @@ public class CompanyWorkflowService : ICompanyWorkflowService
         {
             throw;
         }
+    }
+
+    public async Task<CompanyWorkflow> AddCompanyWorkflow(CompanyWorkflow model)
+     => await _companyWorkflowRepository.InsertAsync(model);
+
+    public async Task<bool> UpdateCompanyWorkflow(CompanyWorkflow model)
+     => await _companyWorkflowRepository.UpdateAsync(model);
+
+    public async Task<Entities.CompanyWorkflow> GetCompanyWorkflowById(Guid cid)
+    {
+        return await _context.CompanyWorkflows.AsNoTracking().Where(e => e.Id == cid).FirstOrDefaultAsync();
+    }
+
+    public async Task<PageData<CompanyWorkflow>> GetAllCompanyWorkFlows(PaginationModel pagination, GetCompanyWorkflowsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<CompanyWorkflow, bool>> query_filter = BuildFilterParams(filter);
+        return await this._companyWorkflowRepository.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendCompanyWorkflowIncludes(),
+                                pagination.SortBy, token);
+    }
+
+    private static Expression<Func<CompanyWorkflow, bool>> BuildFilterParams(GetCompanyWorkflowsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        Expression<Func<CompanyWorkflow, bool>> predicate = e => true;
+
+        if (filter.WorkflowId.HasValue && filter.WorkflowId.Value != null)
+        {
+            predicate = predicate.And(e => e.WorkflowId == filter.WorkflowId.Value);
+        }
+
+        if (filter.IsActive.HasValue && filter.IsActive.Value != null)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.ProcessTypeCode))
+        {
+            predicate = predicate.And(e => e.ProcessTypeCode.Contains(filter.ProcessTypeCode));
+        }
+
+        if (filter.CompanyWorkflowActionId.HasValue && filter.CompanyWorkflowActionId.Value != null)
+        {
+            predicate = predicate.And(e => e.CompanyWorkflowActionId == filter.CompanyWorkflowActionId.Value);
+        }
+
+        if (filter.FromStatusId.HasValue && filter.FromStatusId.Value != null)
+        {
+            predicate = predicate.And(e => e.FromStatusId == filter.FromStatusId.Value);
+        }
+
+        if (filter.ToStatusId.HasValue && filter.ToStatusId.Value != null)
+        {
+            predicate = predicate.And(e => e.ToStatusId == filter.ToStatusId.Value);
+        }
+
+        if (filter.RequireApproval.HasValue && filter.RequireApproval.Value != null)
+        {
+            predicate = predicate.And(e => e.RequireApproval == filter.RequireApproval.Value);
+        }
+
+        if (filter.ContextId.HasValue && filter.ContextId.Value != null)
+        {
+            predicate = predicate.And(e => e.ContextId == filter.ContextId.Value);
+        }
+
+        return predicate;
     }
 }
