@@ -15,4 +15,8 @@
     <Folder Include="Handler\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Renci.SshNet.Async" Version="1.4.0" />
+  </ItemGroup>
+
 </Project>
