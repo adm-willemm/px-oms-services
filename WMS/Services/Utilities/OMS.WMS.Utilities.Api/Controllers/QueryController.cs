@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 using OMS.WMS.Company.Service.Query.Retailer;
 using OMS.WMS.Data;
+using OMS.WMS.Utilities.Service.Infrastructure.Commands;
 using OMS.WMS.Utilities.Service.Query;
 using System.Linq.Expressions;
 using System.Reflection;
@@ -165,6 +166,12 @@ namespace OMS.WMS.Utilities.Api.Controllers
         public async Task<IActionResult> GetWHTClasses()
         {
             var response = await _mediator.Send(new GetWHTClassesQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+        [HttpPost("ExportFile")]
+        public async Task<IActionResult> ExportFile(string exportPath)
+        {
+            var response = await _mediator.Send(new ExportFileCommand(exportPath));
             return StatusCode(response.ResponseCode, response);
         }
     }

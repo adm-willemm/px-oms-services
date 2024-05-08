@@ -29,6 +29,12 @@ public partial class CompanyApprovalEvidence
 
     public Guid? ModifiedBy { get; set; }
 
+    public string? CompanyApprovalEntityCode { get; set; }
+
+    public string? EntityReferenceId { get; set; }
+
+    public int EntityVersionId { get; set; }
+
     public virtual ApprovalEvidenceStatus ApprovalEvidenceStatus { get; set; } = null!;
 
     public virtual ICollection<CompanyApprovalEvidenceStatusChange> CompanyApprovalEvidenceStatusChanges { get; } = new List<CompanyApprovalEvidenceStatusChange>();
