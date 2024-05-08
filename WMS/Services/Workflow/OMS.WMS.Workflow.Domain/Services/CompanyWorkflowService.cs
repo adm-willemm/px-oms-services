@@ -45,8 +45,11 @@ public class CompanyWorkflowService : ICompanyWorkflowService
         var model = System.Text.Json.JsonSerializer.Serialize(cmd.request.Adapt<Models.Requests.ProcessWorkflowItemJson>());
         try
         {
-            var result = (await _context.ProcessWorkflowProcedureResult
+
+            var result = (cmd.request.EntityCode == null)? (await _context.ProcessWorkflowProcedureResult
                                             .FromSqlInterpolated($"EXEC wrkflw.ProcessCompanyWorkflow @ProcessWorkflowModel={model}")
+                                            .ToListAsync(token)).FirstOrDefault() : (await _context.ProcessWorkflowProcedureResult
+                                            .FromSqlInterpolated($"EXEC wrkflw.ProcessCompanyEntityWorkflow @ProcessWorkflowModel={model}")
                                             .ToListAsync(token)).FirstOrDefault();
 
             return result ?? new BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse { ResultId = 0, Code = "ERROR", Description = "No response from stored procedure." };
