@@ -1,4 +1,6 @@
 ﻿
+using System.Text.Json.Serialization;
+
 namespace OMS.WMS.Workflow.Domain.Models.Requests;
 
 public class ProcessWorkflowItemRequest
@@ -7,4 +9,9 @@ public class ProcessWorkflowItemRequest
     public int WorkflowActionId { get; set; }
     public Guid CurrentUserId { get; set; }
     public System.Text.Json.JsonElement? ActionModel { get; set; }
+
+    public string? EntityCode { get; set; }
+    public string? EntityReferenceId { get; set; }
+
+    public int? EntityVersionId { get; set; }
 }

@@ -14,4 +14,15 @@ public class ProcessWorkflowItemJson
     public int WorkflowActionId { get; set; }
     [JsonPropertyName("act-model")]
     public JsonElement? ActionModel { get; set; } = new JsonElement { };
+
+
+    [JsonPropertyName("entitycode")]
+    public string? EntityCode { get; set; }
+
+    [JsonPropertyName("entityrefid")]
+    public string? EntityReferenceId { get; set; }
+
+    [JsonPropertyName("entityverid")]
+    public int? EntityVersionId { get; set; }
+
 }

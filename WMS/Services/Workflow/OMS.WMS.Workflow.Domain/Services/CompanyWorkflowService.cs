@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Domain.Constants;
 
 namespace OMS.WMS.Workflow.Domain.Services;
 
@@ -19,10 +20,12 @@ public class CompanyWorkflowService : ICompanyWorkflowService
     private readonly Data.OMSWMSDbContext _context;
 
     private readonly IRepositoryService<CompanyWorkflow> _companyWorkflowRepository;
-    public CompanyWorkflowService(Data.OMSWMSDbContext ctxt, IRepositoryService<CompanyWorkflow> companyWorkflowRepository)
+    private readonly IRepositoryService<CompanyAudit> _companyAuditRepository;
+    public CompanyWorkflowService(Data.OMSWMSDbContext ctxt, IRepositoryService<CompanyWorkflow> companyWorkflowRepository, IRepositoryService<CompanyAudit> companyAuditRepository)
     {
         _context = ctxt;
         _companyWorkflowRepository = companyWorkflowRepository;
+        _companyAuditRepository = companyAuditRepository;
     }
 
     public async Task<List<Entities.CompanyWorkflowAction>> GetWorkflowActions()
@@ -42,11 +45,24 @@ public class CompanyWorkflowService : ICompanyWorkflowService
     }
     public async Task<BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse> ProcessWorkflow(Models.Commands.ProcessCompanyWorkflowCommand cmd, CancellationToken token = default)
     {
+        if (cmd.request.EntityReferenceId == null)
+        {
+            var companyAudit = _context.CompanyAudits.Where(t1 =>
+    !_context.CompanyAudits.Any(t2 => t1.Id == t2.Id && t2.VersionId > t1.VersionId) && t1.Id == cmd.request.ContextId).FirstOrDefaultAsync();
+
+            cmd.request.EntityReferenceId = cmd.request.ContextId.ToString();
+            cmd.request.EntityCode = CompanyApprovalEntityConstants.Company;
+            cmd.request.EntityVersionId = companyAudit?.Result?.VersionId ?? 1;
+        }
+
         var model = System.Text.Json.JsonSerializer.Serialize(cmd.request.Adapt<Models.Requests.ProcessWorkflowItemJson>());
         try
         {
-            var result = (await _context.ProcessWorkflowProcedureResult
+
+            var result = (cmd.request.EntityCode == null)? (await _context.ProcessWorkflowProcedureResult
                                             .FromSqlInterpolated($"EXEC wrkflw.ProcessCompanyWorkflow @ProcessWorkflowModel={model}")
+                                            .ToListAsync(token)).FirstOrDefault() : (await _context.ProcessWorkflowProcedureResult
+                                            .FromSqlInterpolated($"EXEC wrkflw.ProcessCompanyEntityWorkflow @ProcessWorkflowModel={model}")
                                             .ToListAsync(token)).FirstOrDefault();
 
             return result ?? new BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse { ResultId = 0, Code = "ERROR", Description = "No response from stored procedure." };
