@@ -46,7 +46,7 @@ public class StartUp
     public void ConfigureServices(IServiceCollection services)
     {
         var config = _config.GetSection("IdentityConfig");
-
+        
         services.Configure<IdentityConfig>(config);
         services.AddHttpContextAccessor();
         services.AddHttpClient();
@@ -64,6 +64,7 @@ public class StartUp
         services.AddSingleton<IGetQuery, BaseQuery>();
         services.AddSingleton<IReportManager, ReportManager>();
         services.AddTransient<IUtilitiesService, UtiltiesService>();
+        services.AddTransient<IExportFileService, ExportFileService>();
 
         services.AddScoped<ValidationFilter>();
 
@@ -186,9 +187,9 @@ public class StartUp
 
         //if (securityConfigSection.UseHsts)
         //{
-            //app.UseHsts();
-        //}
-
+        //app.UseHsts();
+        //}        
+        
         app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         //if (Configuration.BindConfigSection<AdminConfiguration>().UseCors)
         //{
