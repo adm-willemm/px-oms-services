@@ -47,7 +47,7 @@ public partial class Company
 
     public double? WHTSalesAmount { get; set; }
 
-    public double? WHTValdiationAmount { get; set; }
+    public double? WHTValidationAmount { get; set; }
 
     public string? MerchantId { get; set; }
 
