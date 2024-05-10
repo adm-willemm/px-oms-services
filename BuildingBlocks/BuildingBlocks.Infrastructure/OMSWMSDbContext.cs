@@ -1264,10 +1264,9 @@ public partial class OMSWMSDbContext : DbContext
         modelBuilder.Entity<CompanyBusinessHoursAudit>(entity =>
         {
             entity.HasKey(e => e.HistoryId);
-
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();         
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>

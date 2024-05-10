@@ -45,6 +45,10 @@ public partial class Company
 
     public DateTimeOffset? WHTToDate { get; set; }
 
+    public double? WHTSalesAmount { get; set; }
+
+    public double? WHTValdiationAmount { get; set; }
+
     public string? MerchantId { get; set; }
 
     public string? HeadOfficeCompId { get; set; }
