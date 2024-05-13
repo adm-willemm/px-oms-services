@@ -160,6 +160,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public int? WHTClassId { get; set; }
     public DateTimeOffset? WHTFromDate { get; set; }
     public DateTimeOffset? WHTToDate { get; set; }
+    public double? WHTSalesAmount { get; set; }
+    public double? WHTValidationAmount { get; set; }
     public bool BBBEECertificate { get; set; }
     public bool BBBEEAffidavit { get; set; }
     public int? BBBEECertificateLevel { get; set; }
