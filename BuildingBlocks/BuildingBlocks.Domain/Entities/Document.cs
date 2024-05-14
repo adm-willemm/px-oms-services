@@ -45,6 +45,8 @@ public partial class Document
 
     public Guid? ModifiedBy { get; set; }
 
+    public string? DocumentReference { get; set; }
+
     public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; } = new List<CRMCaseDocument>();
 
     public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();
