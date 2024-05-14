@@ -1,4 +1,6 @@
 ﻿using MediatR;
+using OMS.WMS.Utilities.Service.Extensions;
+using OMS.WMS.Utilities.Service.Infrastructure.Commands;
 using OMS.WMS.Utilities.Service.Query;
 
 
@@ -73,6 +75,15 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
             FileHelper.SetFileStream(filePath);
 
             return File(System.IO.File.ReadAllBytes(filePath), document.MimeType, Path.GetFileName(filePath));
+        }
+
+        [HttpPost("UpdateDocumentReference")]
+        public async Task<IActionResult> UpdateDocumentReference([FromBody] UpdateDocumentReferenceInputModel request)
+        {
+
+            var response = await _mediator.Send(new UpdateCompanyDocumentReferenceCommand(request) { });
+
+            return StatusCode(ApiStatusConstants.OK, response);
         }
     }
 }
