@@ -2,8 +2,11 @@
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Mapster;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Utilities.Service.Models;
-
+using System.Data;
+using System.Data.Common;
 
 namespace OMS.WMS.Utilities.Service.Services;
 
@@ -13,6 +16,7 @@ public interface IDocumentService
     Task<CRMCaseDocument> InsertCRMCaseDocument(Guid crmcid, Models.DocumentStorageItem storedItem);
     Task<IEnumerable<Document>> GetDocumentsByRefNo(Guid reference);
     Task<Document> GetDocumentById(Guid documentId);
+    Task<bool> UpdateCompanyDocumentReference(Guid companyId, Guid documentId, string documentReference, Guid createdBy);
 }
 public class DocumentService : IDocumentService
 {
@@ -135,4 +139,87 @@ public class DocumentService : IDocumentService
 
     public async Task<Document> GetDocumentById(Guid documentId)
        => await _repositoryService.GetByKeyAsync(filter: e => e.Id == documentId);
+
+    public async Task<bool> UpdateCompanyDocumentReference(Guid companyId, Guid documentId, string documentReference, Guid createdBy)
+    {
+
+        var saveDocument = await _context.Documents.Where(a => a.Id == documentId).FirstOrDefaultAsync();
+
+        if (saveDocument != null)
+        {
+            saveDocument.DocumentReference = documentReference;
+            _context.Documents.Update(saveDocument);
+        }
+
+
+        var companyDocument = await _context.CompanyDocuments.Where(a => a.CompanyId == companyId && a.DocumentId == documentId).FirstOrDefaultAsync();
+
+
+        int companyDocumentVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextCompanyDocumentAuditVersionId(@companyId,@documentId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@companyId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = companyId;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            SqlParameter param2 = new SqlParameter();
+            param2.ParameterName = "@documentId";
+            param2.SqlDbType = SqlDbType.UniqueIdentifier;
+            param2.Value = documentId;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param2);
+
+            await _context.Database.OpenConnectionAsync();
+            companyDocumentVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        int documentVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextDocumentAuditVersionId(@documentId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@documentId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = documentId;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            documentVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var documentAudit = saveDocument.Adapt<DocumentAudit>();
+        documentAudit.HistoryId = Guid.NewGuid();
+        documentAudit.VersionId = documentVersionId;
+        documentAudit.Created = saveDocument.Created;
+        documentAudit.CreatedBy = saveDocument.CreatedBy;
+        documentAudit.Modified = DateTimeOffset.Now;
+        documentAudit.ModifiedBy = createdBy;
+
+        _context.DocumentAudits.Add(documentAudit);
+
+
+        var companyDocumentAudit = companyDocument.Adapt<CompanyDocumentAudit>();
+        companyDocumentAudit.HistoryId = Guid.NewGuid();
+        companyDocumentAudit.VersionId = companyDocumentVersionId;
+        companyDocumentAudit.Created = saveDocument.Created;
+        companyDocumentAudit.CreatedBy = saveDocument.CreatedBy;
+        companyDocumentAudit.Modified = DateTimeOffset.Now;
+        companyDocumentAudit.ModifiedBy = createdBy;
+
+        _context.CompanyDocumentAudits.Add(companyDocumentAudit);
+
+        return await _context.SaveChangesAsync() > 0;
+    }
 }
