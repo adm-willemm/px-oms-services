@@ -1266,7 +1266,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();         
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -1606,6 +1606,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Comment).HasMaxLength(250);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.DocumentReference).HasMaxLength(100);
             entity.Property(e => e.EncryptionSalt).HasDefaultValueSql("(newid())");
             entity.Property(e => e.FileName).HasMaxLength(100);
             entity.Property(e => e.HashSignature).HasMaxLength(150);
