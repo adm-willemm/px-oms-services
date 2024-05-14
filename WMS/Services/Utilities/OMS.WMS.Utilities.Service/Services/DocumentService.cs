@@ -202,6 +202,8 @@ public class DocumentService : IDocumentService
         var documentAudit = saveDocument.Adapt<DocumentAudit>();
         documentAudit.HistoryId = Guid.NewGuid();
         documentAudit.VersionId = documentVersionId;
+        documentAudit.Created = saveDocument.Created;
+        documentAudit.CreatedBy = saveDocument.CreatedBy;
         documentAudit.Modified = DateTimeOffset.Now;
         documentAudit.ModifiedBy = createdBy;
 
@@ -211,6 +213,8 @@ public class DocumentService : IDocumentService
         var companyDocumentAudit = companyDocument.Adapt<CompanyDocumentAudit>();
         companyDocumentAudit.HistoryId = Guid.NewGuid();
         companyDocumentAudit.VersionId = companyDocumentVersionId;
+        companyDocumentAudit.Created = saveDocument.Created;
+        companyDocumentAudit.CreatedBy = saveDocument.CreatedBy;
         companyDocumentAudit.Modified = DateTimeOffset.Now;
         companyDocumentAudit.ModifiedBy = createdBy;
 

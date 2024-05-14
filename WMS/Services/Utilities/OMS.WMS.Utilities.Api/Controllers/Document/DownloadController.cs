@@ -76,14 +76,5 @@ namespace OMS.WMS.Utilities.Api.Controllers.Document
 
             return File(System.IO.File.ReadAllBytes(filePath), document.MimeType, Path.GetFileName(filePath));
         }
-
-        [HttpPost("UpdateDocumentReference")]
-        public async Task<IActionResult> UpdateDocumentReference([FromBody] UpdateDocumentReferenceInputModel request)
-        {
-
-            var response = await _mediator.Send(new UpdateCompanyDocumentReferenceCommand(request) { });
-
-            return StatusCode(ApiStatusConstants.OK, response);
-        }
     }
 }

@@ -20,7 +20,7 @@ public class UpdateCompanyDocumentReferenceHandler : IRequestHandler<UpdateCompa
 
 
 
-        if (await _documentService.UpdateCompanyDocumentReference(command.UpdateDocumentReferenceInputModel.DocumentId, command.UpdateDocumentReferenceInputModel.DocumentId,
+        if (await _documentService.UpdateCompanyDocumentReference(command.UpdateDocumentReferenceInputModel.CompanyId, command.UpdateDocumentReferenceInputModel.DocumentId,
             command.UpdateDocumentReferenceInputModel.DocumentReference, command.UpdateDocumentReferenceInputModel.CreatedBy))
             return OMSResponse.SuccessResponse(true);
 
