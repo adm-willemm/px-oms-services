@@ -293,7 +293,7 @@ public sealed class JobCardService : IJobCardService
                                               .Include(e => e.JobCardStatusChanges)
                                               .Include(e => e.JobCardType)
                                               .Include(e => e.CurrentStatus)
-                                              .Include(e => e.JobCardOperatingTimes),
+                                              .Include(e => e.JobCardOperatingTimes).ThenInclude(a => a.JobCardStatus),
                                 Pagination.SortBy, token);
     }
 
