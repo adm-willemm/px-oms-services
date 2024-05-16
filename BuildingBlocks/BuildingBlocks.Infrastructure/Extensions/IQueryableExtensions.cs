@@ -335,7 +335,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.ToWarehouse)
                         .Include(c => c.Parent)
                         .Include(c => c.StockTicketItems).ThenInclude(c => c.StockTicketItemStatus)
-                        .Include(c => c.StockTicketItems).ThenInclude(c => c.Inventory);
+                        .Include(c => c.StockTicketItems).ThenInclude(c => c.Inventory).ThenInclude(c => c.Product);
         }
 
         public static IQueryable<Workflow> ExtendWorkFlowIncludes(this IQueryable<Workflow> query)
