@@ -172,6 +172,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Gender> Genders { get; set; }
 
+    public virtual DbSet<GroupOption> GroupOptions { get; set; }
+
     public virtual DbSet<ITCRiskType> ITCRiskTypes { get; set; }
 
     public virtual DbSet<Inventory> Inventories { get; set; }
@@ -199,6 +201,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<JobCardStatusChange> JobCardStatusChanges { get; set; }
 
     public virtual DbSet<JobCardType> JobCardTypes { get; set; }
+
+    public virtual DbSet<KeyAccountOption> KeyAccountOptions { get; set; }
 
     public virtual DbSet<Language> Languages { get; set; }
 
@@ -1717,6 +1721,17 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<GroupOption>(entity =>
+        {
+            entity.ToTable("GroupOption");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Description).HasMaxLength(50);
+            entity.Property(e => e.Modified).HasColumnType("datetime");
+        });
+
         modelBuilder.Entity<ITCRiskType>(entity =>
         {
             entity.ToTable("ITCRiskType", "crm");
@@ -2106,6 +2121,17 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<KeyAccountOption>(entity =>
+        {
+            entity.ToTable("KeyAccountOption");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasColumnType("datetime");
+            entity.Property(e => e.Description).HasMaxLength(50);
+            entity.Property(e => e.Modied).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<Language>(entity =>
@@ -2657,6 +2683,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.ITCRiskTypeId).HasDefaultValueSql("('')");
             entity.Property(e => e.OnlinePriv).HasMaxLength(20);
             entity.Property(e => e.PrefundDeposit).HasColumnType("money");
+            entity.Property(e => e.Prefunded).HasDefaultValueSql("((0))");
             entity.Property(e => e.ReportToRetailerId).HasMaxLength(50);
             entity.Property(e => e.RetailerId).HasMaxLength(50);
             entity.Property(e => e.SalesClass).HasMaxLength(20);
