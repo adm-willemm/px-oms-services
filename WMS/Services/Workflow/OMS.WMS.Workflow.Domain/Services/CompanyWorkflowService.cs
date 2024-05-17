@@ -100,6 +100,11 @@ public class CompanyWorkflowService : ICompanyWorkflowService
 
         Expression<Func<CompanyWorkflow, bool>> predicate = e => true;
 
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+        }
+
         if (filter.WorkflowId.HasValue && filter.WorkflowId.Value != null)
         {
             predicate = predicate.And(e => e.WorkflowId == filter.WorkflowId.Value);
@@ -139,6 +144,8 @@ public class CompanyWorkflowService : ICompanyWorkflowService
         {
             predicate = predicate.And(e => e.ContextId == filter.ContextId.Value);
         }
+
+
 
         return predicate;
     }

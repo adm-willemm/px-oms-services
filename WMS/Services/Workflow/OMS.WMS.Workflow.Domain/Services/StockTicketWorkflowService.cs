@@ -139,9 +139,14 @@ public class StockTicketWorkflowService : IStockTicketWorkflowService
             predicate = predicate.And(e => e.ProcessTypeCode.Contains(filter.ProcessTypeCode));
         }
 
-        if (!string.IsNullOrEmpty(filter.TypicalRoleType))
+        if (!string.IsNullOrEmpty(filter.ProcessTypeCode))
         {
-            predicate = predicate.And(e => e.TypicalRoleType.Contains(filter.TypicalRoleType));
+            predicate = predicate.And(e => e.ProcessTypeCode.Contains(filter.ProcessTypeCode));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
         }
 
         if (filter.StockTicketTypeId.HasValue && filter.StockTicketTypeId.Value != null)
