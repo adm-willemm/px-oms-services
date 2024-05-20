@@ -21,4 +21,8 @@ public interface IUtilitiesService
     Task<IEnumerable<TemplateName>> GetTemplateNames();
 
     Task<IEnumerable<WHTClass>> GetWHTClasses();
+
+    Task<IEnumerable<GroupOption>> GetGroupOptions();
+
+    Task<IEnumerable<KeyAccountOption>> GetKeyAccountOptions();
 }
