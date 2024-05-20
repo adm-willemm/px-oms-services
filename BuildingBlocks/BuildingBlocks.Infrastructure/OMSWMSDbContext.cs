@@ -1016,10 +1016,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.CompanyStatusId).HasDefaultValueSql("((1))");
             entity.Property(e => e.ContextId).HasDefaultValueSql("((0))");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.GroupOption).HasMaxLength(100);
             entity.Property(e => e.HeadOfficeCompId).HasMaxLength(50);
             entity.Property(e => e.IsExported).HasDefaultValueSql("((0))");
-            entity.Property(e => e.KeyAccountOption).HasMaxLength(100);
             entity.Property(e => e.LibraryDir).HasMaxLength(150);
             entity.Property(e => e.MerchantId)
                 .HasMaxLength(20)
@@ -1062,6 +1060,14 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.CompanyType).WithMany(p => p.Companies)
                 .HasForeignKey(d => d.CompanyTypeId)
                 .HasConstraintName("FK_Company_CompanyType");
+
+            entity.HasOne(d => d.GroupOption).WithMany(p => p.Companies)
+                .HasForeignKey(d => d.GroupOptionId)
+                .HasConstraintName("FK_Company_GroupOption");
+
+            entity.HasOne(d => d.KeyAccountOption).WithMany(p => p.Companies)
+                .HasForeignKey(d => d.KeyAccountOptionId)
+                .HasConstraintName("FK_Company_KeyAccountOption");
 
             entity.HasOne(d => d.ParentCompany).WithMany(p => p.InverseParentCompany)
                 .HasForeignKey(d => d.ParentCompanyId)

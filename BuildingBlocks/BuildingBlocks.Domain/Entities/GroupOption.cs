@@ -18,4 +18,6 @@ public partial class GroupOption
     public DateTime? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<Company> Companies { get; } = new List<Company>();
 }
