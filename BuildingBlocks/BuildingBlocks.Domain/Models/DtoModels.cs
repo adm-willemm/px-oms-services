@@ -173,9 +173,9 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public bool IsExported { get; set; }
 
     public int? VATTypeId { get; set; }
-    public string? GroupOption { get; set; }
+    public int? GroupOptionId { get; set; }
 
-    public string? KeyAccountOption { get; set; }
+    public int? KeyAccountOptionId { get; set; }
 
     [JsonIgnore]
     public BusinessCategoryDto? BusinessCategory { get; set; }
@@ -229,6 +229,12 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public IList<PersonDto> PersonCompanyAccess { get; } = new List<PersonDto>();
     [JsonIgnore]
     public VATTypeDto? VATType { get; set; }
+
+    [JsonIgnore]
+    public GroupOptionDto? GroupOption { get; set; }
+
+    [JsonIgnore]
+    public KeyAccountOptionDto? KeyAccountOption { get; set; }
 }
 public class CompanyApprovalEvidenceDto : BaseDtoType<CompanyApprovalEvidenceDto, Entities.CompanyApprovalEvidence>
 {
@@ -2100,5 +2106,35 @@ public class CompanyBusinessHourDto : BaseDtoType<CompanyBusinessHourDto, Entiti
 
     [JsonIgnore]
     public virtual CompanyDto? Company { get; set; }
+
+}
+
+public class GroupOptionDto : BaseDtoType<GroupOptionDto, Entities.GroupOption>
+{
+    public int Id { get; set; }
+    public string Code { get; set; } = null!;
+    public string Description { get; set; }
+    public DateTime Created { get; set; }
+    public Guid CreatedBy { get; set; }
+    public DateTime? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<CompanyDto> Companies { get; } = new List<CompanyDto>();
+
+}
+
+public class KeyAccountOptionDto : BaseDtoType<KeyAccountOptionDto, Entities.KeyAccountOption>
+{
+    public int Id { get; set; }
+    public string Code { get; set; } = null!;
+    public string Description { get; set; }
+    public DateTime Created { get; set; }
+    public Guid CreatedBy { get; set; }
+    public DateTime? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<CompanyDto> Companies { get; } = new List<CompanyDto>();
 
 }

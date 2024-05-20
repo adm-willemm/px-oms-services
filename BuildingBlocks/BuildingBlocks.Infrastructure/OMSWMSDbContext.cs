@@ -1191,9 +1191,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.CKRegNo).HasMaxLength(100);
             entity.Property(e => e.Code).HasMaxLength(50);
             entity.Property(e => e.CompanyName).HasMaxLength(150);
-            entity.Property(e => e.GroupOption).HasMaxLength(100);
             entity.Property(e => e.HeadOfficeCompId).HasMaxLength(50);
-            entity.Property(e => e.KeyAccountOption).HasMaxLength(100);
             entity.Property(e => e.LibraryDir).HasMaxLength(150);
             entity.Property(e => e.MerchantId).HasMaxLength(20);
             entity.Property(e => e.RefCompanyId).HasMaxLength(50);
