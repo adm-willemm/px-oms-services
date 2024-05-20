@@ -111,9 +111,9 @@ public partial class Company
 
     public int? VATTypeId { get; set; }
 
-    public string? GroupOption { get; set; }
+    public int? GroupOptionId { get; set; }
 
-    public string? KeyAccountOption { get; set; }
+    public int? KeyAccountOptionId { get; set; }
 
     public virtual ICollection<Address> Addresses { get; } = new List<Address>();
 
@@ -143,9 +143,13 @@ public partial class Company
 
     public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
 
+    public virtual GroupOption? GroupOption { get; set; }
+
     public virtual ICollection<Company> InverseBillToParentCompany { get; } = new List<Company>();
 
     public virtual ICollection<Company> InverseParentCompany { get; } = new List<Company>();
+
+    public virtual KeyAccountOption? KeyAccountOption { get; set; }
 
     public virtual Company? ParentCompany { get; set; }
 
