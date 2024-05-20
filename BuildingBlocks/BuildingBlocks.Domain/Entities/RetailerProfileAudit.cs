@@ -128,4 +128,6 @@ public partial class RetailerProfileAudit
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public bool? Prefunded { get; set; }
 }

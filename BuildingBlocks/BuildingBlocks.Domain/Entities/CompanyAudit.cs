@@ -115,7 +115,7 @@ public partial class CompanyAudit
 
     public int? VATTypeId { get; set; }
 
-    public string? GroupOption { get; set; }
+    public int? GroupOptionId { get; set; }
 
-    public string? KeyAccountOption { get; set; }
+    public int? KeyAccountOptionId { get; set; }
 }
