@@ -174,5 +174,19 @@ namespace OMS.WMS.Utilities.Api.Controllers
             var response = await _mediator.Send(new ExportFileCommand(exportPath));
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet("GetGroupOptions")]
+        public async Task<IActionResult> GetGroupOptions()
+        {
+            var response = await _mediator.Send(new GetGroupOptionsQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpGet("GetKeyAccountOptions")]
+        public async Task<IActionResult> GetKeyAccountOptions()
+        {
+            var response = await _mediator.Send(new GetKeyAccountOptionsQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

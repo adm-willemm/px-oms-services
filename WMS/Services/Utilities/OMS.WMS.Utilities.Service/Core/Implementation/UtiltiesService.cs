@@ -23,10 +23,14 @@ public class UtiltiesService : IUtilitiesService
     private readonly IRepositoryService<SalesArea> _repositorySalesAreas; 
     private readonly IRepositoryService<TemplateName> _repositoryTemplateNames;
     private readonly IRepositoryService<WHTClass> _repositoryWHTClass;
+
+    private readonly IRepositoryService<GroupOption> _repositoryGroupOptions;
+    private readonly IRepositoryService<KeyAccountOption> _repositoryKeyAccountOptions;
     public UtiltiesService(IRepositoryService<Currency> repository, IRepositoryService<District> repositoryDistrict,
         IRepositoryService<VATType> repositoryVATTypes, IRepositoryService<B2BChannel> repositoryB2BChannels,
         IRepositoryService<BusinessDay> repositoryBusinessDays, IRepositoryService<SalesArea> repositorySalesAreas,
-        IRepositoryService<TemplateName> repositoryTemplateNames, IRepositoryService<WHTClass> repositoryWHTClass)
+        IRepositoryService<TemplateName> repositoryTemplateNames, IRepositoryService<WHTClass> repositoryWHTClass,
+        IRepositoryService<GroupOption> repositoryGroupOptions, IRepositoryService<KeyAccountOption> repositoryKeyAccountOptions)
     {        
         _repository = repository;
         _repositoryDistrict = repositoryDistrict;
@@ -36,6 +40,8 @@ public class UtiltiesService : IUtilitiesService
         _repositorySalesAreas = repositorySalesAreas;
         _repositoryTemplateNames = repositoryTemplateNames;
         _repositoryWHTClass = repositoryWHTClass;
+        _repositoryGroupOptions = repositoryGroupOptions;
+        _repositoryKeyAccountOptions = repositoryKeyAccountOptions;
     }
 
     public async Task<IEnumerable<Currency>> GetCurrencies()
@@ -152,5 +158,11 @@ public class UtiltiesService : IUtilitiesService
 
     public async Task<IEnumerable<WHTClass>> GetWHTClasses()
    => await _repositoryWHTClass.GetAsync(filter: c => c.IsActive, query => query.Include(c => c.WHTType));
+
+    public async Task<IEnumerable<GroupOption>> GetGroupOptions()
+    => await _repositoryGroupOptions.GetAsync(filter: c => c.Description != null);
+
+    public async Task<IEnumerable<KeyAccountOption>> GetKeyAccountOptions()
+   => await _repositoryKeyAccountOptions.GetAsync(filter: c => c.Description != null);
 
 }
