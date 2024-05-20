@@ -1338,6 +1338,8 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public decimal? PrefundDeposit { get; set; }
 
+    public bool? Prefunded { get; set; }
+
     public string? DepositReference { get; set; }
 
     public DateTime? TerminalInstructionDate { get; set; }
