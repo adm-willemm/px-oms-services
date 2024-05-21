@@ -1274,7 +1274,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -2754,6 +2754,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.ESConnectId).HasMaxLength(20);
             entity.Property(e => e.OnlinePriv).HasMaxLength(20);
             entity.Property(e => e.PrefundDeposit).HasColumnType("money");
+            entity.Property(e => e.Prefunded).HasDefaultValueSql("((0))");
             entity.Property(e => e.ReportToRetailerId).HasMaxLength(50);
             entity.Property(e => e.RetailerId).HasMaxLength(50);
             entity.Property(e => e.SalesClass).HasMaxLength(20);
