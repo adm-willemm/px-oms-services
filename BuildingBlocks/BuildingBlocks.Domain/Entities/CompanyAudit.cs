@@ -118,4 +118,26 @@ public partial class CompanyAudit
     public int? GroupOptionId { get; set; }
 
     public int? KeyAccountOptionId { get; set; }
+
+    public virtual Company? BillToParentCompany { get; set; }
+
+    public virtual BusinessCategory? BusinessCategory { get; set; }
+
+    public virtual CompanyStatus? CompanyStatus { get; set; }
+
+    public virtual CompanyType? CompanyType { get; set; }
+    
+    public virtual GroupOption? GroupOption { get; set; }
+
+    public virtual KeyAccountOption? KeyAccountOption { get; set; }
+
+    public virtual Company? ParentCompany { get; set; }
+
+    public virtual Region? Region { get; set; }
+
+    public virtual Route? Route { get; set; }
+
+    public virtual VATType? VATType { get; set; }
+
+    public virtual WHTClass? WHTClass { get; set; }
 }
