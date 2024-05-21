@@ -40,6 +40,8 @@ public class CompanyService : ICompanyService
     private readonly IRepositoryService<WHTClass> _whtClassService;
     private readonly IRepositoryService<WHTType> _whtTypeService;
 
+    private readonly IRepositoryService<CompanyAudit> _repositoryAuditService;
+
     public CompanyService(
             OMSWMSDbContext context,
             IRepositoryService<Company> repositoryService,
@@ -54,7 +56,8 @@ public class CompanyService : ICompanyService
             IRepositoryService<CompanyDocument> companyDocumentService,            
             ICompanyDeltaService companyDeltaService,
             IRepositoryService<WHTClass> whtClassService,
-            IRepositoryService<WHTType> whtTypeService)
+            IRepositoryService<WHTType> whtTypeService,
+            IRepositoryService<CompanyAudit> repositoryAuditService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -70,6 +73,7 @@ public class CompanyService : ICompanyService
         _companyDeltaService = companyDeltaService;
         _whtClassService = whtClassService;
         _whtTypeService = whtTypeService;
+        _repositoryAuditService = repositoryAuditService;
     }
 
     public async Task<Company> CreateCompany(Company model)
@@ -904,5 +908,8 @@ public class CompanyService : ICompanyService
             select new WHTClassTypeResponse { Id = cls.Id, WHTTypeId = type.Id, WHTCode = type.Code, Code = cls.Code, Description = cls.Description, WHTSalesAmount = cls.WHTSalesAmount, WHTValidationAmount = cls.WHTValidationAmount }).ToListAsync();
         return r;
     }
+
+    public async Task<CompanyAudit> GetCompanyAuditByIdAndVersionId(Guid id, int versionId)
+    => await _repositoryAuditService.GetByKeyAsync(filter: e => e.Id == id && e.VersionId == versionId, includeFunc: query => query.ExtendCompanyAuditIncludes());
 
 }

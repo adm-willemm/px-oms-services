@@ -20,6 +20,7 @@ public class RetailerServiceTests
     private readonly ICompanyDeltaService _companyDeltaService;
     private readonly IRetailerService _retailerService;
     private readonly Mock<OMSWMSDbContext> _contextMock;
+    private readonly Mock<IRepositoryService<RetailerProfileAudit>> _repositoryAuditService;
 
     public RetailerServiceTests()
     {
@@ -30,7 +31,8 @@ public class RetailerServiceTests
         _repositoryITCRiskType = new Mock<IRepositoryService<ITCRiskType>>();
         _companyDeltaService = new CompanyDeltaService(_contextMock.Object, _companyDeltaServiceInter.Object);
         _contextMock = new Mock<OMSWMSDbContext>();
-        _retailerService = new RetailerService(
+        _repositoryAuditService = new Mock<IRepositoryService<RetailerProfileAudit>>();
+    _retailerService = new RetailerService(
                                 _repositoryMock.Object, 
                                 _repositoryTellerMock.Object, 
                                 _repositoryTerminalMock.Object, 
@@ -39,7 +41,8 @@ public class RetailerServiceTests
                                 _repositoryITCRiskType.Object, 
                                 _repositoryOnlineTypeMock.Object, 
                                 _repositoryCashingTypeMock.Object, 
-                                _companyDeltaService);
+                                _companyDeltaService,
+                                _repositoryAuditService.Object);
     }
 
     [Fact]

@@ -564,5 +564,50 @@ namespace BuildingBlocks.Infrastructure.Extensions
                 .Include(c => c.FromStatus)
                 .Include(c => c.ToStatus);
         }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CompanyAudit> ExtendCompanyAuditIncludes(this IQueryable<CompanyAudit> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.CompanyType)
+                        .Include(c => c.CompanyStatus)
+                        .Include(c => c.ParentCompany)
+                        .Include(c => c.BillToParentCompany)
+                        .Include(c => c.Region)
+                        .Include(c => c.Route)
+                        .Include(c => c.BusinessCategory)
+                        .Include(c => c.WHTClass)
+                        .Include(c => c.VATType)
+                        .Include(c => c.GroupOption)
+                        .Include(c => c.KeyAccountOption);
+
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<RetailerProfileAudit> ExtendRetailerProfileAuditIncludes(this IQueryable<RetailerProfileAudit> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.RetailerType)
+                        .Include(c => c.CashingType)
+                        .Include(c => c.FinancialClass)
+                        .Include(c => c.ITCRiskType)
+                        .Include(c => c.MagisterialDistrict)
+                        .Include(c => c.OnlineType)
+                        .Include(c => c.StoreTypeNavigation)
+                         .Include(c => c.B2BChannel)
+                          .Include(c => c.RetailerStatus)
+                           .Include(c => c.CommissionClass);
+
+        }
     }
 }

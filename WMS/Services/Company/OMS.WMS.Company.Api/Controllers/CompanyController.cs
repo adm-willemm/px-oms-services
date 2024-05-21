@@ -154,4 +154,11 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new GetAllWHTClassesWHTTypeQuery());
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpGet, Route("GetCompanyAuditByIdAndVersionId/{id}/versionId/{versionId}")]
+    public async Task<IActionResult> GetCompanyAuditByIdAndVersionId(Guid id, int versionId)
+    {
+        var response = await _mediator.Send(new GetCompanyAuditByIdAndVersionIdQuery(id, versionId));
+        return StatusCode(response.ResponseCode, response);
+    }
 }

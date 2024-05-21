@@ -27,6 +27,7 @@ public class RetailerService : IRetailerService
     private readonly IRepositoryService<OnlineType> _repositoryOnlineType;    
     private readonly OMSWMSDbContext _context;
     private ICompanyDeltaService _companyDeltaService;
+    private readonly IRepositoryService<RetailerProfileAudit> _repositoryAuditService;
     public RetailerService(
                 IRepositoryService<RetailerProfile> repository, 
                 IRepositoryService<RetailerTeller> repositoryTeller, 
@@ -36,7 +37,8 @@ public class RetailerService : IRetailerService
                 IRepositoryService<ITCRiskType> repositoryITC, 
                 IRepositoryService<OnlineType> respositoryOnlineType, 
                 IRepositoryService<CashingType> repositoryCashingType, 
-                ICompanyDeltaService companyDeltaService)
+                ICompanyDeltaService companyDeltaService,
+                IRepositoryService<RetailerProfileAudit> repositoryAuditService)
     {
         _context = context;
         _repository = repository;
@@ -47,6 +49,7 @@ public class RetailerService : IRetailerService
         _repositoryOnlineType = respositoryOnlineType;
         _repositoryCashingType = repositoryCashingType;        
         _companyDeltaService = companyDeltaService;
+        _repositoryAuditService = repositoryAuditService;
     }
 
     public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter)
@@ -397,4 +400,6 @@ public class RetailerService : IRetailerService
         return new RetailerTerminalTellerCountResponse { TerminalCount = terminalCount, TellerCount = tellerCount };
     }
 
+    public async Task<RetailerProfileAudit> GetRetailerProfileAuditByIdAndVersionId(Guid id, int versionId)
+        => await _repositoryAuditService.GetByKeyAsync(filter: e => e.CompanyId == id && e.VersionId == versionId, includeFunc: query => query.ExtendRetailerProfileAuditIncludes());
 }

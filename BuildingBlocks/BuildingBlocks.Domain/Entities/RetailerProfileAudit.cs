@@ -130,4 +130,24 @@ public partial class RetailerProfileAudit
     public Guid? ModifiedBy { get; set; }
 
     public bool? Prefunded { get; set; }
+
+    public virtual CashingType? CashingType { get; set; }
+
+    public virtual FinancialClass? FinancialClass { get; set; }
+
+    public virtual ITCRiskType? ITCRiskType { get; set; }
+
+    public virtual District? MagisterialDistrict { get; set; }
+
+    public virtual OnlineType? OnlineType { get; set; }
+
+    public virtual RetailerType? RetailerType { get; set; }
+
+    public virtual StoreType? StoreTypeNavigation { get; set; }
+
+    public virtual B2BChannel? B2BChannel { get; set; }
+
+    public virtual CommissionClass? CommissionClass { get; set; }
+
+    public virtual RetailerStatus? RetailerStatus { get; set; }
 }

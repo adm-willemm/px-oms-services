@@ -217,4 +217,11 @@ public class RetailerController : ControllerBase
         var response = await _mediator.Send(new GetRetailerTellerTypesQuery(), token);
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpGet, Route("GetRetailerProfileAuditByIdAndVersionId/{id}/versionId/{versionId}")]
+    public async Task<IActionResult> GetRetailerProfileAuditByIdAndVersionId(Guid id, int versionId)
+    {
+        var response = await _mediator.Send(new GetRetailerProfileAuditByIdAndVersionIdQuery(id, versionId));
+        return StatusCode(response.ResponseCode, response);
+    }
 }
