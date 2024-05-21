@@ -23,4 +23,6 @@ public interface IContactService
     Task<PageData<Person>> GetAllPersons(PaginationModel pagination, BuildingBlocks.Domain.Filters. GetPersonsFilter filter, CancellationToken token = default);
 
     Task<PageData<Address>> GetAddresses(PaginationModel Pagination, Data.Filters.GetAddressesFilter filter, CancellationToken token = default);
+
+    Task<AddressAudit> GetAddressAuditByIdAndVersionId(Guid id, int versionId);
 }

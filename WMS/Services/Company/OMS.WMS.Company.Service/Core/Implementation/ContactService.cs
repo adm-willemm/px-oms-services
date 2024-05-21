@@ -20,15 +20,18 @@ public class ContactService : IContactService
     private readonly IRepositoryService<ContactType> _contactTypeRepository;
     private readonly IRepositoryService<AddressType> _addressTypeRepository;
     private readonly OMSWMSDbContext _context;
+    private readonly IRepositoryService<AddressAudit> _addressAuditRepository;
     public ContactService(IRepositoryService<Address> addressRepository, IRepositoryService<Person> personRepository, 
                           IRepositoryService<AddressType> addressTypeRepository, IRepositoryService<ContactType> contactTypeRepository, 
-                          OMSWMSDbContext dbContext)
+                          OMSWMSDbContext dbContext,
+                          IRepositoryService<AddressAudit> addressAuditRepository)
     {
         _addressRepository = addressRepository;
         _personRepository = personRepository;
         _addressTypeRepository = addressTypeRepository;
         _contactTypeRepository = contactTypeRepository;
         _context = dbContext;
+        _addressAuditRepository = addressAuditRepository;
     }
 
     public async Task<Address> CreateAddress(Address model)
@@ -310,4 +313,7 @@ public class ContactService : IContactService
 
         return predicate;
     }
+
+   public async Task<AddressAudit> GetAddressAuditByIdAndVersionId(Guid id, int versionId)
+         => await _addressAuditRepository.GetByKeyAsync(filter: e => e.Id == id && e.VersionId == versionId, includeFunc: query => query.ExtendAddressAuditIncludes());
 }

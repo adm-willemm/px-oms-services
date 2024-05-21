@@ -34,4 +34,12 @@ public partial class CompanyBankDetailAudit
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual Bank? Bank { get; set; }
+
+    public virtual BankAccountType? BankAccountType { get; set; }
+
+    public virtual BankBranch? BankBranch { get; set; }
+
+    public virtual Company? Company { get; set; }
 }

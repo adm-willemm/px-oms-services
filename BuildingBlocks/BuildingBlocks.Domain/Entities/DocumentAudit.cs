@@ -48,4 +48,11 @@ public partial class DocumentAudit
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+
+    public virtual DocumentBarcode? DocumentBarcode { get; set; }
+
+    public virtual DocumentCategory? DocumentCategory { get; set; }
+
+    public virtual DocumentType? DocumentType { get; set; }
 }

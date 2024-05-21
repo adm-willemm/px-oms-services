@@ -66,4 +66,11 @@ public class AddressController : ControllerBase
         var response = await _mediator.Send(new GetAddressesQuery(request.Pagination, request.Filter), token);
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpGet, Route("GetAddressAuditByIdAndVersionId/{id}/versionId/{versionId}")]
+    public async Task<IActionResult> GetAddressAuditByIdAndVersionId(Guid id, int versionId)
+    {
+        var response = await _mediator.Send(new GetAddressAuditByIdAndVersionIdQuery(id, versionId));
+        return StatusCode(response.ResponseCode, response);
+    }
 }

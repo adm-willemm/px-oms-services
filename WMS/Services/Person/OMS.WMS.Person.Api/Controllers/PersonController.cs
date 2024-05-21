@@ -144,5 +144,19 @@ namespace OMS.WMS.Person.Api.Controllers
             var response = await _mediator.Send(new GetAllContactsDetailsQuery(request.Pagination, request.Filter), token);
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet, Route("GetPersonAuditByIdAndVersionId/{id}/versionId/{versionId}")]
+        public async Task<IActionResult> GetPersonAuditByIdAndVersionId(Guid id, int versionId)
+        {
+            var response = await _mediator.Send(new GetPersonAuditByIdAndVersionIdQuery(id, versionId));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpGet, Route("GetContactDetailAuditByIdAndVersionId/{id}/versionId/{versionId}")]
+        public async Task<IActionResult> GetContactDetailAuditByIdAndVersionId(Guid id, int versionId)
+        {
+            var response = await _mediator.Send(new GetContactDetailAuditByIdAndVersionIdQuery(id, versionId));
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

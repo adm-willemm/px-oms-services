@@ -64,4 +64,11 @@ public partial class PersonAudit
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual Designation? Designation { get; set; }
+
+    public virtual Gender? Gender { get; set; }
+
+    public virtual Title? Title { get; set; }
+
 }

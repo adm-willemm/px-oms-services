@@ -52,4 +52,12 @@ public partial class AddressAudit
     public Guid? ModifiedBy { get; set; }
 
     public int? SalesAreaId { get; set; }
+
+    public virtual AddressType? AddressType { get; set; }
+
+    public virtual Person? Person { get; set; }
+
+    public virtual Province? Province { get; set; }
+
+    public virtual SalesArea? SalesArea { get; set; }
 }

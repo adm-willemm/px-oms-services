@@ -34,7 +34,8 @@ public class PersonService : IPersonService
     private readonly IRepositoryService<ContactType> _contactTypeService;
     private readonly IRepositoryService<ContactDetail> _contactDetailService;
     private readonly IRepositoryService<ContactDetailType> _contactDetailTypeService;
-
+    private readonly IRepositoryService<PersonAudit> _personAuditService;
+    private readonly IRepositoryService<ContactDetailAudit> _contactDetailAuditService;
     public PersonService(
             OMSWMSDbContext context,
             IRepositoryService<Person> repositoryService, IRepositoryService<Designation> designationService, 
@@ -42,7 +43,9 @@ public class PersonService : IPersonService
             IRepositoryService<Company> companyService,
             IRepositoryService<ContactType> contactTypeService,
             IRepositoryService<ContactDetail> contactDetailService,
-            IRepositoryService<ContactDetailType> contactDetailTypeService)
+            IRepositoryService<ContactDetailType> contactDetailTypeService,
+            IRepositoryService<PersonAudit> personAuditService,
+            IRepositoryService<ContactDetailAudit> contactDetailAuditService)
     {
         _context = context;
         _repositoryService = repositoryService;
@@ -53,6 +56,8 @@ public class PersonService : IPersonService
         _contactTypeService = contactTypeService;
         _contactDetailService = contactDetailService;
         _contactDetailTypeService = contactDetailTypeService;
+        _personAuditService = personAuditService;
+        _contactDetailAuditService = contactDetailAuditService;
     }
 
     private static Expression<Func<Person, bool>> BuildFilterParams(GetPersonsFilter filter)
@@ -465,4 +470,10 @@ public class PersonService : IPersonService
 
     public async Task<IEnumerable<ContactDetailType>> GetContactDetailTypes()
         => await _contactDetailTypeService.GetAsync(filter: g => g.IsActive);
+
+    public async Task<PersonAudit> GetPersonAuditByIdAndVersionId(Guid id, int versionId)
+    => await _personAuditService.GetByKeyAsync(filter: e => e.Id == id && e.VersionId == versionId, includeFunc: query => query.ExtendPersonAuditIncludes());
+
+    public async Task<ContactDetailAudit> GetContactDetailAuditByIdAndVersionId(Guid id, int versionId)
+    => await _contactDetailAuditService.GetByKeyAsync(filter: e => e.Id == id && e.VersionId == versionId);
 }
