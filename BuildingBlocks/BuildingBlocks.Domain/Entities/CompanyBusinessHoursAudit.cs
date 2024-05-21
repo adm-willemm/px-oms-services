@@ -30,4 +30,7 @@ public partial class CompanyBusinessHoursAudit
     public DateTime? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual BusinessDay? BusinessDay { get; set; }
+
 }

@@ -19,7 +19,7 @@ public partial class ContactDetailAudit
 
     public int? ContactTypeId { get; set; }
 
-    public string ContactValue { get; set; } = null!;
+    public string? ContactValue { get; set; }
 
     public bool IsDeleted { get; set; }
 
@@ -34,4 +34,9 @@ public partial class ContactDetailAudit
     public Guid? ModifiedBy { get; set; }
 
     public bool IsPrimary { get; set; }
+    //public virtual ContactDetailType? ContactDetailType { get; set; }
+
+    //public virtual ContactType? ContactType { get; set; }
+
+    //public virtual Person? Person { get; set; }
 }

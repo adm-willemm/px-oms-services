@@ -3,6 +3,7 @@ namespace OMS.WMS.Person.Service.Core.Interfaces;
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
+using System.Threading.Tasks;
 
 public interface IPersonService
 {
@@ -27,4 +28,8 @@ public interface IPersonService
     Task<IEnumerable<ContactDetailType>> GetContactDetailTypes();
 
     Task<PageData<ContactDetail>> GetAllContactsDetails(PaginationModel Pagination, Data.Filters.GetContactsDetailsFilter filter, CancellationToken token = default);
+
+    Task<PersonAudit> GetPersonAuditByIdAndVersionId(Guid id, int versionId);
+
+    Task<ContactDetailAudit> GetContactDetailAuditByIdAndVersionId(Guid id, int versionId);
 }

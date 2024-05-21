@@ -609,5 +609,90 @@ namespace BuildingBlocks.Infrastructure.Extensions
                            .Include(c => c.CommissionClass);
 
         }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<PersonAudit> ExtendPersonAuditIncludes(this IQueryable<PersonAudit> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Designation)
+                        .Include(c => c.Gender)
+                        .Include(c => c.Title);
+
+        }
+
+        ///// <summary>
+        ///// apply includes list to source query
+        ///// NB! must only use for GET queries!
+        ///// </summary>
+        ///// <param name="query">source query being modified</param>
+        ///// <returns>modified query</returns>
+        //public static IQueryable<ContactDetailAudit> ExtendContactDetailAuditIncludes(this IQueryable<ContactDetailAudit> query)
+        //{
+        //    var wer = query.ExtendOrderBy(e => e.Created);
+        //    return query.Include(c => c.ContactDetailType)
+        //                .Include(c => c.ContactType);
+        //                //.Include(c => c.Person);
+        //}
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<DocumentAudit> ExtendDocumentAuditIncludes(this IQueryable<DocumentAudit> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.DocumentBarcode)
+                        .Include(c => c.DocumentCategory)
+                        .Include(c => c.DocumentType);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<AddressAudit> ExtendAddressAuditIncludes(this IQueryable<AddressAudit> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.SalesArea)
+                        .Include(c => c.AddressType)
+                        .Include(c => c.Person)
+                        .Include(c => c.Province);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CompanyBankDetailAudit> ExtendCompanyBankDetailAuditIncludes(this IQueryable<CompanyBankDetailAudit> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Bank)
+                        .Include(c => c.BankBranch)
+                        .Include(c => c.BankAccountType)
+                        .Include(c => c.Company);
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<CompanyBusinessHoursAudit> ExtendCompanyBusinessHoursAuditIncludes(this IQueryable<CompanyBusinessHoursAudit> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.BusinessDay);
+        }
     }
 }
