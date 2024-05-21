@@ -167,7 +167,7 @@ public class PersonService : IPersonService
 
         if (filter.PersonId.HasValue && filter.PersonId.Value != Guid.Empty)
         {
-            predicate = predicate.And(e => e.Id == filter.PersonId.Value);
+            predicate = predicate.And(e => e.PersonId == filter.PersonId.Value);
         }
 
         if (filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
@@ -476,4 +476,5 @@ public class PersonService : IPersonService
 
     public async Task<ContactDetailAudit> GetContactDetailAuditByIdAndVersionId(Guid id, int versionId)
     => await _contactDetailAuditService.GetByKeyAsync(filter: e => e.Id == id && e.VersionId == versionId);
+
 }
