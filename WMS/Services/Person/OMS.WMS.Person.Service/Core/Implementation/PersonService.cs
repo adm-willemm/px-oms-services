@@ -75,7 +75,12 @@ public class PersonService : IPersonService
             predicate = predicate.And(e => e.Id == filter.PersonId.Value);            
         }
 
-        if(filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
+        if (filter.PersonIds.Length > 0 && filter.PersonIds.All(e => !e.Equals(Guid.Empty)))
+        {
+            predicate = predicate.And(e => filter.PersonIds.Contains(e.Id));
+        }
+
+        if (filter.CompanyId.HasValue && filter.CompanyId.Value != Guid.Empty)
             predicate = predicate.And(e => e.Companies.Any(a => a.Id == filter.CompanyId.Value));
 
         if (!string.IsNullOrEmpty(filter.FirstName))
@@ -315,6 +320,28 @@ public class PersonService : IPersonService
                                 query => query.ExtendContactDetailIncludes(),
                                 Pagination.SortBy, token);
     }
+
+    public async Task<PageData<Person>> GetAllContactsDetailsPersons(PaginationModel Pagination, GetContactsDetailsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<ContactDetail, bool>> query_filter = BuildFilterParams(filter);
+        var result = await _contactDetailService.GetPagedAsync(
+                                Pagination, query_filter,
+                                query => query.ExtendContactDetailIncludes(),
+                                Pagination.SortBy, token);
+
+        var contactPersons = result.EntityData.Select(c => c.Person).ToList();
+        if (contactPersons.Any())
+        {
+            contactPersons = contactPersons.Where(param => param != null).ToList();
+            var newFilter = new GetPersonsFilter();
+            newFilter.PersonIds = contactPersons.Select(c => c.Id).ToArray();
+
+          return await this.GetAllPersons(Pagination, newFilter, token);
+        }
+
+        return new PageData<Person>();
+    }
+
 
     public async Task<bool> UpdatePerson(Person person)
     {

@@ -35,9 +35,11 @@ public class GetPersonsFilter
 
     public DateTime? DateOfBirth { get; set; }
 
+    public Guid[] PersonIds { get; set; } = new Guid[] { };
     public bool MustApplyFilter()
     {
         return
+            this.PersonIds.Length > 0 && this.PersonIds.All(e => !e.Equals(Guid.Empty)) ||
             this.PersonId.HasValue && (this.PersonId.Value != null) ||
             this.CompanyId.HasValue && (this.CompanyId.Value != null) ||
              this.DesignationId.HasValue && (this.DesignationId.Value > 0) ||
