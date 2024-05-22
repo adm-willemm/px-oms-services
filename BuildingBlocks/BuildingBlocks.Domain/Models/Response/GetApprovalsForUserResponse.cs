@@ -18,4 +18,8 @@ public class GetApprovalsForUserResponse
     public int ApprovalEvidenceStatusId { get; set; }
     public string ApprovalEvidenceStatusCode { get; set; }
     public string ApprovalEvidenceStatusDesc { get; set; }
+
+    public int EntityVersionId { get; set; }
+    public string EntityReferenceId { get; set; }
+    public string CompanyApprovalEntityCode { get; set; }
 }
