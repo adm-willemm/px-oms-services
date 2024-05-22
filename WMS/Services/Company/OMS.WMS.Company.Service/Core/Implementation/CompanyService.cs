@@ -123,16 +123,13 @@ public class CompanyService : ICompanyService
                 {
                     CompanyId = model.Id,
                     RetailerStatusId = 1,
-                    RetailerTypeId = 1,
                     RetailerId = retailerId.ToString().PadLeft(6, '0'),
                     Code = "000",
-                    OnlineTypeId = 3,
                     OnlinePriv = "000",
                     DepositAmount = 0,
 
                     CommissionClassId = 1,
-                    CashingTypeId = 1,
-                    MagisterialDistrictId = 1,
+                    CashingTypeId = 2,
                     ITCRiskTypeId = 1,
                     IsActive = false,
                     Created = model.Created,
