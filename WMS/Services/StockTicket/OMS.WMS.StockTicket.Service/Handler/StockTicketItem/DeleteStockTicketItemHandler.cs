@@ -36,7 +36,7 @@ namespace OMS.WMS.StockTicket.Service.Handler.StockTicketItem
                 return OMSResponse.CustomExistsResponse(query, "Could not find a Stock Ticket Linked to Item record to delete!");
 
             if (stockTicket.StockTicketStatusId != 1) //New
-                return OMSResponse.CustomExistsResponse(query, "Stock Ticket status needs to be New");
+                return OMSResponse.CustomResponse(false, query, "Stock Ticket status needs to be New");
 
             var result = await _stockTicketService.DeleteStockTicketItemAsync(instance.Id);
 
