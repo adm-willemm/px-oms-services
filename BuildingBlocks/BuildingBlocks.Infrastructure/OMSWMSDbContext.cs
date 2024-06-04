@@ -1122,6 +1122,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.ActionRequestUrl).HasMaxLength(250);
             entity.Property(e => e.CompanyApprovalEntityCode).HasMaxLength(20);
+            entity.Property(e => e.CompanyVersionId).HasDefaultValueSql("((1))");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.EntityReferenceId).HasMaxLength(100);
             entity.Property(e => e.EntityVersionId).HasDefaultValueSql("((1))");
@@ -1274,7 +1275,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();            
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -1729,7 +1730,6 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.ToTable("GroupOption");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasColumnType("datetime");
             entity.Property(e => e.Description).HasMaxLength(50);
@@ -2131,7 +2131,6 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.ToTable("KeyAccountOption");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasColumnType("datetime");
             entity.Property(e => e.Description).HasMaxLength(50);
@@ -2695,6 +2694,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.TerminalInstructionDate).HasColumnType("datetime");
+            entity.Property(e => e.WeeklySalesLimit).HasColumnType("numeric(18, 2)");
             entity.Property(e => e.mig_b2b_alias).HasMaxLength(20);
             entity.Property(e => e.mig_store_typ).HasMaxLength(50);
 
