@@ -1432,6 +1432,8 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
 
     public virtual DistrictDto? MagisterialDistrict { get; set; }
 
+    public decimal? WeeklySalesLimit { get; set; }
+
     //[JsonIgnore]
     //public ITCRiskTypeDto? ITCRiskType { get; set; } = null!;
 

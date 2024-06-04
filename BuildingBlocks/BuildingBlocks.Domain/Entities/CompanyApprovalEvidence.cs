@@ -35,6 +35,8 @@ public partial class CompanyApprovalEvidence
 
     public int EntityVersionId { get; set; }
 
+    public int CompanyVersionId { get; set; }
+
     public virtual ApprovalEvidenceStatus ApprovalEvidenceStatus { get; set; } = null!;
 
     public virtual ICollection<CompanyApprovalEvidenceStatusChange> CompanyApprovalEvidenceStatusChanges { get; } = new List<CompanyApprovalEvidenceStatusChange>();
