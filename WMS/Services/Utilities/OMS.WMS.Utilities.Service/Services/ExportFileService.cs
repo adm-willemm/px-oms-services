@@ -2,12 +2,15 @@
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.EntityFrameworkCore;
+using MongoDB.Driver.Core.Configuration;
 using Renci.SshNet;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
@@ -15,16 +18,12 @@ using System.Xml;
 namespace OMS.WMS.Utilities.Service.Services
 {
     public class ExportFileService : IExportFileService
-    {
-
-        private string _url = "";
-        private string _sFtpUser = "";
-        private string _sFtpPass = "";
-        private int _sFtpPort;
-        private string _path;
-        private string _privateKeyPath = "";
-
-        private string _taskUrl = "";
+    {                                               
+        private string _privateKeyPath = "";    
+        private string _connectionString;                
+        private bool UpdateRecord;
+        private string _fileName;
+        
 
         //Counters
         protected int ErrorCount = 0;
@@ -39,19 +38,22 @@ namespace OMS.WMS.Utilities.Service.Services
             _context = ctxt;
         }
 
-        public async Task<bool> ExportFile(string exportPath)
+        public async Task<bool> ExportFile(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _EnableLogging)
         {
+            Logging.LogFile = _LogFile;
+            Logging.EnableLogging = _EnableLogging;
+            Logging.LogPath = _LogPath;
 
-            string? connectionString = _context.Database.GetConnectionString();
-            if (connectionString.HasValue() && !string.IsNullOrWhiteSpace(connectionString))
+            Logging.LogMessage("Startng the export method");            
+            _connectionString = _context.Database.GetConnectionString();
+            
+            using (SqlDataAdapter adapter = new SqlDataAdapter())
             {
-                using (SqlDataAdapter adapter = new SqlDataAdapter())
-                {
-                    SqlCommand cmd = new SqlCommand();
-                    cmd.Connection = new SqlConnection();
-                    cmd.CommandTimeout = 0;
-                    cmd.Connection.ConnectionString = connectionString;
-                    cmd.CommandText = @"
+                SqlCommand cmd = new SqlCommand();
+                cmd.Connection = new SqlConnection();
+                cmd.CommandTimeout = 0;
+                cmd.Connection.ConnectionString = _connectionString;
+                cmd.CommandText = @"
                                 IF OBJECT_ID('tempdb..##temp1') IS NOT NULL
 	                            BEGIN
 		                            DROP TABLE ##temp1
@@ -63,29 +65,42 @@ namespace OMS.WMS.Utilities.Service.Services
 			                    SELECT DISTINCT compID into ##temp1 from @temp                                
                                 exec sp_FileExport";
 
-                    cmd.Connection.Open();
-                    XmlReader reader = cmd.ExecuteXmlReader();
-                    while (reader.Read())
-                    {
-                        //XElement testResult = (XElement)XElement.ReadFrom(reader);
-                        var xml = reader.ReadOuterXml();
-                        if (!string.IsNullOrEmpty(xml))
-                        {
-                            await File.AppendAllTextAsync(exportPath + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xml", xml.Insert(0, "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<!DOCTYPE Agents PUBLIC \"-//Batch Import//DTD Batch Import Configuration 1.0//EN\" \"wl-batch-import.dtd\">"));                            
-                        }
-                        else
-                            return false;
-                    }
+                cmd.Connection.Open();
+                XmlReader reader = cmd.ExecuteXmlReader();
 
+                while (reader.Read())
+                {
+                    //XElement testResult = (XElement)XElement.ReadFrom(reader);
+                    var xml = reader.ReadOuterXml();
+                    if (!string.IsNullOrEmpty(xml))
+                    {
+                        _fileName = _exportPath + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xml";
+                        File.AppendAllText(_fileName, xml.Insert(0, "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<!DOCTYPE Agents PUBLIC \"-//Batch Import//DTD Batch Import Configuration 1.0//EN\" \"wl-batch-import.dtd\">"));
+
+                        Logging.LogMessage("File created: Filename is " + Path.GetFileName(_fileName));
+                        UploadFile(_fileName, _SFTPHost, _SFTPUser, _SFTPP, _SFTPPath, _port);
+
+                        Logging.LogMessage("Uploading file " + Path.GetFullPath(_fileName));
+                        UpdateRecord = true;
+                    }
+                    else
+                    {
+                        Logging.LogMessage("Nothing to upload");
+                        return false;
+                    }
+                }
+
+                if (UpdateRecord)
+                {
                     List<Guid> companiesDone = new List<Guid>();
 
                     SqlCommand cmdSP = new SqlCommand();
                     cmdSP.Connection = new SqlConnection();
                     cmdSP.CommandTimeout = 0;
-                    cmdSP.Connection.ConnectionString = connectionString;// "Password=nrEN2VyCSsKs7ouLrz5UgPY;Persist Security Info=True;User ID=sa;Initial Catalog=PX_OMS_DEV;Data Source=10.141.20.202";
+                    cmdSP.Connection.ConnectionString = _connectionString;// "Password=nrEN2VyCSsKs7ouLrz5UgPY;Persist Security Info=True;User ID=sa;Initial Catalog=PX_OMS_DEV;Data Source=10.141.20.202";
 
                     cmdSP.CommandText =
-                        "SELECT DISTINCT compID FROM ##temp1";
+                        "SELECT DISTINCT a.CompanyId FROM crm.RetailerProfile RP JOIN ##Agent a on RP.RetailerId = a.outlet_id";
                     if (cmdSP.Connection.State != System.Data.ConnectionState.Open)
                     {
                         cmdSP.Connection.Open();
@@ -96,11 +111,16 @@ namespace OMS.WMS.Utilities.Service.Services
                     {
                         Guid company = sqlDataReader.GetGuid(0);
                         SaveCompany(company);
+                        companiesDone.Add(company);
 
+                        if (_EnableLogging)
+                            Logging.LogMessage("Updated company " + company.ToString());
                     }
-                    return true;
                 }
             }
+
+            if (!UpdateRecord)
+                Logging.LogMessage("Nothing to upload");
             return false;
         }
 
@@ -128,51 +148,69 @@ namespace OMS.WMS.Utilities.Service.Services
                 _context.SaveChanges();
             }
             return true;
-        }
+        }        
 
-        protected bool OpenConnection()
-        {
-
-            if (_sftpClient != null && _sftpClient.IsConnected) 
-                return _sftpClient.IsConnected;
-
-
-            _sftpClient = new SftpClient(_url, _sFtpPort, _sFtpUser, _sFtpPass);
-
-            _sftpClient.Connect();
-
-            return _sftpClient.IsConnected;
-        }
-
-        public void SetupSftpClient(string url, string sFtpUser, string sFtpPass, int sFtpPort, string privateKeyPath)
-        {
-            _url = url;
-            _sFtpUser = sFtpUser;
-            _sFtpPass = sFtpPass;
-            _sFtpPort = sFtpPort;           
-        }
-
-        public void UploadFile(string filePath, string sftpUploadPath)
-        {
-            if (!OpenConnection()) return;
-
-            FileInfo fileInfo = new FileInfo(filePath);
-
-            if (fileInfo.Exists && _sftpClient.IsConnected)
+        public bool UploadFile(string fileName, string host, string user, string pass, string uploadPath, int port)
+        {                              
+            //string key = ConfigurationManager.AppSettings["publicKeyFile"].ToString();
+            
+            using (SftpClient sftpClient = new SftpClient(GetSFTPConnection(host, user, port, pass)))
             {
-                using (var file = new FileStream(filePath, FileMode.Open))
+                Console.WriteLine("Connect to server");
+                sftpClient.Connect();
+                Console.WriteLine("Creating FileStream object to stream a file");
+                string workingDir = sftpClient.WorkingDirectory;
+                sftpClient.ChangeDirectory(uploadPath);
+                workingDir = sftpClient.WorkingDirectory;
+                using (FileStream fs = new FileStream(fileName, FileMode.Open))
                 {
-                    file.Position = 0;
-
-                    //var q = _sftpClient.ListDirectory("");
-
-                    _sftpClient.UploadFile(file, (string.IsNullOrEmpty(sftpUploadPath) ? "/in/" : sftpUploadPath) + fileInfo.Name);
-
-                    file.Close();
+                    sftpClient.BufferSize = 1024;
+                    sftpClient.UploadFile(fs, Path.GetFileName(fileName));
                 }
+                sftpClient.Dispose();
+                return true;
             }
-            else
-                throw new Exception("File does not exist or SFTP not connected");
+
+            return false;
+        }
+
+        private ConnectionInfo GetSFTPConnection(string host, string username, int port, string password)
+        {
+            var connectionInfo = new ConnectionInfo(host, username, new PasswordAuthenticationMethod(username, password));
+            return connectionInfo;
+        }
+
+        private AuthenticationMethod[] privateKeyObject(string username, string publicKeyPath)
+        {
+            PrivateKeyFile privateKeyFile = new PrivateKeyFile(publicKeyPath);
+            PrivateKeyAuthenticationMethod privateKeyAuthenticationMethod =
+               new PrivateKeyAuthenticationMethod(username, privateKeyFile);
+            return new AuthenticationMethod[]
+            {
+            privateKeyAuthenticationMethod
+            };
+        }        
+    }
+
+    public static class Logging
+    {
+        public static bool EnableLogging{get;set;}
+        public static string LogPath { get;set;}
+        public static string LogFile { get;set;}
+        public static void LogMessage(string message)
+        {
+            try
+            {
+                if (!Directory.Exists(Environment.CurrentDirectory + LogPath))
+                    Directory.CreateDirectory(Environment.CurrentDirectory + LogPath);
+
+                if (EnableLogging)
+                    File.AppendAllText(Environment.CurrentDirectory + LogPath + LogFile + DateTime.Now.ToString("yyyy-MM-dd") + ".log", "DateTime: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " " + message + Environment.NewLine);
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
         }
     }
 }
