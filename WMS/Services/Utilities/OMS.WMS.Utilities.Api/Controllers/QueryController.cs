@@ -27,12 +27,14 @@ namespace OMS.WMS.Utilities.Api.Controllers
 
         private readonly OMSWMSDbContext context;
         private readonly IMemoryCache cache;
+        private readonly IConfiguration configuration;
 
-        public QueryController(IMediator mediator,Data.OMSWMSDbContext dbctxt, IMemoryCache cche)
+        public QueryController(IMediator mediator,Data.OMSWMSDbContext dbctxt, IMemoryCache cche, IConfiguration _configuration)
         {                                        
             _mediator = mediator;
             context = dbctxt;
             cache = cche;
+            configuration = _configuration;
         }
         //public QueryController(
         //                Data.OMSWMSDbContext dbctxt,
@@ -169,9 +171,21 @@ namespace OMS.WMS.Utilities.Api.Controllers
             return StatusCode(response.ResponseCode, response);
         }
         [HttpPost("ExportFile")]
-        public async Task<IActionResult> ExportFile(string exportPath)
+        public async Task<IActionResult> ExportFile()
         {
-            var response = await _mediator.Send(new ExportFileCommand(exportPath));
+            string? ExportPath = configuration.GetValue<string>("FileExportConfiguration:ExportPath");
+            string? executionTime = configuration.GetValue<string>("FileExportConfiguration:ExecutionTime");
+            bool ExecuteOnStart = configuration.GetValue<bool>("FileExportConfiguration:ExecuteOnStart");
+            string? SFTPHost = configuration.GetValue<string>("FileExportConfiguration:SFTPHost");
+            string? SFTPUser = configuration.GetValue<string>("FileExportConfiguration:SFTPUser");
+            string? SFTPP = configuration.GetValue<string>("FileExportConfiguration:SFTPP");
+            string? SFTPPath = configuration.GetValue<string>("FileExportConfiguration:SFTPPath");            
+            string? LogPath = configuration.GetValue<string>("FileExportConfiguration:LogPath");
+            string? LogFile = configuration.GetValue<string>("FileExportConfiguration:LogFile");
+            int port = configuration.GetValue<int>("FileExportConfiguration:Port");
+            bool EnableLogging = configuration.GetValue<bool>("FileExportConfiguration:EnableLogging");
+
+            var response = await _mediator.Send(new ExportFileCommand(ExportPath,executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging));
             return StatusCode(response.ResponseCode, response);
         }
 
