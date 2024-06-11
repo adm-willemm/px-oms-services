@@ -25,7 +25,7 @@ public class RetailerController : ControllerBase
     [HttpGet, Route("GetRetailerProfileByRetailerId/{retailerId}")]
     public async Task<IActionResult> GetRetailerByRetailerId(string retailerId)
     {
-        var response = await _mediator.Send(new GetRetailerByRetailerIdQuery(retailerId));
+        var response = await _mediator.Send(new GetRetailerByRetailerIdQuery(retailerId));        
         return StatusCode(response.ResponseCode, response);
     }
   

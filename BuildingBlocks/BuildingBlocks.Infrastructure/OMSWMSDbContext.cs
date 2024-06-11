@@ -2694,7 +2694,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.TerminalInstructionDate).HasColumnType("datetime");
-            entity.Property(e => e.WeeklySalesLimit).HasColumnType("numeric(18, 2)");
+            entity.Property(e => e.WeeklySalesLimit).HasMaxLength(20);
             entity.Property(e => e.mig_b2b_alias).HasMaxLength(20);
             entity.Property(e => e.mig_store_typ).HasMaxLength(50);
 
