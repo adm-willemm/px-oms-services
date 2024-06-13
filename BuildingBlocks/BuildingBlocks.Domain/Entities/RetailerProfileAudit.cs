@@ -131,6 +131,7 @@ public partial class RetailerProfileAudit
 
     public bool? Prefunded { get; set; }
 
+    public string? WeeklySalesLimit { get; set; }
     public virtual CashingType? CashingType { get; set; }
 
     public virtual FinancialClass? FinancialClass { get; set; }

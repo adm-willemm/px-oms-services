@@ -127,7 +127,7 @@ public partial class RetailerProfile
 
     public bool? Prefunded { get; set; }
 
-    public decimal? WeeklySalesLimit { get; set; }
+    public string? WeeklySalesLimit { get; set; }
 
     public virtual CashingType? CashingType { get; set; }
 
