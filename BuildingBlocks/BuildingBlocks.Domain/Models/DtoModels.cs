@@ -694,6 +694,8 @@ public class CRMTeamDto : BaseDtoType<CRMTeamDto, Entities.CRMTeam>
 {
     public string? Description { get; set; }
 
+    public string? Email { get; set; }
+
     public IList<CRMCaseAssignedToTeamDto> CRMCaseAssignedToTeams { get; set; } = new List<CRMCaseAssignedToTeamDto>();
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
 }
