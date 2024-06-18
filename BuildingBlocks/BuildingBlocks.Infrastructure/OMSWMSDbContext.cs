@@ -931,6 +931,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(50);
+            entity.Property(e => e.Email).HasMaxLength(50);
 
             entity.HasMany(d => d.People).WithMany(p => p.CRMTeams)
                 .UsingEntity<Dictionary<string, object>>(
@@ -1275,7 +1276,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();            
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -2760,6 +2761,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.SalesClass).HasMaxLength(20);
             entity.Property(e => e.StoreType).HasMaxLength(100);
             entity.Property(e => e.TerminalInstructionDate).HasColumnType("datetime");
+            entity.Property(e => e.WeeklySalesLimit).HasMaxLength(20);
             entity.Property(e => e.mig_b2b_alias).HasMaxLength(20);
             entity.Property(e => e.mig_store_typ).HasMaxLength(50);
         });
