@@ -9,6 +9,8 @@ public partial class CRMTeam
 
     public string Description { get; set; } = null!;
 
+    public string? Email { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }
