@@ -27,6 +27,8 @@ public partial class Question
 
     public Guid? ModifiedBy { get; set; }
 
+    public bool? IsMedia { get; set; }
+
     public virtual ICollection<QuestionResponse> QuestionResponses { get; } = new List<QuestionResponse>();
 
     public virtual QuestionSection QuestionSection { get; set; } = null!;
