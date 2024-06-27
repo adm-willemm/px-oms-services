@@ -1,12 +1,21 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
+﻿using OMS.WMS.CaseManagement.Service.Contract;
+using OMS.WMS.Email.Service.Core.Interfaces;
+
+namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
 public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCommand, OMSResponse>
 {
     private readonly ICRMCaseService _crmCaseService;
 
-    public AssignCaseToTeamCommandHandler(ICRMCaseService crmCaseService)
+    private readonly IEmailService _emailService;
+
+    private readonly ICrmTeamService _crmTeamService;
+
+    public AssignCaseToTeamCommandHandler(ICRMCaseService crmCaseService, IEmailService emailService, ICrmTeamService crmTeamService)
     {
         _crmCaseService = crmCaseService;
+        _emailService = emailService;
+        _crmTeamService = crmTeamService;
     }
 
     public async Task<OMSResponse> Handle(AssignCaseToTeamCommand command, CancellationToken cancellationToken)
@@ -59,6 +68,23 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                     castedCase.CRMCaseStatusChanges.Add(statusChange);                    
                     operation = await _crmCaseService.UpdateCaseAssignedToTeamAsync(caseAssgnInput.Adapt(existingAssgn), castedCase);
                     operation.Message = "Case Successfully Reassigned to Team";
+
+                    var assignedteam = await _crmTeamService.GetCrmTeamByIdAsync(caseAssgnInput.AssignToTeamId);
+                    if (assignedteam != null)
+                    {
+                        if (assignedteam.Email != null)
+                        {
+                          var result =  await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                            {
+                                ToRecipient = assignedteam.Email,
+                                Subject = "Case Reassigned To Team",
+                                Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
+                                        + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+
+                          });
+                        }
+                    }
+
                     return OMSResponse.UpdateResponse(operation);
                 }
                 else
@@ -67,8 +93,26 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                     castedCase.CRMCaseStatusChanges.Add(statusChange);
                     castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                     await _crmCaseService.UpdateCaseAsync(castedCase);
+
+                    var assignedteam = await _crmTeamService.GetCrmTeamByIdAsync(caseAssgnInput.AssignToTeamId);
+                    if (assignedteam != null)
+                    {
+                        if (assignedteam.Email != null)
+                        {
+                            var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                            {
+                                ToRecipient = assignedteam.Email,
+                                Subject = "Case Reassigned To Team",
+                                Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
+                                        + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+
+                            });
+                        }
+                    }
+
                     return OMSResponse.UpdateResponse(new SpResponse() { Code = 200, Data = castedCase, Message = "Case Successfully Reassigned to Team", Success = true });
                 }
+
             }
             else
             {
@@ -76,6 +120,22 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                 castedCase.CRMCaseStatusChanges.Add(statusChange);
                 castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                 await _crmCaseService.UpdateCaseAsync(castedCase);
+
+                var assignedteam = await _crmTeamService.GetCrmTeamByIdAsync(caseAssgnInput.AssignToTeamId);
+                if (assignedteam != null)
+                {
+                    if (assignedteam.Email != null)
+                    {
+                        var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                        {
+                             ToRecipient = assignedteam.Email,
+                             Subject = "Case Assigned To Team",
+                             Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description  + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()+ "</br> " + "Assigned Team: " + assignedteam.Description
+
+                        });
+                    }
+                }
+                
                 return OMSResponse.UpdateResponse(new SpResponse() { Code = 200, Data = castedCase, Message = "Case Successfully Assigned to Team", Success = true });
             }
            
