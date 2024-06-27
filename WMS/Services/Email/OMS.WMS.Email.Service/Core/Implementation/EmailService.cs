@@ -127,7 +127,7 @@ namespace OMS.WMS.Email.Service.Core.Implementation
                 mailSendResult.Attach(Attachments);
 
             if (!string.IsNullOrEmpty(email.Template))
-                mailSendResult.UsingTemplate<SingleEmailModel>(email.Template, email);
+                mailSendResult.UsingTemplate(email.Template, email);
 
             var sendResult = await mailSendResult
                 .SendAsync();
