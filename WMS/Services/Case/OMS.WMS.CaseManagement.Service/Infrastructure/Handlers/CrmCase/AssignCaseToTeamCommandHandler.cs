@@ -78,7 +78,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                             {
                                 ToRecipient = assignedteam.Email,
                                 Subject = "Case Reassigned To Team",
-                                Body = "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
+                                Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
                                         + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
                           });
@@ -103,7 +103,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                             {
                                 ToRecipient = assignedteam.Email,
                                 Subject = "Case Reassigned To Team",
-                                Body = "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
+                                Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
                                         + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
                             });
@@ -130,7 +130,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                         {
                              ToRecipient = assignedteam.Email,
                              Subject = "Case Assigned To Team",
-                             Body = "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description  + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()+ "</br> " + "Assigned Team: " + assignedteam.Description
+                             Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description  + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()+ "</br> " + "Assigned Team: " + assignedteam.Description
 
                         });
                     }
