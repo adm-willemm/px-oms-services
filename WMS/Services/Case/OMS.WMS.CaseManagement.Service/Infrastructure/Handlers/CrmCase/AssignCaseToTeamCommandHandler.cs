@@ -103,10 +103,8 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                             {
                                 ToRecipient = assignedteam.Email,
                                 Subject = "Case Reassigned To Team",
-                                Template = "html",
                                 Body = "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
-                                        + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> ",
-                                FromEmail = "omsadmin@ithubalottery.co.za"
+                                        + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
                             });
                         }
@@ -132,9 +130,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                         {
                              ToRecipient = assignedteam.Email,
                              Subject = "Case Assigned To Team",
-                             Template = "html",
-                             Body = "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description  + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()+ "</br> " + "Assigned Team: " + assignedteam.Description,
-                             FromEmail = "omsadmin@ithubalottery.co.za" + "</br> "
+                             Body = "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description  + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()+ "</br> " + "Assigned Team: " + assignedteam.Description
 
                         });
                     }
