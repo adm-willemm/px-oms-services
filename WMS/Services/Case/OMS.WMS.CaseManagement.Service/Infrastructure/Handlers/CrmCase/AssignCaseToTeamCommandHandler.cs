@@ -81,7 +81,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                                 Template = "html",
                                 Body = "Case Reference No: " + castedCase.ReferenceNo + "\n" + "Description: " + castedCase.Description + "\n" + "Problem Detail: " + castedCase.ProblemDetail + "\n" + "Date Created: " + castedCase.Created.ToString()
                                         + "\n" + "Assigned Team: " + assignedteam.Description,
-                                FromEmail = "oms.ithubalottery.co.za"
+                                FromEmail = "omsadmin@ithubalottery.co.za"
 
                             });
                         }
@@ -108,7 +108,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                                 Template = "html",
                                 Body = "Case Reference No: " + castedCase.ReferenceNo + "\n" + "Description: " + castedCase.Description + "\n" + "Problem Detail: " + castedCase.ProblemDetail + "\n" + "Date Created: " + castedCase.Created.ToString()
                                         + "\n" + "Assigned Team: " + assignedteam.Description,
-                                FromEmail = "oms.ithubalottery.co.za"
+                                FromEmail = "omsadmin@ithubalottery.co.za"
 
                             });
                         }
@@ -135,9 +135,8 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                              ToRecipient = assignedteam.Email,
                              Subject = "Case Assigned To Team",
                              Template = "html",
-                             Body = "Case Reference No: " + castedCase.ReferenceNo + "\n" + "Description: " + castedCase.Description  + "\n" + "Problem Detail: " + castedCase.ProblemDetail + "\n" + "Date Created: " + castedCase.Created.ToString()
-                                    + "\n" + "Assigned Team: " + assignedteam.Description,
-                             FromEmail = "oms.ithubalottery.co.za"
+                             Body = "Case Reference No: " + castedCase.ReferenceNo + "\n" + "Description: " + castedCase.Description  + "\n" + "Problem Detail: " + castedCase.ProblemDetail + "\n" + "Date Created: " + castedCase.Created.ToString()+ "\n" + "Assigned Team: " + assignedteam.Description,
+                             FromEmail = "omsadmin@ithubalottery.co.za"
 
                         });
                     }

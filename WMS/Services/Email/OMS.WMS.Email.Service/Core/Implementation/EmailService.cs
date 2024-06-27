@@ -105,11 +105,14 @@ namespace OMS.WMS.Email.Service.Core.Implementation
 
             List<FluentEmail.Core.Models.Attachment> Attachments = new List<FluentEmail.Core.Models.Attachment>();
 
-            foreach (string attach in email.Attachments)
+            if (email.Attachments != null && email.Attachments.Length > 0)
             {
-                FluentEmail.Core.Models.Attachment attachment = new FluentEmail.Core.Models.Attachment();
-                attachment.Filename = attach;
-                Attachments.Add(attachment);
+                foreach (string attach in email.Attachments)
+                {
+                    FluentEmail.Core.Models.Attachment attachment = new FluentEmail.Core.Models.Attachment();
+                    attachment.Filename = attach;
+                    Attachments.Add(attachment);
+                }
             }
 
             var mailSendResult = _fluentEmailFactory.Create();
@@ -124,7 +127,7 @@ namespace OMS.WMS.Email.Service.Core.Implementation
                 mailSendResult.Attach(Attachments);
 
             if (!string.IsNullOrEmpty(email.Template))
-                mailSendResult.UsingTemplate(email.Template, email);
+                mailSendResult.UsingTemplate<SingleEmailModel>(email.Template, email);
 
             var sendResult = await mailSendResult
                 .SendAsync();
