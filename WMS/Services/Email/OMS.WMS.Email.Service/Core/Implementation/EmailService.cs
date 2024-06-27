@@ -120,7 +120,7 @@ namespace OMS.WMS.Email.Service.Core.Implementation
             mailSendResult
                 .To(email.ToRecipient)
                 .Subject(email.Subject)
-                .Body(email.Body)
+                .Body(email.Body, true)
                 .Attach(Attachments);
 
             if (email.Attachments != null && email.Attachments.Length > 0)
