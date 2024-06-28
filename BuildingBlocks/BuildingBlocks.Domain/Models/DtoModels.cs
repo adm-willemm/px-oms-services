@@ -1074,6 +1074,8 @@ public class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public string? EmployeeNumber { get; set; } = null!;
     public string? Department { get; set; } = null!;
     public Guid? ids_usr_sub { get; set; }
+    public string? EmailAddress { get; set;} = null!;
+    public string? ContactNumber { get; set;} = null!;
 
     [JsonIgnore]
     public DesignationDto? Designation { get; set; }
