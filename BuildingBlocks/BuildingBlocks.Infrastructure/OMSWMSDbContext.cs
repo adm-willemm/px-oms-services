@@ -164,6 +164,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<DocumentType> DocumentTypes { get; set; }
 
+    public virtual DbSet<EmailLog> EmailLogs { get; set; }
+
     public virtual DbSet<EventType> EventTypes { get; set; }
 
     public virtual DbSet<ExportHistory> ExportHistories { get; set; }
@@ -1276,7 +1278,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();          
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -1687,6 +1689,14 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(50);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<EmailLog>(entity =>
+        {
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.From).HasMaxLength(120);
+            entity.Property(e => e.Status).HasMaxLength(20);
+            entity.Property(e => e.Subject).HasMaxLength(150);
         });
 
         modelBuilder.Entity<EventType>(entity =>
@@ -2180,9 +2190,11 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("Person", "crm");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
+            entity.Property(e => e.ContactNumber).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.DOB).HasColumnType("datetime");
             entity.Property(e => e.Department).HasMaxLength(50);
+            entity.Property(e => e.EmailAddress).HasMaxLength(150);
             entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
             entity.Property(e => e.FirstName).HasMaxLength(100);
             entity.Property(e => e.IDNumber).HasMaxLength(50);

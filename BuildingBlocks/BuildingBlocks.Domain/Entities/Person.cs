@@ -61,6 +61,10 @@ public partial class Person
 
     public Guid? ModifiedBy { get; set; }
 
+    public string? EmailAddress { get; set; }
+
+    public string? ContactNumber { get; set; }
+
     public virtual ICollection<Address> Addresses { get; } = new List<Address>();
 
     public virtual ICollection<ApprovalPerson> ApprovalPeople { get; } = new List<ApprovalPerson>();
