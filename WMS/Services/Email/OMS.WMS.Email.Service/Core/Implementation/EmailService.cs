@@ -1,8 +1,11 @@
 ﻿using Azure.Core;
+using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using FluentEmail.Core;
 using MediatR;
+using MongoDB.Bson;
 using OMS.WMS.Data;
 using OMS.WMS.Email.Data;
 using OMS.WMS.Email.Service.Command;
@@ -14,6 +17,7 @@ using System.IO.Pipelines;
 using System.Linq;
 using System.Net.Mail;
 using System.Runtime.CompilerServices;
+using System.Runtime.Intrinsics.Arm;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -25,12 +29,14 @@ namespace OMS.WMS.Email.Service.Core.Implementation
 
         private readonly IFluentEmail _fluentEmail;
         private readonly IFluentEmailFactory _fluentEmailFactory;
-        public EmailService(IFluentEmail fluentEmail, IFluentEmailFactory fluentEmailFactory)
+        private readonly IRepositoryService<EmailLog> _emailLogRepository;
+        public EmailService(IFluentEmail fluentEmail, IFluentEmailFactory fluentEmailFactory, IRepositoryService<EmailLog> emailLogRepository)
         {
             _fluentEmail = fluentEmail
             ?? throw new ArgumentNullException(nameof(fluentEmail));
             _fluentEmailFactory = fluentEmailFactory
                 ?? throw new ArgumentNullException(nameof(fluentEmailFactory));
+            _emailLogRepository = emailLogRepository;
         }
 
         public async Task<bool> SendBulkEmail(EmailModel email)
@@ -132,23 +138,34 @@ namespace OMS.WMS.Email.Service.Core.Implementation
             var sendResult = await mailSendResult
                 .SendAsync();
 
+
+            var emailAuditLog = new EmailLog
+            {
+                Id = Guid.NewGuid(),
+                CC = email.ToRecipient,
+                Subject = email.Subject,
+                EmailBody = email.Body,
+                Template = email.Template,
+                From = (email.FromEmail != null)? email.FromEmail : mailSendResult.Data.FromAddress.ToString(),
+            };
+            
             if (sendResult.Successful)
             {
-                await SaveAuditTrail(email.Body, email.FromEmail, string.Empty, email.ToRecipient, email.Subject, "Successful", email.Template);
+                emailAuditLog.Status = "Successful";
+                await _emailLogRepository.InsertAsync(emailAuditLog);
                 returnVal = true;
             }
             else
             {
                 StringBuilder sbErrors = new StringBuilder();
-
                 foreach(string e in sendResult.ErrorMessages)
                     sbErrors.Append(e);
-                await SaveAuditTrail(email.Body, email.FromEmail, string.Empty, email.ToRecipient, email.Subject, sbErrors.ToString(), email.Template);
 
+                emailAuditLog.Status = sbErrors.ToString();
+
+                await _emailLogRepository.InsertAsync(emailAuditLog);
                 throw new Exception("Mail could not be sent: " + sendResult.ErrorMessages);
             }
-                
-
             return returnVal;
         }
 
