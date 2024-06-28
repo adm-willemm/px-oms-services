@@ -1,9 +1,12 @@
 ﻿
+using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
+using OMS.WMS.CaseManagement.Service.Contract;
 using OMS.WMS.CaseManagement.Service.Filters;
 using OMS.WMS.Data;
+using OMS.WMS.Email.Service.Core.Interfaces;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -16,13 +19,17 @@ public sealed class CRMCaseService : ICRMCaseService
     private readonly IRepositoryService<CRMCaseStatusChange> _caseStatusChangeRepository;
     private readonly IRepositoryService<CRMCaseDocument> _caseDocumentRepository;
     private readonly IRepositoryService<Person> _personRepository;
+    private readonly IEmailService _emailService;
+    private readonly IRepositoryService<CRMTeam> _crmTeamRepository;
 
     public CRMCaseService(OMSWMSDbContext context, IRepositoryService<CRMCase> caseRepository, 
         IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, 
         IRepositoryService<CRMCaseAssignedToUser> caseAssignedToUserRepository, 
         IRepositoryService<CRMCaseStatusChange> caseStatusChangeRepository,
         IRepositoryService<CRMCaseDocument> caseDocumentRepository,
-        IRepositoryService<Person> personRepository)
+        IRepositoryService<Person> personRepository,
+        IEmailService emailService,
+        IRepositoryService<CRMTeam> crmTeamRepository)
     {
         _context = context;
         _caseRepository = caseRepository;
@@ -31,6 +38,8 @@ public sealed class CRMCaseService : ICRMCaseService
         _caseStatusChangeRepository = caseStatusChangeRepository;
         _caseDocumentRepository = caseDocumentRepository;
         _personRepository = personRepository;
+        _emailService = emailService;
+        _crmTeamRepository = crmTeamRepository;
     }
 
     #region Case
@@ -52,6 +61,25 @@ public sealed class CRMCaseService : ICRMCaseService
 
         await _context.CRMCases.AddAsync(crmCase);
         await _context.SaveChangesAsync();
+
+        if (crmCase.CRMCaseAssignedToTeam != null)
+        {
+            var assignedteam = await _crmTeamRepository.GetByKeyAsync(c=> c.Id == crmCase.CRMCaseAssignedToTeam.CRMTeamId);
+            if (assignedteam != null)
+            {
+                if (assignedteam.Email != null)
+                {
+                    var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                    {
+                        ToRecipient = assignedteam.Email,
+                        Subject = "Case Assigned To Team",
+                        Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + crmCase.ReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> " + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + crmCase.Created.ToString()
+                                  + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+
+                    });
+                }
+            }
+        }
 
         return crmCase;
     }

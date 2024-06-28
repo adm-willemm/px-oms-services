@@ -5,6 +5,8 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.CaseManagement.Service.Filters;
+using OMS.WMS.Data;
+using OMS.WMS.Email.Service.Core.Interfaces;
 using System.Linq;
 using System.Runtime.Intrinsics.Arm;
 
@@ -12,6 +14,7 @@ namespace OMS.WMS.CaseManagement.Service.Service;
 
 public sealed class JobCardService : IJobCardService   
 {
+    private readonly OMSWMSDbContext _context;
     private readonly IRepositoryService<JobCard> _jobCardRepository;
     private readonly IRepositoryService<JobCardCaseDetail> _jobCardCaseDetailRepository;
     private readonly IRepositoryService<JobCardStatusChange> _jobCardStatusChangeRepository;
@@ -19,14 +22,16 @@ public sealed class JobCardService : IJobCardService
     private readonly IRepositoryService<CRMCase> _crmCaseRepository;
     private readonly IRepositoryService<Address> _addressRepository;
     private readonly IRepositoryService<Person> _personRepository;
+    private readonly IEmailService _emailService;
 
 
 
-    public JobCardService(IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
+    public JobCardService(OMSWMSDbContext context, IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
         IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository, IRepositoryService<JobCardOperatingTime> jobCardOperatingTimeRepository,
         IRepositoryService<CRMCase> crmCaseRepository, IRepositoryService<Address> addressRepository,
-        IRepositoryService<Person> personRepository)
+        IRepositoryService<Person> personRepository, IEmailService emailService)
     {
+        _context = context;
         _jobCardRepository = jobCardRepository;
         _jobCardCaseDetailRepository = jobCardCaseDetailRepository;
         _jobCardStatusChangeRepository = jobCardStatusChangeRepository;
@@ -34,6 +39,7 @@ public sealed class JobCardService : IJobCardService
         _crmCaseRepository = crmCaseRepository;
         _addressRepository = addressRepository;
         _personRepository = personRepository;
+        _emailService = emailService;
     }
 
     #region JobCard 
@@ -106,6 +112,25 @@ public sealed class JobCardService : IJobCardService
             };
 
             _ = await _jobCardStatusChangeRepository.InsertAsync(statusChange);
+
+            if (jobCard.AssignedToId != null)
+            {
+                var assignedPerson = await _personRepository.GetByKeyAsync(c=> c.Id == jobCard.AssignedToId.Value);
+                if (assignedPerson != null)
+                {
+                    if (assignedPerson.EmailAddress != null)
+                    {
+                        var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                        {
+                            ToRecipient = assignedPerson.EmailAddress,
+                            Subject = "Job Card Assigned To FA",
+                            Body = "<b>OMS Job Card:</b>" + "</br> " + "Reference No: " + crmCase.ReferenceNo + "</br> " + "Customer Reference No: " + crmCase.CustReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> "
+                            + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + jobCard.Created.ToString() + "</br> " + "Assigned To: " + assignedPerson.FirstName + " " + assignedPerson.Surname
+
+                        });
+                    }
+                }
+            }
         }
         else
         {
@@ -117,10 +142,38 @@ public sealed class JobCardService : IJobCardService
 
     public async Task<SpResponse> UpdateJobCardAsync(JobCard jobCard)  
     {
-
+        bool assignmentChanged = false;
         jobCard.Modified = DateTimeOffset.Now;
 
+        var savedJobCard = await _context.JobCards.Include(c=> c.JobCardCaseDetail).AsNoTracking().FirstOrDefaultAsync(c=> c.Id == jobCard.Id);       
+        if (savedJobCard.AssignedToId != jobCard.AssignedToId)
+        {
+            assignmentChanged = true;
+        }
+
         var result = await _jobCardRepository.UpdateEntityAsync(jobCard);
+
+        if (assignmentChanged)
+        {
+            if (jobCard.AssignedToId != null)
+            {
+                var assignedPerson = await _personRepository.GetByKeyAsync(c => c.Id == jobCard.AssignedToId.Value);
+                if (assignedPerson != null)
+                {
+                    if (assignedPerson.EmailAddress != null)
+                    {
+                        var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                        {
+                            ToRecipient = assignedPerson.EmailAddress,
+                            Subject = "Job Card Assigned To FA",
+                            Body = "<b>OMS Job Card:</b>" + "</br> " + "Reference No: " + savedJobCard.JobCardCaseDetail.ReferenceNo + "</br> " + "Customer Reference No: " + savedJobCard.JobCardCaseDetail.CustReferenceNo + "</br> " + "Description: " + savedJobCard.JobCardCaseDetail.Description + "</br> "
+                            + "Problem Detail: " + savedJobCard.JobCardCaseDetail.ProblemDetail + "</br> " + "Date Created: " + savedJobCard.Created.ToString() + "</br> " + "Assigned To: " + assignedPerson.FirstName + " " + assignedPerson.Surname
+
+                        });
+                    }
+                }
+            }
+        }
 
         return result.GetSpUpdateResponse<JobCard>();
     }
