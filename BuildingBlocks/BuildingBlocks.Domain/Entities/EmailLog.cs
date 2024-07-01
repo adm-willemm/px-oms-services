@@ -11,6 +11,8 @@ public partial class EmailLog
 
     public string From { get; set; } = null!;
 
+    public string? To { get; set; }
+
     public string? CC { get; set; }
 
     public string? Subject { get; set; }

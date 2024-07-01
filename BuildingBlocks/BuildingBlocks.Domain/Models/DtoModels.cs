@@ -939,6 +939,8 @@ public class JobCardDto : BaseDtoType<JobCardDto, Entities.JobCard>
     public Guid? AssignedToId { get; set; }
 
     [JsonIgnore]
+    public PersonDto? AssignedTo { get; set; } = null!;
+    [JsonIgnore]
     public CRMCaseDto? CRMCase { get; set; } = null!;
     [JsonIgnore]
     public JobCardStatusDto? CurrentStatus { get; set; } = null!;
@@ -1091,6 +1093,9 @@ public class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public IList<CompanyDto> PersonCompanyAccess { get; } = new List<CompanyDto>();
     [JsonIgnore]
     public IList<WarehouseDto> PersonWarehouseAccess { get; } = new List<WarehouseDto>();
+
+    [JsonIgnore]
+    public IList<JobCardDto> JobCards { get; } = new List<JobCardDto>();
 }
 public class PhotoDto : BaseDtoType<PhotoDto, Entities.Photo>
 {

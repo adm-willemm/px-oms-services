@@ -1278,7 +1278,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();          
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -1951,6 +1951,10 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.AssignedTo).WithMany(p => p.JobCards)
+                .HasForeignKey(d => d.AssignedToId)
+                .HasConstraintName("FK_JobCard_Person");
 
             entity.HasOne(d => d.CRMCase).WithMany(p => p.JobCards)
                 .HasForeignKey(d => d.CRMCaseId)
