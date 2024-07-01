@@ -15,13 +15,12 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetAllCRMCasesQuery,
     public async Task<OMSResponse> Handle(GetAllCRMCasesQuery query, CancellationToken token)
     {
         var crmPaginatedData = new CrmCaseOutputPaginatedData();
-        var data = await _crmCaseService.GetCasesByFilterAsync(query.pagination, query.Filter, token);
-        var mappedData = data.EntityData.Adapt(crmPaginatedData.CrmCaseData);        
+        var data = await _crmCaseService.GetCasesByFilterAsync(query.pagination, query.Filter, token);       
         
         return OMSResponse.CustomExistsResponse(
                     new
                     {
-                        Data = mappedData,
+                        Data = data.EntityData,
                         CurrentPage = query.pagination.Page,
                         PageSize = query.pagination.PageSize,
                         OrderBy = query.pagination.SortBy,
