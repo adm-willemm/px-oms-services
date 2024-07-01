@@ -9,6 +9,8 @@ public partial class CRMCaseAssignedToTeam
 
     public Guid CRMTeamId { get; set; }
 
+    public DateTimeOffset? Created { get; set; }
+
     public virtual CRMCase CRMCase { get; set; } = null!;
 
     public virtual CRMTeam CRMTeam { get; set; } = null!;

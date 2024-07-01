@@ -27,6 +27,8 @@ public partial class JobCard
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual Person? AssignedTo { get; set; }
+
     public virtual CRMCase CRMCase { get; set; } = null!;
 
     public virtual JobCardStatus CurrentStatus { get; set; } = null!;
