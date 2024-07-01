@@ -24,6 +24,8 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public Guid CreatedBy { get; set; }
         public DateTimeOffset? Modified { get; set; }
         public Guid? ModifiedBy { get; set; }
+
+        public virtual Person? AssignedTo { get; set; }
         public virtual CrmJobCardStatus? CurrentStatus { get; set; }
         public virtual CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
         public virtual CrmJobCardType? JobCardType { get; set; }

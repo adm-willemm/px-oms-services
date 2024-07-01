@@ -129,7 +129,8 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                .Map(dest => dest.CurrentStatus, src => src.CurrentStatus)
                .Map(dest => dest.JobCardStatusChanges, src => src.JobCardStatusChanges)
                .Map(dest => dest.JobCardOperatingTimes, src => src.JobCardOperatingTimes)
-               .Map(dest => dest.JobCardStatusChanges, src => src.JobCardStatusChanges);
+               .Map(dest => dest.JobCardStatusChanges, src => src.JobCardStatusChanges)
+               .Map(dest => dest.AssignedTo, src => src.AssignedTo);
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
