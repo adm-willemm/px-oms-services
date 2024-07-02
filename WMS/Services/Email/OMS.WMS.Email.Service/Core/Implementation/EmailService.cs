@@ -142,6 +142,7 @@ namespace OMS.WMS.Email.Service.Core.Implementation
             var emailAuditLog = new EmailLog
             {
                 Id = Guid.NewGuid(),
+                To = email.ToRecipient,
                 CC = email.ToRecipient,
                 Subject = email.Subject,
                 EmailBody = email.Body,

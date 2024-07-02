@@ -38,7 +38,9 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
             castedCase.CRMCaseAssignedToUser = new CRMCaseAssignedToUser
             {
                 CRMCaseId = caseAssgnInput.CaseId,
-                PersonId = caseAssgnInput.AssignToUserId
+                PersonId = caseAssgnInput.AssignToUserId,
+                Created = DateTimeOffset.Now
+
             };
 
             var statusChange = new CRMCaseStatusChange
@@ -74,7 +76,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
             {
                 var newCRMCaseAssignedToUser = new CRMCaseAssignedToUser()
                 {
-                   CRMCaseId = caseAssgnInput.CaseId, PersonId = caseAssgnInput.AssignToUserId
+                   CRMCaseId = caseAssgnInput.CaseId, PersonId = caseAssgnInput.AssignToUserId, Created = DateTimeOffset.Now
                 };
 
                 operation = await _crmCaseService.AddCaseAssignedToUserAsync(newCRMCaseAssignedToUser, castedCase);

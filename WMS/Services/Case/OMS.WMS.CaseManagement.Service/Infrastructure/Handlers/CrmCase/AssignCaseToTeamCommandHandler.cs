@@ -39,6 +39,7 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
             else if(existingAssgn != null && existingAssgn.CRMCaseId == caseAssgnInput.CaseId)
             {
                 existingAssgn.CRMTeamId = caseAssgnInput.AssignToTeamId;
+                existingAssgn.Created = DateTimeOffset.Now;
                 castedCase.CRMCaseStatusId = 12;
             }
              
@@ -46,7 +47,8 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
             castedCase.CRMCaseAssignedToTeam = new CRMCaseAssignedToTeam
             {
                 CRMCaseId = caseAssgnInput.CaseId,
-                CRMTeamId = caseAssgnInput.AssignToTeamId
+                CRMTeamId = caseAssgnInput.AssignToTeamId,
+                Created = DateTimeOffset.Now
             };
 
             var statusChange = new CRMCaseStatusChange
