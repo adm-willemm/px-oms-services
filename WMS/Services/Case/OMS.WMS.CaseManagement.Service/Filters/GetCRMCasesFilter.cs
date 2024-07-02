@@ -32,11 +32,14 @@ public class GetCRMCasesFilter
 
     public string AssignedToUserPassportNumber { get; set; } = "";
 
+    public Guid? AssignedByMeToFA { get; set; } = Guid.Empty;
+
     public bool MustApplyFilter()
     {
         return
             this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
             this.AssignedToTeamId.HasValue && (this.AssignedToTeamId.Value != Guid.Empty) ||
+             this.AssignedByMeToFA.HasValue && (this.AssignedByMeToFA.Value != Guid.Empty) ||
             this.IsActive.HasValue ||
             !string.IsNullOrEmpty(this.TradingAs) ||
             !string.IsNullOrEmpty(this.AssignedToUserFirstName) ||
