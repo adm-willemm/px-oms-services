@@ -59,7 +59,10 @@ public sealed class CRMCaseService : ICRMCaseService
         crmCase.Created = DateTimeOffset.Now;
         crmCase.Modified = DateTimeOffset.Now;
 
-        await _context.CRMCases.AddAsync(crmCase);
+        if (crmCase.CRMCaseAssignedToTeam != null)
+            crmCase.CRMCaseAssignedToTeam.Created = DateTimeOffset.Now;
+
+            await _context.CRMCases.AddAsync(crmCase);
         await _context.SaveChangesAsync();
 
         if (crmCase.CRMCaseAssignedToTeam != null)
@@ -367,6 +370,7 @@ public sealed class CRMCaseService : ICRMCaseService
     }
     public async Task<SpResponse> UpdateCaseAssignedToTeamAsync(CRMCaseAssignedToTeam assignedToTeam, CRMCase crmCase)
     {
+        assignedToTeam.Created = DateTime.UtcNow;
         var result = await _caseAssignedToTeamRepository.UpdateEntityAsync(assignedToTeam);
         return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.Value.ToEnumString<CrmCaseStatusEnum>());
     }
