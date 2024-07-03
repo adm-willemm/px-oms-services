@@ -224,7 +224,7 @@ public sealed class CRMCaseService : ICRMCaseService
         return await _caseRepository.GetPagedAsync(
                             pagination, query_filter,
                             query => query.ExtendCRMCaseIncludes(),
-                            pagination.SortBy, token);
+                           ((pagination.SortBy != string.Empty) ? pagination.SortBy : "Created|desc"), token);
     }
 
     public async Task<PageData<CRMCaseDocument>> GetAllCRMCaseDocuments(PaginationModel pagination, GetCRMDocumentFilter filter, CancellationToken token = default)

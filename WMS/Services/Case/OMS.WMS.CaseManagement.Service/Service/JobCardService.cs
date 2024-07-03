@@ -348,7 +348,7 @@ public sealed class JobCardService : IJobCardService
                                               .Include(e => e.CurrentStatus)
                                               .Include(e => e.JobCardOperatingTimes).ThenInclude(a => a.JobCardStatus)
                                               .Include(e => e.AssignedTo),
-                                Pagination.SortBy, token);
+                                ((Pagination.SortBy != string.Empty) ? Pagination.SortBy : "Created|desc"), token);
     }
 
     private static Expression<Func<JobCard, bool>> BuildFilterParams(GetJobCardsFilter filter, List<Guid> listOfPersonIds)
