@@ -417,11 +417,13 @@ public sealed class CRMCaseService : ICRMCaseService
 
     public async Task<SpResponse> AddCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase)
     {
+        assignedToUser.Created = DateTime.UtcNow;
         var result = await _caseAssignedToUserRepository.CreateAsync(assignedToUser);
         return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.Value.ToEnumString<CrmCaseStatusEnum>());
     }
     public async Task<SpResponse> UpdateCaseAssignedToUserAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase)
     {
+        assignedToUser.Created = DateTime.UtcNow;
         var result = await _caseAssignedToUserRepository.UpdateEntityAsync(assignedToUser);
         return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.Value.ToEnumString<CrmCaseStatusEnum>());
     }
