@@ -499,7 +499,7 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public string ReferenceNo { get; set; } = null!;
 
-    public string? CustReferenceNo { get; set; };
+    public string? CustReferenceNo { get; set; }
 
     public string Description { get; set; } = null!;
 
