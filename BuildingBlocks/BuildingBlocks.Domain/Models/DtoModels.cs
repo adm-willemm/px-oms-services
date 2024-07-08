@@ -147,6 +147,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     public string CompanyName { get; set; } = null!;
     public string? TradingAs { get; set; }
     public Guid? RegionId { get; set; }
+    public Guid? SalesPersonId { get; set; }
     public int? RouteId { get; set; }
     public string? RefCompanyId { get; set; }
     public int? BusinessCategoryId { get; set; }
