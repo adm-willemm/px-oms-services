@@ -363,7 +363,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Workflow> Workflows { get; set; }
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
-
+  
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AccountingPeriod>(entity =>
@@ -643,6 +643,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.CustReferenceNo)
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
+            entity.Property(e => e.CustomerContactNumber).HasMaxLength(20);
+            entity.Property(e => e.CustomerFullName).HasMaxLength(50);
             entity.Property(e => e.Description).HasMaxLength(150);
             entity.Property(e => e.MTTCLS).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.MTTRES).HasDefaultValueSql("((0.00))");
@@ -1277,8 +1279,8 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
-
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
+            
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();          
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>

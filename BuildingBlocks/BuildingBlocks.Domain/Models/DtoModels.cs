@@ -519,6 +519,9 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
     public double MTTCLS { get; set; }
 
     public double MTTVRFY { get; set; }
+    public string? CustomerFullName { get; set; } = null!;
+
+    public string? CustomerContactNumber { get; set; } = null!;
 
     [JsonIgnore]
     public CRMCaseAssignedToTeamDto? CRMCaseAssignedToTeam { get; set; }

@@ -69,6 +69,10 @@ public partial class CRMCase
 
     public Guid? ModifiedBy { get; set; }
 
+    public string? CustomerFullName { get; set; }
+
+    public string? CustomerContactNumber { get; set; }
+
     public virtual CRMCaseAssignedToTeam? CRMCaseAssignedToTeam { get; set; }
 
     public virtual CRMCaseAssignedToUser? CRMCaseAssignedToUser { get; set; }
