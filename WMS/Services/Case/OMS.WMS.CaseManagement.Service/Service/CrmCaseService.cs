@@ -205,7 +205,7 @@ public sealed class CRMCaseService : ICRMCaseService
             if (filter.AssignedByMeToFA.HasValue && filter.AssignedByMeToFA.Value != Guid.Empty)
             {
 
-                var crmCaseStatusChanges = await _caseStatusChangeRepository.GetAsync(c=> c.CreatedBy == filter.AssignedByMeToFA.Value && (c.CRMCaseStatus.Code == "ASS" && c.CRMCaseStatus.Code == "REAS"));
+                var crmCaseStatusChanges = await _caseStatusChangeRepository.GetAsync(c=> c.CreatedBy == filter.AssignedByMeToFA.Value && (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS"));
                 
                 if (crmCaseStatusChanges != null)
                 {
@@ -310,6 +310,10 @@ public sealed class CRMCaseService : ICRMCaseService
             {
                 predicate = predicate.And(e => listOfPersonIds.Contains(e.CRMCaseAssignedToUser.PersonId));
             }
+            else
+            {
+                predicate = predicate.And(e => e.Id == Guid.Empty);
+            }
         }
 
         if (filter.AssignedToTeamId.HasValue && filter.AssignedToTeamId.Value != Guid.Empty)
@@ -322,6 +326,10 @@ public sealed class CRMCaseService : ICRMCaseService
             if (listOfAssignedByMeCasesIds != null && listOfAssignedByMeCasesIds.Count > 0)
             {
                 predicate = predicate.And(e => listOfAssignedByMeCasesIds.Contains(e.Id));
+            }
+            else
+            {
+                predicate = predicate.And(e => e.Id == Guid.Empty);
             }
         }
 
