@@ -500,7 +500,7 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public string ReferenceNo { get; set; } = null!;
 
-    public string CustReferenceNo { get; set; } = null!;
+    public string? CustReferenceNo { get; set; };
 
     public string Description { get; set; } = null!;
 
@@ -520,6 +520,9 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
     public double MTTCLS { get; set; }
 
     public double MTTVRFY { get; set; }
+    public string? CustomerFullName { get; set; } = null!;
+
+    public string? CustomerContactNumber { get; set; } = null!;
 
     [JsonIgnore]
     public CRMCaseAssignedToTeamDto? CRMCaseAssignedToTeam { get; set; }
