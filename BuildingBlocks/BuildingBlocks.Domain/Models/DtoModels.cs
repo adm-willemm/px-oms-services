@@ -1229,6 +1229,7 @@ public class QuestionDto : BaseDtoType<QuestionDto, Entities.Question>
     public int QuestionSectionId { get; set; }
     public string Description { get; set; } = null!;
     public int SortId { get; set; }
+    public bool IsMedia { get; set; } = false!;
 
     [JsonIgnore]
     public List<QuestionResponseDto> QuestionResponses { get; set; } = new List<QuestionResponseDto>();
