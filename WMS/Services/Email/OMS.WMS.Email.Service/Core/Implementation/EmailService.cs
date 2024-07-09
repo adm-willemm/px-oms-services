@@ -105,7 +105,7 @@ namespace OMS.WMS.Email.Service.Core.Implementation
             return returnVal;
         }
 
-        public async Task<bool> SendEmail(SingleEmailModel email)
+        public async Task<bool> SendEmail(SingleEmailModel email, EmailDataModel? emailDataModel = null)
         {
             bool returnVal = false;
 
@@ -122,6 +122,11 @@ namespace OMS.WMS.Email.Service.Core.Implementation
             }
 
             var mailSendResult = _fluentEmailFactory.Create();
+
+            if (emailDataModel != null)
+            {
+                email.Body = await this.ConvertHTMLMailAsync(emailDataModel);
+            }
 
             mailSendResult
                 .To(email.ToRecipient)
@@ -168,6 +173,28 @@ namespace OMS.WMS.Email.Service.Core.Implementation
                 throw new Exception("Mail could not be sent: " + sendResult.ErrorMessages);
             }
             return returnVal;
+        }
+
+        private async Task<string> ConvertHTMLMailAsync(EmailDataModel emailDataModel)
+        {
+            string bodyMailText = string.Empty;
+            string filePath = (emailDataModel.TemplateName == "CRMCaseAssignedToTeam") ? Path.Combine(Directory.GetCurrentDirectory(), "Templates", "CRMCaseAssignedToTeam.html") : Path.Combine(Directory.GetCurrentDirectory(), "Templates", "CRMCaseAssignedToFA.html");
+            StreamReader str = new StreamReader(filePath);
+            bodyMailText = await str.ReadToEndAsync();
+            str.Close();
+
+
+            if (emailDataModel.TemplateName == "CRMCaseAssignedToTeam")
+            {
+                bodyMailText = bodyMailText.Replace("[caseReferenceNo]", emailDataModel.CaseReferenceNo).Replace("[description]", emailDataModel.Description)
+                    .Replace("[problemDetail]", emailDataModel.ProblemDetail).Replace("[dateLogged]", emailDataModel.DateLogged).Replace("[assignedTeam]", emailDataModel.AssignedTeam);
+            }
+            else if (emailDataModel.TemplateName == "CRMCaseAssignedToFA")
+            {
+                bodyMailText = bodyMailText.Replace("[referenceNo]", emailDataModel.ReferenceNo).Replace("[caseReferenceNo]", emailDataModel.CaseReferenceNo).Replace("[description]", emailDataModel.Description)
+                   .Replace("[problemDetail]", emailDataModel.ProblemDetail).Replace("[dateLogged]", emailDataModel.DateLogged).Replace("[assignedFA]", emailDataModel.AssignedToFA);
+            }
+            return bodyMailText;
         }
 
         private async Task<bool> SaveAuditTrail(string emailBody, string from, string cc, string to, string subject, string status, string template)
