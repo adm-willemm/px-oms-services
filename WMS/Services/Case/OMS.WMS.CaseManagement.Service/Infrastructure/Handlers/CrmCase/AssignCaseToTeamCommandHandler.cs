@@ -1,4 +1,5 @@
-﻿using OMS.WMS.CaseManagement.Service.Contract;
+﻿using BuildingBlocks.Domain.Entities;
+using OMS.WMS.CaseManagement.Service.Contract;
 using OMS.WMS.Email.Service.Core.Interfaces;
 
 namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
@@ -76,14 +77,24 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                     {
                         if (assignedteam.Email != null)
                         {
-                          var result =  await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                            var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
                             {
                                 ToRecipient = assignedteam.Email,
-                                Subject = "Case Reassigned To Team",
-                                Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
-                                        + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+                                Subject = "Case Reassigned To Team"//,
+                                                                   //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
+                                                                   // + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
-                          });
+
+                            }, new Email.Data.EmailDataModel()
+                            {
+                                CaseReferenceNo = castedCase.ReferenceNo,
+                                CaseId = castedCase.Id.ToString(),
+                                Description = castedCase.Description,
+                                ProblemDetail = castedCase.ProblemDetail,
+                                DateLogged = castedCase.Created.ToString(),
+                                AssignedTeam = assignedteam.Description,
+                                TemplateName = "CRMCaseAssignedToTeam"
+                            });
                         }
                     }
 
@@ -105,9 +116,18 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                             {
                                 ToRecipient = assignedteam.Email,
                                 Subject = "Case Reassigned To Team",
-                                Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
-                                        + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+                                //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
+                                        //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
+                            }, new Email.Data.EmailDataModel()
+                            {
+                                CaseReferenceNo = castedCase.ReferenceNo,
+                                CaseId = castedCase.Id.ToString(),
+                                Description = castedCase.Description,
+                                ProblemDetail = castedCase.ProblemDetail,
+                                DateLogged = castedCase.Created.ToString(),
+                                AssignedTeam = assignedteam.Description,
+                                TemplateName = "CRMCaseAssignedToTeam"
                             });
                         }
                     }
@@ -132,8 +152,17 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                         {
                              ToRecipient = assignedteam.Email,
                              Subject = "Case Assigned To Team",
-                             Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description  + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()+ "</br> " + "Assigned Team: " + assignedteam.Description
+                             //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description  + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()+ "</br> " + "Assigned Team: " + assignedteam.Description
 
+                        }, new Email.Data.EmailDataModel()
+                        {
+                            CaseReferenceNo = castedCase.ReferenceNo,
+                            CaseId = castedCase.Id.ToString(),
+                            Description = castedCase.Description,
+                            ProblemDetail = castedCase.ProblemDetail,
+                            DateLogged = castedCase.Created.ToString(),
+                            AssignedTeam = assignedteam.Description,
+                            TemplateName = "CRMCaseAssignedToTeam"
                         });
                     }
                 }
