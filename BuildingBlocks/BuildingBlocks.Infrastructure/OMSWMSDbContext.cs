@@ -363,7 +363,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Workflow> Workflows { get; set; }
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
-  
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AccountingPeriod>(entity =>
@@ -1279,8 +1279,8 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
-            
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();          
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();       
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -2529,6 +2529,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.IsMedia).HasDefaultValueSql("((0))");
 
             entity.HasOne(d => d.QuestionSection).WithMany(p => p.Questions)
                 .HasForeignKey(d => d.QuestionSectionId)
