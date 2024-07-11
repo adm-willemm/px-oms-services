@@ -47,6 +47,12 @@ public class StartUp
         IdentityConfig readconfig = config.Get<IdentityConfig>();
 
         services.Configure<IdentityConfig>(config);
+
+        var appconfig = _config.GetSection("AppSettings");
+        AppSettings readappconfig = appconfig.Get<AppSettings>();
+
+        services.Configure<AppSettings>(appconfig);
+
         services.AddHttpContextAccessor();
         services.AddHttpClient();
         services.AddTransient<IGetQuery, BaseQuery>();

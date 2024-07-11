@@ -187,12 +187,14 @@ namespace OMS.WMS.Email.Service.Core.Implementation
             if (emailDataModel.TemplateName == "CRMCaseAssignedToTeam")
             {
                 bodyMailText = bodyMailText.Replace("[caseReferenceNo]", emailDataModel.CaseReferenceNo).Replace("[description]", emailDataModel.Description)
-                    .Replace("[problemDetail]", emailDataModel.ProblemDetail).Replace("[dateLogged]", emailDataModel.DateLogged).Replace("[assignedTeam]", emailDataModel.AssignedTeam);
+                    .Replace("[problemDetail]", emailDataModel.ProblemDetail).Replace("[dateLogged]", emailDataModel.DateLogged).Replace("[assignedTeam]", emailDataModel.AssignedTeam)
+                    .Replace("[caseLink]", emailDataModel.CaseLink).Replace("[websiteLink]", emailDataModel.WebsiteLink);
             }
             else if (emailDataModel.TemplateName == "CRMCaseAssignedToFA")
             {
                 bodyMailText = bodyMailText.Replace("[referenceNo]", emailDataModel.ReferenceNo).Replace("[caseReferenceNo]", emailDataModel.CaseReferenceNo).Replace("[description]", emailDataModel.Description)
-                   .Replace("[problemDetail]", emailDataModel.ProblemDetail).Replace("[dateLogged]", emailDataModel.DateLogged).Replace("[assignedFA]", emailDataModel.AssignedToFA);
+                   .Replace("[problemDetail]", emailDataModel.ProblemDetail).Replace("[dateLogged]", emailDataModel.DateLogged).Replace("[assignedFA]", emailDataModel.AssignedToFA)
+                   .Replace("[jobLink]", emailDataModel.JobLink).Replace("[websiteLink]", emailDataModel.WebsiteLink);
             }
             return bodyMailText;
         }

@@ -15,5 +15,11 @@
         public string CaseId { get; set; }
 
         public string JobCardId { get; set; }
+
+        public string CaseLink { get; set; }
+
+        public string JobLink { get; set; }
+
+        public string WebsiteLink { get; set; }
     }
 }

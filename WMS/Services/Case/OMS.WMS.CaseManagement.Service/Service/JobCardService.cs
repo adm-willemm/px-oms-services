@@ -1,9 +1,11 @@
 ﻿
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using OMS.WMS.CaseManagement.Service.Filters;
 using OMS.WMS.Data;
 using OMS.WMS.Email.Service.Core.Interfaces;
@@ -23,13 +25,14 @@ public sealed class JobCardService : IJobCardService
     private readonly IRepositoryService<Address> _addressRepository;
     private readonly IRepositoryService<Person> _personRepository;
     private readonly IEmailService _emailService;
+    private readonly AppSettings _appSettingsConfig;
 
 
 
     public JobCardService(OMSWMSDbContext context, IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
         IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository, IRepositoryService<JobCardOperatingTime> jobCardOperatingTimeRepository,
         IRepositoryService<CRMCase> crmCaseRepository, IRepositoryService<Address> addressRepository,
-        IRepositoryService<Person> personRepository, IEmailService emailService)
+        IRepositoryService<Person> personRepository, IEmailService emailService, IOptions<AppSettings> appSettingsConfig)
     {
         _context = context;
         _jobCardRepository = jobCardRepository;
@@ -40,6 +43,7 @@ public sealed class JobCardService : IJobCardService
         _addressRepository = addressRepository;
         _personRepository = personRepository;
         _emailService = emailService;
+        _appSettingsConfig = appSettingsConfig.Value;
     }
 
     #region JobCard 
@@ -137,7 +141,9 @@ public sealed class JobCardService : IJobCardService
                             DateLogged = jobCard.Created.ToString(),
                             AssignedTeam = assignedPerson.FirstName + " " + assignedPerson.Surname,
                             JobCardId = jobCard.Id.ToString(),
-                            TemplateName = "CRMCaseAssignedToFA"
+                            TemplateName = "CRMCaseAssignedToFA",
+                            WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                            JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + jobCard.Id.ToString() + "/details"
                         });
                     }
                 }
@@ -189,7 +195,9 @@ public sealed class JobCardService : IJobCardService
                             DateLogged = savedJobCard.Created.ToString(),
                             AssignedTeam = assignedPerson.FirstName + " " + assignedPerson.Surname,
                             JobCardId = savedJobCard.Id.ToString(),
-                            TemplateName = "CRMCaseAssignedToFA"
+                            TemplateName = "CRMCaseAssignedToFA",
+                            WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                            JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + savedJobCard.Id.ToString() + "/details"
                         });
                     }
                 }
