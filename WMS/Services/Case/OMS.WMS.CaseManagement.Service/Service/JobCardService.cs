@@ -1,9 +1,11 @@
 ﻿
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using OMS.WMS.CaseManagement.Service.Filters;
 using OMS.WMS.Data;
 using OMS.WMS.Email.Service.Core.Interfaces;
@@ -23,13 +25,14 @@ public sealed class JobCardService : IJobCardService
     private readonly IRepositoryService<Address> _addressRepository;
     private readonly IRepositoryService<Person> _personRepository;
     private readonly IEmailService _emailService;
+    private readonly AppSettings _appSettingsConfig;
 
 
 
     public JobCardService(OMSWMSDbContext context, IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
         IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository, IRepositoryService<JobCardOperatingTime> jobCardOperatingTimeRepository,
         IRepositoryService<CRMCase> crmCaseRepository, IRepositoryService<Address> addressRepository,
-        IRepositoryService<Person> personRepository, IEmailService emailService)
+        IRepositoryService<Person> personRepository, IEmailService emailService, IOptions<AppSettings> appSettingsConfig)
     {
         _context = context;
         _jobCardRepository = jobCardRepository;
@@ -40,6 +43,7 @@ public sealed class JobCardService : IJobCardService
         _addressRepository = addressRepository;
         _personRepository = personRepository;
         _emailService = emailService;
+        _appSettingsConfig = appSettingsConfig.Value;
     }
 
     #region JobCard 
@@ -124,9 +128,24 @@ public sealed class JobCardService : IJobCardService
                         {
                             ToRecipient = assignedPerson.EmailAddress,
                             Subject = "Job Card Assigned To FA",
-                            Body = "<b>OMS Job Card:</b>" + "</br> " + "Reference No: " + crmCase.ReferenceNo + "</br> " + "Customer Reference No: " + crmCase.CustReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> "
-                            + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + jobCard.Created.ToString() + "</br> " + "Assigned To: " + assignedPerson.FirstName + " " + assignedPerson.Surname
+                            //Body = "<b>OMS Job Card:</b>" + "</br> " + "Reference No: " + crmCase.ReferenceNo + "</br> " + "Customer Reference No: " + crmCase.CustReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> "
+                            //+ "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + jobCard.Created.ToString() + "</br> " + "Assigned To: " + assignedPerson.FirstName + " " + assignedPerson.Surname
 
+                        }, new Email.Data.EmailDataModel()
+                        {
+                            ReferenceNo = crmCase.ReferenceNo,
+                            CaseReferenceNo = crmCase.ReferenceNo,
+                            CaseId = crmCase.Id.ToString(),
+                            Description = crmCase.Description,
+                            ProblemDetail = crmCase.ProblemDetail,
+                            DateLogged = jobCard.Created.ToString(),
+                            AssignedTeam = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                            JobCardId = jobCard.Id.ToString(),
+                            TemplateName = "CRMCaseJobCardAssignedToFA",
+                            WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                            JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + jobCard.Id.ToString() + "/details",
+                            TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                            LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
                         });
                     }
                 }
@@ -166,9 +185,23 @@ public sealed class JobCardService : IJobCardService
                         {
                             ToRecipient = assignedPerson.EmailAddress,
                             Subject = "Job Card Assigned To FA",
-                            Body = "<b>OMS Job Card:</b>" + "</br> " + "Reference No: " + savedJobCard.JobCardCaseDetail.ReferenceNo + "</br> " + "Customer Reference No: " + savedJobCard.JobCardCaseDetail.CustReferenceNo + "</br> " + "Description: " + savedJobCard.JobCardCaseDetail.Description + "</br> "
-                            + "Problem Detail: " + savedJobCard.JobCardCaseDetail.ProblemDetail + "</br> " + "Date Created: " + savedJobCard.Created.ToString() + "</br> " + "Assigned To: " + assignedPerson.FirstName + " " + assignedPerson.Surname
+                            //Body = "<b>OMS Job Card:</b>" + "</br> " + "Reference No: " + savedJobCard.JobCardCaseDetail.ReferenceNo + "</br> " + "Customer Reference No: " + savedJobCard.JobCardCaseDetail.CustReferenceNo + "</br> " + "Description: " + savedJobCard.JobCardCaseDetail.Description + "</br> "
+                            //+ "Problem Detail: " + savedJobCard.JobCardCaseDetail.ProblemDetail + "</br> " + "Date Created: " + savedJobCard.Created.ToString() + "</br> " + "Assigned To: " + assignedPerson.FirstName + " " + assignedPerson.Surname
 
+                        }, new Email.Data.EmailDataModel()
+                        {
+                            ReferenceNo = savedJobCard.JobCardCaseDetail.ReferenceNo,
+                            CaseReferenceNo = savedJobCard.JobCardCaseDetail.ReferenceNo,
+                            Description = savedJobCard.JobCardCaseDetail.Description,
+                            ProblemDetail = savedJobCard.JobCardCaseDetail.ProblemDetail,
+                            DateLogged = savedJobCard.Created.ToString(),
+                            AssignedTeam = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                            JobCardId = savedJobCard.Id.ToString(),
+                            TemplateName = "CRMCaseJobCardAssignedToFA",
+                            WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                            JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + savedJobCard.Id.ToString() + "/details",
+                            TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                            LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
                         });
                     }
                 }

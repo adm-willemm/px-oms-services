@@ -1,8 +1,10 @@
 ﻿
 using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using OMS.WMS.CaseManagement.Service.Contract;
 using OMS.WMS.CaseManagement.Service.Filters;
 using OMS.WMS.Data;
@@ -21,6 +23,7 @@ public sealed class CRMCaseService : ICRMCaseService
     private readonly IRepositoryService<Person> _personRepository;
     private readonly IEmailService _emailService;
     private readonly IRepositoryService<CRMTeam> _crmTeamRepository;
+    private readonly AppSettings _appSettingsConfig;
 
     public CRMCaseService(OMSWMSDbContext context, IRepositoryService<CRMCase> caseRepository, 
         IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, 
@@ -29,7 +32,8 @@ public sealed class CRMCaseService : ICRMCaseService
         IRepositoryService<CRMCaseDocument> caseDocumentRepository,
         IRepositoryService<Person> personRepository,
         IEmailService emailService,
-        IRepositoryService<CRMTeam> crmTeamRepository)
+        IRepositoryService<CRMTeam> crmTeamRepository,
+        IOptions<AppSettings> appSettingsConfig)
     {
         _context = context;
         _caseRepository = caseRepository;
@@ -40,6 +44,7 @@ public sealed class CRMCaseService : ICRMCaseService
         _personRepository = personRepository;
         _emailService = emailService;
         _crmTeamRepository = crmTeamRepository;
+        _appSettingsConfig = appSettingsConfig.Value;
     }
 
     #region Case
@@ -75,10 +80,23 @@ public sealed class CRMCaseService : ICRMCaseService
                     var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
                     {
                         ToRecipient = assignedteam.Email,
-                        Subject = "Case Assigned To Team",
-                        Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + crmCase.ReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> " + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + crmCase.Created.ToString()
-                                  + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+                        Subject = "Case Assigned To Team" //,
+                                                          //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + crmCase.ReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> " + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + crmCase.Created.ToString()
+                                                          //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
+                    }, new Email.Data.EmailDataModel()
+                    {
+                        CaseReferenceNo = crmCase.ReferenceNo,
+                        CaseId = crmCase.Id.ToString(),
+                        Description = crmCase.Description,
+                        ProblemDetail = crmCase.ProblemDetail,
+                        DateLogged = crmCase.Created.ToString(),
+                        AssignedTeam = assignedteam.Description,
+                        TemplateName = "CRMCaseAssignedToTeam",
+                        WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                        CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details",
+                        TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                        LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
                     });
                 }
             }

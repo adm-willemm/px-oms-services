@@ -1,6 +1,8 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using OMS.WMS.Email.Service.Core.Interfaces;
 
 namespace OMS.WMS.CaseManagement.ServiceTests;
@@ -17,6 +19,7 @@ public class CrmCaseServiceTests
     private readonly CRMCaseService _crmCaseService;
     private readonly Mock<IEmailService> _emailService;
     private readonly Mock<IRepositoryService<CRMTeam>> _crmTeamRepository;
+    private readonly Mock<IOptions<AppSettings>> _appSettingsConfig;
 
     public CrmCaseServiceTests()
     {
@@ -28,13 +31,15 @@ public class CrmCaseServiceTests
         _mockCaseDocumentRepository = new Mock<IRepositoryService<CRMCaseDocument>>();
         _mockPersonRepository = new Mock<IRepositoryService<Person>>();
         _crmTeamRepository = new Mock<IRepositoryService<CRMTeam>>();
+        _appSettingsConfig = new Mock<IOptions<AppSettings>>();
+
 
         _crmCaseService = new CRMCaseService(_dbContext.Object,
             _mockCaseRepository.Object,
             _mockCaseAssignedToTeamRepository.Object,
             _mockCaseAssignedToUserRepository.Object,
             _mockCaseStatusChange.Object, _mockCaseDocumentRepository.Object,
-            _mockPersonRepository.Object, _emailService.Object, _crmTeamRepository.Object);
+            _mockPersonRepository.Object, _emailService.Object, _crmTeamRepository.Object, _appSettingsConfig.Object);
     }
 
     [Fact]

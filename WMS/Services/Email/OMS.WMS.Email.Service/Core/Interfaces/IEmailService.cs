@@ -10,6 +10,6 @@ namespace OMS.WMS.Email.Service.Core.Interfaces
     public interface IEmailService
     {
         Task<bool> SendBulkEmail(EmailModel email);
-        Task<bool> SendEmail(SingleEmailModel email);
+        Task<bool> SendEmail(SingleEmailModel email, EmailDataModel? emailDataModel = null);
     }
 }

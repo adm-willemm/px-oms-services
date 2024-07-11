@@ -1,12 +1,25 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models.Configuration;
+using Microsoft.Extensions.Options;
+using OMS.WMS.Email.Service.Core.Implementation;
+using OMS.WMS.Email.Service.Core.Interfaces;
+using System.Runtime.Intrinsics.Arm;
+
+namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
 public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCommand, OMSResponse>
 {
     private readonly ICRMCaseService _crmCaseService;
+    private readonly IEmailService _emailService;
 
-    public AssignCaseToUserCommandHandler(ICRMCaseService crmCaseService)
+    private readonly IRepositoryService<Person> _personRepository;
+    private readonly AppSettings _appSettingsConfig;
+    public AssignCaseToUserCommandHandler(ICRMCaseService crmCaseService, IEmailService emailService, IRepositoryService<Person> personRepository, IOptions<AppSettings> appSettingsConfig)
     {
         _crmCaseService = crmCaseService;
+        _emailService = emailService;
+        _personRepository = personRepository;
+        _appSettingsConfig = appSettingsConfig.Value;
     }
 
     public async Task<OMSResponse> Handle(AssignCaseToUserCommand command, CancellationToken cancellationToken)
@@ -61,6 +74,38 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                     castedCase.CRMCaseStatusChanges.Add(statusChange);                    
                     operation = await _crmCaseService.UpdateCaseAssignedToUserAsync(caseAssgnInput.Adapt(existingAssgn), castedCase);
                     operation.Message = "Case Successfully Reassigned to User";
+
+                    if (caseAssgnInput.AssignToUserId != null)
+                    {
+                        var assignedPerson = await _personRepository.GetByKeyAsync(c => c.Id == caseAssgnInput.AssignToUserId);
+                        if (assignedPerson != null)
+                        {
+                            if (assignedPerson.EmailAddress != null)
+                            {
+                                var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                {
+                                    ToRecipient = assignedPerson.EmailAddress,
+                                    Subject = "CRM Case Assigned To FA",
+
+                                }, new Email.Data.EmailDataModel()
+                                {
+                                    ReferenceNo = castedCase.ReferenceNo,
+                                    CaseReferenceNo = castedCase.ReferenceNo,
+                                    CaseId = castedCase.Id.ToString(),
+                                    Description = castedCase.Description,
+                                    ProblemDetail = castedCase.ProblemDetail,
+                                    DateLogged = castedCase.Created.ToString(),
+                                    AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                                    TemplateName = "CRMCaseAssignedToFA",
+                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                    CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details",
+                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                });
+                            }
+                        }
+                    }
+
                     return OMSResponse.UpdateResponse(operation);
                 }
                 else
@@ -69,6 +114,36 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                     castedCase.CRMCaseStatusChanges.Add(statusChange);
                     castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                     await _crmCaseService.UpdateCaseAsync(castedCase);
+                    if (caseAssgnInput.AssignToUserId != null)
+                    {
+                        var assignedPerson = await _personRepository.GetByKeyAsync(c => c.Id == caseAssgnInput.AssignToUserId);
+                        if (assignedPerson != null)
+                        {
+                            if (assignedPerson.EmailAddress != null)
+                            {
+                                var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                {
+                                    ToRecipient = assignedPerson.EmailAddress,
+                                    Subject = "CRM Case Assigned To FA",
+
+                                }, new Email.Data.EmailDataModel()
+                                {
+                                    ReferenceNo = castedCase.ReferenceNo,
+                                    CaseReferenceNo = castedCase.ReferenceNo,
+                                    CaseId = castedCase.Id.ToString(),
+                                    Description = castedCase.Description,
+                                    ProblemDetail = castedCase.ProblemDetail,
+                                    DateLogged = castedCase.Created.ToString(),
+                                    AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                                    TemplateName = "CRMCaseAssignedToFA",
+                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                    CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details",
+                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                });
+                            }
+                        }
+                    }
                     return OMSResponse.UpdateResponse(new SpResponse() { Code = 200, Data = castedCase, Message = "Case Successfully Reassigned to User", Success = true });
                 }
             }
@@ -86,6 +161,38 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                 castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                 await _crmCaseService.UpdateCaseAsync(castedCase);
                 operation.Message = "Case Successfully Assigned to User";
+
+                if (caseAssgnInput.AssignToUserId != null)
+                {
+                    var assignedPerson = await _personRepository.GetByKeyAsync(c => c.Id == caseAssgnInput.AssignToUserId);
+                    if (assignedPerson != null)
+                    {
+                        if (assignedPerson.EmailAddress != null)
+                        {
+                            var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                            {
+                                ToRecipient = assignedPerson.EmailAddress,
+                                Subject = "CRM Case Assigned To FA",
+
+                            }, new Email.Data.EmailDataModel()
+                            {
+                                ReferenceNo = castedCase.ReferenceNo,
+                                CaseReferenceNo = castedCase.ReferenceNo,
+                                CaseId = castedCase.Id.ToString(),
+                                Description = castedCase.Description,
+                                ProblemDetail = castedCase.ProblemDetail,
+                                DateLogged = castedCase.Created.ToString(),
+                                AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                                TemplateName = "CRMCaseAssignedToFA",
+                                WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details",
+                                TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                            });
+                        }
+                    }
+                }
+
                 return OMSResponse.UpdateResponse(operation);
             }
         } 
