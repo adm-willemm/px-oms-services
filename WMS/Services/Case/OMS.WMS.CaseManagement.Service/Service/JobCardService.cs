@@ -141,9 +141,11 @@ public sealed class JobCardService : IJobCardService
                             DateLogged = jobCard.Created.ToString(),
                             AssignedTeam = assignedPerson.FirstName + " " + assignedPerson.Surname,
                             JobCardId = jobCard.Id.ToString(),
-                            TemplateName = "CRMCaseAssignedToFA",
+                            TemplateName = "CRMCaseJobCardAssignedToFA",
                             WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                            JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + jobCard.Id.ToString() + "/details"
+                            JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + jobCard.Id.ToString() + "/details",
+                            TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                            LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
                         });
                     }
                 }
@@ -195,9 +197,11 @@ public sealed class JobCardService : IJobCardService
                             DateLogged = savedJobCard.Created.ToString(),
                             AssignedTeam = assignedPerson.FirstName + " " + assignedPerson.Surname,
                             JobCardId = savedJobCard.Id.ToString(),
-                            TemplateName = "CRMCaseAssignedToFA",
+                            TemplateName = "CRMCaseJobCardAssignedToFA",
                             WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                            JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + savedJobCard.Id.ToString() + "/details"
+                            JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + savedJobCard.Id.ToString() + "/details",
+                            TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                            LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
                         });
                     }
                 }

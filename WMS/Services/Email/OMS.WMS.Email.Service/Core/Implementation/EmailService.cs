@@ -6,6 +6,7 @@ using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using FluentEmail.Core;
 using MediatR;
 using MongoDB.Bson;
+using Newtonsoft.Json;
 using OMS.WMS.Data;
 using OMS.WMS.Email.Data;
 using OMS.WMS.Email.Service.Command;
@@ -15,6 +16,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO.Pipelines;
 using System.Linq;
+using System.Net;
 using System.Net.Mail;
 using System.Runtime.CompilerServices;
 using System.Runtime.Intrinsics.Arm;
@@ -178,23 +180,91 @@ namespace OMS.WMS.Email.Service.Core.Implementation
         private async Task<string> ConvertHTMLMailAsync(EmailDataModel emailDataModel)
         {
             string bodyMailText = string.Empty;
-            string filePath = (emailDataModel.TemplateName == "CRMCaseAssignedToTeam") ? Path.Combine(Directory.GetCurrentDirectory(), "Templates", "CRMCaseAssignedToTeam.html") : Path.Combine(Directory.GetCurrentDirectory(), "Templates", "CRMCaseAssignedToFA.html");
-            StreamReader str = new StreamReader(filePath);
-            bodyMailText = await str.ReadToEndAsync();
-            str.Close();
-
 
             if (emailDataModel.TemplateName == "CRMCaseAssignedToTeam")
             {
+                string filePath = emailDataModel.TemplatePath + "/CRMCaseAssignedToTeam.html";
+
+
+                using (HttpClient client = new HttpClient())
+                {
+                    using (var response = await client.GetAsync(filePath, HttpCompletionOption.ResponseContentRead))
+                    {
+                        if (response.IsSuccessStatusCode)
+                        {
+                            using (var stream = await response.Content.ReadAsStreamAsync())
+                            using (var streamReader = new StreamReader(stream))
+                            {
+                                bodyMailText = await streamReader.ReadToEndAsync();
+                                streamReader.Close();
+                            }
+                        }
+                        else
+                        {
+                            throw new Exception("Could Read Email Template: " + filePath);
+                        }
+                    }
+                }
+
                 bodyMailText = bodyMailText.Replace("[caseReferenceNo]", emailDataModel.CaseReferenceNo).Replace("[description]", emailDataModel.Description)
                     .Replace("[problemDetail]", emailDataModel.ProblemDetail).Replace("[dateLogged]", emailDataModel.DateLogged).Replace("[assignedTeam]", emailDataModel.AssignedTeam)
-                    .Replace("[caseLink]", emailDataModel.CaseLink).Replace("[websiteLink]", emailDataModel.WebsiteLink);
+                    .Replace("[caseLink]", emailDataModel.CaseLink).Replace("[websiteLink]", emailDataModel.WebsiteLink).Replace("[logoPath]", emailDataModel.LogoPath);
             }
-            else if (emailDataModel.TemplateName == "CRMCaseAssignedToFA")
+            if (emailDataModel.TemplateName == "CRMCaseAssignedToFA")
             {
+                string filePath = emailDataModel.TemplatePath + "/CRMCaseAssignedToFA.html";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    using (var response = await client.GetAsync(filePath, HttpCompletionOption.ResponseContentRead))
+                    {
+                        if (response.IsSuccessStatusCode)
+                        {
+                            using (var stream = await response.Content.ReadAsStreamAsync())
+                            using (var streamReader = new StreamReader(stream))
+                            {
+                                bodyMailText = await streamReader.ReadToEndAsync();
+                                streamReader.Close();
+                            }
+                        }
+                        else
+                        {
+                            throw new Exception("Could Read Email Template: " + filePath);
+                        }
+                    }
+                }
+
+                bodyMailText = bodyMailText.Replace("[caseReferenceNo]", emailDataModel.CaseReferenceNo).Replace("[description]", emailDataModel.Description)
+                    .Replace("[problemDetail]", emailDataModel.ProblemDetail).Replace("[dateLogged]", emailDataModel.DateLogged).Replace("[assignedFA]", emailDataModel.AssignedToFA)
+                    .Replace("[caseLink]", emailDataModel.CaseLink).Replace("[websiteLink]", emailDataModel.WebsiteLink).Replace("[logoPath]", emailDataModel.LogoPath);
+            }
+            else if (emailDataModel.TemplateName == "CRMCaseJobCardAssignedToFA")
+            {
+                string filePath = emailDataModel.TemplatePath + "/CRMCaseJobCardAssignedToFA.html";
+
+                using (HttpClient client = new HttpClient())
+                {
+                    using (var response = await client.GetAsync(filePath, HttpCompletionOption.ResponseContentRead))
+                    {
+                        if (response.IsSuccessStatusCode)
+                        {
+                            using (var stream = await response.Content.ReadAsStreamAsync())
+                            using (var streamReader = new StreamReader(stream))
+                            {
+                                bodyMailText = await streamReader.ReadToEndAsync();
+                                streamReader.Close();
+                            }
+                        }
+                        else
+                        {
+                            throw new Exception("Could Read Email Template: " + filePath);
+                        }
+                    }
+                }
+
                 bodyMailText = bodyMailText.Replace("[referenceNo]", emailDataModel.ReferenceNo).Replace("[caseReferenceNo]", emailDataModel.CaseReferenceNo).Replace("[description]", emailDataModel.Description)
                    .Replace("[problemDetail]", emailDataModel.ProblemDetail).Replace("[dateLogged]", emailDataModel.DateLogged).Replace("[assignedFA]", emailDataModel.AssignedToFA)
-                   .Replace("[jobLink]", emailDataModel.JobLink).Replace("[websiteLink]", emailDataModel.WebsiteLink);
+                   .Replace("[jobLink]", emailDataModel.JobLink).Replace("[websiteLink]", emailDataModel.WebsiteLink).Replace("[logoPath]", emailDataModel.LogoPath);
             }
             return bodyMailText;
         }

@@ -81,20 +81,22 @@ public sealed class CRMCaseService : ICRMCaseService
                     {
                         ToRecipient = assignedteam.Email,
                         Subject = "Case Assigned To Team" //,
-                        //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + crmCase.ReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> " + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + crmCase.Created.ToString()
-                                  //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+                                                          //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + crmCase.ReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> " + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + crmCase.Created.ToString()
+                                                          //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
                     }, new Email.Data.EmailDataModel()
                     {
-                         CaseReferenceNo = crmCase.ReferenceNo,
-                         CaseId = crmCase.Id.ToString(),
-                         Description = crmCase.Description,
-                         ProblemDetail = crmCase.ProblemDetail,
-                         DateLogged = crmCase.Created.ToString(),
-                         AssignedTeam = assignedteam.Description,
-                         TemplateName = "CRMCaseAssignedToTeam",
-                         WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                         CaseLink = _appSettingsConfig.WebsiteUrl +  "/crm-cases/" + crmCase.Id.ToString() + "/details"
+                        CaseReferenceNo = crmCase.ReferenceNo,
+                        CaseId = crmCase.Id.ToString(),
+                        Description = crmCase.Description,
+                        ProblemDetail = crmCase.ProblemDetail,
+                        DateLogged = crmCase.Created.ToString(),
+                        AssignedTeam = assignedteam.Description,
+                        TemplateName = "CRMCaseAssignedToTeam",
+                        WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                        CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details",
+                        TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                        LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
                     });
                 }
             }

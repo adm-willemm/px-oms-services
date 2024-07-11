@@ -12,6 +12,10 @@
 
         public string TemplateName { get; set; }
 
+        public string TemplatePath { get; set; }
+
+        public string LogoPath { get; set; }
+
         public string CaseId { get; set; }
 
         public string JobCardId { get; set; }
