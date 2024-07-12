@@ -2156,3 +2156,113 @@ public class KeyAccountOptionDto : BaseDtoType<KeyAccountOptionDto, Entities.Key
     public virtual ICollection<CompanyDto> Companies { get; } = new List<CompanyDto>();
 
 }
+
+public class RetailerTellerAuditDto : BaseDtoType<RetailerTellerAuditDto, Entities.RetailerTellerAudit>
+{
+    public Guid HistoryId { get; set; }
+
+    public int VersionId { get; set; }
+
+    public Guid Id { get; set; }
+
+    public Guid CompanyId { get; set; }
+
+    public string TellerNumber { get; set; } = null!;
+
+    public int TellerTypeId { get; set; }
+
+    public int? TemplateId { get; set; }
+
+    public string DefaultLangCode { get; set; } = null!;
+
+    public string FinancialClass { get; set; } = null!;
+
+    public bool IsSST { get; set; }
+
+    public int? mig_tell_id { get; set; }
+
+    public int? mig_comp_id { get; set; }
+
+    public string? mig_status { get; set; }
+
+    public string? mig_user_id { get; set; }
+
+    public string? mig_user_name { get; set; }
+
+    public string? mig_pwd { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+}
+
+public class RetailerTerminalAuditDto : BaseDtoType<RetailerTerminalAuditDto, Entities.RetailerTerminalAudit>
+{
+    public Guid HistoryId { get; set; }
+
+    public int VersionId { get; set; }
+
+    public Guid Id { get; set; }
+
+    public Guid CompanyId { get; set; }
+
+    public int? TerminalTypeId { get; set; }
+
+    public Guid? RetailerTellerId { get; set; }
+
+    public string TerminalNumber { get; set; } = null!;
+
+    public int? TemplateId { get; set; }
+
+    public int FinancialClassId { get; set; }
+
+    public int CommissionClassId { get; set; }
+
+    public DateTimeOffset? ActivationDate { get; set; }
+
+    public int? mig_term_id { get; set; }
+
+    public int? mig_tell_id { get; set; }
+
+    public string? mig_esconnectid { get; set; }
+
+    public string? mig_es_updated { get; set; }
+
+    public string? mig_serialno { get; set; }
+
+    public int? mig_print_id { get; set; }
+
+    public int? mig_term1_id { get; set; }
+
+    public string? mig_printer_serialno { get; set; }
+
+    public string? mig_router_serialno { get; set; }
+
+    public string? mig_tktchkr_serialno { get; set; }
+
+    public string? mig_transmtr_serialno { get; set; }
+
+    public string? mig_term_inst_date { get; set; }
+
+    public string? mig_term_deinst_date { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+}

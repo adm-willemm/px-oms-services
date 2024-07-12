@@ -266,7 +266,11 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<RetailerTeller> RetailerTellers { get; set; }
 
+    public virtual DbSet<RetailerTellerAudit> RetailerTellerAudits { get; set; }
+
     public virtual DbSet<RetailerTerminal> RetailerTerminals { get; set; }
+
+    public virtual DbSet<RetailerTerminalAudit> RetailerTerminalAudits { get; set; }
 
     public virtual DbSet<RetailerType> RetailerTypes { get; set; }
 
@@ -1280,7 +1284,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();       
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -2827,6 +2831,22 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_RetailerTeller_TemplateName");
         });
 
+        modelBuilder.Entity<RetailerTellerAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId).HasName("PK_RetailerTeller");
+
+            entity.ToTable("RetailerTellerAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.DefaultLangCode).HasMaxLength(20);
+            entity.Property(e => e.FinancialClass).HasMaxLength(50);
+            entity.Property(e => e.TellerNumber).HasMaxLength(50);
+            entity.Property(e => e.mig_pwd).HasMaxLength(50);
+            entity.Property(e => e.mig_status).HasMaxLength(50);
+            entity.Property(e => e.mig_user_id).HasMaxLength(50);
+            entity.Property(e => e.mig_user_name).HasMaxLength(50);
+        });
+
         modelBuilder.Entity<RetailerTerminal>(entity =>
         {
             entity.HasKey(e => e.Id).HasName("PK_RetailerTerminal_1");
@@ -2863,6 +2883,27 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.TerminalType).WithMany(p => p.RetailerTerminals)
                 .HasForeignKey(d => d.TerminalTypeId)
                 .HasConstraintName("FK_RetailerTerminal_TerminalType");
+        });
+
+        modelBuilder.Entity<RetailerTerminalAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId).HasName("PK_RetailerTerminal_1");
+
+            entity.ToTable("RetailerTerminalAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.TerminalNumber).HasMaxLength(50);
+            entity.Property(e => e.mig_es_updated).HasMaxLength(50);
+            entity.Property(e => e.mig_esconnectid).HasMaxLength(50);
+            entity.Property(e => e.mig_printer_serialno).HasMaxLength(50);
+            entity.Property(e => e.mig_router_serialno).HasMaxLength(50);
+            entity.Property(e => e.mig_serialno).HasMaxLength(50);
+            entity.Property(e => e.mig_term_deinst_date).HasMaxLength(50);
+            entity.Property(e => e.mig_term_inst_date)
+                .HasMaxLength(10)
+                .IsFixedLength();
+            entity.Property(e => e.mig_tktchkr_serialno).HasMaxLength(50);
+            entity.Property(e => e.mig_transmtr_serialno).HasMaxLength(50);
         });
 
         modelBuilder.Entity<RetailerType>(entity =>
