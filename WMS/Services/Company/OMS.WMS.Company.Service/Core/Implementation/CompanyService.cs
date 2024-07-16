@@ -158,7 +158,7 @@ public class CompanyService : ICompanyService
                         TemplateId = 3,
                         DefaultLangCode = "en",
                         FinancialClass = "3",
-                        IsSST = true,
+                        IsSST = false,
                         TellerTypeId = 3,
                         TellerNumber = retailerProfile.RetailerId + "0" + i.ToString()
                     };
