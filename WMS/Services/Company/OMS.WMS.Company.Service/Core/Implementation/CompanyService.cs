@@ -163,6 +163,12 @@ public class CompanyService : ICompanyService
                         TellerNumber = retailerProfile.RetailerId + "0" + i.ToString()
                     };
 
+                    //Check to enable only the first teller
+                    if (i == 0)
+                        retailerTeller.IsActive = true;                        
+                    else
+                        retailerTeller.IsActive = false;
+
                     await _context.RetailerTellers.AddAsync(retailerTeller);
                 }
 
@@ -183,6 +189,13 @@ public class CompanyService : ICompanyService
                         TerminalNumber = retailerProfile.RetailerId + "0" + i.ToString(),
                         TerminalTypeId = 2
                     };
+                    
+                    //Check to enable only the first terminal
+                    if (i == 0)
+                        retailerTerminal.IsActive = true;
+                    else 
+                        retailerTerminal.IsActive = false;
+
 
                     await _context.RetailerTerminals.AddAsync(retailerTerminal);
                 }
@@ -204,6 +217,8 @@ public class CompanyService : ICompanyService
                     ModifiedBy = model.ModifiedBy,
                     IsDeleted = model.IsDeleted.Value
                 });
+
+                
 
             }
             else if (contextId == ((int)CompanyContextIdFilter.Supplier))
