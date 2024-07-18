@@ -48,6 +48,10 @@ public record CreateCaseRequest
     public Guid ModifiedBy { get; set; }
 
     public DateTimeOffset Modified { get; set; }
+
+    public string? CustomerFullName { get; set; } = null!;
+
+    public string? CustomerContactNumber { get; set; } = null!;
 }
 
 public record UpdateCaseRequest
