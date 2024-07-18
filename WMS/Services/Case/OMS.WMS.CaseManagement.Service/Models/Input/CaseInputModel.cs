@@ -33,7 +33,10 @@
         public double MTTRES { get => 0; }
         public double MTTRSLV { get => 0; }
         public double MTTCLS { get => 0; }
-        public double MTTVRFY { get => 0; }        
+        public double MTTVRFY { get => 0; }
+        public string? CustomerFullName { get; set; } = null!;
+
+        public string? CustomerContactNumber { get; set; } = null!;
     }
 
     public record UpdateCaseInputModel : BaseInputModel
