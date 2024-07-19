@@ -8,6 +8,6 @@ namespace OMS.WMS.Utilities.Service.Services
 {
     public interface IExportFileService
     {
-        Task<bool> ExportFile(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _EnableLogging);
+        Task<bool> ExportFile(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _EnableLogging, string? RIDs);
     }
 }

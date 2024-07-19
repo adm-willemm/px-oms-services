@@ -38,7 +38,7 @@ namespace OMS.WMS.Utilities.Service.Services
             _context = ctxt;
         }
 
-        public async Task<bool> ExportFile(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _EnableLogging)
+        public async Task<bool> ExportFile(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _EnableLogging, string RIDs = null)
         {
             Logging.LogFile = _LogFile;
             Logging.EnableLogging = _EnableLogging;
@@ -63,7 +63,12 @@ namespace OMS.WMS.Utilities.Service.Services
                                 INSERT INTO @temp
                                 EXEC dbo.sp_HashCheck 'vExportData'                        
 			                    SELECT DISTINCT compID into ##temp1 from @temp                                
-                                exec sp_FileExport";
+                                exec sp_FileExport ";
+
+                if(!string.IsNullOrEmpty(RIDs))
+                {
+                    cmd.CommandText += RIDs;
+                }
 
                 cmd.Connection.Open();
                 XmlReader reader = cmd.ExecuteXmlReader();

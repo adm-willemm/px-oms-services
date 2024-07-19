@@ -171,7 +171,7 @@ namespace OMS.WMS.Utilities.Api.Controllers
             return StatusCode(response.ResponseCode, response);
         }
         [HttpPost("ExportFile")]
-        public async Task<IActionResult> ExportFile()
+        public async Task<IActionResult> ExportFile(string RIDs)
         {
             string? ExportPath = configuration.GetValue<string>("FileExportConfiguration:ExportPath");
             string? executionTime = configuration.GetValue<string>("FileExportConfiguration:ExecutionTime");
