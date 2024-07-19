@@ -20,8 +20,9 @@ namespace OMS.WMS.Utilities.Service.Infrastructure.Commands
         public string LogPath { get; }
         public string LogFile { get; }
         public bool EnableLogging { get; }
+        public string RIDs { get; set; }
         
-        public ExportFileCommand(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _enableLogging)
+        public ExportFileCommand(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _enableLogging, string _RIDs = null)
         {
             ExportPath = _exportPath;
             port = _port;
@@ -34,6 +35,8 @@ namespace OMS.WMS.Utilities.Service.Infrastructure.Commands
             LogPath = _LogPath;
             LogFile = _LogFile;
             EnableLogging = _enableLogging;
+            RIDs = _RIDs;
+
         }
     }
 }
