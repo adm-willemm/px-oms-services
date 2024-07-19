@@ -185,7 +185,7 @@ namespace OMS.WMS.Utilities.Api.Controllers
             int port = configuration.GetValue<int>("FileExportConfiguration:Port");
             bool EnableLogging = configuration.GetValue<bool>("FileExportConfiguration:EnableLogging");
 
-            var response = await _mediator.Send(new ExportFileCommand(ExportPath,executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging));
+            var response = await _mediator.Send(new ExportFileCommand(ExportPath,executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging, RIDs));
             return StatusCode(response.ResponseCode, response);
         }
 
