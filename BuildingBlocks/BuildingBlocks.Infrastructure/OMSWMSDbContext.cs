@@ -196,6 +196,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<JobCardCaseDetail> JobCardCaseDetails { get; set; }
 
+    public virtual DbSet<JobCardDocument> JobCardDocuments { get; set; }
+
     public virtual DbSet<JobCardOperatingTime> JobCardOperatingTimes { get; set; }
 
     public virtual DbSet<JobCardStatus> JobCardStatuses { get; set; }
@@ -2084,6 +2086,23 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey<JobCardCaseDetail>(d => d.JobCardId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_JobCardCaseDetail_JobCard");
+        });
+
+        modelBuilder.Entity<JobCardDocument>(entity =>
+        {
+            entity.HasKey(e => new { e.JobCardId, e.DocumentId });
+
+            entity.ToTable("JobCardDocument", "crm");
+
+            entity.HasOne(d => d.Document).WithMany(p => p.JobCardDocuments)
+                .HasForeignKey(d => d.DocumentId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardDocument_Document");
+
+            entity.HasOne(d => d.JobCard).WithMany(p => p.JobCardDocuments)
+                .HasForeignKey(d => d.JobCardId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardDocument_JobCard");
         });
 
         modelBuilder.Entity<JobCardOperatingTime>(entity =>
