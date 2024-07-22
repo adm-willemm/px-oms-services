@@ -37,6 +37,8 @@ public partial class JobCard
 
     public virtual JobCardCaseDetail? JobCardCaseDetail { get; set; }
 
+    public virtual ICollection<JobCardDocument> JobCardDocuments { get; } = new List<JobCardDocument>();
+
     public virtual ICollection<JobCardOperatingTime> JobCardOperatingTimes { get; } = new List<JobCardOperatingTime>();
 
     public virtual ICollection<JobCardStatusChange> JobCardStatusChanges { get; } = new List<JobCardStatusChange>();

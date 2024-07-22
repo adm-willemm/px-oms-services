@@ -56,4 +56,6 @@ public partial class Document
     public virtual DocumentCategory? DocumentCategory { get; set; }
 
     public virtual DocumentType DocumentType { get; set; } = null!;
+
+    public virtual ICollection<JobCardDocument> JobCardDocuments { get; } = new List<JobCardDocument>();
 }
