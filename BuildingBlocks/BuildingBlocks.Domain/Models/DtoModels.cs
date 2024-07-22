@@ -2266,3 +2266,13 @@ public class RetailerTerminalAuditDto : BaseDtoType<RetailerTerminalAuditDto, En
 
     public Guid? ModifiedBy { get; set; }
 }
+public class JobCardDocumentDto : BaseDtoType<JobCardDocumentDto, Entities.JobCardDocument>
+{
+    public Guid JobCardId { get; set; }
+    public Guid DocumentId { get; set; }
+    public Guid ReferenceNo { get; set; }
+
+    [JsonIgnore]
+    public JobCardDto JobCard { get; set; } = null!;
+    public DocumentDto Document { get; set; } = null!;
+}
