@@ -1,0 +1,30 @@
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Helpers;
+using Mapster;
+using OMS.WMS.Company.Service.Command.BusinessHours;
+using OMS.WMS.Company.Service.Command.Retailer;
+using OMS.WMS.Company.Service.Core.Interfaces;
+
+namespace OMS.WMS.Company.Service.Handler;
+
+public class CreateWarehouseTypeHandler : IRequestHandler<CreateWarehouseTypeCommand, OMSResponse>
+{
+    private readonly IRetailerUtilityService _utilityService;
+    public CreateWarehouseTypeHandler(IRetailerUtilityService utilityService)
+    {
+        _utilityService = utilityService;
+    }
+
+    public async Task<OMSResponse> Handle(CreateWarehouseTypeCommand command, CancellationToken cancellationToken)
+    {
+        command.model.IsActive = true;
+
+        var instance = await _utilityService.CreateWarehouseType(command.model.Adapt<WarehouseType>());
+        if (instance.IsNotNull())
+            return OMSResponse.SuccessResponse(instance);
+
+        return OMSResponse.CustomResponse(false);
+    }
+}
