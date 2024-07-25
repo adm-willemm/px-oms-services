@@ -2276,3 +2276,51 @@ public class JobCardDocumentDto : BaseDtoType<JobCardDocumentDto, Entities.JobCa
     public JobCardDto JobCard { get; set; } = null!;
     public DocumentDto Document { get; set; } = null!;
 }
+
+public class SalesAreaDto : BaseDtoType<SalesAreaDto, Entities.SalesArea>
+{
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public DateTime Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTime? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<AddressDto> Addresses { get; } = new List<AddressDto>();
+}
+
+public class TemplateNameDto : BaseDtoType<TemplateNameDto, Entities.TemplateName>
+{
+    public int Id { get; set; }
+
+    public string? Code { get; set; }
+
+    public string? Description { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public DateTime Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTime? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<RetailerTellerDto> RetailerTellers { get; } = new List<RetailerTellerDto>();
+
+    public virtual ICollection<RetailerTerminalDto> RetailerTerminals { get; } = new List<RetailerTerminalDto>();
+}
