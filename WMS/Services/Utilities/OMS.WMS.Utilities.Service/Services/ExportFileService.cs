@@ -204,10 +204,10 @@ namespace OMS.WMS.Utilities.Service.Services
             if (userId == Guid.Empty)
             {
 
-                var query = from a in _context.RetailerProfiles
-                            join b in _context.People on a.ModifiedBy equals b.ids_usr_sub
+                var query = from a in _context.RetailerProfiles                            
                             join c in _context.Companies on a.CompanyId equals c.Id
                             join eh in _context.ExportHistories on c.Id equals eh.CompanyId
+                            join b in _context.People on eh.ModifiedBy equals b.ids_usr_sub
                             select new RetailerImportDetailDTO
                             {                                
                                 ModifiedBy = b.FirstName + " " + b.Surname,
@@ -221,10 +221,10 @@ namespace OMS.WMS.Utilities.Service.Services
             }
             else
             {
-                var query = from a in _context.RetailerProfiles
-                            join b in _context.People on a.ModifiedBy equals b.ids_usr_sub
+                var query = from a in _context.RetailerProfiles                            
                             join c in _context.Companies on a.CompanyId equals c.Id
                             join eh in _context.ExportHistories on c.Id equals eh.CompanyId
+                            join b in _context.People on eh.ModifiedBy equals b.ids_usr_sub
                             where b.ids_usr_sub == userId
                             select new RetailerImportDetailDTO
                             {
