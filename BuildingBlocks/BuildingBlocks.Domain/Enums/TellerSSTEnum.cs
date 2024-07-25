@@ -1,6 +1,6 @@
 ﻿public enum TellerSSTEnum
 {
-    Teller = 1,
-    B2BTeller = 2,
-    APPCTeller = 3
+    Teller = 0,
+    B2BTeller = 1,
+    APPCTeller = 2
 }
