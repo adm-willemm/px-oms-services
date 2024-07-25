@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using Microsoft.EntityFrameworkCore;
@@ -38,7 +39,7 @@ namespace OMS.WMS.Utilities.Service.Services
             _context = ctxt;
         }
 
-        public async Task<bool> ExportFile(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _EnableLogging, string RIDs = null)
+        public async Task<bool> ExportFile(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _EnableLogging, Guid modifiedBy, string RIDs = null)
         {
             Logging.LogFile = _LogFile;
             Logging.EnableLogging = _EnableLogging;
@@ -56,8 +57,7 @@ namespace OMS.WMS.Utilities.Service.Services
                 cmd.CommandText = @"
                                 IF OBJECT_ID('tempdb..##temp1') IS NOT NULL
 	                            BEGIN
-		                            DROP TABLE ##temp1
-                                    --DROP TABLE ##temp2
+		                            DROP TABLE ##temp1                                    
 	                            END
                                 DECLARE @temp TABLE(Hash bigint, compID uniqueidentifier)
                                 INSERT INTO @temp
@@ -67,7 +67,7 @@ namespace OMS.WMS.Utilities.Service.Services
 
                 if(!string.IsNullOrEmpty(RIDs))
                 {
-                    cmd.CommandText += RIDs;
+                    cmd.CommandText += "'" + RIDs + "'";
                 }
 
                 cmd.Connection.Open();
@@ -115,7 +115,7 @@ namespace OMS.WMS.Utilities.Service.Services
                     while (sqlDataReader.Read())
                     {
                         Guid company = sqlDataReader.GetGuid(0);
-                        SaveCompany(company);
+                        SaveCompany(company, modifiedBy);
                         companiesDone.Add(company);
 
                         if (_EnableLogging)
@@ -129,7 +129,7 @@ namespace OMS.WMS.Utilities.Service.Services
             return false;
         }
 
-        private bool SaveCompany(Guid company)
+        private bool SaveCompany(Guid company, Guid modifiedBy)
         {            
             var query = from a in _context.ExportHistories
                         where a.CompanyId == company
@@ -139,6 +139,7 @@ namespace OMS.WMS.Utilities.Service.Services
             {
                 var item = query.First();
                 item.Modified = DateTime.Now;
+                item.ModifiedBy = modifiedBy;
                 _context.SaveChanges();
             }
             else
@@ -148,6 +149,7 @@ namespace OMS.WMS.Utilities.Service.Services
                 exportHistory.Created = DateTime.Now;
                 exportHistory.Modified = DateTime.Now;
                 exportHistory.CreatedBy = Guid.Empty;
+                exportHistory.ModifiedBy = modifiedBy;
                 //exportHistory.Hash = string.Empty;
                 _context.ExportHistories.Add(exportHistory);
                 _context.SaveChanges();
@@ -194,6 +196,46 @@ namespace OMS.WMS.Utilities.Service.Services
             {
             privateKeyAuthenticationMethod
             };
+        }        
+
+        public async Task<List<RetailerImportDetailDTO>> GetRetailersUploaded(Guid userId = default(Guid))
+        {
+            RetailerImportDetailDTO exportDTO = new RetailerImportDetailDTO();
+            if (userId == Guid.Empty)
+            {
+
+                var query = from a in _context.RetailerProfiles
+                            join b in _context.People on a.ModifiedBy equals b.ids_usr_sub
+                            join c in _context.Companies on a.CompanyId equals c.Id
+                            join eh in _context.ExportHistories on c.Id equals eh.CompanyId
+                            select new RetailerImportDetailDTO
+                            {                                
+                                ModifiedBy = b.FirstName + " " + b.Surname,
+                                RetailerId =  a.RetailerId,
+                                CompanyName = c.CompanyName
+                            };
+
+                var result = await query.ToListAsync();
+                return result;
+                //exportDTO.RetailerProfiles = result;                
+            }
+            else
+            {
+                var query = from a in _context.RetailerProfiles
+                            join b in _context.People on a.ModifiedBy equals b.ids_usr_sub
+                            join c in _context.Companies on a.CompanyId equals c.Id
+                            join eh in _context.ExportHistories on c.Id equals eh.CompanyId
+                            where b.ids_usr_sub == userId
+                            select new RetailerImportDetailDTO
+                            {
+                                ModifiedBy = b.FirstName + " " + b.Surname,
+                                RetailerId = a.RetailerId,
+                                CompanyName = c.CompanyName
+                            };
+
+                var result = await query.ToListAsync();
+                return result;
+            }            
         }        
     }
 

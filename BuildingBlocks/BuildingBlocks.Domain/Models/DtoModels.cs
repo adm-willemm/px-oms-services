@@ -1481,7 +1481,7 @@ public class RetailerTellerDto : BaseDtoType<RetailerTellerDto, Entities.Retaile
     public int? TemplateId { get; set; } = null!;
     public string DefaultLangCode { get; set; } = null!;
     public string FinancialClass { get; set; } = null!;
-    public bool IsSST { get; set; }
+    public int TellerSSTId { get; set; }
 
     [JsonIgnore]
     public RetailerProfileDto? RetailerProfile { get; set; }
@@ -2034,6 +2034,13 @@ public class RoleClaimDto
     public string? ClaimValue { get; set; }
 }
 
+public class RetailerImportDetailDTO
+{    
+    public string CompanyName { get; set; }
+    public string RetailerId { get; set; }
+    public string ModifiedBy { get; set; }
+}
+
 public class VATTypeDto : BaseDtoType<VATTypeDto, Entities.VATType>
 {
     public int Id { get; set; }
@@ -2176,7 +2183,7 @@ public class RetailerTellerAuditDto : BaseDtoType<RetailerTellerAuditDto, Entiti
 
     public string FinancialClass { get; set; } = null!;
 
-    public bool IsSST { get; set; }
+    public int TellerSSTId { get; set; }
 
     public int? mig_tell_id { get; set; }
 

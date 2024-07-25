@@ -181,7 +181,7 @@ public class RetailerServiceTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,            
             TellerNumber = tellerNumber,
             TellerTypeId = 1,
             TemplateId = 3,
@@ -370,7 +370,7 @@ public class RetailerServiceTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
             TemplateId = 3
@@ -381,7 +381,7 @@ public class RetailerServiceTests
             Id = Guid.NewGuid(),
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
             TemplateId = 3,
@@ -408,7 +408,7 @@ public class RetailerServiceTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
             TemplateId = 3

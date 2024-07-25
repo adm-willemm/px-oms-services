@@ -12,6 +12,7 @@ using OMS.WMS.Utilities.Service.Infrastructure.Commands;
 using OMS.WMS.Utilities.Service.Query;
 using System.Linq.Expressions;
 using System.Reflection;
+using static System.Net.WebRequestMethods;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -170,8 +171,8 @@ namespace OMS.WMS.Utilities.Api.Controllers
             var response = await _mediator.Send(new GetWHTClassesQuery());
             return StatusCode(response.ResponseCode, response);
         }
-        [HttpPost("ExportFile")]
-        public async Task<IActionResult> ExportFile(string RIDs)
+        [HttpPost, Route("ExportFile")]
+        public async Task<IActionResult> ExportFile(string RIDs, Guid ModifiedBy)
         {
             string? ExportPath = configuration.GetValue<string>("FileExportConfiguration:ExportPath");
             string? executionTime = configuration.GetValue<string>("FileExportConfiguration:ExecutionTime");
@@ -185,7 +186,14 @@ namespace OMS.WMS.Utilities.Api.Controllers
             int port = configuration.GetValue<int>("FileExportConfiguration:Port");
             bool EnableLogging = configuration.GetValue<bool>("FileExportConfiguration:EnableLogging");
 
-            var response = await _mediator.Send(new ExportFileCommand(ExportPath,executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging, RIDs));
+            var response = await _mediator.Send(new ExportFileCommand(ExportPath,executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging, ModifiedBy, RIDs));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpGet, Route("GetRetailersUploaded")]        
+        public async Task<IActionResult> GetRetailersUploaded(Guid modifiedBy = default(Guid))
+        {
+            var response = await _mediator.Send(new GetRetailersUploaded(modifiedBy));
             return StatusCode(response.ResponseCode, response);
         }
 

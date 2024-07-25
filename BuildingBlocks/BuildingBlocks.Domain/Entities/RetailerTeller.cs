@@ -19,7 +19,7 @@ public partial class RetailerTeller
 
     public string FinancialClass { get; set; } = null!;
 
-    public bool IsSST { get; set; }
+    public int TellerSSTId { get; set; }
 
     public int? mig_tell_id { get; set; }
 
@@ -46,6 +46,8 @@ public partial class RetailerTeller
     public Guid? ModifiedBy { get; set; }
 
     public virtual RetailerProfile Company { get; set; } = null!;
+
+    public virtual TellerSST TellerSST { get; set; } = null!;
 
     public virtual TellerType TellerType { get; set; } = null!;
 

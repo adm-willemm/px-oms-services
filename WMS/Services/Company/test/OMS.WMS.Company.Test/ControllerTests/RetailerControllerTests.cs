@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using OMS.WMS.Company.Data.Filters;
 
 namespace OMS.WMS.Company.Test.ControllerTests;
@@ -238,7 +239,7 @@ public partial class RetailerControllerTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
             TemplateId = 3,
@@ -250,7 +251,7 @@ public partial class RetailerControllerTests
             Id = Guid.NewGuid(),
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
             TemplateId = 3,
@@ -280,7 +281,7 @@ public partial class RetailerControllerTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+           TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
             TemplateId = 3,
@@ -292,7 +293,7 @@ public partial class RetailerControllerTests
             Id = Guid.NewGuid(),
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
             TemplateId = 3,
@@ -321,7 +322,7 @@ public partial class RetailerControllerTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
             TellerTypeId = 1,
             TemplateId = 3,

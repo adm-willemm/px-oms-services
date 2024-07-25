@@ -110,7 +110,7 @@ public class RetailerService : IRetailerService
     }
         
     public async Task<RetailerTeller> CreateRetailerTeller(RetailerTeller model)
-    {        
+    {               
         //model.TellerNumber = _context.RetailerTellers.Select(u => OMSWMSDbContext.fn_GetNextTellerNumber(model.TellerNumber)).FirstOrDefault();         
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
         return await _repositoryTeller.InsertAsync(model);
@@ -339,9 +339,9 @@ public class RetailerService : IRetailerService
             predicate = predicate.And(e => e.FinancialClass == filter.FinancialClassId.Value.ToString());
         }
 
-        if (filter.IsSST.HasValue)
+        if (filter.TellerSSTId > 0)
         {
-            predicate = predicate.And(e => e.IsSST == filter.IsSST.Value);
+            predicate = predicate.And(e => e.TellerSSTId == filter.TellerSSTId);
         }
 
         if (!string.IsNullOrEmpty(filter.DefaultLangCode))
