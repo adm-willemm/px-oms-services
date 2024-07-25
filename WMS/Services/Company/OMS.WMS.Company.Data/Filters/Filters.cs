@@ -267,7 +267,7 @@ public class GetRetailerTellersFilter
 
     public bool? IsDeleted { get; set; } = null;
 
-    public bool? IsSST { get; set; } = null;
+    public int TellerSSTId { get; set; }
 
     public int? FinancialClassId { get; set; } = null;
     public string TryMatch { get; set; } = "";
@@ -282,7 +282,7 @@ public class GetRetailerTellersFilter
               this.FinancialClassId.HasValue && (this.FinancialClassId.Value != null) ||
             this.IsActive.HasValue ||
              this.IsDeleted.HasValue ||
-             this.IsSST.HasValue ||
+             this.TellerSSTId > 0 ||
              this.TemplateId.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.DefaultLangCode) ||

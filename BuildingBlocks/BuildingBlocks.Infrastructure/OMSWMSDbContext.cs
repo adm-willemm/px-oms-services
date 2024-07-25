@@ -332,6 +332,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<TbldberrorLog> TbldberrorLogs { get; set; }
 
+    public virtual DbSet<TellerSST> TellerSSTs { get; set; }
+
     public virtual DbSet<TellerType> TellerTypes { get; set; }
 
     public virtual DbSet<TemplateName> TemplateNames { get; set; }
@@ -1286,7 +1288,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();            
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -2830,6 +2832,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.TellerNumber).HasMaxLength(50);
+            entity.Property(e => e.TellerSSTId).HasDefaultValueSql("((1))");
             entity.Property(e => e.mig_pwd).HasMaxLength(50);
             entity.Property(e => e.mig_status).HasMaxLength(50);
             entity.Property(e => e.mig_user_id).HasMaxLength(50);
@@ -2839,6 +2842,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CompanyId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_RetailerTeller_RetailerProfile");
+
+            entity.HasOne(d => d.TellerSST).WithMany(p => p.RetailerTellers)
+                .HasForeignKey(d => d.TellerSSTId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_RetailerTeller_TellerSST");
 
             entity.HasOne(d => d.TellerType).WithMany(p => p.RetailerTellers)
                 .HasForeignKey(d => d.TellerTypeId)
@@ -3457,6 +3465,15 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(100)
                 .IsUnicode(false);
             entity.Property(e => e.DbErrorMsg).IsUnicode(false);
+        });
+
+        modelBuilder.Entity<TellerSST>(entity =>
+        {
+            entity.ToTable("TellerSST", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.Name).HasMaxLength(20);
         });
 
         modelBuilder.Entity<TellerType>(entity =>
