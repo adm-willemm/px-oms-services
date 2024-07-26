@@ -2220,216 +2220,216 @@ public class RetailerUtilityService : IRetailerUtilityService
 
     public async Task<AddressType> GetAddressTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.AddressTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.AddressTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
     public async Task<BankAccountType> GetBankAccountTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.BankAccountTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.BankAccountTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<CashingType> GetCashingTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.CashingTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.CashingTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<CompanyType> GetCompanyTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.CompanyTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.CompanyTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<CRMCaseProblemType> GetCRMCaseProblemTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.CRMCaseProblemTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.CRMCaseProblemTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<CRMCaseRequestType> GetCRMCaseRequestTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.CRMCaseRequestTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.CRMCaseRequestTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<CRMCaseResolutionType> GetCRMCaseResolutionTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.CRMCaseResolutionTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.CRMCaseResolutionTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<CRMCaseServiceType> GetCRMCaseServiceTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.CRMCaseServiceTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.CRMCaseServiceTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<CRMCaseType> GetCRMCaseTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.CRMCaseTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.CRMCaseTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<ITCRiskType> GetITCRiskTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.ITCRiskTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.ITCRiskTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<JobCardType> GetJobCardTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.JobCardTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.JobCardTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<OnlineType> GetOnlineTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.OnlineTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.OnlineTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<RetailerType> GetRetailerTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.RetailerTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.RetailerTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<StoreType> GetStoreTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.StoreTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.StoreTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<TellerType> GetTellerTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.TellerTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.TellerTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<WHTType> GetWHTTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.WHTTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.WHTTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<WHTClass> GetWHTClassById(int Id, CancellationToken token = default)
     {
-        return await _context.WHTClasses.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.WHTClasses.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<VATType> GetVATTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.VATTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.VATTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<DocumentType> GetDocumentTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.DocumentTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.DocumentTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<ProductType> GetProductTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.ProductTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.ProductTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<StockTicketType> GetStockTicketTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.StockTicketTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.StockTicketTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<TerminalType> GetTerminalTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.TerminalTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.TerminalTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<WarehouseType> GetWarehouseTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.WarehouseTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.WarehouseTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<B2BChannel> GetB2BChannelById(int Id, CancellationToken token = default)
     {
-        return await _context.B2BChannels.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.B2BChannels.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<Currency> GetCurrencyById(int Id, CancellationToken token = default)
     {
-        return await _context.Currencies.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.Currencies.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<TemplateName> GetTemplateNameById(int Id, CancellationToken token = default)
     {
-        return await _context.TemplateNames.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.TemplateNames.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<SalesArea> GetSalesAreaById(int Id, CancellationToken token = default)
     {
-        return await _context.SalesAreas.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.SalesAreas.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<District> GetMagisterialDistrictById(int Id, CancellationToken token = default)
     {
-        return await _context.Districts.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.Districts.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<Region> GetRegionById(Guid Id, CancellationToken token = default)
     {
-        return await _context.Regions.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.Regions.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<BusinessCategory> GetBusinessCategoryById(int Id, CancellationToken token = default)
     {
-        return await _context.BusinessCategories.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.BusinessCategories.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<Designation> GetDesignationById(int Id, CancellationToken token = default)
     {
-        return await _context.Designations.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.Designations.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<FinancialClass> GetFinancialClassById(int Id, CancellationToken token = default)
     {
-        return await _context.FinancialClasses.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.FinancialClasses.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<PaymentMethod> GetPaymentMethodById(int Id, CancellationToken token = default)
     {
-        return await _context.PaymentMethods.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.PaymentMethods.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<GroupOption> GetGroupOptionById(int Id, CancellationToken token = default)
     {
-        return await _context.GroupOptions.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.GroupOptions.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<KeyAccountOption> GetKeyAccountOptionById(int Id, CancellationToken token = default)
     {
-        return await _context.KeyAccountOptions.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.KeyAccountOptions.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<DocumentCategory> GetDocumentCategoryById(int Id, CancellationToken token = default)
     {
-        return await _context.DocumentCategories.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.DocumentCategories.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<ProductCategory> GetProductCategoryById(int Id, CancellationToken token = default)
     {
-        return await _context.ProductCategories.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.ProductCategories.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<ProductClass> GetProductClassById(int Id, CancellationToken token = default)
     {
-        return await _context.ProductClasses.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.ProductClasses.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<Province> GetProvinceById(int Id, CancellationToken token = default)
     {
-        return await _context.Provinces.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.Provinces.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<Country> GetCountryById(int Id, CancellationToken token = default)
     {
-        return await _context.Countries.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.Countries.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<UOM> GetUOMById(int Id, CancellationToken token = default)
     {
-        return await _context.UOMs.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.UOMs.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<UOMCategory> GetUOMCategoryById(int Id, CancellationToken token = default)
     {
-        return await _context.UOMCategories.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.UOMCategories.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<ApprovalType> GetApprovalTypeById(int Id, CancellationToken token = default)
     {
-        return await _context.ApprovalTypes.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.ApprovalTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 
     public async Task<CommissionClass> CreateCommissionClass(CommissionClass model, CancellationToken token = default)
@@ -2485,6 +2485,6 @@ public class RetailerUtilityService : IRetailerUtilityService
 
     public async Task<CommissionClass> GetCommissionClassById(int Id, CancellationToken token = default)
     {
-        return await _context.CommissionClasses.Where(c => c.Id == Id).FirstOrDefaultAsync();
+        return await _context.CommissionClasses.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
 }
