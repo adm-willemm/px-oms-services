@@ -10,10 +10,12 @@ namespace OMS.WMS.Utilities.Service.Infrastructure.Commands
     public class GetRetailersUploaded : IRequest<OMSResponse>
     {
         public Guid? ModifiedById { get; set; }
-        
-        public GetRetailersUploaded(Guid _ModifiedById = default(Guid))
+        public BuildingBlocks.Domain.Models.PaginationModel Pagination { get; set; }
+
+        public GetRetailersUploaded(BuildingBlocks.Domain.Models.PaginationModel pagination, Guid _ModifiedById = default(Guid))
         {
-            ModifiedById = _ModifiedById;          
+            ModifiedById = _ModifiedById; 
+            Pagination = pagination;
         }
     }
 }

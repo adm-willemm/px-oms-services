@@ -172,7 +172,7 @@ namespace OMS.WMS.Utilities.Api.Controllers
             return StatusCode(response.ResponseCode, response);
         }
         [HttpPost, Route("ExportFile")]
-        public async Task<IActionResult> ExportFile(string RIDs, Guid ModifiedBy)
+        public async Task<IActionResult> ExportFile(FileExportRequest fileExportRequest)
         {
             string? ExportPath = configuration.GetValue<string>("FileExportConfiguration:ExportPath");
             string? executionTime = configuration.GetValue<string>("FileExportConfiguration:ExecutionTime");
@@ -186,14 +186,20 @@ namespace OMS.WMS.Utilities.Api.Controllers
             int port = configuration.GetValue<int>("FileExportConfiguration:Port");
             bool EnableLogging = configuration.GetValue<bool>("FileExportConfiguration:EnableLogging");
 
-            var response = await _mediator.Send(new ExportFileCommand(ExportPath,executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging, ModifiedBy, RIDs));
+            string RIDs = string.Empty;
+            foreach (string s in fileExportRequest.RIDs)
+                RIDs += s + ",";
+
+            RIDs = RIDs.Remove(RIDs.Length - 1, 1);
+
+            var response = await _mediator.Send(new ExportFileCommand(ExportPath,executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging, fileExportRequest.ModifiedBy, RIDs));
             return StatusCode(response.ResponseCode, response);
         }
 
-        [HttpGet, Route("GetRetailersUploaded")]        
-        public async Task<IActionResult> GetRetailersUploaded(Guid modifiedBy = default(Guid))
+        [HttpPost, Route("GetRetailersUploaded")]        
+        public async Task<IActionResult> GetRetailersUploaded(GetRetailersUploadedRequest request)
         {
-            var response = await _mediator.Send(new GetRetailersUploaded(modifiedBy));
+            var response = await _mediator.Send(new GetRetailersUploaded(request.Pagination, request.modifiedBy.HasValue ? request.modifiedBy.Value : default(Guid)));
             return StatusCode(response.ResponseCode, response);
         }
 

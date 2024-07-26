@@ -210,10 +210,12 @@ namespace OMS.WMS.Utilities.Service.Services
                             join c in _context.Companies on a.CompanyId equals c.Id
                             join b in _context.People on eh.ModifiedBy equals b.ids_usr_sub
                             select new RetailerImportDetailDTO
-                            {                                
+                            {     
+                                CompanyId = c.Id,
                                 ModifiedBy = b.FirstName + " " + b.Surname,
                                 RetailerId =  a.RetailerId,
-                                CompanyName = c.CompanyName
+                                CompanyName = c.CompanyName,
+                                ModifiedDate = eh.Modified.HasValue ? eh.Modified.Value : DateTime.MinValue
                             };
 
                 var result = await query.ToListAsync();
@@ -229,9 +231,11 @@ namespace OMS.WMS.Utilities.Service.Services
                             where eh.ModifiedBy == userId
                             select new RetailerImportDetailDTO
                             {
+                                CompanyId = c.Id,
                                 ModifiedBy = b.FirstName + " " + b.Surname,
                                 RetailerId = a.RetailerId,
-                                CompanyName = c.CompanyName
+                                CompanyName = c.CompanyName,
+                                ModifiedDate = eh.Modified.HasValue ? eh.Modified.Value : DateTime.MinValue
                             };
 
                 var result = await query.ToListAsync();
