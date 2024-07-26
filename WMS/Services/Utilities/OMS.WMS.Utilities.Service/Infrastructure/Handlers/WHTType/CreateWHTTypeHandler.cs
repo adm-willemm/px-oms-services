@@ -3,8 +3,7 @@ using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.Helpers;
 using Mapster;
-using OMS.WMS.Company.Service.Command.BusinessHours;
-using OMS.WMS.Company.Service.Command.Retailer;
+
 using OMS.WMS.Company.Service.Core.Interfaces;
 
 namespace OMS.WMS.Utilities.Service.Infrastructure.Handlers;
