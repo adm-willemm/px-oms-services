@@ -622,16 +622,19 @@ public class CRMCaseProblemReasonDto : BaseDtoReferenceType<CRMCaseProblemReason
 }
 public class CRMCaseProblemTypeDto : BaseDtoReferenceType<CRMCaseProblemTypeDto, Entities.CRMCaseProblemType>
 {
+    [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; } = new List<CRMCaseDto>();
 }
 public class CRMCaseRequestTypeDto : BaseDtoReferenceType<CRMCaseRequestTypeDto, Entities.CRMCaseRequestType>
 {
+    [JsonIgnore]
     public IList<CRMCaseServiceRequestCategoryMapDto> CRMCaseServiceRequestCategoryMaps { get; set; } = new List<CRMCaseServiceRequestCategoryMapDto>();
-
+    [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
 }
 public class CRMCaseResolutionTypeDto : BaseDtoReferenceType<CRMCaseResolutionTypeDto, Entities.CRMCaseResolutionType>
 {
+    [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
 }
 public class CRMCaseServiceRequestCategoryMapDto : BaseDtoReferenceType<CRMCaseServiceRequestCategoryMapDto, Entities.CRMCaseServiceRequestCategoryMap>
@@ -651,7 +654,9 @@ public class CRMCaseServiceRequestCategoryMapDto : BaseDtoReferenceType<CRMCaseS
 }
 public class CRMCaseServiceTypeDto : BaseDtoReferenceType<CRMCaseServiceTypeDto, Entities.CRMCaseServiceType>
 {
+    [JsonIgnore]
     public IList<CRMCaseServiceRequestCategoryMapDto> CRMCaseServiceRequestCategoryMaps { get; set; } = new List<CRMCaseServiceRequestCategoryMapDto>();
+    [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
 }
 public class CRMCaseStatusDto : BaseDtoReferenceType<CRMCaseStatusDto, Entities.CRMCaseStatus>
@@ -678,6 +683,7 @@ public class CRMCaseStatusChangeDto : BaseDtoType<CRMCaseStatusChangeDto, Entiti
 }
 public class CRMCaseTypeDto : BaseDtoReferenceType<CRMCaseTypeDto, Entities.CRMCaseType>
 {
+    [JsonIgnore]
     public List<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
 }
 public class CRMCaseWorkflowDto : BaseDtoType<CRMCaseWorkflowDto, Entities.CRMCaseWorkflow>
@@ -749,7 +755,7 @@ public class DistrictDto : BaseDtoReferenceType<DistrictDto, Entities.District>
     public bool? IsMetro { get; set; }
     public int ProvinceId { get; set; }
     public int? ParentDistrictId { get; set; }
-
+    [JsonIgnore]
     public virtual ICollection<RetailerProfileDto> RetailerProfiles { get; } = new List<RetailerProfileDto>();
 }
 public class DocumentDto : BaseDtoType<DocumentDto, Entities.Document>
@@ -791,10 +797,12 @@ public class DocumentBarcodeDto : BaseDtoType<DocumentBarcodeDto, Entities.Docum
 }
 public class DocumentCategoryDto : BaseDtoReferenceType<DocumentCategoryDto, Entities.DocumentCategory>
 {
+    [JsonIgnore]
     public List<DocumentDto> Documents { get; set; } = new List<DocumentDto>();
 }
 public class DocumentTypeDto : BaseDtoReferenceType<DocumentTypeDto, Entities.DocumentType>
 {
+    [JsonIgnore]
     public List<DocumentDto> Documents { get; set; } = new List<DocumentDto>();
 }
 public class EventTypeDto : BaseDtoReferenceType<EventTypeDto, Entities.EventType>
@@ -1044,7 +1052,9 @@ public class JobCardStatusChangeDto : BaseDtoReferenceType<JobCardStatusChangeDt
 }
 public class JobCardTypeDto : BaseDtoReferenceType<JobCardTypeDto, Entities.JobCardType>
 {
+    [JsonIgnore]
     public List<JobCardDto> JobCards { get; set; } = new List<JobCardDto>();
+    [JsonIgnore]
     public List<QuestionnaireDto> Questionnaires { get; set; } = new List<QuestionnaireDto>();
 }
 public class LanguageDto : BaseDtoReferenceType<LanguageDto, Entities.Language>
@@ -1181,10 +1191,12 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
 }
 public class ProductCategoryDto : BaseDtoReferenceType<ProductCategoryDto, Entities.ProductCategory>
 {
+    [JsonIgnore]
     public List<ProductDto> Products { get; set; } = new List<ProductDto>();
 }
 public class ProductClassDto : BaseDtoReferenceType<ProductClassDto, Entities.ProductClass>
 {
+    [JsonIgnore]
     public List<ProductDto> Products { get; set; } = new List<ProductDto>();
 }
 public class ProductStatusDto : BaseDtoReferenceType<ProductStatusDto, Entities.ProductStatus>
@@ -1193,6 +1205,7 @@ public class ProductStatusDto : BaseDtoReferenceType<ProductStatusDto, Entities.
 }
 public class ProductTypeDto : BaseDtoReferenceType<ProductTypeDto, Entities.ProductType>
 {
+    [JsonIgnore]
     public IList<ProductDto> Products { get; set; } = new List<ProductDto>();
 }
 public class ProvinceDto : BaseDtoReferenceType<ProvinceDto, Entities.Province>
@@ -1851,6 +1864,7 @@ public class UOMDto : BaseDtoReferenceType<UOMDto, Entities.UOM>
 }
 public class UOMCategoryDto : BaseDtoReferenceType<UOMCategoryDto, Entities.UOMCategory>
 {
+    [JsonIgnore]
     public IList<UOMDto> UOMs { get; set; } = new List<UOMDto>();
 }
 public class UserProfileDto : BaseDtoReferenceType<UserProfileDto, Entities.UserProfile>
@@ -1976,8 +1990,9 @@ public partial class WHTClassDto : BaseDtoReferenceType<WHTClassDto, Entities.WH
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
-
+    [JsonIgnore]
     public virtual ICollection<Company> Companies { get; } = new List<Company>();
+    [JsonIgnore]
 
     public virtual WHTType WHTType { get; set; } = null!;
 }
@@ -2000,7 +2015,7 @@ public partial class WHTTypeDto : BaseDtoReferenceType<WHTTypeDto, Entities.WHTT
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
-
+    [JsonIgnore]
     public virtual ICollection<WHTClass> WHTClasses { get; } = new List<WHTClass>();
 }
 public class WorkflowDto : BaseDtoType<WorkflowDto, Entities.Workflow>
@@ -2021,6 +2036,7 @@ public class WorkflowTypeDto : BaseDtoReferenceType<WorkflowTypeDto, Entities.Wo
 }
 public class CurrencyDto : BaseDtoReferenceType<CurrencyDto, Entities.Currency>
 {
+    [JsonIgnore]
     public List<CurrencyDto> Currencies { get; set; } = new List<CurrencyDto>();
 }
 
@@ -2060,7 +2076,7 @@ public class VATTypeDto : BaseDtoType<VATTypeDto, Entities.VATType>
     public DateTime? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
-
+    [JsonIgnore]
     public virtual ICollection<CompanyDto> Companies { get; } = new List<CompanyDto>();
 
 }
@@ -2146,7 +2162,7 @@ public class GroupOptionDto : BaseDtoType<GroupOptionDto, Entities.GroupOption>
     public DateTime? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
-
+    [JsonIgnore]
     public virtual ICollection<CompanyDto> Companies { get; } = new List<CompanyDto>();
 
 }
@@ -2161,7 +2177,7 @@ public class KeyAccountOptionDto : BaseDtoType<KeyAccountOptionDto, Entities.Key
     public DateTime? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
-
+    [JsonIgnore]
     public virtual ICollection<CompanyDto> Companies { get; } = new List<CompanyDto>();
 
 }
@@ -2284,4 +2300,53 @@ public class JobCardDocumentDto : BaseDtoType<JobCardDocumentDto, Entities.JobCa
     [JsonIgnore]
     public JobCardDto JobCard { get; set; } = null!;
     public DocumentDto Document { get; set; } = null!;
+}
+
+public class SalesAreaDto : BaseDtoType<SalesAreaDto, Entities.SalesArea>
+{
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public DateTime Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTime? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+    [JsonIgnore]
+    public virtual ICollection<AddressDto> Addresses { get; } = new List<AddressDto>();
+}
+
+public class TemplateNameDto : BaseDtoType<TemplateNameDto, Entities.TemplateName>
+{
+    public int Id { get; set; }
+
+    public string? Code { get; set; }
+
+    public string? Description { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public DateTime Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTime? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+    [JsonIgnore]
+    public virtual ICollection<RetailerTellerDto> RetailerTellers { get; } = new List<RetailerTellerDto>();
+    [JsonIgnore]
+
+    public virtual ICollection<RetailerTerminalDto> RetailerTerminals { get; } = new List<RetailerTerminalDto>();
 }

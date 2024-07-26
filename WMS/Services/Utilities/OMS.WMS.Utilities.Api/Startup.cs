@@ -79,6 +79,7 @@ public class StartUp
         services.AddScoped<Service.Services.IDocumentService, Service.Services.DocumentService>();
         services.AddScoped<IDocumentManagementService, Service.Service.DocumentManagementService>();
         services.AddScoped<IPersonAccessService, PersonAccessService>();
+        services.AddScoped<IRetailerUtilityService, RetailerUtilityService>();
 
         services.AddControllers().AddJsonOptions(options =>
         {
