@@ -2037,9 +2037,11 @@ public class RoleClaimDto
 
 public class RetailerImportDetailDTO
 {    
+    public Guid CompanyId { get; set; }
     public string CompanyName { get; set; }
     public string RetailerId { get; set; }
     public string ModifiedBy { get; set; }
+    public DateTime ModifiedDate { get; set; }
 }
 
 public class VATTypeDto : BaseDtoType<VATTypeDto, Entities.VATType>
