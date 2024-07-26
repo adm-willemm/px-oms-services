@@ -2,7 +2,7 @@
 {
     public class GetRetailersUploadedRequest
     {
-        public Guid? modifiedBy { get; set; } = default(Guid?);
+        public Filters.GetRetailersUploadedFilter Filter { get; set; } = new Filters.GetRetailersUploadedFilter();
         public BuildingBlocks.Domain.Models.PaginationModel Pagination { get; set; } = new BuildingBlocks.Domain.Models.PaginationModel();
     }
 }

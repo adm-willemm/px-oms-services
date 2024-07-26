@@ -199,7 +199,7 @@ namespace OMS.WMS.Utilities.Api.Controllers
         [HttpPost, Route("GetRetailersUploaded")]        
         public async Task<IActionResult> GetRetailersUploaded(GetRetailersUploadedRequest request)
         {
-            var response = await _mediator.Send(new GetRetailersUploaded(request.Pagination, request.modifiedBy.HasValue ? request.modifiedBy.Value : default(Guid)));
+            var response = await _mediator.Send(new GetRetailersUploaded(request.Pagination, request.Filter.modifiedBy.HasValue ? request.Filter.modifiedBy.Value : default(Guid)));
             return StatusCode(response.ResponseCode, response);
         }
 
