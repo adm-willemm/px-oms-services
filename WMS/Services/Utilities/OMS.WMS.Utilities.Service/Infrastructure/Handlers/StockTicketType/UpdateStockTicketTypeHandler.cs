@@ -1,7 +1,5 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using Mapster;
-using OMS.WMS.Company.Data.Validators.Contacts;
-using OMS.WMS.Company.Service.Command.Contacts;
 using OMS.WMS.Company.Service.Core.Interfaces;
 
 namespace OMS.WMS.Utilities.Service.Infrastructure.Handlers;
