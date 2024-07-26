@@ -1,0 +1,1027 @@
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Utilities.Service.Infrastructure.Commands;
+using OMS.WMS.Utilities.Service.Infrastructure.Queries;
+
+namespace OMS.WMS.Utilities.Api.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class LookupController : ControllerBase
+{
+    private readonly IMediator _mediator;
+    public LookupController(IMediator mediator) => _mediator = mediator;
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateAddressType")]
+    public async Task<IActionResult> CreateAddressType(BuildingBlocks.Domain.Models.AddressTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateAddressTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateAddressType")]
+    public async Task<IActionResult> UpdateAddressType(BuildingBlocks.Domain.Models.AddressTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateAddressTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAddressTypeById/{Id}")]
+    public async Task<IActionResult> GetAddressTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetAddressTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateApprovalType")]
+    public async Task<IActionResult> CreateApprovalType(BuildingBlocks.Domain.Models.ApprovalTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateApprovalTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateApprovalType")]
+    public async Task<IActionResult> UpdateApprovalType(BuildingBlocks.Domain.Models.ApprovalTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateApprovalTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetApprovalTypeById/{Id}")]
+    public async Task<IActionResult> GetApprovalTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetApprovalTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateB2BChannel")]
+    public async Task<IActionResult> CreateB2BChannel(BuildingBlocks.Domain.Models.B2BChannelDto model)
+    {
+        var response = await _mediator.Send(new CreateB2BChannelCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateB2BChannel")]
+    public async Task<IActionResult> UpdateB2BChannel(BuildingBlocks.Domain.Models.B2BChannelDto model)
+    {
+        var response = await _mediator.Send(new UpdateB2BChannelCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetB2BChannelById/{Id}")]
+    public async Task<IActionResult> GetB2BChannelById(int Id)
+    {
+        var response = await _mediator.Send(new GetB2BChannelByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateBankAccountType")]
+    public async Task<IActionResult> CreateBankAccountType(BuildingBlocks.Domain.Models.BankAccountTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateBankAccountTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateBankAccountType")]
+    public async Task<IActionResult> UpdateBankAccountType(BuildingBlocks.Domain.Models.BankAccountTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateBankAccountTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetBankAccountTypeById/{Id}")]
+    public async Task<IActionResult> GetBankAccountTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetBankAccountTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateBusinessCategory")]
+    public async Task<IActionResult> CreateBusinessCategory(BuildingBlocks.Domain.Models.BusinessCategoryDto model)
+    {
+        var response = await _mediator.Send(new CreateBusinessCategoryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateBusinessCategory")]
+    public async Task<IActionResult> UpdateBusinessCategory(BuildingBlocks.Domain.Models.BusinessCategoryDto model)
+    {
+        var response = await _mediator.Send(new UpdateBusinessCategoryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetBusinessCategoryById/{Id}")]
+    public async Task<IActionResult> GetBusinessCategoryById(int Id)
+    {
+        var response = await _mediator.Send(new GetBusinessCategoryByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCashingType")]
+    public async Task<IActionResult> CreateCashingType(BuildingBlocks.Domain.Models.CashingTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateCashingTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCashingType")]
+    public async Task<IActionResult> UpdateCashingType(BuildingBlocks.Domain.Models.CashingTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateCashingTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCashingTypeById/{Id}")]
+    public async Task<IActionResult> GetCashingTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetCashingTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCommissionClass")]
+    public async Task<IActionResult> CreateCommissionClass(BuildingBlocks.Domain.Models.CommissionClassDto model)
+    {
+        var response = await _mediator.Send(new CreateCommissionClassCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCommissionClass")]
+    public async Task<IActionResult> UpdateCommissionClass(BuildingBlocks.Domain.Models.CommissionClassDto model)
+    {
+        var response = await _mediator.Send(new UpdateCommissionClassCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCommissionClassById/{Id}")]
+    public async Task<IActionResult> GetCommissionClassById(int Id)
+    {
+        var response = await _mediator.Send(new GetCommissionClassByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCompanyType")]
+    public async Task<IActionResult> CreateCompanyType(BuildingBlocks.Domain.Models.CompanyTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateCompanyTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCompanyType")]
+    public async Task<IActionResult> UpdateCompanyType(BuildingBlocks.Domain.Models.CompanyTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateCompanyTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCompanyTypeById/{Id}")]
+    public async Task<IActionResult> GetCompanyTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetCompanyTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCountry")]
+    public async Task<IActionResult> CreateCountry(BuildingBlocks.Domain.Models.CountryDto model)
+    {
+        var response = await _mediator.Send(new CreateCountryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCountry")]
+    public async Task<IActionResult> UpdateCountry(BuildingBlocks.Domain.Models.CountryDto model)
+    {
+        var response = await _mediator.Send(new UpdateCountryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCountryById/{Id}")]
+    public async Task<IActionResult> GetCountryById(int Id)
+    {
+        var response = await _mediator.Send(new GetCountryByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCRMCaseProblemType")]
+    public async Task<IActionResult> CreateCRMCaseProblemType(BuildingBlocks.Domain.Models.CRMCaseProblemTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateCRMCaseProblemTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCRMCaseProblemType")]
+    public async Task<IActionResult> UpdateCRMCaseProblemType(BuildingBlocks.Domain.Models.CRMCaseProblemTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateCRMCaseProblemTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCRMCaseProblemTypeById/{Id}")]
+    public async Task<IActionResult> GetCRMCaseProblemTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetCRMCaseProblemTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCRMCaseRequestType")]
+    public async Task<IActionResult> CreateCRMCaseRequestType(BuildingBlocks.Domain.Models.CRMCaseRequestTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateCRMCaseRequestTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCRMCaseRequestType")]
+    public async Task<IActionResult> UpdateCRMCaseRequestType(BuildingBlocks.Domain.Models.CRMCaseRequestTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateCRMCaseRequestTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCRMCaseRequestTypeById/{Id}")]
+    public async Task<IActionResult> GetCRMCaseRequestTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetCRMCaseRequestTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCRMCaseResolutionType")]
+    public async Task<IActionResult> CreateCRMCaseResolutionType(BuildingBlocks.Domain.Models.CRMCaseResolutionTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateCRMCaseResolutionTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCRMCaseResolutionType")]
+    public async Task<IActionResult> UpdateCRMCaseResolutionType(BuildingBlocks.Domain.Models.CRMCaseResolutionTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateCRMCaseResolutionTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCRMCaseResolutionTypeById/{Id}")]
+    public async Task<IActionResult> GetCRMCaseResolutionTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetCRMCaseResolutionTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCRMCaseServiceType")]
+    public async Task<IActionResult> CreateCRMCaseServiceType(BuildingBlocks.Domain.Models.CRMCaseServiceTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateCRMCaseServiceTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCRMCaseServiceType")]
+    public async Task<IActionResult> UpdateCRMCaseServiceType(BuildingBlocks.Domain.Models.CRMCaseServiceTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateCRMCaseServiceTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCRMCaseServiceTypeById/{Id}")]
+    public async Task<IActionResult> GetCRMCaseServiceTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetCRMCaseServiceTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCRMCaseType")]
+    public async Task<IActionResult> CreateCRMCaseType(BuildingBlocks.Domain.Models.CRMCaseTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateCRMCaseTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCRMCaseType")]
+    public async Task<IActionResult> UpdateCRMCaseType(BuildingBlocks.Domain.Models.CRMCaseTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateCRMCaseTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCRMCaseTypeById/{Id}")]
+    public async Task<IActionResult> GetCRMCaseTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetCRMCaseTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCurrency")]
+    public async Task<IActionResult> CreateCurrency(BuildingBlocks.Domain.Models.CurrencyDto model)
+    {
+        var response = await _mediator.Send(new CreateCurrencyCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCurrency")]
+    public async Task<IActionResult> UpdateCurrency(BuildingBlocks.Domain.Models.CurrencyDto model)
+    {
+        var response = await _mediator.Send(new UpdateCurrencyCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCurrencyById/{Id}")]
+    public async Task<IActionResult> GetCurrencyById(int Id)
+    {
+        var response = await _mediator.Send(new GetCurrencyByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateDesignation")]
+    public async Task<IActionResult> CreateDesignation(BuildingBlocks.Domain.Models.DesignationDto model)
+    {
+        var response = await _mediator.Send(new CreateDesignationCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateDesignation")]
+    public async Task<IActionResult> UpdateDesignation(BuildingBlocks.Domain.Models.DesignationDto model)
+    {
+        var response = await _mediator.Send(new UpdateDesignationCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetDesignationById/{Id}")]
+    public async Task<IActionResult> GetDesignationById(int Id)
+    {
+        var response = await _mediator.Send(new GetDesignationByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateMagisterialDistrict")]
+    public async Task<IActionResult> CreateDistrict(BuildingBlocks.Domain.Models.DistrictDto model)
+    {
+        var response = await _mediator.Send(new CreateDistrictCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateMagisterialDistrict")]
+    public async Task<IActionResult> UpdateDistrict(BuildingBlocks.Domain.Models.DistrictDto model)
+    {
+        var response = await _mediator.Send(new UpdateDistrictCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetMagisterialDistrictById/{Id}")]
+    public async Task<IActionResult> GetDistrictById(int Id)
+    {
+        var response = await _mediator.Send(new GetDistrictByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateDocumentCategory")]
+    public async Task<IActionResult> CreateDocumentCategory(BuildingBlocks.Domain.Models.DocumentCategoryDto model)
+    {
+        var response = await _mediator.Send(new CreateDocumentCategoryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateDocumentCategory")]
+    public async Task<IActionResult> UpdateDocumentCategory(BuildingBlocks.Domain.Models.DocumentCategoryDto model)
+    {
+        var response = await _mediator.Send(new UpdateDocumentCategoryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetDocumentCategoryById/{Id}")]
+    public async Task<IActionResult> GetDocumentCategoryById(int Id)
+    {
+        var response = await _mediator.Send(new GetDocumentCategoryByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateDocumentType")]
+    public async Task<IActionResult> CreateDocumentType(BuildingBlocks.Domain.Models.DocumentTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateDocumentTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateDocumentType")]
+    public async Task<IActionResult> UpdateDocumentType(BuildingBlocks.Domain.Models.DocumentTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateDocumentTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetDocumentTypeById/{Id}")]
+    public async Task<IActionResult> GetDocumentTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetDocumentTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateFinancialClass")]
+    public async Task<IActionResult> CreateFinancialClass(BuildingBlocks.Domain.Models.FinancialClassDto model)
+    {
+        var response = await _mediator.Send(new CreateFinancialClassCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateFinancialClass")]
+    public async Task<IActionResult> UpdateFinancialClass(BuildingBlocks.Domain.Models.FinancialClassDto model)
+    {
+        var response = await _mediator.Send(new UpdateFinancialClassCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetFinancialClassById/{Id}")]
+    public async Task<IActionResult> GetFinancialClassById(int Id)
+    {
+        var response = await _mediator.Send(new GetFinancialClassByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateGroupOption")]
+    public async Task<IActionResult> CreateGroupOption(BuildingBlocks.Domain.Models.GroupOptionDto model)
+    {
+        var response = await _mediator.Send(new CreateGroupOptionCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateGroupOption")]
+    public async Task<IActionResult> UpdateGroupOption(BuildingBlocks.Domain.Models.GroupOptionDto model)
+    {
+        var response = await _mediator.Send(new UpdateGroupOptionCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetGroupOptionById/{Id}")]
+    public async Task<IActionResult> GetGroupOptionById(int Id)
+    {
+        var response = await _mediator.Send(new GetGroupOptionByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateITCRiskType")]
+    public async Task<IActionResult> CreateITCRiskType(BuildingBlocks.Domain.Models.ITCRiskTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateITCRiskTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateITCRiskType")]
+    public async Task<IActionResult> UpdateITCRiskType(BuildingBlocks.Domain.Models.ITCRiskTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateITCRiskTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetITCRiskTypeById/{Id}")]
+    public async Task<IActionResult> GetITCRiskTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetITCRiskTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateJobCardType")]
+    public async Task<IActionResult> CreateJobCardType(BuildingBlocks.Domain.Models.JobCardTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateJobCardTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateJobCardType")]
+    public async Task<IActionResult> UpdateJobCardType(BuildingBlocks.Domain.Models.JobCardTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateJobCardTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetJobCardTypeById/{Id}")]
+    public async Task<IActionResult> GetJobCardTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetJobCardTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateKeyAccountOption")]
+    public async Task<IActionResult> CreateKeyAccountOption(BuildingBlocks.Domain.Models.KeyAccountOptionDto model)
+    {
+        var response = await _mediator.Send(new CreateKeyAccountOptionCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateKeyAccountOption")]
+    public async Task<IActionResult> UpdateKeyAccountOption(BuildingBlocks.Domain.Models.KeyAccountOptionDto model)
+    {
+        var response = await _mediator.Send(new UpdateKeyAccountOptionCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetKeyAccountOptionById/{Id}")]
+    public async Task<IActionResult> GetKeyAccountOptionById(int Id)
+    {
+        var response = await _mediator.Send(new GetKeyAccountOptionByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateOnlineType")]
+    public async Task<IActionResult> CreateOnlineType(BuildingBlocks.Domain.Models.OnlineTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateOnlineTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateOnlineType")]
+    public async Task<IActionResult> UpdateOnlineType(BuildingBlocks.Domain.Models.OnlineTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateOnlineTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetOnlineTypeById/{Id}")]
+    public async Task<IActionResult> GetOnlineTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetOnlineTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreatePaymentMethod")]
+    public async Task<IActionResult> CreatePaymentMethod(BuildingBlocks.Domain.Models.PaymentMethodDto model)
+    {
+        var response = await _mediator.Send(new CreatePaymentMethodCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdatePaymentMethod")]
+    public async Task<IActionResult> UpdatePaymentMethod(BuildingBlocks.Domain.Models.PaymentMethodDto model)
+    {
+        var response = await _mediator.Send(new UpdatePaymentMethodCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetPaymentMethodById/{Id}")]
+    public async Task<IActionResult> GetPaymentMethodById(int Id)
+    {
+        var response = await _mediator.Send(new GetPaymentMethodByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateProductCategory")]
+    public async Task<IActionResult> CreateProductCategory(BuildingBlocks.Domain.Models.ProductCategoryDto model)
+    {
+        var response = await _mediator.Send(new CreateProductCategoryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateProductCategory")]
+    public async Task<IActionResult> UpdateProductCategory(BuildingBlocks.Domain.Models.ProductCategoryDto model)
+    {
+        var response = await _mediator.Send(new UpdateProductCategoryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetProductCategoryById/{Id}")]
+    public async Task<IActionResult> GetProductCategoryById(int Id)
+    {
+        var response = await _mediator.Send(new GetProductCategoryByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateProductClass")]
+    public async Task<IActionResult> CreateProductClass(BuildingBlocks.Domain.Models.ProductClassDto model)
+    {
+        var response = await _mediator.Send(new CreateProductClassCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateProductClass")]
+    public async Task<IActionResult> UpdateProductClass(BuildingBlocks.Domain.Models.ProductClassDto model)
+    {
+        var response = await _mediator.Send(new UpdateProductClassCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetProductClassById/{Id}")]
+    public async Task<IActionResult> GetProductClassById(int Id)
+    {
+        var response = await _mediator.Send(new GetProductClassByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateProductType")]
+    public async Task<IActionResult> CreateProductType(BuildingBlocks.Domain.Models.ProductTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateProductTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateProductType")]
+    public async Task<IActionResult> UpdateProductType(BuildingBlocks.Domain.Models.ProductTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateProductTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetProductTypeById/{Id}")]
+    public async Task<IActionResult> GetProductTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetProductTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateProvince")]
+    public async Task<IActionResult> CreateProvince(BuildingBlocks.Domain.Models.ProvinceDto model)
+    {
+        var response = await _mediator.Send(new CreateProvinceCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateProvince")]
+    public async Task<IActionResult> UpdateProvince(BuildingBlocks.Domain.Models.ProvinceDto model)
+    {
+        var response = await _mediator.Send(new UpdateProvinceCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetProvinceById/{Id}")]
+    public async Task<IActionResult> GetProvinceById(int Id)
+    {
+        var response = await _mediator.Send(new GetProvinceByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateRegion")]
+    public async Task<IActionResult> CreateRegion(BuildingBlocks.Domain.Models.RegionDto model)
+    {
+        var response = await _mediator.Send(new CreateRegionCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateRegion")]
+    public async Task<IActionResult> UpdateRegion(BuildingBlocks.Domain.Models.RegionDto model)
+    {
+        var response = await _mediator.Send(new UpdateRegionCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetRegionById/{Id}")]
+    public async Task<IActionResult> GetRegionById(Guid Id)
+    {
+        var response = await _mediator.Send(new GetRegionByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateRetailerType")]
+    public async Task<IActionResult> CreateRetailerType(BuildingBlocks.Domain.Models.RetailerTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateRetailerTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateRetailerType")]
+    public async Task<IActionResult> UpdateRetailerType(BuildingBlocks.Domain.Models.RetailerTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateRetailerTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetRetailerTypeById/{Id}")]
+    public async Task<IActionResult> GetRetailerTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetRetailerTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateSalesArea")]
+    public async Task<IActionResult> CreateSalesArea(BuildingBlocks.Domain.Models.SalesAreaDto model)
+    {
+        var response = await _mediator.Send(new CreateSalesAreaCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateSalesArea")]
+    public async Task<IActionResult> UpdateSalesArea(BuildingBlocks.Domain.Models.SalesAreaDto model)
+    {
+        var response = await _mediator.Send(new UpdateSalesAreaCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetSalesAreaById/{Id}")]
+    public async Task<IActionResult> GetSalesAreaById(int Id)
+    {
+        var response = await _mediator.Send(new GetSalesAreaByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateStockTicketType")]
+    public async Task<IActionResult> CreateStockTicketType(BuildingBlocks.Domain.Models.StockTicketTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateStockTicketTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateStockTicketType")]
+    public async Task<IActionResult> UpdateStockTicketType(BuildingBlocks.Domain.Models.StockTicketTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateStockTicketTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetStockTicketTypeById/{Id}")]
+    public async Task<IActionResult> GetStockTicketTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetStockTicketTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateStoreType")]
+    public async Task<IActionResult> CreateStoreType(BuildingBlocks.Domain.Models.StoreTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateStoreTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateStoreType")]
+    public async Task<IActionResult> UpdateStoreType(BuildingBlocks.Domain.Models.StoreTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateStoreTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetStoreTypeById/{Id}")]
+    public async Task<IActionResult> GetStoreTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetStoreTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateTellerType")]
+    public async Task<IActionResult> CreateTellerType(BuildingBlocks.Domain.Models.TellerTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateTellerTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateTellerType")]
+    public async Task<IActionResult> UpdateTellerType(BuildingBlocks.Domain.Models.TellerTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateTellerTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetTellerTypeById/{Id}")]
+    public async Task<IActionResult> GetTellerTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetTellerTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateTemplateName")]
+    public async Task<IActionResult> CreateTemplateName(BuildingBlocks.Domain.Models.TemplateNameDto model)
+    {
+        var response = await _mediator.Send(new CreateTemplateNameCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateTemplateName")]
+    public async Task<IActionResult> UpdateTemplateName(BuildingBlocks.Domain.Models.TemplateNameDto model)
+    {
+        var response = await _mediator.Send(new UpdateTemplateNameCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetTemplateNameById/{Id}")]
+    public async Task<IActionResult> GetTemplateNameById(int Id)
+    {
+        var response = await _mediator.Send(new GetTemplateNameByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateTerminalType")]
+    public async Task<IActionResult> CreateTerminalType(BuildingBlocks.Domain.Models.TerminalTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateTerminalTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateTerminalType")]
+    public async Task<IActionResult> UpdateTerminalType(BuildingBlocks.Domain.Models.TerminalTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateTerminalTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetTerminalTypeById/{Id}")]
+    public async Task<IActionResult> GetTerminalTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetTerminalTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateUOM")]
+    public async Task<IActionResult> CreateUOM(BuildingBlocks.Domain.Models.UOMDto model)
+    {
+        var response = await _mediator.Send(new CreateUOMCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateUOM")]
+    public async Task<IActionResult> UpdateUOM(BuildingBlocks.Domain.Models.UOMDto model)
+    {
+        var response = await _mediator.Send(new UpdateUOMCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetUOMById/{Id}")]
+    public async Task<IActionResult> GetUOMById(int Id)
+    {
+        var response = await _mediator.Send(new GetUOMByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateUOMCategory")]
+    public async Task<IActionResult> CreateUOMCategory(BuildingBlocks.Domain.Models.UOMCategoryDto model)
+    {
+        var response = await _mediator.Send(new CreateUOMCategoryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateUOMCategory")]
+    public async Task<IActionResult> UpdateUOMCategory(BuildingBlocks.Domain.Models.UOMCategoryDto model)
+    {
+        var response = await _mediator.Send(new UpdateUOMCategoryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetUOMCategoryById/{Id}")]
+    public async Task<IActionResult> GetUOMCategoryById(int Id)
+    {
+        var response = await _mediator.Send(new GetUOMCategoryByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateVATType")]
+    public async Task<IActionResult> CreateVATType(BuildingBlocks.Domain.Models.VATTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateVATTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateVATType")]
+    public async Task<IActionResult> UpdateVATType(BuildingBlocks.Domain.Models.VATTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateVATTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetVATTypeById/{Id}")]
+    public async Task<IActionResult> GetVATTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetVATTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateWarehouseType")]
+    public async Task<IActionResult> CreateWarehouseType(BuildingBlocks.Domain.Models.WarehouseTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateWarehouseTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateWarehouseType")]
+    public async Task<IActionResult> UpdateWarehouseType(BuildingBlocks.Domain.Models.WarehouseTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateWarehouseTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetWarehouseTypeById/{Id}")]
+    public async Task<IActionResult> GetWarehouseTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetWarehouseTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateWHTClass")]
+    public async Task<IActionResult> CreateWHTClass(BuildingBlocks.Domain.Models.WHTClassDto model)
+    {
+        var response = await _mediator.Send(new CreateWHTClassCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateWHTClass")]
+    public async Task<IActionResult> UpdateWHTClass(BuildingBlocks.Domain.Models.WHTClassDto model)
+    {
+        var response = await _mediator.Send(new UpdateWHTClassCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetWHTClassById/{Id}")]
+    public async Task<IActionResult> GetWHTClassById(int Id)
+    {
+        var response = await _mediator.Send(new GetWHTClassByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateWHTType")]
+    public async Task<IActionResult> CreateWHTType(BuildingBlocks.Domain.Models.WHTTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateWHTTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateWHTType")]
+    public async Task<IActionResult> UpdateWHTType(BuildingBlocks.Domain.Models.WHTTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateWHTTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetWHTTypeById/{Id}")]
+    public async Task<IActionResult> GetWHTTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetWHTTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+}
