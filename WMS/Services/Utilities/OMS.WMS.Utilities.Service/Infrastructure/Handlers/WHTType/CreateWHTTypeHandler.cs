@@ -7,7 +7,7 @@ using OMS.WMS.Company.Service.Command.BusinessHours;
 using OMS.WMS.Company.Service.Command.Retailer;
 using OMS.WMS.Company.Service.Core.Interfaces;
 
-namespace OMS.WMS.Company.Service.Handler;
+namespace OMS.WMS.Utilities.Service.Infrastructure.Handlers;
 
 public class CreateWHTTypeHandler : IRequestHandler<CreateWHTTypeCommand, OMSResponse>
 {

@@ -4,7 +4,7 @@ using OMS.WMS.Company.Data.Validators.Contacts;
 using OMS.WMS.Company.Service.Command.Contacts;
 using OMS.WMS.Company.Service.Core.Interfaces;
 
-namespace OMS.WMS.Company.Service.Handler;
+namespace OMS.WMS.Utilities.Service.Infrastructure.Handlers;
 
 public class UpdatePaymentMethodHandler : IRequestHandler<UpdatePaymentMethodCommand, OMSResponse>
 {
