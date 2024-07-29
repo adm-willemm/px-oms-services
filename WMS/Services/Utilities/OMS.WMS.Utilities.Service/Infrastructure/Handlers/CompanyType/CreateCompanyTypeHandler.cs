@@ -17,6 +17,14 @@ public class CreateCompanyTypeHandler : IRequestHandler<CreateCompanyTypeCommand
 
     public async Task<OMSResponse> Handle(CreateCompanyTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetCompanyTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Company Type already exists!");
+
+        var existing = await _utilityService.GetCompanyTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Company Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateCompanyType(command.model.Adapt<CompanyType>());

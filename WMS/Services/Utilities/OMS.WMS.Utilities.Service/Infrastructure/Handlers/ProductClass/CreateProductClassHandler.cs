@@ -17,6 +17,14 @@ public class CreateProductClassHandler : IRequestHandler<CreateProductClassComma
 
     public async Task<OMSResponse> Handle(CreateProductClassCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetProductClassByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Product Class already exists!");
+
+        var existing = await _utilityService.GetProductClassByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Product Class already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateProductClass(command.model.Adapt<ProductClass>());

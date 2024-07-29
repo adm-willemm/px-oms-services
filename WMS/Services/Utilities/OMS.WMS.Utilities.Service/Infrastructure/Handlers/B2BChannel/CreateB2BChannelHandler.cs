@@ -17,6 +17,14 @@ public class CreateB2BChannelHandler : IRequestHandler<CreateB2BChannelCommand, 
 
     public async Task<OMSResponse> Handle(CreateB2BChannelCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetB2BChannelByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "B2B Channel already exists!");
+
+        var existing = await _utilityService.GetB2BChannelByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "B2B Channel already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateB2BChannel(command.model.Adapt<B2BChannel>());

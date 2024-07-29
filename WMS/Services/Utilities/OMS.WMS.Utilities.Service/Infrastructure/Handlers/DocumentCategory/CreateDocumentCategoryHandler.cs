@@ -17,6 +17,14 @@ public class CreateDocumentCategoryHandler : IRequestHandler<CreateDocumentCateg
 
     public async Task<OMSResponse> Handle(CreateDocumentCategoryCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetDocumentCategoryByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Document Category already exists!");
+
+        var existing = await _utilityService.GetDocumentCategoryByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Document Category already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateDocumentCategory(command.model.Adapt<DocumentCategory>());

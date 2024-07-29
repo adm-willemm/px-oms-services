@@ -17,6 +17,14 @@ public class CreateDesignationHandler : IRequestHandler<CreateDesignationCommand
 
     public async Task<OMSResponse> Handle(CreateDesignationCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetDesignationByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Designation already exists!");
+
+        var existing = await _utilityService.GetDesignationByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Designation already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateDesignation(command.model.Adapt<Designation>());

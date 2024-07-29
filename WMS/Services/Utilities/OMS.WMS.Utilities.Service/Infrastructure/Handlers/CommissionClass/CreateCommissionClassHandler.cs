@@ -17,6 +17,14 @@ public class CreateCommissionClassHandler : IRequestHandler<CreateCommissionClas
 
     public async Task<OMSResponse> Handle(CreateCommissionClassCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetCommissionClassByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Commission Class already exists!");
+
+        var existing = await _utilityService.GetCommissionClassByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Commission Class already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateCommissionClass(command.model.Adapt<CommissionClass>());

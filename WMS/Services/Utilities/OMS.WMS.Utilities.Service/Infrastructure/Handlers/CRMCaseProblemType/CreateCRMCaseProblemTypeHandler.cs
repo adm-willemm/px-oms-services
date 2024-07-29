@@ -17,6 +17,14 @@ public class CreateCRMCaseProblemTypeHandler : IRequestHandler<CreateCRMCaseProb
 
     public async Task<OMSResponse> Handle(CreateCRMCaseProblemTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetCRMCaseProblemTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "CRM Case Problem Type already exists!");
+
+        var existing = await _utilityService.GetCRMCaseProblemTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "CRM Case Problem Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateCRMCaseProblemType(command.model.Adapt<CRMCaseProblemType>());

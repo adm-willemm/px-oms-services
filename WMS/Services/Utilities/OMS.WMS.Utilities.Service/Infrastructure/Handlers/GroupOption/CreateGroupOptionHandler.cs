@@ -17,6 +17,14 @@ public class CreateGroupOptionHandler : IRequestHandler<CreateGroupOptionCommand
 
     public async Task<OMSResponse> Handle(CreateGroupOptionCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetGroupOptionByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Group Option already exists!");
+
+        var existing = await _utilityService.GetGroupOptionByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Group Option already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateGroupOption(command.model.Adapt<GroupOption>());

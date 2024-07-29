@@ -17,6 +17,14 @@ public class CreateFinancialClassHandler : IRequestHandler<CreateFinancialClassC
 
     public async Task<OMSResponse> Handle(CreateFinancialClassCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetFinancialClassByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Financial Class already exists!");
+
+        var existing = await _utilityService.GetFinancialClassByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Financial Class already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateFinancialClass(command.model.Adapt<FinancialClass>());

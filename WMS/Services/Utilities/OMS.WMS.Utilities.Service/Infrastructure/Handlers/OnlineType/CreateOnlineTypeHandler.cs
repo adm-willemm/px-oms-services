@@ -17,6 +17,14 @@ public class CreateOnlineTypeHandler : IRequestHandler<CreateOnlineTypeCommand, 
 
     public async Task<OMSResponse> Handle(CreateOnlineTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetOnlineTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Online Type already exists!");
+
+        var existing = await _utilityService.GetOnlineTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Online Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateOnlineType(command.model.Adapt<OnlineType>());

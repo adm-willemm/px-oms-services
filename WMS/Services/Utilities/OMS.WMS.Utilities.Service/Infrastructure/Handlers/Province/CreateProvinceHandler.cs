@@ -17,6 +17,14 @@ public class CreateProvinceHandler : IRequestHandler<CreateProvinceCommand, OMSR
 
     public async Task<OMSResponse> Handle(CreateProvinceCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetProvinceByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Province already exists!");
+
+        var existing = await _utilityService.GetProvinceByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Province already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateProvince(command.model.Adapt<Province>());

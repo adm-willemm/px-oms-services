@@ -17,6 +17,14 @@ public class CreateStockTicketTypeHandler : IRequestHandler<CreateStockTicketTyp
 
     public async Task<OMSResponse> Handle(CreateStockTicketTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetStockTicketTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Stock Ticket Type already exists!");
+
+        var existing = await _utilityService.GetStockTicketTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Stock Ticket Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateStockTicketType(command.model.Adapt<StockTicketType>());

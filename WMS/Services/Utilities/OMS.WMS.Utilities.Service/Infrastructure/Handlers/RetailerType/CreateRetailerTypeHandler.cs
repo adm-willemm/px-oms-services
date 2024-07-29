@@ -17,6 +17,14 @@ public class CreateRetailerTypeHandler : IRequestHandler<CreateRetailerTypeComma
 
     public async Task<OMSResponse> Handle(CreateRetailerTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetRetailerTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Retailer Type already exists!");
+
+        var existing = await _utilityService.GetRetailerTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Retailer Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateRetailerType(command.model.Adapt<RetailerType>());

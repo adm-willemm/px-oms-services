@@ -17,6 +17,14 @@ public class CreateITCRiskTypeHandler : IRequestHandler<CreateITCRiskTypeCommand
 
     public async Task<OMSResponse> Handle(CreateITCRiskTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetITCRiskTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "ITC Risk Type already exists!");
+
+        var existing = await _utilityService.GetITCRiskTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "ITC Risk Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateITCRiskType(command.model.Adapt<ITCRiskType>());

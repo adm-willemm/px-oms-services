@@ -17,6 +17,14 @@ public class CreateUOMHandler : IRequestHandler<CreateUOMCommand, OMSResponse>
 
     public async Task<OMSResponse> Handle(CreateUOMCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetUOMByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "UOM already exists!");
+
+        var existing = await _utilityService.GetUOMByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "UOM already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateUOM(command.model.Adapt<UOM>());

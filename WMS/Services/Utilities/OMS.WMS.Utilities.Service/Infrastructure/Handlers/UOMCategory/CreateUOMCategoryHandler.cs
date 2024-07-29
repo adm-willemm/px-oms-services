@@ -17,6 +17,14 @@ public class CreateUOMCategoryHandler : IRequestHandler<CreateUOMCategoryCommand
 
     public async Task<OMSResponse> Handle(CreateUOMCategoryCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetUOMCategoryByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "UOM Category already exists!");
+
+        var existing = await _utilityService.GetUOMCategoryByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "UOM Category already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateUOMCategory(command.model.Adapt<UOMCategory>());

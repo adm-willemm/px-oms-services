@@ -18,6 +18,14 @@ public class CreateWHTTypeHandler : IRequestHandler<CreateWHTTypeCommand, OMSRes
 
     public async Task<OMSResponse> Handle(CreateWHTTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetWHTTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "WHT Type already exists!");
+
+        var existing = await _utilityService.GetWHTTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "WHT Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateWHTType(command.model.Adapt<WHTType>());

@@ -17,6 +17,14 @@ public class CreateTemplateNameHandler : IRequestHandler<CreateTemplateNameComma
 
     public async Task<OMSResponse> Handle(CreateTemplateNameCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetTemplateNameByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Template Name already exists!");
+
+        var existing = await _utilityService.GetTemplateNameByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Template Name already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateTemplateName(command.model.Adapt<TemplateName>());

@@ -17,6 +17,14 @@ public class CreateApprovalTypeHandler : IRequestHandler<CreateApprovalTypeComma
 
     public async Task<OMSResponse> Handle(CreateApprovalTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetApprovalTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Approval Type already exists!");
+
+        var existing = await _utilityService.GetApprovalTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Approval Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateApprovalType(command.model.Adapt<ApprovalType>());
