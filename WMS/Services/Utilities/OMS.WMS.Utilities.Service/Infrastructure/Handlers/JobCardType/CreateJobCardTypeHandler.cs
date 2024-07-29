@@ -17,6 +17,14 @@ public class CreateJobCardTypeHandler : IRequestHandler<CreateJobCardTypeCommand
 
     public async Task<OMSResponse> Handle(CreateJobCardTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetJobCardTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Job Card Type already exists!");
+
+        var existing = await _utilityService.GetJobCardTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Job Card Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateJobCardType(command.model.Adapt<JobCardType>());

@@ -17,6 +17,14 @@ public class CreateCountryHandler : IRequestHandler<CreateCountryCommand, OMSRes
 
     public async Task<OMSResponse> Handle(CreateCountryCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetCountryByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Country already exists!");
+
+        var existing = await _utilityService.GetCountryByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Country already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateCountry(command.model.Adapt<Country>());

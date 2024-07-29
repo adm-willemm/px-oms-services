@@ -17,6 +17,14 @@ public class CreateWarehouseTypeHandler : IRequestHandler<CreateWarehouseTypeCom
 
     public async Task<OMSResponse> Handle(CreateWarehouseTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetWarehouseTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Warehouse Type already exists!");
+
+        var existing = await _utilityService.GetWarehouseTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Warehouse Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateWarehouseType(command.model.Adapt<WarehouseType>());

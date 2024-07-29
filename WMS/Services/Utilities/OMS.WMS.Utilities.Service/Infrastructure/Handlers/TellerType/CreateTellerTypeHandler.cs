@@ -17,6 +17,14 @@ public class CreateTellerTypeHandler : IRequestHandler<CreateTellerTypeCommand, 
 
     public async Task<OMSResponse> Handle(CreateTellerTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetTellerTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Teller Type already exists!");
+
+        var existing = await _utilityService.GetTellerTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Teller Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateTellerType(command.model.Adapt<TellerType>());

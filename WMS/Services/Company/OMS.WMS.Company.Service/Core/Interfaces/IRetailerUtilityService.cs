@@ -19,11 +19,20 @@ public interface IRetailerUtilityService
 
     Task<AddressType> GetAddressTypeById(int Id, CancellationToken token = default);
 
+    Task<AddressType> GetAddressTypeByCode(string code, CancellationToken token = default);
+
+    Task<AddressType> GetAddressTypeByDescription(string description, CancellationToken token = default);
+ 
+
     Task<BankAccountType> CreateBankAccountType(BankAccountType model, CancellationToken token = default);
 
     Task<bool> UpdateBankAccountType(BankAccountType model, CancellationToken token = default);
 
     Task<BankAccountType> GetBankAccountTypeById(int Id, CancellationToken token = default);
+
+    Task<BankAccountType> GetBankAccountTypeByCode(string code, CancellationToken token = default);
+
+    Task<BankAccountType> GetBankAccountTypeByDescription(string description, CancellationToken token = default);
 
     Task<CashingType> CreateCashingType(CashingType model, CancellationToken token = default);
 
@@ -31,11 +40,19 @@ public interface IRetailerUtilityService
 
     Task<CashingType> GetCashingTypeById(int Id, CancellationToken token = default);
 
+    Task<CashingType> GetCashingTypeByCode(string code, CancellationToken token = default);
+
+    Task<CashingType> GetCashingTypeByDescription(string description, CancellationToken token = default);
+
     Task<CompanyType> CreateCompanyType(CompanyType model, CancellationToken token = default);
 
     Task<bool> UpdateCompanyType(CompanyType model, CancellationToken token = default);
 
     Task<CompanyType> GetCompanyTypeById(int Id, CancellationToken token = default);
+
+    Task<CompanyType> GetCompanyTypeByCode(string code, CancellationToken token = default);
+
+    Task<CompanyType> GetCompanyTypeByDescription(string description, CancellationToken token = default);
 
     Task<CRMCaseProblemType> CreateCRMCaseProblemType(CRMCaseProblemType model, CancellationToken token = default);
 
@@ -43,11 +60,19 @@ public interface IRetailerUtilityService
 
     Task<CRMCaseProblemType> GetCRMCaseProblemTypeById(int Id, CancellationToken token = default);
 
+    Task<CRMCaseProblemType> GetCRMCaseProblemTypeByCode(string code, CancellationToken token = default);
+
+    Task<CRMCaseProblemType> GetCRMCaseProblemTypeByDescription(string description, CancellationToken token = default);
+
     Task<CRMCaseRequestType> CreateCRMCaseRequestType(CRMCaseRequestType model, CancellationToken token = default);
 
     Task<bool> UpdateCRMCaseRequestType(CRMCaseRequestType model, CancellationToken token = default);
 
     Task<CRMCaseRequestType> GetCRMCaseRequestTypeById(int Id, CancellationToken token = default);
+
+    Task<CRMCaseRequestType> GetCRMCaseRequestTypeByCode(string code, CancellationToken token = default);
+
+    Task<CRMCaseRequestType> GetCRMCaseRequestTypeByDescription(string description, CancellationToken token = default);
 
     Task<CRMCaseResolutionType> CreateCRMCaseResolutionType(CRMCaseResolutionType model, CancellationToken token = default);
 
@@ -55,11 +80,19 @@ public interface IRetailerUtilityService
 
     Task<CRMCaseResolutionType> GetCRMCaseResolutionTypeById(int Id, CancellationToken token = default);
 
+    Task<CRMCaseResolutionType> GetCRMCaseResolutionTypeByCode(string code, CancellationToken token = default);
+
+    Task<CRMCaseResolutionType> GetCRMCaseResolutionTypeByDescription(string description, CancellationToken token = default);
+
     Task<CRMCaseServiceType> CreateCRMCaseServiceType(CRMCaseServiceType model, CancellationToken token = default);
 
     Task<bool> UpdateCRMCaseServiceType(CRMCaseServiceType model, CancellationToken token = default);
 
     Task<CRMCaseServiceType> GetCRMCaseServiceTypeById(int Id, CancellationToken token = default);
+
+    Task<CRMCaseServiceType> GetCRMCaseServiceTypeByCode(string code, CancellationToken token = default);
+
+    Task<CRMCaseServiceType> GetCRMCaseServiceTypeByDescription(string description, CancellationToken token = default);
 
     Task<CRMCaseType> CreateCRMCaseType(CRMCaseType model, CancellationToken token = default);
 
@@ -67,11 +100,19 @@ public interface IRetailerUtilityService
 
     Task<CRMCaseType> GetCRMCaseTypeById(int Id, CancellationToken token = default);
 
+    Task<CRMCaseType> GetCRMCaseTypeByCode(string code, CancellationToken token = default);
+
+    Task<CRMCaseType> GetCRMCaseTypeByDescription(string description, CancellationToken token = default);
+
     Task<ITCRiskType> CreateITCRiskType(ITCRiskType model, CancellationToken token = default);
 
     Task<bool> UpdateITCRiskType(ITCRiskType model, CancellationToken token = default);
 
     Task<ITCRiskType> GetITCRiskTypeById(int Id, CancellationToken token = default);
+
+    Task<ITCRiskType> GetITCRiskTypeByCode(string code, CancellationToken token = default);
+
+    Task<ITCRiskType> GetITCRiskTypeByDescription(string description, CancellationToken token = default);
 
     Task<JobCardType> CreateJobCardType(JobCardType model, CancellationToken token = default);
 
@@ -79,11 +120,19 @@ public interface IRetailerUtilityService
 
     Task<JobCardType> GetJobCardTypeById(int Id, CancellationToken token = default);
 
+    Task<JobCardType> GetJobCardTypeByCode(string code, CancellationToken token = default);
+
+    Task<JobCardType> GetJobCardTypeByDescription(string description, CancellationToken token = default);
+
     Task<OnlineType> CreateOnlineType(OnlineType model, CancellationToken token = default);
 
     Task<bool> UpdateOnlineType(OnlineType model, CancellationToken token = default);
 
     Task<OnlineType> GetOnlineTypeById(int Id, CancellationToken token = default);
+
+    Task<OnlineType> GetOnlineTypeByCode(string code, CancellationToken token = default);
+
+    Task<OnlineType> GetOnlineTypeByDescription(string description, CancellationToken token = default);
 
     Task<RetailerType> CreateRetailerType(RetailerType model, CancellationToken token = default);
 
@@ -91,11 +140,19 @@ public interface IRetailerUtilityService
 
     Task<RetailerType> GetRetailerTypeById(int Id, CancellationToken token = default);
 
+    Task<RetailerType> GetRetailerTypeByCode(string code, CancellationToken token = default);
+
+    Task<RetailerType> GetRetailerTypeByDescription(string description, CancellationToken token = default);
+
     Task<StoreType> CreateStoreType(StoreType model, CancellationToken token = default);
 
     Task<bool> UpdateStoreType(StoreType model, CancellationToken token = default);
 
     Task<StoreType> GetStoreTypeById(int Id, CancellationToken token = default);
+
+    Task<StoreType> GetStoreTypeByCode(string code, CancellationToken token = default);
+
+    Task<StoreType> GetStoreTypeByDescription(string description, CancellationToken token = default);
 
     Task<TellerType> CreateTellerType(TellerType model, CancellationToken token = default);
 
@@ -103,11 +160,19 @@ public interface IRetailerUtilityService
 
     Task<TellerType> GetTellerTypeById(int Id, CancellationToken token = default);
 
+    Task<TellerType> GetTellerTypeByCode(string code, CancellationToken token = default);
+
+    Task<TellerType> GetTellerTypeByDescription(string description, CancellationToken token = default);
+
     Task<WHTType> CreateWHTType(WHTType model, CancellationToken token = default);
 
     Task<bool> UpdateWHTType(WHTType model, CancellationToken token = default);
 
     Task<WHTType> GetWHTTypeById(int Id, CancellationToken token = default);
+
+    Task<WHTType> GetWHTTypeByCode(string code, CancellationToken token = default);
+
+    Task<WHTType> GetWHTTypeByDescription(string description, CancellationToken token = default);
 
     Task<WHTClass> CreateWHTClass(WHTClass model, CancellationToken token = default);
 
@@ -115,11 +180,19 @@ public interface IRetailerUtilityService
 
     Task<WHTClass> GetWHTClassById(int Id, CancellationToken token = default);
 
+    Task<WHTClass> GetWHTClassByCode(string code, CancellationToken token = default);
+
+    Task<WHTClass> GetWHTClassByDescription(string description, CancellationToken token = default);
+
     Task<VATType> CreateVATType(VATType model, CancellationToken token = default);
 
     Task<bool> UpdateVATType(VATType model, CancellationToken token = default);
 
     Task<VATType> GetVATTypeById(int Id, CancellationToken token = default);
+
+    Task<VATType> GetVATTypeByName(string name, CancellationToken token = default);
+
+    Task<VATType> GetVATTypeByDescription(string description, CancellationToken token = default);
 
     Task<DocumentType> CreateDocumentType(DocumentType model, CancellationToken token = default);
 
@@ -127,11 +200,19 @@ public interface IRetailerUtilityService
 
     Task<DocumentType> GetDocumentTypeById(int Id, CancellationToken token = default);
 
+    Task<DocumentType> GetDocumentTypeByCode(string code, CancellationToken token = default);
+
+    Task<DocumentType> GetDocumentTypeByDescription(string description, CancellationToken token = default);
+
     Task<ProductType> CreateProductType(ProductType model, CancellationToken token = default);
 
     Task<bool> UpdateProductType(ProductType model, CancellationToken token = default);
 
     Task<ProductType> GetProductTypeById(int Id, CancellationToken token = default);
+
+    Task<ProductType> GetProductTypeByCode(string code, CancellationToken token = default);
+
+    Task<ProductType> GetProductTypeByDescription(string description, CancellationToken token = default);
 
     Task<StockTicketType> CreateStockTicketType(StockTicketType model, CancellationToken token = default);
 
@@ -139,11 +220,19 @@ public interface IRetailerUtilityService
 
     Task<StockTicketType> GetStockTicketTypeById(int Id, CancellationToken token = default);
 
+    Task<StockTicketType> GetStockTicketTypeByCode(string code, CancellationToken token = default);
+
+    Task<StockTicketType> GetStockTicketTypeByDescription(string description, CancellationToken token = default);
+
     Task<TerminalType> CreateTerminalType(TerminalType model, CancellationToken token = default);
 
     Task<bool> UpdateTerminalType(TerminalType model, CancellationToken token = default);
 
     Task<TerminalType> GetTerminalTypeById(int Id, CancellationToken token = default);
+
+    Task<TerminalType> GetTerminalTypeByCode(string code, CancellationToken token = default);
+
+    Task<TerminalType> GetTerminalTypeByDescription(string description, CancellationToken token = default);
 
     Task<WarehouseType> CreateWarehouseType(WarehouseType model, CancellationToken token = default);
 
@@ -151,11 +240,19 @@ public interface IRetailerUtilityService
 
     Task<WarehouseType> GetWarehouseTypeById(int Id, CancellationToken token = default);
 
+    Task<WarehouseType> GetWarehouseTypeByCode(string code, CancellationToken token = default);
+
+    Task<WarehouseType> GetWarehouseTypeByDescription(string description, CancellationToken token = default);
+
     Task<B2BChannel> CreateB2BChannel(B2BChannel model, CancellationToken token = default);
 
     Task<bool> UpdateB2BChannel(B2BChannel model, CancellationToken token = default);
 
     Task<B2BChannel> GetB2BChannelById(int Id, CancellationToken token = default);
+
+    Task<B2BChannel> GetB2BChannelByCode(string code, CancellationToken token = default);
+
+    Task<B2BChannel> GetB2BChannelByDescription(string description, CancellationToken token = default);
 
     Task<Currency> CreateCurrency(Currency model, CancellationToken token = default);
 
@@ -163,11 +260,19 @@ public interface IRetailerUtilityService
 
     Task<Currency> GetCurrencyById(int Id, CancellationToken token = default);
 
+    Task<Currency> GetCurrencyByCode(string code, CancellationToken token = default);
+
+    Task<Currency> GetCurrencyByDescription(string description, CancellationToken token = default);
+
     Task<TemplateName> CreateTemplateName(TemplateName model, CancellationToken token = default);
 
     Task<bool> UpdateTemplateName(TemplateName model, CancellationToken token = default);
 
     Task<TemplateName> GetTemplateNameById(int Id, CancellationToken token = default);
+
+    Task<TemplateName> GetTemplateNameByCode(string code, CancellationToken token = default);
+
+    Task<TemplateName> GetTemplateNameByDescription(string description, CancellationToken token = default);
 
     Task<SalesArea> CreateSalesArea(SalesArea model, CancellationToken token = default);
 
@@ -175,11 +280,19 @@ public interface IRetailerUtilityService
 
     Task<SalesArea> GetSalesAreaById(int Id, CancellationToken token = default);
 
+    Task<SalesArea> GetSalesAreaByCode(string code, CancellationToken token = default);
+
+    Task<SalesArea> GetSalesAreaByDescription(string description, CancellationToken token = default);
+
     Task<District> CreateMagisterialDistrict(District model, CancellationToken token = default);
 
     Task<bool> UpdateMagisterialDistrict(District model, CancellationToken token = default);
 
     Task<District> GetMagisterialDistrictById(int Id, CancellationToken token = default);
+
+    Task<District> GetMagisterialDistrictByCode(string code, CancellationToken token = default);
+
+    Task<District> GettMagisterialDistrictByDescription(string description, CancellationToken token = default);
 
     Task<Region> CreateRegion(Region model, CancellationToken token = default);
 
@@ -187,11 +300,19 @@ public interface IRetailerUtilityService
 
     Task<Region> GetRegionById(Guid Id, CancellationToken token = default);
 
+    Task<Region> GetRegionByCode(string code, CancellationToken token = default);
+
+    Task<Region> GetRegionByDescription(string description, CancellationToken token = default);
+
     Task<BusinessCategory> CreateBusinessCategory(BusinessCategory model, CancellationToken token = default);
 
     Task<bool> UpdateBusinessCategory(BusinessCategory model, CancellationToken token = default);
 
     Task<BusinessCategory> GetBusinessCategoryById(int Id, CancellationToken token = default);
+
+    Task<BusinessCategory> GetBusinessCategoryByCode(string code, CancellationToken token = default);
+
+    Task<BusinessCategory> GetBusinessCategoryByDescription(string description, CancellationToken token = default);
 
     Task<Designation> CreateDesignation(Designation model, CancellationToken token = default);
 
@@ -199,11 +320,19 @@ public interface IRetailerUtilityService
 
     Task<Designation> GetDesignationById(int Id, CancellationToken token = default);
 
+    Task<Designation> GetDesignationByCode(string code, CancellationToken token = default);
+
+    Task<Designation> GetDesignationByDescription(string description, CancellationToken token = default);
+
     Task<FinancialClass> CreateFinancialClass(FinancialClass model, CancellationToken token = default);
 
     Task<bool> UpdateFinancialClass(FinancialClass model, CancellationToken token = default);
 
     Task<FinancialClass> GetFinancialClassById(int Id, CancellationToken token = default);
+
+    Task<FinancialClass> GetFinancialClassByCode(string code, CancellationToken token = default);
+
+    Task<FinancialClass> GetFinancialClassByDescription(string description, CancellationToken token = default);
 
     Task<PaymentMethod> CreatePaymentMethod(PaymentMethod model, CancellationToken token = default);
 
@@ -211,11 +340,19 @@ public interface IRetailerUtilityService
 
     Task<PaymentMethod> GetPaymentMethodById(int Id, CancellationToken token = default);
 
+    Task<PaymentMethod> GetPaymentMethodByCode(string code, CancellationToken token = default);
+
+    Task<PaymentMethod> GetPaymentMethodByDescription(string description, CancellationToken token = default);
+
     Task<GroupOption> CreateGroupOption(GroupOption model, CancellationToken token = default);
 
     Task<bool> UpdateGroupOption(GroupOption model, CancellationToken token = default);
 
     Task<GroupOption> GetGroupOptionById(int Id, CancellationToken token = default);
+
+    Task<GroupOption> GetGroupOptionByCode(string code, CancellationToken token = default);
+
+    Task<GroupOption> GetGroupOptionByDescription(string description, CancellationToken token = default);
 
     Task<KeyAccountOption> CreateKeyAccountOption(KeyAccountOption model, CancellationToken token = default);
 
@@ -223,11 +360,19 @@ public interface IRetailerUtilityService
 
     Task<KeyAccountOption> GetKeyAccountOptionById(int Id, CancellationToken token = default);
 
+    Task<KeyAccountOption> GetKeyAccountOptionByCode(string code, CancellationToken token = default);
+
+    Task<KeyAccountOption> GetKeyAccountOptionByDescription(string description, CancellationToken token = default);
+
     Task<DocumentCategory> CreateDocumentCategory(DocumentCategory model, CancellationToken token = default);
 
     Task<bool> UpdateDocumentCategory(DocumentCategory model, CancellationToken token = default);
 
     Task<DocumentCategory> GetDocumentCategoryById(int Id, CancellationToken token = default);
+
+    Task<DocumentCategory> GetDocumentCategoryByCode(string code, CancellationToken token = default);
+
+    Task<DocumentCategory> GetDocumentCategoryByDescription(string description, CancellationToken token = default);
 
     Task<ProductCategory> CreateProductCategory(ProductCategory model, CancellationToken token = default);
 
@@ -235,11 +380,19 @@ public interface IRetailerUtilityService
 
     Task<ProductCategory> GetProductCategoryById(int Id, CancellationToken token = default);
 
+    Task<ProductCategory> GetProductCategoryByCode(string code, CancellationToken token = default);
+
+    Task<ProductCategory> GetProductCategoryByDescription(string description, CancellationToken token = default);
+
     Task<ProductClass> CreateProductClass(ProductClass model, CancellationToken token = default);
 
     Task<bool> UpdateProductClass(ProductClass model, CancellationToken token = default);
 
     Task<ProductClass> GetProductClassById(int Id, CancellationToken token = default);
+
+    Task<ProductClass> GetProductClassByCode(string code, CancellationToken token = default);
+
+    Task<ProductClass> GetProductClassByDescription(string description, CancellationToken token = default);
 
     Task<Province> CreateProvince(Province model, CancellationToken token = default);
 
@@ -247,11 +400,19 @@ public interface IRetailerUtilityService
 
     Task<Province> GetProvinceById(int Id, CancellationToken token = default);
 
+    Task<Province> GetProvinceByCode(string code, CancellationToken token = default);
+
+    Task<Province> GetProvinceByDescription(string description, CancellationToken token = default);
+
     Task<Country> CreateCountry(Country model, CancellationToken token = default);
 
     Task<bool> UpdateCountry(Country model, CancellationToken token = default);
 
     Task<Country> GetCountryById(int Id, CancellationToken token = default);
+
+    Task<Country> GetCountryByCode(string code, CancellationToken token = default);
+
+    Task<Country> GetCountryByDescription(string description, CancellationToken token = default);
 
     Task<UOM> CreateUOM(UOM model, CancellationToken token = default);
 
@@ -259,11 +420,19 @@ public interface IRetailerUtilityService
 
     Task<UOM> GetUOMById(int Id, CancellationToken token = default);
 
+    Task<UOM> GetUOMByCode(string code, CancellationToken token = default);
+
+    Task<UOM> GetUOMByDescription(string description, CancellationToken token = default);
+
     Task<UOMCategory> CreateUOMCategory(UOMCategory model, CancellationToken token = default);
 
     Task<bool> UpdateUOMCategory(UOMCategory model, CancellationToken token = default);
 
     Task<UOMCategory> GetUOMCategoryById(int Id, CancellationToken token = default);
+
+    Task<UOMCategory> GetUOMCategoryByCode(string code, CancellationToken token = default);
+
+    Task<UOMCategory> GetUOMCategoryByDescription(string description, CancellationToken token = default);
 
     Task<ApprovalType> CreateApprovalType(ApprovalType model, CancellationToken token = default);
 
@@ -271,9 +440,17 @@ public interface IRetailerUtilityService
 
     Task<ApprovalType> GetApprovalTypeById(int Id, CancellationToken token = default);
 
+    Task<ApprovalType> GetApprovalTypeByCode(string code, CancellationToken token = default);
+
+    Task<ApprovalType> GetApprovalTypeByDescription(string description, CancellationToken token = default);
+
     Task<CommissionClass> CreateCommissionClass(CommissionClass model, CancellationToken token = default);
 
     Task<bool> UpdateCommissionClass(CommissionClass model, CancellationToken token = default);
 
     Task<CommissionClass> GetCommissionClassById(int Id, CancellationToken token = default);
+
+    Task<CommissionClass> GetCommissionClassByCode(string code, CancellationToken token = default);
+
+    Task<CommissionClass> GetCommissionClassByDescription(string description, CancellationToken token = default);
 }

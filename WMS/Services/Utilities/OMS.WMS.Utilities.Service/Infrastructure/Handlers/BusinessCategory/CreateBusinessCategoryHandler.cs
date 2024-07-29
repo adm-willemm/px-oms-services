@@ -17,6 +17,14 @@ public class CreateBusinessCategoryHandler : IRequestHandler<CreateBusinessCateg
 
     public async Task<OMSResponse> Handle(CreateBusinessCategoryCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetBusinessCategoryByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Business Category already exists!");
+
+        var existing = await _utilityService.GetBusinessCategoryByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Business Category already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateBusinessCategory(command.model.Adapt<BusinessCategory>());

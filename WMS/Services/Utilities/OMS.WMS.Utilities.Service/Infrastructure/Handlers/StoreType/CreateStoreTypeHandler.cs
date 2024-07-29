@@ -17,6 +17,14 @@ public class CreateStoreTypeHandler : IRequestHandler<CreateStoreTypeCommand, OM
 
     public async Task<OMSResponse> Handle(CreateStoreTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetStoreTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Store Type already exists!");
+
+        var existing = await _utilityService.GetStoreTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Store Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateStoreType(command.model.Adapt<StoreType>());

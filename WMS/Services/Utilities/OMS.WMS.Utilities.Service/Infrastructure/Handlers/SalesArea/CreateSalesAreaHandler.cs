@@ -17,6 +17,14 @@ public class CreateSalesAreaHandler : IRequestHandler<CreateSalesAreaCommand, OM
 
     public async Task<OMSResponse> Handle(CreateSalesAreaCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetSalesAreaByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Sales Area already exists!");
+
+        var existing = await _utilityService.GetSalesAreaByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Sales Area already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateSalesArea(command.model.Adapt<SalesArea>());

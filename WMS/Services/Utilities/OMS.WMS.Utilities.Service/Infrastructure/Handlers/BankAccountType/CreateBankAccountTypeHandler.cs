@@ -17,6 +17,14 @@ public class CreateBankAccountTypeHandler : IRequestHandler<CreateBankAccountTyp
 
     public async Task<OMSResponse> Handle(CreateBankAccountTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetBankAccountTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Bank Account Type already exists!");
+
+        var existing = await _utilityService.GetBankAccountTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Bank Account Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateBankAccountType(command.model.Adapt<BankAccountType>());

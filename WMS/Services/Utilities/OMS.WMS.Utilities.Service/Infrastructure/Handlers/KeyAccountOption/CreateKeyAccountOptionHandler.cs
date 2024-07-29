@@ -17,6 +17,14 @@ public class CreateKeyAccountOptionHandler : IRequestHandler<CreateKeyAccountOpt
 
     public async Task<OMSResponse> Handle(CreateKeyAccountOptionCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetKeyAccountOptionByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Key Account Option already exists!");
+
+        var existing = await _utilityService.GetKeyAccountOptionByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Key Account Option already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateKeyAccountOption(command.model.Adapt<KeyAccountOption>());

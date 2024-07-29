@@ -17,6 +17,14 @@ public class CreateRegionHandler : IRequestHandler<CreateRegionCommand, OMSRespo
 
     public async Task<OMSResponse> Handle(CreateRegionCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetRegionByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Region already exists!");
+
+        var existing = await _utilityService.GetRegionByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Region already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateRegion(command.model.Adapt<Region>());

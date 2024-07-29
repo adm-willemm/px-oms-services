@@ -17,6 +17,14 @@ public class CreatePaymentMethodHandler : IRequestHandler<CreatePaymentMethodCom
 
     public async Task<OMSResponse> Handle(CreatePaymentMethodCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetPaymentMethodByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Payment Method already exists!");
+
+        var existing = await _utilityService.GetPaymentMethodByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Payment Method already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreatePaymentMethod(command.model.Adapt<PaymentMethod>());

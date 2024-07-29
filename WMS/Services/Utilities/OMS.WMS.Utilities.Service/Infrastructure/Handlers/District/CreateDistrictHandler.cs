@@ -17,6 +17,14 @@ public class CreateDistrictHandler : IRequestHandler<CreateDistrictCommand, OMSR
 
     public async Task<OMSResponse> Handle(CreateDistrictCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetMagisterialDistrictByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Magisterial District already exists!");
+
+        var existing = await _utilityService.GettMagisterialDistrictByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Magisterial District already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateMagisterialDistrict(command.model.Adapt<District>());

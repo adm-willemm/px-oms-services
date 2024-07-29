@@ -17,6 +17,15 @@ public class CreateCashingTypeHandler : IRequestHandler<CreateCashingTypeCommand
 
     public async Task<OMSResponse> Handle(CreateCashingTypeCommand command, CancellationToken cancellationToken)
     {
+
+        var exist = await _utilityService.GetCashingTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Cashing Type already exists!");
+
+        var existing = await _utilityService.GetCashingTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Cashing Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateCashingType(command.model.Adapt<CashingType>());

@@ -17,6 +17,14 @@ public class CreateTerminalTypeHandler : IRequestHandler<CreateTerminalTypeComma
 
     public async Task<OMSResponse> Handle(CreateTerminalTypeCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetTerminalTypeByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "Terminal Type already exists!");
+
+        var existing = await _utilityService.GetTerminalTypeByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "Terminal Type already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateTerminalType(command.model.Adapt<TerminalType>());

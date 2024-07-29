@@ -2222,6 +2222,16 @@ public class RetailerUtilityService : IRetailerUtilityService
     {
         return await _context.AddressTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
     }
+
+    public async Task<AddressType> GetAddressTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.AddressTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<AddressType> GetAddressTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.AddressTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
     public async Task<BankAccountType> GetBankAccountTypeById(int Id, CancellationToken token = default)
     {
         return await _context.BankAccountTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
@@ -2486,5 +2496,435 @@ public class RetailerUtilityService : IRetailerUtilityService
     public async Task<CommissionClass> GetCommissionClassById(int Id, CancellationToken token = default)
     {
         return await _context.CommissionClasses.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
+    }
+
+    public async Task<BankAccountType> GetBankAccountTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.BankAccountTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<BankAccountType> GetBankAccountTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.BankAccountTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<CashingType> GetCashingTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.CashingTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<CashingType> GetCashingTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.CashingTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<CompanyType> GetCompanyTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.CompanyTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<CompanyType> GetCompanyTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.CompanyTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<CRMCaseProblemType> GetCRMCaseProblemTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.CRMCaseProblemTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<CRMCaseProblemType> GetCRMCaseProblemTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.CRMCaseProblemTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<CRMCaseRequestType> GetCRMCaseRequestTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.CRMCaseRequestTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<CRMCaseRequestType> GetCRMCaseRequestTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.CRMCaseRequestTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<CRMCaseResolutionType> GetCRMCaseResolutionTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.CRMCaseResolutionTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<CRMCaseResolutionType> GetCRMCaseResolutionTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.CRMCaseResolutionTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<CRMCaseServiceType> GetCRMCaseServiceTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.CRMCaseServiceTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<CRMCaseServiceType> GetCRMCaseServiceTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.CRMCaseServiceTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<CRMCaseType> GetCRMCaseTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.CRMCaseTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<CRMCaseType> GetCRMCaseTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.CRMCaseTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<ITCRiskType> GetITCRiskTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.ITCRiskTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<ITCRiskType> GetITCRiskTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.ITCRiskTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<JobCardType> GetJobCardTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.JobCardTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<JobCardType> GetJobCardTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.JobCardTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<OnlineType> GetOnlineTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.OnlineTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<OnlineType> GetOnlineTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.OnlineTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<RetailerType> GetRetailerTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.RetailerTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<RetailerType> GetRetailerTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.RetailerTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<StoreType> GetStoreTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.StoreTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<StoreType> GetStoreTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.StoreTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<TellerType> GetTellerTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.TellerTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<TellerType> GetTellerTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.TellerTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<WHTType> GetWHTTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.WHTTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<WHTType> GetWHTTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.WHTTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<WHTClass> GetWHTClassByCode(string code, CancellationToken token = default)
+    {
+        return await _context.WHTClasses.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<WHTClass> GetWHTClassByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.WHTClasses.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<VATType> GetVATTypeByName(string name, CancellationToken token = default)
+    {
+        return await _context.VATTypes.AsNoTracking().Where(c => c.Name == name).FirstOrDefaultAsync();
+    }
+
+    public async Task<VATType> GetVATTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.VATTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<DocumentType> GetDocumentTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.DocumentTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<DocumentType> GetDocumentTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.DocumentTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<ProductType> GetProductTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.ProductTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<ProductType> GetProductTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.ProductTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<StockTicketType> GetStockTicketTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.StockTicketTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<StockTicketType> GetStockTicketTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.StockTicketTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<TerminalType> GetTerminalTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.TerminalTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<TerminalType> GetTerminalTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.TerminalTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<WarehouseType> GetWarehouseTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.WarehouseTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<WarehouseType> GetWarehouseTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.WarehouseTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<B2BChannel> GetB2BChannelByCode(string code, CancellationToken token = default)
+    {
+        return await _context.B2BChannels.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<B2BChannel> GetB2BChannelByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.B2BChannels.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<Currency> GetCurrencyByCode(string code, CancellationToken token = default)
+    {
+        return await _context.Currencies.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<Currency> GetCurrencyByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.Currencies.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<TemplateName> GetTemplateNameByCode(string code, CancellationToken token = default)
+    {
+        return await _context.TemplateNames.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<TemplateName> GetTemplateNameByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.TemplateNames.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<SalesArea> GetSalesAreaByCode(string code, CancellationToken token = default)
+    {
+        return await _context.SalesAreas.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<SalesArea> GetSalesAreaByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.SalesAreas.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<District> GetMagisterialDistrictByCode(string code, CancellationToken token = default)
+    {
+        return await _context.Districts.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<District> GettMagisterialDistrictByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.Districts.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<Region> GetRegionByCode(string code, CancellationToken token = default)
+    {
+        return await _context.Regions.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<Region> GetRegionByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.Regions.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<BusinessCategory> GetBusinessCategoryByCode(string code, CancellationToken token = default)
+    {
+        return await _context.BusinessCategories.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<BusinessCategory> GetBusinessCategoryByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.BusinessCategories.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<Designation> GetDesignationByCode(string code, CancellationToken token = default)
+    {
+        return await _context.Designations.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<Designation> GetDesignationByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.Designations.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<FinancialClass> GetFinancialClassByCode(string code, CancellationToken token = default)
+    {
+        return await _context.FinancialClasses.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<FinancialClass> GetFinancialClassByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.FinancialClasses.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<PaymentMethod> GetPaymentMethodByCode(string code, CancellationToken token = default)
+    {
+        return await _context.PaymentMethods.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<PaymentMethod> GetPaymentMethodByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.PaymentMethods.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<GroupOption> GetGroupOptionByCode(string code, CancellationToken token = default)
+    {
+        return await _context.GroupOptions.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<GroupOption> GetGroupOptionByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.GroupOptions.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<KeyAccountOption> GetKeyAccountOptionByCode(string code, CancellationToken token = default)
+    {
+        return await _context.KeyAccountOptions.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<KeyAccountOption> GetKeyAccountOptionByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.KeyAccountOptions.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<DocumentCategory> GetDocumentCategoryByCode(string code, CancellationToken token = default)
+    {
+        return await _context.DocumentCategories.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<DocumentCategory> GetDocumentCategoryByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.DocumentCategories.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<ProductCategory> GetProductCategoryByCode(string code, CancellationToken token = default)
+    {
+        return await _context.ProductCategories.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<ProductCategory> GetProductCategoryByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.ProductCategories.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<ProductClass> GetProductClassByCode(string code, CancellationToken token = default)
+    {
+        return await _context.ProductClasses.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<ProductClass> GetProductClassByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.ProductClasses.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<Province> GetProvinceByCode(string code, CancellationToken token = default)
+    {
+        return await _context.Provinces.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<Province> GetProvinceByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.Provinces.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<Country> GetCountryByCode(string code, CancellationToken token = default)
+    {
+        return await _context.Countries.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<Country> GetCountryByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.Countries.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<UOM> GetUOMByCode(string code, CancellationToken token = default)
+    {
+        return await _context.UOMs.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<UOM> GetUOMByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.UOMs.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<UOMCategory> GetUOMCategoryByCode(string code, CancellationToken token = default)
+    {
+        return await _context.UOMCategories.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<UOMCategory> GetUOMCategoryByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.UOMCategories.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<ApprovalType> GetApprovalTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.ApprovalTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<ApprovalType> GetApprovalTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.ApprovalTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<CommissionClass> GetCommissionClassByCode(string code, CancellationToken token = default)
+    {
+        return await _context.CommissionClasses.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<CommissionClass> GetCommissionClassByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.CommissionClasses.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
     }
 }

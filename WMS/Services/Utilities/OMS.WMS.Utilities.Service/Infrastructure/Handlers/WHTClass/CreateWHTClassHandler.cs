@@ -17,6 +17,14 @@ public class CreateWHTClassHandler : IRequestHandler<CreateWHTClassCommand, OMSR
 
     public async Task<OMSResponse> Handle(CreateWHTClassCommand command, CancellationToken cancellationToken)
     {
+        var exist = await _utilityService.GetWHTClassByCode(command.model.Code);
+        if (exist != null)
+            return OMSResponse.CustomResponse(false, exist, "WHT Class already exists!");
+
+        var existing = await _utilityService.GetWHTClassByDescription(command.model.Description);
+        if (existing != null)
+            return OMSResponse.CustomResponse(false, existing, "WHT Class already exists!");
+
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateWHTClass(command.model.Adapt<WHTClass>());
