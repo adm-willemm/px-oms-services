@@ -115,7 +115,7 @@ namespace OMS.WMS.Email.Api
             services.Configure<GzipCompressionProviderOptions>(options => options.Level = CompressionLevel.Optimal);
 
 
-            services.AddDefaultSwaggerGen("Ithuba Utilities Services", "Ithuba API Services");
+            services.AddDefaultSwaggerGen("Ithuba Email Services", "Ithuba API Services");
             services.AddMemoryCache(options => options.TrackStatistics = true);
 
             services.AddAuthentication("Bearer")
@@ -196,7 +196,7 @@ namespace OMS.WMS.Email.Api
             //    app.UseCors(GlobalConstants.DefaultCorsPolicyName);
             //}
 
-            app.UseDefaultSwaggerService("Ithuba Utilities Services API");
+            app.UseDefaultSwaggerService("Ithuba Email Services API");
             app.ConfigureExceptionHandler();
             var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
             app.UseRequestLocalization(new RequestLocalizationOptions
