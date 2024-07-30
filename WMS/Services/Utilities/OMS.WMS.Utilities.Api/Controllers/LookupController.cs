@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Company.Service.Query.Contacts;
 using OMS.WMS.Utilities.Service.Infrastructure.Commands;
 using OMS.WMS.Utilities.Service.Infrastructure.Queries;
 
@@ -1021,6 +1022,314 @@ public class LookupController : ControllerBase
     public async Task<IActionResult> GetWHTTypeById(int Id)
     {
         var response = await _mediator.Send(new GetWHTTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllAddressType")]
+    public async Task<IActionResult> GetAllAddressType()
+    {
+        var response = await _mediator.Send(new GetAllAddressTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllApprovalType")]
+    public async Task<IActionResult> GetAllApprovalType()
+    {
+        var response = await _mediator.Send(new GetAllApprovalTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllB2BChannel")]
+    public async Task<IActionResult> GetAllB2BChannel()
+    {
+        var response = await _mediator.Send(new GetAllB2BChannelQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllBankAccountType")]
+    public async Task<IActionResult> GetAllBankAccountType()
+    {
+        var response = await _mediator.Send(new GetAllBankAccountTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllBusinessCategory")]
+    public async Task<IActionResult> GetAllBusinessCategory()
+    {
+        var response = await _mediator.Send(new GetAllBusinessCategoryQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCashingType")]
+    public async Task<IActionResult> GetAllCashingType()
+    {
+        var response = await _mediator.Send(new GetAllCashingTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCommissionClass")]
+    public async Task<IActionResult> GetAllCommissionClass()
+    {
+        var response = await _mediator.Send(new GetAllCommissionClassQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCompanyType")]
+    public async Task<IActionResult> GetAllCompanyType()
+    {
+        var response = await _mediator.Send(new GetAllCompanyTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCountry")]
+    public async Task<IActionResult> GetAllCountry()
+    {
+        var response = await _mediator.Send(new GetAllCountryQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCRMCaseProblemType")]
+    public async Task<IActionResult> GetAllCRMCaseProblemType()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseProblemTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCRMCaseRequestType")]
+    public async Task<IActionResult> GetAllCRMCaseRequestType()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseRequestTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCRMCaseResolutionType")]
+    public async Task<IActionResult> GetAllCRMCaseResolutionType()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseResolutionTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCRMCaseServiceType")]
+    public async Task<IActionResult> GetAllCRMCaseServiceType()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseServiceTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCRMCaseType")]
+    public async Task<IActionResult> GetAllCRMCaseType()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCurrency")]
+    public async Task<IActionResult> GetAllCurrency()
+    {
+        var response = await _mediator.Send(new GetAllCurrencyQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllDesignation")]
+    public async Task<IActionResult> GetAllDesignation()
+    {
+        var response = await _mediator.Send(new GetAllDesignationQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllMagisterialDistrict")]
+    public async Task<IActionResult> GetAllDistrict()
+    {
+        var response = await _mediator.Send(new GetAllDistrictQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllDocumentCategory")]
+    public async Task<IActionResult> GetAllDocumentCategory()
+    {
+        var response = await _mediator.Send(new GetAllDocumentCategoryQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllDocumentType")]
+    public async Task<IActionResult> GetAllDocumentType()
+    {
+        var response = await _mediator.Send(new GetAllDocumentTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllFinancialClass")]
+    public async Task<IActionResult> GetAllFinancialClass()
+    {
+        var response = await _mediator.Send(new GetAllFinancialClassQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllGroupOption")]
+    public async Task<IActionResult> GetAllGroupOption()
+    {
+        var response = await _mediator.Send(new GetAllGroupOptionQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllITCRiskType")]
+    public async Task<IActionResult> GetAllITCRiskType()
+    {
+        var response = await _mediator.Send(new GetAllITCRiskTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllJobCardType")]
+    public async Task<IActionResult> GetAllJobCardType()
+    {
+        var response = await _mediator.Send(new GetAllJobCardTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllKeyAccountOption")]
+    public async Task<IActionResult> GetAllKeyAccountOption()
+    {
+        var response = await _mediator.Send(new GetAllKeyAccountOptionQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllOnlineType")]
+    public async Task<IActionResult> GetAllOnlineType()
+    {
+        var response = await _mediator.Send(new GetAllOnlineTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllPaymentMethod")]
+    public async Task<IActionResult> GetAllPaymentMethod()
+    {
+        var response = await _mediator.Send(new GetAllPaymentMethodQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllProductCategory")]
+    public async Task<IActionResult> GetAllProductCategory()
+    {
+        var response = await _mediator.Send(new GetAllProductCategoryQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllProductClass")]
+    public async Task<IActionResult> GetAllProductClass()
+    {
+        var response = await _mediator.Send(new GetAllProductClassQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllProductType")]
+    public async Task<IActionResult> GetAllProductType()
+    {
+        var response = await _mediator.Send(new GetAllProductTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllProvince")]
+    public async Task<IActionResult> GetAllProvince()
+    {
+        var response = await _mediator.Send(new GetAllProvinceQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllRegion")]
+    public async Task<IActionResult> GetAllRegion()
+    {
+        var response = await _mediator.Send(new GetAllRegionQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllRetailerType")]
+    public async Task<IActionResult> GetAllRetailerType()
+    {
+        var response = await _mediator.Send(new GetAllRetailerTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllSalesArea")]
+    public async Task<IActionResult> GetAllSalesArea()
+    {
+        var response = await _mediator.Send(new GetAllSalesAreaQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllStockTicketType")]
+    public async Task<IActionResult> GetAllStockTicketType()
+    {
+        var response = await _mediator.Send(new GetAllStockTicketTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllStoreType")]
+    public async Task<IActionResult> GetAllStoreType()
+    {
+        var response = await _mediator.Send(new GetAllStoreTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllTellerType")]
+    public async Task<IActionResult> GetAllTellerType()
+    {
+        var response = await _mediator.Send(new GetAllTellerTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllTemplateName")]
+    public async Task<IActionResult> GetAllTemplateName()
+    {
+        var response = await _mediator.Send(new GetAllTemplateNameQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllTerminalType")]
+    public async Task<IActionResult> GetAllTerminalType()
+    {
+        var response = await _mediator.Send(new GetAllTerminalTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllUOM")]
+    public async Task<IActionResult> GetAllUOM()
+    {
+        var response = await _mediator.Send(new GetAllUOMQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllUOMCategory")]
+    public async Task<IActionResult> GetAllUOMCategory()
+    {
+        var response = await _mediator.Send(new GetAllUOMCategoryQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllVATType")]
+    public async Task<IActionResult> GetAllVATType()
+    {
+        var response = await _mediator.Send(new GetAllVATTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllWarehouseType")]
+    public async Task<IActionResult> GetAllWarehouseType()
+    {
+        var response = await _mediator.Send(new GetAllWarehouseTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllWHTClass")]
+    public async Task<IActionResult> GetAllWHTClass()
+    {
+        var response = await _mediator.Send(new GetAllWHTClassQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllWHTType")]
+    public async Task<IActionResult> GetAllWHTType()
+    {
+        var response = await _mediator.Send(new GetAllWHTTypeQuery());
         return StatusCode(response.ResponseCode, response);
     }
 
