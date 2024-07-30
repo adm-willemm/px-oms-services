@@ -50,7 +50,7 @@ public partial class DocumentAudit
     public Guid? ModifiedBy { get; set; }
 
 
-    public virtual DocumentBarcode? DocumentBarcode { get; set; }
+    //public virtual DocumentBarcode? DocumentBarcode { get; set; }
 
     public virtual DocumentCategory? DocumentCategory { get; set; }
 

@@ -134,7 +134,7 @@ public class DocumentService : IDocumentService
         var result = await _context.CRMCaseDocuments.AddAsync(crmCaseDocument);
 
         // Add Initial Document Audit or History Record
-        var documentAudit = crmCaseDocument.Adapt<DocumentAudit>();
+        var documentAudit = crmCaseDocument.Document.Adapt<DocumentAudit>();
         documentAudit.HistoryId = Guid.NewGuid();
         documentAudit.VersionId = 1;
 
@@ -152,51 +152,76 @@ public class DocumentService : IDocumentService
     {
         /// insert new document record
         /// create jobcard-document mapping
-        var jobCardDocument = new JobCardDocument
+        if (storedItem == null)
+            throw new ArgumentNullException(nameof(storedItem));
+
+        using (var trans = _context.Database.BeginTransaction())
         {
-            JobCardId = jobcardcid,
-            ReferenceNo = storedItem.ReferenceId.Value,
-            Document = new Document
+            try
             {
-                Id = Guid.NewGuid(),
-                DocumentCategoryId = storedItem.DocumentCategoryId,
-                DocumentTypeId = storedItem.DocumentTypeId,
-                Description = storedItem.Description,
-                Comment = storedItem.Comment,
-                FileName = storedItem.FileName,
-                MimeType = storedItem.MimeType,
-                HashSignature = storedItem.HashId,
-                ReferenceNo = storedItem.ReferenceId.Value,
-                StorageDate = DateTimeOffset.Now,
-                UploadedBy = storedItem.UploadedBy,
 
-                //EncryptionSalt = null,
-                StorageDirectory = storedItem.StorePath,
-                //SourcedFrom = "",
-                IsDeleted = false,
-                IsActive = true,
-                Created = DateTimeOffset.Now,
-                CreatedBy = storedItem.UploadedBy,
-                Modified = DateTimeOffset.Now,
-                ModifiedBy = storedItem.UploadedBy
+                /// insert new document record
+                /// create company-document mapping
+
+                var newDocument = new Document
+                {
+                    Id = Guid.NewGuid(),
+                    DocumentCategoryId = storedItem.DocumentCategoryId,
+                    DocumentTypeId = storedItem.DocumentTypeId,
+                    Description = storedItem.Description,
+                    Comment = storedItem.Comment,
+                    FileName = storedItem.FileName,
+                    MimeType = storedItem.MimeType,
+                    HashSignature = storedItem.HashId,
+                    ReferenceNo = storedItem.ReferenceId.Value,
+                    StorageDate = DateTimeOffset.Now,
+                    StorageDirectory = storedItem.StorePath,
+                    UploadedBy = storedItem.UploadedBy,
+
+                    //EncryptionSalt = null,
+                    //StorageDirectory = "",
+                    //SourcedFrom = "",
+                    IsDeleted = false,
+                    IsActive = true,
+                    Created = DateTimeOffset.Now,
+                    CreatedBy = storedItem.UploadedBy,
+                    Modified = DateTimeOffset.Now,
+                    ModifiedBy = storedItem.UploadedBy
+                };
+
+                var document = await _context.Documents.AddAsync(newDocument);
+
+                var jobCardDocument = new JobCardDocument
+                {
+                    JobCardId = jobcardcid,
+                    DocumentId = newDocument.Id,
+                    ReferenceNo = storedItem.ReferenceId.Value,
+                };
+
+                var result = await _context.JobCardDocuments.AddAsync(jobCardDocument);
+
+                //Add Initial Document Audit or History Record
+               var documentAudit = newDocument.Adapt<DocumentAudit>();
+                documentAudit.HistoryId = Guid.NewGuid();
+                documentAudit.VersionId = 1;
+
+                if (documentAudit.SourcedFrom == null)
+                    documentAudit.SourcedFrom = string.Empty;
+
+                _context.DocumentAudits.Add(documentAudit);
+                var countOfSavedEntities = await _context.SaveChangesAsync();
+
+                await trans.CommitAsync();
+
+                return result.Entity;
             }
-        };
-
-        var result = await _context.JobCardDocuments.AddAsync(jobCardDocument);
-
-        // Add Initial Document Audit or History Record
-        var documentAudit = jobCardDocument.Adapt<DocumentAudit>();
-        documentAudit.HistoryId = Guid.NewGuid();
-        documentAudit.VersionId = 1;
-
-        if (documentAudit.SourcedFrom == null)
-            documentAudit.SourcedFrom = string.Empty;
-
-        _context.DocumentAudits.Add(documentAudit);
-
-        var countOfSavedEntities = await _context.SaveChangesAsync();
-
-        return result.Entity;
+            catch (Exception ex)
+            {
+                // Rollback transaction in case of any error
+                await trans.RollbackAsync();
+                throw;
+            }
+        }
     }
 
     public async Task<Document> GetDocumentById(Guid documentId)

@@ -650,8 +650,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         public static IQueryable<DocumentAudit> ExtendDocumentAuditIncludes(this IQueryable<DocumentAudit> query)
         {
             var wer = query.ExtendOrderBy(e => e.Created);
-            return query.Include(c => c.DocumentBarcode)
-                        .Include(c => c.DocumentCategory)
+            return query.Include(c => c.DocumentCategory)
                         .Include(c => c.DocumentType);
         }
 
