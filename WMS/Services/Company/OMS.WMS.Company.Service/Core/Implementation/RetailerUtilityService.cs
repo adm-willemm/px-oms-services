@@ -2927,4 +2927,224 @@ public class RetailerUtilityService : IRetailerUtilityService
     {
         return await _context.CommissionClasses.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
     }
+
+    public async Task<IEnumerable<AddressType>> GetAllAddressType(CancellationToken token = default)
+    {
+        return await _context.AddressTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<ApprovalType>> GetAllApprovalType(CancellationToken token = default)
+    {
+        return await _context.ApprovalTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<B2BChannel>> GetAllB2BChannel(CancellationToken token = default)
+    {
+        return await _context.B2BChannels.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<BankAccountType>> GetAllBankAccountType(CancellationToken token = default)
+    {
+        return await _context.BankAccountTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<BusinessCategory>> GetAllBusinessCategory(CancellationToken token = default)
+    {
+        return await _context.BusinessCategories.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CashingType>> GetAllCashingType(CancellationToken token = default)
+    {
+        return await _context.CashingTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CommissionClass>> GetAllCommissionClass(CancellationToken token = default)
+    {
+        return await _context.CommissionClasses.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CompanyType>> GetAllCompanyType(CancellationToken token = default)
+    {
+        return await _context.CompanyTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<Country>> GetAllCountry(CancellationToken token = default)
+    {
+        return await _context.Countries.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseProblemType>> GetAllCRMCaseProblemType(CancellationToken token = default)
+    {
+        return await _context.CRMCaseProblemTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseRequestType>> GetAllCRMCaseRequestType(CancellationToken token = default)
+    {
+        return await _context.CRMCaseRequestTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseResolutionType>> GetAllCRMCaseResolutionType(CancellationToken token = default)
+    {
+        return await _context.CRMCaseResolutionTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseServiceType>> GetAllCRMCaseServiceType(CancellationToken token = default)
+    {
+        return await _context.CRMCaseServiceTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseType>> GetAllCRMCaseType(CancellationToken token = default)
+    {
+        return await _context.CRMCaseTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<Currency>> GetAllCurrency(CancellationToken token = default)
+    {
+        return await _context.Currencies.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<Designation>> GetAllDesignation(CancellationToken token = default)
+    {
+        return await _context.Designations.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<District>> GetAllDistrict(CancellationToken token = default)
+    {
+        return await _context.Districts.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<DocumentCategory>> GetAllDocumentCategory(CancellationToken token = default)
+    {
+        return await _context.DocumentCategories.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<DocumentType>> GetAllDocumentType(CancellationToken token = default)
+    {
+        return await _context.DocumentTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<FinancialClass>> GetAllFinancialClass(CancellationToken token = default)
+    {
+        return await _context.FinancialClasses.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<GroupOption>> GetAllGroupOption(CancellationToken token = default)
+    {
+        return await _context.GroupOptions.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<ITCRiskType>> GetAllITCRiskType(CancellationToken token = default)
+    {
+        return await _context.ITCRiskTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<JobCardType>> GetAllJobCardType(CancellationToken token = default)
+    {
+        return await _context.JobCardTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<KeyAccountOption>> GetAllKeyAccountOption(CancellationToken token = default)
+    {
+        return await _context.KeyAccountOptions.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<OnlineType>> GetAllOnlineType(CancellationToken token = default)
+    {
+        return await _context.OnlineTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<PaymentMethod>> GetAllPaymentMethod(CancellationToken token = default)
+    {
+        return await _context.PaymentMethods.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<ProductCategory>> GetAllProductCategory(CancellationToken token = default)
+    {
+        return await _context.ProductCategories.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<ProductClass>> GetAllProductClass(CancellationToken token = default)
+    {
+        return await _context.ProductClasses.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<ProductType>> GetAllProductType(CancellationToken token = default)
+    {
+        return await _context.ProductTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<Province>> GetAllProvince(CancellationToken token = default)
+    {
+        return await _context.Provinces.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<Region>> GetAllRegion(CancellationToken token = default)
+    {
+        return await _context.Regions.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<RetailerType>> GetAllRetailerType(CancellationToken token = default)
+    {
+        return await _context.RetailerTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<SalesArea>> GetAllSalesArea(CancellationToken token = default)
+    {
+        return await _context.SalesAreas.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<StockTicketType>> GetAllStockTicketType(CancellationToken token = default)
+    {
+        return await _context.StockTicketTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<StoreType>> GetAllStoreType(CancellationToken token = default)
+    {
+        return await _context.StoreTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<TellerType>> GetAllTellerType(CancellationToken token = default)
+    {
+        return await _context.TellerTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<TemplateName>> GetAllTemplateName(CancellationToken token = default)
+    {
+        return await _context.TemplateNames.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<TerminalType>> GetAllTerminalType(CancellationToken token = default)
+    {
+        return await _context.TerminalTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<UOM>> GetAllUOM(CancellationToken token = default)
+    {
+        return await _context.UOMs.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<UOMCategory>> GetAllUOMCategory(CancellationToken token = default)
+    {
+        return await _context.UOMCategories.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<VATType>> GetAllVATType(CancellationToken token = default)
+    {
+        return await _context.VATTypes.AsNoTracking().OrderBy(c => c.Name).ToListAsync();
+    }
+
+    public async Task<IEnumerable<WarehouseType>> GetAllWarehouseType(CancellationToken token = default)
+    {
+        return await _context.WarehouseTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<WHTClass>> GetAllWHTClass(CancellationToken token = default)
+    {
+        return await _context.WHTClasses.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
+
+    public async Task<IEnumerable<WHTType>> GetAllWHTType(CancellationToken token = default)
+    {
+        return await _context.WHTTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+    }
 }

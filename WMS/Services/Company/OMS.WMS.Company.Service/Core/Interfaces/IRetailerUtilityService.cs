@@ -453,4 +453,68 @@ public interface IRetailerUtilityService
     Task<CommissionClass> GetCommissionClassByCode(string code, CancellationToken token = default);
 
     Task<CommissionClass> GetCommissionClassByDescription(string description, CancellationToken token = default);
+    Task<IEnumerable<AddressType>> GetAllAddressType(CancellationToken token = default);
+    Task<IEnumerable<ApprovalType>> GetAllApprovalType(CancellationToken token = default);
+    Task<IEnumerable<B2BChannel>> GetAllB2BChannel(CancellationToken token = default);
+    Task<IEnumerable<BankAccountType>> GetAllBankAccountType(CancellationToken token = default);
+    Task<IEnumerable<BusinessCategory>> GetAllBusinessCategory(CancellationToken token = default);
+    Task<IEnumerable<CashingType>> GetAllCashingType(CancellationToken token = default);
+    Task<IEnumerable<CommissionClass>> GetAllCommissionClass(CancellationToken token = default);
+    Task<IEnumerable<CompanyType>> GetAllCompanyType(CancellationToken token = default);
+    Task<IEnumerable<Country>> GetAllCountry(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseProblemType>> GetAllCRMCaseProblemType(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseRequestType>> GetAllCRMCaseRequestType(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseResolutionType>> GetAllCRMCaseResolutionType(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseServiceType>> GetAllCRMCaseServiceType(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseType>> GetAllCRMCaseType(CancellationToken token = default);
+    Task<IEnumerable<Currency>> GetAllCurrency(CancellationToken token = default);
+    Task<IEnumerable<Designation>> GetAllDesignation(CancellationToken token = default);
+    Task<IEnumerable<District>> GetAllDistrict(CancellationToken token = default);
+
+    Task<IEnumerable<DocumentCategory>> GetAllDocumentCategory(CancellationToken token = default);
+
+    Task<IEnumerable<DocumentType>> GetAllDocumentType(CancellationToken token = default);
+    Task<IEnumerable<FinancialClass>> GetAllFinancialClass(CancellationToken token = default);
+    Task<IEnumerable<GroupOption>> GetAllGroupOption(CancellationToken token = default);
+    Task<IEnumerable<ITCRiskType>> GetAllITCRiskType(CancellationToken token = default);
+    Task<IEnumerable<JobCardType>> GetAllJobCardType(CancellationToken token = default);
+    Task<IEnumerable<KeyAccountOption>> GetAllKeyAccountOption(CancellationToken token = default);
+    Task<IEnumerable<OnlineType>> GetAllOnlineType(CancellationToken token = default);
+    Task<IEnumerable<PaymentMethod>> GetAllPaymentMethod(CancellationToken token = default);
+    Task<IEnumerable<ProductCategory>> GetAllProductCategory(CancellationToken token = default);
+
+    Task<IEnumerable<ProductClass>> GetAllProductClass(CancellationToken token = default);
+
+    Task<IEnumerable<ProductType>> GetAllProductType(CancellationToken token = default);
+
+    Task<IEnumerable<Province>> GetAllProvince(CancellationToken token = default);
+
+    Task<IEnumerable<Region>> GetAllRegion(CancellationToken token = default);
+
+    Task<IEnumerable<RetailerType>> GetAllRetailerType(CancellationToken token = default);
+
+    Task<IEnumerable<SalesArea>> GetAllSalesArea(CancellationToken token = default);
+
+    Task<IEnumerable<StockTicketType>> GetAllStockTicketType(CancellationToken token = default);
+
+    Task<IEnumerable<StoreType>> GetAllStoreType(CancellationToken token = default);
+
+    Task<IEnumerable<TellerType>> GetAllTellerType(CancellationToken token = default);
+
+    Task<IEnumerable<TemplateName>> GetAllTemplateName(CancellationToken token = default);
+
+    Task<IEnumerable<TerminalType>> GetAllTerminalType(CancellationToken token = default);
+
+    Task<IEnumerable<UOM>> GetAllUOM(CancellationToken token = default);
+
+    Task<IEnumerable<UOMCategory>> GetAllUOMCategory(CancellationToken token = default);
+
+    Task<IEnumerable<VATType>> GetAllVATType(CancellationToken token = default);
+
+    Task<IEnumerable<WarehouseType>> GetAllWarehouseType(CancellationToken token = default);
+
+    Task<IEnumerable<WHTClass>> GetAllWHTClass(CancellationToken token = default);
+
+    Task<IEnumerable<WHTType>> GetAllWHTType(CancellationToken token = default);
+
 }
