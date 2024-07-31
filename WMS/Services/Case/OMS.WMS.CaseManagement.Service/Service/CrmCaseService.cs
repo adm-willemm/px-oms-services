@@ -223,7 +223,7 @@ public sealed class CRMCaseService : ICRMCaseService
             if (filter.AssignedByMeToFA.HasValue && filter.AssignedByMeToFA.Value != Guid.Empty)
             {
 
-                var crmCaseStatusChanges = await _caseStatusChangeRepository.GetAsync(c=> c.CreatedBy == filter.AssignedByMeToFA.Value && (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS"));
+                var crmCaseStatusChanges = await _caseStatusChangeRepository.GetAsync(c=> c.CreatedBy == filter.AssignedByMeToFA.Value);
                 
                 if (crmCaseStatusChanges != null)
                 {

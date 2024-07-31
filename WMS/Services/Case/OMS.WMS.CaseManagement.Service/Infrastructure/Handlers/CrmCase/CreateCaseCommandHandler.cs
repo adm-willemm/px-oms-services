@@ -26,7 +26,7 @@ public class CreateCaseCommandHandler : IRequestHandler<CreateCaseCommand, OMSRe
         {
             model.CRMCaseAssignedToUser = new CRMCaseAssignedToUser() { CRMCaseId = model.Id, PersonId = command.CreateCaseInputModel.AssignedPersonId.Value };            
         }
-        model.CRMCaseStatusChanges.Add(new CRMCaseStatusChange() { CRMCaseId = model.Id, IsActive = true, CRMCaseStatusId = 1, IsDeleted = false });
+        model.CRMCaseStatusChanges.Add(new CRMCaseStatusChange() { CRMCaseId = model.Id, IsActive = true, CRMCaseStatusId = 1, IsDeleted = false, Created = DateTimeOffset.Now, CreatedBy = model.CreatedBy });
         
         var operation = await _crmCaseService.CreateCase(model);
 
