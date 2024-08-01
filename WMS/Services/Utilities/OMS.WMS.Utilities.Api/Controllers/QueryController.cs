@@ -174,7 +174,6 @@ namespace OMS.WMS.Utilities.Api.Controllers
         [HttpPost, Route("ExportFile")]
         public async Task<IActionResult> ExportFile(FileExportRequest fileExportRequest)
         {
-            bool useSFTP = configuration.GetValue<bool>("FileExportConfiguration:UseSFTP");
             string? ExportPath = configuration.GetValue<string>("FileExportConfiguration:ExportPath");
             string? executionTime = configuration.GetValue<string>("FileExportConfiguration:ExecutionTime");
             bool ExecuteOnStart = configuration.GetValue<bool>("FileExportConfiguration:ExecuteOnStart");
@@ -193,7 +192,7 @@ namespace OMS.WMS.Utilities.Api.Controllers
 
             RIDs = RIDs.Remove(RIDs.Length - 1, 1);
 
-            var response = await _mediator.Send(new ExportFileCommand(ExportPath,executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging, fileExportRequest.ModifiedBy, useSFTP, RIDs));
+            var response = await _mediator.Send(new ExportFileCommand(ExportPath,executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging, fileExportRequest.ModifiedBy, RIDs));
             return StatusCode(response.ResponseCode, response);
         }
 

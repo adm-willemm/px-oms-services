@@ -40,7 +40,7 @@ namespace OMS.WMS.Utilities.Service.Services
             _context = ctxt;
         }
 
-        public async Task<bool> ExportFile(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _EnableLogging, Guid modifiedBy, bool UseSFTP, string RIDs = null)
+        public async Task<bool> ExportFile(string _exportPath, string _executionTime, string _SFTPHost, string _SFTPUser, string _SFTPP, string _SFTPPath, bool _ExecuteOnStart, string _LogPath, string _LogFile, int _port, bool _EnableLogging, Guid modifiedBy, string RIDs = null)
         {
             Logging.LogFile = _LogFile;
             Logging.EnableLogging = _EnableLogging;
@@ -56,49 +56,20 @@ namespace OMS.WMS.Utilities.Service.Services
                 cmd.CommandTimeout = 0;
                 cmd.Connection.ConnectionString = _connectionString;
                 cmd.CommandText = @"
-                                     IF OBJECT_ID('tempdb..##temp1') IS NOT NULL	                            
-	                                    DROP TABLE ##temp1
-										                            
-                                     IF Object_id('tempdb..#ViewTable') IS NOT NULL
-	                                    DROP Table #ViewTable
-    
-                                     SELECT * into #ViewTable FROM vExportData 
-                                   ";
-
-                if (!string.IsNullOrEmpty(RIDs))
-                {
-                    cmd.CommandText += " WHERE RetailerId in ('" + RIDs +"')";
-                    cmd.CommandText += @"DECLARE @temp TABLE(Hash bigint, compID uniqueidentifier)
+                                IF OBJECT_ID('tempdb..##temp1') IS NOT NULL
+	                            BEGIN
+		                            DROP TABLE ##temp1                                    
+	                            END
+                                DECLARE @temp TABLE(Hash bigint, compID uniqueidentifier)
                                 INSERT INTO @temp
-                                EXEC dbo.sp_HashCheck '#ViewTable'
-								SELECT DISTINCT compID into ##temp1 from @temp
-                                        exec sp_FileExport " + "'" + RIDs + "'";
-                }
-                else
+                                EXEC dbo.sp_HashCheck 'vExportData'                        
+			                    SELECT DISTINCT compID into ##temp1 from @temp                                
+                                exec sp_FileExport ";
+
+                if(!string.IsNullOrEmpty(RIDs))
                 {
-                    cmd.CommandText += @"DECLARE @temp TABLE(Hash bigint, compID uniqueidentifier)
-                                INSERT INTO @temp
-                                EXEC dbo.sp_HashCheck '#ViewTable'
-								SELECT DISTINCT compID into ##temp1 from @temp
-                                        exec sp_FileExport ";
+                    cmd.CommandText += "'" + RIDs + "'";
                 }
-
-                    //cmd.CommandText = @"
-                    //            IF OBJECT_ID('tempdb..##temp1') IS NOT NULL
-	                   //         BEGIN
-		                  //          DROP TABLE ##temp1                                    
-	                   //         END
-                    //            DECLARE @temp TABLE(Hash bigint, compID uniqueidentifier)
-                    //            INSERT INTO @temp
-                    //            EXEC dbo.sp_HashCheck 'vExportData'                        
-			                 //   SELECT DISTINCT compID into ##temp1 from @temp                                
-                    //            exec sp_FileExport ";
-
-                //if(!string.IsNullOrEmpty(RIDs))
-                //{
-                //    cmd.CommandText += "'" + RIDs + "'";
-                //}
-
 
                 cmd.Connection.Open();
                 XmlReader reader = cmd.ExecuteXmlReader();
@@ -112,13 +83,8 @@ namespace OMS.WMS.Utilities.Service.Services
                         _fileName = _exportPath + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xml";
                         File.AppendAllText(_fileName, xml.Insert(0, "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<!DOCTYPE Agents PUBLIC \"-//Batch Import//DTD Batch Import Configuration 1.0//EN\" \"wl-batch-import.dtd\">"));
 
-                        if (UseSFTP)
-                        {
-                            Logging.LogMessage("File created: Filename is " + Path.GetFileName(_fileName));
-                            UploadFile(_fileName, _SFTPHost, _SFTPUser, _SFTPP, _SFTPPath, _port);
-                        }
-                        else
-                            File.WriteAllText(_SFTPPath + DateTime.Now.ToString("yyyyMMddHHmmss") + ".xml", File.ReadAllText(_fileName));
+                        Logging.LogMessage("File created: Filename is " + Path.GetFileName(_fileName));
+                        UploadFile(_fileName, _SFTPHost, _SFTPUser, _SFTPP, _SFTPPath, _port);
 
                         Logging.LogMessage("Uploading file " + Path.GetFullPath(_fileName));
                         UpdateRecord = true;
