@@ -23,7 +23,7 @@ public partial class RetailerTellerAudit
 
     public string FinancialClass { get; set; } = null!;
 
-    public bool IsSST { get; set; }
+    public int? TellerSSTId { get; set; }
 
     public int? mig_tell_id { get; set; }
 
