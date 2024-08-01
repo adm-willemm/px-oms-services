@@ -15,11 +15,11 @@ namespace OMS.WMS.Utilities.Service.Infrastructure.Handlers
         public ExportFileHandler(Services.IExportFileService exportService)
         {
             _exportService = exportService;
-        }        
+        }
         public async Task<OMSResponse> Handle(ExportFileCommand request, CancellationToken cancellationToken)
         {
             var response = await _exportService.ExportFile(request.ExportPath, request.executionTime, request.SFTPHost, request.SFTPUser, request.SFTPP, request.SFTPPath,
-                request.ExecuteOnStart,request.LogPath, request.LogFile, request.port, request.EnableLogging, request.ModifiedBy, request.RIDs);
+                request.ExecuteOnStart, request.LogPath, request.LogFile, request.port, request.EnableLogging, request.ModifiedBy, request.UseSFTP, request.RIDs);
             var data = response.Adapt<bool>();
             return OMSResponse.CustomExistsResponse(data);
         }

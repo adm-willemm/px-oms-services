@@ -17,21 +17,21 @@ using static System.Net.WebRequestMethods;
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
 namespace OMS.WMS.Utilities.Api.Controllers
-{    
+{
 
     [Route("api/[controller]")]
     [ApiController]
     public class QueryController : ControllerBase
     {
         private readonly IMediator _mediator;
-        
+
 
         private readonly OMSWMSDbContext context;
         private readonly IMemoryCache cache;
         private readonly IConfiguration configuration;
 
-        public QueryController(IMediator mediator,Data.OMSWMSDbContext dbctxt, IMemoryCache cche, IConfiguration _configuration)
-        {                                        
+        public QueryController(IMediator mediator, Data.OMSWMSDbContext dbctxt, IMemoryCache cche, IConfiguration _configuration)
+        {
             _mediator = mediator;
             context = dbctxt;
             cache = cche;
@@ -174,13 +174,14 @@ namespace OMS.WMS.Utilities.Api.Controllers
         [HttpPost, Route("ExportFile")]
         public async Task<IActionResult> ExportFile(FileExportRequest fileExportRequest)
         {
+            bool useSFTP = configuration.GetValue<bool>("FileExportConfiguration:UseSFTP");
             string? ExportPath = configuration.GetValue<string>("FileExportConfiguration:ExportPath");
             string? executionTime = configuration.GetValue<string>("FileExportConfiguration:ExecutionTime");
             bool ExecuteOnStart = configuration.GetValue<bool>("FileExportConfiguration:ExecuteOnStart");
             string? SFTPHost = configuration.GetValue<string>("FileExportConfiguration:SFTPHost");
             string? SFTPUser = configuration.GetValue<string>("FileExportConfiguration:SFTPUser");
             string? SFTPP = configuration.GetValue<string>("FileExportConfiguration:SFTPP");
-            string? SFTPPath = configuration.GetValue<string>("FileExportConfiguration:SFTPPath");            
+            string? SFTPPath = configuration.GetValue<string>("FileExportConfiguration:SFTPPath");
             string? LogPath = configuration.GetValue<string>("FileExportConfiguration:LogPath");
             string? LogFile = configuration.GetValue<string>("FileExportConfiguration:LogFile");
             int port = configuration.GetValue<int>("FileExportConfiguration:Port");
@@ -192,11 +193,11 @@ namespace OMS.WMS.Utilities.Api.Controllers
 
             RIDs = RIDs.Remove(RIDs.Length - 1, 1);
 
-            var response = await _mediator.Send(new ExportFileCommand(ExportPath,executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging, fileExportRequest.ModifiedBy, RIDs));
+            var response = await _mediator.Send(new ExportFileCommand(ExportPath, executionTime, SFTPHost, SFTPUser, SFTPP, SFTPPath, ExecuteOnStart, LogPath, LogFile, port, EnableLogging, fileExportRequest.ModifiedBy, useSFTP, RIDs));
             return StatusCode(response.ResponseCode, response);
         }
 
-        [HttpPost, Route("GetRetailersUploaded")]        
+        [HttpPost, Route("GetRetailersUploaded")]
         public async Task<IActionResult> GetRetailersUploaded(GetRetailersUploadedRequest request)
         {
             var response = await _mediator.Send(new GetRetailersUploaded(request.Pagination, request.Filter.modifiedBy.HasValue ? request.Filter.modifiedBy.Value : default(Guid)));
