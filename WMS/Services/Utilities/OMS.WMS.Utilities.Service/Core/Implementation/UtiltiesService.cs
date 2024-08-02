@@ -26,11 +26,13 @@ public class UtiltiesService : IUtilitiesService
 
     private readonly IRepositoryService<GroupOption> _repositoryGroupOptions;
     private readonly IRepositoryService<KeyAccountOption> _repositoryKeyAccountOptions;
+    private readonly IRepositoryService<TellerSST> _repositoryTellerSSTs;
     public UtiltiesService(IRepositoryService<Currency> repository, IRepositoryService<District> repositoryDistrict,
         IRepositoryService<VATType> repositoryVATTypes, IRepositoryService<B2BChannel> repositoryB2BChannels,
         IRepositoryService<BusinessDay> repositoryBusinessDays, IRepositoryService<SalesArea> repositorySalesAreas,
         IRepositoryService<TemplateName> repositoryTemplateNames, IRepositoryService<WHTClass> repositoryWHTClass,
-        IRepositoryService<GroupOption> repositoryGroupOptions, IRepositoryService<KeyAccountOption> repositoryKeyAccountOptions)
+        IRepositoryService<GroupOption> repositoryGroupOptions, IRepositoryService<KeyAccountOption> repositoryKeyAccountOptions,
+        IRepositoryService<TellerSST> repositoryTellerSSTs)
     {        
         _repository = repository;
         _repositoryDistrict = repositoryDistrict;
@@ -42,6 +44,7 @@ public class UtiltiesService : IUtilitiesService
         _repositoryWHTClass = repositoryWHTClass;
         _repositoryGroupOptions = repositoryGroupOptions;
         _repositoryKeyAccountOptions = repositoryKeyAccountOptions;
+        _repositoryTellerSSTs = repositoryTellerSSTs;
     }
 
     public async Task<IEnumerable<Currency>> GetCurrencies()
@@ -164,5 +167,8 @@ public class UtiltiesService : IUtilitiesService
 
     public async Task<IEnumerable<KeyAccountOption>> GetKeyAccountOptions()
    => await _repositoryKeyAccountOptions.GetAsync(filter: c => c.Description != null);
+
+    public async Task<IEnumerable<TellerSST>> GetTellerSSTs()
+   => await _repositoryTellerSSTs.GetAsync(filter: c => c.Name != null);
 
 }

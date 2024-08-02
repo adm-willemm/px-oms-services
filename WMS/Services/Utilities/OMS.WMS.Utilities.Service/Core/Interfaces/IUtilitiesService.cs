@@ -25,4 +25,5 @@ public interface IUtilitiesService
     Task<IEnumerable<GroupOption>> GetGroupOptions();
 
     Task<IEnumerable<KeyAccountOption>> GetKeyAccountOptions();
+    Task<IEnumerable<TellerSST>> GetTellerSSTs();
 }
