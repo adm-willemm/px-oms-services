@@ -113,6 +113,14 @@ public class RetailerService : IRetailerService
     {               
         //model.TellerNumber = _context.RetailerTellers.Select(u => OMSWMSDbContext.fn_GetNextTellerNumber(model.TellerNumber)).FirstOrDefault();         
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
+
+        //Add Initial Audit Record
+        var retailerTellerAudit = model.Adapt<RetailerTellerAudit>();
+        retailerTellerAudit.HistoryId = Guid.NewGuid();
+        retailerTellerAudit.VersionId = 1;
+        _context.RetailerTellerAudits.Add(retailerTellerAudit);
+
+
         return await _repositoryTeller.InsertAsync(model);
     }        
 
@@ -122,12 +130,61 @@ public class RetailerService : IRetailerService
     public async Task<bool> UpdateRetailerTeller(RetailerTeller model)
     {
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
+
+        int tellerVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextRetailerTellerAuditVersionId(@id)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@id";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = model.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            tellerVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var retailerTellerAudit = model.Adapt<RetailerTellerAudit>();
+        retailerTellerAudit.HistoryId = Guid.NewGuid();
+        retailerTellerAudit.VersionId = tellerVersionId;
+        _context.RetailerTellerAudits.Add(retailerTellerAudit);
+
+
         return await _repositoryTeller.UpdateAsync(model);
     }        
 
     public async Task<bool> UpdateRetailerTerminal(RetailerTerminal model)
     {
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
+
+        int terminalVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextRetailerTerminalAuditVersionId(@id)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@id";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = model.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            terminalVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var retailerTerminalAudit = model.Adapt<RetailerTerminalAudit>();
+        retailerTerminalAudit.HistoryId = Guid.NewGuid();
+        retailerTerminalAudit.VersionId = terminalVersionId;
+        _context.RetailerTerminalAudits.Add(retailerTerminalAudit);
+
         return await _repositoryTerminal.UpdateAsync(model);
     }        
 
@@ -136,6 +193,13 @@ public class RetailerService : IRetailerService
         //Add the functionality to add the Terminal number
         //model.TerminalNumber = _context.RetailerTellers.Select(u => OMSWMSDbContext.fn_GetNextTerminalNumber(model.TerminalNumber)).FirstOrDefault(); 
         await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = model.ModifiedBy, Modified = DateTime.Now });
+
+        //Add Initial Audit Record
+        var retailerTerminalAudit = model.Adapt<RetailerTerminalAudit>();
+        retailerTerminalAudit.HistoryId = Guid.NewGuid();
+        retailerTerminalAudit.VersionId = 1;
+        _context.RetailerTerminalAudits.Add(retailerTerminalAudit);
+
         return await _repositoryTerminal.InsertAsync(model);
     }        
 

@@ -152,6 +152,7 @@ public class CompanyService : ICompanyService
                 {
                     var retailerTeller = new RetailerTeller()
                     {
+                        Id = Guid.NewGuid(),
                         CompanyId = model.Id,
                         Created = DateTime.Now,
                         CreatedBy = model.CreatedBy,
@@ -165,11 +166,18 @@ public class CompanyService : ICompanyService
 
                     //Check to enable only the first teller
                     if (i == 0)
-                        retailerTeller.IsActive = true;                        
+                        retailerTeller.IsActive = true;
                     else
                         retailerTeller.IsActive = false;
 
                     await _context.RetailerTellers.AddAsync(retailerTeller);
+
+                    // Add Initial Retailer Teller Audit or History Record
+                    var retailerTellerAudit = retailerTeller.Adapt<RetailerTellerAudit>();
+                    retailerTellerAudit.HistoryId = Guid.NewGuid();
+                    retailerTellerAudit.VersionId = 1;
+                    _context.RetailerTellerAudits.Add(retailerTellerAudit);
+
                 }
 
                 //Add the default terminals
@@ -177,6 +185,7 @@ public class CompanyService : ICompanyService
                 {
                     var retailerTerminal = new RetailerTerminal()
                     {
+                        Id = Guid.NewGuid(),
                         CompanyId = model.Id,
                         Created = DateTime.Now,
                         TemplateId = 2,
@@ -189,15 +198,21 @@ public class CompanyService : ICompanyService
                         TerminalNumber = retailerProfile.RetailerId + "0" + i.ToString(),
                         TerminalTypeId = 2
                     };
-                    
+
                     //Check to enable only the first terminal
                     if (i == 0)
                         retailerTerminal.IsActive = true;
-                    else 
+                    else
                         retailerTerminal.IsActive = false;
 
 
                     await _context.RetailerTerminals.AddAsync(retailerTerminal);
+
+                    // Add Initial Retailer Terminal Audit or History Record
+                    var retailerTerminalAudit = retailerTerminal.Adapt<RetailerTerminalAudit>();
+                    retailerTerminalAudit.HistoryId = Guid.NewGuid();
+                    retailerTerminalAudit.VersionId = 1;
+                    _context.RetailerTerminalAudits.Add(retailerTerminalAudit);
                 }
 
                 var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "RET");
