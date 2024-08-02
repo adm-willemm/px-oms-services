@@ -217,5 +217,12 @@ namespace OMS.WMS.Utilities.Api.Controllers
             var response = await _mediator.Send(new GetKeyAccountOptionsQuery());
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet("GetTellerSSTs")]
+        public async Task<IActionResult> GetTellerSSTs()
+        {
+            var response = await _mediator.Send(new GetTellerSSTsQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
