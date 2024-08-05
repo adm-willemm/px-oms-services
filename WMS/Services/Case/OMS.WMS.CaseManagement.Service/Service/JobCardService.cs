@@ -530,6 +530,25 @@ public sealed class JobCardService : IJobCardService
                                     query => query.Include(e => e.JobCard)
                                                 .Include(e => e.JobCardStatus));
 
+    public async Task<bool> UpdateCRMCaseJobCardsByCRMCaseIdAndReAssignedToFAId(Guid crmCaseId, Guid ReAssignedToFAId)
+    {
+       bool updated = false;
+       var jobCards = await _context.JobCards.AsNoTracking().Where(c=> c.CRMCaseId == crmCaseId).ToListAsync();
+
+        foreach (var jobCard in jobCards)
+        {
+            jobCard.AssignedToId = ReAssignedToFAId;
+            updated = await _jobCardRepository.UpdateEntityAsync(jobCard);
+        }
+
+        return updated;
+    }
+
+    public async Task<IEnumerable<JobCard>> GetJobCardsByCRMCaseIdAsync(Guid crmCaseId)
+    {
+        return await _context.JobCards.AsNoTracking().Where(c => c.CRMCaseId == crmCaseId).ToListAsync();
+    }
+
     #endregion
 
 }
