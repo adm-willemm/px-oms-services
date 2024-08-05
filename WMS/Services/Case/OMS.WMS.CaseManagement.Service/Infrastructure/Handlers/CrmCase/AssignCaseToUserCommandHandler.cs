@@ -14,12 +14,14 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
 
     private readonly IRepositoryService<Person> _personRepository;
     private readonly AppSettings _appSettingsConfig;
-    public AssignCaseToUserCommandHandler(ICRMCaseService crmCaseService, IEmailService emailService, IRepositoryService<Person> personRepository, IOptions<AppSettings> appSettingsConfig)
+    private readonly IJobCardService _jobCardService;
+    public AssignCaseToUserCommandHandler(ICRMCaseService crmCaseService, IEmailService emailService, IRepositoryService<Person> personRepository, IOptions<AppSettings> appSettingsConfig, IJobCardService jobCardService)
     {
         _crmCaseService = crmCaseService;
         _emailService = emailService;
         _personRepository = personRepository;
         _appSettingsConfig = appSettingsConfig.Value;
+        _jobCardService = jobCardService;
     }
 
     public async Task<OMSResponse> Handle(AssignCaseToUserCommand command, CancellationToken cancellationToken)
@@ -106,6 +108,17 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                         }
                     }
 
+                    var existingJobCards = await _jobCardService.GetJobCardsByCRMCaseIdAsync(caseAssgnInput.CaseId);
+
+                    foreach (var jobCard in existingJobCards)
+                    {
+                        jobCard.AssignedToId = caseAssgnInput.AssignToUserId;
+                        jobCard.ModifiedBy = caseAssgnInput.CreatedBy;
+                        jobCard.Modified = DateTimeOffset.Now;
+
+                        await _jobCardService.UpdateJobCardAsync(jobCard);
+                    }
+
                     return OMSResponse.UpdateResponse(operation);
                 }
                 else
@@ -114,6 +127,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                     castedCase.CRMCaseStatusChanges.Add(statusChange);
                     castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                     await _crmCaseService.UpdateCaseAsync(castedCase);
+
                     if (caseAssgnInput.AssignToUserId != null)
                     {
                         var assignedPerson = await _personRepository.GetByKeyAsync(c => c.Id == caseAssgnInput.AssignToUserId);
@@ -144,6 +158,18 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                             }
                         }
                     }
+
+                    var existingJobCards = await _jobCardService.GetJobCardsByCRMCaseIdAsync(caseAssgnInput.CaseId);
+
+                    foreach (var jobCard in existingJobCards)
+                    {
+                        jobCard.AssignedToId = caseAssgnInput.AssignToUserId;
+                        jobCard.ModifiedBy = caseAssgnInput.CreatedBy;
+                        jobCard.Modified = DateTimeOffset.Now;
+
+                        await _jobCardService.UpdateJobCardAsync(jobCard);
+                    }
+
                     return OMSResponse.UpdateResponse(new SpResponse() { Code = 200, Data = castedCase, Message = "Case Successfully Reassigned to User", Success = true });
                 }
             }

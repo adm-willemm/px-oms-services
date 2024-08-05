@@ -16,5 +16,8 @@ public interface IJobCardService
     Task<SpResponse> CreateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime, Guid createdBy);
     Task<SpResponse> UpdateJobCardOperatingTimeAsync(JobCardOperatingTime operatingTime);
     Task<JobCardOperatingTime?> GetJobCardOperatingTimeByIdAsync(Guid jobCardOperatingTimeId);
+
+    Task<IEnumerable<JobCard>> GetJobCardsByCRMCaseIdAsync(Guid jobCardId);
+    Task<bool> UpdateCRMCaseJobCardsByCRMCaseIdAndReAssignedToFAId(Guid crmCaseId, Guid ReAssignedToFAId);
     #endregion
 }
