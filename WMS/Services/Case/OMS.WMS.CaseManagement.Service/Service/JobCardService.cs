@@ -9,8 +9,11 @@ using Microsoft.Extensions.Options;
 using OMS.WMS.CaseManagement.Service.Filters;
 using OMS.WMS.Data;
 using OMS.WMS.Email.Service.Core.Interfaces;
+using System.Data.Common;
+using System.Data;
 using System.Linq;
 using System.Runtime.Intrinsics.Arm;
+using Microsoft.Data.SqlClient;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -102,6 +105,12 @@ public sealed class JobCardService : IJobCardService
                 _ = await _jobCardCaseDetailRepository.InsertAsync(jobCardCaseDetail);
             }
 
+            //Add Initial Audit Record
+
+            var jobCardAudit = jobCard.Adapt<JobCardAudit>();
+            jobCardAudit.HistoryId = Guid.NewGuid();
+            jobCardAudit.VersionId = 1;
+            _context.JobCardAudits.Add(jobCardAudit);
 
             var statusChange = new JobCardStatusChange
             {
@@ -116,6 +125,7 @@ public sealed class JobCardService : IJobCardService
             };
 
             _ = await _jobCardStatusChangeRepository.InsertAsync(statusChange);
+
 
             if (jobCard.AssignedToId != null)
             {
@@ -169,6 +179,30 @@ public sealed class JobCardService : IJobCardService
         {
             assignmentChanged = true;
         }
+
+        int crmJobCardVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextJobCardAuditVersionId(@id)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@id";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = jobCard.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            crmJobCardVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var jobCardAudit = jobCard.Adapt<JobCardAudit>();
+        jobCardAudit.HistoryId = Guid.NewGuid();
+        jobCardAudit.VersionId = crmJobCardVersionId;
+
+        _context.JobCardAudits.Add(jobCardAudit);
 
         var result = await _jobCardRepository.UpdateEntityAsync(jobCard);
 

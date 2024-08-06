@@ -3,12 +3,15 @@ using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Configuration;
 using BuildingBlocks.Infrastructure.Extensions;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using OMS.WMS.CaseManagement.Service.Contract;
 using OMS.WMS.CaseManagement.Service.Filters;
 using OMS.WMS.Data;
 using OMS.WMS.Email.Service.Core.Interfaces;
+using System.Data;
+using System.Data.Common;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -50,7 +53,14 @@ public sealed class CRMCaseService : ICRMCaseService
     #region Case
     public async Task<SpResponse> CreateCaseAsync(CRMCase crmCase)
     {
-        var result = await _caseRepository.CreateAsync(crmCase);
+        //Add Initial Audit Record
+        var crmCaseAudit = crmCase.Adapt<CRMCaseAudit>();
+        crmCaseAudit.HistoryId = Guid.NewGuid();
+        crmCaseAudit.VersionId = 1;
+        _context.CRMCaseAudits.Add(crmCaseAudit);
+
+        var result = await _caseRepository.CreateAsync(crmCase);     
+
         return result.GetSpCreateResponse<CRMCase>();
     }
 
@@ -68,6 +78,13 @@ public sealed class CRMCaseService : ICRMCaseService
             crmCase.CRMCaseAssignedToTeam.Created = DateTimeOffset.Now;
 
             await _context.CRMCases.AddAsync(crmCase);
+
+        //Add Initial Audit Record
+        var crmCaseAudit = crmCase.Adapt<CRMCaseAudit>();
+        crmCaseAudit.HistoryId = Guid.NewGuid();
+        crmCaseAudit.VersionId = 1;
+        _context.CRMCaseAudits.Add(crmCaseAudit);
+
         await _context.SaveChangesAsync();
 
         if (crmCase.CRMCaseAssignedToTeam != null)
@@ -112,6 +129,30 @@ public sealed class CRMCaseService : ICRMCaseService
 
         crmCase.Modified = DateTimeOffset.Now;
         _context.CRMCases.Update(crmCase);
+
+        int crmCaseVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextCRMCaseAuditVersionId(@id)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@id";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = crmCase.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            crmCaseVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var crmCaseAudit = crmCase.Adapt<CRMCaseAudit>();
+        crmCaseAudit.HistoryId = Guid.NewGuid();
+        crmCaseAudit.VersionId = crmCaseVersionId;
+
+        _context.CRMCaseAudits.Add(crmCaseAudit);
 
         return await _context.SaveChangesAsync() > 0;
     }
