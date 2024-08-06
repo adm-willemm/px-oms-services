@@ -15,6 +15,6 @@ public class GetAllSalesAreaHandler : IRequestHandler<GetAllSalesAreaQuery, OMSR
     public async Task<OMSResponse> Handle(GetAllSalesAreaQuery query, CancellationToken cancellationToken)
     {
         var response = await _utilityService.GetAllSalesArea();
-        return OMSResponse.CustomExistsResponse(response.Adapt<List<SalesAreaDto>>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }
