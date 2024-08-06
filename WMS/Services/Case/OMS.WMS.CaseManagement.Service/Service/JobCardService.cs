@@ -106,10 +106,11 @@ public sealed class JobCardService : IJobCardService
             }
 
             //Add Initial Audit Record
-            var crmCaseAudit = crmCase.Adapt<CRMCaseAudit>();
-            crmCaseAudit.HistoryId = Guid.NewGuid();
-            crmCaseAudit.VersionId = 1;
-            _context.CRMCaseAudits.Add(crmCaseAudit);
+
+            var jobCardAudit = jobCard.Adapt<JobCardAudit>();
+            jobCardAudit.HistoryId = Guid.NewGuid();
+            jobCardAudit.VersionId = 1;
+            _context.JobCardAudits.Add(jobCardAudit);
 
             var statusChange = new JobCardStatusChange
             {
