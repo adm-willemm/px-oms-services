@@ -52,6 +52,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseAssignedToUser> CRMCaseAssignedToUsers { get; set; }
 
+    public virtual DbSet<CRMCaseAudit> CRMCaseAudits { get; set; }
+
     public virtual DbSet<CRMCaseCategory> CRMCaseCategories { get; set; }
 
     public virtual DbSet<CRMCaseDocument> CRMCaseDocuments { get; set; }
@@ -193,6 +195,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<JobCardApproval> JobCardApprovals { get; set; }
 
     public virtual DbSet<JobCardApprovalHeader> JobCardApprovalHeaders { get; set; }
+
+    public virtual DbSet<JobCardAudit> JobCardAudits { get; set; }
 
     public virtual DbSet<JobCardCaseDetail> JobCardCaseDetails { get; set; }
 
@@ -755,6 +759,24 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_CRMCaseAssignedToUser_Person");
         });
 
+        modelBuilder.Entity<CRMCaseAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("CRMCaseAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.CRMCaseProblemReasonOther).HasMaxLength(50);
+            entity.Property(e => e.CRMCaseProblemTypeOther).HasMaxLength(100);
+            entity.Property(e => e.CRMCaseResolutionTypeOther).HasMaxLength(50);
+            entity.Property(e => e.CustReferenceNo).HasMaxLength(50);
+            entity.Property(e => e.CustomerContactNumber).HasMaxLength(20);
+            entity.Property(e => e.CustomerFullName).HasMaxLength(50);
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.ProblemDetail).HasMaxLength(300);
+            entity.Property(e => e.ReferenceNo).HasMaxLength(50);
+        });
+
         modelBuilder.Entity<CRMCaseCategory>(entity =>
         {
             entity.ToTable("CRMCaseCategory", "crm");
@@ -1288,7 +1310,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();            
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>
@@ -2046,6 +2068,15 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("JobCardApprovalHeader", "wms");
 
             entity.Property(e => e.ApprovalHeaderId).ValueGeneratedNever();
+        });
+
+        modelBuilder.Entity<JobCardAudit>(entity =>
+        {
+            entity.HasKey(e => e.HistoryId);
+
+            entity.ToTable("JobCardAudit", "history");
+
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<JobCardCaseDetail>(entity =>
@@ -2832,7 +2863,6 @@ public partial class OMSWMSDbContext : DbContext
                 .HasMaxLength(50)
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.TellerNumber).HasMaxLength(50);
-            entity.Property(e => e.TellerSSTId).HasDefaultValueSql("((1))");
             entity.Property(e => e.mig_pwd).HasMaxLength(50);
             entity.Property(e => e.mig_status).HasMaxLength(50);
             entity.Property(e => e.mig_user_id).HasMaxLength(50);
