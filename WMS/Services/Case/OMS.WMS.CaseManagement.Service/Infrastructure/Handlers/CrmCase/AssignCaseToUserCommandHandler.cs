@@ -112,9 +112,23 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
 
                     foreach (var jobCard in existingJobCards)
                     {
+                        var statusJobCardChange = new JobCardStatusChange
+                        {
+                            IsActive = true,
+                            JobCardId = jobCard.Id,
+                            JobCardStatusId = (int)JobCardStatusEnum.ReAssigned,
+                            SortId = 1,
+                            Created = DateTimeOffset.Now,
+                            CreatedBy = caseAssgnInput.CreatedBy,
+                            Modified = DateTimeOffset.Now,
+                            ModifiedBy = caseAssgnInput.CreatedBy,
+                        };
+
                         jobCard.AssignedToId = caseAssgnInput.AssignToUserId;
                         jobCard.ModifiedBy = caseAssgnInput.CreatedBy;
                         jobCard.Modified = DateTimeOffset.Now;
+                        jobCard.CurrentStatusId = (int)JobCardStatusEnum.ReAssigned;
+                        jobCard.JobCardStatusChanges.Add(statusJobCardChange);
 
                         await _jobCardService.UpdateJobCardAsync(jobCard);
                     }
@@ -163,9 +177,23 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
 
                     foreach (var jobCard in existingJobCards)
                     {
+                        var statusJobCardChange = new JobCardStatusChange
+                        {
+                            IsActive = true,
+                            JobCardId = jobCard.Id,
+                            JobCardStatusId = (int)JobCardStatusEnum.ReAssigned,
+                            SortId = 1,
+                            Created = DateTimeOffset.Now,
+                            CreatedBy = caseAssgnInput.CreatedBy,
+                            Modified = DateTimeOffset.Now,
+                            ModifiedBy = caseAssgnInput.CreatedBy,
+                        };
+
                         jobCard.AssignedToId = caseAssgnInput.AssignToUserId;
                         jobCard.ModifiedBy = caseAssgnInput.CreatedBy;
                         jobCard.Modified = DateTimeOffset.Now;
+                        jobCard.CurrentStatusId = (int)JobCardStatusEnum.ReAssigned;
+                        jobCard.JobCardStatusChanges.Add(statusJobCardChange);
 
                         await _jobCardService.UpdateJobCardAsync(jobCard);
                     }
