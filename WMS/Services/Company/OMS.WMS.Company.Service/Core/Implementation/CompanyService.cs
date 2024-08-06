@@ -344,7 +344,7 @@ public class CompanyService : ICompanyService
 
                 if (countOfSavedEntities == 6)                
                     return model;                
-                else if (countOfSavedEntities == 11)
+                else if (countOfSavedEntities == 15)
                     return model;
             }
         }
