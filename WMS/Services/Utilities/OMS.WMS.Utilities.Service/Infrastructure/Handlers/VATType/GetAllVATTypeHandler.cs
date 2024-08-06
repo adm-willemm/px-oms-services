@@ -15,6 +15,6 @@ public class GetAllVATTypeHandler : IRequestHandler<GetAllVATTypeQuery, OMSRespo
     public async Task<OMSResponse> Handle(GetAllVATTypeQuery query, CancellationToken cancellationToken)
     {
         var response = await _utilityService.GetAllVATType();
-        return OMSResponse.CustomExistsResponse(response.Adapt<List<VATTypeDto>>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }
