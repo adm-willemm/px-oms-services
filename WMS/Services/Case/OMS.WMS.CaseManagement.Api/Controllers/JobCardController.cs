@@ -2,6 +2,7 @@
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmJobCard;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
+using OMS.WMS.Company.Service.Query.Company;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
@@ -130,6 +131,19 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         {
             var data = await _mediator.Send(new GetJobCardOperatingTimeByIdQuery(id));
             return StatusCode(data.ResponseCode, data);
+        }
+
+        /// <summary>
+        /// Get a CRM job Card Audit History by its ID.
+        /// </summary>
+        /// <param name="Id">The ID of the CRM jobCard.</param>
+        /// <returns>The CRM jobCard Audit History.</returns>
+
+        [HttpGet, Route("GetJobCardAuditById/{id}")]
+        public async Task<IActionResult> GetJobCardAuditById(Guid id)
+        {
+            var response = await _mediator.Send(new GetJobCardAuditByIdQuery(id));
+            return StatusCode(response.ResponseCode, response);
         }
     }
 }

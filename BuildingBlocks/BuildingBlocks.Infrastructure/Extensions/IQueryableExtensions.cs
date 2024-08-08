@@ -260,6 +260,19 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// </summary>
         /// <param name="query">source query being modified</param>
         /// <returns>modified query</returns>
+        public static IQueryable<JobCardAudit> ExtendJobCardAuditIncludes(this IQueryable<JobCardAudit> query)
+        {
+            return query.AsNoTracking()
+                        .Include(c => c.AssignedTo).AsNoTracking();
+                        //.Include(r => r.CurrentStatus).AsNoTracking();
+        }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
         public static IQueryable<Bank> ExtendBankIncludes(this IQueryable<Bank> query)
         {
             var wer = query.ExtendOrderBy(e => e.Created);

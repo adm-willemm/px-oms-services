@@ -18,7 +18,7 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
         SpResponse operation = new();
         HttpContext context = HttpContextHelper.Current;
 
-        var existingJobCard = await _jobCardService.GetJobCardById(command.Model.JobCardId);
+        var existingJobCard = await _jobCardService.GetJobCardByIdAsync(command.Model.JobCardId);
         int newStatusId = command.Model.CurrentStatusId;
 
         if (existingJobCard.IsNotNull())

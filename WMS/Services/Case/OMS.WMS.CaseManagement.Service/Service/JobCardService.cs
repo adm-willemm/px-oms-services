@@ -14,6 +14,8 @@ using System.Data;
 using System.Linq;
 using System.Runtime.Intrinsics.Arm;
 using Microsoft.Data.SqlClient;
+using BuildingBlocks.Infrastructure.Extensions;
+using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -29,13 +31,14 @@ public sealed class JobCardService : IJobCardService
     private readonly IRepositoryService<Person> _personRepository;
     private readonly IEmailService _emailService;
     private readonly AppSettings _appSettingsConfig;
+    private readonly IRepositoryService<JobCardAudit> _repositoryAuditService;
 
 
 
     public JobCardService(OMSWMSDbContext context, IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
         IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository, IRepositoryService<JobCardOperatingTime> jobCardOperatingTimeRepository,
         IRepositoryService<CRMCase> crmCaseRepository, IRepositoryService<Address> addressRepository,
-        IRepositoryService<Person> personRepository, IEmailService emailService, IOptions<AppSettings> appSettingsConfig)
+        IRepositoryService<Person> personRepository, IEmailService emailService, IOptions<AppSettings> appSettingsConfig, IRepositoryService<JobCardAudit> repositoryAuditService)
     {
         _context = context;
         _jobCardRepository = jobCardRepository;
@@ -47,6 +50,7 @@ public sealed class JobCardService : IJobCardService
         _personRepository = personRepository;
         _emailService = emailService;
         _appSettingsConfig = appSettingsConfig.Value;
+        _repositoryAuditService = repositoryAuditService;
     }
 
     #region JobCard 
@@ -174,7 +178,7 @@ public sealed class JobCardService : IJobCardService
         bool assignmentChanged = false;
         jobCard.Modified = DateTimeOffset.Now;
 
-        var savedJobCard = await _context.JobCards.Include(c=> c.JobCardCaseDetail).AsNoTracking().FirstOrDefaultAsync(c=> c.Id == jobCard.Id);       
+        var savedJobCard = await _context.JobCards.AsNoTracking().Include(c=> c.AssignedTo).AsNoTracking().Include(c => c.CurrentStatus).AsNoTracking().Include(c => c.JobCardType).AsNoTracking().FirstOrDefaultAsync(c=> c.Id == jobCard.Id);       
         if (savedJobCard.AssignedToId != jobCard.AssignedToId)
         {
             assignmentChanged = true;
@@ -263,6 +267,17 @@ public sealed class JobCardService : IJobCardService
                                                 .Include(e => e.JobCardType)
                                                 .Include(e => e.JobCardStatusChanges)
                                                 .Include(e => e.JobCardOperatingTimes).ThenInclude(e => e.JobCardStatus));
+
+    public async Task<JobCard?> GetJobCardByIdAsync(Guid jobCardId)
+    {
+        return await _context.JobCards.AsNoTracking().Include(e => e.CRMCase)
+                                                     .Include(e => e.CurrentStatus)
+                                                     .Include(e => e.JobCardCaseDetail)
+                                                     .Include(e => e.JobCardType)
+                                                     .Include(e => e.JobCardStatusChanges)
+                                                     .Include(e => e.JobCardOperatingTimes).ThenInclude(e => e.JobCardStatus)
+                                                     .Where(c => c.Id == jobCardId).FirstOrDefaultAsync();
+    }
 
     public async Task<PageData<JobCard>> GetJobCardsByFilterAsync(GetJobCardByFiltersInputModel filters) 
     {
@@ -581,6 +596,11 @@ public sealed class JobCardService : IJobCardService
     public async Task<IEnumerable<JobCard>> GetJobCardsByCRMCaseIdAsync(Guid crmCaseId)
     {
         return await _context.JobCards.AsNoTracking().Where(c => c.CRMCaseId == crmCaseId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<JobCardAudit>> GetJobCardAuditByIdAsync(Guid jobCardId)
+    {
+        return await _repositoryAuditService.GetAsync(filter: e => e.Id == jobCardId, includeFunc: query => query.ExtendJobCardAuditIncludes());
     }
 
     #endregion
