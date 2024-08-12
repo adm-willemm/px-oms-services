@@ -19,5 +19,8 @@ public interface IJobCardService
 
     Task<IEnumerable<JobCard>> GetJobCardsByCRMCaseIdAsync(Guid jobCardId);
     Task<bool> UpdateCRMCaseJobCardsByCRMCaseIdAndReAssignedToFAId(Guid crmCaseId, Guid ReAssignedToFAId);
+
+    Task<IEnumerable<JobCardAudit>> GetJobCardAuditByIdAsync(Guid jobCardId);
+    Task<JobCard?> GetJobCardByIdAsync(Guid jobCardId);
     #endregion
 }

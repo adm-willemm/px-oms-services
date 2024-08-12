@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.Json.Serialization;
 
 namespace BuildingBlocks.Domain.Entities;
 
@@ -30,4 +31,10 @@ public partial class JobCardAudit
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual Person? AssignedTo { get; set; }
+
+    public virtual JobCardStatus? CurrentStatus { get; set; }
+ 
+
 }
