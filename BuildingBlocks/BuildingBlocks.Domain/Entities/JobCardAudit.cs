@@ -34,7 +34,7 @@ public partial class JobCardAudit
 
     public virtual Person? AssignedTo { get; set; }
 
-    //public virtual JobCardStatus? CurrentStatus { get; set; }
+    public virtual JobCardStatus? CurrentStatus { get; set; }
  
 
 }

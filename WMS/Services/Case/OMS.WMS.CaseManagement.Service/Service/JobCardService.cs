@@ -112,6 +112,8 @@ public sealed class JobCardService : IJobCardService
             //Add Initial Audit Record
 
             var jobCardAudit = jobCard.Adapt<JobCardAudit>();
+            jobCardAudit.CurrentStatus = null;
+            jobCardAudit.AssignedTo = null;
             jobCardAudit.HistoryId = Guid.NewGuid();
             jobCardAudit.VersionId = 1;
             _context.JobCardAudits.Add(jobCardAudit);
@@ -178,12 +180,6 @@ public sealed class JobCardService : IJobCardService
         bool assignmentChanged = false;
         jobCard.Modified = DateTimeOffset.Now;
 
-        var savedJobCard = await _context.JobCards.AsNoTracking().Include(c=> c.AssignedTo).AsNoTracking().Include(c => c.CurrentStatus).AsNoTracking().Include(c => c.JobCardType).AsNoTracking().FirstOrDefaultAsync(c=> c.Id == jobCard.Id);       
-        if (savedJobCard.AssignedToId != jobCard.AssignedToId)
-        {
-            assignmentChanged = true;
-        }
-
         int crmJobCardVersionId = 0;
         using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
         {
@@ -203,12 +199,20 @@ public sealed class JobCardService : IJobCardService
         }
 
         var jobCardAudit = jobCard.Adapt<JobCardAudit>();
+        jobCardAudit.CurrentStatus = null;
+        jobCardAudit.AssignedTo = null;
         jobCardAudit.HistoryId = Guid.NewGuid();
         jobCardAudit.VersionId = crmJobCardVersionId;
 
         _context.JobCardAudits.Add(jobCardAudit);
 
         var result = await _jobCardRepository.UpdateEntityAsync(jobCard);
+
+        var savedJobCard = await _context.JobCards.AsNoTracking().Include(c => c.AssignedTo).AsNoTracking().Include(c => c.JobCardCaseDetail).AsNoTracking().Include(c => c.CurrentStatus).AsNoTracking().Include(c => c.JobCardType).AsNoTracking().FirstOrDefaultAsync(c => c.Id == jobCard.Id);
+        if (savedJobCard.AssignedToId != jobCard.AssignedToId)
+        {
+            assignmentChanged = true;
+        }
 
         if (assignmentChanged)
         {

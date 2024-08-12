@@ -263,8 +263,8 @@ namespace BuildingBlocks.Infrastructure.Extensions
         public static IQueryable<JobCardAudit> ExtendJobCardAuditIncludes(this IQueryable<JobCardAudit> query)
         {
             return query.AsNoTracking()
-                        .Include(c => c.AssignedTo).AsNoTracking();
-                        //.Include(r => r.CurrentStatus).AsNoTracking();
+                        .Include(c => c.AssignedTo).AsNoTracking()
+                        .Include(r => r.CurrentStatus).AsNoTracking();
         }
 
         /// <summary>
