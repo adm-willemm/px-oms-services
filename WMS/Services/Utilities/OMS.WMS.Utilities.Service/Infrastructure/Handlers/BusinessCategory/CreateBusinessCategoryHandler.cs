@@ -25,6 +25,7 @@ public class CreateBusinessCategoryHandler : IRequestHandler<CreateBusinessCateg
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Business Category already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateBusinessCategory(command.model.Adapt<BusinessCategory>());

@@ -26,6 +26,7 @@ public class CreateWHTTypeHandler : IRequestHandler<CreateWHTTypeCommand, OMSRes
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "WHT Type already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateWHTType(command.model.Adapt<WHTType>());

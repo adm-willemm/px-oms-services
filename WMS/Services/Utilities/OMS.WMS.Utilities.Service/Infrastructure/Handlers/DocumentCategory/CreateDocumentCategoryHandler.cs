@@ -25,6 +25,7 @@ public class CreateDocumentCategoryHandler : IRequestHandler<CreateDocumentCateg
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Document Category already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateDocumentCategory(command.model.Adapt<DocumentCategory>());

@@ -25,6 +25,7 @@ public class CreateOnlineTypeHandler : IRequestHandler<CreateOnlineTypeCommand, 
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Online Type already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateOnlineType(command.model.Adapt<OnlineType>());

@@ -21,6 +21,7 @@ public class CreateVATTypeHandler : IRequestHandler<CreateVATTypeCommand, OMSRes
         if (exist != null)
             return OMSResponse.CustomResponse(false, exist, "VAT Type already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateVATType(command.model.Adapt<VATType>());

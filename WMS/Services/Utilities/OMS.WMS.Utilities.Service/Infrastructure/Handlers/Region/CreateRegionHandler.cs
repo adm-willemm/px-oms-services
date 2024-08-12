@@ -25,6 +25,7 @@ public class CreateRegionHandler : IRequestHandler<CreateRegionCommand, OMSRespo
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Region already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateRegion(command.model.Adapt<Region>());

@@ -25,6 +25,7 @@ public class CreateUOMCategoryHandler : IRequestHandler<CreateUOMCategoryCommand
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "UOM Category already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateUOMCategory(command.model.Adapt<UOMCategory>());
