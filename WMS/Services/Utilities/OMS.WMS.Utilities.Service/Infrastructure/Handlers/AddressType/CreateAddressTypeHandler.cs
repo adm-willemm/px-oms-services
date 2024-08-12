@@ -26,6 +26,7 @@ public class CreateAddressTypeHandler : IRequestHandler<CreateAddressTypeCommand
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Address Type already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateAddressType(command.model.Adapt<AddressType>());

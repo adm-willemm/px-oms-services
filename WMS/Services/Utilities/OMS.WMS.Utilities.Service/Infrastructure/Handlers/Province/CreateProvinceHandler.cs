@@ -25,6 +25,7 @@ public class CreateProvinceHandler : IRequestHandler<CreateProvinceCommand, OMSR
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Province already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateProvince(command.model.Adapt<Province>());

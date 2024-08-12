@@ -25,6 +25,7 @@ public class CreateTerminalTypeHandler : IRequestHandler<CreateTerminalTypeComma
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Terminal Type already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateTerminalType(command.model.Adapt<TerminalType>());

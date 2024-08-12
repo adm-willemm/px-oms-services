@@ -25,6 +25,7 @@ public class CreatePaymentMethodHandler : IRequestHandler<CreatePaymentMethodCom
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Payment Method already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreatePaymentMethod(command.model.Adapt<PaymentMethod>());

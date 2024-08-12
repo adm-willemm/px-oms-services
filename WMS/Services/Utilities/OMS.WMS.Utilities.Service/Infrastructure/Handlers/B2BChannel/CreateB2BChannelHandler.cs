@@ -25,6 +25,7 @@ public class CreateB2BChannelHandler : IRequestHandler<CreateB2BChannelCommand, 
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "B2B Channel already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateB2BChannel(command.model.Adapt<B2BChannel>());

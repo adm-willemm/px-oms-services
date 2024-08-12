@@ -25,6 +25,7 @@ public class CreateUOMHandler : IRequestHandler<CreateUOMCommand, OMSResponse>
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "UOM already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateUOM(command.model.Adapt<UOM>());

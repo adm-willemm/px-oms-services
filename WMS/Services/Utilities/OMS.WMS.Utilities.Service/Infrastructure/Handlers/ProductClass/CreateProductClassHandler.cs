@@ -25,6 +25,7 @@ public class CreateProductClassHandler : IRequestHandler<CreateProductClassComma
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Product Class already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateProductClass(command.model.Adapt<ProductClass>());

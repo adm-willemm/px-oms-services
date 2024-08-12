@@ -25,6 +25,7 @@ public class CreateCurrencyHandler : IRequestHandler<CreateCurrencyCommand, OMSR
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Currency already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateCurrency(command.model.Adapt<Currency>());

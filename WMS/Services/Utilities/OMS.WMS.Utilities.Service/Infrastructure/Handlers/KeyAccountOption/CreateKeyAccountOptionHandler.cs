@@ -25,6 +25,7 @@ public class CreateKeyAccountOptionHandler : IRequestHandler<CreateKeyAccountOpt
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Key Account Option already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateKeyAccountOption(command.model.Adapt<KeyAccountOption>());

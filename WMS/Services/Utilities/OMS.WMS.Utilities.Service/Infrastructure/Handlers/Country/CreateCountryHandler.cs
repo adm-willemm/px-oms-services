@@ -25,6 +25,7 @@ public class CreateCountryHandler : IRequestHandler<CreateCountryCommand, OMSRes
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Country already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateCountry(command.model.Adapt<Country>());

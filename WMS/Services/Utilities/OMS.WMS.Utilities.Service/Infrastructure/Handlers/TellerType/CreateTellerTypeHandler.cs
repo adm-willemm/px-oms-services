@@ -25,6 +25,7 @@ public class CreateTellerTypeHandler : IRequestHandler<CreateTellerTypeCommand, 
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Teller Type already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateTellerType(command.model.Adapt<TellerType>());

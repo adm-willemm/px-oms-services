@@ -25,6 +25,7 @@ public class CreateProductCategoryHandler : IRequestHandler<CreateProductCategor
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Product Category already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateProductCategory(command.model.Adapt<ProductCategory>());

@@ -25,6 +25,7 @@ public class CreateWarehouseTypeHandler : IRequestHandler<CreateWarehouseTypeCom
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Warehouse Type already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateWarehouseType(command.model.Adapt<WarehouseType>());

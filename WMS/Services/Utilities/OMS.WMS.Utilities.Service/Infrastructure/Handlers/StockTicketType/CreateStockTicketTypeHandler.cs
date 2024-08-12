@@ -25,6 +25,7 @@ public class CreateStockTicketTypeHandler : IRequestHandler<CreateStockTicketTyp
         if (existing != null)
             return OMSResponse.CustomResponse(false, existing, "Stock Ticket Type already exists!");
 
+        command.model.Created = DateTime.Now;
         command.model.IsActive = true;
 
         var instance = await _utilityService.CreateStockTicketType(command.model.Adapt<StockTicketType>());
