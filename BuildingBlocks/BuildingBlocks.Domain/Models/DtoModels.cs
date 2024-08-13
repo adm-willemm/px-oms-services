@@ -1994,7 +1994,7 @@ public partial class WHTClassDto : BaseDtoReferenceType<WHTClassDto, Entities.WH
     public virtual ICollection<Company> Companies { get; } = new List<Company>();
     [JsonIgnore]
 
-    public virtual WHTType WHTType { get; set; } = null!;
+    public virtual WHTType? WHTType { get; set; }
 }
 public partial class WHTTypeDto : BaseDtoReferenceType<WHTTypeDto, Entities.WHTType>
 {
