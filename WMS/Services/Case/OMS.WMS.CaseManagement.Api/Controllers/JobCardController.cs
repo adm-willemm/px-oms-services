@@ -145,5 +145,18 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var response = await _mediator.Send(new GetJobCardAuditByIdQuery(id));
             return StatusCode(response.ResponseCode, response);
         }
+
+        /// <summary>
+        /// Get a Job Card Status Changes by its ID.
+        /// </summary>
+        /// <param name="Id">The ID of the CRM jobCard.</param>
+        /// <returns>The CRM Job Card Status Changes.</returns>
+
+        [HttpGet, Route("GetJobCardStatusChangesById/{id}")]
+        public async Task<IActionResult> GetJobCardStatusChangesById(Guid id)
+        {
+            var response = await _mediator.Send(new GetJobCardStatusChangesByIdQuery(id));
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

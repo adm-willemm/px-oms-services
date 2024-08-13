@@ -607,6 +607,11 @@ public sealed class JobCardService : IJobCardService
         return await _repositoryAuditService.GetAsync(filter: e => e.Id == jobCardId, includeFunc: query => query.ExtendJobCardAuditIncludes());
     }
 
+    public async Task<IEnumerable<JobCardStatusChange>> GetJobCardStatusChangesByIdAsync(Guid jobCardId)
+    {
+        return await _jobCardStatusChangeRepository.GetAsync(filter: e => e.JobCardId == jobCardId, includeFunc: query => query.ExtendJobCardStatusChangeIncludes());
+    }
+
     #endregion
 
 }

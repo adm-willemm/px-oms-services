@@ -22,5 +22,8 @@ public interface IJobCardService
 
     Task<IEnumerable<JobCardAudit>> GetJobCardAuditByIdAsync(Guid jobCardId);
     Task<JobCard?> GetJobCardByIdAsync(Guid jobCardId);
+    Task<IEnumerable<JobCardStatusChange>> GetJobCardStatusChangesByIdAsync(Guid jobCardId);
+
+    
     #endregion
 }
