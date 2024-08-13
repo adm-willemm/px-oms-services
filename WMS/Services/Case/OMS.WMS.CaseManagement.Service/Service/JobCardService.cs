@@ -609,7 +609,20 @@ public sealed class JobCardService : IJobCardService
 
     public async Task<IEnumerable<JobCardStatusChange>> GetJobCardStatusChangesByIdAsync(Guid jobCardId)
     {
-        return await _jobCardStatusChangeRepository.GetAsync(filter: e => e.JobCardId == jobCardId, includeFunc: query => query.ExtendJobCardStatusChangeIncludes());
+        return await _jobCardStatusChangeRepository.GetAsync(filter: e => e.JobCardId == jobCardId, includeFunc: query => query.ExtendJobCardStatusChangeIncludes(), orderBy: e => e.Created);
+    }
+
+    public async Task<IEnumerable<JobCardAuditWithStatusChangesResponse>> GetJobCardAuditWithStatusChangesByIdAsync(Guid jobCardId)
+    {
+        var data = await(from jcAudit in _context.JobCardAudits.Include(c => c.CurrentStatus).Include(c => c.AssignedTo)
+                         join jcStatusChange in _context.JobCardStatusChanges on jcAudit.Id equals jcStatusChange.JobCardId
+                         where jcAudit.Id == jobCardId
+                         //where (new DateTimeOffset(jcAudit.Modified.Value.Year, jcAudit.Modified.Value.Month, jcAudit.Modified.Value.Day, jcAudit.Modified.Value.Hour, jcAudit.Modified.Value.Minute, jcAudit.Modified.Value.Second, jcAudit.Modified.Value.Offset)  ==
+                         //new DateTimeOffset(jcStatusChange.Created.Year, jcStatusChange.Created.Month, jcStatusChange.Created.Day, jcStatusChange.Created.Hour, jcStatusChange.Created.Minute, jcStatusChange.Created.Second, jcStatusChange.Created.Offset)) && jcAudit.Id == jobCardId
+                         orderby jcAudit.Modified descending
+                         select new JobCardAuditWithStatusChangesResponse { JobCardAudit = jcAudit, JobCardStatusChange = jcStatusChange }
+                       ).ToListAsync();
+        return data;
     }
 
     #endregion
