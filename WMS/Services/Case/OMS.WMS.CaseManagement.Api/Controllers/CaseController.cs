@@ -199,10 +199,10 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         }
 
         // <summary>
-        /// Cancel Case
+        /// Close Case
         /// </summary>
-        /// <param name="request">The request body containing a case to cancel.</param>
-        /// <returns>The result of case cancellation.</returns>
+        /// <param name="request">The request body containing a case to close.</param>
+        /// <returns>The result of case closure.</returns>
         [ServiceFilter(typeof(ValidateCaseExistsFilter))]
         [HttpPost("CloseCase")]
         public async Task<IActionResult> CloseCase([FromBody] CloseCaseRequest request)
