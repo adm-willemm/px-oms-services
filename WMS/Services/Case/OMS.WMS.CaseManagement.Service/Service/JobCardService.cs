@@ -16,6 +16,7 @@ using System.Runtime.Intrinsics.Arm;
 using Microsoft.Data.SqlClient;
 using BuildingBlocks.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore.ChangeTracking.Internal;
+using System;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -605,6 +606,35 @@ public sealed class JobCardService : IJobCardService
     public async Task<IEnumerable<JobCardAudit>> GetJobCardAuditByIdAsync(Guid jobCardId)
     {
         return await _repositoryAuditService.GetAsync(filter: e => e.Id == jobCardId, includeFunc: query => query.ExtendJobCardAuditIncludes());
+    }
+
+    public async Task<IEnumerable<JobCardStatusChange>> GetJobCardStatusChangesByIdAsync(Guid jobCardId)
+    {
+        return await _jobCardStatusChangeRepository.GetAsync(filter: e => e.JobCardId == jobCardId, includeFunc: query => query.ExtendJobCardStatusChangeIncludes(), orderBy: e => e.Created);
+    }
+
+    public async Task<IEnumerable<JobCardAuditWithStatusChangesResponse>> GetJobCardAuditWithStatusChangesByIdAsync(Guid jobCardId)
+    {
+        var data = await (from jcStatusChange in _context.JobCardStatusChanges
+                          join jcAudit in _context.JobCardAudits.Include(c => c.CurrentStatus).Include(c => c.AssignedTo)
+                          on new { X1 = jcStatusChange.JobCardId, X2 = jcStatusChange.Created.Date }  equals new { X1 = jcAudit.Id, X2 = jcAudit.Modified.Value.Date }
+                          into g
+                          from jcAudit in g.DefaultIfEmpty()
+                          where jcStatusChange.JobCardId == jobCardId
+                          orderby jcAudit.Modified descending
+                          select new JobCardAuditWithStatusChangesResponse { JobCardAudit = jcAudit, JobCardStatusChange = jcStatusChange }
+                       ).ToListAsync();
+
+        if (data != null)
+        {
+            if (data.Count > 0)
+            {
+                var result = data.Where(c => c.JobCardStatusChange.Created.AddTicks(-(c.JobCardStatusChange.Created.Ticks % TimeSpan.TicksPerSecond)) == c.JobCardAudit.Modified.Value.AddTicks(-(c.JobCardAudit.Modified.Value.Ticks % TimeSpan.TicksPerSecond))).ToList();
+                return result;
+            }
+        }
+
+        return data;
     }
 
     #endregion
