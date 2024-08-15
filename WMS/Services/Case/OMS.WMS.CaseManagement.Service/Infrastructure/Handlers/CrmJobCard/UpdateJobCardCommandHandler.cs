@@ -20,6 +20,8 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
 
         var existingJobCard = await _jobCardService.GetJobCardByIdAsync(command.Model.JobCardId);
         int newStatusId = command.Model.CurrentStatusId;
+        var newAssignedFA = command.Model.AssignedToId;
+        var oldAssignedFA = (existingJobCard != null)? existingJobCard.AssignedToId : null;
 
         if (existingJobCard.IsNotNull())
         {
@@ -35,21 +37,55 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
             mappedJobCard.ModifiedBy = command.Model.ModifiedBy;
             mappedJobCard.Modified = DateTimeOffset.Now;
 
-            if (newStatusId !=oldStatusId)
+            if (newStatusId != oldStatusId)
             {
                 var statusChange = new JobCardStatusChange
                 {
                     IsActive = true,
                     JobCardId = mappedJobCard.Id,
                     JobCardStatusId = mappedJobCard.CurrentStatusId,
-                    CreatedBy = command.Model.ModifiedBy,
+                    SortId = 1,
                     Created = DateTimeOffset.Now,
+                    CreatedBy = command.Model.ModifiedBy,
+                    Modified = DateTimeOffset.Now,
+                    ModifiedBy = command.Model.ModifiedBy
                 };
 
                 var operatingTime = command.Model.JobCardOperatingTime.Adapt<JobCardOperatingTime>();
-
-                mappedJobCard.JobCardOperatingTimes.Add(operatingTime);
+                if (operatingTime != null)
+                {
+                    mappedJobCard.JobCardOperatingTimes.Add(operatingTime);
+                }
                 mappedJobCard.JobCardStatusChanges.Add(statusChange);
+            }
+            else
+            {
+                if (newAssignedFA != oldAssignedFA)
+                {
+                    if (newAssignedFA != null)
+                    {
+                        var statusChange = new JobCardStatusChange
+                        {
+                            IsActive = true,
+                            JobCardId = mappedJobCard.Id,
+                            JobCardStatusId = (int)JobCardStatusEnum.ReAssigned,
+                            SortId = 1,
+                            Created = DateTimeOffset.Now,
+                            CreatedBy = command.Model.ModifiedBy,
+                            Modified = DateTimeOffset.Now,
+                            ModifiedBy = command.Model.ModifiedBy
+                        };
+
+                        var operatingTime = command.Model.JobCardOperatingTime.Adapt<JobCardOperatingTime>();
+                        if (operatingTime != null)
+                        {
+                            mappedJobCard.JobCardOperatingTimes.Add(operatingTime);
+                        }
+                        
+                        mappedJobCard.JobCardStatusChanges.Add(statusChange);
+                        mappedJobCard.CurrentStatusId = (int)JobCardStatusEnum.ReAssigned;
+                    }
+                }
             }
 
             operation = await _jobCardService.UpdateJobCardAsync(mappedJobCard);
