@@ -48,7 +48,7 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
                     Created = DateTimeOffset.Now,
                     CreatedBy = command.Model.ModifiedBy,
                     Modified = DateTimeOffset.Now,
-                    ModifiedBy = command.Model.ModifiedBy,
+                    ModifiedBy = command.Model.ModifiedBy
                 };
 
                 var operatingTime = command.Model.JobCardOperatingTime.Adapt<JobCardOperatingTime>();
@@ -73,7 +73,7 @@ public class UpdateJobCardCommandHandler : IRequestHandler<UpdateJobCardCommand,
                             Created = DateTimeOffset.Now,
                             CreatedBy = command.Model.ModifiedBy,
                             Modified = DateTimeOffset.Now,
-                            ModifiedBy = command.Model.ModifiedBy,
+                            ModifiedBy = command.Model.ModifiedBy
                         };
 
                         var operatingTime = command.Model.JobCardOperatingTime.Adapt<JobCardOperatingTime>();
