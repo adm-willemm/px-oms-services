@@ -198,6 +198,20 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
+        // <summary>
+        /// Close Case
+        /// </summary>
+        /// <param name="request">The request body containing a case to close.</param>
+        /// <returns>The result of case closure.</returns>
+        [ServiceFilter(typeof(ValidateCaseExistsFilter))]
+        [HttpPost("CloseCase")]
+        public async Task<IActionResult> CloseCase([FromBody] CloseCaseRequest request)
+        {
+            var model = request.Adapt<CloseCaseInputModel>();
+            var data = await _mediator.Send(new CloseCaseCommand(model));
+
+            return StatusCode(data.ResponseCode, data);
+        }
 
         #endregion
 
