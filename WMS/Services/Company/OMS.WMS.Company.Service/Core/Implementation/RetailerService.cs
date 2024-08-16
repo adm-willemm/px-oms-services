@@ -52,28 +52,27 @@ public class RetailerService : IRetailerService
         _repositoryAuditService = repositoryAuditService;
     }
 
-    public async Task<Tuple<List<RetailerProfile>, int>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter)
+    public async Task<PageData<RetailerProfile>> GetAllRetailerProfiles(int page, int pageSize, GetRetailerProfileFilter filter)
     {
         var response = _context.RetailerProfiles.AsQueryable();
 
         if (filter.IsNotNull())
         {
             if (!string.IsNullOrEmpty(filter.RetailerId))
-                response.Where(e => e.RetailerId == filter.RetailerId);
+                response = response.Where(e => e.RetailerId == filter.RetailerId);
 
             if (filter.RetailerTypeId > 0)
-                response.Where(e => e.RetailerTypeId == filter.RetailerTypeId);
+                response = response.Where(e => e.RetailerTypeId == filter.RetailerTypeId);
             
             if (filter.Status.HasValue)
-                response.Where(e => e.IsActive == filter.Status);
+                response = response.Where(e => e.IsActive == filter.Status);
         }
 
         var itemCount = await response.CountAsync();
 
-        response.Include(e => e.RetailerType).Include(e => e.StoreTypeNavigation).Include(e => e.FinancialClass).Include(e => e.Company);
+        response = response.Include(e => e.RetailerType).Include(e => e.StoreTypeNavigation).Include(e => e.FinancialClass).Include(e => e.Company);
         var result = await response.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
-
-        return Tuple.Create(result, itemCount);
+        return new PageData<RetailerProfile> { TotalCount = result.Count, EntityData = result };        
     }
 
     public async Task<PageData<RetailerTeller>> GetRetailerTellersByCompanyId(Guid retailerId, int page, int pageSize)
