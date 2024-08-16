@@ -1468,8 +1468,7 @@ public class RetailerProfileDto : BaseDtoType<RetailerProfileDto, Entities.Retai
     //public CashingTypeDto? CashingType { get; set; } = null!;
 
     //[JsonIgnore]
-    //public OnlineTypeDto? OnlineType { get; set; } = null!;
-    [JsonIgnore]
+    //public OnlineTypeDto? OnlineType { get; set; } = null!;    
     public CompanyDto? Company { get; set; } = null!;
     //public FinancialClassDto? FinancialClass { get; set; }
     //public IList<RetailerNoteDto> RetailerNotes { get; set; } = new List<RetailerNoteDto>();
