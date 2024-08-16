@@ -47,6 +47,8 @@ public class GetCompaniesFilter
 
     public DateTimeOffset? BBBEEAffidavitExpiryDate { get; set; }
 
+    public string RetailerTypeCode { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
@@ -74,6 +76,7 @@ public class GetCompaniesFilter
             !string.IsNullOrEmpty(this.VatRegNumber) ||
             !string.IsNullOrEmpty(this.RetailerId) ||
                  !string.IsNullOrEmpty(this.RegionName) ||
+                 !string.IsNullOrEmpty(this.RetailerTypeCode) ||
                  !string.IsNullOrEmpty(this.TaxName);
     }
 }
