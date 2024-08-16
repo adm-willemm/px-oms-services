@@ -524,6 +524,11 @@ public class CompanyService : ICompanyService
             predicate = predicate.And(e => e.RetailerProfile != null && e.RetailerProfile.RetailerId.Contains(filter.RetailerId));
         }
 
+        if (!string.IsNullOrEmpty(filter.RetailerTypeCode))
+        {
+            predicate = predicate.And(e => e.RetailerProfile != null && e.RetailerProfile.RetailerType != null && e.RetailerProfile.RetailerType.Code == filter.RetailerTypeCode);
+        }
+
         if (filter.BBBEEAffidavitDate != null)
         {
             var dayAddOffset = filter.BBBEEAffidavitDate.Value.AddDays(1);
