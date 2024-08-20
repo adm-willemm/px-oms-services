@@ -125,9 +125,9 @@ public sealed class JobCardService : IJobCardService
                 JobCardId = jobCard.Id,
                 JobCardStatusId = jobCard.CurrentStatusId,
                 SortId = 1,
-                Created = DateTimeOffset.Now,
+                Created = jobCard.Created,
                 CreatedBy = jobCard.CreatedBy,
-                Modified = DateTimeOffset.Now,
+                Modified = jobCard.Modified,
                 ModifiedBy = jobCard.ModifiedBy,
             };
 
