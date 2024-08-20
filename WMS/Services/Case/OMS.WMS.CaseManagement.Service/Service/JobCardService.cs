@@ -546,19 +546,6 @@ public sealed class JobCardService : IJobCardService
         var result = await _jobCardOperatingTimeRepository.CreateAsync(operatingTime);
         var jobCard = await _jobCardRepository.GetByKeyAsync(c => c.Id == operatingTime.JobCardId);
 
-        var statusChange = new JobCardStatusChange
-        {
-            IsActive = true,
-            JobCardId = operatingTime.JobCardId,
-            JobCardStatusId = operatingTime.JobCardStatusId,
-            SortId = 1,
-            Created = DateTimeOffset.Now,
-            CreatedBy = createdBy,
-            Modified = DateTimeOffset.Now,
-            ModifiedBy = createdBy,
-        };
-
-        _ = await _jobCardStatusChangeRepository.InsertAsync(statusChange);
 
         if (jobCard != null)
         {
@@ -567,6 +554,47 @@ public sealed class JobCardService : IJobCardService
             jobCard.ModifiedBy = createdBy;
             var statusUpdateResult = await _jobCardRepository.UpdateEntityAsync(jobCard);
         }
+
+        int crmJobCardVersionId = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_NextJobCardAuditVersionId(@id)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@id";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = jobCard.Id;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            crmJobCardVersionId = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        var jobCardAudit = jobCard.Adapt<JobCardAudit>();
+        jobCardAudit.CurrentStatus = null;
+        jobCardAudit.AssignedTo = null;
+        jobCardAudit.HistoryId = Guid.NewGuid();
+        jobCardAudit.VersionId = crmJobCardVersionId;
+        jobCardAudit.Modified = jobCard.Modified;
+
+        _context.JobCardAudits.Add(jobCardAudit);
+
+        var statusChange = new JobCardStatusChange
+        {
+            IsActive = true,
+            JobCardId = operatingTime.JobCardId,
+            JobCardStatusId = operatingTime.JobCardStatusId,
+            SortId = 1,
+            Created = jobCard.Modified.Value,
+            CreatedBy = createdBy,
+            Modified = jobCard.Modified,
+            ModifiedBy = createdBy,
+        };
+
+        _ = await _jobCardStatusChangeRepository.InsertAsync(statusChange);
 
         return result.GetSpCreateResponse<JobCardOperatingTime>(operatingTime);
     }
