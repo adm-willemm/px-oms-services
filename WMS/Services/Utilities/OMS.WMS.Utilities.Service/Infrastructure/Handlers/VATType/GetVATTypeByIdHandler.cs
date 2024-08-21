@@ -15,6 +15,6 @@ public class GetVATTypeByIdHandler : IRequestHandler<GetVATTypeByIdQuery, OMSRes
     public async Task<OMSResponse> Handle(GetVATTypeByIdQuery query, CancellationToken cancellationToken)
     {
         var response = await _utilityService.GetVATTypeById(query.Id);
-        return OMSResponse.CustomExistsResponse(response.Adapt<VATTypeDto>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }
