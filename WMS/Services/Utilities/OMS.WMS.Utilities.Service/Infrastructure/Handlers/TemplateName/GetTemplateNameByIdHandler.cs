@@ -15,6 +15,6 @@ public class GetTemplateNameByIdHandler : IRequestHandler<GetTemplateNameByIdQue
     public async Task<OMSResponse> Handle(GetTemplateNameByIdQuery query, CancellationToken cancellationToken)
     {
         var response = await _utilityService.GetTemplateNameById(query.Id);
-        return OMSResponse.CustomExistsResponse(response.Adapt<TemplateNameDto>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }

@@ -15,6 +15,6 @@ public class GetGroupOptionByIdHandler : IRequestHandler<GetGroupOptionByIdQuery
     public async Task<OMSResponse> Handle(GetGroupOptionByIdQuery query, CancellationToken cancellationToken)
     {
         var response = await _utilityService.GetGroupOptionById(query.Id);
-        return OMSResponse.CustomExistsResponse(response.Adapt<GroupOptionDto>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }
