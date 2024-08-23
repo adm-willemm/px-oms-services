@@ -944,4 +944,16 @@ public class CompanyService : ICompanyService
     public async Task<CompanyAudit> GetCompanyAuditByIdAndVersionId(Guid id, int versionId)
     => await _repositoryAuditService.GetByKeyAsync(filter: e => e.Id == id && e.VersionId == versionId, includeFunc: query => query.ExtendCompanyAuditIncludes());
 
+    public async Task<IEnumerable<Company>> GetPersonCompanysByPersonId(Guid personId)
+    {
+        var person = await _context.People.Include(c => c.Companies).Where(c => c.Id == personId).FirstOrDefaultAsync();
+        if (person == null)
+        {
+            return Enumerable.Empty<Company>();
+        }
+        else
+        {
+            return person.Companies.ToList();
+        }
+    }
 }
