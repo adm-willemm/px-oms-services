@@ -57,4 +57,6 @@ public interface ICompanyService
     Task<IEnumerable<WHTClassTypeResponse>> GetAllWHTClassWHTType(CancellationToken token = default);
 
     Task<CompanyAudit> GetCompanyAuditByIdAndVersionId(Guid id, int versionId);
+
+    Task<IEnumerable<Company>> GetPersonCompanysByPersonId(Guid personId);
 }

@@ -126,6 +126,13 @@ public class CompanyController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
+    [HttpGet, Route("GetPersonCompanysByPersonId/{personId}")]
+    public async Task<IActionResult> GetPersonCompanysByPersonId(Guid personId)
+    {
+        var response = await _mediator.Send(new GetPersonCompanysByPersonIdQuery(personId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
     [Produces("application/json")]
     [HttpPost, Route("CreateCompanyPerson")]
     public async Task<IActionResult> CreateCompanyPerson(Guid companyId, Guid personId)
