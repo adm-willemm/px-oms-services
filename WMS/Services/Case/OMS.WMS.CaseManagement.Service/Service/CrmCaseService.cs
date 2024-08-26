@@ -392,6 +392,11 @@ public sealed class CRMCaseService : ICRMCaseService
             }
         }
 
+        if (filter.AssignedToFA.HasValue && filter.AssignedToFA.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.CRMCaseAssignedToUser.PersonId == filter.AssignedToFA.Value);
+        }
+
         return predicate;
     }
 
