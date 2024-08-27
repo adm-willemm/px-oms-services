@@ -34,12 +34,15 @@ public class GetCRMCasesFilter
 
     public Guid? AssignedByMeToFA { get; set; } = Guid.Empty;
 
+    public Guid? AssignedToFA { get; set; } = Guid.Empty;
+
     public bool MustApplyFilter()
     {
         return
             this.CompanyId.HasValue && (this.CompanyId.Value != Guid.Empty) ||
             this.AssignedToTeamId.HasValue && (this.AssignedToTeamId.Value != Guid.Empty) ||
              this.AssignedByMeToFA.HasValue && (this.AssignedByMeToFA.Value != Guid.Empty) ||
+             this.AssignedToFA.HasValue && (this.AssignedToFA.Value != Guid.Empty) ||
             this.IsActive.HasValue ||
             !string.IsNullOrEmpty(this.TradingAs) ||
             !string.IsNullOrEmpty(this.AssignedToUserFirstName) ||
