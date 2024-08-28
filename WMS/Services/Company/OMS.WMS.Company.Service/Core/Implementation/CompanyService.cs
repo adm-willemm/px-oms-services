@@ -19,6 +19,7 @@ using OMS.WMS.Company.Data.Responses.Retailers;
 using Mapster;
 using Microsoft.Data.SqlClient;
 using System.Data;
+using Microsoft.EntityFrameworkCore.Storage;
 
 public class CompanyService : ICompanyService
 {
@@ -81,150 +82,248 @@ public class CompanyService : ICompanyService
         if (model == null)
             throw new ArgumentNullException(nameof(model));
 
-        model.Id = Guid.NewGuid();
 
-        model.CompanyStatusId = (int)CompanyStatusEnum.InProgress;
-        model.IsActive = false;
-
-        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch()
+        using (var trans = _context.Database.BeginTransaction())
         {
-            Created = DateTime.Now,
-            CompanyId = model.Id,
-            IsActive = true,
-            IsComplete = false,
-            CreatedBy = model.CreatedBy
-        });
-
-        await _context.Companies.AddAsync(model);
-
-        // Add Initial Company Audit or History Record
-        var companyAudit = model.Adapt<CompanyAudit>();
-        companyAudit.HistoryId = Guid.NewGuid();
-        companyAudit.VersionId = 1;
-        _context.CompanyAudits.Add(companyAudit);
-
-
-        if (model.ContextId != null)
-        {
-            var contextId = model?.ContextId ?? 0;
-            if (contextId == ((int)CompanyContextIdFilter.Retailer))
+            try
             {
-                int retailerId = 0;
-                using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+                model.Id = Guid.NewGuid();
+
+                model.CompanyStatusId = (int)CompanyStatusEnum.InProgress;
+                model.IsActive = false;
+
+                await _companyDeltaService.SaveDelta(new CompanyDeltaSynch()
                 {
-                    cmd.CommandText = "SELECT dbo.GetNextRetailerProfileStartId()";
-                    await _context.Database.OpenConnectionAsync();
-                    retailerId = (int)await cmd.ExecuteScalarAsync();
-                    await _context.Database.CloseConnectionAsync();
-                }
-                 
-                //*****Add Default Company Context Retailer
-                var retailerProfile = new RetailerProfile()
-                {
+                    Created = DateTime.Now,
                     CompanyId = model.Id,
-                    RetailerStatusId = 1,
-                    RetailerId = retailerId.ToString().PadLeft(6, '0'),
-                    Code = "000",
-                    OnlinePriv = "000",
-                    DepositAmount = 0,
+                    IsActive = true,
+                    IsComplete = false,
+                    CreatedBy = model.CreatedBy
+                });
 
-                    CommissionClassId = 1,
-                    CashingTypeId = 2,
-                    ITCRiskTypeId = 1,
-                    IsActive = false,
-                    Created = model.Created,
-                    CreatedBy = model.CreatedBy,
-                    Modified = model.Modified,
-                    ModifiedBy = model.ModifiedBy,
-                    IsDeleted = false
+                await _context.Companies.AddAsync(model);
 
-                };
-                await _context.RetailerProfiles.AddAsync(retailerProfile);
+                // Add Initial Company Audit or History Record
+                var companyAudit = model.Adapt<CompanyAudit>();
+                companyAudit.HistoryId = Guid.NewGuid();
+                companyAudit.VersionId = 1;
+                _context.CompanyAudits.Add(companyAudit);
 
-                // Add Initial Retailer Profile Audit or History Record
-                var retailerProfileAudit = retailerProfile.Adapt<RetailerProfileAudit>();
-                retailerProfileAudit.HistoryId = Guid.NewGuid();
-                retailerProfileAudit.VersionId = 1;
-                _context.RetailerProfileAudits.Add(retailerProfileAudit);
 
-                //Add the default tellers
-                for (int i = 0; i <= 1; i++)
+                if (model.ContextId != null)
                 {
-                    var retailerTeller = new RetailerTeller()
+                    var contextId = model?.ContextId ?? 0;
+                    if (contextId == ((int)CompanyContextIdFilter.Retailer))
                     {
-                        Id = Guid.NewGuid(),
-                        CompanyId = model.Id,
-                        Created = DateTime.Now,
-                        CreatedBy = model.CreatedBy,
-                        TemplateId = 3,
-                        DefaultLangCode = "en",
-                        FinancialClass = "3",
-                        TellerSSTId = (int)TellerSSTEnum.Teller,
-                        TellerTypeId = 3,
-                        TellerNumber = retailerProfile.RetailerId + "0" + i.ToString()
-                    };
+                        int retailerId = 0;
+                        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+                        {
+                            cmd.CommandText = "SELECT dbo.GetNextRetailerProfileStartId()";
+                            cmd.Transaction = trans.GetDbTransaction();
+                            retailerId = (int)await cmd.ExecuteScalarAsync();
+                        }
 
-                    //Check to enable only the first teller
-                    if (i == 0)
-                        retailerTeller.IsActive = true;
-                    else
-                        retailerTeller.IsActive = false;
+                        //*****Add Default Company Context Retailer
+                        var retailerProfile = new RetailerProfile()
+                        {
+                            CompanyId = model.Id,
+                            RetailerStatusId = 1,
+                            RetailerId = retailerId.ToString().PadLeft(6, '0'),
+                            Code = "000",
+                            OnlinePriv = "000",
+                            DepositAmount = 0,
 
-                    await _context.RetailerTellers.AddAsync(retailerTeller);
+                            CommissionClassId = 1,
+                            CashingTypeId = 2,
+                            ITCRiskTypeId = 1,
+                            IsActive = false,
+                            Created = model.Created,
+                            CreatedBy = model.CreatedBy,
+                            Modified = model.Modified,
+                            ModifiedBy = model.ModifiedBy,
+                            IsDeleted = false
 
-                    // Add Initial Retailer Teller Audit or History Record
-                    var retailerTellerAudit = retailerTeller.Adapt<RetailerTellerAudit>();
-                    retailerTellerAudit.HistoryId = Guid.NewGuid();
-                    retailerTellerAudit.VersionId = 1;
-                    _context.RetailerTellerAudits.Add(retailerTellerAudit);
+                        };
+                        await _context.RetailerProfiles.AddAsync(retailerProfile);
 
-                }
+                        // Add Initial Retailer Profile Audit or History Record
+                        var retailerProfileAudit = retailerProfile.Adapt<RetailerProfileAudit>();
+                        retailerProfileAudit.HistoryId = Guid.NewGuid();
+                        retailerProfileAudit.VersionId = 1;
+                        _context.RetailerProfileAudits.Add(retailerProfileAudit);
 
-                //Add the default terminals
-                for (int i = 0; i <= 1; i++)
-                {
-                    var retailerTerminal = new RetailerTerminal()
+                        //Add the default tellers
+                        for (int i = 0; i <= 1; i++)
+                        {
+                            var retailerTeller = new RetailerTeller()
+                            {
+                                Id = Guid.NewGuid(),
+                                CompanyId = model.Id,
+                                Created = DateTime.Now,
+                                CreatedBy = model.CreatedBy,
+                                TemplateId = 3,
+                                DefaultLangCode = "en",
+                                FinancialClass = "3",
+                                TellerSSTId = (int)TellerSSTEnum.Teller,
+                                TellerTypeId = 3,
+                                TellerNumber = retailerProfile.RetailerId + "0" + i.ToString()
+                            };
+
+                            //Check to enable only the first teller
+                            if (i == 0)
+                                retailerTeller.IsActive = true;
+                            else
+                                retailerTeller.IsActive = false;
+
+                            await _context.RetailerTellers.AddAsync(retailerTeller);
+
+                            // Add Initial Retailer Teller Audit or History Record
+                            var retailerTellerAudit = retailerTeller.Adapt<RetailerTellerAudit>();
+                            retailerTellerAudit.HistoryId = Guid.NewGuid();
+                            retailerTellerAudit.VersionId = 1;
+                            _context.RetailerTellerAudits.Add(retailerTellerAudit);
+
+                        }
+
+                        //Add the default terminals
+                        for (int i = 0; i <= 1; i++)
+                        {
+                            var retailerTerminal = new RetailerTerminal()
+                            {
+                                Id = Guid.NewGuid(),
+                                CompanyId = model.Id,
+                                Created = DateTime.Now,
+                                TemplateId = 2,
+                                FinancialClassId = 4,
+                                CommissionClassId = 1,
+                                ActivationDate = DateTime.Now,
+                                CreatedBy = model.CreatedBy,
+                                IsActive = false,
+                                RetailerTellerId = new Guid(),
+                                TerminalNumber = retailerProfile.RetailerId + "0" + i.ToString(),
+                                TerminalTypeId = 2
+                            };
+
+                            //Check to enable only the first terminal
+                            if (i == 0)
+                                retailerTerminal.IsActive = true;
+                            else
+                                retailerTerminal.IsActive = false;
+
+
+                            await _context.RetailerTerminals.AddAsync(retailerTerminal);
+
+                            // Add Initial Retailer Terminal Audit or History Record
+                            var retailerTerminalAudit = retailerTerminal.Adapt<RetailerTerminalAudit>();
+                            retailerTerminalAudit.HistoryId = Guid.NewGuid();
+                            retailerTerminalAudit.VersionId = 1;
+                            _context.RetailerTerminalAudits.Add(retailerTerminalAudit);
+                        }
+
+                        var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "RET");
+                        _context.Warehouses.Add(new Warehouse()
+                        {
+                            Id = Guid.NewGuid(),
+                            CompanyId = model.Id,
+                            WarehouseTypeId = warehouseType.Id,
+                            SageEvoTypeId = 1,
+                            Code = retailerId.ToString(),
+                            Description = model.CompanyName,
+                            GPSLocation = "0.00,0.00",
+                            CreatedBy = model.CreatedBy,
+                            Created = model.Created,
+                            IsActive = model.IsActive.Value,
+                            Modified = model.Modified,
+                            ModifiedBy = model.ModifiedBy,
+                            IsDeleted = model.IsDeleted.Value
+                        });
+
+
+
+                    }
+                    else if (contextId == ((int)CompanyContextIdFilter.Supplier))
                     {
-                        Id = Guid.NewGuid(),
-                        CompanyId = model.Id,
-                        Created = DateTime.Now,
-                        TemplateId = 2,
-                        FinancialClassId = 4,
-                        CommissionClassId = 1,
-                        ActivationDate = DateTime.Now,
-                        CreatedBy = model.CreatedBy,
-                        IsActive = false,
-                        RetailerTellerId = new Guid(),
-                        TerminalNumber = retailerProfile.RetailerId + "0" + i.ToString(),
-                        TerminalTypeId = 2
-                    };
+                        //*****Add Default Company Context Supplier
+                        var supplierProfile = new Supplier()
+                        {
+                            CompanyId = model.Id,
+                            Code = "000",
+                            Description = model.CompanyName
+                        };
+                        await _context.Suppliers.AddAsync(supplierProfile);
 
-                    //Check to enable only the first terminal
-                    if (i == 0)
-                        retailerTerminal.IsActive = true;
+                        var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "DEP");
+                        _context.Warehouses.Add(new Warehouse()
+                        {
+                            Id = Guid.NewGuid(),
+                            CompanyId = model.Id,
+                            WarehouseTypeId = warehouseType.Id,
+                            SageEvoTypeId = 1,
+                            Code = (model.Code != null) ? model.Code : "00",
+                            Description = model.CompanyName,
+                            GPSLocation = "0.00,0.00",
+                            CreatedBy = model.CreatedBy,
+                            Created = model.Created,
+                            IsActive = model.IsActive.Value,
+                            Modified = model.Modified,
+                            ModifiedBy = model.ModifiedBy,
+                            IsDeleted = model.IsDeleted.Value
+                        });
+                    }
+                    else if (contextId == ((int)CompanyContextIdFilter.Courier))
+                    {
+                        //*****Add Default Company Context Company
+                        var courierProfile = new Courier()
+                        {
+                            CompanyId = model.Id,
+                            HasSLA = false
+                        };
+                        await _context.Couriers.AddAsync(courierProfile);
+
+                        var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "MOBC");
+                        _context.Warehouses.Add(new Warehouse()
+                        {
+                            Id = Guid.NewGuid(),
+                            CompanyId = model.Id,
+                            WarehouseTypeId = warehouseType.Id,
+                            SageEvoTypeId = 1,
+                            Code = (model.Code != null) ? model.Code : "00",
+                            Description = model.CompanyName,
+                            GPSLocation = "0.00,0.00",
+                            CreatedBy = model.CreatedBy,
+                            Created = model.Created,
+                            IsActive = model.IsActive.Value,
+                            Modified = model.Modified,
+                            ModifiedBy = model.ModifiedBy,
+                            IsDeleted = model.IsDeleted.Value
+                        });
+                    }
                     else
-                        retailerTerminal.IsActive = false;
-
-
-                    await _context.RetailerTerminals.AddAsync(retailerTerminal);
-
-                    // Add Initial Retailer Terminal Audit or History Record
-                    var retailerTerminalAudit = retailerTerminal.Adapt<RetailerTerminalAudit>();
-                    retailerTerminalAudit.HistoryId = Guid.NewGuid();
-                    retailerTerminalAudit.VersionId = 1;
-                    _context.RetailerTerminalAudits.Add(retailerTerminalAudit);
+                    {
+                        var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "DEP");
+                        _context.Warehouses.Add(new Warehouse()
+                        {
+                            Id = Guid.NewGuid(),
+                            CompanyId = model.Id,
+                            WarehouseTypeId = warehouseType.Id,
+                            SageEvoTypeId = 1,
+                            Code = (model.Code != null) ? model.Code : "00",
+                            Description = model.CompanyName,
+                            GPSLocation = "0.00,0.00",
+                            CreatedBy = model.CreatedBy,
+                            Created = model.Created,
+                            IsActive = model.IsActive.Value,
+                            Modified = model.Modified,
+                            ModifiedBy = model.ModifiedBy,
+                            IsDeleted = model.IsDeleted.Value
+                        });
+                    }
                 }
 
-                var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "RET");
-                _context.Warehouses.Add(new Warehouse()
+                _context.CompanyStatusChanges.Add(new CompanyStatusChange()
                 {
-                    Id = Guid.NewGuid(),
                     CompanyId = model.Id,
-                    WarehouseTypeId = warehouseType.Id,
-                    SageEvoTypeId = 1,
-                    Code = retailerId.ToString(),
-                    Description = model.CompanyName,
-                    GPSLocation = "0.00,0.00",
+                    CompanyStatusId = model.CompanyStatusId.Value,
                     CreatedBy = model.CreatedBy,
                     Created = model.Created,
                     IsActive = model.IsActive.Value,
@@ -233,119 +332,39 @@ public class CompanyService : ICompanyService
                     IsDeleted = model.IsDeleted.Value
                 });
 
-                
 
-            }
-            else if (contextId == ((int)CompanyContextIdFilter.Supplier))
-            {
-                //*****Add Default Company Context Supplier
-                var supplierProfile = new Supplier()
+                if (model.ContextId != null)
                 {
-                    CompanyId = model.Id,
-                    Code = "000",
-                    Description = model.CompanyName
-                };
-                await _context.Suppliers.AddAsync(supplierProfile);
-
-                var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "DEP");
-                _context.Warehouses.Add(new Warehouse()
+                    if (model.ContextId == ((int)CompanyContextIdFilter.Company))
+                    {
+                        var countOfSavedEntities = await _context.SaveChangesAsync();
+                        await trans.CommitAsync();
+                        if (countOfSavedEntities == 5)
+                        {                          
+                            return model;
+                        }
+                    }
+                    else
+                    {
+                        var countOfSavedEntities = await _context.SaveChangesAsync();
+                        await trans.CommitAsync();
+                        if (countOfSavedEntities == 6)
+                            return model;
+                        else if (countOfSavedEntities == 15)
+                            return model;
+                    }
+                }
+                else
                 {
-                    Id = Guid.NewGuid(),
-                    CompanyId = model.Id,
-                    WarehouseTypeId = warehouseType.Id,
-                    SageEvoTypeId = 1,
-                    Code = (model.Code != null)? model.Code : "00",
-                    Description = model.CompanyName,
-                    GPSLocation = "0.00,0.00",
-                    CreatedBy = model.CreatedBy,
-                    Created = model.Created,
-                    IsActive = model.IsActive.Value,
-                    Modified = model.Modified,
-                    ModifiedBy = model.ModifiedBy,
-                    IsDeleted = model.IsDeleted.Value
-                });
-            }
-            else if (contextId == ((int)CompanyContextIdFilter.Courier))
-            {
-                //*****Add Default Company Context Company
-                var courierProfile = new Courier()
-                {
-                    CompanyId = model.Id,
-                    HasSLA = false
-                };
-                await _context.Couriers.AddAsync(courierProfile);
-
-                var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "MOBC");
-                _context.Warehouses.Add(new Warehouse()
-                {
-                    Id = Guid.NewGuid(),
-                    CompanyId = model.Id,
-                    WarehouseTypeId = warehouseType.Id,
-                    SageEvoTypeId = 1,
-                    Code = (model.Code != null) ? model.Code : "00",
-                    Description = model.CompanyName,
-                    GPSLocation = "0.00,0.00",
-                    CreatedBy = model.CreatedBy,
-                    Created = model.Created,
-                    IsActive = model.IsActive.Value,
-                    Modified = model.Modified,
-                    ModifiedBy = model.ModifiedBy,
-                    IsDeleted = model.IsDeleted.Value
-                });
-            }
-            else
-            {
-                var warehouseType = await _context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "DEP");
-                _context.Warehouses.Add(new Warehouse()
-                {
-                    Id = Guid.NewGuid(),
-                    CompanyId = model.Id,
-                    WarehouseTypeId = warehouseType.Id,
-                    SageEvoTypeId = 1,
-                    Code = (model.Code != null) ? model.Code : "00",
-                    Description = model.CompanyName,
-                    GPSLocation = "0.00,0.00",
-                    CreatedBy = model.CreatedBy,
-                    Created = model.Created,
-                    IsActive = model.IsActive.Value,
-                    Modified = model.Modified,
-                    ModifiedBy = model.ModifiedBy,
-                    IsDeleted = model.IsDeleted.Value
-                });
-            }
-        }
-
-        _context.CompanyStatusChanges.Add(new CompanyStatusChange()
-        {
-            CompanyId = model.Id,
-            CompanyStatusId = model.CompanyStatusId.Value,
-            CreatedBy = model.CreatedBy,
-            Created = model.Created,
-            IsActive = model.IsActive.Value,
-            Modified = model.Modified,
-            ModifiedBy = model.ModifiedBy,
-            IsDeleted = model.IsDeleted.Value
-        });             
-
-
-        if (model.ContextId != null)
-        {
-            if (model.ContextId == ((int)CompanyContextIdFilter.Company))
-            {
-                var countOfSavedEntities = await _context.SaveChangesAsync();
-                if (countOfSavedEntities == 5)
-                {
-                    return model;
+                    // Rollback transaction context not valid
+                    await trans.RollbackAsync();
                 }
             }
-            else
+            catch (Exception)
             {
-                var countOfSavedEntities = await _context.SaveChangesAsync();
-
-                if (countOfSavedEntities == 6)                
-                    return model;                
-                else if (countOfSavedEntities == 15)
-                    return model;
+                // Rollback transaction in case of any error
+                await trans.RollbackAsync();
+                throw;
             }
         }
 
