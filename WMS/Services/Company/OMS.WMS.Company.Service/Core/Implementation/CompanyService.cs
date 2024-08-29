@@ -401,62 +401,79 @@ public class CompanyService : ICompanyService
     }
 
     public async Task<bool> UpdateCompany(Company model)
-    {        
+    {
+        bool updated = false;
+
         if (model == null)
-            throw new ArgumentNullException(nameof(model));
+            throw new ArgumentNullException(nameof(model));    
 
-        var company = _context.Companies.Where(a => a.Id == model.Id).AsNoTracking().FirstOrDefault();
-
-        if (company != null)
+        using (var trans = _context.Database.BeginTransaction())
         {
-            if (company.CompanyStatusId != model.CompanyStatusId)
+            try
             {
-                //Write to the table
-                _context.CompanyStatusChanges.Add(new CompanyStatusChange()
+
+                var company = _context.Companies.Where(a => a.Id == model.Id).AsNoTracking().FirstOrDefault();
+
+                if (company != null)
                 {
-                    CompanyId = model.Id,
-                    CompanyStatusId = model.CompanyStatusId.Value,
-                    CreatedBy = model.ModifiedBy.Value,
-                    Created = model.Modified.Value,
-                    IsActive = model.IsActive.Value,
-                    Modified = model.Modified,
-                    ModifiedBy = model.ModifiedBy,
-                    IsDeleted = model.IsDeleted.Value
-                });
+                    if (company.CompanyStatusId != model.CompanyStatusId)
+                    {
+                        //Write to the table
+                        _context.CompanyStatusChanges.Add(new CompanyStatusChange()
+                        {
+                            CompanyId = model.Id,
+                            CompanyStatusId = model.CompanyStatusId.Value,
+                            CreatedBy = model.ModifiedBy.Value,
+                            Created = model.Modified.Value,
+                            IsActive = model.IsActive.Value,
+                            Modified = model.Modified,
+                            ModifiedBy = model.ModifiedBy,
+                            IsDeleted = model.IsDeleted.Value
+                        });
+                    }
+
+                }
+
+                int companyVersionId = 0;
+                using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+                {
+                    cmd.CommandText = "SELECT dbo.fn_NextCompanyVersionId(@companyId)";
+                    cmd.Transaction = trans.GetDbTransaction();
+
+                   SqlParameter param1 = new SqlParameter();
+                    param1.ParameterName = "@companyId";
+                    param1.SqlDbType = SqlDbType.UniqueIdentifier;
+                    param1.Value = model.Id;
+
+                    // pass parameter to the SQL Command
+                    cmd.Parameters.Add(param1);
+                    companyVersionId = (int)await cmd.ExecuteScalarAsync();
+                }
+
+                var companyAudit = model.Adapt<CompanyAudit>();
+                companyAudit.HistoryId = Guid.NewGuid();
+                companyAudit.VersionId = companyVersionId;
+
+
+
+                _context.Companies.Update(model);
+                await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.Id, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
+
+                _context.CompanyAudits.Add(companyAudit);
+
+                updated = await _context.SaveChangesAsync() > 0;
+
+                await trans.CommitAsync();
             }
-
+            catch (Exception)
+            {
+                // Rollback transaction in case of any error
+                await trans.RollbackAsync();
+                throw;
+            }
         }
 
-        int companyVersionId = 0;
-        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
-        {
-            cmd.CommandText = "SELECT dbo.fn_NextCompanyVersionId(@companyId)";
-
-            SqlParameter param1 = new SqlParameter();
-            param1.ParameterName = "@companyId";
-            param1.SqlDbType = SqlDbType.UniqueIdentifier;
-            param1.Value = model.Id;
-
-            // pass parameter to the SQL Command
-            cmd.Parameters.Add(param1);
-
-            await _context.Database.OpenConnectionAsync();
-            companyVersionId = (int)await cmd.ExecuteScalarAsync();
-            await _context.Database.CloseConnectionAsync();
-        }
-
-        var companyAudit = model.Adapt<CompanyAudit>();
-        companyAudit.HistoryId = Guid.NewGuid();
-        companyAudit.VersionId = companyVersionId;
-
-
-
-        _context.Companies.Update(model);
-        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.Id, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
-
-        _context.CompanyAudits.Add(companyAudit);
-
-        return await _context.SaveChangesAsync() > 0;
+        return updated;
     }
     public async Task<bool> UpdateCompanyAddress(Address model)
     {
