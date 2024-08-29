@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Company.Service.Query.Company;
+﻿using Azure;
+using OMS.WMS.Company.Service.Query.Company;
 
 namespace OMS.WMS.Company.Service.Handler.Companies;
 
@@ -14,6 +15,10 @@ public class GetPersonCompanysByPersonIdHandler : IRequestHandler<GetPersonCompa
     public async Task<OMSResponse> Handle(GetPersonCompanysByPersonIdQuery query, CancellationToken cancellationToken)
     {
         var data = await _companyService.GetPersonCompanysByPersonId(query.personId);
-        return OMSResponse.CustomExistsResponse(data);
+        return OMSResponse.CustomExistsResponse(
+                    new
+                    {
+                        Companies = data
+                    });
     }
 }

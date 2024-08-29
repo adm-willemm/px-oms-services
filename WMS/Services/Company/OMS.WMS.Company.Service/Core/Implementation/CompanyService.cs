@@ -20,6 +20,7 @@ using Mapster;
 using Microsoft.Data.SqlClient;
 using System.Data;
 using Microsoft.EntityFrameworkCore.Storage;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 public class CompanyService : ICompanyService
 {
@@ -982,7 +983,12 @@ public class CompanyService : ICompanyService
 
     public async Task<IEnumerable<Company>> GetPersonCompanysByPersonId(Guid personId)
     {
-        var person = await _context.People.Include(c => c.Companies).Where(c => c.Id == personId).FirstOrDefaultAsync();
+        var person = await _context.People.Include(c => c.Companies).ThenInclude(c => c.CompanyType)
+                        .Include(c => c.Companies).ThenInclude(c => c.CompanyStatus)
+                        .Include(c => c.Companies).ThenInclude(c => c.RetailerProfile)
+                        .Include(c => c.Companies).ThenInclude(c => c.Region)
+                        .Include(c => c.Companies).ThenInclude(c => c.BusinessCategory).Where(c => c.Id == personId).FirstOrDefaultAsync();
+
         if (person == null)
         {
             return Enumerable.Empty<Company>();
