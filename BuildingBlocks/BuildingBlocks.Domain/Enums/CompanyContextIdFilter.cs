@@ -5,5 +5,6 @@ public enum CompanyContextIdFilter
     Company,
     Retailer,
     Supplier,
-    Courier
+    Courier,
+    Lead
 }
