@@ -23,4 +23,8 @@ public interface IInventoryService
 
     Task<IEnumerable<Inventory>> GetChildInventoriesByParentId(Guid ParentInventoryId);
     Task<IEnumerable<Inventory>> GetParentInventoriesByChildId(Guid ChildInventoryId);
+
+    Task<int> GetTotalOfAssetsByWarehouseIdAsync(Guid warehouseId);
+
+    Task<int> GetTotalOfConsumablesByWarehouseIdAsync(Guid warehouseId);
 }
