@@ -665,6 +665,29 @@ public sealed class JobCardService : IJobCardService
         return data;
     }
 
+    public async Task<int> GetTotalAssignedJobCardsToFAByIdAsync(Guid assignedToFAId)
+    {
+        int total = 0;
+        using (DbCommand cmd = _context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_GetTotalOfAssignedJobCardsToFA(@assignedToFAId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@assignedToFAId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = assignedToFAId;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await _context.Database.OpenConnectionAsync();
+            total = (int)await cmd.ExecuteScalarAsync();
+            await _context.Database.CloseConnectionAsync();
+        }
+
+        return total;
+    }
+
     #endregion
 
 }

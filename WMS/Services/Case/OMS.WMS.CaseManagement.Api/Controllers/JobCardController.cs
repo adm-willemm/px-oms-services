@@ -171,5 +171,18 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var response = await _mediator.Send(new GetJobCardAuditWithStatusChangesByIdQuery(id));
             return StatusCode(response.ResponseCode, response);
         }
+
+        /// <summary>
+        /// Get Total Assigned Job Cards To FA by its assigned To FA (Field Agent) ID.
+        /// </summary>
+        /// <param name="Id">The ID of the FA (Field Agent).</param>
+        /// <returns>The Job Cards Total.</returns>
+
+        [HttpGet, Route("GetTotalAssignedJobCardsToFAById/{id}")]
+        public async Task<IActionResult> GetTotalAssignedJobCardsToFAById(Guid id)
+        {
+            var response = await _mediator.Send(new GetTotalAssignedJobCardsToFAByIdQuery(id));
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
