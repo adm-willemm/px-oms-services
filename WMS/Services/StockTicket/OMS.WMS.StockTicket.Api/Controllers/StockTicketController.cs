@@ -84,5 +84,12 @@ namespace OMS.WMS.StockTicket.Api.Controllers
             var response = await _mediator.Send(new GetAllStockTicketStatusesQuery());
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet, Route("GetTotalOfAssignedStockTicketsToFAFromOrToWarehouseByWarehouseId/{id}")]
+        public async Task<IActionResult> GetTotalOfAssignedStockTicketsToFAFromOrToWarehouseByWarehouseId(Guid id)
+        {
+            var response = await _mediator.Send(new GetTotalOfAssignedStockTicketsToFAFromOrToWarehouseByWarehouseIdQuery(id));
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

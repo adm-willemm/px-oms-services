@@ -13,6 +13,9 @@ using BuildingBlocks.Domain.Filters;
 using BuildingBlocks.Domain.Enums;
 using OMS.WMS.StockTicket.Service.Interface;
 using System;
+using System.Data.Common;
+using System.Data;
+using Microsoft.Data.SqlClient;
 
 
 namespace OMS.WMS.StockTicket.Service.Implementation;
@@ -340,5 +343,28 @@ public class StockTicketService : IStockTicketService
         }
 
         throw new InvalidDataException("No matching record for specified Id, delete failed!");
+    }
+
+    public async Task<int> GetTotalOfAssignedStockTicketsToFAFromOrToWarehouseByWarehouseIdAsync(Guid warehouseId)
+    {
+        int total = 0;
+        using (DbCommand cmd = this.context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_GetTotalOfAssignedStockTicketsToFAFromOrToWarehouse(@warehouseId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@warehouseId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = warehouseId;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await this.context.Database.OpenConnectionAsync();
+            total = (int)await cmd.ExecuteScalarAsync();
+            await this.context.Database.CloseConnectionAsync();
+        }
+
+        return total;
     }
 }
