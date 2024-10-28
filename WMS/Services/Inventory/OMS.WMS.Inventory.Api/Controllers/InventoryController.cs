@@ -134,5 +134,29 @@ namespace OMS.WMS.Inventory.Api.Controllers
 
         //    return StatusCode(data.ResponseCode, data);
         //}
+
+        /// <summary>
+        /// Get Total Of Assets By Warehouse Id.
+        /// </summary>
+        /// <param name="Id">The ID of the Warehouse.</param>
+        /// <returns>The Total of the Assets.</returns>
+        [HttpGet("GetTotalOfAssetsByWarehouseId/{id}")]
+        public async Task<IActionResult> GetTotalOfAssetsByWarehouseId(Guid id)
+        {
+            var data = await _mediator.Send(new GetTotalOfAssetsByWarehouseIdQuery(id));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        /// <summary>
+        /// Get Total Of Consumables By Warehouse Id.
+        /// </summary>
+        /// <param name="Id">The ID of the Warehouse.</param>
+        /// <returns>The Total of the Consumables.</returns>
+        [HttpGet("GetTotalOfConsumablesByWarehouseId/{id}")]
+        public async Task<IActionResult> GetTotalOfConsumablesByWarehouseId(Guid id)
+        {
+            var data = await _mediator.Send(new GetTotalOfConsumablesByWarehouseIdQuery(id));
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

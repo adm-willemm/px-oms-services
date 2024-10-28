@@ -316,4 +316,50 @@ public class InventoryService : IInventoryService
 
         return parentInventories;
     }
+
+    public async Task<int> GetTotalOfAssetsByWarehouseIdAsync(Guid warehouseId)
+    {
+        int total = 0;
+        using (DbCommand cmd = this._context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_GetTotalOfAssignedAssetsByWarehouse(@warehouseId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@warehouseId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = warehouseId;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await this._context.Database.OpenConnectionAsync();
+            total = (int)await cmd.ExecuteScalarAsync();
+            await this._context.Database.CloseConnectionAsync();
+        }
+
+        return total;
+    }
+
+    public async Task<int> GetTotalOfConsumablesByWarehouseIdAsync(Guid warehouseId)
+    {
+        int total = 0;
+        using (DbCommand cmd = this._context.Database.GetDbConnection().CreateCommand())
+        {
+            cmd.CommandText = "SELECT dbo.fn_GetTotalOfAssignedConsumablesByWarehouse(@warehouseId)";
+
+            SqlParameter param1 = new SqlParameter();
+            param1.ParameterName = "@warehouseId";
+            param1.SqlDbType = SqlDbType.UniqueIdentifier;
+            param1.Value = warehouseId;
+
+            // pass parameter to the SQL Command
+            cmd.Parameters.Add(param1);
+
+            await this._context.Database.OpenConnectionAsync();
+            total = (int)await cmd.ExecuteScalarAsync();
+            await this._context.Database.CloseConnectionAsync();
+        }
+
+        return total;
+    }
 }
