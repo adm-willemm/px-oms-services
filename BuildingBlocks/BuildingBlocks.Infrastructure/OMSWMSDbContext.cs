@@ -375,7 +375,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Workflow> Workflows { get; set; }
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
-
+   
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AccountingPeriod>(entity =>
@@ -662,32 +662,31 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.MTTRES).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.MTTRSLV).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.MTTVRFY).HasDefaultValueSql("((0.00))");
+            entity.Property(e => e.PlayerContactNumber).HasMaxLength(20);
+            entity.Property(e => e.PlayerFullName).HasMaxLength(50);
             entity.Property(e => e.ProblemDetail).HasMaxLength(300);
             entity.Property(e => e.ReferenceNo).HasMaxLength(50);
+            entity.Property(e => e.ReportedByContactNumber).HasMaxLength(20);
+            entity.Property(e => e.ReportedByFullName).HasMaxLength(50);
 
             entity.HasOne(d => d.CRMCaseCategory).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseCategoryId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseCategory");
 
             entity.HasOne(d => d.CRMCasePriority).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCasePriorityId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCasePriority");
 
             entity.HasOne(d => d.CRMCaseProblemReason).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseProblemReasonId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseProblemReason");
 
             entity.HasOne(d => d.CRMCaseProblemType).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseProblemTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseProblemType");
 
             entity.HasOne(d => d.CRMCaseRequestType).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseRequestTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseRequestType");
 
             entity.HasOne(d => d.CRMCaseResolutionType).WithMany(p => p.CRMCases)
@@ -696,7 +695,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.CRMCaseServiceType).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseServiceTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseServiceType");
 
             entity.HasOne(d => d.CRMCaseStatus).WithMany(p => p.CRMCases)
@@ -705,7 +703,6 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.HasOne(d => d.CRMCaseType).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCase_CRMCaseType");
 
             entity.HasOne(d => d.CompanyAddress).WithMany(p => p.CRMCases)
@@ -719,6 +716,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.Company).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CompanyId)
                 .HasConstraintName("FK_CRMCase_Company");
+
+            entity.HasOne(d => d.Region).WithMany(p => p.CRMCases)
+                .HasForeignKey(d => d.RegionId)
+                .HasConstraintName("FK_CRMCase_Region");
         });
 
         modelBuilder.Entity<CRMCaseAssignedToTeam>(entity =>
@@ -773,8 +774,12 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.CustomerContactNumber).HasMaxLength(20);
             entity.Property(e => e.CustomerFullName).HasMaxLength(50);
             entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.PlayerContactNumber).HasMaxLength(20);
+            entity.Property(e => e.PlayerFullName).HasMaxLength(50);
             entity.Property(e => e.ProblemDetail).HasMaxLength(300);
             entity.Property(e => e.ReferenceNo).HasMaxLength(50);
+            entity.Property(e => e.ReportedByContactNumber).HasMaxLength(20);
+            entity.Property(e => e.ReportedByFullName).HasMaxLength(50);
         });
 
         modelBuilder.Entity<CRMCaseCategory>(entity =>
@@ -1310,7 +1315,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasKey(e => e.HistoryId);
             entity.ToTable("CompanyBusinessHoursAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();           
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
         });
 
         modelBuilder.Entity<CompanyDeltaSynch>(entity =>

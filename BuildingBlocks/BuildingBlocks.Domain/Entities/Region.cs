@@ -39,6 +39,8 @@ public partial class Region
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+
     public virtual ICollection<Company> Companies { get; } = new List<Company>();
 
     public virtual Country Country { get; set; } = null!;

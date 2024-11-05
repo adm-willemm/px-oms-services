@@ -432,7 +432,7 @@ public sealed class CRMCaseService : ICRMCaseService
         if (filters.CaseTypeIds.IsNotNullOrEmpty())
         {
             var caseTypeIdsArray = filters.CaseTypeIds.Split(',').Select(int.Parse);
-            filter = filter.And(p => caseTypeIdsArray.Contains(p.CRMCaseTypeId));
+            filter = filter.And(p => caseTypeIdsArray.Contains(p.CRMCaseTypeId.Value));
         }
         if (filters.CaseStatusIds.IsNotNullOrEmpty())
         {
