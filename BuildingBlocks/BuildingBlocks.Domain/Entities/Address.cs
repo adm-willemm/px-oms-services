@@ -33,8 +33,6 @@ public partial class Address
 
     public string? GPSCoOrdinates { get; set; }
 
-    public int? SalesAreaId { get; set; }
-
     public int? mig_addr_id { get; set; }
 
     public bool IsDeleted { get; set; }
@@ -48,6 +46,8 @@ public partial class Address
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public int? SalesAreaId { get; set; }
 
     public virtual AddressType? AddressType { get; set; }
 
