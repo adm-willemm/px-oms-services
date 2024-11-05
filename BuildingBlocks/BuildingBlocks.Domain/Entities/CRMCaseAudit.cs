@@ -13,21 +13,21 @@ public partial class CRMCaseAudit
 
     public int? CRMCaseStatusId { get; set; }
 
-    public int CRMCaseTypeId { get; set; }
+    public int? CRMCaseTypeId { get; set; }
 
-    public int CRMCasePriorityId { get; set; }
+    public int? CRMCasePriorityId { get; set; }
 
-    public int CRMCaseServiceTypeId { get; set; }
+    public int? CRMCaseServiceTypeId { get; set; }
 
-    public int CRMCaseRequestTypeId { get; set; }
+    public int? CRMCaseRequestTypeId { get; set; }
 
-    public int CRMCaseCategoryId { get; set; }
+    public int? CRMCaseCategoryId { get; set; }
 
-    public int CRMCaseProblemTypeId { get; set; }
+    public int? CRMCaseProblemTypeId { get; set; }
 
     public string? CRMCaseProblemTypeOther { get; set; }
 
-    public int CRMCaseProblemReasonId { get; set; }
+    public int? CRMCaseProblemReasonId { get; set; }
 
     public string? CRMCaseProblemReasonOther { get; set; }
 
@@ -76,4 +76,18 @@ public partial class CRMCaseAudit
     public string? CustomerFullName { get; set; }
 
     public string? CustomerContactNumber { get; set; }
+
+    public string? PlayerFullName { get; set; }
+
+    public string? PlayerContactNumber { get; set; }
+
+    public string? ReportedByFullName { get; set; }
+
+    public string? ReportedByContactNumber { get; set; }
+
+    public bool IsCompleted { get; set; }
+
+    public Guid? RegionId { get; set; }
+
+    public bool IsCallCenterCRMCase { get; set; }
 }
