@@ -15,6 +15,6 @@ public class GetKeyAccountOptionByIdHandler : IRequestHandler<GetKeyAccountOptio
     public async Task<OMSResponse> Handle(GetKeyAccountOptionByIdQuery query, CancellationToken cancellationToken)
     {
         var response = await _utilityService.GetKeyAccountOptionById(query.Id);
-        return OMSResponse.CustomExistsResponse(response.Adapt<KeyAccountOptionDto>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }

@@ -15,6 +15,6 @@ public class GetB2BChannelByIdHandler : IRequestHandler<GetB2BChannelByIdQuery, 
     public async Task<OMSResponse> Handle(GetB2BChannelByIdQuery query, CancellationToken cancellationToken)
     {
         var response = await _utilityService.GetB2BChannelById(query.Id);
-        return OMSResponse.CustomExistsResponse(response.Adapt<B2BChannelDto>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }

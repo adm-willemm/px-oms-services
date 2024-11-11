@@ -15,6 +15,6 @@ public class GetSalesAreaByIdHandler : IRequestHandler<GetSalesAreaByIdQuery, OM
     public async Task<OMSResponse> Handle(GetSalesAreaByIdQuery query, CancellationToken cancellationToken)
     {
         var response = await _utilityService.GetSalesAreaById(query.Id);
-        return OMSResponse.CustomExistsResponse(response.Adapt<SalesAreaDto>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }
