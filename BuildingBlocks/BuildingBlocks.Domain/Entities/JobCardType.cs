@@ -23,6 +23,12 @@ public partial class JobCardType
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual ICollection<JobCardActivity> JobCardActivities { get; } = new List<JobCardActivity>();
+
+    public virtual ICollection<JobCardActivityWorkflow> JobCardActivityWorkflows { get; } = new List<JobCardActivityWorkflow>();
+
+    public virtual ICollection<JobCardWorkflow> JobCardWorkflows { get; } = new List<JobCardWorkflow>();
+
     public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
 
     public virtual ICollection<Questionnaire> Questionnaires { get; } = new List<Questionnaire>();
