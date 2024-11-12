@@ -17,6 +17,8 @@ public partial class CRMCaseWorkflow
 
     public int FromStatusId { get; set; }
 
+    public int? CRMCaseWorkFlowActionId { get; set; }
+
     public string Action { get; set; } = null!;
 
     public int ToStatusId { get; set; }
@@ -34,6 +36,8 @@ public partial class CRMCaseWorkflow
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual CRMCaseWorkflowAction? CRMCaseWorkFlowAction { get; set; }
 
     public virtual Workflow Workflow { get; set; } = null!;
 }

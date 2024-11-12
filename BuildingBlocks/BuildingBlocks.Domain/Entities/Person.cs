@@ -81,6 +81,8 @@ public partial class Person
 
     public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
 
+    public virtual ICollection<DailyStartEndTime> DailyStartEndTimes { get; } = new List<DailyStartEndTime>();
+
     public virtual Designation? Designation { get; set; }
 
     public virtual ICollection<Device> Devices { get; } = new List<Device>();
@@ -102,6 +104,4 @@ public partial class Person
     public virtual ICollection<Company> PersonCompanyAccess { get; } = new List<Company>();
 
     public virtual ICollection<Warehouse> PersonWarehouseAccess { get; } = new List<Warehouse>();
-
-    public virtual ICollection<DailyStartEndTime> DailyStartEndTimes { get; } = new List<DailyStartEndTime>();
 }

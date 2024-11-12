@@ -27,5 +27,9 @@ public partial class JobCardStatus
 
     public virtual ICollection<JobCardStatusChange> JobCardStatusChanges { get; } = new List<JobCardStatusChange>();
 
+    public virtual ICollection<JobCardWorkflow> JobCardWorkflowFromStatuses { get; } = new List<JobCardWorkflow>();
+
+    public virtual ICollection<JobCardWorkflow> JobCardWorkflowToStatuses { get; } = new List<JobCardWorkflow>();
+
     public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
 }
