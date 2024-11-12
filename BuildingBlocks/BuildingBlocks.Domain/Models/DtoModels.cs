@@ -2349,3 +2349,37 @@ public class TemplateNameDto : BaseDtoType<TemplateNameDto, Entities.TemplateNam
 
     public virtual ICollection<RetailerTerminalDto> RetailerTerminals { get; } = new List<RetailerTerminalDto>();
 }
+
+public class DailyStartEndTimeDto : BaseDtoType<DailyStartEndTimeDto, Entities.DailyStartEndTime>
+{
+    public Guid Id { get; set; }
+
+    public Guid PersonId { get; set; }
+
+    public Guid RegionId { get; set; }
+
+    public string VehicleRegNo { get; set; } = null!;
+
+    public DateTime CurrentDate { get; set; }
+
+    public TimeSpan StartTime { get; set; }
+
+    public TimeSpan? EndTime { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+    [JsonIgnore]
+    public virtual PersonDto? Person { get; set; }
+    [JsonIgnore]
+    public virtual RegionDto? Region { get; set; }
+
+}
