@@ -50,4 +50,6 @@ public partial class Region
     public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 
     public virtual ICollection<Suburb> Suburbs { get; } = new List<Suburb>();
+
+    public virtual ICollection<DailyStartEndTime> DailyStartEndTimes { get; } = new List<DailyStartEndTime>();
 }

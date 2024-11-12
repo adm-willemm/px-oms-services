@@ -375,7 +375,9 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Workflow> Workflows { get; set; }
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
-   
+
+    public virtual DbSet<DailyStartEndTime> DailyStartEndTimes { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AccountingPeriod>(entity =>
@@ -3788,6 +3790,26 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
         });
+
+        modelBuilder.Entity<DailyStartEndTime>(entity =>
+        {
+            entity.ToTable("DailyStartEndTime", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.CurrentDate).HasColumnType("date");
+            entity.Property(e => e.VehicleRegNo).HasMaxLength(30);
+
+            entity.HasOne(d => d.Person).WithMany(p => p.DailyStartEndTimes)
+                .HasForeignKey(d => d.PersonId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_DailyStartEndTime_Person");
+
+            entity.HasOne(d => d.Region).WithMany(p => p.DailyStartEndTimes)
+                .HasForeignKey(d => d.RegionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_DailyStartEndTime_Region");
+        });
+
         OnModelCreatingPartial(modelBuilder);
     }
 

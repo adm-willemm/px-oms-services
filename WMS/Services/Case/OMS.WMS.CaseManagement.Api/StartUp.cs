@@ -85,6 +85,7 @@ public class StartUp
         services.AddScoped<IReportManager, ReportManager>();
         services.AddScoped<IJobCardService, JobCardService>();
         services.AddScoped<IEmailService, EmailService>();
+        services.AddScoped<IDailyStartEndTimeService, DailyStartEndTimeService>();
 
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         services.AddEndpointsApiExplorer();

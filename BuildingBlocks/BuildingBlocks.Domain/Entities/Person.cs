@@ -102,4 +102,6 @@ public partial class Person
     public virtual ICollection<Company> PersonCompanyAccess { get; } = new List<Company>();
 
     public virtual ICollection<Warehouse> PersonWarehouseAccess { get; } = new List<Warehouse>();
+
+    public virtual ICollection<DailyStartEndTime> DailyStartEndTimes { get; } = new List<DailyStartEndTime>();
 }
