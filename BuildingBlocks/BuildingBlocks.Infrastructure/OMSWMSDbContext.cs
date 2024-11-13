@@ -84,6 +84,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseWorkflow> CRMCaseWorkflows { get; set; }
 
+    public virtual DbSet<CRMCaseWorkflowAction> CRMCaseWorkflowActions { get; set; }
+
     public virtual DbSet<CRMTeam> CRMTeams { get; set; }
 
     public virtual DbSet<CacheKey> CacheKeys { get; set; }
@@ -146,7 +148,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CourierDriver> CourierDrivers { get; set; }
 
-    public virtual DbSet<Currency> Currencies { get; set; }
+    public virtual DbSet<Currency> Currencies { get; set; }    
 
     public virtual DbSet<Designation> Designations { get; set; }
 
@@ -192,6 +194,22 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<JobCard> JobCards { get; set; }
 
+    public virtual DbSet<JobCardActivity> JobCardActivities { get; set; }
+
+    public virtual DbSet<JobCardActivityItem> JobCardActivityItems { get; set; }
+
+    public virtual DbSet<JobCardActivityItemResponse> JobCardActivityItemResponses { get; set; }
+
+    public virtual DbSet<JobCardActivityResponse> JobCardActivityResponses { get; set; }
+
+    public virtual DbSet<JobCardActivitySection> JobCardActivitySections { get; set; }
+
+    public virtual DbSet<JobCardActivityStatus> JobCardActivityStatuses { get; set; }
+
+    public virtual DbSet<JobCardActivityWorkflow> JobCardActivityWorkflows { get; set; }
+
+    public virtual DbSet<JobCardActivityWorkflowAction> JobCardActivityWorkflowActions { get; set; }
+
     public virtual DbSet<JobCardApproval> JobCardApprovals { get; set; }
 
     public virtual DbSet<JobCardApprovalHeader> JobCardApprovalHeaders { get; set; }
@@ -204,11 +222,21 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<JobCardOperatingTime> JobCardOperatingTimes { get; set; }
 
+    public virtual DbSet<JobCardResolutionType1> JobCardResolutionType1s { get; set; }
+
+    public virtual DbSet<JobCardResolutionType2> JobCardResolutionType2s { get; set; }
+
+    public virtual DbSet<JobCardResolutionType3> JobCardResolutionType3s { get; set; }
+
     public virtual DbSet<JobCardStatus> JobCardStatuses { get; set; }
 
     public virtual DbSet<JobCardStatusChange> JobCardStatusChanges { get; set; }
 
     public virtual DbSet<JobCardType> JobCardTypes { get; set; }
+
+    public virtual DbSet<JobCardWorkflow> JobCardWorkflows { get; set; }
+
+    public virtual DbSet<JobCardWorkflowAction> JobCardWorkflowActions { get; set; }
 
     public virtual DbSet<KeyAccountOption> KeyAccountOptions { get; set; }
 
@@ -959,10 +987,23 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.StepName).HasMaxLength(50);
 
+            entity.HasOne(d => d.CRMCaseWorkFlowAction).WithMany(p => p.CRMCaseWorkflows)
+                .HasForeignKey(d => d.CRMCaseWorkFlowActionId)
+                .HasConstraintName("FK_CRMCaseWorkflow_CRMCaseWorkflowAction");
+
             entity.HasOne(d => d.Workflow).WithMany(p => p.CRMCaseWorkflows)
                 .HasForeignKey(d => d.WorkflowId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCaseWorkflow_Workflow");
+        });
+
+        modelBuilder.Entity<CRMCaseWorkflowAction>(entity =>
+        {
+            entity.ToTable("CRMCaseWorkflowAction", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(120);
         });
 
         modelBuilder.Entity<CRMTeam>(entity =>
@@ -1553,7 +1594,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });
+        });        
 
         modelBuilder.Entity<Designation>(entity =>
         {
@@ -2005,6 +2046,18 @@ public partial class OMSWMSDbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_JobCard_JobCardStatus");
 
+            entity.HasOne(d => d.JobCardResolutionType1).WithMany(p => p.JobCards)
+                .HasForeignKey(d => d.JobCardResolutionType1Id)
+                .HasConstraintName("FK_JobCard_JobCardResolutionType1");
+
+            entity.HasOne(d => d.JobCardResolutionType2).WithMany(p => p.JobCards)
+                .HasForeignKey(d => d.JobCardResolutionType2Id)
+                .HasConstraintName("FK_JobCard_JobCardResolutionType2");
+
+            entity.HasOne(d => d.JobCardResolutionType3).WithMany(p => p.JobCards)
+                .HasForeignKey(d => d.JobCardResolutionType3Id)
+                .HasConstraintName("FK_JobCard_JobCardResolutionType3");
+
             entity.HasOne(d => d.JobCardType).WithMany(p => p.JobCards)
                 .HasForeignKey(d => d.JobCardTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -2043,6 +2096,126 @@ public partial class OMSWMSDbContext : DbContext
                         j.HasKey("JobCardId", "StockTicketId");
                         j.ToTable("JobCardStockTicket", "wms");
                     });
+        });
+
+        modelBuilder.Entity<JobCardActivity>(entity =>
+        {
+            entity.ToTable("JobCardActivity", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Description).HasMaxLength(150);
+
+            entity.HasOne(d => d.JobCardType).WithMany(p => p.JobCardActivities)
+                .HasForeignKey(d => d.JobCardTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardActivity_JobCardType");
+        });
+
+        modelBuilder.Entity<JobCardActivityItem>(entity =>
+        {
+            entity.ToTable("JobCardActivityItem", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.BindTo).HasMaxLength(100);
+            entity.Property(e => e.ControlTypeName).HasMaxLength(100);
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.ValueTypeName).HasMaxLength(100);
+
+            entity.HasOne(d => d.JobCardActivity).WithMany(p => p.JobCardActivityItems)
+                .HasForeignKey(d => d.JobCardActivityId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardActivityItem_JobCardActivity");
+
+            entity.HasOne(d => d.JobCardActivitySection).WithMany(p => p.JobCardActivityItems)
+                .HasForeignKey(d => d.JobCardActivitySectionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardActivityItem_JobCardActivitySection");
+        });
+
+        modelBuilder.Entity<JobCardActivityItemResponse>(entity =>
+        {
+            entity.ToTable("JobCardActivityItemResponse", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.ResponseValue).HasMaxLength(250);
+
+            entity.HasOne(d => d.JobCardActivityItem).WithMany(p => p.JobCardActivityItemResponses)
+                .HasForeignKey(d => d.JobCardActivityItemId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardActivityItemResponse_JobCardActivityItem");
+
+            entity.HasOne(d => d.JobCard).WithMany(p => p.JobCardActivityItemResponses)
+                .HasForeignKey(d => d.JobCardId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardActivityItemResponse_JobCard");
+        });
+
+        modelBuilder.Entity<JobCardActivityResponse>(entity =>
+        {
+            entity.HasKey(e => new { e.JobCardId, e.JobCardActivityId });
+
+            entity.ToTable("JobCardActivityResponse", "crm");
+
+            entity.HasOne(d => d.JobCardActivity).WithMany(p => p.JobCardActivityResponses)
+                .HasForeignKey(d => d.JobCardActivityId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardActivityResponse_JobCardActivity");
+
+            entity.HasOne(d => d.JobCard).WithMany(p => p.JobCardActivityResponses)
+                .HasForeignKey(d => d.JobCardId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardActivityResponse_JobCard");
+        });
+
+        modelBuilder.Entity<JobCardActivitySection>(entity =>
+        {
+            entity.ToTable("JobCardActivitySection", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(120);
+        });
+
+        modelBuilder.Entity<JobCardActivityStatus>(entity =>
+        {
+            entity.ToTable("JobCardActivityStatus", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<JobCardActivityWorkflow>(entity =>
+        {
+            entity.ToTable("JobCardActivityWorkflow", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.ExtendedActionTypeHandler).HasMaxLength(150);
+            entity.Property(e => e.ProcessTypeCode).HasMaxLength(20);
+            entity.Property(e => e.TypicalRoleType).HasMaxLength(50);
+
+            entity.HasOne(d => d.JobCardActivityWorkFlowAction).WithMany(p => p.JobCardActivityWorkflows)
+                .HasForeignKey(d => d.JobCardActivityWorkFlowActionId)
+                .HasConstraintName("FK_JobCardActivityWorkflow_JobCardActivityWorkflowAction");
+
+            entity.HasOne(d => d.JobCardType).WithMany(p => p.JobCardActivityWorkflows)
+                .HasForeignKey(d => d.JobCardTypeId)
+                .HasConstraintName("FK_JobCardActivityWorkflow_JobCardType");
+
+            entity.HasOne(d => d.Workflow).WithMany(p => p.JobCardActivityWorkflows)
+                .HasForeignKey(d => d.WorkflowId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardActivityWorkflow_Workflow");
+        });
+
+        modelBuilder.Entity<JobCardActivityWorkflowAction>(entity =>
+        {
+            entity.ToTable("JobCardActivityWorkflowAction", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(100);
         });
 
         modelBuilder.Entity<JobCardApproval>(entity =>
@@ -2166,6 +2339,36 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_JobCardOperatingTime_JobCardStatus");
         });
 
+        modelBuilder.Entity<JobCardResolutionType1>(entity =>
+        {
+            entity.ToTable("JobCardResolutionType1", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.ResolutionType).HasMaxLength(10);
+        });
+
+        modelBuilder.Entity<JobCardResolutionType2>(entity =>
+        {
+            entity.ToTable("JobCardResolutionType2", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.ResolutionType).HasMaxLength(10);
+        });
+
+        modelBuilder.Entity<JobCardResolutionType3>(entity =>
+        {
+            entity.ToTable("JobCardResolutionType3", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.ResolutionType).HasMaxLength(10);
+        });
+
         modelBuilder.Entity<JobCardStatus>(entity =>
         {
             entity.ToTable("JobCardStatus", "crm");
@@ -2204,6 +2407,50 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<JobCardWorkflow>(entity =>
+        {
+            entity.ToTable("JobCardWorkflow", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.CanEdit)
+                .HasMaxLength(10)
+                .IsFixedLength();
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.ExtendedActionTypeHandler).HasMaxLength(150);
+            entity.Property(e => e.ProcessTypeCode).HasMaxLength(20);
+            entity.Property(e => e.TypicalRoleType).HasMaxLength(50);
+
+            entity.HasOne(d => d.FromStatus).WithMany(p => p.JobCardWorkflowFromStatuses)
+                .HasForeignKey(d => d.FromStatusId)
+                .HasConstraintName("FK_JobCardWorkflow_JobCardStatus1");
+
+            entity.HasOne(d => d.JobCardType).WithMany(p => p.JobCardWorkflows)
+                .HasForeignKey(d => d.JobCardTypeId)
+                .HasConstraintName("FK_JobCardWorkflow_JobCardType");
+
+            entity.HasOne(d => d.JobCardWorkflowAction).WithMany(p => p.JobCardWorkflows)
+                .HasForeignKey(d => d.JobCardWorkflowActionId)
+                .HasConstraintName("FK_JobCardWorkflow_JobCardWorkflowAction");
+
+            entity.HasOne(d => d.ToStatus).WithMany(p => p.JobCardWorkflowToStatuses)
+                .HasForeignKey(d => d.ToStatusId)
+                .HasConstraintName("FK_JobCardWorkflow_JobCardStatus");
+
+            entity.HasOne(d => d.Workflow).WithMany(p => p.JobCardWorkflows)
+                .HasForeignKey(d => d.WorkflowId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardWorkflow_Workflow");
+        });
+
+        modelBuilder.Entity<JobCardWorkflowAction>(entity =>
+        {
+            entity.ToTable("JobCardWorkflowAction", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
