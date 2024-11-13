@@ -12,6 +12,9 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Folder Include="Infrastructure\Commands\JobCardActivity\" />
+      <Folder Include="Infrastructure\Handlers\JobCardActivity\" />
+      <Folder Include="Infrastructure\Queries\JobCardActivity\" />
       <Folder Include="Requests\" />
     </ItemGroup>
 
