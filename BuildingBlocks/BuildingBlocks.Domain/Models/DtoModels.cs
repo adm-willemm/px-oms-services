@@ -2383,3 +2383,244 @@ public class DailyStartEndTimeDto : BaseDtoType<DailyStartEndTimeDto, Entities.D
     public virtual RegionDto? Region { get; set; }
 
 }
+
+public class JobCardActivityDto : BaseDtoType<JobCardActivityDto, Entities.JobCardActivity>
+{
+    public Guid Id { get; set; }
+
+    public int JobCardTypeId { get; set; }
+
+    public string Description { get; set; } = null!;
+
+    public bool IsDeleted { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    [JsonIgnore]
+    public List<JobCardActivityItemDto> JobCardActivityItems { get; } = new List<JobCardActivityItemDto>();
+    [JsonIgnore]
+    public List<JobCardActivityResponseDto> JobCardActivityResponses { get; } = new List<JobCardActivityResponseDto>();
+
+    [JsonIgnore]
+    public JobCardTypeDto? JobCardType { get; set; }
+}
+
+public class JobCardActivitySectionDto : BaseDtoType<JobCardActivitySectionDto, Entities.JobCardActivitySection>
+{
+    public int Id { get; set; }
+
+    public Guid JobCardActivityId { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string Description { get; set; } = null!;
+
+    public int SortId { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    [JsonIgnore]
+    public List<JobCardActivityItemDto> JobCardActivityItems { get; } = new List<JobCardActivityItemDto>();
+}
+
+public class JobCardActivityItemDto : BaseDtoType<JobCardActivityItemDto, Entities.JobCardActivityItem>
+{
+    public Guid Id { get; set; }
+
+    public Guid JobCardActivityId { get; set; }
+
+    public int JobCardActivitySectionId { get; set; }
+
+    public string Description { get; set; } = null!;
+
+    public string ControlTypeName { get; set; } = null!;
+
+    public string ValueTypeName { get; set; } = null!;
+
+    public int Photos { get; set; }
+
+    public bool Madatory { get; set; }
+
+    public string BindTo { get; set; } = null!;
+
+    public int SortId { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    [JsonIgnore]
+    public JobCardActivityDto? JobCardActivity { get; set; }
+
+    [JsonIgnore]
+    public List<JobCardActivityItemResponseDto> JobCardActivityItemResponses { get; } = new List<JobCardActivityItemResponseDto>();
+
+    [JsonIgnore]
+    public JobCardActivitySectionDto? JobCardActivitySection { get; set; }
+}
+
+public class JobCardActivityItemResponseDto : BaseDtoType<JobCardActivityItemResponseDto, Entities.JobCardActivityItemResponse>
+{
+    public Guid Id { get; set; }
+
+    public Guid JobCardId { get; set; }
+
+    public Guid JobCardActivityItemId { get; set; }
+
+    public string ResponseValue { get; set; } = null!;
+
+    public bool? IsDeleted { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    [JsonIgnore]
+    public JobCardDto? JobCard { get; set; }
+    [JsonIgnore]
+    public JobCardActivityItemDto? JobCardActivityItem { get; set; }
+}
+
+public class JobCardActivityResponseDto : BaseDtoType<JobCardActivityResponseDto, Entities.JobCardActivityResponse>
+{
+    public Guid JobCardId { get; set; }
+
+    public Guid JobCardActivityId { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    [JsonIgnore]
+    public JobCardDto? JobCard { get; set; }
+
+    [JsonIgnore]
+    public JobCardActivityDto? JobCardActivity { get; set; }
+}
+
+public class JobCardActivityStatusDto : BaseDtoType<JobCardActivityStatusDto, Entities.JobCardActivityStatus>
+{
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string Description { get; set; } = null!;
+
+    public int SortId { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+}
+
+public class JobCardActivityWorkflowDto : BaseDtoType<JobCardActivityWorkflowDto, Entities.JobCardActivityWorkflow>
+{
+    public Guid Id { get; set; }
+
+    public Guid WorkflowId { get; set; }
+
+    public int? JobCardTypeId { get; set; }
+
+    public string? ProcessTypeCode { get; set; }
+
+    public string TypicalRoleType { get; set; } = null!;
+
+    public int FromStatusId { get; set; }
+
+    public int? JobCardActivityWorkFlowActionId { get; set; }
+
+    public int? ToStatusId { get; set; }
+
+    public bool RequireApproval { get; set; }
+
+    public bool CanEdit { get; set; }
+
+    public string ExtendedActionTypeHandler { get; set; } = null!;
+
+    public string Description { get; set; } = null!;
+
+    public int SortId { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+    [JsonIgnore]
+    public JobCardActivityWorkflowActionDto? JobCardActivityWorkFlowAction { get; set; }
+    [JsonIgnore]
+    public JobCardTypeDto? JobCardType { get; set; }
+    [JsonIgnore]
+    public WorkflowDto? Workflow { get; set; }
+}
+
+public class JobCardActivityWorkflowActionDto : BaseDtoType<JobCardActivityWorkflowActionDto, Entities.JobCardActivityWorkflowAction>
+{
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string Description { get; set; } = null!;
+
+    public int SortId { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    [JsonIgnore]
+    public List<JobCardActivityWorkflowDto> JobCardActivityWorkflows { get; } = new List<JobCardActivityWorkflowDto>();
+}
+
