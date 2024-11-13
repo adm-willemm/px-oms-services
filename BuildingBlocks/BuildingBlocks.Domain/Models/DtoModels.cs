@@ -2352,8 +2352,6 @@ public class TemplateNameDto : BaseDtoType<TemplateNameDto, Entities.TemplateNam
 
 public class DailyStartEndTimeDto : BaseDtoType<DailyStartEndTimeDto, Entities.DailyStartEndTime>
 {
-    public Guid Id { get; set; }
-
     public Guid PersonId { get; set; }
 
     public Guid RegionId { get; set; }
@@ -2366,21 +2364,10 @@ public class DailyStartEndTimeDto : BaseDtoType<DailyStartEndTimeDto, Entities.D
 
     public TimeSpan? EndTime { get; set; }
 
-    public bool IsDeleted { get; set; }
-
-    public bool IsActive { get; set; }
-
-    public DateTimeOffset Created { get; set; }
-
-    public Guid CreatedBy { get; set; }
-
-    public DateTimeOffset? Modified { get; set; }
-
-    public Guid? ModifiedBy { get; set; }
     [JsonIgnore]
-    public virtual PersonDto? Person { get; set; }
+    public PersonDto? Person { get; set; }
     [JsonIgnore]
-    public virtual RegionDto? Region { get; set; }
+    public RegionDto? Region { get; set; }
 
 }
 

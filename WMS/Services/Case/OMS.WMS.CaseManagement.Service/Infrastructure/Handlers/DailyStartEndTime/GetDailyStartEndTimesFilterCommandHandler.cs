@@ -16,12 +16,11 @@ public class GetDailyStartEndTimesCommandHandler : IRequestHandler<GetDailyStart
     {
         var data = await _dailyStartEndTimeService.GetDailyStartEndTimesAsync(query.pagination, query.Filter, cancellationToken);
         var result = data.EntityData;
-        var mappedData = result.Adapt<List<DailyStartEndTimeDto>>();
 
         return OMSResponse.CustomExistsResponse(
                     new
                     {
-                        Data = mappedData,
+                        Data = result,
                         CurrentPage = query.pagination.Page,
                         PageSize = query.pagination.PageSize,
                         OrderBy = query.pagination.SortBy,

@@ -132,6 +132,10 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                .Map(dest => dest.JobCardStatusChanges, src => src.JobCardStatusChanges)
                .Map(dest => dest.AssignedTo, src => src.AssignedTo);
 
+            TypeAdapterConfig<DailyStartEndTime, DailyStartEndTimeDto>
+                 .NewConfig()
+                 .Map(dest => dest.Id, src => src.Id).TwoWays();
+
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());
         }
