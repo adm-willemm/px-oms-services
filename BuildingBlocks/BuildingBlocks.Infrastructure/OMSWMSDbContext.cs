@@ -148,7 +148,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CourierDriver> CourierDrivers { get; set; }
 
-    public virtual DbSet<Currency> Currencies { get; set; }    
+    public virtual DbSet<Currency> Currencies { get; set; }
 
     public virtual DbSet<Designation> Designations { get; set; }
 
@@ -983,13 +983,37 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("CRMCaseWorkflow", "crm");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newsequentialid())");
-            entity.Property(e => e.Action).HasMaxLength(50);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-            entity.Property(e => e.StepName).HasMaxLength(50);
+            entity.Property(e => e.Description).HasMaxLength(150);
+            entity.Property(e => e.ExtendedActionTypeHandler).HasMaxLength(150);
+            entity.Property(e => e.ProcessTypeCode).HasMaxLength(20);
+            entity.Property(e => e.RequireApproval)
+                .IsRequired()
+                .HasDefaultValueSql("((1))");
+            entity.Property(e => e.TypicalRoleType).HasMaxLength(50);
+
+            entity.HasOne(d => d.CRMCaseType).WithMany(p => p.CRMCaseWorkflows)
+                .HasForeignKey(d => d.CRMCaseTypeId)
+                .HasConstraintName("FK_CRMCaseWorkflow_CRMCaseType");
 
             entity.HasOne(d => d.CRMCaseWorkFlowAction).WithMany(p => p.CRMCaseWorkflows)
                 .HasForeignKey(d => d.CRMCaseWorkFlowActionId)
-                .HasConstraintName("FK_CRMCaseWorkflow_CRMCaseWorkflowAction");
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseWorkflow_CRMCaseWorkflowAction1");
+
+            entity.HasOne(d => d.CRMRequestType).WithMany(p => p.CRMCaseWorkflows)
+                .HasForeignKey(d => d.CRMRequestTypeId)
+                .HasConstraintName("FK_CRMCaseWorkflow_CRMCaseRequestType");
+
+            entity.HasOne(d => d.FromStatus).WithMany(p => p.CRMCaseWorkflowFromStatuses)
+                .HasForeignKey(d => d.FromStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseWorkflow_CRMCaseStatus");
+
+            entity.HasOne(d => d.ToStatus).WithMany(p => p.CRMCaseWorkflowToStatuses)
+                .HasForeignKey(d => d.ToStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseWorkflow_CRMCaseStatus1");
 
             entity.HasOne(d => d.Workflow).WithMany(p => p.CRMCaseWorkflows)
                 .HasForeignKey(d => d.WorkflowId)
@@ -2312,6 +2336,10 @@ public partial class OMSWMSDbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_JobCardDocument_Document");
 
+            entity.HasOne(d => d.JobCardActivityItem).WithMany(p => p.JobCardDocuments)
+                .HasForeignKey(d => d.JobCardActivityItemId)
+                .HasConstraintName("FK_JobCardDocument_JobCardActivityItem");
+
             entity.HasOne(d => d.JobCard).WithMany(p => p.JobCardDocuments)
                 .HasForeignKey(d => d.JobCardId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -2389,6 +2417,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasIndex(e => e.JobCardStatusId, "IX_JobCardStatusChange_JobCardStatusId");
 
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.AssignedTo).WithMany(p => p.JobCardStatusChanges)
+                .HasForeignKey(d => d.AssignedToId)
+                .HasConstraintName("FK_JobCardStatusChange_Person");
 
             entity.HasOne(d => d.JobCard).WithMany(p => p.JobCardStatusChanges)
                 .HasForeignKey(d => d.JobCardId)

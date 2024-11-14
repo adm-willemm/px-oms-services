@@ -25,5 +25,7 @@ public partial class CRMCaseRequestType
 
     public virtual ICollection<CRMCaseServiceRequestCategoryMap> CRMCaseServiceRequestCategoryMaps { get; } = new List<CRMCaseServiceRequestCategoryMap>();
 
+    public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflows { get; } = new List<CRMCaseWorkflow>();
+
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 }
