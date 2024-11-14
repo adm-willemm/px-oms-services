@@ -1,0 +1,2 @@
+﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCardActivityResponse;
+public record UpdateJobCardActivityResponseCommand(JobCardActivityResponseInputModel model) : IRequest<OMSResponse>;
