@@ -4,6 +4,7 @@ using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Company.Data.Filters;
 using OMS.WMS.Data;
+using System.Collections.Generic;
 using System.Linq.Expressions;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
@@ -32,6 +33,8 @@ public class RegionService : IRegionService
                                 query => query.ExtendRegionsIncludes(),
                                 pagination.SortBy, token);
     }
+    public async Task<IEnumerable<Region>> GetAllActiveRegions()
+        => await _regionRepository.GetAsync(filter: e => e.IsActive);
 
     private static Expression<Func<Region, bool>> BuildFilterParams(GetRegionsFilter filter)
     {

@@ -1333,4 +1333,11 @@ public class LookupController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
+    [HttpGet, Route("GetAllActiveRegions")]
+    public async Task<IActionResult> GetAllActiveRegions()
+    {
+        var response = await _mediator.Send(new GetAllActiveRegionQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
 }
