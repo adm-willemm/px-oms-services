@@ -25,5 +25,9 @@ public partial class CRMCaseStatus
 
     public virtual ICollection<CRMCaseStatusChange> CRMCaseStatusChanges { get; } = new List<CRMCaseStatusChange>();
 
+    public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflowFromStatuses { get; } = new List<CRMCaseWorkflow>();
+
+    public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflowToStatuses { get; } = new List<CRMCaseWorkflow>();
+
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 }

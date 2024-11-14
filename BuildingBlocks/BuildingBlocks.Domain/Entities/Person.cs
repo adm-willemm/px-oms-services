@@ -89,6 +89,8 @@ public partial class Person
 
     public virtual Gender Gender { get; set; } = null!;
 
+    public virtual ICollection<JobCardStatusChange> JobCardStatusChanges { get; } = new List<JobCardStatusChange>();
+
     public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
 
     public virtual ICollection<StockTicketApprovalEvidence> StockTicketApprovalEvidences { get; } = new List<StockTicketApprovalEvidence>();
