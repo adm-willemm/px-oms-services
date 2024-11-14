@@ -27,9 +27,12 @@ public interface IJobCardActivityService
     Task<JobCardActivityResponse> CreateJobCardActivityResponsesAsync(JobCardActivityResponseInputModel model);
 
     Task<bool> UpdateJobCardActivityResponsesAsync(JobCardActivityResponseInputModel model);
-    
 
     #endregion
 
+    #region Job Card Activity Item Responses
 
+    Task<IEnumerable<JobCardActivityItemResponse>> GetJobCardActivityItemResponsesByJobCardIdAsync(Guid Id);
+
+    #endregion
 }

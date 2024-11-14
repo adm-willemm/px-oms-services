@@ -27,6 +27,7 @@ public sealed class JobCardActivityService : IJobCardActivityService
     private readonly IRepositoryService<JobCardActivity> _jobCardActivityRepository;
     private readonly IRepositoryService<JobCardActivityItem> _jobCardActivityItemRepository;
     private readonly IRepositoryService<JobCardActivityResponse> _jobCardActivityResponseRepository;
+    private readonly IRepositoryService<JobCardActivityItemResponse> _jobCardActivityItemResponseRepository;
     private readonly IRepositoryService<Person> _personRepository;
     private readonly IEmailService _emailService;
     private readonly AppSettings _appSettingsConfig;
@@ -34,12 +35,14 @@ public sealed class JobCardActivityService : IJobCardActivityService
 
 
     public JobCardActivityService(OMSWMSDbContext context, IRepositoryService<JobCardActivity> jobCardActivityRepository, IRepositoryService<JobCardActivityItem> jobCardActivityItemRepository,
-        IRepositoryService<JobCardActivityResponse> jobCardActivityResponseRepository, IRepositoryService<Person> personRepository, IEmailService emailService, IOptions<AppSettings> appSettingsConfig)
+        IRepositoryService<JobCardActivityResponse> jobCardActivityResponseRepository, IRepositoryService<JobCardActivityItemResponse> jobCardActivityItemResponseRepository,
+        IRepositoryService<Person> personRepository, IEmailService emailService, IOptions<AppSettings> appSettingsConfig)
     {
         _context = context;
         _jobCardActivityRepository = jobCardActivityRepository;
         _jobCardActivityItemRepository = jobCardActivityItemRepository;
         _jobCardActivityResponseRepository = jobCardActivityResponseRepository;
+        _jobCardActivityItemResponseRepository = jobCardActivityItemResponseRepository;
         _personRepository = personRepository;
         _emailService = emailService;
         _appSettingsConfig = appSettingsConfig.Value;
@@ -75,9 +78,10 @@ public sealed class JobCardActivityService : IJobCardActivityService
         {
             try
             {
-                //Add Activity Re
+                //Add Job Card Activity Response
                 await _context.JobCardActivityResponses.AddAsync(new JobCardActivityResponse { JobCardId = model.JobCardId, JobCardActivityId = model.JobCardActivityId, Created = model.Created, CreatedBy = model.CreatedBy });
 
+                //Add Job Card Activity Item Responses
                 foreach (var activityItemResponse in model.JobCardActivityItemResponses)
                 {
                     await _context.JobCardActivityItemResponses.AddAsync(
@@ -128,6 +132,10 @@ public sealed class JobCardActivityService : IJobCardActivityService
         }
         return updated;
     }
+
+    public async Task<IEnumerable<JobCardActivityItemResponse>> GetJobCardActivityItemResponsesByJobCardIdAsync(Guid Id)
+      => await _jobCardActivityItemResponseRepository.GetAsync(filter => filter.IsActive && filter.JobCardId == Id,
+                                    query => query.Include(e => e.JobCardActivityItem));
 
     #endregion
 

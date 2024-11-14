@@ -3,6 +3,7 @@ using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.DailyStartEndTime;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCardActivityResponse;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.DailyStartEndTime;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardActivity;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardActivityItemResponse;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
 using OMS.WMS.Company.Service.Query.Company;
@@ -54,6 +55,18 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         public async Task<IActionResult> UpdateJobCardActivityResponses([FromBody] JobCardActivityResponseInputModel request)
         {
             var data = await _mediator.Send(new UpdateJobCardActivityResponseCommand(request));
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        /// <summary>
+        /// Get a Job Card Activity Item Responses By Job Card Id.
+        /// </summary>
+        /// <param name="Id">The ID of Job Card.</param>
+        /// <returns>The Job Card Activity Item Responses.</returns>
+        [HttpGet("GetJobCardActivityItemResponsesByJobCardId/{id}")]
+        public async Task<IActionResult> GetJobCardActivityItemResponsesByJobCardId(Guid id)
+        {
+            var data = await _mediator.Send(new GetJobCardActivityItemResponsesByJobCardIdQuery(id));
             return StatusCode(data.ResponseCode, data);
         }
     }

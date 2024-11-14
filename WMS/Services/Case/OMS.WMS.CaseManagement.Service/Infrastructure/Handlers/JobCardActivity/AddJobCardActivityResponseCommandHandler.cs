@@ -26,8 +26,8 @@ public class AddJobCardActivityResponseCommandHandler : IRequestHandler<AddJobCa
         command.model.Created = DateTimeOffset.Now;
         command.model.Modified = DateTimeOffset.Now;
 
-        var team = await _jobCardActivityService.CreateJobCardActivityResponsesAsync(command.model);
-        return OMSResponse.SuccessResponse(team);
+        var response = await _jobCardActivityService.CreateJobCardActivityResponsesAsync(command.model);
+        return OMSResponse.SuccessResponse(response);
     }
 }
 
