@@ -48,12 +48,12 @@ public sealed class JobCardActivityService : IJobCardActivityService
     public async Task<JobCardActivity?> GetJobCardActivityByIdAsync(Guid Id) 
         => await _jobCardActivityRepository.GetByKeyAsync(
                                     filter => filter.IsActive && filter.Id == Id,
-                                    query => query.Include(e => e.JobCardType).Include(e => e.JobCardActivityItems));
+                                    query => query.Include(e => e.JobCardType).Include(e => e.JobCardActivityItems).ThenInclude(e => e.JobCardActivitySection));
 
     public async Task<JobCardActivity?> GetJobCardActivityByJobCardTypeIdAsync(int Id)
         => await _jobCardActivityRepository.GetByKeyAsync(
                                     filter => filter.IsActive && filter.JobCardTypeId == Id,
-                                    query => query.Include(e => e.JobCardType).Include(e => e.JobCardActivityItems));
+                                    query => query.Include(e => e.JobCardType).Include(e => e.JobCardActivityItems).ThenInclude(e => e.JobCardActivitySection));
 
     public async Task<IEnumerable<JobCardActivityItem>> GetJobCardActivityItemsByJobCardActivityIdAsync(Guid Id)
       => await _jobCardActivityItemRepository.GetAsync(filter => filter.IsActive && filter.JobCardActivityId == Id,
