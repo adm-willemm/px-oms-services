@@ -15,8 +15,7 @@ public class GetDailyStartEndTimeByIdCommandHandler : IRequestHandler<GetDailySt
     public async Task<OMSResponse> Handle(GetDailyStartEndTimeByIdQuery query, CancellationToken cancellationToken)
     {
         var data = await _dailyStartEndTimeService.GetDailyStartEndTimeByIdAsync(query.Id);
-        var mappedData = data?.Adapt<DailyStartEndTimeDto>();
-        return OMSResponse.CustomExistsResponse(mappedData);
+        return OMSResponse.CustomExistsResponse(data);
     }
 }
 
