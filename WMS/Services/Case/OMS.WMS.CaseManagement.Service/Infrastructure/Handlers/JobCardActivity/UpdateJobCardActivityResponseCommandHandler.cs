@@ -16,8 +16,8 @@ public class UpdateJobCardActivityResponseCommandHandler : IRequestHandler<Updat
 
         var jobCardActivityResponse = await _jobCardActivityService.VerifyJobCardActivityResponseExistsAsync(command.model.JobCardId, command.model.JobCardActivityId);
 
-        if (jobCardActivityResponse)
-            return OMSResponse.RecordExistsConflictResponse(jobCardActivityResponse, "Job Card Activity already exists!");
+        if (jobCardActivityResponse == false)
+            return OMSResponse.RecordExistsConflictResponse(jobCardActivityResponse, "Job Card Activity Response does not exists!");
 
         command.model.Modified = DateTimeOffset.Now;
 
