@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OMS.WMS.CaseManagement.Service.Service
 {
-    public class JobCardActivityStatusServices : IJobCardActivityStatusRepository
+    public class JobCardActivityStatusServices : IJobCardActivityStatusService
     {
         private readonly IRepositoryService<JobCardActivityStatus> _jobCardActivityStatus;
         public JobCardActivityStatusServices(IRepositoryService<JobCardActivityStatus> jobCardActivityStatus)

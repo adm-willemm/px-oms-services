@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace OMS.WMS.CaseManagement.Service.Contract
 {
-    public interface IJobCardActivityStatusRepository
+    public interface IJobCardActivityStatusService
     {
         Task<IEnumerable<JobCardActivityStatus>> GetAllAsync();
         Task<IEnumerable<JobCardActivityStatus>> GetAllActiveAsync();

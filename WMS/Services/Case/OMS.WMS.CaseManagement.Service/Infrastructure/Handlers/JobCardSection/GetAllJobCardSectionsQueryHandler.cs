@@ -9,16 +9,16 @@ namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.JobCardSection
 {
     public class GetAllJobCardSectionsQueryHandler : IRequestHandler<GetAllJobCardSectionsQuery, OMSResponse>
     {
-        private readonly IJobCardSectionRepository _jobCardSectionRepository;
+        private readonly IJobCardSectionService _jobCardSectionService;
 
-        public GetAllJobCardSectionsQueryHandler(IJobCardSectionRepository jobCardSectionRepository)
+        public GetAllJobCardSectionsQueryHandler(IJobCardSectionService jobCardSectionService)
         {
-            _jobCardSectionRepository = jobCardSectionRepository;
+            _jobCardSectionService = jobCardSectionService;
         }
 
         public async Task<OMSResponse> Handle(GetAllJobCardSectionsQuery request, CancellationToken cancellationToken)
         {
-            var data = await _jobCardSectionRepository.GetAllAsync();
+            var data = await _jobCardSectionService.GetAllAsync();
 
             return OMSResponse.SuccessResponse(data);
         }

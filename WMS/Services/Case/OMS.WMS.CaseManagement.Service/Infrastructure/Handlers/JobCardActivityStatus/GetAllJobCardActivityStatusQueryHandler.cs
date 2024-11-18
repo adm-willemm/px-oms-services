@@ -9,15 +9,15 @@ namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.JobCardActivity
 {
     public class GetAllJobCardActivityStatusQueryHandler : IRequestHandler<GetAllJobCardActivityStatusQuery, OMSResponse>
     {
-        private readonly IJobCardActivityStatusRepository _jobCardActivityStatusRepository;
+        private readonly IJobCardActivityStatusService _jobCardActivityStatusService;
 
-        public GetAllJobCardActivityStatusQueryHandler(IJobCardActivityStatusRepository jobCardActivityStatusRepository)
+        public GetAllJobCardActivityStatusQueryHandler(IJobCardActivityStatusService jobCardActivityStatusService)
         {
-            _jobCardActivityStatusRepository = jobCardActivityStatusRepository;
+            _jobCardActivityStatusService = jobCardActivityStatusService;
         }
         public async Task<OMSResponse> Handle(GetAllJobCardActivityStatusQuery request, CancellationToken cancellationToken)
         {
-            var data = await _jobCardActivityStatusRepository.GetAllActiveAsync();
+            var data = await _jobCardActivityStatusService.GetAllActiveAsync();
 
             return OMSResponse.SuccessResponse(data);
         }

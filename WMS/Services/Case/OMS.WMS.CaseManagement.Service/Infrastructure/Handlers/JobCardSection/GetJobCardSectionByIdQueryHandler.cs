@@ -10,16 +10,16 @@ namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.JobCardSection
 {
     public class GetJobCardSectionByIdQueryHandler : IRequestHandler<GetJobCardSectionByIdQuery, OMSResponse>
     {
-        private readonly IJobCardSectionRepository _jobCardSectionRepository;
+        private readonly IJobCardSectionService _jobCardSectionService;
 
-        public GetJobCardSectionByIdQueryHandler(IJobCardSectionRepository jobCardSectionRepository)
+        public GetJobCardSectionByIdQueryHandler(IJobCardSectionService jobCardSectionService)
         {
-            _jobCardSectionRepository = jobCardSectionRepository;
+            _jobCardSectionService = jobCardSectionService;
         }
 
         public async Task<OMSResponse> Handle(GetJobCardSectionByIdQuery request, CancellationToken cancellationToken)
         {
-            var data = await _jobCardSectionRepository.GetByIdAsync(request.Id);
+            var data = await _jobCardSectionService.GetByIdAsync(request.Id);
 
             if (data == null)
                 return OMSResponse.CustomResponse(false, null, "Job card section was not found");
