@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardSection.Handlers
+namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.JobCardSection.Handlers
 {
     public class GetAllActiveJobCardSectionsQueryHandler : IRequestHandler<GetAllActiveJobCardSectionsQuery, OMSResponse>
     {
@@ -17,7 +17,8 @@ namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardSection.H
         }
         public async Task<OMSResponse> Handle(GetAllActiveJobCardSectionsQuery request, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            var data = await _jobCardSectionRepository.GetAllActiveAsync();
+            return OMSResponse.SuccessResponse(data);
         }
     }
 }

@@ -32,6 +32,7 @@ using OMS.WMS.CaseManagement.Api.Filters;
 using OMS.WMS.CaseManagement.Api.Mapping;
 using OMS.WMS.Email.Service.Core.Interfaces;
 using OMS.WMS.Email.Service.Core.Implementation;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardSection.Queries;
 
 public class StartUp
 {
@@ -87,6 +88,7 @@ public class StartUp
         services.AddScoped<IEmailService, EmailService>();
         services.AddScoped<IDailyStartEndTimeService, DailyStartEndTimeService>(); 
         services.AddScoped<IJobCardActivityService, JobCardActivityService>();
+        services.AddScoped<IJobCardSectionRepository, JobCardSectionsServices>();
 
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         services.AddEndpointsApiExplorer();

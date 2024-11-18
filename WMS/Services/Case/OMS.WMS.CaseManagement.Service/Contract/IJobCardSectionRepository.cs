@@ -8,8 +8,8 @@ namespace OMS.WMS.CaseManagement.Service.Contract
 {
     public interface IJobCardSectionRepository
     {
-        Task<JobCardActivitySection> GetAllAsync();
-        Task<JobCardActivitySection> GetAllActiveAsync();
-        Task<JobCardActivitySection> GetByIdAsync(string jobId);
+        Task<IEnumerable<JobCardActivitySection>> GetAllAsync();
+        Task<IEnumerable<JobCardActivitySection>> GetAllActiveAsync();
+        Task<IEnumerable<JobCardActivitySection>> GetByIdAsync(int jobId);
     }
 }
