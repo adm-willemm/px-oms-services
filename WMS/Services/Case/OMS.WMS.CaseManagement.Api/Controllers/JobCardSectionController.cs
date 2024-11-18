@@ -1,7 +1,7 @@
 ﻿using MapsterMapper;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardSection.Queries;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardSection;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {

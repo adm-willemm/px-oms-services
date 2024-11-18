@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardSection.Queries
+namespace OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardSection
 {
     public record class GetAllActiveJobCardSectionsQuery : IRequest<OMSResponse>;
 }

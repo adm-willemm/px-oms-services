@@ -1,11 +1,11 @@
-﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardSection.Queries;
+﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardSection;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.JobCardSection.Handlers
+namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.JobCardSection
 {
     public class GetAllJobCardSectionsQueryHandler : IRequestHandler<GetAllJobCardSectionsQuery, OMSResponse>
     {
