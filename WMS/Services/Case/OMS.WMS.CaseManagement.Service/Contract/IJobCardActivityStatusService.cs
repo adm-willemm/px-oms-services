@@ -10,6 +10,6 @@ namespace OMS.WMS.CaseManagement.Service.Contract
     {
         Task<IEnumerable<JobCardActivityStatus>> GetAllAsync();
         Task<IEnumerable<JobCardActivityStatus>> GetAllActiveAsync();
-        Task<IEnumerable<JobCardActivityStatus>> GetByIdAsync(int jobId);
+        Task<JobCardActivityStatus> GetByIdAsync(int jobId);
     }
 }

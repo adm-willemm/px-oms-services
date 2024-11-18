@@ -1,4 +1,6 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Data;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,24 +10,24 @@ namespace OMS.WMS.CaseManagement.Service.Service
 {
     public class JobCardActivityStatusServices : IJobCardActivityStatusService
     {
-        private readonly IRepositoryService<JobCardActivityStatus> _jobCardActivityStatus;
-        public JobCardActivityStatusServices(IRepositoryService<JobCardActivityStatus> jobCardActivityStatus)
+        private readonly OMSWMSDbContext _context;
+        public JobCardActivityStatusServices(OMSWMSDbContext context)
         {
-            _jobCardActivityStatus = jobCardActivityStatus;
+            _context = context;
         }
         public async Task<IEnumerable<JobCardActivityStatus>> GetAllActiveAsync()
         {
-            return await _jobCardActivityStatus.GetAsync(x => x.IsActive);
+            return await _context.JobCardActivityStatuses.Where(x => x.IsActive).ToListAsync();
         }
 
         public async Task<IEnumerable<JobCardActivityStatus>> GetAllAsync()
         {
-            return await _jobCardActivityStatus.GetAsync(x => x.SortId > 0);
+            return await _context.JobCardActivityStatuses.ToListAsync();
         }
 
-        public async Task<IEnumerable<JobCardActivityStatus>> GetByIdAsync(int jobId)
+        public async Task<JobCardActivityStatus> GetByIdAsync(int jobId)
         {
-            return await _jobCardActivityStatus.GetAsync(x => x.Id == jobId);
+            return await _context.JobCardActivityStatuses.FirstOrDefaultAsync(x => x.Id == jobId);
         }
     }
 }

@@ -1,4 +1,6 @@
-﻿using OMS.WMS.Data;
+﻿using BuildingBlocks.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
+using OMS.WMS.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,28 +11,25 @@ namespace OMS.WMS.CaseManagement.Service.Service
 {
     public class JobCardSectionsServices : IJobCardSectionService
     {
-        private readonly IRepositoryService<JobCardActivitySection> _jobCardActivitySection;
+        private readonly OMSWMSDbContext _context;
 
-        public JobCardSectionsServices(IRepositoryService<JobCardActivitySection> jobCardActivitySection)
+        public JobCardSectionsServices(OMSWMSDbContext context)
         {
-            _jobCardActivitySection = jobCardActivitySection;
+            _context = context;
         }
         public async Task<IEnumerable<JobCardActivitySection>> GetAllActiveAsync()
         {
-            var data = await _jobCardActivitySection.GetAsync(x => x.IsActive);
-            return data;
+            return await _context.JobCardActivitySections.Include(x => x.JobCardActivityItems).Where(x => x.IsActive).ToListAsync();
         }
 
         public async Task<IEnumerable<JobCardActivitySection>> GetAllAsync()
         {
-            var data = await _jobCardActivitySection.GetAsync(x => x.SortId > 0);
-            return data;
+            return await _context.JobCardActivitySections.Include(x => x.JobCardActivityItems).ToListAsync();
         }
 
-        public async Task<IEnumerable<JobCardActivitySection>> GetByIdAsync(int jobId)
+        public async Task<JobCardActivitySection> GetByIdAsync(int jobId)
         {
-            var data = await _jobCardActivitySection.GetAsync(x => x.Id == jobId);
-            return data;
+            return await _context.JobCardActivitySections.Include(x => x.JobCardActivityItems).FirstOrDefaultAsync(x => x.Id == jobId);
         }
     }
 }
