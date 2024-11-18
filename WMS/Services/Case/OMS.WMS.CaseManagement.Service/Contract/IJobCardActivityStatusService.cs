@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OMS.WMS.CaseManagement.Service.Contract
+{
+    public interface IJobCardActivityStatusService
+    {
+        Task<IEnumerable<JobCardActivityStatus>> GetAllAsync();
+        Task<IEnumerable<JobCardActivityStatus>> GetAllActiveAsync();
+        Task<JobCardActivityStatus> GetByIdAsync(int jobId);
+    }
+}
