@@ -150,6 +150,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Currency> Currencies { get; set; }
 
+    public virtual DbSet<DailyStartEndTime> DailyStartEndTimes { get; set; }
+
     public virtual DbSet<Designation> Designations { get; set; }
 
     public virtual DbSet<Device> Devices { get; set; }
@@ -199,6 +201,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<JobCardActivityItem> JobCardActivityItems { get; set; }
 
     public virtual DbSet<JobCardActivityItemResponse> JobCardActivityItemResponses { get; set; }
+
+    public virtual DbSet<JobCardActivityItemResponseDocument> JobCardActivityItemResponseDocuments { get; set; }
 
     public virtual DbSet<JobCardActivityResponse> JobCardActivityResponses { get; set; }
 
@@ -402,10 +406,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Workflow> Workflows { get; set; }
 
-    public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
-
-    public virtual DbSet<DailyStartEndTime> DailyStartEndTimes { get; set; }
-
+    public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }    
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AccountingPeriod>(entity =>
@@ -1618,7 +1619,26 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });        
+        });
+
+        modelBuilder.Entity<DailyStartEndTime>(entity =>
+        {
+            entity.ToTable("DailyStartEndTime", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.CurrentDate).HasColumnType("date");
+            entity.Property(e => e.VehicleRegNo).HasMaxLength(30);
+
+            entity.HasOne(d => d.Person).WithMany(p => p.DailyStartEndTimes)
+                .HasForeignKey(d => d.PersonId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_DailyStartEndTime_Person");
+
+            entity.HasOne(d => d.Region).WithMany(p => p.DailyStartEndTimes)
+                .HasForeignKey(d => d.RegionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_DailyStartEndTime_Region");
+        });
 
         modelBuilder.Entity<Designation>(entity =>
         {
@@ -2172,6 +2192,23 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.JobCardId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_JobCardActivityItemResponse_JobCard");
+        });
+
+        modelBuilder.Entity<JobCardActivityItemResponseDocument>(entity =>
+        {
+            entity.ToTable("JobCardActivityItemResponseDocument", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+
+            entity.HasOne(d => d.Document).WithMany(p => p.JobCardActivityItemResponseDocuments)
+                .HasForeignKey(d => d.DocumentId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardActivityItemResponseDocument_Document");
+
+            entity.HasOne(d => d.JobCardActivityItemResponse).WithMany(p => p.JobCardActivityItemResponseDocuments)
+                .HasForeignKey(d => d.JobCardActivityItemResponseId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_JobCardActivityItemResponseDocument_JobCardActivityItemResponse");
         });
 
         modelBuilder.Entity<JobCardActivityResponse>(entity =>
@@ -4068,26 +4105,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });
-
-        modelBuilder.Entity<DailyStartEndTime>(entity =>
-        {
-            entity.ToTable("DailyStartEndTime", "crm");
-
-            entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.CurrentDate).HasColumnType("date");
-            entity.Property(e => e.VehicleRegNo).HasMaxLength(30);
-
-            entity.HasOne(d => d.Person).WithMany(p => p.DailyStartEndTimes)
-                .HasForeignKey(d => d.PersonId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_DailyStartEndTime_Person");
-
-            entity.HasOne(d => d.Region).WithMany(p => p.DailyStartEndTimes)
-                .HasForeignKey(d => d.RegionId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_DailyStartEndTime_Region");
-        });
+        });        
 
         OnModelCreatingPartial(modelBuilder);
     }

@@ -28,4 +28,6 @@ public partial class JobCardActivityItemResponse
     public virtual JobCard JobCard { get; set; } = null!;
 
     public virtual JobCardActivityItem JobCardActivityItem { get; set; } = null!;
+
+    public virtual ICollection<JobCardActivityItemResponseDocument> JobCardActivityItemResponseDocuments { get; } = new List<JobCardActivityItemResponseDocument>();
 }

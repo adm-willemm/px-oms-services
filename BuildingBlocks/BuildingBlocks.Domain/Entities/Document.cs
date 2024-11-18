@@ -57,5 +57,7 @@ public partial class Document
 
     public virtual DocumentType DocumentType { get; set; } = null!;
 
+    public virtual ICollection<JobCardActivityItemResponseDocument> JobCardActivityItemResponseDocuments { get; } = new List<JobCardActivityItemResponseDocument>();
+
     public virtual ICollection<JobCardDocument> JobCardDocuments { get; } = new List<JobCardDocument>();
 }
