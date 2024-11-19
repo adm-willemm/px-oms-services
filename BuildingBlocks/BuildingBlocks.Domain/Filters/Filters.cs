@@ -91,6 +91,8 @@ public class GetStockTicketWorkflowsFilter
 public class GetCRMCaseWorkflowsFilter
 {
     public Guid? WorkflowId { get; set; } = null;
+
+    public int? CRMCaseTypeId { get; set; } = null;
     public int? CRMRequestTypeId { get; set; } = null;
     public bool? IsActive { get; set; } = null;
     public string TryMatch { get; set; } = "";
@@ -104,19 +106,44 @@ public class GetCRMCaseWorkflowsFilter
 
     public int? ToStatusId { get; set; } = null;
 
+    public string TypicalRoleType { get; set; } = "";
+
+    public int? CRMCaseWorkFlowActionId { get; set; } = null;
+
+    public string Description { get; set; } = "";
+
+    public string ExtendedActionTypeHandler { get; set; } = "";
+
+    public bool? RequireApproval { get; set; } = null;
+
+    public bool? WriteTransaction { get; set; } = null;
+
+    public bool? CanEdit { get; set; } = null;
+
+    public string ProcessTypeCode { get; set; } = "";
+
 
     public bool MustApplyFilter()
     {
         return
             this.WorkflowId.HasValue && (this.WorkflowId.Value != null) ||
+            this.CRMCaseTypeId.HasValue && (this.CRMCaseTypeId.Value != null) ||
             this.CRMRequestTypeId.HasValue && (this.CRMRequestTypeId.Value != null) ||
+            this.CRMCaseWorkFlowActionId.HasValue && (this.CRMCaseWorkFlowActionId.Value != null) ||
              this.FromStatusId.HasValue && (this.FromStatusId.Value != null) ||
               this.CompanyId.HasValue && (this.CompanyId.Value != null) ||
                this.ToStatusId.HasValue && (this.ToStatusId.Value != null) ||
             this.IsActive.HasValue ||
+            this.RequireApproval.HasValue ||
+            this.WriteTransaction.HasValue ||
+            this.CanEdit.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.StepName) ||
-            !string.IsNullOrEmpty(this.Action);
+            !string.IsNullOrEmpty(this.Action) ||
+             !string.IsNullOrEmpty(this.ProcessTypeCode) ||
+            !string.IsNullOrEmpty(this.Description) ||
+            !string.IsNullOrEmpty(this.ExtendedActionTypeHandler) ||
+            !string.IsNullOrEmpty(this.TypicalRoleType);
     }
 }
 
