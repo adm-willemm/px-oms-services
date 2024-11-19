@@ -708,6 +708,7 @@ public class CRMTeamDto : BaseDtoType<CRMTeamDto, Entities.CRMTeam>
 
     public IList<CRMCaseAssignedToTeamDto> CRMCaseAssignedToTeams { get; set; } = new List<CRMCaseAssignedToTeamDto>();
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
+    public IList<DailyStartEndTimeDto> DaylyStartEndTimes { get; set; } = new List<DailyStartEndTimeDto>();
 }
 public class DesignationDto : BaseDtoReferenceType<DesignationDto, Entities.Designation>
 {
@@ -2355,6 +2356,7 @@ public class DailyStartEndTimeDto : BaseDtoType<DailyStartEndTimeDto, Entities.D
     public Guid PersonId { get; set; }
 
     public Guid RegionId { get; set; }
+    public Guid CRMTeamId { get; set; }
 
     public string VehicleRegNo { get; set; } = null!;
 
@@ -2368,6 +2370,8 @@ public class DailyStartEndTimeDto : BaseDtoType<DailyStartEndTimeDto, Entities.D
     public PersonDto? Person { get; set; }
     [JsonIgnore]
     public RegionDto? Region { get; set; }
+    [JsonIgnore]
+
 
 }
 
@@ -2627,7 +2631,7 @@ public class JobCardWorkflowDto : BaseDtoType<JobCardWorkflowDto, Entities.JobCa
     public bool CanEdit { get; set; }
     public string ExtendedActionTypeHandler { get; set; } = null!;
     public string Description { get; set; } = null!;
-    public int SortId { get; set; }
+    public int SortId { get; set; }    
 
     [JsonIgnore]
     public JobCardStatusDto? FromStatus { get; set; }
