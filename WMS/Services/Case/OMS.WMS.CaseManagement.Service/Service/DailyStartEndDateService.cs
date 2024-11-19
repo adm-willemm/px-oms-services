@@ -177,6 +177,16 @@ public sealed class DailyStartEndTimeService : IDailyStartEndTimeService
             }
         }
 
+        if (filter.StartTime.HasValue)
+        {
+            predicate = predicate.And(e => e.StartTime == filter.StartTime.Value);
+        }
+
+        if (filter.EndTime.HasValue)
+        {
+            predicate = predicate.And(e => e.EndTime == filter.EndTime.Value);
+        }
+
         return predicate;
     }
 
