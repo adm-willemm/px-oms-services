@@ -11,6 +11,8 @@ public partial class DailyStartEndTime
 
     public Guid RegionId { get; set; }
 
+    public Guid? CRMTeamId { get; set; }
+
     public string VehicleRegNo { get; set; } = null!;
 
     public DateTime CurrentDate { get; set; }
@@ -30,6 +32,8 @@ public partial class DailyStartEndTime
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual CRMTeam? CRMTeam { get; set; }
 
     public virtual Person Person { get; set; } = null!;
 

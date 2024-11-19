@@ -25,5 +25,7 @@ public partial class CRMTeam
 
     public virtual ICollection<CRMCaseAssignedToTeam> CRMCaseAssignedToTeams { get; } = new List<CRMCaseAssignedToTeam>();
 
+    public virtual ICollection<DailyStartEndTime> DailyStartEndTimes { get; } = new List<DailyStartEndTime>();
+
     public virtual ICollection<Person> People { get; } = new List<Person>();
 }
