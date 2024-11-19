@@ -406,7 +406,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<Workflow> Workflows { get; set; }
 
-    public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }    
+    public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AccountingPeriod>(entity =>
@@ -1629,6 +1629,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.CurrentDate).HasColumnType("date");
             entity.Property(e => e.VehicleRegNo).HasMaxLength(30);
 
+            entity.HasOne(d => d.CRMTeam).WithMany(p => p.DailyStartEndTimes)
+                .HasForeignKey(d => d.CRMTeamId)
+                .HasConstraintName("FK_DailyStartEndTime_CRMTeam");
+
             entity.HasOne(d => d.Person).WithMany(p => p.DailyStartEndTimes)
                 .HasForeignKey(d => d.PersonId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -2491,6 +2495,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.ExtendedActionTypeHandler).HasMaxLength(150);
             entity.Property(e => e.ProcessTypeCode).HasMaxLength(20);
             entity.Property(e => e.TypicalRoleType).HasMaxLength(50);
+            entity.Property(e => e.WriteTransaction).HasDefaultValueSql("((0))");
 
             entity.HasOne(d => d.FromStatus).WithMany(p => p.JobCardWorkflowFromStatuses)
                 .HasForeignKey(d => d.FromStatusId)

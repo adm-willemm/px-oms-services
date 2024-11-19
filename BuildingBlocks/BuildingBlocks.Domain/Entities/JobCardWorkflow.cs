@@ -23,6 +23,8 @@ public partial class JobCardWorkflow
 
     public bool RequireApproval { get; set; }
 
+    public bool? WriteTransaction { get; set; }
+
     public string CanEdit { get; set; } = null!;
 
     public string ExtendedActionTypeHandler { get; set; } = null!;
