@@ -2369,8 +2369,7 @@ public class DailyStartEndTimeDto : BaseDtoType<DailyStartEndTimeDto, Entities.D
     [JsonIgnore]
     public PersonDto? Person { get; set; }
     [JsonIgnore]
-    public RegionDto? Region { get; set; }
-    [JsonIgnore]
+    public RegionDto? Region { get; set; }    
 
 
 }
