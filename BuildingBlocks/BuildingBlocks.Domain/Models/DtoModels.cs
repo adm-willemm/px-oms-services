@@ -2610,4 +2610,40 @@ public class JobCardActivityWorkflowActionDto : BaseDtoType<JobCardActivityWorkf
     [JsonIgnore]
     public List<JobCardActivityWorkflowDto> JobCardActivityWorkflows { get; } = new List<JobCardActivityWorkflowDto>();
 }
+public class JobCardWorkflowDto : BaseDtoType<JobCardWorkflowDto, Entities.JobCardWorkflow>
+{
+    public Guid WorkflowId { get; set; }
+    public int? WarehouseTypeID { get; set; }
+    public string? ProcessTypeCode { get; set; }
+    public string TypicalRoleType { get; set; } = null!;
+    public int? JobCardTypeId { get; set; }
 
+    public int? FromStatusId { get; set; }
+    public int? JobCardWorkflowActionId { get; set; }
+    public int? ToStatusId { get; set; }
+    public bool RequireApproval { get; set; }
+    public bool WriteTransaction { get; set; }
+    public int TransactEndPoint { get; set; }
+    public bool CanEdit { get; set; }
+    public string ExtendedActionTypeHandler { get; set; } = null!;
+    public string Description { get; set; } = null!;
+    public int SortId { get; set; }
+
+    [JsonIgnore]
+    public JobCardStatusDto? FromStatus { get; set; }
+    [JsonIgnore]
+    public JobCardTypeDto? NoteType { get; set; }
+    [JsonIgnore]
+    public JobCardWorkflowActionDto? JobCardWorkflowAction { get; set; }
+    [JsonIgnore]
+    public JobCardStatusDto? ToStatus { get; set; }
+    [JsonIgnore]
+    public WarehouseTypeDto? WarehouseType { get; set; }
+    [JsonIgnore]
+    public WorkflowDto? Workflow { get; set; } = null!;
+}
+public class JobCardWorkflowActionDto : BaseDtoReferenceType<JobCardWorkflowActionDto, Entities.JobCardWorkflowAction>
+{
+    [JsonIgnore]
+    public IList<JobCardWorkflowDto> JobCardWorkflows { get; set; } = new List<JobCardWorkflowDto>();
+}
