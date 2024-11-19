@@ -418,3 +418,54 @@ public class GetCompanyWorkflowsFilter
             !string.IsNullOrEmpty(this.ExtendedActionTypeHandler);
     }
 }
+
+public class GetJobCardWorkflowsFilter
+{
+    public Guid? WorkflowId { get; set; } = null;
+    public int? WarehouseTypeId { get; set; } = null;
+    public bool? IsActive { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+    public string ProcessTypeCode { get; set; } = "";
+
+    public string TypicalRoleType { get; set; } = "";
+
+    public int? FromStatusId { get; set; } = null;
+    public int? JobCardWorkflowActionId { get; set; } = null;
+
+    public int? ToStatusId { get; set; } = null;
+
+    public string Description { get; set; } = "";
+
+    public string ExtendedActionTypeHandler { get; set; } = "";
+
+    public int? JobCardTypeId { get; set; } = null;
+
+    public bool? RequireApproval { get; set; } = null;
+
+    public bool? WriteTransaction { get; set; } = null;
+
+    public int? TransactEndPoint { get; set; } = null;
+    public bool? CanEdit { get; set; } = null;
+
+
+    public bool MustApplyFilter()
+    {
+        return
+            this.WorkflowId.HasValue && (this.WorkflowId.Value != null) ||
+            this.WarehouseTypeId.HasValue && (this.WarehouseTypeId.Value != null) ||
+             this.FromStatusId.HasValue && (this.FromStatusId.Value != null) ||
+              this.JobCardWorkflowActionId.HasValue && (this.JobCardWorkflowActionId.Value != null) ||
+               this.ToStatusId.HasValue && (this.ToStatusId.Value != null) ||
+               this.JobCardTypeId.HasValue && (this.JobCardTypeId.Value != null) ||
+            this.IsActive.HasValue ||
+            this.RequireApproval.HasValue ||
+            this.WriteTransaction.HasValue ||
+            this.TransactEndPoint.HasValue && (this.TransactEndPoint.Value != null) ||
+            this.CanEdit.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.ProcessTypeCode) ||
+            !string.IsNullOrEmpty(this.Description) ||
+            !string.IsNullOrEmpty(this.ExtendedActionTypeHandler) ||
+            !string.IsNullOrEmpty(this.TypicalRoleType);
+    }
+}

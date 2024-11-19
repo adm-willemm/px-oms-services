@@ -721,5 +721,21 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.JobCard).AsNoTracking()
                         .Include(r => r.JobCardStatus).AsNoTracking();
         }
+
+        // <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<JobCardWorkflow> ExtendJobCardWorkflowIncludes(this IQueryable<JobCardWorkflow> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.Workflow)
+                .Include(c => c.JobCardType)
+                .Include(c => c.JobCardWorkflowAction)
+                .Include(c => c.FromStatus)
+                .Include(c => c.ToStatus);
+        }
     }
 }

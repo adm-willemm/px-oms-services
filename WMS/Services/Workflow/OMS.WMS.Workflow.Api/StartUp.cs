@@ -38,6 +38,7 @@ public class StartUp
         services.AddTransient<Domain.Services.IStockTicketWorkflowService, Domain.Services.StockTicketWorkflowService>();
         services.AddTransient<Domain.Services.ICompanyWorkflowService, Domain.Services.CompanyWorkflowService>();
         services.AddTransient<Domain.Services.IWorkflowsTypeService, Domain.Services.WorkflowsTypeService>();
+        services.AddTransient<Domain.Services.IJobCardWorkflowService, Domain.Services.JobCardWorkflowService>();
 
         services.AddTransient<BuildingBlocks.Infrastructure.Report.IReportManager, BuildingBlocks.Infrastructure.Report.ReportManager>();
         services.AddAuthorization();
