@@ -25,4 +25,10 @@ public class ProcessWorkflowItemJson
     [JsonPropertyName("entityverid")]
     public int? EntityVersionId { get; set; }
 
+    [JsonPropertyName("odoreading")]
+    public int? ODOReading { get; set; }
+
+    [JsonPropertyName("assignedtoid")]
+    public Guid? AssignedToId { get; set; }
+
 }

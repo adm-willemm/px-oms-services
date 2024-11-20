@@ -14,4 +14,8 @@ public class ProcessWorkflowItemRequest
     public string? EntityReferenceId { get; set; }
 
     public int? EntityVersionId { get; set; }
+
+    public int? ODOReading { get; set; }
+
+    public Guid? AssignedToId { get; set; }
 }
