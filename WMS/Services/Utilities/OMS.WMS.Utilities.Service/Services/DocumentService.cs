@@ -271,6 +271,7 @@ public class DocumentService : IDocumentService
 
                 var jobCardActivityItemResponseDocument = new JobCardActivityItemResponseDocument
                 {
+                    Id = Guid.NewGuid(),
                     JobCardActivityItemResponseId = jobcardActivityItemResponsecid,
                     DocumentId = newDocument.Id,
                     ReferenceNo = storedItem.ReferenceId.Value,
