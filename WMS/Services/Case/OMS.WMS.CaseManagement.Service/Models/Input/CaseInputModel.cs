@@ -40,7 +40,7 @@
 
         public string? PlayerFullName { get; set; }
 
-        public string? PlayerContactNumber { get; set; }
+        public string? PlayerMSISDNNo { get; set; }
 
         public string? ReportedByFullName { get; set; }
 
@@ -85,7 +85,7 @@
 
         public string? PlayerFullName { get; set; }
 
-        public string? PlayerContactNumber { get; set; }
+        public string? PlayerMSISDNNo { get; set; }
 
         public string? ReportedByFullName { get; set; }
 

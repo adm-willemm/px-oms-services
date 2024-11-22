@@ -526,7 +526,7 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public string? PlayerFullName { get; set; }
 
-    public string? PlayerContactNumber { get; set; }
+    public string? PlayerMSISDNNo { get; set; }
 
     public string? ReportedByFullName { get; set; }
 
@@ -576,8 +576,42 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 }
 public class CRMCaseCategoryDto : BaseDtoReferenceType<CRMCaseCategoryDto, Entities.CRMCaseCategory>
 {
+    public int? ChannelId { get; set; }
+    public ICollection<CRMCaseRequestTypeDto> CRMCaseRequestTypes { get; } = new List<CRMCaseRequestTypeDto>();
+
+    [JsonIgnore]
+    public CRMCaseChannelDto? Channel { get; set; }
     public IList<CRMCaseServiceRequestCategoryMapDto> CRMCaseServiceRequestCategoryMaps { get; set; } = new List<CRMCaseServiceRequestCategoryMapDto>();
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
+}
+
+public class CRMCaseChannelDto
+{
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string Description { get; set; } = null!;
+
+    public int SortId { get; set; }
+
+    public string ViewTemplate { get; set; } = null!;
+
+    public Guid? DefaultCRMTeamId { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<CRMCaseCategoryDto> CRMCaseCategories { get; } = new List<CRMCaseCategoryDto>();
+
+    public virtual CRMTeam? DefaultCRMTeam { get; set; }
 }
 public class CRMCaseAssignedToTeamDto
 {
@@ -640,6 +674,18 @@ public class CRMCaseProblemTypeDto : BaseDtoReferenceType<CRMCaseProblemTypeDto,
 }
 public class CRMCaseRequestTypeDto : BaseDtoReferenceType<CRMCaseRequestTypeDto, Entities.CRMCaseRequestType>
 {
+    public int? CaseCategoryId { get; set; }
+
+    public bool CreateJobCard { get; set; }
+
+    public int? JobCardTypeId { get; set; }
+
+    [JsonIgnore]
+    public CRMCaseCategory? CaseCategory { get; set; }
+
+    [JsonIgnore]
+    public JobCardType? JobCardType { get; set; }
+
     [JsonIgnore]
     public IList<CRMCaseServiceRequestCategoryMapDto> CRMCaseServiceRequestCategoryMaps { get; set; } = new List<CRMCaseServiceRequestCategoryMapDto>();
     [JsonIgnore]
@@ -649,6 +695,27 @@ public class CRMCaseResolutionTypeDto : BaseDtoReferenceType<CRMCaseResolutionTy
 {
     [JsonIgnore]
     public IList<CRMCaseDto> CRMCases { get; set; } = new List<CRMCaseDto>();
+}
+
+public class CRMCaseSourceDto
+{
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string Description { get; set; } = null!;
+
+    public int SortId { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
 }
 public class CRMCaseServiceRequestCategoryMapDto : BaseDtoReferenceType<CRMCaseServiceRequestCategoryMapDto, Entities.CRMCaseServiceRequestCategoryMap>
 {
@@ -719,6 +786,7 @@ public class CRMTeamDto : BaseDtoType<CRMTeamDto, Entities.CRMTeam>
 
     public string? Email { get; set; }
 
+    public IList<CRMCaseChannelDto> CRMCaseChannels { get; } = new List<CRMCaseChannelDto>();
     public IList<CRMCaseAssignedToTeamDto> CRMCaseAssignedToTeams { get; set; } = new List<CRMCaseAssignedToTeamDto>();
     public IList<PersonDto> People { get; set; } = new List<PersonDto>();
     public IList<DailyStartEndTimeDto> DaylyStartEndTimes { get; set; } = new List<DailyStartEndTimeDto>();
@@ -1066,6 +1134,8 @@ public class JobCardStatusChangeDto : BaseDtoReferenceType<JobCardStatusChangeDt
 }
 public class JobCardTypeDto : BaseDtoReferenceType<JobCardTypeDto, Entities.JobCardType>
 {
+    [JsonIgnore]
+    public IList<CRMCaseRequestTypeDto> CRMCaseRequestTypes { get; } = new List<CRMCaseRequestTypeDto>();
     [JsonIgnore]
     public List<JobCardDto> JobCards { get; set; } = new List<JobCardDto>();
     [JsonIgnore]

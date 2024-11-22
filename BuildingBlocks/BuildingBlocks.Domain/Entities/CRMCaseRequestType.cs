@@ -7,6 +7,8 @@ public partial class CRMCaseRequestType
 {
     public int Id { get; set; }
 
+    public int? CaseCategoryId { get; set; }
+
     public string Code { get; set; } = null!;
 
     public string Description { get; set; } = null!;
@@ -14,6 +16,10 @@ public partial class CRMCaseRequestType
     public int SortId { get; set; }
 
     public bool IsActive { get; set; }
+
+    public bool CreateJobCard { get; set; }
+
+    public int? JobCardTypeId { get; set; }
 
     public DateTimeOffset Created { get; set; }
 
@@ -28,4 +34,8 @@ public partial class CRMCaseRequestType
     public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflows { get; } = new List<CRMCaseWorkflow>();
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+
+    public virtual CRMCaseCategory? CaseCategory { get; set; }
+
+    public virtual JobCardType? JobCardType { get; set; }
 }
