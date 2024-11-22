@@ -23,6 +23,8 @@ public partial class JobCardType
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual ICollection<CRMCaseRequestType> CRMCaseRequestTypes { get; } = new List<CRMCaseRequestType>();
+
     public virtual ICollection<JobCardActivity> JobCardActivities { get; } = new List<JobCardActivity>();
 
     public virtual ICollection<JobCardActivityWorkflow> JobCardActivityWorkflows { get; } = new List<JobCardActivityWorkflow>();

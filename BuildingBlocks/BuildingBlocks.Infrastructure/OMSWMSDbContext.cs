@@ -56,6 +56,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseCategory> CRMCaseCategories { get; set; }
 
+    public virtual DbSet<CRMCaseChannel> CRMCaseChannels { get; set; }
+
     public virtual DbSet<CRMCaseDocument> CRMCaseDocuments { get; set; }
 
     public virtual DbSet<CRMCaseDocumentStatus> CRMCaseDocumentStatuses { get; set; }
@@ -75,6 +77,8 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<CRMCaseServiceRequestCategoryMap> CRMCaseServiceRequestCategoryMaps { get; set; }
 
     public virtual DbSet<CRMCaseServiceType> CRMCaseServiceTypes { get; set; }
+
+    public virtual DbSet<CRMCaseSource> CRMCaseSources { get; set; }
 
     public virtual DbSet<CRMCaseStatus> CRMCaseStatuses { get; set; }
 
@@ -693,8 +697,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.MTTRES).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.MTTRSLV).HasDefaultValueSql("((0.00))");
             entity.Property(e => e.MTTVRFY).HasDefaultValueSql("((0.00))");
-            entity.Property(e => e.PlayerContactNumber).HasMaxLength(20);
             entity.Property(e => e.PlayerFullName).HasMaxLength(50);
+            entity.Property(e => e.PlayerMSISDNNo).HasMaxLength(20);
             entity.Property(e => e.ProblemDetail).HasMaxLength(300);
             entity.Property(e => e.ReferenceNo).HasMaxLength(50);
             entity.Property(e => e.ReportedByContactNumber).HasMaxLength(20);
@@ -820,6 +824,24 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+
+            entity.HasOne(d => d.Channel).WithMany(p => p.CRMCaseCategories)
+                .HasForeignKey(d => d.ChannelId)
+                .HasConstraintName("FK_CRMCaseCategory_CRMCaseChannel");
+        });
+
+        modelBuilder.Entity<CRMCaseChannel>(entity =>
+        {
+            entity.ToTable("CRMCaseChannel", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+            entity.Property(e => e.ViewTemplate).HasMaxLength(50);
+
+            entity.HasOne(d => d.DefaultCRMTeam).WithMany(p => p.CRMCaseChannels)
+                .HasForeignKey(d => d.DefaultCRMTeamId)
+                .HasConstraintName("FK_CRMCaseChannel_CRMTeam");
         });
 
         modelBuilder.Entity<CRMCaseDocument>(entity =>
@@ -896,6 +918,14 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
+
+            entity.HasOne(d => d.CaseCategory).WithMany(p => p.CRMCaseRequestTypes)
+                .HasForeignKey(d => d.CaseCategoryId)
+                .HasConstraintName("FK_CRMCaseRequestType_CRMCaseCategory");
+
+            entity.HasOne(d => d.JobCardType).WithMany(p => p.CRMCaseRequestTypes)
+                .HasForeignKey(d => d.JobCardTypeId)
+                .HasConstraintName("FK_CRMCaseRequestType_JobCardType");
         });
 
         modelBuilder.Entity<CRMCaseResolutionType>(entity =>
@@ -931,6 +961,15 @@ public partial class OMSWMSDbContext : DbContext
         modelBuilder.Entity<CRMCaseServiceType>(entity =>
         {
             entity.ToTable("CRMCaseServiceType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<CRMCaseSource>(entity =>
+        {
+            entity.ToTable("CRMCaseSource", "crm");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
@@ -4110,8 +4149,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });        
-
+        });
+       
         OnModelCreatingPartial(modelBuilder);
     }
 
