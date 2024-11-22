@@ -466,17 +466,17 @@ public class CourierDriverDto : BaseDtoType<CourierDriverDto, Entities.CourierDr
 }
 public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 {
-    public int CRMCaseStatusId { get; set; }
+    public int? CRMCaseStatusId { get; set; }
 
-    public int CRMCaseTypeId { get; set; }
+    public int? CRMCaseTypeId { get; set; }
 
-    public int CRMCasePriorityId { get; set; }
+    public int? CRMCasePriorityId { get; set; }
 
-    public int CRMCaseServiceTypeId { get; set; }
+    public int? CRMCaseServiceTypeId { get; set; }
 
-    public int CRMCaseRequestTypeId { get; set; }
+    public int? CRMCaseRequestTypeId { get; set; }
 
-    public int CRMCaseCategoryId { get; set; }
+    public int? CRMCaseCategoryId { get; set; }
 
     public int CRMCaseItemId { get; set; }
 
@@ -524,6 +524,16 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public string? CustomerContactNumber { get; set; } = null!;
 
+    public string? PlayerFullName { get; set; }
+
+    public string? PlayerContactNumber { get; set; }
+
+    public string? ReportedByFullName { get; set; }
+
+    public string? ReportedByContactNumber { get; set; }
+
+    public Guid? RegionId { get; set; }
+
     [JsonIgnore]
     public CRMCaseAssignedToTeamDto? CRMCaseAssignedToTeam { get; set; }
     [JsonIgnore]
@@ -560,6 +570,9 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
     public PersonDto? CompanyContactPerson { get; set; }
     [JsonIgnore]
     public IList<JobCardDto> JobCards { get; set; } = new List<JobCardDto>();
+
+    [JsonIgnore]
+    public RegionDto? Region { get; set; }
 }
 public class CRMCaseCategoryDto : BaseDtoReferenceType<CRMCaseCategoryDto, Entities.CRMCaseCategory>
 {

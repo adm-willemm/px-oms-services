@@ -4,11 +4,11 @@
     public record CreateCaseInputModel : BaseInputModel
     {
         public int CaseTypeId { get; set; }
-        public int CasePriorityId { get; set; }
-        public int CaseServiceTypeId { get; set; }
-        public int CaseRequestTypeId { get; set; }
-        public int CaseCategoryId { get; set; }
-        public int CaseProblemTypeId { get; set; }
+        public int? CasePriorityId { get; set; }
+        public int? CaseServiceTypeId { get; set; }
+        public int? CaseRequestTypeId { get; set; }
+        public int? CaseCategoryId { get; set; }
+        public int? CaseProblemTypeId { get; set; }
         public string? CaseProblemTypeOther { get; set; }
         public int CaseProblemReasonId { get; set; }
         public string? CaseProblemReasonOther { get; set; }
@@ -37,6 +37,16 @@
         public string? CustomerFullName { get; set; } = null!;
 
         public string? CustomerContactNumber { get; set; } = null!;
+
+        public string? PlayerFullName { get; set; }
+
+        public string? PlayerContactNumber { get; set; }
+
+        public string? ReportedByFullName { get; set; }
+
+        public string? ReportedByContactNumber { get; set; }
+
+        public Guid? RegionId { get; set; }
     }
 
     public record UpdateCaseInputModel : BaseInputModel
@@ -50,7 +60,7 @@
         public int? CaseCategoryId { get; set; }
         public int? CaseProblemTypeId { get; set; }
         public string? CaseProblemTypeOther { get; set; }
-        public int CaseProblemReasonId { get; set; }
+        public int? CaseProblemReasonId { get; set; }
         public string? CaseProblemReasonOther { get; set; }
         public int? CaseResolutionTypeId { get; set; }
         public string? CaseResolutionTypeOther { get; set; }
@@ -68,6 +78,20 @@
         public virtual Address? CompanyAddress { get; set; } = null;
 
         public virtual Person? CompanyContactPerson { get; set; } = null;
+
+        public string? CustomerFullName { get; set; } = null!;
+
+        public string? CustomerContactNumber { get; set; } = null!;
+
+        public string? PlayerFullName { get; set; }
+
+        public string? PlayerContactNumber { get; set; }
+
+        public string? ReportedByFullName { get; set; }
+
+        public string? ReportedByContactNumber { get; set; }
+
+        public Guid? RegionId { get; set; }
     }
 
     public record DeleteCaseInputModel : BaseInputModel
