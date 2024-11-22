@@ -135,7 +135,7 @@ public sealed class JobCardActivityService : IJobCardActivityService
 
     public async Task<IEnumerable<JobCardActivityItemResponse>> GetJobCardActivityItemResponsesByJobCardIdAsync(Guid Id)
       => await _jobCardActivityItemResponseRepository.GetAsync(filter => filter.IsActive && filter.JobCardId == Id,
-                                    query => query.Include(e => e.JobCardActivityItem));
+                                    query => query.Include(e => e.JobCardActivityItem).Include(e => e.JobCardActivityItemResponseDocuments));
 
     #endregion
 
