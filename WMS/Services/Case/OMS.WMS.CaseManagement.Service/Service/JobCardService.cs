@@ -270,7 +270,7 @@ public sealed class JobCardService : IJobCardService
                                                 .Include(e => e.CurrentStatus)
                                                 .Include(e => e.JobCardCaseDetail)
                                                 .Include(e => e.JobCardType)
-                                                .Include(e => e.JobCardStatusChanges)
+                                                .Include(e => e.JobCardStatusChanges).ThenInclude(e => e.AssignedTo)
                                                 .Include(e => e.JobCardOperatingTimes).ThenInclude(e => e.JobCardStatus));
 
     public async Task<JobCard?> GetJobCardByIdAsync(Guid jobCardId)
