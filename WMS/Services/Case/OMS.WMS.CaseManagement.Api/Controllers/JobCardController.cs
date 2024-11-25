@@ -184,5 +184,18 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var response = await _mediator.Send(new GetTotalAssignedJobCardsToFAByIdQuery(id));
             return StatusCode(response.ResponseCode, response);
         }
+
+        /// <summary>
+        /// Verify Can Start New Job Card by its assigned To FA (Field Agent) ID.
+        /// </summary>
+        /// <param name="Id">The ID of the FA (Field Agent).</param>
+        /// <returns>Can Start new Job Card True/False.</returns>
+
+        [HttpGet, Route("VerifyCanStartNewJobCard/{assignedToFAId}")]
+        public async Task<IActionResult> VerifyCanStartNewJobCard(Guid assignedToFAId)
+        {
+            var response = await _mediator.Send(new VerifyCanStartNewJobCardQuery(assignedToFAId));
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
