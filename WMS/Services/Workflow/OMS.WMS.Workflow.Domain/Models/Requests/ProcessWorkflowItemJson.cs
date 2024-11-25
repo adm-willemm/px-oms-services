@@ -32,7 +32,7 @@ public class ProcessWorkflowItemJson
     public Guid? AssignedToId { get; set; }
 
     [JsonPropertyName("gpscoordinates")]
-    public Guid? GPSCoOrdinates { get; set; }
+    public string? GPSCoOrdinates { get; set; }
 
     
 
