@@ -2497,6 +2497,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasIndex(e => e.JobCardStatusId, "IX_JobCardStatusChange_JobCardStatusId");
 
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.GPSCoOrdinates).HasMaxLength(100);
 
             entity.HasOne(d => d.AssignedTo).WithMany(p => p.JobCardStatusChanges)
                 .HasForeignKey(d => d.AssignedToId)
