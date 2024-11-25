@@ -13,6 +13,8 @@ public partial class JobCardStatusChange
 
     public int? ODOReading { get; set; }
 
+    public string? GPSCoOrdinates { get; set; }
+
     public int SortId { get; set; }
 
     public bool IsActive { get; set; }

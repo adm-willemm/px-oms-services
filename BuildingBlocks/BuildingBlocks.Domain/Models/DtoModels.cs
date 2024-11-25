@@ -1127,6 +1127,7 @@ public class JobCardStatusChangeDto : BaseDtoReferenceType<JobCardStatusChangeDt
 {
     public Guid JobCardId { get; set; }
     public int JobCardStatusId { get; set; }
+    public string? GPSCoOrdinates { get; set; }
     [JsonIgnore]
     public JobCardDto? JobCard { get; set; } = null!;
     [JsonIgnore]
