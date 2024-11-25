@@ -688,6 +688,17 @@ public sealed class JobCardService : IJobCardService
         return total;
     }
 
+    public async Task<bool> VerifyCanStartNewJobCardAsync(Guid assignedToFAId)
+    {
+        bool canStart = false;
+        var jobCardCount = await _context.JobCards.AsNoTracking().Where(c => c.AssignedToId == assignedToFAId && (c.CurrentStatus.Code != "DLY" && c.CurrentStatus.Code != "CMP")).CountAsync();
+        if (jobCardCount == 0)
+        {
+            canStart = true;
+        }
+        return canStart;
+    }
+
     #endregion
 
 }
