@@ -1127,10 +1127,18 @@ public class JobCardStatusChangeDto : BaseDtoReferenceType<JobCardStatusChangeDt
 {
     public Guid JobCardId { get; set; }
     public int JobCardStatusId { get; set; }
+
+    public int? ODOReading { get; set; }
+
+    public Guid? AssignedToId { get; set; }
+
     [JsonIgnore]
     public JobCardDto? JobCard { get; set; } = null!;
     [JsonIgnore]
     public JobCardStatusDto? JobCardStatus { get; set; } = null!;
+
+    [JsonIgnore]
+    public PersonDto? AssignedTo { get; set; } = null!;
 }
 public class JobCardTypeDto : BaseDtoReferenceType<JobCardTypeDto, Entities.JobCardType>
 {

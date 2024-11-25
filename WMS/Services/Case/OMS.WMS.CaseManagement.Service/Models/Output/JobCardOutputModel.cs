@@ -49,6 +49,8 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public Guid CreatedBy { get; set; }
         public DateTimeOffset? Modified { get; set; }
         public Guid? ModifiedBy { get; set; }
+        public int? ODOReading { get; set; }
+        public Guid? AssignedToId { get; set; }
         public CrmJobCardStatus? JobCardStatus { get; set; }
     }
 
