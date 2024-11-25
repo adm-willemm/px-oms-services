@@ -51,6 +51,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public Guid? ModifiedBy { get; set; }
         public int? ODOReading { get; set; }
         public Guid? AssignedToId { get; set; }
+        public string? GPSCoOrdinates { get; set; }
         public CrmJobCardStatus? JobCardStatus { get; set; }
     }
 

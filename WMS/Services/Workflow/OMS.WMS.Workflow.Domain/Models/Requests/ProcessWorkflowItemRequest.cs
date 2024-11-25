@@ -18,4 +18,6 @@ public class ProcessWorkflowItemRequest
     public int? ODOReading { get; set; }
 
     public Guid? AssignedToId { get; set; }
+
+    public string? GPSCoOrdinates { get; set; }
 }
