@@ -271,6 +271,7 @@ public sealed class JobCardService : IJobCardService
                                                 .Include(e => e.JobCardCaseDetail)
                                                 .Include(e => e.JobCardType)
                                                 .Include(e => e.JobCardStatusChanges).ThenInclude(e => e.AssignedTo)
+                                                .Include(e => e.JobCardStatusChanges).ThenInclude(e => e.JobCardStatus)
                                                 .Include(e => e.JobCardOperatingTimes).ThenInclude(e => e.JobCardStatus));
 
     public async Task<JobCard?> GetJobCardByIdAsync(Guid jobCardId)
@@ -690,8 +691,11 @@ public sealed class JobCardService : IJobCardService
 
     public async Task<bool> VerifyCanStartNewJobCardAsync(Guid assignedToFAId)
     {
+        //******exclude Delayed, Complete and Assigned Statuses******
+
+        var exclusionStatusCodes = new string[] { "DLY", "CMP", "ASS" };
         bool canStart = false;
-        var jobCardCount = await _context.JobCards.AsNoTracking().Where(c => c.AssignedToId == assignedToFAId && (c.CurrentStatus.Code != "DLY" && c.CurrentStatus.Code != "CMP")).CountAsync();
+        var jobCardCount = await _context.JobCards.AsNoTracking().Where(c => c.AssignedToId == assignedToFAId && !exclusionStatusCodes.Contains(c.CurrentStatus.Code)).CountAsync();
         if (jobCardCount == 0)
         {
             canStart = true;
