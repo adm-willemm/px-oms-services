@@ -1340,4 +1340,46 @@ public class LookupController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
+    [HttpGet, Route("GetAllJobCardResolutionType1")]
+    public async Task<IActionResult> GetAllJobCardResolutionType1()
+    {
+        var response = await _mediator.Send(new GetAllJobCardResolutionType1Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveJobCardResolutionType1")]
+    public async Task<IActionResult> GetAllActiveJobCardResolutionType1()
+    {
+        var response = await _mediator.Send(new GetAllActiveJobCardResolutionType1Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllJobCardResolutionType2")]
+    public async Task<IActionResult> GetAllJobCardResolutionType2()
+    {
+        var response = await _mediator.Send(new GetAllJobCardResolutionType2Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveJobCardResolutionType2")]
+    public async Task<IActionResult> GetAllActiveJobCardResolutionType2()
+    {
+        var response = await _mediator.Send(new GetAllActiveJobCardResolutionType2Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllJobCardResolutionType3")]
+    public async Task<IActionResult> GetAllJobCardResolutionType3()
+    {
+        var response = await _mediator.Send(new GetAllJobCardResolutionType3Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveJobCardResolutionType3")]
+    public async Task<IActionResult> GetAllActiveJobCardResolutionType3()
+    {
+        var response = await _mediator.Send(new GetAllActiveJobCardResolutionType3Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
 }

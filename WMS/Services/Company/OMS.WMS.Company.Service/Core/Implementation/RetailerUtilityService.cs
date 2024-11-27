@@ -3147,4 +3147,34 @@ public class RetailerUtilityService : IRetailerUtilityService
     {
         return await _context.WHTTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
     }
+
+    public async Task<IEnumerable<JobCardResolutionType1>> GetAllJobCardResolutionType1s(CancellationToken token = default)
+    {
+        return await _context.JobCardResolutionType1s.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<JobCardResolutionType1>> GetAllActiveJobCardResolutionType1s(CancellationToken token = default)
+    {
+        return await _context.JobCardResolutionType1s.AsNoTracking().Where(c => c.IsActive).OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<JobCardResolutionType2>> GetAllJobCardResolutionType2s(CancellationToken token = default)
+    {
+        return await _context.JobCardResolutionType2s.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<JobCardResolutionType2>> GetAllActiveJobCardResolutionType2s(CancellationToken token = default)
+    {
+        return await _context.JobCardResolutionType2s.AsNoTracking().Where(c => c.IsActive).OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<JobCardResolutionType3>> GetAllJobCardResolutionType3s(CancellationToken token = default)
+    {
+        return await _context.JobCardResolutionType3s.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<JobCardResolutionType3>> GetAllActiveJobCardResolutionType3s(CancellationToken token = default)
+    {
+        return await _context.JobCardResolutionType3s.AsNoTracking().Where(c => c.IsActive).OrderBy(c => c.SortId).ToListAsync();
+    }
 }

@@ -2745,3 +2745,36 @@ public class JobCardWorkflowActionDto : BaseDtoReferenceType<JobCardWorkflowActi
     [JsonIgnore]
     public IList<JobCardWorkflowDto> JobCardWorkflows { get; set; } = new List<JobCardWorkflowDto>();
 }
+
+public class JobCardResolutionType1Dto : BaseDtoType<JobCardResolutionType1Dto, Entities.JobCardResolutionType1>
+{
+    public string ResolutionType { get; set; } = null!;
+    public string Code { get; set; } = null!;
+    public string Description { get; set; } = null!;
+    public int SortId { get; set; }
+
+    [JsonIgnore]
+    public IList<JobCardDto> JobCards { get; } = new List<JobCardDto>();
+}
+
+public class JobCardResolutionType2Dto : BaseDtoType<JobCardResolutionType2Dto, Entities.JobCardResolutionType2>
+{
+    public string ResolutionType { get; set; } = null!;
+    public string Code { get; set; } = null!;
+    public string Description { get; set; } = null!;
+    public int SortId { get; set; }
+
+    [JsonIgnore]
+    public IList<JobCardDto> JobCards { get; } = new List<JobCardDto>();
+}
+
+public class JobCardResolutionType3Dto : BaseDtoType<JobCardResolutionType3Dto, Entities.JobCardResolutionType3>
+{
+    public string ResolutionType { get; set; } = null!;
+    public string Code { get; set; } = null!;
+    public string Description { get; set; } = null!;
+    public int SortId { get; set; }
+
+    [JsonIgnore]
+    public IList<JobCardDto> JobCards { get; } = new List<JobCardDto>();
+}
