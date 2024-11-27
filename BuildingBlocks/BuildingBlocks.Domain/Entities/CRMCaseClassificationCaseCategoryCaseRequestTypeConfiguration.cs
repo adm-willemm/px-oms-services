@@ -5,6 +5,8 @@ namespace BuildingBlocks.Domain.Entities;
 
 public partial class CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration
 {
+    public int CaseReporterTypeId { get; set; }
+
     public int CaseCategoryId { get; set; }
 
     public int CaseRequestTypeId { get; set; }
@@ -22,6 +24,8 @@ public partial class CRMCaseClassificationCaseCategoryCaseRequestTypeConfigurati
     public Guid? ModifiedBy { get; set; }
 
     public virtual CRMCaseCategory CaseCategory { get; set; } = null!;
+
+    public virtual CRMCaseReporterType CaseReporterType { get; set; } = null!;
 
     public virtual CRMCaseRequestType CaseRequestType { get; set; } = null!;
 }

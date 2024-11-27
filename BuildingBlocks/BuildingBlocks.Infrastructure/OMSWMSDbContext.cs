@@ -74,6 +74,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseProblemType> CRMCaseProblemTypes { get; set; }
 
+    public virtual DbSet<CRMCaseReporterType> CRMCaseReporterTypes { get; set; }
+
     public virtual DbSet<CRMCaseRequestType> CRMCaseRequestTypes { get; set; }
 
     public virtual DbSet<CRMCaseResolutionType> CRMCaseResolutionTypes { get; set; }
@@ -850,7 +852,7 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration>(entity =>
         {
-            entity.HasKey(e => new { e.CaseCategoryId, e.CaseRequestTypeId });
+            entity.HasKey(e => new { e.CaseReporterTypeId, e.CaseCategoryId, e.CaseRequestTypeId });
 
             entity.ToTable("CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration", "crm");
 
@@ -860,6 +862,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CaseCategoryId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration_CRMCaseCategory");
+
+            entity.HasOne(d => d.CaseReporterType).WithMany(p => p.CRMCaseClassificationCaseCategoryCaseRequestTypeConfigurations)
+                .HasForeignKey(d => d.CaseReporterTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration_CRMCaseReporterType");
 
             entity.HasOne(d => d.CaseRequestType).WithMany(p => p.CRMCaseClassificationCaseCategoryCaseRequestTypeConfigurations)
                 .HasForeignKey(d => d.CaseRequestTypeId)
@@ -947,6 +954,15 @@ public partial class OMSWMSDbContext : DbContext
         modelBuilder.Entity<CRMCaseProblemType>(entity =>
         {
             entity.ToTable("CRMCaseProblemType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.Description).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<CRMCaseReporterType>(entity =>
+        {
+            entity.ToTable("CRMCaseReporterType", "crm");
 
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
@@ -2495,6 +2511,7 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
             entity.Property(e => e.ResolutionType).HasMaxLength(10);
         });
