@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace BuildingBlocks.Domain.Entities;
+
+public partial class CRMCaseClassificationChannelCaseCategoryConfiguration
+{
+    public int ChannelId { get; set; }
+
+    public int CaseCategoryId { get; set; }
+
+    public bool IsActive { get; set; }
+
+    public bool IsDeleted { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual CRMCaseCategory CaseCategory { get; set; } = null!;
+
+    public virtual CRMCaseChannel Channel { get; set; } = null!;
+}

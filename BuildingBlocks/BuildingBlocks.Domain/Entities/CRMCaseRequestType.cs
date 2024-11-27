@@ -29,6 +29,8 @@ public partial class CRMCaseRequestType
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual ICollection<CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration> CRMCaseClassificationCaseCategoryCaseRequestTypeConfigurations { get; } = new List<CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration>();
+
     public virtual ICollection<CRMCaseServiceRequestCategoryMap> CRMCaseServiceRequestCategoryMaps { get; } = new List<CRMCaseServiceRequestCategoryMap>();
 
     public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflows { get; } = new List<CRMCaseWorkflow>();

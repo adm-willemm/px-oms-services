@@ -29,5 +29,7 @@ public partial class CRMCaseChannel
 
     public virtual ICollection<CRMCaseCategory> CRMCaseCategories { get; } = new List<CRMCaseCategory>();
 
+    public virtual ICollection<CRMCaseClassificationChannelCaseCategoryConfiguration> CRMCaseClassificationChannelCaseCategoryConfigurations { get; } = new List<CRMCaseClassificationChannelCaseCategoryConfiguration>();
+
     public virtual CRMTeam? DefaultCRMTeam { get; set; }
 }
