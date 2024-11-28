@@ -15,6 +15,6 @@ public class GetAllJobCardResolutionType3QueryHandler : IRequestHandler<GetAllJo
     public async Task<OMSResponse> Handle(GetAllJobCardResolutionType3Query query, CancellationToken cancellationToken)
     {
         var response = await _utilityService.GetAllJobCardResolutionType3s();
-        return OMSResponse.CustomExistsResponse(response.Adapt<List<JobCardResolutionType3Dto>>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }
