@@ -20,4 +20,10 @@ public class ProcessWorkflowItemRequest
     public Guid? AssignedToId { get; set; }
 
     public string? GPSCoOrdinates { get; set; }
+
+    public int? JobCardResolutionType1Id { get; set; }
+
+    public int? JobCardResolutionType2Id { get; set; }
+
+    public int? JobCardResolutionType3Id { get; set; }
 }

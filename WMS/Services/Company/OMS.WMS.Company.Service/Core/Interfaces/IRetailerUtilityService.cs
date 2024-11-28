@@ -517,4 +517,13 @@ public interface IRetailerUtilityService
 
     Task<IEnumerable<WHTType>> GetAllWHTType(CancellationToken token = default);
 
+    Task<IEnumerable<JobCardResolutionType1>> GetAllJobCardResolutionType1s(CancellationToken token = default);
+    Task<IEnumerable<JobCardResolutionType1>> GetAllActiveJobCardResolutionType1s(CancellationToken token = default);
+
+    Task<IEnumerable<JobCardResolutionType2>> GetAllJobCardResolutionType2s(CancellationToken token = default);
+    Task<IEnumerable<JobCardResolutionType2>> GetAllActiveJobCardResolutionType2s(CancellationToken token = default);
+
+    Task<IEnumerable<JobCardResolutionType3>> GetAllJobCardResolutionType3s(CancellationToken token = default);
+    Task<IEnumerable<JobCardResolutionType3>> GetAllActiveJobCardResolutionType3s(CancellationToken token = default);
+
 }
