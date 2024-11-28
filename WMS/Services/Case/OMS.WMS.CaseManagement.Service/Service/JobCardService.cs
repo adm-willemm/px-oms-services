@@ -691,9 +691,9 @@ public sealed class JobCardService : IJobCardService
 
     public async Task<bool> VerifyCanStartNewJobCardAsync(Guid assignedToFAId)
     {
-        //******exclude Delayed, Complete and Assigned Statuses******
+        //******exclude Delayed, Complete, Assigned, Cancelled and Closed Statuses******
 
-        var exclusionStatusCodes = new string[] { "DLY", "CMP", "ASS" };
+        var exclusionStatusCodes = new string[] { "DLY", "CMP", "ASS", "CNC", "CLS" };
         bool canStart = false;
         var jobCardCount = await _context.JobCards.AsNoTracking().Where(c => c.AssignedToId == assignedToFAId && !exclusionStatusCodes.Contains(c.CurrentStatus.Code)).CountAsync();
         if (jobCardCount == 0)
