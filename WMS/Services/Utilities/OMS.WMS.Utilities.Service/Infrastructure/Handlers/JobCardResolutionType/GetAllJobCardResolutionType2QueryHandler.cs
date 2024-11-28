@@ -15,6 +15,6 @@ public class GetAllJobCardResolutionType2QueryHandler : IRequestHandler<GetAllJo
     public async Task<OMSResponse> Handle(GetAllJobCardResolutionType2Query query, CancellationToken cancellationToken)
     {
         var response = await _utilityService.GetAllJobCardResolutionType2s();
-        return OMSResponse.CustomExistsResponse(response.Adapt<List<JobCardResolutionType2Dto>>());
+        return OMSResponse.CustomExistsResponse(response);
     }
 }

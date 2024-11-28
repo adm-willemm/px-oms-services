@@ -2748,6 +2748,7 @@ public class JobCardWorkflowActionDto : BaseDtoReferenceType<JobCardWorkflowActi
 
 public class JobCardResolutionType1Dto : BaseDtoType<JobCardResolutionType1Dto, Entities.JobCardResolutionType1>
 {
+    new public int Id { get; set; }
     public string ResolutionType { get; set; } = null!;
     public string Code { get; set; } = null!;
     public string Description { get; set; } = null!;
@@ -2759,6 +2760,7 @@ public class JobCardResolutionType1Dto : BaseDtoType<JobCardResolutionType1Dto, 
 
 public class JobCardResolutionType2Dto : BaseDtoType<JobCardResolutionType2Dto, Entities.JobCardResolutionType2>
 {
+    new public int Id { get; set; }
     public string ResolutionType { get; set; } = null!;
     public string Code { get; set; } = null!;
     public string Description { get; set; } = null!;
@@ -2770,6 +2772,7 @@ public class JobCardResolutionType2Dto : BaseDtoType<JobCardResolutionType2Dto, 
 
 public class JobCardResolutionType3Dto : BaseDtoType<JobCardResolutionType3Dto, Entities.JobCardResolutionType3>
 {
+    new public int Id { get; set; }
     public string ResolutionType { get; set; } = null!;
     public string Code { get; set; } = null!;
     public string Description { get; set; } = null!;
