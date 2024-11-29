@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BuildingBlocks.Domain.Entities;
+using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
@@ -3176,5 +3177,35 @@ public class RetailerUtilityService : IRetailerUtilityService
     public async Task<IEnumerable<JobCardResolutionType3>> GetAllActiveJobCardResolutionType3s(CancellationToken token = default)
     {
         return await _context.JobCardResolutionType3s.AsNoTracking().Where(c => c.IsActive).OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseSource>> GetAllCRMCaseSourceAsync(CancellationToken token = default)
+    {
+        return await _context.CRMCaseSources.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseSource>> GetAllActiveCRMCaseSourceAsync(CancellationToken token = default)
+    {
+        return await _context.CRMCaseSources.AsNoTracking().Where(c => c.IsActive).OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseChannel>> GetAllCRMCaseChannelAsync(CancellationToken token = default)
+    {
+        return await _context.CRMCaseChannels.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseChannel>> GetAllActiveCRMCaseChannelAsync(CancellationToken token = default)
+    {
+        return await _context.CRMCaseChannels.AsNoTracking().Where(c => c.IsActive).OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseReporterType>> GetAllCRMCaseReporterTypeAsync(CancellationToken token = default)
+    {
+        return await _context.CRMCaseReporterTypes.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseReporterType>> GetAllActiveCRMCaseReporterTypeAsync(CancellationToken token = default)
+    {
+        return await _context.CRMCaseReporterTypes.AsNoTracking().Where(c => c.IsActive).OrderBy(c => c.SortId).ToListAsync();
     }
 }
