@@ -25,9 +25,9 @@ public partial class CRMCaseCategory
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration> CRMCaseClassificationCaseCategoryCaseRequestTypeConfigurations { get; } = new List<CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration>();
+    public virtual ICollection<CRMCaseClassificationCategoryRequestType> CRMCaseClassificationCategoryRequestTypes { get; } = new List<CRMCaseClassificationCategoryRequestType>();
 
-    public virtual ICollection<CRMCaseClassificationChannelCaseCategoryConfiguration> CRMCaseClassificationChannelCaseCategoryConfigurations { get; } = new List<CRMCaseClassificationChannelCaseCategoryConfiguration>();
+    public virtual ICollection<CRMCaseClassificationChannelCategory> CRMCaseClassificationChannelCategories { get; } = new List<CRMCaseClassificationChannelCategory>();
 
     public virtual ICollection<CRMCaseRequestType> CRMCaseRequestTypes { get; } = new List<CRMCaseRequestType>();
 

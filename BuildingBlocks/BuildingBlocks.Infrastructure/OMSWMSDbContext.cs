@@ -58,9 +58,11 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseChannel> CRMCaseChannels { get; set; }
 
-    public virtual DbSet<CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration> CRMCaseClassificationCaseCategoryCaseRequestTypeConfigurations { get; set; }
+    public virtual DbSet<CRMCaseClassificationCategoryRequestType> CRMCaseClassificationCategoryRequestTypes { get; set; }
 
-    public virtual DbSet<CRMCaseClassificationChannelCaseCategoryConfiguration> CRMCaseClassificationChannelCaseCategoryConfigurations { get; set; }
+    public virtual DbSet<CRMCaseClassificationChannelCategory> CRMCaseClassificationChannelCategories { get; set; }
+
+    public virtual DbSet<CRMCaseClassificationReporterTypeChannel> CRMCaseClassificationReporterTypeChannels { get; set; }
 
     public virtual DbSet<CRMCaseDocument> CRMCaseDocuments { get; set; }
 
@@ -850,47 +852,65 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_CRMCaseChannel_CRMTeam");
         });
 
-        modelBuilder.Entity<CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration>(entity =>
+        modelBuilder.Entity<CRMCaseClassificationCategoryRequestType>(entity =>
         {
-            entity.HasKey(e => new { e.CaseReporterTypeId, e.CaseCategoryId, e.CaseRequestTypeId });
+            entity.HasKey(e => new { e.CaseCategoryId, e.CaseRequestTypeId });
 
-            entity.ToTable("CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration", "crm");
+            entity.ToTable("CRMCaseClassificationCategoryRequestType", "crm");
 
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
 
-            entity.HasOne(d => d.CaseCategory).WithMany(p => p.CRMCaseClassificationCaseCategoryCaseRequestTypeConfigurations)
+            entity.HasOne(d => d.CaseCategory).WithMany(p => p.CRMCaseClassificationCategoryRequestTypes)
                 .HasForeignKey(d => d.CaseCategoryId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration_CRMCaseCategory");
+                .HasConstraintName("FK_CRMCaseClassificationCategoryRequestType_CRMCaseCategory");
 
-            entity.HasOne(d => d.CaseReporterType).WithMany(p => p.CRMCaseClassificationCaseCategoryCaseRequestTypeConfigurations)
-                .HasForeignKey(d => d.CaseReporterTypeId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration_CRMCaseReporterType");
-
-            entity.HasOne(d => d.CaseRequestType).WithMany(p => p.CRMCaseClassificationCaseCategoryCaseRequestTypeConfigurations)
+            entity.HasOne(d => d.CaseRequestType).WithMany(p => p.CRMCaseClassificationCategoryRequestTypes)
                 .HasForeignKey(d => d.CaseRequestTypeId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CRMCaseClassificationCaseCategoryCaseRequestTypeConfiguration_CRMCaseRequestType");
+                .HasConstraintName("FK_CRMCaseClassificationCategoryRequestType_CRMCaseRequestType");
+
+            entity.HasOne(d => d.JobCardType).WithMany(p => p.CRMCaseClassificationCategoryRequestTypes)
+                .HasForeignKey(d => d.JobCardTypeId)
+                .HasConstraintName("FK_CRMCaseClassificationCategoryRequestType_JobCardType");
         });
 
-        modelBuilder.Entity<CRMCaseClassificationChannelCaseCategoryConfiguration>(entity =>
+        modelBuilder.Entity<CRMCaseClassificationChannelCategory>(entity =>
         {
             entity.HasKey(e => new { e.ChannelId, e.CaseCategoryId });
 
-            entity.ToTable("CRMCaseClassificationChannelCaseCategoryConfiguration", "crm");
+            entity.ToTable("CRMCaseClassificationChannelCategory", "crm");
 
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
 
-            entity.HasOne(d => d.CaseCategory).WithMany(p => p.CRMCaseClassificationChannelCaseCategoryConfigurations)
+            entity.HasOne(d => d.CaseCategory).WithMany(p => p.CRMCaseClassificationChannelCategories)
                 .HasForeignKey(d => d.CaseCategoryId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CRMCaseClassificationChannelCaseCategoryConfiguration_CRMCaseCategory");
+                .HasConstraintName("FK_CRMCaseClassificationChannelCategory_CRMCaseCategory");
 
-            entity.HasOne(d => d.Channel).WithMany(p => p.CRMCaseClassificationChannelCaseCategoryConfigurations)
+            entity.HasOne(d => d.Channel).WithMany(p => p.CRMCaseClassificationChannelCategories)
                 .HasForeignKey(d => d.ChannelId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_CRMCaseClassificationChannelCaseCategoryConfiguration_CRMCaseChannel");
+                .HasConstraintName("FK_CRMCaseClassificationChannelCategory_CRMCaseChannel");
+        });
+
+        modelBuilder.Entity<CRMCaseClassificationReporterTypeChannel>(entity =>
+        {
+            entity.HasKey(e => new { e.ReporterTypeId, e.ChannelId });
+
+            entity.ToTable("CRMCaseClassificationReporterTypeChannel", "crm");
+
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.Channel).WithMany(p => p.CRMCaseClassificationReporterTypeChannels)
+                .HasForeignKey(d => d.ChannelId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseClassificationReporterTypeChannel_CRMCaseChannel");
+
+            entity.HasOne(d => d.ReporterType).WithMany(p => p.CRMCaseClassificationReporterTypeChannels)
+                .HasForeignKey(d => d.ReporterTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseClassificationReporterTypeChannel_CRMCaseReporterType");
         });
 
         modelBuilder.Entity<CRMCaseDocument>(entity =>
@@ -2513,7 +2533,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-            entity.Property(e => e.ResolutionType).HasMaxLength(10);
+            entity.Property(e => e.ResolutionType).HasMaxLength(100);
         });
 
         modelBuilder.Entity<JobCardResolutionType2>(entity =>
@@ -2523,7 +2543,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Description).HasMaxLength(100);
-            entity.Property(e => e.ResolutionType).HasMaxLength(10);
+            entity.Property(e => e.ResolutionType).HasMaxLength(100);
         });
 
         modelBuilder.Entity<JobCardResolutionType3>(entity =>
@@ -2533,7 +2553,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Description).HasMaxLength(100);
-            entity.Property(e => e.ResolutionType).HasMaxLength(10);
+            entity.Property(e => e.ResolutionType).HasMaxLength(100);
         });
 
         modelBuilder.Entity<JobCardStatus>(entity =>
