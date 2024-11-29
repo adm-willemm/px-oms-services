@@ -2781,3 +2781,57 @@ public class JobCardResolutionType3Dto : BaseDtoType<JobCardResolutionType3Dto, 
     [JsonIgnore]
     public IList<JobCardDto> JobCards { get; } = new List<JobCardDto>();
 }
+
+public class CRMCaseClassificationReporterTypeChannelDto : BaseDtoType<CRMCaseClassificationReporterTypeChannelDto, Entities.CRMCaseClassificationReporterTypeChannel>
+{
+
+    public int ReporterTypeId { get; set; }
+
+    public int ChannelId { get; set; }
+    [JsonIgnore]
+    public CRMCaseChannelDto? Channel { get; set; }
+    [JsonIgnore]
+    public CRMCaseReporterTypeDto? ReporterType { get; set; }
+}
+
+public class CRMCaseClassificationChannelCategoryDto : BaseDtoType<CRMCaseClassificationChannelCategoryDto, Entities.CRMCaseClassificationChannelCategory>
+{
+
+    public int ChannelId { get; set; }
+
+    public int CaseCategoryId { get; set; }
+    [JsonIgnore]
+    public CRMCaseCategoryDto? CaseCategory { get; set; }
+    [JsonIgnore]
+    public CRMCaseChannelDto? Channel { get; set; }
+}
+
+public class CRMCaseClassificationCategoryRequestTypeDto : BaseDtoType<CRMCaseClassificationCategoryRequestTypeDto, Entities.CRMCaseClassificationCategoryRequestType>
+{
+
+    public int CaseCategoryId { get; set; }
+
+    public int CaseRequestTypeId { get; set; }
+
+    public bool CreateJobCard { get; set; }
+
+    public int? JobCardTypeId { get; set; }
+    [JsonIgnore]
+    public CRMCaseCategory? CaseCategory { get; set; }
+    [JsonIgnore]
+    public CRMCaseRequestType? CaseRequestType { get; set; }
+    [JsonIgnore]
+    public JobCardType? JobCardType { get; set; }
+}
+
+
+public class CRMCaseReporterTypeDto : BaseDtoType<CRMCaseReporterTypeDto, Entities.CRMCaseReporterType>
+{
+    new public int Id { get; set; }
+    public string Code { get; set; } = null!;
+    public string Description { get; set; } = null!;
+    public int SortId { get; set; }
+
+    [JsonIgnore]
+    public IList<CRMCaseClassificationReporterTypeChannelDto> CRMCaseClassificationReporterTypeChannels { get; } = new List<CRMCaseClassificationReporterTypeChannelDto>();
+}

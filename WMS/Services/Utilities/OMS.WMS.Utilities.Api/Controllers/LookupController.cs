@@ -1382,4 +1382,46 @@ public class LookupController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
+    [HttpGet, Route("GetAllCRMCaseChannel")]
+    public async Task<IActionResult> GetAllCRMCaseChannel()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseChannelQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveCRMCaseChannel")]
+    public async Task<IActionResult> GetAllActiveCRMCaseChannel()
+    {
+        var response = await _mediator.Send(new GetAllActiveCRMCaseChannelQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCRMCaseSource")]
+    public async Task<IActionResult> GetAllCRMCaseSource()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseSourceQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveCRMCaseSource")]
+    public async Task<IActionResult> GetAllActiveCRMCaseSource()
+    {
+        var response = await _mediator.Send(new GetAllActiveCRMCaseSourceQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCRMCaseReporterType")]
+    public async Task<IActionResult> GetAllCRMCaseReporterType()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseReporterTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveCRMCaseReporterType")]
+    public async Task<IActionResult> GetAllActiveCRMCaseReporterType()
+    {
+        var response = await _mediator.Send(new GetAllActiveCRMCaseReporterTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
 }

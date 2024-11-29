@@ -526,4 +526,13 @@ public interface IRetailerUtilityService
     Task<IEnumerable<JobCardResolutionType3>> GetAllJobCardResolutionType3s(CancellationToken token = default);
     Task<IEnumerable<JobCardResolutionType3>> GetAllActiveJobCardResolutionType3s(CancellationToken token = default);
 
+    Task<IEnumerable<CRMCaseSource>> GetAllCRMCaseSourceAsync(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseSource>> GetAllActiveCRMCaseSourceAsync(CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseChannel>> GetAllCRMCaseChannelAsync(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseChannel>> GetAllActiveCRMCaseChannelAsync(CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseReporterType>> GetAllCRMCaseReporterTypeAsync(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseReporterType>> GetAllActiveCRMCaseReporterTypeAsync(CancellationToken token = default);
+
 }
