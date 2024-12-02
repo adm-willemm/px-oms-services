@@ -1,6 +1,10 @@
 ﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
+using System.Linq.Expressions;
 using System.Threading.Channels;
 
 namespace OMS.WMS.Company.Service.Core.Implementation;
@@ -8,9 +12,11 @@ namespace OMS.WMS.Company.Service.Core.Implementation;
 public class RetailerUtilityService : IRetailerUtilityService
 {
     private readonly OMSWMSDbContext _context;
-    public RetailerUtilityService(OMSWMSDbContext context)
+    private readonly IRepositoryService<CRMCaseClassification> _crmCaseClassificationRepository;
+    public RetailerUtilityService(OMSWMSDbContext context, IRepositoryService<CRMCaseClassification> crmCaseClassificationRepository)
     {
         _context = context;
+        _crmCaseClassificationRepository = crmCaseClassificationRepository;
     }
 
     public async Task<IEnumerable<FinancialClass>> GetFinancialClasses()
@@ -3406,5 +3412,104 @@ public class RetailerUtilityService : IRetailerUtilityService
     public async Task<IEnumerable<CRMCaseChannel>> GetAllCaseChannelByReporterTypeId(int ReporterTypeId, CancellationToken token = default)
     {
         return await _context.CRMCaseClassificationReporterTypeChannels.AsNoTracking().Where(c => c.ReporterTypeId == ReporterTypeId).Select(c => c.Channel).OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<IEnumerable<CRMCaseClassification>> GetCRMCaseClassificationByFilterAsync(GetCRMCaseClassificationFilter filter, CancellationToken token = default)
+    {
+        List<Guid> listOfPersonIds = new List<Guid>();
+        if (filter == null)
+            return null;
+
+        Expression<Func<CRMCaseClassification, bool>> query_filter = BuildFilterParams(filter);
+        return await _crmCaseClassificationRepository.GetAsync(filter: x => x.IsActive, includeFunc: query => query.Include(c => c.CaseReporterType).Include(c => c.CaseCategory).Include(c => c.CaseChannel).Include(c => c.CaseRequestType));
+    }
+
+    private static Expression<Func<CRMCaseClassification, bool>> BuildFilterParams(GetCRMCaseClassificationFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        //if (filter == null)
+        //    return null;
+
+        Expression<Func<CRMCaseClassification, bool>> predicate = e => true;
+
+        if (filter.ReporterTypeId.HasValue && filter.ReporterTypeId >= 0)
+        {
+            predicate = predicate.And(e => e.CaseReporterTypeId == filter.ReporterTypeId.Value);
+        }
+
+        if (filter.CategoryId.HasValue && filter.CategoryId >= 0)
+        {
+            predicate = predicate.And(e => e.CaseCategoryId == filter.CategoryId.Value);
+        }
+
+        if (filter.RequestTypeId.HasValue && filter.RequestTypeId >= 0)
+        {
+            predicate = predicate.And(e => e.CaseRequestTypeId == filter.RequestTypeId.Value);
+        }
+
+        if (filter.CategoryId.HasValue && filter.CategoryId >= 0)
+        {
+            predicate = predicate.And(e => e.CaseChannelId == filter.ChannelId.Value);
+        }
+
+        return predicate;
+    }
+
+    public async Task<CRMCaseClassification> CreateCRMCaseClassificationAsync(CRMCaseClassification model, CancellationToken token = default)
+    {
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        using (var trans = _context.Database.BeginTransaction())
+        {
+            try
+            {
+                await _context.CRMCaseClassifications.AddAsync(model);
+                await _context.SaveChangesAsync();
+                await trans.CommitAsync(token);
+            }
+            catch (Exception)
+            {
+                // Rollback transaction in case of any error
+                await trans.RollbackAsync(token);
+                throw;
+            }
+        }
+
+        return model;
+    }
+
+    public async Task<bool> UpdateCRMCaseClassificationAsync(CRMCaseClassification model, CancellationToken token = default)
+    {
+        bool updated = false;
+        if (model == null)
+            throw new ArgumentNullException(nameof(model));
+
+        using (var trans = _context.Database.BeginTransaction())
+        {
+            try
+            {
+                _context.CRMCaseClassifications.Update(model);
+                updated = await _context.SaveChangesAsync() > 0;
+
+                await trans.CommitAsync(token);
+
+            }
+            catch (Exception)
+            {
+                // Rollback transaction in case of any error
+                await trans.RollbackAsync(token);
+                throw;
+            }
+        }
+
+        return updated;
+    }
+
+    public async Task<CRMCaseClassification> GetCRMCaseClassificationByReporterTypeIdAndRequestTypeIdAndCategoryIdAndChannelIdAsync(int ReporterTypeId, int RequestTypeId, int CategoryId, int ChannelId, CancellationToken token = default)
+    {
+        return await _context.CRMCaseClassifications.AsNoTracking().Where(c => c.CaseReporterTypeId == ReporterTypeId && c.CaseCategoryId == CategoryId && c.CaseRequestTypeId == RequestTypeId && c.CaseChannelId == ChannelId).FirstOrDefaultAsync();
     }
 }

@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using BuildingBlocks.Domain.Filters;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Service.Query.Contacts;
 using OMS.WMS.Utilities.Service.Infrastructure.Commands;
@@ -1533,6 +1534,29 @@ public class LookupController : ControllerBase
     public async Task<IActionResult> GetAllCaseRequestTypeByCategoryId(int CategoryId)
     {
         var response = await _mediator.Send(new GetAllCaseRequestTypeByCategoryIdQuery(CategoryId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCRMCaseClassification")]
+    public async Task<IActionResult> CreateCRMCaseClassification(BuildingBlocks.Domain.Models.CRMCaseClassificationDto model)
+    {
+        var response = await _mediator.Send(new CreateCRMCaseClassificationCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCRMCaseClassification")]
+    public async Task<IActionResult> UpdateCRMCaseClassification(BuildingBlocks.Domain.Models.CRMCaseClassificationDto model)
+    {
+        var response = await _mediator.Send(new UpdateCRMCaseClassificationCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpPost, Route("GetCRMClassifications")]
+    public async Task<IActionResult> GetCRMClassifications([FromBody] GetCRMCaseClassificationFilter filter, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetCRMCaseClassificationByFilterQuery(filter), token);
         return StatusCode(response.ResponseCode, response);
     }
 
