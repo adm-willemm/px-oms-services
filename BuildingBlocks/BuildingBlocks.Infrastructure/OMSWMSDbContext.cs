@@ -58,6 +58,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<CRMCaseChannel> CRMCaseChannels { get; set; }
 
+    public virtual DbSet<CRMCaseClassification> CRMCaseClassifications { get; set; }
+
     public virtual DbSet<CRMCaseClassificationCategoryRequestType> CRMCaseClassificationCategoryRequestTypes { get; set; }
 
     public virtual DbSet<CRMCaseClassificationChannelCategory> CRMCaseClassificationChannelCategories { get; set; }
@@ -850,6 +852,39 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.DefaultCRMTeam).WithMany(p => p.CRMCaseChannels)
                 .HasForeignKey(d => d.DefaultCRMTeamId)
                 .HasConstraintName("FK_CRMCaseChannel_CRMTeam");
+        });
+
+        modelBuilder.Entity<CRMCaseClassification>(entity =>
+        {
+            entity.HasKey(e => new { e.CaseReporterTypeId, e.CaseRequestTypeId, e.CaseCategoryId, e.CaseChannelId });
+
+            entity.ToTable("CRMCaseClassification", "crm");
+
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.CaseCategory).WithMany(p => p.CRMCaseClassifications)
+                .HasForeignKey(d => d.CaseCategoryId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseClassification_CRMCaseCategory");
+
+            entity.HasOne(d => d.CaseChannel).WithMany(p => p.CRMCaseClassifications)
+                .HasForeignKey(d => d.CaseChannelId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseClassification_CRMCaseChannel");
+
+            entity.HasOne(d => d.CaseReporterType).WithMany(p => p.CRMCaseClassifications)
+                .HasForeignKey(d => d.CaseReporterTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseClassification_CRMCaseReporterType");
+
+            entity.HasOne(d => d.CaseRequestType).WithMany(p => p.CRMCaseClassifications)
+                .HasForeignKey(d => d.CaseRequestTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_CRMCaseClassification_CRMCaseRequestType");
+
+            entity.HasOne(d => d.JobCardType).WithMany(p => p.CRMCaseClassifications)
+                .HasForeignKey(d => d.JobCardTypeId)
+                .HasConstraintName("FK_CRMCaseClassification_JobCardType");
         });
 
         modelBuilder.Entity<CRMCaseClassificationCategoryRequestType>(entity =>

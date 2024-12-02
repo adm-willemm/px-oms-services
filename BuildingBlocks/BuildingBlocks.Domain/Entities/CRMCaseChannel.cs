@@ -33,5 +33,7 @@ public partial class CRMCaseChannel
 
     public virtual ICollection<CRMCaseClassificationReporterTypeChannel> CRMCaseClassificationReporterTypeChannels { get; } = new List<CRMCaseClassificationReporterTypeChannel>();
 
+    public virtual ICollection<CRMCaseClassification> CRMCaseClassifications { get; } = new List<CRMCaseClassification>();
+
     public virtual CRMTeam? DefaultCRMTeam { get; set; }
 }
