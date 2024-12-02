@@ -26,4 +26,6 @@ public partial class CRMCaseReporterType
     public Guid? ModifiedBy { get; set; }
 
     public virtual ICollection<CRMCaseClassificationReporterTypeChannel> CRMCaseClassificationReporterTypeChannels { get; } = new List<CRMCaseClassificationReporterTypeChannel>();
+
+    public virtual ICollection<CRMCaseClassification> CRMCaseClassifications { get; } = new List<CRMCaseClassification>();
 }

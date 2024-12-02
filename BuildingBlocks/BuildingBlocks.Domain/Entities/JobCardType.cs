@@ -25,6 +25,8 @@ public partial class JobCardType
 
     public virtual ICollection<CRMCaseClassificationCategoryRequestType> CRMCaseClassificationCategoryRequestTypes { get; } = new List<CRMCaseClassificationCategoryRequestType>();
 
+    public virtual ICollection<CRMCaseClassification> CRMCaseClassifications { get; } = new List<CRMCaseClassification>();
+
     public virtual ICollection<CRMCaseRequestType> CRMCaseRequestTypes { get; } = new List<CRMCaseRequestType>();
 
     public virtual ICollection<JobCardActivity> JobCardActivities { get; } = new List<JobCardActivity>();
