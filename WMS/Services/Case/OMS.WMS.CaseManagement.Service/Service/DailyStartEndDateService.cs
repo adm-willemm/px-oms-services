@@ -84,10 +84,24 @@ public sealed class DailyStartEndTimeService : IDailyStartEndTimeService
         }
         return updated;
     }
-    public async Task<bool> DeleteDailyStartEndTimeAsync(DailyStartEndTime dailyStartEndTime) 
+    public async Task<bool> DeleteDailyStartEndTimeAsync(Guid Id) 
     {
-        var result = await _dailyStartEndTimeRepository.UpdateEntityAsync(dailyStartEndTime);
-        return result;
+        var instance = await _context.DailyStartEndTimes.FirstOrDefaultAsync(m => m.Id == Id);
+        if (instance != null)
+        {
+            if ((DateTime.Now.Date - instance.Created.Date).TotalDays <= 7)
+            {
+                _context.DailyStartEndTimes.Remove(instance);
+            }
+            else
+            {
+                throw new InvalidDataException("7 days has already passed. Record cannot be deleted!");
+            }
+
+            return await _context.SaveChangesAsync() > 0;
+        }
+
+        throw new InvalidDataException("No matching record for specified Id, delete failed!");
     }   
     
     public async Task<DailyStartEndTime?> GetDailyStartEndTimeByIdAsync(Guid dailyStartEndTimeId) 

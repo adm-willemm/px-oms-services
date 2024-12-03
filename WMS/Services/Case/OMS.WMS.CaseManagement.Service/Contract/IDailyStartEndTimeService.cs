@@ -6,7 +6,7 @@ public interface IDailyStartEndTimeService
 {
     #region Daily Start End Time
     Task<DailyStartEndTime> CreateDailyStartEndTimeAsync(DailyStartEndTime dailyStartEndTime);
-    Task<bool> DeleteDailyStartEndTimeAsync(DailyStartEndTime dailyStartEndTime);
+    Task<bool> DeleteDailyStartEndTimeAsync(Guid Id);
     Task<DailyStartEndTime?> GetDailyStartEndTimeByIdAsync(Guid Id);
     Task<PageData<DailyStartEndTime>> GetDailyStartEndTimesAsync(PaginationModel Pagination, Filters.GetDailyStartEndTimeFilter filter, CancellationToken token = default);
     Task<bool> UpdateDailyStartEndTimeAsync(DailyStartEndTime dailyStartEndTime);
