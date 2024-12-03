@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.CaseManagement.Service.Contract;
 
@@ -12,6 +13,8 @@ public interface IDailyStartEndTimeService
     Task<bool> UpdateDailyStartEndTimeAsync(DailyStartEndTime dailyStartEndTime);
 
     Task<bool> VerifyDailyStartEndTimeExistsAsync(DailyStartEndTime dailyStartEndTime);
+
+    Task<DailyStartEndTime?> GetDailyStartEndTimeByCurrentDateAndFAIdAndVehicleRegNoAsync(DateTime CurrentDate, Guid FAId, string VehicleRegNo);
 
 
     #endregion
