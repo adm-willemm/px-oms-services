@@ -110,6 +110,10 @@ public sealed class DailyStartEndTimeService : IDailyStartEndTimeService
                                     query => query.Include(e => e.Region)
                                                 .Include(e => e.Person));
 
+    public async Task<DailyStartEndTime?> GetDailyStartEndTimeByCurrentDateAndFAIdAndVehicleRegNoAsync(DateTime CurrentDate, Guid FAId, string VehicleRegNo)
+        => await _dailyStartEndTimeRepository.GetByKeyAsync(
+                                    filter => filter.IsActive && filter.CurrentDate == CurrentDate && filter.PersonId == FAId && filter.VehicleRegNo == VehicleRegNo);
+
     public async Task<PageData<DailyStartEndTime>> GetDailyStartEndTimesAsync(PaginationModel Pagination, Filters.GetDailyStartEndTimeFilter filter, CancellationToken token = default)
     {
         List<Guid> listOfPersonIds = new List<Guid>();
