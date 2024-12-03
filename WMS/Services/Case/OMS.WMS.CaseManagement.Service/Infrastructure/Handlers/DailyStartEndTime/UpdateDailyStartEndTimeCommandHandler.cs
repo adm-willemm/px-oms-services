@@ -26,6 +26,8 @@ public class UpdateDailyStartEndTimeCommandHandler : IRequestHandler<UpdateDaily
             mappedDailyStartEndTime.Created = created;
             mappedDailyStartEndTime.CreatedBy = createdBy;
             mappedDailyStartEndTime.Modified = DateTimeOffset.Now;
+            mappedDailyStartEndTime.IsActive = true;
+            mappedDailyStartEndTime.IsDeleted = false;
 
             var result = await _dailyStartEndTimeService.UpdateDailyStartEndTimeAsync(mappedDailyStartEndTime);
             return OMSResponse.CustomResponse(result);

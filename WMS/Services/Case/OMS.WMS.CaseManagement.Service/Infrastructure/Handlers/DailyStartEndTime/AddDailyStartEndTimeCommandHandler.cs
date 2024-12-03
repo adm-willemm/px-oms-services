@@ -19,7 +19,7 @@ public class AddDailyStartEndTimeCommandHandler : IRequestHandler<AddDailyStartE
         var existingDailyStartEndTime = await _dailyStartEndTimeService.VerifyDailyStartEndTimeExistsAsync(command.model.Adapt<BuildingBlocks.Domain.Entities.DailyStartEndTime>());
 
         if (existingDailyStartEndTime)
-            return OMSResponse.RecordExistsConflictResponse(existingDailyStartEndTime, "Daily Start End Time already exists!");
+            return OMSResponse.RecordExistsConflictResponse(existingDailyStartEndTime, "The data for this FA and date already exist.");
 
         command.model.Id = Guid.NewGuid();
         command.model.Created = DateTimeOffset.Now;
