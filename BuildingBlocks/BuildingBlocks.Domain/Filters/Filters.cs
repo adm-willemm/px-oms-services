@@ -496,3 +496,26 @@ public class GetJobCardWorkflowsFilter
             !string.IsNullOrEmpty(this.TypicalRoleType);
     }
 }
+
+public class GetCRMCaseClassificationFilter
+{
+
+    public int? ReporterTypeId { get; set; }
+
+    public int? RequestTypeId { get; set; }
+
+    public int? CategoryId { get; set; }
+
+    public int? ChannelId { get; set; }
+
+
+    public bool MustApplyFilter()
+    {
+        return
+
+             (this.ReporterTypeId.HasValue && this.ReporterTypeId.Value != -1) ||
+             (this.RequestTypeId.HasValue && this.RequestTypeId.Value != -1) ||
+             (this.CategoryId.HasValue && this.CategoryId.Value != -1) ||
+             (this.ChannelId.HasValue && this.ChannelId.Value != -1);
+    }
+}

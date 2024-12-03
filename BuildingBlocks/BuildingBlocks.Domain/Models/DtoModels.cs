@@ -2835,3 +2835,28 @@ public class CRMCaseReporterTypeDto : BaseDtoType<CRMCaseReporterTypeDto, Entiti
     [JsonIgnore]
     public IList<CRMCaseClassificationReporterTypeChannelDto> CRMCaseClassificationReporterTypeChannels { get; } = new List<CRMCaseClassificationReporterTypeChannelDto>();
 }
+
+public class CRMCaseClassificationDto : BaseDtoType<CRMCaseClassificationDto, Entities.CRMCaseClassification>
+{
+    public int CaseReporterTypeId { get; set; }
+
+    public int CaseRequestTypeId { get; set; }
+
+    public int CaseCategoryId { get; set; }
+
+    public int CaseChannelId { get; set; }
+
+    public bool CreateJobCard { get; set; }
+
+    public int? JobCardTypeId { get; set; }
+    [JsonIgnore]
+    public CRMCaseCategoryDto? CaseCategory { get; set; }
+    [JsonIgnore]
+    public CRMCaseChannelDto? CaseChannel { get; set; }
+    [JsonIgnore]
+    public CRMCaseReporterTypeDto? CaseReporterType { get; set; }
+    [JsonIgnore]
+    public CRMCaseRequestTypeDto? CaseRequestType { get; set; }
+    [JsonIgnore]
+    public JobCardTypeDto? JobCardType { get; set; }
+}

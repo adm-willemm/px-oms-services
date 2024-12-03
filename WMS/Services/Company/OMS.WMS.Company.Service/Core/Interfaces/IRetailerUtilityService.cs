@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BuildingBlocks.Domain.Filters;
+using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 
 namespace OMS.WMS.Company.Service.Core.Interfaces;
@@ -563,5 +564,12 @@ public interface IRetailerUtilityService
     Task<IEnumerable<CRMCaseChannel>> GetAllActiveCaseChannelByReporterTypeId(int ReporterTypeId, CancellationToken token = default);
     Task<IEnumerable<CRMCaseChannel>> GetAllCaseChannelByReporterTypeId(int ReporterTypeId, CancellationToken token = default);
 
+    Task<CRMCaseClassification> CreateCRMCaseClassificationAsync(CRMCaseClassification model, CancellationToken token = default);
+
+    Task<bool> UpdateCRMCaseClassificationAsync(CRMCaseClassification model, CancellationToken token = default);
+
+    Task<CRMCaseClassification> GetCRMCaseClassificationByReporterTypeIdAndRequestTypeIdAndCategoryIdAndChannelIdAsync(int ReporterTypeId, int RequestTypeId, int CategoryId, int ChannelId, CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseClassification>> GetCRMCaseClassificationByFilterAsync(GetCRMCaseClassificationFilter filter, CancellationToken token = default);
 
 }
