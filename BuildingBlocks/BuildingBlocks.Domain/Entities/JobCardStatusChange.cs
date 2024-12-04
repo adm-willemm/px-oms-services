@@ -19,6 +19,8 @@ public partial class JobCardStatusChange
 
     public bool IsActive { get; set; }
 
+    public string? Comment { get; set; }
+
     public Guid? AssignedToId { get; set; }
 
     public DateTimeOffset Created { get; set; }
