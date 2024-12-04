@@ -3449,7 +3449,7 @@ public class RetailerUtilityService : IRetailerUtilityService
             predicate = predicate.And(e => e.CaseRequestTypeId == filter.RequestTypeId.Value);
         }
 
-        if (filter.CategoryId.HasValue && filter.CategoryId >= 0)
+        if (filter.ChannelId.HasValue && filter.ChannelId >= 0)
         {
             predicate = predicate.And(e => e.CaseChannelId == filter.ChannelId.Value);
         }
