@@ -70,7 +70,7 @@ public sealed class JobCardService : IJobCardService
             var crmCase = await _crmCaseRepository.GetByKeyAsync(c => c.Id == jobCard.CRMCaseId, query => 
             query.Include(e => e.CompanyContactPerson)
                     .ThenInclude(e => e.ContactDetails)
-                    .Include(e => e.Company)
+                    .Include(e => e.Company).ThenInclude(e => e.RetailerProfile)
                     .Include(e => e.CRMCaseAssignedToTeam)
                     .ThenInclude(e => e.CRMTeam)
                     .Include(e => e.CompanyAddress)
@@ -83,7 +83,7 @@ public sealed class JobCardService : IJobCardService
                 var jobCardCaseDetail = new JobCardCaseDetail
                 {
                   JobCardId = jobCard.Id,
-                  RetailerId = crmCase.CompanyId.ToString(),
+                  RetailerId = crmCase.Company?.RetailerProfile?.RetailerId,
                   ReferenceNo = crmCase.ReferenceNo,
                   CustReferenceNo = crmCase.CustReferenceNo,
                   RouteNumber = string.Empty,

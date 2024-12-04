@@ -41,5 +41,8 @@ public class ProcessWorkflowItemJson
     [JsonPropertyName("jobcardresolutiontype3id")]
     public int? JobCardResolutionType3Id { get; set; }
 
+    [JsonPropertyName("comment")]
+    public string? Comment { get; set; }
+
 
 }

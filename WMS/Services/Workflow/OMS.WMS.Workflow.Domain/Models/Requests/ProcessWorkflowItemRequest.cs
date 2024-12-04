@@ -26,4 +26,6 @@ public class ProcessWorkflowItemRequest
     public int? JobCardResolutionType2Id { get; set; }
 
     public int? JobCardResolutionType3Id { get; set; }
+
+    public string? Comment { get; set; }
 }
