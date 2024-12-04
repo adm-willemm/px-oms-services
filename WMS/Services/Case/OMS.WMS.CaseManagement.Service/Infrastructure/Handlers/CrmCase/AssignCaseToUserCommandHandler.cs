@@ -116,7 +116,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                         {
                             IsActive = true,
                             JobCardId = jobCard.Id,
-                            JobCardStatusId = (int)JobCardStatusEnum.ReAssigned,
+                            JobCardStatusId = (int)JobCardStatusEnum.Assigned,
                             SortId = 1,
                             Created = DateTimeOffset.Now,
                             CreatedBy = caseAssgnInput.CreatedBy,
@@ -127,7 +127,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                         jobCard.AssignedToId = caseAssgnInput.AssignToUserId;
                         jobCard.ModifiedBy = caseAssgnInput.CreatedBy;
                         jobCard.Modified = DateTimeOffset.Now;
-                        jobCard.CurrentStatusId = (int)JobCardStatusEnum.ReAssigned;
+                        jobCard.CurrentStatusId = (int)JobCardStatusEnum.Assigned;
                         jobCard.JobCardStatusChanges.Add(statusJobCardChange);
 
                         await _jobCardService.UpdateJobCardAsync(jobCard);
