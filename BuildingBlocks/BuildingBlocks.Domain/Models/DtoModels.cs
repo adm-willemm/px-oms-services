@@ -1134,6 +1134,8 @@ public class JobCardStatusChangeDto : BaseDtoReferenceType<JobCardStatusChangeDt
 
     public Guid? AssignedToId { get; set; }
 
+    public string? Comment { get; set; }
+
     [JsonIgnore]
     public JobCardDto? JobCard { get; set; } = null!;
     [JsonIgnore]
