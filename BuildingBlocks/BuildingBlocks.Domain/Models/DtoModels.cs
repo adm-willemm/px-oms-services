@@ -533,6 +533,8 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
     public string? ReportedByContactNumber { get; set; }
 
     public Guid? RegionId { get; set; }
+    public bool IsResolved { get; set; }
+    public bool IsCallCenterCRMCase { get; set; }
 
     [JsonIgnore]
     public CRMCaseAssignedToTeamDto? CRMCaseAssignedToTeam { get; set; }

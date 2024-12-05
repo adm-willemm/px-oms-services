@@ -81,7 +81,7 @@ public partial class CRMCase
 
     public string? ReportedByContactNumber { get; set; }
 
-    public bool IsCompleted { get; set; }
+    public bool IsResolved { get; set; }
 
     public Guid? RegionId { get; set; }
 

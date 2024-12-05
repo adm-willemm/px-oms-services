@@ -397,6 +397,11 @@ public sealed class CRMCaseService : ICRMCaseService
             predicate = predicate.And(e => e.CRMCaseAssignedToUser.PersonId == filter.AssignedToFA.Value);
         }
 
+        if (filter.IsCallCenterCRMCase.HasValue)
+        {
+            predicate = predicate.And(e => e.IsCallCenterCRMCase == filter.IsCallCenterCRMCase.Value);
+        }
+
         return predicate;
     }
 
