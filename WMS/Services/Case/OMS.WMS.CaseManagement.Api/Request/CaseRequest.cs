@@ -52,6 +52,20 @@ public record CreateCaseRequest
     public string? CustomerFullName { get; set; } = null!;
 
     public string? CustomerContactNumber { get; set; } = null!;
+
+    public string? PlayerFullName { get; set; }
+
+    public string? PlayerMSISDNNo { get; set; }
+
+    public string? ReportedByFullName { get; set; }
+
+    public string? ReportedByContactNumber { get; set; }
+
+    public bool IsResolved { get; set; }
+
+    public Guid? RegionId { get; set; }
+
+    public bool IsCallCenterCRMCase { get; set; }
 }
 
 public record UpdateCaseRequest
@@ -79,6 +93,24 @@ public record UpdateCaseRequest
     public Guid ModifiedBy { get; set; }
 
     public DateTimeOffset Modified { get; set; }
+
+    public string? CustomerFullName { get; set; } = null!;
+
+    public string? CustomerContactNumber { get; set; } = null!;
+
+    public string? PlayerFullName { get; set; }
+
+    public string? PlayerMSISDNNo { get; set; }
+
+    public string? ReportedByFullName { get; set; }
+
+    public string? ReportedByContactNumber { get; set; }
+
+    public bool IsResolved { get; set; }
+
+    public Guid? RegionId { get; set; }
+
+    public bool IsCallCenterCRMCase { get; set; }
 }
 
 public record DeleteCaseRequest

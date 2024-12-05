@@ -36,6 +36,8 @@ public class GetCRMCasesFilter
 
     public Guid? AssignedToFA { get; set; } = Guid.Empty;
 
+    public bool? IsCallCenterCRMCase { get; set; } = null;
+
     public bool MustApplyFilter()
     {
         return
@@ -44,6 +46,7 @@ public class GetCRMCasesFilter
              this.AssignedByMeToFA.HasValue && (this.AssignedByMeToFA.Value != Guid.Empty) ||
              this.AssignedToFA.HasValue && (this.AssignedToFA.Value != Guid.Empty) ||
             this.IsActive.HasValue ||
+            this.IsCallCenterCRMCase.HasValue ||
             !string.IsNullOrEmpty(this.TradingAs) ||
             !string.IsNullOrEmpty(this.AssignedToUserFirstName) ||
             !string.IsNullOrEmpty(this.AssignedToUserSurname) ||
