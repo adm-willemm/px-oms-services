@@ -3416,12 +3416,11 @@ public class RetailerUtilityService : IRetailerUtilityService
 
     public async Task<IEnumerable<CRMCaseClassification>> GetCRMCaseClassificationByFilterAsync(GetCRMCaseClassificationFilter filter, CancellationToken token = default)
     {
-        List<Guid> listOfPersonIds = new List<Guid>();
         if (filter == null)
             return null;
 
         Expression<Func<CRMCaseClassification, bool>> query_filter = BuildFilterParams(filter);
-        return await _crmCaseClassificationRepository.GetAsync(filter: x => x.IsActive, includeFunc: query => query.Include(c => c.CaseReporterType).Include(c => c.CaseCategory).Include(c => c.CaseChannel).Include(c => c.CaseRequestType));
+        return await _crmCaseClassificationRepository.GetAsync(query_filter, includeFunc: query => query.Include(c => c.CaseReporterType).Include(c => c.CaseCategory).Include(c => c.CaseChannel).Include(c => c.CaseRequestType));
     }
 
     private static Expression<Func<CRMCaseClassification, bool>> BuildFilterParams(GetCRMCaseClassificationFilter filter)
