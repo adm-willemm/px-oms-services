@@ -44,5 +44,8 @@ public class ProcessWorkflowItemJson
     [JsonPropertyName("comment")]
     public string? Comment { get; set; }
 
+    [JsonPropertyName("created")]
+    public DateTimeOffset Created { get; set; }
+
 
 }

@@ -17,7 +17,7 @@ public record CreateCaseRequest
 
     public string? CaseProblemTypeOther { get; set; } = "";
 
-    public int CaseProblemReasonId { get; set; }
+    public int? CaseProblemReasonId { get; set; }
 
     public string? CaseProblemReasonOther { get; set; } = "";
 
