@@ -28,4 +28,6 @@ public class ProcessWorkflowItemRequest
     public int? JobCardResolutionType3Id { get; set; }
 
     public string? Comment { get; set; }
+
+    public DateTimeOffset Created { get; set; } = DateTimeOffset.Now;
 }
