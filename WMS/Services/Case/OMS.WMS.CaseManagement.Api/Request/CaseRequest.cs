@@ -3,17 +3,17 @@
 
 public record CreateCaseRequest
 {
-    public int CaseTypeId { get; set; }
+    public int? CaseTypeId { get; set; }
 
     public int CasePriorityId { get; set; }
 
-    public int CaseServiceTypeId { get; set; }
+    public int? CaseServiceTypeId { get; set; }
 
     public int CaseRequestTypeId { get; set; }
 
     public int CaseCategoryId { get; set; }
 
-    public int CaseProblemTypeId { get; set; }
+    public int? CaseProblemTypeId { get; set; }
 
     public string? CaseProblemTypeOther { get; set; } = "";
 
