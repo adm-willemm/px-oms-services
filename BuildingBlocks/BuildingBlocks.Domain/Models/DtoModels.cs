@@ -491,6 +491,11 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
     public int? CRMCaseResolutionTypeId { get; set; }
 
     public string? CRMCaseResolutionTypeOther { get; set; } = null!;
+    public int? CRMCaseSourceId { get; set; }
+
+    public int? CRMCaseChannelId { get; set; }
+
+    public int? CRMCaseReporterTypeId { get; set; }
 
     public Guid? CompanyId { get; set; }
 
@@ -553,9 +558,13 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
     [JsonIgnore]
     public CRMCaseProblemTypeDto? CRMCaseProblemType { get; set; } = null!;
     [JsonIgnore]
-    public CRMCaseRequestTypeDto? CRMCaseRequestType { get; set; } = null!;
+    public CRMCaseReporterType? CRMCaseReporterType { get; set; } = null!;
     [JsonIgnore]
-    public CRMCaseResolutionTypeDto? CRMCaseResolutionType { get; set; } = null!;
+    public CRMCaseRequestType? CRMCaseRequestType { get; set; } = null!;
+
+    [JsonIgnore]
+    public CRMCaseResolutionType? CRMCaseResolutionType { get; set; }
+    
     [JsonIgnore]
     public CRMCaseServiceTypeDto? CRMCaseServiceType { get; set; } = null!;
     [JsonIgnore]
@@ -610,6 +619,7 @@ public class CRMCaseChannelDto
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
     public virtual ICollection<CRMCaseCategoryDto> CRMCaseCategories { get; } = new List<CRMCaseCategoryDto>();
 
@@ -718,6 +728,8 @@ public class CRMCaseSourceDto
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 }
 public class CRMCaseServiceRequestCategoryMapDto : BaseDtoReferenceType<CRMCaseServiceRequestCategoryMapDto, Entities.CRMCaseServiceRequestCategoryMap>
 {

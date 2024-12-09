@@ -22,4 +22,6 @@ public partial class CRMCaseSource
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 }
