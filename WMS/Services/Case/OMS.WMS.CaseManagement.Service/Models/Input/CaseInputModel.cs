@@ -16,6 +16,11 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public string? CaseProblemReasonOther { get; set; }
         public int? CaseResolutionTypeId { get; set; } = null!;
         public string? CaseResolutionTypeOther { get; set; } = null!;
+        public int? CRMCaseSourceId { get; set; }
+
+        public int? CRMCaseChannelId { get; set; }
+
+        public int? CRMCaseReporterTypeId { get; set; }
         public Guid? CompanyId { get; set; }
         public Guid? CompanyContactPersonId { get; set; }
         public Guid? CompanyAddressId { get; set; }
@@ -26,6 +31,9 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public string? ReferenceNo { get => CharacterGenHelper.GenerateNextReferenceNo().Result; } //To be generated
         public Guid? AssignedTeamId { get; set; }
         public Guid? AssignedPersonId { get; set; }
+        public virtual CRMCaseSourceDto? CRMCaseSource { get; set; } = null;
+        public virtual CRMCaseChannelDto? CRMCaseChannel { get; set; } = null;
+        public virtual CRMCaseReporterType? CRMCaseReporterType { get; set; } = null;
 
         //Defaulted Values
         public int CurrentStatusId { get => 1; }
