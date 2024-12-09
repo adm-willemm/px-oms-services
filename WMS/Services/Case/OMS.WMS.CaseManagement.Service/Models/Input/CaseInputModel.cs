@@ -12,7 +12,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public int? CaseCategoryId { get; set; }
         public int? CaseProblemTypeId { get; set; }
         public string? CaseProblemTypeOther { get; set; }
-        public int CaseProblemReasonId { get; set; }
+        public int? CaseProblemReasonId { get; set; }
         public string? CaseProblemReasonOther { get; set; }
         public int? CaseResolutionTypeId { get; set; } = null!;
         public string? CaseResolutionTypeOther { get; set; } = null!;
