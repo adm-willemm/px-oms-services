@@ -20,6 +20,9 @@ public class CrmCaseServiceTests
     private readonly Mock<IEmailService> _emailService;
     private readonly Mock<IRepositoryService<CRMTeam>> _crmTeamRepository;
     private readonly Mock<IOptions<AppSettings>> _appSettingsConfig;
+    private readonly Mock<IRepositoryService<JobCard>> _jobCardRepository;
+    private readonly Mock<IRepositoryService<JobCardCaseDetail>> _jobCardCaseDetailRepository;
+    private readonly Mock<IRepositoryService<JobCardStatusChange>> _jobCardStatusChangeRepository;
 
     public CrmCaseServiceTests()
     {
@@ -32,6 +35,9 @@ public class CrmCaseServiceTests
         _mockPersonRepository = new Mock<IRepositoryService<Person>>();
         _crmTeamRepository = new Mock<IRepositoryService<CRMTeam>>();
         _appSettingsConfig = new Mock<IOptions<AppSettings>>();
+        _jobCardRepository = new Mock<IRepositoryService<JobCard>>();
+        _jobCardCaseDetailRepository = new Mock<IRepositoryService<JobCardCaseDetail>>();
+        _jobCardStatusChangeRepository = new Mock<IRepositoryService<JobCardStatusChange>>();
 
 
         _crmCaseService = new CRMCaseService(_dbContext.Object,
@@ -39,7 +45,8 @@ public class CrmCaseServiceTests
             _mockCaseAssignedToTeamRepository.Object,
             _mockCaseAssignedToUserRepository.Object,
             _mockCaseStatusChange.Object, _mockCaseDocumentRepository.Object,
-            _mockPersonRepository.Object, _emailService.Object, _crmTeamRepository.Object, _appSettingsConfig.Object);
+            _mockPersonRepository.Object, _emailService.Object, _crmTeamRepository.Object, _appSettingsConfig.Object,
+            _jobCardRepository.Object, _jobCardCaseDetailRepository.Object, _jobCardStatusChangeRepository.Object);
     }
 
     [Fact]
