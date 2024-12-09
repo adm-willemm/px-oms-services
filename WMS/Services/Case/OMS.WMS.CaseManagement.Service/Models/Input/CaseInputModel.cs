@@ -1,4 +1,6 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Models.Input
+﻿using BuildingBlocks.Domain.Models;
+
+namespace OMS.WMS.CaseManagement.Service.Models.Input
 {
 
     public record CreateCaseInputModel : BaseInputModel
@@ -14,6 +16,11 @@
         public string? CaseProblemReasonOther { get; set; }
         public int? CaseResolutionTypeId { get; set; } = null!;
         public string? CaseResolutionTypeOther { get; set; } = null!;
+        public int? CRMCaseSourceId { get; set; }
+
+        public int? CRMCaseChannelId { get; set; }
+
+        public int? CRMCaseReporterTypeId { get; set; }
         public Guid? CompanyId { get; set; }
         public Guid? CompanyContactPersonId { get; set; }
         public Guid? CompanyAddressId { get; set; }
@@ -23,7 +30,7 @@
         public Guid? ReferenceCRMCaseId { get; set; }
         public string? ReferenceNo { get => CharacterGenHelper.GenerateNextReferenceNo().Result; } //To be generated
         public Guid? AssignedTeamId { get; set; }
-        public Guid? AssignedPersonId { get; set; }
+        public Guid? AssignedPersonId { get; set; }        
 
         //Defaulted Values
         public int CurrentStatusId { get => 1; }
@@ -64,6 +71,11 @@
         public string? CaseProblemReasonOther { get; set; }
         public int? CaseResolutionTypeId { get; set; }
         public string? CaseResolutionTypeOther { get; set; }
+        public int? CRMCaseSourceId { get; set; }
+
+        public int? CRMCaseChannelId { get; set; }
+
+        public int? CRMCaseReporterTypeId { get; set; }
         public Guid? CompanyId { get; set; }
         public Guid? CompanyContactPersonId { get; set; }
         public Guid? CompanyAddressId { get; set; }
@@ -73,6 +85,9 @@
         public Guid? ReferenceCRMCaseId { get; set; }
         public Guid? AssignedTeamId { get; set; }
         public Guid? AssignedPersonId { get; set; }
+        public virtual CRMCaseSourceDto? CRMCaseSource { get; set; } = null;
+        public virtual CRMCaseChannelDto? CRMCaseChannel { get; set; } = null;
+        public virtual CRMCaseReporterType? CRMCaseReporterType { get; set; } = null;
         public virtual Company? Company { get; set; } = null;
 
         public virtual Address? CompanyAddress { get; set; } = null;
