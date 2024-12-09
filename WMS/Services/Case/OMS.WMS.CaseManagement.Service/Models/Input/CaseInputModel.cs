@@ -30,10 +30,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public Guid? ReferenceCRMCaseId { get; set; }
         public string? ReferenceNo { get => CharacterGenHelper.GenerateNextReferenceNo().Result; } //To be generated
         public Guid? AssignedTeamId { get; set; }
-        public Guid? AssignedPersonId { get; set; }
-        public virtual CRMCaseSourceDto? CRMCaseSource { get; set; } = null;
-        public virtual CRMCaseChannelDto? CRMCaseChannel { get; set; } = null;
-        public virtual CRMCaseReporterType? CRMCaseReporterType { get; set; } = null;
+        public Guid? AssignedPersonId { get; set; }        
 
         //Defaulted Values
         public int CurrentStatusId { get => 1; }
