@@ -54,6 +54,9 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public string? ReportedByContactNumber { get; set; }
 
         public Guid? RegionId { get; set; }
+        public bool IsCallCenterCRMCase { get; set; }
+
+        public bool IsResolved { get; set; }
     }
 
     public record UpdateCaseInputModel : BaseInputModel
@@ -107,6 +110,10 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public string? ReportedByContactNumber { get; set; }
 
         public Guid? RegionId { get; set; }
+
+        public bool IsCallCenterCRMCase { get; set; }
+
+        public bool IsResolved { get; set; }
     }
 
     public record DeleteCaseInputModel : BaseInputModel
