@@ -24,6 +24,11 @@ public record CreateCaseRequest
     public int? CaseResolutionTypeId { get; set; } = null!;
 
     public string? CaseResolutionTypeOther { get; set; } = null!;
+    public int? CRMCaseSourceId { get; set; }
+
+    public int? CRMCaseChannelId { get; set; }
+
+    public int? CRMCaseReporterTypeId { get; set; }
 
     public Guid? CompanyId { get; set; }
 
@@ -68,6 +73,11 @@ public record UpdateCaseRequest
     public string? CaseProblemReasonOther { get; set; }
     public int? CaseResolutionTypeId { get; set; }
     public string? CaseResolutionTypeOther { get; set; }
+    public int? CRMCaseSourceId { get; set; }
+
+    public int? CRMCaseChannelId { get; set; }
+
+    public int? CRMCaseReporterTypeId { get; set; }
     public Guid? CompanyId { get; set; }
     public Guid? CompanyContactPersonId { get; set; }
     public Guid? CompanyAddressId { get; set; }
