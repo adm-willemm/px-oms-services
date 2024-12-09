@@ -718,6 +718,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CRMCaseCategoryId)
                 .HasConstraintName("FK_CRMCase_CRMCaseCategory");
 
+            entity.HasOne(d => d.CRMCaseChannel).WithMany(p => p.CRMCases)
+                .HasForeignKey(d => d.CRMCaseChannelId)
+                .HasConstraintName("FK_CRMCase_CRMCaseChannel");
+
             entity.HasOne(d => d.CRMCasePriority).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCasePriorityId)
                 .HasConstraintName("FK_CRMCase_CRMCasePriority");
@@ -730,6 +734,10 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CRMCaseProblemTypeId)
                 .HasConstraintName("FK_CRMCase_CRMCaseProblemType");
 
+            entity.HasOne(d => d.CRMCaseReporterType).WithMany(p => p.CRMCases)
+                .HasForeignKey(d => d.CRMCaseReporterTypeId)
+                .HasConstraintName("FK_CRMCase_CRMCaseReporterType");
+
             entity.HasOne(d => d.CRMCaseRequestType).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseRequestTypeId)
                 .HasConstraintName("FK_CRMCase_CRMCaseRequestType");
@@ -741,6 +749,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.CRMCaseServiceType).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseServiceTypeId)
                 .HasConstraintName("FK_CRMCase_CRMCaseServiceType");
+
+            entity.HasOne(d => d.CRMCaseSource).WithMany(p => p.CRMCases)
+                .HasForeignKey(d => d.CRMCaseSourceId)
+                .HasConstraintName("FK_CRMCase_CRMCaseSource");
 
             entity.HasOne(d => d.CRMCaseStatus).WithMany(p => p.CRMCases)
                 .HasForeignKey(d => d.CRMCaseStatusId)

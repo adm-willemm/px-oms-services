@@ -31,6 +31,12 @@ public partial class CRMCase
 
     public string? CRMCaseResolutionTypeOther { get; set; }
 
+    public int? CRMCaseSourceId { get; set; }
+
+    public int? CRMCaseChannelId { get; set; }
+
+    public int? CRMCaseReporterTypeId { get; set; }
+
     public Guid? CompanyId { get; set; }
 
     public Guid? CompanyContactPersonId { get; set; }
@@ -81,17 +87,21 @@ public partial class CRMCase
 
     public string? ReportedByContactNumber { get; set; }
 
-    public bool IsCompleted { get; set; }
+    public bool IsResolved { get; set; }
 
     public Guid? RegionId { get; set; }
 
     public bool IsCallCenterCRMCase { get; set; }
+
+    public bool IsCompleted { get; set; }
 
     public virtual CRMCaseAssignedToTeam? CRMCaseAssignedToTeam { get; set; }
 
     public virtual CRMCaseAssignedToUser? CRMCaseAssignedToUser { get; set; }
 
     public virtual CRMCaseCategory? CRMCaseCategory { get; set; }
+
+    public virtual CRMCaseChannel? CRMCaseChannel { get; set; }
 
     public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; } = new List<CRMCaseDocument>();
 
@@ -103,11 +113,15 @@ public partial class CRMCase
 
     public virtual CRMCaseProblemType? CRMCaseProblemType { get; set; }
 
+    public virtual CRMCaseReporterType? CRMCaseReporterType { get; set; }
+
     public virtual CRMCaseRequestType? CRMCaseRequestType { get; set; }
 
     public virtual CRMCaseResolutionType? CRMCaseResolutionType { get; set; }
 
     public virtual CRMCaseServiceType? CRMCaseServiceType { get; set; }
+
+    public virtual CRMCaseSource? CRMCaseSource { get; set; }
 
     public virtual CRMCaseStatus? CRMCaseStatus { get; set; }
 
