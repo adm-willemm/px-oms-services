@@ -10,6 +10,7 @@ using OMS.WMS.CaseManagement.Service.Contract;
 using OMS.WMS.CaseManagement.Service.Filters;
 using OMS.WMS.Data;
 using OMS.WMS.Email.Service.Core.Interfaces;
+using System;
 using System.Data;
 using System.Data.Common;
 
@@ -557,15 +558,6 @@ public sealed class CRMCaseService : ICRMCaseService
                 model.CompanyStatusId = (int)CompanyStatusEnum.InProgress;
                 model.IsActive = false;
 
-                //await _companyDeltaService.SaveDelta(new CompanyDeltaSynch()
-                //{
-                //    Created = DateTime.Now,
-                //    CompanyId = model.Id,
-                //    IsActive = true,
-                //    IsComplete = false,
-                //    CreatedBy = model.CreatedBy
-                //});
-
                 await _context.Companies.AddAsync(model);
 
                 // Add Initial Company Audit or History Record
@@ -588,6 +580,80 @@ public sealed class CRMCaseService : ICRMCaseService
 
 
                 createResult.salesLead = model.Adapt<CompanyDto>();
+                //Create Company Address
+
+                var companyAddress = request.leadAddress.Adapt<Address>();
+                companyAddress.CompanyId = model.Id;
+                await _context.Addresses.AddAsync(companyAddress);
+
+                // Add Initial Address Audit or History Record
+                var addressAudit = companyAddress.Adapt<AddressAudit>();
+                addressAudit.HistoryId = Guid.NewGuid();
+                addressAudit.VersionId = 1;
+                _context.AddressAudits.Add(addressAudit);
+
+                await _context.SaveChangesAsync();
+
+                createResult.leadAddress = companyAddress.Adapt<AddressDto>();
+
+                //Create Person Contact
+                var person = request.personContact.Adapt<Person>();
+                if (person.mig_pers_id == null || !person.mig_pers_id.HasValue || person.mig_pers_id <= 0)
+                {
+                    int? migId = _context.People.Max(x => x.mig_pers_id);
+
+                    if (migId.HasValue)
+                        person.mig_pers_id = migId.Value + 1;
+                }
+
+                if (person == null)
+                    throw new ArgumentNullException(nameof(person));
+
+                person.Id = Guid.NewGuid();
+                person.IsActive = true;
+                person.Created = DateTimeOffset.Now;
+                person.Modified = DateTimeOffset.Now;
+
+                await _context.AddAsync(person);
+
+                // Add Initial Person Audit or History Record
+                var personAudit = person.Adapt<PersonAudit>();
+                personAudit.HistoryId = Guid.NewGuid();
+                personAudit.VersionId = 1;
+                _context.PersonAudits.Add(personAudit);
+
+                await _context.SaveChangesAsync();
+
+                createResult.personContact = person.Adapt<PersonDto>();
+
+                //Create Contact Detail
+                var contactDetails = request.contactDetails.Adapt<List<ContactDetail>>();
+                if (contactDetails == null)
+                    throw new ArgumentNullException(nameof(contactDetails));
+
+                foreach (var contactDetail in contactDetails)
+                {
+                    contactDetail.Id = Guid.NewGuid();
+                    contactDetail.IsActive = true;
+                    contactDetail.Created = DateTimeOffset.Now;
+                    contactDetail.Modified = DateTimeOffset.Now;
+                    contactDetail.PersonId = person.Id;
+                    contactDetail.CompanyId = model.Id;
+
+
+                    await _context.ContactDetails.AddAsync(contactDetail);
+
+                    // Add Initial Contact Detail Audit or History Record
+                    var contactDetailAudit = contactDetail.Adapt<ContactDetailAudit>();
+                    contactDetailAudit.HistoryId = Guid.NewGuid();
+                    contactDetailAudit.VersionId = 1;
+                    _context.ContactDetailAudits.Add(contactDetailAudit);
+
+
+                    await _context.SaveChangesAsync();
+                }
+
+                createResult.contactDetails = contactDetails.Adapt<List<ContactDetailDto>>();
 
                 //CRMCase
 
@@ -627,6 +693,8 @@ public sealed class CRMCaseService : ICRMCaseService
                 _context.CRMCaseAudits.Add(crmCaseAudit);
 
                 await _context.SaveChangesAsync();
+
+                createResult.crmCase = crmCase.Adapt<CRMCaseDto>();
 
                 if (crmCase.CRMCaseAssignedToTeam != null)
                 {
@@ -694,16 +762,17 @@ public sealed class CRMCaseService : ICRMCaseService
                     }
                 }
 
-                createResult.crmCase = crmCase.Adapt<CRMCaseDto>();
-
                 ///********
                 var jobCard = request.jobCard.Adapt<JobCard>();
+
+                var jobCardType = await _context.JobCardTypes.Where(c => c.Code == "Sales").FirstOrDefaultAsync();
 
                 jobCard.Id = Guid.NewGuid();
                 jobCard.IsActive = true;
                 jobCard.CurrentStatusId = (jobCard.AssignedToId != null) ? (int)JobCardStatusEnum.Assigned : (int)JobCardStatusEnum.Arrived;
                 jobCard.Created = DateTimeOffset.Now;
                 jobCard.Modified = DateTimeOffset.Now;
+                jobCard.JobCardTypeId = (jobCardType != null) ? jobCardType.Id : 6;
 
 
                 var resultV = await _jobCardRepository.CreateAsync(jobCard);
