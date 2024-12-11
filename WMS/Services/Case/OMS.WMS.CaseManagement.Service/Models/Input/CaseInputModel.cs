@@ -13,6 +13,8 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public int? CaseProblemTypeId { get; set; }
         public string? CaseProblemTypeOther { get; set; }
         public int CaseProblemReasonId { get; set; }
+
+        public string? CRMCaseRequestTypeOther { get; set; }
         public string? CaseProblemReasonOther { get; set; }
         public int? CaseResolutionTypeId { get; set; } = null!;
         public string? CaseResolutionTypeOther { get; set; } = null!;
@@ -71,6 +73,7 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public string? CaseProblemReasonOther { get; set; }
         public int? CaseResolutionTypeId { get; set; }
         public string? CaseResolutionTypeOther { get; set; }
+        public string? CRMCaseRequestTypeOther { get; set; }
         public int? CRMCaseSourceId { get; set; }
 
         public int? CRMCaseChannelId { get; set; }
