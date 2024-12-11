@@ -476,6 +476,8 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
 
     public int? CRMCaseRequestTypeId { get; set; }
 
+    public string? CRMCaseRequestTypeOther { get; set; }
+
     public int? CRMCaseCategoryId { get; set; }
 
     public int CRMCaseItemId { get; set; }
