@@ -695,6 +695,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.CRMCaseProblemTypeOther)
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
+            entity.Property(e => e.CRMCaseRequestTypeOther).HasMaxLength(100);
             entity.Property(e => e.CRMCaseResolutionTypeOther).HasMaxLength(50);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.CustReferenceNo)

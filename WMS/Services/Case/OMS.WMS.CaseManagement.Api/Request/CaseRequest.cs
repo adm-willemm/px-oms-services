@@ -17,6 +17,8 @@ public record CreateCaseRequest
 
     public string? CaseProblemTypeOther { get; set; } = "";
 
+
+    public string? CRMCaseRequestTypeOther { get; set; } = "";
     public int? CaseProblemReasonId { get; set; }
 
     public string? CaseProblemReasonOther { get; set; } = "";

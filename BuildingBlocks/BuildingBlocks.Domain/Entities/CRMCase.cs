@@ -17,6 +17,8 @@ public partial class CRMCase
 
     public int? CRMCaseRequestTypeId { get; set; }
 
+    public string? CRMCaseRequestTypeOther { get; set; }
+
     public int? CRMCaseCategoryId { get; set; }
 
     public int? CRMCaseProblemTypeId { get; set; }
