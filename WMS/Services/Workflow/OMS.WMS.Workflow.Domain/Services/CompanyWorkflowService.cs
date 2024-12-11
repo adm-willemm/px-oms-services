@@ -34,14 +34,30 @@ public class CompanyWorkflowService : ICompanyWorkflowService
     }
     public async Task<List<Entities.CompanyWorkflowAction>> GetWorkflowActions(Guid cid)
     {
-        return await (from c in _context.Companies
-                      join cwf in _context.CompanyWorkflows on c.CompanyStatusId equals cwf.FromStatusId
-                      join cwfa in _context.CompanyWorkflowActions on cwf.CompanyWorkflowActionId equals cwfa.Id
-                      where cwf.ProcessTypeCode == "COMP-VETTING" &&
-                            c.Id == cid && !c.IsDeleted.Value &&
-                            cwf.IsActive && cwfa.IsActive
-                      select cwfa
-                     ).ToListAsync();
+        var company = await _context.Companies.Where(c => c.Id == cid).FirstOrDefaultAsync();
+
+        if (company.ContextId == 4)
+        {
+            return await (from c in _context.Companies
+                          join cwf in _context.CompanyWorkflows on c.CompanyStatusId equals cwf.FromStatusId
+                          join cwfa in _context.CompanyWorkflowActions on cwf.CompanyWorkflowActionId equals cwfa.Id
+                          where cwf.ProcessTypeCode == "SALES-LEAD" &&
+                                c.Id == cid && !c.IsDeleted.Value &&
+                                cwf.IsActive && cwfa.IsActive
+                          select cwfa
+                         ).ToListAsync();
+        }
+        else
+        {
+            return await (from c in _context.Companies
+                          join cwf in _context.CompanyWorkflows on c.CompanyStatusId equals cwf.FromStatusId
+                          join cwfa in _context.CompanyWorkflowActions on cwf.CompanyWorkflowActionId equals cwfa.Id
+                          where cwf.ProcessTypeCode == "COMP-VETTING" &&
+                                c.Id == cid && !c.IsDeleted.Value &&
+                                cwf.IsActive && cwfa.IsActive
+                          select cwfa
+                         ).ToListAsync();
+        }
     }
     public async Task<BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse> ProcessWorkflow(Models.Commands.ProcessCompanyWorkflowCommand cmd, CancellationToken token = default)
     {
