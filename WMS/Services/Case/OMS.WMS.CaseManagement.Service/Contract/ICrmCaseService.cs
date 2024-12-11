@@ -27,6 +27,8 @@ public interface ICRMCaseService
 
     Task<SpResponse> RemoveAssignedUserFromCaseAsync(CRMCaseAssignedToUser assignedToUser, CRMCase crmCase);
 
+    Task<CreateSalesLeadOutput> CreateSalesLead(CreateSalesLeadInput request);
+
     #endregion
 
 }

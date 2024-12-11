@@ -13,7 +13,18 @@ public class UpdateDailyStartEndTimeCommandHandler : IRequestHandler<UpdateDaily
 
     public async Task<OMSResponse> Handle(UpdateDailyStartEndTimeCommand command, CancellationToken cancellationToken)
     {
-       
+
+        var existDailyStartEndTime = await _dailyStartEndTimeService.GetDailyStartEndTimeByCurrentDateAndFAIdAndVehicleRegNoAsync(command.model.CurrentDate, command.model.PersonId, command.model.VehicleRegNo);
+
+        if (existDailyStartEndTime != null)
+        {
+            if (command.model.Id != existDailyStartEndTime.Id)
+            {
+                return OMSResponse.RecordExistsConflictResponse(existDailyStartEndTime, "The data for this FA and date already exist.");
+            } 
+        }
+        
+
         var existingDailyStartEndTime = await _dailyStartEndTimeService.GetDailyStartEndTimeByIdAsync(command.model.Id);
 
         if (existingDailyStartEndTime.IsNotNull())
@@ -26,6 +37,8 @@ public class UpdateDailyStartEndTimeCommandHandler : IRequestHandler<UpdateDaily
             mappedDailyStartEndTime.Created = created;
             mappedDailyStartEndTime.CreatedBy = createdBy;
             mappedDailyStartEndTime.Modified = DateTimeOffset.Now;
+            mappedDailyStartEndTime.IsActive = true;
+            mappedDailyStartEndTime.IsDeleted = false;
 
             var result = await _dailyStartEndTimeService.UpdateDailyStartEndTimeAsync(mappedDailyStartEndTime);
             return OMSResponse.CustomResponse(result);

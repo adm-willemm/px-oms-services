@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BuildingBlocks.Domain.Filters;
+using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 
 namespace OMS.WMS.Company.Service.Core.Interfaces;
@@ -516,5 +517,59 @@ public interface IRetailerUtilityService
     Task<IEnumerable<WHTClass>> GetAllWHTClass(CancellationToken token = default);
 
     Task<IEnumerable<WHTType>> GetAllWHTType(CancellationToken token = default);
+
+    Task<IEnumerable<JobCardResolutionType1>> GetAllJobCardResolutionType1s(CancellationToken token = default);
+    Task<IEnumerable<JobCardResolutionType1>> GetAllActiveJobCardResolutionType1s(CancellationToken token = default);
+
+    Task<IEnumerable<JobCardResolutionType2>> GetAllJobCardResolutionType2s(CancellationToken token = default);
+    Task<IEnumerable<JobCardResolutionType2>> GetAllActiveJobCardResolutionType2s(CancellationToken token = default);
+
+    Task<IEnumerable<JobCardResolutionType3>> GetAllJobCardResolutionType3s(CancellationToken token = default);
+    Task<IEnumerable<JobCardResolutionType3>> GetAllActiveJobCardResolutionType3s(CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseSource>> GetAllCRMCaseSourceAsync(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseSource>> GetAllActiveCRMCaseSourceAsync(CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseChannel>> GetAllCRMCaseChannelAsync(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseChannel>> GetAllActiveCRMCaseChannelAsync(CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseReporterType>> GetAllCRMCaseReporterTypeAsync(CancellationToken token = default);
+    Task<IEnumerable<CRMCaseReporterType>> GetAllActiveCRMCaseReporterTypeAsync(CancellationToken token = default);
+
+    Task<CRMCaseClassificationChannelCategory> CreateCRMCaseClassificationChannelCategoryAsync(CRMCaseClassificationChannelCategory model, CancellationToken token = default);
+
+    Task<bool> UpdateCRMCaseClassificationChannelCategoryAsync(CRMCaseClassificationChannelCategory model, CancellationToken token = default);
+
+    Task<CRMCaseClassificationChannelCategory> GetCRMCaseClassificationChannelCategoryAsyncByChannelIdAndCategoryId(int ChannelId, int CategoryId, CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseCategory>> GetAllActiveCaseCategoryByChannelId(int ChannelId, CancellationToken token = default);
+    Task<IEnumerable<CRMCaseCategory>> GetAllCaseCategoryByChannelId(int ChannelId, CancellationToken token = default);
+
+    Task<CRMCaseClassificationCategoryRequestType> CreateCRMCaseClassificationCategoryRequestTypeAsync(CRMCaseClassificationCategoryRequestType model, CancellationToken token = default);
+
+    Task<bool> UpdateCRMCaseClassificationCategoryRequestTypeAsync(CRMCaseClassificationCategoryRequestType model, CancellationToken token = default);
+
+    Task<CRMCaseClassificationCategoryRequestType> GetCRMCaseClassificationCategoryRequestTypeAsyncByCategoryIdAndRequestTypeId(int CategoryId, int RequestTypeId, CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseRequestType>> GetAllActiveCaseRequestTypeByCategoryId(int CategoryId, CancellationToken token = default);
+    Task<IEnumerable<CRMCaseRequestType>> GetAllCaseRequestTypeByCategoryId(int CategoryId, CancellationToken token = default);
+
+
+    Task<CRMCaseClassificationReporterTypeChannel> CreateCRMCaseClassificationReporterTypeChannelAsync(CRMCaseClassificationReporterTypeChannel model, CancellationToken token = default);
+
+    Task<bool> UpdateCRMCaseClassificationReporterTypeChannelAsync(CRMCaseClassificationReporterTypeChannel model, CancellationToken token = default);
+
+    Task<CRMCaseClassificationReporterTypeChannel> GetCRMCaseClassificationReporterTypeChannelAsyncByReporterTypeIdAndChannelId(int ReporterTypeId, int ChannelId, CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseChannel>> GetAllActiveCaseChannelByReporterTypeId(int ReporterTypeId, CancellationToken token = default);
+    Task<IEnumerable<CRMCaseChannel>> GetAllCaseChannelByReporterTypeId(int ReporterTypeId, CancellationToken token = default);
+
+    Task<CRMCaseClassification> CreateCRMCaseClassificationAsync(CRMCaseClassification model, CancellationToken token = default);
+
+    Task<bool> UpdateCRMCaseClassificationAsync(CRMCaseClassification model, CancellationToken token = default);
+
+    Task<CRMCaseClassification> GetCRMCaseClassificationByReporterTypeIdAndRequestTypeIdAndCategoryIdAndChannelIdAsync(int ReporterTypeId, int RequestTypeId, int CategoryId, int ChannelId, CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseClassification>> GetCRMCaseClassificationByFilterAsync(GetCRMCaseClassificationFilter filter, CancellationToken token = default);
 
 }

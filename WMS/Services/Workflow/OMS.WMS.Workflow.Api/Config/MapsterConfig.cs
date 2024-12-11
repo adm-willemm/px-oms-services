@@ -15,7 +15,13 @@ public static class MapsterConfig
                 .Map(dest => dest.EntityReferenceId, src => src.EntityReferenceId)
                 .Map(dest => dest.EntityVersionId, src => src.EntityVersionId)
                 .Map(dest => dest.ODOReading, src => src.ODOReading)
-                .Map(dest => dest.AssignedToId, src => src.AssignedToId);
+                .Map(dest => dest.AssignedToId, src => src.AssignedToId)
+                .Map(dest => dest.GPSCoOrdinates, src => src.GPSCoOrdinates)
+                .Map(dest => dest.JobCardResolutionType1Id, src => src.JobCardResolutionType1Id)
+                .Map(dest => dest.JobCardResolutionType2Id, src => src.JobCardResolutionType2Id)
+                .Map(dest => dest.JobCardResolutionType3Id, src => src.JobCardResolutionType3Id)
+                .Map(dest => dest.Comment, src => src.Comment)
+                .Map(dest => dest.Created, src => src.Created);
         TypeAdapterConfig<Workflow.Domain.Models.Requests.ProcessApprovalRequest, Workflow.Domain.Models.Requests.ProcessApprovalRequestJson>.NewConfig()
                 .Map(dest => dest.WFTypeCode, src => src.WFTypeCode)
                 .Map(dest => dest.ContextId, src => src.ContextId)

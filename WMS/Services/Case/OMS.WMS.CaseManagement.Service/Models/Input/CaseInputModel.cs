@@ -5,16 +5,16 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
 
     public record CreateCaseInputModel : BaseInputModel
     {
-        public int CaseTypeId { get; set; }
+        public int? CaseTypeId { get; set; }
         public int? CasePriorityId { get; set; }
         public int? CaseServiceTypeId { get; set; }
         public int? CaseRequestTypeId { get; set; }
         public int? CaseCategoryId { get; set; }
         public int? CaseProblemTypeId { get; set; }
         public string? CaseProblemTypeOther { get; set; }
-        public int CaseProblemReasonId { get; set; }
 
         public string? CRMCaseRequestTypeOther { get; set; }
+        public int? CaseProblemReasonId { get; set; }
         public string? CaseProblemReasonOther { get; set; }
         public int? CaseResolutionTypeId { get; set; } = null!;
         public string? CaseResolutionTypeOther { get; set; } = null!;
@@ -56,6 +56,9 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public string? ReportedByContactNumber { get; set; }
 
         public Guid? RegionId { get; set; }
+        public bool IsCallCenterCRMCase { get; set; }
+
+        public bool IsResolved { get; set; }
     }
 
     public record UpdateCaseInputModel : BaseInputModel
@@ -110,6 +113,10 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public string? ReportedByContactNumber { get; set; }
 
         public Guid? RegionId { get; set; }
+
+        public bool IsCallCenterCRMCase { get; set; }
+
+        public bool IsResolved { get; set; }
     }
 
     public record DeleteCaseInputModel : BaseInputModel

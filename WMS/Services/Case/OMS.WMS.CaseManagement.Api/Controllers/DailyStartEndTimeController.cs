@@ -62,5 +62,17 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var data = await _mediator.Send(new GetDailyStartEndTimeByIdQuery(id));
             return StatusCode(data.ResponseCode, data);
         }
+
+        /// <summary>
+        /// Delete CRM Daily Start End Time by its ID.
+        /// </summary>
+        /// <param name="Id">The ID of the Daily Start End Time.</param>
+        /// <returns>The Result True/False.</returns>
+        [HttpDelete("DeleteDailyStartEndTime/{id}")]
+        public async Task<IActionResult> DeleteDailyStartEndTime(Guid id)
+        {
+            var data = await _mediator.Send(new DeleteDailyStartEndTimeCommand(id));
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

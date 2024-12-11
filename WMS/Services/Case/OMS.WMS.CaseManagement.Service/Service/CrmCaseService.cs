@@ -10,6 +10,7 @@ using OMS.WMS.CaseManagement.Service.Contract;
 using OMS.WMS.CaseManagement.Service.Filters;
 using OMS.WMS.Data;
 using OMS.WMS.Email.Service.Core.Interfaces;
+using System;
 using System.Data;
 using System.Data.Common;
 
@@ -27,6 +28,9 @@ public sealed class CRMCaseService : ICRMCaseService
     private readonly IEmailService _emailService;
     private readonly IRepositoryService<CRMTeam> _crmTeamRepository;
     private readonly AppSettings _appSettingsConfig;
+    private readonly IRepositoryService<JobCard> _jobCardRepository;
+    private readonly IRepositoryService<JobCardCaseDetail> _jobCardCaseDetailRepository;
+    private readonly IRepositoryService<JobCardStatusChange> _jobCardStatusChangeRepository;
 
     public CRMCaseService(OMSWMSDbContext context, IRepositoryService<CRMCase> caseRepository, 
         IRepositoryService<CRMCaseAssignedToTeam> caseAssignedToTeamRepository, 
@@ -36,7 +40,9 @@ public sealed class CRMCaseService : ICRMCaseService
         IRepositoryService<Person> personRepository,
         IEmailService emailService,
         IRepositoryService<CRMTeam> crmTeamRepository,
-        IOptions<AppSettings> appSettingsConfig)
+        IOptions<AppSettings> appSettingsConfig,
+        IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
+        IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository)
     {
         _context = context;
         _caseRepository = caseRepository;
@@ -48,6 +54,10 @@ public sealed class CRMCaseService : ICRMCaseService
         _emailService = emailService;
         _crmTeamRepository = crmTeamRepository;
         _appSettingsConfig = appSettingsConfig.Value;
+        _jobCardRepository = jobCardRepository;
+        _jobCardCaseDetailRepository = jobCardCaseDetailRepository;
+        _jobCardStatusChangeRepository = jobCardStatusChangeRepository;
+
     }
 
     #region Case
@@ -397,6 +407,11 @@ public sealed class CRMCaseService : ICRMCaseService
             predicate = predicate.And(e => e.CRMCaseAssignedToUser.PersonId == filter.AssignedToFA.Value);
         }
 
+        if (filter.IsCallCenterCRMCase.HasValue)
+        {
+            predicate = predicate.And(e => e.IsCallCenterCRMCase == filter.IsCallCenterCRMCase.Value);
+        }
+
         return predicate;
     }
 
@@ -519,6 +534,373 @@ public sealed class CRMCaseService : ICRMCaseService
         _context.CRMCaseAssignedToUsers.Remove(assignedToUser);
         var result = await _context.SaveChangesAsync();
         return result.GetSpStatusSetResponse<CRMCase>(crmCase.CRMCaseStatusId.Value.ToEnumString<CrmCaseStatusEnum>());
+    }
+
+    public async Task<CreateSalesLeadOutput> CreateSalesLead(CreateSalesLeadInput request)
+    {
+        if (request == null)
+            throw new ArgumentNullException(nameof(request));
+
+
+        using (var trans = _context.Database.BeginTransaction())
+        {
+            try
+            {
+                var createResult = new CreateSalesLeadOutput();
+
+                var model = request.salesLead.Adapt<Company>();
+
+                if (model == null)
+                    throw new ArgumentNullException(nameof(model));
+
+                model.Id = Guid.NewGuid();
+
+                model.CompanyStatusId = (int)CompanyStatusEnum.InProgress;
+                model.IsActive = false;
+
+                await _context.Companies.AddAsync(model);
+
+                // Add Initial Company Audit or History Record
+                var companyAudit = model.Adapt<CompanyAudit>();
+                companyAudit.HistoryId = Guid.NewGuid();
+                companyAudit.VersionId = 1;
+                _context.CompanyAudits.Add(companyAudit);
+
+                _context.CompanyStatusChanges.Add(new CompanyStatusChange()
+                {
+                    CompanyId = model.Id,
+                    CompanyStatusId = model.CompanyStatusId.Value,
+                    CreatedBy = model.CreatedBy,
+                    Created = model.Created,
+                    IsActive = model.IsActive.Value,
+                    Modified = model.Modified,
+                    ModifiedBy = model.ModifiedBy,
+                    IsDeleted = model.IsDeleted.Value
+                });
+
+
+                createResult.salesLead = model.Adapt<CompanyDto>();
+                //Create Company Address
+
+                var companyAddress = request.leadAddress.Adapt<Address>();
+                companyAddress.CompanyId = model.Id;
+                await _context.Addresses.AddAsync(companyAddress);
+
+                // Add Initial Address Audit or History Record
+                var addressAudit = companyAddress.Adapt<AddressAudit>();
+                addressAudit.HistoryId = Guid.NewGuid();
+                addressAudit.VersionId = 1;
+                _context.AddressAudits.Add(addressAudit);
+
+                await _context.SaveChangesAsync();
+
+                createResult.leadAddress = companyAddress.Adapt<AddressDto>();
+
+                //Create Person Contact
+                var person = request.personContact.Adapt<Person>();
+                if (person.mig_pers_id == null || !person.mig_pers_id.HasValue || person.mig_pers_id <= 0)
+                {
+                    int? migId = _context.People.Max(x => x.mig_pers_id);
+
+                    if (migId.HasValue)
+                        person.mig_pers_id = migId.Value + 1;
+                }
+
+                if (person == null)
+                    throw new ArgumentNullException(nameof(person));
+
+                person.Id = Guid.NewGuid();
+                person.IsActive = true;
+                person.Created = DateTimeOffset.Now;
+                person.Modified = DateTimeOffset.Now;
+
+                await _context.AddAsync(person);
+
+                // Add Initial Person Audit or History Record
+                var personAudit = person.Adapt<PersonAudit>();
+                personAudit.HistoryId = Guid.NewGuid();
+                personAudit.VersionId = 1;
+                _context.PersonAudits.Add(personAudit);
+
+                await _context.SaveChangesAsync();
+
+                createResult.personContact = person.Adapt<PersonDto>();
+
+                //Create Contact Detail
+                var contactDetails = request.contactDetails.Adapt<List<ContactDetail>>();
+                if (contactDetails == null)
+                    throw new ArgumentNullException(nameof(contactDetails));
+
+                foreach (var contactDetail in contactDetails)
+                {
+                    contactDetail.Id = Guid.NewGuid();
+                    contactDetail.IsActive = true;
+                    contactDetail.Created = DateTimeOffset.Now;
+                    contactDetail.Modified = DateTimeOffset.Now;
+                    contactDetail.PersonId = person.Id;
+                    contactDetail.CompanyId = model.Id;
+
+
+                    await _context.ContactDetails.AddAsync(contactDetail);
+
+                    // Add Initial Contact Detail Audit or History Record
+                    var contactDetailAudit = contactDetail.Adapt<ContactDetailAudit>();
+                    contactDetailAudit.HistoryId = Guid.NewGuid();
+                    contactDetailAudit.VersionId = 1;
+                    _context.ContactDetailAudits.Add(contactDetailAudit);
+
+
+                    await _context.SaveChangesAsync();
+                }
+
+                createResult.contactDetails = contactDetails.Adapt<List<ContactDetailDto>>();
+
+                //CRMCase
+
+                var crmCase = request.crmCase.Adapt<CRMCase>();
+
+                if (crmCase == null)
+                    throw new ArgumentNullException(nameof(crmCase));
+
+                model.Id = Guid.NewGuid();
+
+                //Add the team to the case
+                if (request.crmCase != null && request.crmCase.AssignedTeamId.HasValue)
+                {
+                    crmCase.CRMCaseAssignedToTeam = new CRMCaseAssignedToTeam() { CRMCaseId = model.Id, CRMTeamId = request.crmCase.AssignedTeamId.Value };
+                }
+                else if (request.crmCase != null && request.crmCase.AssignedPersonId.HasValue)
+                {
+                    crmCase.CRMCaseAssignedToUser = new CRMCaseAssignedToUser() { CRMCaseId = model.Id, PersonId = request.crmCase.AssignedPersonId.Value };
+                }
+                crmCase.CRMCaseStatusChanges.Add(new CRMCaseStatusChange() { CRMCaseId = model.Id, IsActive = true, CRMCaseStatusId = 1, IsDeleted = false, Created = DateTimeOffset.Now, CreatedBy = model.CreatedBy });
+
+
+                crmCase.IsActive = true;
+                crmCase.Created = DateTimeOffset.Now;
+                crmCase.Modified = DateTimeOffset.Now;
+
+                if (crmCase.CRMCaseAssignedToTeam != null)
+                    crmCase.CRMCaseAssignedToTeam.Created = DateTimeOffset.Now;
+
+                await _context.CRMCases.AddAsync(crmCase);
+
+                //Add Initial Audit Record
+                //*****************************
+                var crmCaseAudit = crmCase.Adapt<CRMCaseAudit>();
+                crmCaseAudit.HistoryId = Guid.NewGuid();
+                crmCaseAudit.VersionId = 1;
+                _context.CRMCaseAudits.Add(crmCaseAudit);
+
+                await _context.SaveChangesAsync();
+
+                createResult.crmCase = crmCase.Adapt<CRMCaseDto>();
+
+                if (crmCase.CRMCaseAssignedToTeam != null)
+                {
+                    var assignedteam = await _crmTeamRepository.GetByKeyAsync(c => c.Id == crmCase.CRMCaseAssignedToTeam.CRMTeamId);
+                    if (assignedteam != null)
+                    {
+                        if (assignedteam.Email != null)
+                        {
+                            var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                            {
+                                ToRecipient = assignedteam.Email,
+                                Subject = "Case Assigned To Team" //,
+                                                                  //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + crmCase.ReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> " + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + crmCase.Created.ToString()
+                                                                  //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+
+                            }, new Email.Data.EmailDataModel()
+                            {
+                                CaseReferenceNo = crmCase.ReferenceNo,
+                                CaseId = crmCase.Id.ToString(),
+                                Description = crmCase.Description,
+                                ProblemDetail = crmCase.ProblemDetail,
+                                DateLogged = crmCase.Created.ToString(),
+                                AssignedTeam = assignedteam.Description,
+                                TemplateName = "CRMCaseAssignedToTeam",
+                                WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details",
+                                TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                            });
+                        }
+                    }
+                }
+
+                if (crmCase.CRMCaseAssignedToUser != null)
+                {
+                    if (crmCase.CRMCaseAssignedToUser.PersonId != null)
+                    {
+                        var assignedPerson = await _personRepository.GetByKeyAsync(c => c.Id == crmCase.CRMCaseAssignedToUser.PersonId);
+                        if (assignedPerson != null)
+                        {
+                            if (assignedPerson.EmailAddress != null)
+                            {
+                                var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                {
+                                    ToRecipient = assignedPerson.EmailAddress,
+                                    Subject = "CRM Case Assigned To FA",
+
+                                }, new Email.Data.EmailDataModel()
+                                {
+                                    ReferenceNo = crmCase.ReferenceNo,
+                                    CaseReferenceNo = crmCase.ReferenceNo,
+                                    CaseId = crmCase.Id.ToString(),
+                                    Description = crmCase.Description,
+                                    ProblemDetail = crmCase.ProblemDetail,
+                                    DateLogged = crmCase.Created.ToString(),
+                                    AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                                    TemplateName = "CRMCaseAssignedToFA",
+                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                    CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details",
+                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                });
+                            }
+                        }
+                    }
+                }
+
+                ///********
+                var jobCard = request.jobCard.Adapt<JobCard>();
+
+                var jobCardType = await _context.JobCardTypes.Where(c => c.Code == "Sales").FirstOrDefaultAsync();
+
+                jobCard.Id = Guid.NewGuid();
+                jobCard.IsActive = true;
+                jobCard.CurrentStatusId = (jobCard.AssignedToId != null) ? (int)JobCardStatusEnum.Assigned : (int)JobCardStatusEnum.Arrived;
+                jobCard.Created = DateTimeOffset.Now;
+                jobCard.Modified = DateTimeOffset.Now;
+                jobCard.JobCardTypeId = (jobCardType != null) ? jobCardType.Id : 6;
+
+
+                var resultV = await _jobCardRepository.CreateAsync(jobCard);
+                if (resultV == 1)
+                {
+
+                    var address = crmCase.CompanyAddress;
+
+                    if (crmCase != null)
+                    {
+                        var jobCardCaseDetail = new JobCardCaseDetail
+                        {
+                            JobCardId = jobCard.Id,
+                            RetailerId = string.Empty,
+                            ReferenceNo = crmCase.ReferenceNo,
+                            CustReferenceNo = crmCase.CustReferenceNo,
+                            RouteNumber = string.Empty,
+                            Description = crmCase.Description,
+                            ProblemDetail = crmCase.ProblemDetail,
+                            SalesRegionName = string.Empty,
+                            TeamName = (crmCase.CRMCaseAssignedToTeam != null) ? crmCase.CRMCaseAssignedToTeam?.CRMTeam.Description : string.Empty,
+                            ProblemShortDescription = (crmCase.CRMCaseProblemType != null) ? crmCase.CRMCaseProblemType.Code : string.Empty,
+                            ProblemTypeId = crmCase.CRMCaseProblemTypeId,
+                            ProblemDescription = (crmCase.CRMCaseProblemType != null) ? crmCase.CRMCaseProblemType.Description : string.Empty,
+                            CompanyName = (crmCase.Company != null) ? crmCase.Company.CompanyName : string.Empty,
+                            ContactName = (crmCase.CompanyContactPerson != null) ? crmCase.CompanyContactPerson.FirstName + ' ' + crmCase.CompanyContactPerson.Surname : string.Empty,
+                            ContactNumber = (crmCase.CompanyContactPerson != null) ? ((crmCase.CompanyContactPerson.ContactDetails.Count > 0) ? ((crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault(c => c.IsPrimary)?.ContactValue != null) ? crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault(c => c.IsPrimary).ContactValue : crmCase.CompanyContactPerson.ContactDetails.FirstOrDefault().ContactValue) : string.Empty) : string.Empty,
+                            AddressRegionId = (address != null) ? address.RegionId : Guid.Empty,
+                            AddressLine1 = (address != null) ? address.Line1 : string.Empty,
+                            AddressLine2 = (address != null) ? address.Line2 : string.Empty,
+                            AddressLine3 = (address != null) ? address.Line3 : string.Empty,
+                            AddressLine4 = (address != null) ? address.Line4 : string.Empty,
+                            AddressPostalCode = (address != null) ? address.PostalCode : string.Empty,
+                            AddressCity = (address != null) ? address.City : string.Empty,
+                            GPSCoOrdinates = (address != null) ? address.GPSCoOrdinates : string.Empty
+                        };
+
+                        _ = await _jobCardCaseDetailRepository.InsertAsync(jobCardCaseDetail);
+                    }
+
+                    //Add Initial Audit Record
+
+                    var jobCardAudit = jobCard.Adapt<JobCardAudit>();
+                    jobCardAudit.CurrentStatus = null;
+                    jobCardAudit.AssignedTo = null;
+                    jobCardAudit.HistoryId = Guid.NewGuid();
+                    jobCardAudit.VersionId = 1;
+                    _context.JobCardAudits.Add(jobCardAudit);
+
+                    var statusChange = new JobCardStatusChange
+                    {
+                        IsActive = true,
+                        JobCardId = jobCard.Id,
+                        JobCardStatusId = jobCard.CurrentStatusId,
+                        SortId = 1,
+                        Created = jobCard.Created,
+                        CreatedBy = jobCard.CreatedBy,
+                        Modified = jobCard.Modified,
+                        ModifiedBy = jobCard.ModifiedBy,
+                    };
+
+                    _ = await _jobCardStatusChangeRepository.InsertAsync(statusChange);
+
+
+                    if (jobCard.AssignedToId != null)
+                    {
+                        var assignedPerson = await _personRepository.GetByKeyAsync(c => c.Id == jobCard.AssignedToId.Value);
+                        if (assignedPerson != null)
+                        {
+                            if (assignedPerson.EmailAddress != null)
+                            {
+                                var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                {
+                                    ToRecipient = assignedPerson.EmailAddress,
+                                    Subject = "Job Card Assigned To FA",
+                                   
+
+                                }, new Email.Data.EmailDataModel()
+                                {
+                                    ReferenceNo = crmCase.ReferenceNo,
+                                    CaseReferenceNo = crmCase.ReferenceNo,
+                                    CaseId = crmCase.Id.ToString(),
+                                    Description = crmCase.Description,
+                                    ProblemDetail = crmCase.ProblemDetail,
+                                    DateLogged = jobCard.Created.ToString(),
+                                    AssignedTeam = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                                    JobCardId = jobCard.Id.ToString(),
+                                    TemplateName = "CRMCaseJobCardAssignedToFA",
+                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                    JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + jobCard.Id.ToString() + "/details",
+                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                });
+                            }
+                        }
+                    }
+                }
+
+                createResult.jobCard = jobCard.Adapt<JobCardDto>();
+
+
+                if (model.ContextId != null)
+                {
+                    if (model.ContextId == ((int)CompanyContextIdFilter.Lead))
+                    {
+                        var countOfSavedEntities = await _context.SaveChangesAsync();
+                        await trans.CommitAsync();
+                        if (countOfSavedEntities == 5)
+                        {
+                            return createResult;
+                        }
+                    }
+                }
+                else
+                {
+                    // Rollback transaction context not valid
+                    await trans.RollbackAsync();
+                }
+            }
+            catch (Exception)
+            {
+                // Rollback transaction in case of any error
+                await trans.RollbackAsync();
+                throw;
+            }
+        }
+
+        return null;
     }
 
     //public async Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId)

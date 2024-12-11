@@ -213,6 +213,22 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
 
+        /// <summary>
+        /// Creates sales lead.
+        /// </summary>
+        /// <param name="request">The request body containing sales lead, crm case and job card information.</param>
+        /// <returns>The result of sales lead creation.</returns>
+        [HttpPost("CreateSalesLead")]
+        public async Task<IActionResult> CreateSalesLead([FromBody] CreateSalesLeadInput inputRequest)
+        {
+            var response = await _mediator.Send(new CreateSalesLeadCommand(inputRequest));
+            return StatusCode(200, response);
+
+            //return StatusCode(response.ResponseCode, response);
+            //var data = await _mediator.Send(new CreateCaseCommand(caseDetailsInput));
+            //return StatusCode(data.ResponseCode, data);
+        }
+
         #endregion
 
         /// Get a CRM case Overview by its ID.

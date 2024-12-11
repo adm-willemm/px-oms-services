@@ -1,4 +1,5 @@
-﻿using MediatR;
+﻿using BuildingBlocks.Domain.Filters;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Service.Query.Contacts;
 using OMS.WMS.Utilities.Service.Infrastructure.Commands;
@@ -1337,6 +1338,225 @@ public class LookupController : ControllerBase
     public async Task<IActionResult> GetAllActiveRegions()
     {
         var response = await _mediator.Send(new GetAllActiveRegionQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllJobCardResolutionType1")]
+    public async Task<IActionResult> GetAllJobCardResolutionType1()
+    {
+        var response = await _mediator.Send(new GetAllJobCardResolutionType1Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveJobCardResolutionType1")]
+    public async Task<IActionResult> GetAllActiveJobCardResolutionType1()
+    {
+        var response = await _mediator.Send(new GetAllActiveJobCardResolutionType1Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllJobCardResolutionType2")]
+    public async Task<IActionResult> GetAllJobCardResolutionType2()
+    {
+        var response = await _mediator.Send(new GetAllJobCardResolutionType2Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveJobCardResolutionType2")]
+    public async Task<IActionResult> GetAllActiveJobCardResolutionType2()
+    {
+        var response = await _mediator.Send(new GetAllActiveJobCardResolutionType2Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllJobCardResolutionType3")]
+    public async Task<IActionResult> GetAllJobCardResolutionType3()
+    {
+        var response = await _mediator.Send(new GetAllJobCardResolutionType3Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveJobCardResolutionType3")]
+    public async Task<IActionResult> GetAllActiveJobCardResolutionType3()
+    {
+        var response = await _mediator.Send(new GetAllActiveJobCardResolutionType3Query());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCRMCaseChannel")]
+    public async Task<IActionResult> GetAllCRMCaseChannel()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseChannelQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveCRMCaseChannel")]
+    public async Task<IActionResult> GetAllActiveCRMCaseChannel()
+    {
+        var response = await _mediator.Send(new GetAllActiveCRMCaseChannelQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCRMCaseSource")]
+    public async Task<IActionResult> GetAllCRMCaseSource()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseSourceQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveCRMCaseSource")]
+    public async Task<IActionResult> GetAllActiveCRMCaseSource()
+    {
+        var response = await _mediator.Send(new GetAllActiveCRMCaseSourceQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCRMCaseReporterType")]
+    public async Task<IActionResult> GetAllCRMCaseReporterType()
+    {
+        var response = await _mediator.Send(new GetAllCRMCaseReporterTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveCRMCaseReporterType")]
+    public async Task<IActionResult> GetAllActiveCRMCaseReporterType()
+    {
+        var response = await _mediator.Send(new GetAllActiveCRMCaseReporterTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCRMCaseClassificationReporterTypeChannel")]
+    public async Task<IActionResult> CreateCRMCaseClassificationReporterTypeChannel(BuildingBlocks.Domain.Models.CRMCaseClassificationReporterTypeChannelDto model)
+    {
+        var response = await _mediator.Send(new CreateCRMCaseClassificationReporterTypeChannelCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCRMCaseClassificationReporterTypeChannel")]
+    public async Task<IActionResult> UpdateCRMCaseClassificationReporterTypeChannel(BuildingBlocks.Domain.Models.CRMCaseClassificationReporterTypeChannelDto model)
+    {
+        var response = await _mediator.Send(new UpdateCRMCaseClassificationReporterTypeChannelCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCRMCaseClassificationReporterTypeChannelByReporterTypeIdAndChannelId/{ReporterTypeId}/{ChannelId}")]
+    public async Task<IActionResult> GetCRMCaseClassificationReporterTypeChannelByReporterTypeIdAndChannelId(int ReporterTypeId, int ChannelId)
+    {
+        var response = await _mediator.Send(new GetCRMCaseClassificationReporterTypeChannelByReporterTypeIdAndChannelIdQuery(ReporterTypeId, ChannelId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveCaseChannelByReporterTypeId/{ReporterTypeId}")]
+    public async Task<IActionResult> GetAllActiveCaseChannelByReporterTypeId(int ReporterTypeId)
+    {
+        var response = await _mediator.Send(new GetAllActiveCaseChannelByReporterTypeIdQuery(ReporterTypeId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCaseChannelByReporterTypeId/{ReporterTypeId}")]
+    public async Task<IActionResult> GetAllCaseChannelByReporterTypeId(int ReporterTypeId)
+    {
+        var response = await _mediator.Send(new GetAllCaseChannelByReporterTypeIdQuery(ReporterTypeId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCRMCaseClassificationChannelCategory")]
+    public async Task<IActionResult> CreateCRMCaseClassificationChannelCategory(BuildingBlocks.Domain.Models.CRMCaseClassificationChannelCategoryDto model)
+    {
+        var response = await _mediator.Send(new CreateCRMCaseClassificationChannelCategoryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCRMCaseClassificationChannelCategory")]
+    public async Task<IActionResult> UpdateCRMCaseClassificationChannelCategory(BuildingBlocks.Domain.Models.CRMCaseClassificationChannelCategoryDto model)
+    {
+        var response = await _mediator.Send(new UpdateCRMCaseClassificationChannelCategoryCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCRMCaseClassificationChannelCategoryByChannelIdAndCategoryId/{ChannelId}/{CategoryId}")]
+    public async Task<IActionResult> GetCRMCaseClassificationChannelCategoryByChannelIdAndCategoryId(int ChannelId, int CategoryId)
+    {
+        var response = await _mediator.Send(new GetCRMCaseClassificationChannelCategoryByChannelIdAndCategoryIdQuery(ChannelId, CategoryId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveCaseCategoryByChannelId/{ChannelId}")]
+    public async Task<IActionResult> GetAllActiveCaseCategoryByChannelId(int ChannelId)
+    {
+        var response = await _mediator.Send(new GetAllActiveCaseCategoryByChannelIdQuery(ChannelId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCaseCategoryByChannelId/{ChannelId}")]
+    public async Task<IActionResult> GetAllCaseCategoryByChannelId(int ChannelId)
+    {
+        var response = await _mediator.Send(new GetAllCaseCategoryByChannelIdQuery(ChannelId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCRMCaseClassificationCategoryRequestType")]
+    public async Task<IActionResult> CreateCRMCaseClassificationCategoryRequestType(BuildingBlocks.Domain.Models.CRMCaseClassificationCategoryRequestTypeDto model)
+    {
+        var response = await _mediator.Send(new CreateCRMCaseClassificationCategoryRequestTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCRMCaseClassificationCategoryRequestType")]
+    public async Task<IActionResult> UpdateCRMCaseClassificationCategoryRequestType(BuildingBlocks.Domain.Models.CRMCaseClassificationCategoryRequestTypeDto model)
+    {
+        var response = await _mediator.Send(new UpdateCRMCaseClassificationCategoryRequestTypeCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCRMCaseClassificationCategoryRequestTypeByCategoryIdAndRequestTypeId/{CategoryId}/{RequestTypeId}")]
+    public async Task<IActionResult> GetCRMCaseClassificationCategoryRequestTypeByCategoryIdAndRequestTypeId(int CategoryId, int RequestTypeId)
+    {
+        var response = await _mediator.Send(new GetCRMCaseClassificationCategoryRequestTypeByCategoryIdAndRequestTypeIdQuery(CategoryId, RequestTypeId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveCaseRequestTypeByCategoryId/{CategoryId}")]
+    public async Task<IActionResult> GetAllActiveCaseRequestTypeByCategoryId(int CategoryId)
+    {
+        var response = await _mediator.Send(new GetAllActiveCaseRequestTypeByCategoryIdQuery(CategoryId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllCaseRequestTypeByCategoryId/{CategoryId}")]
+    public async Task<IActionResult> GetAllCaseRequestTypeByCategoryId(int CategoryId)
+    {
+        var response = await _mediator.Send(new GetAllCaseRequestTypeByCategoryIdQuery(CategoryId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPost, Route("CreateCRMCaseClassification")]
+    public async Task<IActionResult> CreateCRMCaseClassification(BuildingBlocks.Domain.Models.CRMCaseClassificationDto model)
+    {
+        var response = await _mediator.Send(new CreateCRMCaseClassificationCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [HttpPatch, Route("UpdateCRMCaseClassification")]
+    public async Task<IActionResult> UpdateCRMCaseClassification(BuildingBlocks.Domain.Models.CRMCaseClassificationDto model)
+    {
+        var response = await _mediator.Send(new UpdateCRMCaseClassificationCommand(model));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpPost, Route("GetCRMClassifications")]
+    public async Task<IActionResult> GetCRMClassifications([FromBody] GetCRMCaseClassificationFilter filter, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetCRMCaseClassificationByFilterQuery(filter), token);
         return StatusCode(response.ResponseCode, response);
     }
 

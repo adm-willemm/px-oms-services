@@ -28,6 +28,7 @@ public interface IJobCardService
 
     Task<int> GetTotalAssignedJobCardsToFAByIdAsync(Guid assignedToFAId);
 
+    Task<bool> VerifyCanStartNewJobCardAsync(Guid assignedToFAId);
 
     #endregion
 }

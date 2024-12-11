@@ -3,23 +3,23 @@
 
 public record CreateCaseRequest
 {
-    public int CaseTypeId { get; set; }
+    public int? CaseTypeId { get; set; }
 
     public int CasePriorityId { get; set; }
 
-    public int CaseServiceTypeId { get; set; }
+    public int? CaseServiceTypeId { get; set; }
 
     public int CaseRequestTypeId { get; set; }
 
     public int CaseCategoryId { get; set; }
 
-    public int CaseProblemTypeId { get; set; }
+    public int? CaseProblemTypeId { get; set; }
 
     public string? CaseProblemTypeOther { get; set; } = "";
 
-    public string? CRMCaseRequestTypeOther { get; set; } = "";
 
-    public int CaseProblemReasonId { get; set; }
+    public string? CRMCaseRequestTypeOther { get; set; } = "";
+    public int? CaseProblemReasonId { get; set; }
 
     public string? CaseProblemReasonOther { get; set; } = "";
 
@@ -59,6 +59,20 @@ public record CreateCaseRequest
     public string? CustomerFullName { get; set; } = null!;
 
     public string? CustomerContactNumber { get; set; } = null!;
+
+    public string? PlayerFullName { get; set; }
+
+    public string? PlayerMSISDNNo { get; set; }
+
+    public string? ReportedByFullName { get; set; }
+
+    public string? ReportedByContactNumber { get; set; }
+
+    public bool IsResolved { get; set; }
+
+    public Guid? RegionId { get; set; }
+
+    public bool IsCallCenterCRMCase { get; set; }
 }
 
 public record UpdateCaseRequest
@@ -91,6 +105,24 @@ public record UpdateCaseRequest
     public Guid ModifiedBy { get; set; }
 
     public DateTimeOffset Modified { get; set; }
+
+    public string? CustomerFullName { get; set; } = null!;
+
+    public string? CustomerContactNumber { get; set; } = null!;
+
+    public string? PlayerFullName { get; set; }
+
+    public string? PlayerMSISDNNo { get; set; }
+
+    public string? ReportedByFullName { get; set; }
+
+    public string? ReportedByContactNumber { get; set; }
+
+    public bool IsResolved { get; set; }
+
+    public Guid? RegionId { get; set; }
+
+    public bool IsCallCenterCRMCase { get; set; }
 }
 
 public record DeleteCaseRequest

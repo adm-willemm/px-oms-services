@@ -18,4 +18,16 @@ public class ProcessWorkflowItemRequest
     public int? ODOReading { get; set; }
 
     public Guid? AssignedToId { get; set; }
+
+    public string? GPSCoOrdinates { get; set; }
+
+    public int? JobCardResolutionType1Id { get; set; }
+
+    public int? JobCardResolutionType2Id { get; set; }
+
+    public int? JobCardResolutionType3Id { get; set; }
+
+    public string? Comment { get; set; }
+
+    public DateTimeOffset Created { get; set; } = DateTimeOffset.Now;
 }

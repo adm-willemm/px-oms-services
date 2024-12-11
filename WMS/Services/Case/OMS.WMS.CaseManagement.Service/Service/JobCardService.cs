@@ -70,7 +70,7 @@ public sealed class JobCardService : IJobCardService
             var crmCase = await _crmCaseRepository.GetByKeyAsync(c => c.Id == jobCard.CRMCaseId, query => 
             query.Include(e => e.CompanyContactPerson)
                     .ThenInclude(e => e.ContactDetails)
-                    .Include(e => e.Company)
+                    .Include(e => e.Company).ThenInclude(e => e.RetailerProfile)
                     .Include(e => e.CRMCaseAssignedToTeam)
                     .ThenInclude(e => e.CRMTeam)
                     .Include(e => e.CompanyAddress)
@@ -83,7 +83,7 @@ public sealed class JobCardService : IJobCardService
                 var jobCardCaseDetail = new JobCardCaseDetail
                 {
                   JobCardId = jobCard.Id,
-                  RetailerId = crmCase.CompanyId.ToString(),
+                  RetailerId = crmCase.Company?.RetailerProfile?.RetailerId,
                   ReferenceNo = crmCase.ReferenceNo,
                   CustReferenceNo = crmCase.CustReferenceNo,
                   RouteNumber = string.Empty,
@@ -271,6 +271,7 @@ public sealed class JobCardService : IJobCardService
                                                 .Include(e => e.JobCardCaseDetail)
                                                 .Include(e => e.JobCardType)
                                                 .Include(e => e.JobCardStatusChanges).ThenInclude(e => e.AssignedTo)
+                                                .Include(e => e.JobCardStatusChanges).ThenInclude(e => e.JobCardStatus)
                                                 .Include(e => e.JobCardOperatingTimes).ThenInclude(e => e.JobCardStatus));
 
     public async Task<JobCard?> GetJobCardByIdAsync(Guid jobCardId)
@@ -686,6 +687,20 @@ public sealed class JobCardService : IJobCardService
         }
 
         return total;
+    }
+
+    public async Task<bool> VerifyCanStartNewJobCardAsync(Guid assignedToFAId)
+    {
+        //******exclude Delayed, Complete, Assigned, Cancelled and Closed Statuses******
+
+        var exclusionStatusCodes = new string[] { "DLY", "CMP", "ASS", "CNC", "CLS" };
+        bool canStart = false;
+        var jobCardCount = await _context.JobCards.AsNoTracking().Where(c => c.AssignedToId == assignedToFAId && !exclusionStatusCodes.Contains(c.CurrentStatus.Code)).CountAsync();
+        if (jobCardCount == 0)
+        {
+            canStart = true;
+        }
+        return canStart;
     }
 
     #endregion

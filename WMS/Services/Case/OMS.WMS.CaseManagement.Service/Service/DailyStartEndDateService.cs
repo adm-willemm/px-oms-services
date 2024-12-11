@@ -84,10 +84,24 @@ public sealed class DailyStartEndTimeService : IDailyStartEndTimeService
         }
         return updated;
     }
-    public async Task<bool> DeleteDailyStartEndTimeAsync(DailyStartEndTime dailyStartEndTime) 
+    public async Task<bool> DeleteDailyStartEndTimeAsync(Guid Id) 
     {
-        var result = await _dailyStartEndTimeRepository.UpdateEntityAsync(dailyStartEndTime);
-        return result;
+        var instance = await _context.DailyStartEndTimes.FirstOrDefaultAsync(m => m.Id == Id);
+        if (instance != null)
+        {
+            if ((DateTime.Now.Date - instance.Created.Date).TotalDays <= 7)
+            {
+                _context.DailyStartEndTimes.Remove(instance);
+            }
+            else
+            {
+                throw new InvalidDataException("7 days has already passed. Record cannot be deleted!");
+            }
+
+            return await _context.SaveChangesAsync() > 0;
+        }
+
+        throw new InvalidDataException("No matching record for specified Id, delete failed!");
     }   
     
     public async Task<DailyStartEndTime?> GetDailyStartEndTimeByIdAsync(Guid dailyStartEndTimeId) 
@@ -95,6 +109,10 @@ public sealed class DailyStartEndTimeService : IDailyStartEndTimeService
                                     filter => filter.IsActive && filter.Id == dailyStartEndTimeId,
                                     query => query.Include(e => e.Region)
                                                 .Include(e => e.Person));
+
+    public async Task<DailyStartEndTime?> GetDailyStartEndTimeByCurrentDateAndFAIdAndVehicleRegNoAsync(DateTime CurrentDate, Guid FAId, string VehicleRegNo)
+        => await _dailyStartEndTimeRepository.GetByKeyAsync(
+                                    filter => filter.IsActive && filter.CurrentDate == CurrentDate && filter.PersonId == FAId && filter.VehicleRegNo == VehicleRegNo);
 
     public async Task<PageData<DailyStartEndTime>> GetDailyStartEndTimesAsync(PaginationModel Pagination, Filters.GetDailyStartEndTimeFilter filter, CancellationToken token = default)
     {
