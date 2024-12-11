@@ -908,6 +908,17 @@ public sealed class CRMCaseService : ICRMCaseService
         return null;
     }
 
+    public async Task<CrmCaseStatusCountResponse> GetCrmCaseStatusCountResponseByRegionIdAsync(Guid RegionId)
+    {
+        var closed = await _context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" && c.CRMCaseStatus.Code == "RES") && c.RegionId == RegionId && c.IsCallCenterCRMCase == true).CountAsync();
+        var opened = await _context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES") && c.RegionId == RegionId && c.IsCallCenterCRMCase == true).CountAsync();
+
+        var updated = await _context.CRMCases.Where(c => (c.Modified.Value.Year == DateTimeOffset.Now.Year &&
+        c.Modified.Value.Month == DateTimeOffset.Now.Month && c.Modified.Value.Day == DateTimeOffset.Now.Day) && c.RegionId == RegionId && c.IsCallCenterCRMCase == true).CountAsync();
+
+        return new CrmCaseStatusCountResponse() { ClosedCount = closed, OpenCount = opened, UpdatedCount = updated };
+    }
+
     //public async Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId)
     //{
     //    return await _mediator.Send(new GetCaseOverviewByIdQuery(caseId));

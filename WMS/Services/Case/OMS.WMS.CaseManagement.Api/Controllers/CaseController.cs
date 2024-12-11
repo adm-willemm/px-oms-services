@@ -8,6 +8,7 @@ using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
 using OMS.WMS.Company.Data.Requests;
+using OMS.WMS.Company.Service.Query.Retailer;
 using OMS.WMS.Utilities.Service.Extensions;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
@@ -227,6 +228,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             //return StatusCode(response.ResponseCode, response);
             //var data = await _mediator.Send(new CreateCaseCommand(caseDetailsInput));
             //return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet, Route("GetCrmCaseStatusCountByRegionId/{id}")]
+        public async Task<IActionResult> GetCrmCaseStatusCountByRegionId(Guid id)
+        {
+            var response = await _mediator.Send(new GetCrmCaseStatusCountByRegionIdQuery(id));
+            return StatusCode(response.ResponseCode, response);
         }
 
         #endregion
