@@ -555,7 +555,7 @@ public sealed class CRMCaseService : ICRMCaseService
 
                 model.Id = Guid.NewGuid();
 
-                model.CompanyStatusId = (int)CompanyStatusEnum.InProgress;
+                model.CompanyStatusId = (int)CompanyStatusEnum.New;
                 model.IsActive = false;
 
                 await _context.Companies.AddAsync(model);
