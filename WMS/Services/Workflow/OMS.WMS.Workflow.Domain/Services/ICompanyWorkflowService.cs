@@ -19,4 +19,6 @@ public interface ICompanyWorkflowService
     Task<Entities.CompanyWorkflow> GetCompanyWorkflowById(Guid cid);
 
     Task<PageData<CompanyWorkflow>> GetAllCompanyWorkFlows(PaginationModel pagination, GetCompanyWorkflowsFilter filter, CancellationToken token = default);
+
+    Task<bool> ConvertSalesLeadToRetailer(Guid cid, CancellationToken token = default);
 }
