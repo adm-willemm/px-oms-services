@@ -13,6 +13,7 @@ using OMS.WMS.Email.Service.Core.Interfaces;
 using System;
 using System.Data;
 using System.Data.Common;
+using System.Drawing;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -929,6 +930,20 @@ public sealed class CRMCaseService : ICRMCaseService
 
         return new CrmCaseStatusCountResponse() { ClosedCount = closed, OpenCount = opened, UpdatedCount = updated };
     }
+
+    public async Task<List<CrmCaseStatusCountResponse>> GetCrmCaseStatusCountResponsePerRegionAsync()
+    {
+
+        var result = await (from reg in _context.Regions
+        orderby reg.SortId
+                       select new CrmCaseStatusCountResponse { Region = reg, ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" && c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
+                           OpenCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
+                           UpdatedCount = (_context.CRMCases.Where(c => (c.Modified.Value.Year == DateTimeOffset.Now.Year &&
+        c.Modified.Value.Month == DateTimeOffset.Now.Month && c.Modified.Value.Day == DateTimeOffset.Now.Day) && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count())
+                       }).ToListAsync();
+        return result;
+    }
+
 
     //public async Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId)
     //{

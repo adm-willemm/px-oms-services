@@ -237,6 +237,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return StatusCode(response.ResponseCode, response);
         }
 
+        [HttpGet, Route("GetCrmCaseStatusCountPerRegion")]
+        public async Task<IActionResult> GetCrmCaseStatusCountPerRegion()
+        {
+            var response = await _mediator.Send(new GetCrmCaseStatusCountPerRegionQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+
         #endregion
 
         /// Get a CRM case Overview by its ID.
