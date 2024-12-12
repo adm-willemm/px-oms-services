@@ -422,6 +422,11 @@ public sealed class CRMCaseService : ICRMCaseService
             predicate = predicate.And(e => e.IsCallCenterCRMCase == filter.IsCallCenterCRMCase.Value);
         }
 
+        if (filter.RegionId.HasValue && filter.RegionId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.RegionId == filter.RegionId.Value);
+        }
+
         return predicate;
     }
 
@@ -831,22 +836,28 @@ public sealed class CRMCaseService : ICRMCaseService
                 }
 
                 //catering for multiple status changes
-                if (jobCard.JobCardStatusChanges != null)
+                if (request.jobCard.JobCardStatusChanges != null)
                 {
                     int count = 0;
-                    foreach (var statusChange in jobCard.JobCardStatusChanges)
+                    foreach (var statusChange in request.jobCard.JobCardStatusChanges)
                     {
                         count++;
+                        var newstatusChange = new JobCardStatusChange
+                        {
+                            IsActive = true,
+                            JobCardId = jobCard.Id,
+                            JobCardStatusId = statusChange.JobCardStatusId,
+                            ODOReading = statusChange.ODOReading,
+                            GPSCoOrdinates = statusChange.GPSCoOrdinates,
+                            AssignedToId = loggedInUser.Id,
+                            SortId = count,
+                            Created = jobCard.Created,
+                            CreatedBy = jobCard.CreatedBy,
+                            Modified = jobCard.Modified,
+                            ModifiedBy = jobCard.ModifiedBy,
+                        };
 
-                        statusChange.IsActive = true;
-                        statusChange.JobCardId = jobCard.Id;
-                        statusChange.JobCardStatusId = jobCard.CurrentStatusId;
-                        statusChange.AssignedToId = loggedInUser.Id;
-                        statusChange.SortId = count;
-                        statusChange.Created = jobCard.Created;
-                        statusChange.CreatedBy = jobCard.CreatedBy;
-                        statusChange.Modified = jobCard.Modified;
-                        statusChange.ModifiedBy = jobCard.ModifiedBy;
+                        jobCard.JobCardStatusChanges.Add(newstatusChange);
                     }
                 }
 
@@ -861,24 +872,6 @@ public sealed class CRMCaseService : ICRMCaseService
                     jobCardAudit.HistoryId = Guid.NewGuid();
                     jobCardAudit.VersionId = 1;
                     _context.JobCardAudits.Add(jobCardAudit);
-
-
-                //var newstatusChange = new JobCardStatusChange
-                //{
-                //    IsActive = true,
-                //    JobCardId = jobCard.Id,
-                //    JobCardStatusId = jobCard.CurrentStatusId,
-                //    AssignedToId = loggedInUser.Id,
-                //    SortId = 1,
-                //    Created = jobCard.Created,
-                //    CreatedBy = jobCard.CreatedBy,
-                //    Modified = jobCard.Modified,
-                //    ModifiedBy = jobCard.ModifiedBy,
-                //};
-
-                //_context.JobCardStatusChanges.Add(newstatusChange);
-
-                
 
                 await _context.SaveChangesAsync();
 
