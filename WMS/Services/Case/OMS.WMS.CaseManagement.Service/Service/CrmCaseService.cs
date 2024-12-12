@@ -790,7 +790,7 @@ public sealed class CRMCaseService : ICRMCaseService
 
                 jobCard.Id = Guid.NewGuid();
                 jobCard.IsActive = true;
-                jobCard.CurrentStatusId = (jobCard.AssignedToId != null) ? (int)JobCardStatusEnum.Assigned : (int)JobCardStatusEnum.Arrived;
+                jobCard.CurrentStatusId = (jobCard.AssignedToId != null) ? (int)JobCardStatusEnum.Completed : (int)JobCardStatusEnum.Assigned;
                 jobCard.Created = DateTimeOffset.Now;
                 jobCard.Modified = DateTimeOffset.Now;
                 jobCard.JobCardTypeId = (jobCardType != null) ? jobCardType.Id : 6;
@@ -830,6 +830,26 @@ public sealed class CRMCaseService : ICRMCaseService
                     jobCard.JobCardCaseDetail = jobCardCaseDetail;
                 }
 
+                //catering for multiple status changes
+                if (jobCard.JobCardStatusChanges != null)
+                {
+                    int count = 0;
+                    foreach (var statusChange in jobCard.JobCardStatusChanges)
+                    {
+                        count++;
+
+                        statusChange.IsActive = true;
+                        statusChange.JobCardId = jobCard.Id;
+                        statusChange.JobCardStatusId = jobCard.CurrentStatusId;
+                        statusChange.AssignedToId = loggedInUser.Id;
+                        statusChange.SortId = count;
+                        statusChange.Created = jobCard.Created;
+                        statusChange.CreatedBy = jobCard.CreatedBy;
+                        statusChange.Modified = jobCard.Modified;
+                        statusChange.ModifiedBy = jobCard.ModifiedBy;
+                    }
+                }
+
                 var resultv = await _context.JobCards.AddAsync(jobCard);
 
                     //Add Initial Audit Record
@@ -842,20 +862,23 @@ public sealed class CRMCaseService : ICRMCaseService
                     jobCardAudit.VersionId = 1;
                     _context.JobCardAudits.Add(jobCardAudit);
 
-                    var statusChange = new JobCardStatusChange
-                    {
-                        IsActive = true,
-                        JobCardId = jobCard.Id,
-                        JobCardStatusId = jobCard.CurrentStatusId,
-                        AssignedToId = loggedInUser.Id,
-                        SortId = 1,
-                        Created = jobCard.Created,
-                        CreatedBy = jobCard.CreatedBy,
-                        Modified = jobCard.Modified,
-                        ModifiedBy = jobCard.ModifiedBy,
-                    };
 
-                    _context.JobCardStatusChanges.Add(statusChange);
+                //var newstatusChange = new JobCardStatusChange
+                //{
+                //    IsActive = true,
+                //    JobCardId = jobCard.Id,
+                //    JobCardStatusId = jobCard.CurrentStatusId,
+                //    AssignedToId = loggedInUser.Id,
+                //    SortId = 1,
+                //    Created = jobCard.Created,
+                //    CreatedBy = jobCard.CreatedBy,
+                //    Modified = jobCard.Modified,
+                //    ModifiedBy = jobCard.ModifiedBy,
+                //};
+
+                //_context.JobCardStatusChanges.Add(newstatusChange);
+
+                
 
                 await _context.SaveChangesAsync();
 

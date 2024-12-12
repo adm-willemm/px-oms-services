@@ -224,10 +224,6 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
         {
             var response = await _mediator.Send(new CreateSalesLeadCommand(inputRequest));
             return StatusCode(200, response);
-
-            //return StatusCode(response.ResponseCode, response);
-            //var data = await _mediator.Send(new CreateCaseCommand(caseDetailsInput));
-            //return StatusCode(data.ResponseCode, data);
         }
 
         [HttpGet, Route("GetCrmCaseStatusCountByRegionId/{id}")]
