@@ -79,6 +79,15 @@ public sealed class CRMCaseService : ICRMCaseService
         if (crmCase == null)
             throw new ArgumentNullException(nameof(crmCase));
 
+
+        if (crmCase.IsCallCenterCRMCase)
+        {
+            if (crmCase.IsResolved)
+            {
+                var caseStatus = await _context.CRMCaseStatuses.Where(c => c.Code == "RES").FirstOrDefaultAsync();
+                crmCase.CRMCaseStatusId = caseStatus?.Id;
+            }
+        }
         
         crmCase.IsActive = true;
         crmCase.Created = DateTimeOffset.Now;
@@ -660,7 +669,7 @@ public sealed class CRMCaseService : ICRMCaseService
 
                 //CRMCase
 
-                var loggedInUser = await _context.People.Where(c => c.ids_usr_sub == model.CreatedBy).FirstOrDefaultAsync();
+                var loggedInUser = await _context.People.Include(c => c.CRMTeams).Where(c => c.ids_usr_sub == model.CreatedBy).FirstOrDefaultAsync();
 
                 var jobCardType = await _context.JobCardTypes.Where(c => c.Code == "SV").FirstOrDefaultAsync();
 
@@ -673,11 +682,13 @@ public sealed class CRMCaseService : ICRMCaseService
 
                 crmCase.Id = Guid.NewGuid();
 
+                var crmTeamLoggedInUser = loggedInUser.CRMTeams.FirstOrDefault();
+
                 //Add the team to the case
-                //if (request.crmCase != null && request.crmCase.AssignedTeamId.HasValue)
-                //{
-                    //crmCase.CRMCaseAssignedToTeam = new CRMCaseAssignedToTeam() { CRMCaseId = crmCase.Id, CRMTeamId = request.crmCase.AssignedTeamId.Value };
-                //}
+                if (crmTeamLoggedInUser != null)
+                {
+                    crmCase.CRMCaseAssignedToTeam = new CRMCaseAssignedToTeam() { CRMCaseId = crmCase.Id, CRMTeamId = crmTeamLoggedInUser.Id };
+                }
                
                 crmCase.CRMCaseAssignedToUser = new CRMCaseAssignedToUser() { CRMCaseId = crmCase.Id, PersonId = loggedInUser.Id };
                 
