@@ -14,6 +14,8 @@ using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.Middleware;
 using BuildingBlocks.Infrastructure.MappingManager;
 using BuildingBlocks.Domain.Entities;
+using OMS.WMS.Company.Service.Core.Interfaces;
+using OMS.WMS.Company.Service.Core.Implementation;
 
 public class StartUp
 {
@@ -40,6 +42,9 @@ public class StartUp
         services.AddTransient<Domain.Services.IWorkflowsTypeService, Domain.Services.WorkflowsTypeService>();
         services.AddTransient<Domain.Services.IJobCardWorkflowService, Domain.Services.JobCardWorkflowService>();
         services.AddTransient<Domain.Services.ICRMCaseWorkflowService, Domain.Services.CRMCaseWorkflowService>();
+        services.AddTransient<ICompanyDeltaService, CompanyDeltaService>();
+
+        
 
         services.AddTransient<BuildingBlocks.Infrastructure.Report.IReportManager, BuildingBlocks.Infrastructure.Report.ReportManager>();
         services.AddAuthorization();
