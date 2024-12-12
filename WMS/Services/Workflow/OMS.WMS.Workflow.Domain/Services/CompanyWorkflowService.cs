@@ -97,7 +97,7 @@ public class CompanyWorkflowService : ICompanyWorkflowService
                     var wAction = await _context.CompanyWorkflowActions.Where(c => c.Code == "CNVRT").FirstOrDefaultAsync();
                     if (cmd.request.WorkflowActionId == wAction?.Id)
                     {
-                       var convertResult = this.ConvertSalesLeadToRetailer(cmd.request.ContextId);
+                       var convertResult = await this.ConvertSalesLeadToRetailer(cmd.request.ContextId);
                     }
                 }
             }
@@ -195,7 +195,7 @@ public class CompanyWorkflowService : ICompanyWorkflowService
         {
             try
             {
-                var model = await _context.Companies.Where(c => c.Id == cid).FirstOrDefaultAsync();
+                var model = await _context.Companies.AsNoTracking().Where(c => c.Id == cid).FirstOrDefaultAsync();
                 if (model == null)
                     throw new ArgumentNullException(nameof(model));
 
