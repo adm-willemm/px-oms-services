@@ -12,6 +12,8 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public bool IsDeleted { get => false; }
         public bool IsActive { get => true; }
         public CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
+
+        public List<CrmJobCardStatusChange>? JobCardStatusChanges { get; set; }
     }
 
     public record UpdateJobCardInputModel : BaseInputModel 
@@ -24,6 +26,8 @@ namespace OMS.WMS.CaseManagement.Service.Models.Input
         public int JobCardTypeId { get; set; }
 
         public CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
+
+        public List<CrmJobCardStatusChange>? JobCardStatusChanges { get; set; }
         public CrmJobCardOperatingTime? JobCardOperatingTime { get; set; }
     }
 
