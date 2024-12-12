@@ -30,6 +30,7 @@ public interface ICRMCaseService
     Task<CreateSalesLeadOutput> CreateSalesLead(CreateSalesLeadInput request);
 
     Task<CrmCaseStatusCountResponse> GetCrmCaseStatusCountResponseByRegionIdAsync(Guid RegionId);
+    Task<List<CrmCaseStatusCountResponse>> GetCrmCaseStatusCountResponsePerRegionAsync();
 
     #endregion
 
