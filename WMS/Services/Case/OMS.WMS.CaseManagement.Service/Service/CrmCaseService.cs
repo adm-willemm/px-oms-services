@@ -630,7 +630,9 @@ public sealed class CRMCaseService : ICRMCaseService
                 person.Created = DateTimeOffset.Now;
                 person.Modified = DateTimeOffset.Now;
                 person.TitleId = 1;
-                person.GenderId = 1;         
+                person.GenderId = 1;
+
+                person.Companies.Add(model);
 
                 await _context.AddAsync(person);
 
@@ -705,6 +707,9 @@ public sealed class CRMCaseService : ICRMCaseService
                 crmCase.Created = DateTimeOffset.Now;
                 crmCase.Modified = DateTimeOffset.Now;
                 crmCase.CRMCaseRequestTypeId = caseRequestType?.Id;
+                crmCase.CompanyId = model.Id;
+                crmCase.CompanyAddressId = companyAddress.Id;
+                crmCase.CompanyContactPersonId = person.Id;
 
                 if (crmCase.CRMCaseAssignedToTeam != null)
                     crmCase.CRMCaseAssignedToTeam.Created = DateTimeOffset.Now;
