@@ -427,6 +427,11 @@ public sealed class CRMCaseService : ICRMCaseService
             predicate = predicate.And(e => e.RegionId == filter.RegionId.Value);
         }
 
+        if (filter.IsResolved.HasValue)
+        {
+            predicate = predicate.And(e => e.IsResolved == filter.IsResolved.Value);
+        }
+
         return predicate;
     }
 
