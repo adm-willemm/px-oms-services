@@ -963,10 +963,9 @@ public sealed class CRMCaseService : ICRMCaseService
 
         var result = await (from reg in _context.Regions
         orderby reg.SortId
-                       select new CrmCaseStatusCountResponse { Region = reg, ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" && c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
+                       select new CrmCaseStatusCountResponse { Region = reg, ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" || c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
                            OpenCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
-                           UpdatedCount = (_context.CRMCases.Where(c => (c.Modified.Value.Year == DateTimeOffset.Now.Year &&
-        c.Modified.Value.Month == DateTimeOffset.Now.Month && c.Modified.Value.Day == DateTimeOffset.Now.Day) && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count())
+                           UpdatedCount = (_context.CRMCases.Where(c => (c.Modified.Value> c.Created) && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count())
                        }).ToListAsync();
         return result;
     }
