@@ -34,4 +34,6 @@ public partial class CRMCaseStatusChange
     public virtual CRMCase CRMCase { get; set; } = null!;
 
     public virtual CRMCaseStatus CRMCaseStatus { get; set; } = null!;
+
+    public virtual vw_IDS_Person? ActionedByPerson { get; set; }
 }
