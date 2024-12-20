@@ -421,6 +421,9 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Workflow> Workflows { get; set; }
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
+
+    public virtual DbSet<vw_IDS_Person> vw_IDS_People { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AccountingPeriod>(entity =>
@@ -4278,7 +4281,32 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
         });
-        
+
+        modelBuilder.Entity<vw_IDS_Person>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("vw_IDS_Person");
+
+            entity.Property(e => e.ContactNumber).HasMaxLength(20);
+            entity.Property(e => e.DOB).HasColumnType("datetime");
+            entity.Property(e => e.Department).HasMaxLength(50);
+            entity.Property(e => e.EmailAddress).HasMaxLength(150);
+            entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
+            entity.Property(e => e.FirstName).HasMaxLength(100);
+            entity.Property(e => e.IDNumber).HasMaxLength(50);
+            entity.Property(e => e.Id).HasMaxLength(450);
+            entity.Property(e => e.OtherName).HasMaxLength(100);
+            entity.Property(e => e.PassportExpiryDate).HasColumnType("date");
+            entity.Property(e => e.PassportNumber).HasMaxLength(50);
+            entity.Property(e => e.PermitConditions).HasMaxLength(150);
+            entity.Property(e => e.PermitDateIssued).HasColumnType("datetime");
+            entity.Property(e => e.PermitExpiryDate).HasColumnType("date");
+            entity.Property(e => e.PermitType).HasMaxLength(150);
+            entity.Property(e => e.Surname).HasMaxLength(100);
+            entity.Property(e => e.mig_pers_type).HasMaxLength(50);
+        });
+
         OnModelCreatingPartial(modelBuilder);
     }
 
