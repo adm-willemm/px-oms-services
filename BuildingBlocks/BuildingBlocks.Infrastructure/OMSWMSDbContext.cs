@@ -1136,6 +1136,13 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CRMCaseStatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCaseStatusChange_CRMCaseStatus");
+
+            //*****Manual Added relationship to the IDS Users View****
+            entity.HasOne(d => d.ActionedByPerson).WithMany()
+                .HasForeignKey(d => d.CreatedBy)
+                .HasPrincipalKey(p => p.ids_usr_sub)
+                .HasConstraintName("FK_CRMCaseStatusChange_ActionedByPerson");
+
         });
 
         modelBuilder.Entity<CRMCaseType>(entity =>
@@ -4284,8 +4291,10 @@ public partial class OMSWMSDbContext : DbContext
 
         modelBuilder.Entity<vw_IDS_Person>(entity =>
         {
+            //*****Updated Key to IDS_USR_SUB****
+            entity.HasKey(e => e.ids_usr_sub);
+
             entity
-                .HasNoKey()
                 .ToView("vw_IDS_Person");
 
             entity.Property(e => e.ContactNumber).HasMaxLength(20);

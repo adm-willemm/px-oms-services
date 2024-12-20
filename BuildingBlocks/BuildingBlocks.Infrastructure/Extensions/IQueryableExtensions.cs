@@ -158,7 +158,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(e => e.Region)
                         .Include(e => e.CompanyAddress)
                         .Include(e => e.CompanyContactPerson)
-                        .Include(e => e.CRMCaseStatusChanges)
+                        .Include(e => e.CRMCaseStatusChanges).ThenInclude(navigationPropertyPath: assignedBy => assignedBy.ActionedByPerson)
                         .Include(e => e.CRMCaseAssignedToTeam).ThenInclude(navigationPropertyPath: assigned => assigned.CRMTeam)
                         .Include(e => e.CRMCaseAssignedToUser).ThenInclude(navigationPropertyPath: assigned => assigned.Person);
         }
