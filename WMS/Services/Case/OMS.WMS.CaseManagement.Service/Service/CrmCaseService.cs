@@ -88,6 +88,17 @@ public sealed class CRMCaseService : ICRMCaseService
                 var caseStatus = await _context.CRMCaseStatuses.Where(c => c.Code == "RES").FirstOrDefaultAsync();
                 crmCase.CRMCaseStatusId = caseStatus?.Id;
             }
+
+            //Get Default CRM Team from the Channel for case assignment
+            //********************************************************
+
+            var caseChannel = await _context.CRMCaseChannels.Where(c => c.Id == crmCase.CRMCaseChannelId).FirstOrDefaultAsync();
+            var detaultTeam = await _crmTeamRepository.GetByKeyAsync(c => c.Id == caseChannel.DefaultCRMTeamId.GetValueOrDefault());
+
+            if (detaultTeam != null)
+            {
+                crmCase.CRMCaseAssignedToTeam = new CRMCaseAssignedToTeam() { CRMCaseId = crmCase.Id, CRMTeamId = detaultTeam.Id };
+            }
         }
         
         crmCase.IsActive = true;
