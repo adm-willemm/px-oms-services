@@ -14,6 +14,7 @@ using System;
 using System.Data;
 using System.Data.Common;
 using System.Drawing;
+using System.Linq;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -442,6 +443,30 @@ public sealed class CRMCaseService : ICRMCaseService
         if (filter.IsResolved.HasValue)
         {
             predicate = predicate.And(e => e.IsResolved == filter.IsResolved.Value);
+        }
+
+        if (filter.Open.HasValue)
+        {
+            if (filter.Open.Value)
+            {
+                predicate = predicate.And(e => e.CRMCaseStatus.Code == "NW");
+            }
+        }
+
+        if (filter.Closed.HasValue)
+        {
+            if (filter.Closed.Value)
+            {
+                predicate = predicate.And(e => e.CRMCaseStatus.Code == "CLSD" || e.CRMCaseStatus.Code == "RES");
+            }
+        }
+
+        if (filter.Updated.HasValue)
+        {
+            if (filter.Updated.Value)
+            {
+                predicate = predicate.And(e => e.CRMCaseStatus.Code != "CLSD" && e.CRMCaseStatus.Code != "RES" && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "CAN");
+            }
         }
 
         return predicate;

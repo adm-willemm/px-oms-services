@@ -42,6 +42,12 @@ public class GetCRMCasesFilter
 
     public bool? IsResolved { get; set; }
 
+    public bool? Open { get; set; }
+
+    public bool? Updated { get; set; }
+
+    public bool? Closed { get; set; }
+
     public bool MustApplyFilter()
     {
         return
@@ -52,6 +58,9 @@ public class GetCRMCasesFilter
             this.IsActive.HasValue ||
             this.IsCallCenterCRMCase.HasValue ||
             this.IsResolved.HasValue ||
+            this.Open.HasValue ||
+            this.Updated.HasValue ||
+            this.Closed.HasValue ||
             this.RegionId.HasValue && (this.RegionId.Value != Guid.Empty) ||
             !string.IsNullOrEmpty(this.TradingAs) ||
             !string.IsNullOrEmpty(this.AssignedToUserFirstName) ||
