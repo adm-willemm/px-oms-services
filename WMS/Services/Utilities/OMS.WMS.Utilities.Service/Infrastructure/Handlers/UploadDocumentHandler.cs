@@ -45,6 +45,11 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
                             item.ReferenceId = crmJobCardActivityItemResponseDocument.DocumentId;
                             break;
 
+                        case DocumentUploadContextEnum.StockTicket:
+                            var stockTicketDocument = await _documentService.InsertStockTicketDocument(command.request.ReferenceId, item);
+                            item.ReferenceId = stockTicketDocument.DocumentId;
+                            break;
+
                         default: throw new ArgumentException($"Unsupported storage context specified: {(int)command.request.StorageContext} - {command.request.FolderName.ToLower()}");
                     }
                 }
