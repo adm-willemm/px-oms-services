@@ -12,4 +12,6 @@ public interface IRegionService
     Task<PageData<Region>> GetAllRegions(PaginationModel pagination, GetRegionsFilter filter, CancellationToken token = default);
 
     Task<IEnumerable<Region>> GetAllActiveRegions();
+
+    Task<IEnumerable<Region>> GetAllActivePrimaryRegions();
 }

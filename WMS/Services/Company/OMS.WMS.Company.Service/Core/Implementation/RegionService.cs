@@ -36,6 +36,9 @@ public class RegionService : IRegionService
     public async Task<IEnumerable<Region>> GetAllActiveRegions()
         => await _regionRepository.GetAsync(filter: e => e.IsActive);
 
+    public async Task<IEnumerable<Region>> GetAllActivePrimaryRegions()
+        => await _regionRepository.GetAsync(filter: e => e.IsActive && e.IsPrimary);
+
     private static Expression<Func<Region, bool>> BuildFilterParams(GetRegionsFilter filter)
     {
         if (filter == null || !filter.MustApplyFilter())
