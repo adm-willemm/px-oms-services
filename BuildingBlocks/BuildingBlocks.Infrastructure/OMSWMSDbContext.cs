@@ -358,6 +358,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<StockTicketApprovalHeader> StockTicketApprovalHeaders { get; set; }
 
+    public virtual DbSet<StockTicketDocument> StockTicketDocuments { get; set; }
+
     public virtual DbSet<StockTicketItem> StockTicketItems { get; set; }
 
     public virtual DbSet<StockTicketItemStatus> StockTicketItemStatuses { get; set; }
@@ -3770,6 +3772,23 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.ApprovalId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockTicketApprovalHeader_Approval");
+        });
+
+        modelBuilder.Entity<StockTicketDocument>(entity =>
+        {
+            entity.HasKey(e => new { e.StockTicketId, e.DocumentId });
+
+            entity.ToTable("StockTicketDocument", "wms");
+
+            entity.HasOne(d => d.Document).WithMany(p => p.StockTicketDocuments)
+                .HasForeignKey(d => d.DocumentId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketDocument_Document");
+
+            entity.HasOne(d => d.StockTicket).WithMany(p => p.StockTicketDocuments)
+                .HasForeignKey(d => d.StockTicketId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockTicketDocument_StockTicket");
         });
 
         modelBuilder.Entity<StockTicketItem>(entity =>
