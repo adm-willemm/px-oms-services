@@ -45,6 +45,8 @@ public partial class StockTicket
 
     public virtual StockTicket? Parent { get; set; }
 
+    public virtual ICollection<StockTicketDocument> StockTicketDocuments { get; } = new List<StockTicketDocument>();
+
     public virtual ICollection<StockTicketItem> StockTicketItems { get; } = new List<StockTicketItem>();
 
     public virtual StockTicketStatus StockTicketStatus { get; set; } = null!;
