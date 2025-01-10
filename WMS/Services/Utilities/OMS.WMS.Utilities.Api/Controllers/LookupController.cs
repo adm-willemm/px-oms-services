@@ -1341,6 +1341,13 @@ public class LookupController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
+    [HttpGet, Route("GetAllActivePrimaryRegions")]
+    public async Task<IActionResult> GetAllActivePrimaryRegions()
+    {
+        var response = await _mediator.Send(new GetAllActivePrimaryRegionQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
     [HttpGet, Route("GetAllJobCardResolutionType1")]
     public async Task<IActionResult> GetAllJobCardResolutionType1()
     {

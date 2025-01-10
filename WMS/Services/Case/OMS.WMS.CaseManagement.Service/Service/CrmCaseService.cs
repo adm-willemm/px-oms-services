@@ -997,7 +997,7 @@ public sealed class CRMCaseService : ICRMCaseService
     public async Task<List<CrmCaseStatusCountResponse>> GetCrmCaseStatusCountResponsePerRegionAsync()
     {
 
-        var result = await (from reg in _context.Regions
+        var result = await (from reg in _context.Regions.Where(c=> c.IsPrimary && c.IsActive)
         orderby reg.SortId
                        select new CrmCaseStatusCountResponse { Region = reg, ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" || c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
                            OpenCount = (_context.CRMCases.Where(c => c.CRMCaseStatus.Code == "NW" && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
