@@ -31,6 +31,8 @@ public partial class Region
 
     public bool IsActive { get; set; }
 
+    public bool IsPrimary { get; set; }
+
     public DateTimeOffset Created { get; set; }
 
     public Guid CreatedBy { get; set; }
