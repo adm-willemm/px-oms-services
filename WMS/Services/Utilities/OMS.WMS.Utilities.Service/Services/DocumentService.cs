@@ -17,6 +17,8 @@ public interface IDocumentService
     Task<JobCardDocument> InsertJobCardDocument(Guid jobcardcid, Models.DocumentStorageItem storedItem);
 
     Task<JobCardActivityItemResponseDocument> InsertJobCardActivityItemResponseDocument(Guid jobcardcid, Models.DocumentStorageItem storedItem);
+
+    Task<StockTicketDocument> InsertStockTicketDocument(Guid stockticketcid, Models.DocumentStorageItem storedItem);
     Task<IEnumerable<Document>> GetDocumentsByRefNo(Guid reference);
     Task<Document> GetDocumentById(Guid documentId);
     Task<bool> UpdateCompanyDocumentReference(Guid companyId, Guid documentId, string documentReference, Guid createdBy);
@@ -163,7 +165,7 @@ public class DocumentService : IDocumentService
             {
 
                 /// insert new document record
-                /// create company-document mapping
+                /// create jobcard-document mapping
 
                 var newDocument = new Document
                 {
@@ -283,6 +285,84 @@ public class DocumentService : IDocumentService
                 
 
                 var result = await _context.JobCardActivityItemResponseDocuments.AddAsync(jobCardActivityItemResponseDocument);
+
+                //Add Initial Document Audit or History Record
+                var documentAudit = newDocument.Adapt<DocumentAudit>();
+                documentAudit.HistoryId = Guid.NewGuid();
+                documentAudit.VersionId = 1;
+
+                if (documentAudit.SourcedFrom == null)
+                    documentAudit.SourcedFrom = string.Empty;
+
+                _context.DocumentAudits.Add(documentAudit);
+                var countOfSavedEntities = await _context.SaveChangesAsync();
+
+                await trans.CommitAsync();
+
+                return result.Entity;
+            }
+            catch (Exception ex)
+            {
+                // Rollback transaction in case of any error
+                await trans.RollbackAsync();
+                throw;
+            }
+        }
+    }
+
+    public async Task<StockTicketDocument> InsertStockTicketDocument(Guid stockticketcid, DocumentStorageItem storedItem)
+    {
+        /// insert new document record
+        /// create stockticket-document mapping
+        if (storedItem == null)
+            throw new ArgumentNullException(nameof(storedItem));
+
+        using (var trans = _context.Database.BeginTransaction())
+        {
+            try
+            {
+
+                /// insert new document record
+                /// create stockticket-document mapping
+
+                var newDocument = new Document
+                {
+                    Id = Guid.NewGuid(),
+                    DocumentCategoryId = storedItem.DocumentCategoryId,
+                    DocumentTypeId = storedItem.DocumentTypeId,
+                    Description = storedItem.Description,
+                    Comment = storedItem.Comment,
+                    FileName = storedItem.FileName,
+                    MimeType = storedItem.MimeType,
+                    HashSignature = storedItem.HashId,
+                    ReferenceNo = storedItem.ReferenceId.Value,
+                    StorageDate = DateTimeOffset.Now,
+                    StorageDirectory = storedItem.StorePath,
+                    UploadedBy = storedItem.UploadedBy,
+
+                    //EncryptionSalt = null,
+                    //StorageDirectory = "",
+                    //SourcedFrom = "",
+                    IsDeleted = false,
+                    IsActive = true,
+                    Created = DateTimeOffset.Now,
+                    CreatedBy = storedItem.UploadedBy,
+                    Modified = DateTimeOffset.Now,
+                    ModifiedBy = storedItem.UploadedBy
+                };
+
+                var document = await _context.Documents.AddAsync(newDocument);
+
+                var stockTicketDocument = new StockTicketDocument
+                {
+                    StockTicketId = stockticketcid,
+                    DocumentId = newDocument.Id,
+                    ReferenceNo = storedItem.ReferenceId.Value,
+                    CreatedBy = storedItem.UploadedBy,
+                    Created = DateTimeOffset.Now
+                };
+
+                var result = await _context.StockTicketDocuments.AddAsync(stockTicketDocument);
 
                 //Add Initial Document Audit or History Record
                 var documentAudit = newDocument.Adapt<DocumentAudit>();

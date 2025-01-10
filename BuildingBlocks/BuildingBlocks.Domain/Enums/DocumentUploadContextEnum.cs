@@ -8,5 +8,6 @@ public enum DocumentUploadContextEnum
     CRMCase,
     JobCard,
     JobCardActivityItemResponse,
+    StockTicket,
     Person
 }
