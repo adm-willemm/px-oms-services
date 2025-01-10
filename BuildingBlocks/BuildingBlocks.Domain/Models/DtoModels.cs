@@ -1429,6 +1429,7 @@ public class RegionDto : BaseDtoType<RegionDto, Entities.Region>
     public int? mig_mag_district_id { get; set; }
     public int? mig_district_id { get; set; }
     public int SortId { get; set; }
+    public bool IsPrimary { get; set; }
 
     //[JsonIgnore]
     //public IList<CompanyDto> Companies { get; set; } = new List<CompanyDto>();
