@@ -59,6 +59,8 @@ public partial class Warehouse
 
     public Guid? ModifiedBy { get; set; }
 
+    public bool IsLocked { get; set; }
+
     public virtual ICollection<ApprovalPerson> ApprovalPeople { get; } = new List<ApprovalPerson>();
 
     public virtual Company? Company { get; set; }

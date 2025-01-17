@@ -2004,6 +2004,7 @@ public class WarehouseDto : BaseDtoType<WarehouseDto, Entities.Warehouse>
     public bool AllowSellFrom { get; set; }
     public bool AllowNegativeStock { get; set; }
     public bool AllowBinLocations { get; set; }
+    public bool IsLocked { get; set; }
 
     [JsonIgnore]
     public PersonDto? Manager { get; set; }
