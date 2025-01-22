@@ -29,6 +29,7 @@ public class StockTicketService : IStockTicketService
     private readonly IRepositoryService<StockTicketStatus> _stockTicketStatusRepository;
     private readonly IRepositoryService<StockTicketItem> _stockTicketItemRepository;
     private readonly IRepositoryService<StockTicketItemStatus> _stockTicketItemStatusRepository;
+    private readonly IRepositoryService<Warehouse> _warehouseRepository;
     public StockTicketService(
                         OMSWMSDbContext ctxt,
                         IRepositoryService<BuildingBlocks.Domain.Entities.StockTicket> stockTicketRepository,
@@ -36,7 +37,8 @@ public class StockTicketService : IStockTicketService
                         IRepositoryService<StockTicketStatusChange> stockTicketStatusChangeRepository,
                         IRepositoryService<StockTicketStatus> stockTicketStatusRepository,
                         IRepositoryService<StockTicketItem> stockTicketItemRepository,
-                        IRepositoryService<StockTicketItemStatus> stockTicketItemStatusRepository)
+                        IRepositoryService<StockTicketItemStatus> stockTicketItemStatusRepository,
+                        IRepositoryService<Warehouse> warehouseRepository)
     {
         this.context = ctxt;
         this._stockTicketRepository = stockTicketRepository;
@@ -45,6 +47,7 @@ public class StockTicketService : IStockTicketService
         _stockTicketStatusRepository = stockTicketStatusRepository;
         _stockTicketItemRepository = stockTicketItemRepository;
         _stockTicketItemStatusRepository = stockTicketItemStatusRepository;
+        _warehouseRepository = warehouseRepository;
     }
     
     public async Task<BuildingBlocks.Domain.Entities.StockTicket?> GetStockTicketById(Guid id)
@@ -63,7 +66,23 @@ public class StockTicketService : IStockTicketService
         var instance = await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance == null)
         {
-            this.context.StockTickets.Add(model);
+            var stockTicketType = await this.context.StockTicketTypes.AsNoTracking().FirstOrDefaultAsync(c => c.Id == model.StockTicketTypeId);
+
+            if (stockTicketType?.Code == "AUD")
+            {
+                if (model.FromWarehouseId != model.ToWarehouseId)
+                {
+                    throw new InvalidDataException("Stock Audit From Warehouse must be the same as the To Warehouse!");
+                }
+
+                var warehouse = await this.context.Warehouses.AsNoTracking().FirstOrDefaultAsync(c => c.Id == model.FromWarehouseId);
+                if (warehouse.IsLocked)
+                {
+                    throw new InvalidDataException("Warehouse is already Locked for Stock Audit!");
+                };
+            }
+
+                this.context.StockTickets.Add(model);
             if (await this.context.SaveChangesAsync() == 1)
             {
                 var statusChange = new StockTicketStatusChange
@@ -78,6 +97,18 @@ public class StockTicketService : IStockTicketService
                 };
 
                 _ = await _stockTicketStatusChangeRepository.InsertAsync(statusChange);
+
+                if (stockTicketType?.Code == "AUD")
+                {
+                    var warehouse = await this.context.Warehouses.FirstOrDefaultAsync(c => c.Id == model.FromWarehouseId);
+                    warehouse.IsLocked = true;
+                    warehouse.Modified = DateTimeOffset.Now;
+                    warehouse.ModifiedBy = model.CreatedBy;
+
+                    var updatestatus = await _warehouseRepository.UpdateAsync(warehouse);
+
+                    await context.SaveChangesAsync();
+                }
             }
 
             return model.Id;
