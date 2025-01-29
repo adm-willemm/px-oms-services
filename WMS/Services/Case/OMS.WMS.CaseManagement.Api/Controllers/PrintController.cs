@@ -1,0 +1,58 @@
+﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmJobCard;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardActivity;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardActivityItemResponse;
+using OMS.WMS.CaseManagement.Service.Models.Input;
+using OMS.WMS.CaseManagement.Service.Models.Output;
+using OMS.WMS.Company.Service.Query.Company;
+using Rotativa.AspNetCore;
+
+namespace OMS.WMS.CaseManagement.Api.Controllers
+{
+    //[Authorize]
+    [ApiController]
+    [Route("api/[controller]")]
+    public class PrintController : ControllerBase
+    {
+        private readonly IMediator _mediator;
+
+        public PrintController(IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        /// <summary>
+        /// Print a CRM jobCard Overview by its ID.
+        /// </summary>
+        /// <param name="Id">The ID of the CRM jobCard.</param>
+        /// <returns>The CRM jobCard Overview.</returns>
+        [HttpGet("JobCardOverviewByJobCardId/{id}")]        
+        public async Task<IActionResult> JobCardOverviewByJobCardId(Guid id)
+        {
+            var jobCard = await _mediator.Send(new GetJobCardByIdQuery(id));
+            var jC = (JobCardOutputModel)jobCard.ResponseData;
+
+            var jobCardActivityItemResponses = await _mediator.Send(new GetJobCardActivityItemResponsesByJobCardIdQuery(id));
+            var jCAURS = (List<JobCardActivityItemResponse>)jobCardActivityItemResponses.ResponseData;
+
+            var jobCardActivity = await _mediator.Send(new GetJobCardActivityByJobCardTypeIdQuery(jC.JobCardTypeId));
+            var jCAS = (JobCardActivity)jobCardActivity.ResponseData;
+
+            var jCAudit = await _mediator.Send(new GetJobCardAuditWithStatusChangesByIdQuery(id));
+            var jCA = (List<JobCardAuditWithStatusChangesResponse>)jCAudit.ResponseData;
+
+            var jobCardOverview = new JobCardOverview()
+            {
+                JobCard = jC,
+                JobCardActivityItemResponses = jCAURS,
+                JobCardActivity = jCAS,
+                JobCardAudit = jCA
+            };
+
+            return new ViewAsPdf("JobCardOverviewAsPDF", jobCardOverview)
+            {
+                FileName = "JobCardOverview-" + jC.JobCardCaseDetail?.ReferenceNo + ".pdf"
+            };
+        }
+    }
+}

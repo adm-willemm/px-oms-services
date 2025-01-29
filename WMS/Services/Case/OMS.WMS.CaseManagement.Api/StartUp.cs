@@ -32,6 +32,7 @@ using OMS.WMS.CaseManagement.Api.Filters;
 using OMS.WMS.CaseManagement.Api.Mapping;
 using OMS.WMS.Email.Service.Core.Interfaces;
 using OMS.WMS.Email.Service.Core.Implementation;
+using Rotativa.AspNetCore;
 
 public class StartUp
 {
@@ -53,6 +54,8 @@ public class StartUp
 
         services.Configure<AppSettings>(appconfig);
 
+
+        services.AddControllersWithViews();
         services.AddHttpContextAccessor();
         services.AddHttpClient();
         services.AddTransient<IGetQuery, BaseQuery>();
@@ -134,11 +137,15 @@ public class StartUp
 
 
         services.AddAuthorization();
+
+
         services.AddControllers().AddJsonOptions(options =>
         {
             options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
             options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
         });
+
+        
 
         services.AddRouting(opt => opt.LowercaseUrls = true);
         services.AddHealthChecks();     
@@ -146,6 +153,7 @@ public class StartUp
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
         HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
+        RotativaConfiguration.Setup(env.WebRootPath, "Rotativa");
 
         // Configure the HTTP request pipeline.
         if (env.IsDevelopment())
@@ -154,6 +162,8 @@ public class StartUp
         }
 
         app.UseDefaultSwaggerService("Ithuba Case Management Services API");
+       
+
 
         app.ConfigureExceptionHandler();
         var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
@@ -182,5 +192,7 @@ public class StartUp
             });
             endpoints.MapControllers();
         });
+
+        //app.UseRotativa();
     }
 }

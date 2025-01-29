@@ -13,6 +13,7 @@
     <PackageReference Include="FluentValidation" Version="11.8.0" />
     <PackageReference Include="FluentValidation.AspNetCore" Version="11.3.0" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.18.1" />
+    <PackageReference Include="Rotativa.AspNetCore" Version="1.4.0" />
   </ItemGroup>
 
 	<ItemGroup>
@@ -20,6 +21,11 @@
 	  <ProjectReference Include="..\..\Email\OMS.WMS.Email.Service\OMS.WMS.Email.Service.csproj" />
 	  <ProjectReference Include="..\..\Utilities\OMS.WMS.Utilities.Service\OMS.WMS.Utilities.Service.csproj" />
 	  <ProjectReference Include="..\OMS.WMS.CaseManagement.Service\OMS.WMS.CaseManagement.Service.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="wwwroot\Rotativa\wkhtmltoimage.exe" />
+	  <None Include="wwwroot\Rotativa\wkhtmltopdf.exe" />
 	</ItemGroup>
 
 </Project>
