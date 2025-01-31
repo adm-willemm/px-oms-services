@@ -28,4 +28,8 @@
 	  <None Include="wwwroot\Rotativa\wkhtmltopdf.exe" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="wwwroot\css\images\" />
+	</ItemGroup>
+
 </Project>

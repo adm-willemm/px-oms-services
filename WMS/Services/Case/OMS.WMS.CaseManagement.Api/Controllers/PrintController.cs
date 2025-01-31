@@ -1,4 +1,5 @@
 ﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmJobCard;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardActivity;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardActivityItemResponse;
@@ -41,15 +42,19 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var jCAudit = await _mediator.Send(new GetJobCardAuditWithStatusChangesByIdQuery(id));
             var jCA = (List<JobCardAuditWithStatusChangesResponse>)jCAudit.ResponseData;
 
+            var crmCase = await _mediator.Send(new GetCaseByIdQuery(jC.CRMCaseId));
+            var jobCardCase = (CRMCase)crmCase.ResponseData;
+
             var jobCardOverview = new JobCardOverview()
             {
                 JobCard = jC,
                 JobCardActivityItemResponses = jCAURS,
                 JobCardActivity = jCAS,
-                JobCardAudit = jCA
+                JobCardAudit = jCA,
+                JobCardCase = jobCardCase
             };
 
-            return new ViewAsPdf("JobCardOverviewAsPDF", jobCardOverview)
+            return new ViewAsPdf("JobCardOverviewAsPDFCSSV2", jobCardOverview)
             {
                 FileName = "JobCardOverview-" + jC.JobCardCaseDetail?.ReferenceNo + ".pdf"
             };

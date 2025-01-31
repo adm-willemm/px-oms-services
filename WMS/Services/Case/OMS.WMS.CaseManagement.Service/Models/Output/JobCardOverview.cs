@@ -14,4 +14,6 @@ public record JobCardOverview
 
     public List<JobCardAuditWithStatusChangesResponse> JobCardAudit { get; set; } = new List<JobCardAuditWithStatusChangesResponse>();
 
+    public CRMCase JobCardCase { get; set; } = new CRMCase();
+
 }
