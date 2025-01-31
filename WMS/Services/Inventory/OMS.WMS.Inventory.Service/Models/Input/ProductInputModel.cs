@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models.Request;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.Inventory.Service.Models.Input
 {
@@ -68,5 +69,18 @@ namespace OMS.WMS.Inventory.Service.Models.Input
     {
         public Guid ProductId { get; set; }
         public int ProductStatusId { get; set; }
+    }
+
+    public class CreateProductOrderInputModel
+    {       
+        public int RetailerId { get; set; }
+        public string TellerId { get; set; }
+        public string TerminalId { get; set; }
+        public string Comments { get; set; }
+
+        [JsonIgnore]
+        OrderStatusInputModel OrderStatus { get; set; }
+        [JsonIgnore]
+        IList<OrderItemInputModel> Items { get; set; }
     }
 }

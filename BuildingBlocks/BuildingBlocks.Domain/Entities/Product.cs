@@ -49,6 +49,8 @@ public partial class Product
 
     public Guid? ModifiedBy { get; set; }
 
+    public string? ExternalCode { get; set; }
+
     public virtual Currency Currency { get; set; } = null!;
 
     public virtual ICollection<Inventory> Inventories { get; } = new List<Inventory>();
@@ -56,6 +58,8 @@ public partial class Product
     public virtual ICollection<Product> InverseParentProduct { get; } = new List<Product>();
 
     public virtual Manufacturer? Manufacturer { get; set; }
+
+    public virtual ICollection<OrderItem> OrderItems { get; } = new List<OrderItem>();
 
     public virtual Product? ParentProduct { get; set; }
 

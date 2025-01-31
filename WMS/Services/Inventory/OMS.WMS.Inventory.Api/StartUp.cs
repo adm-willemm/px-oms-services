@@ -36,6 +36,9 @@ using BuildingBlocks.Infrastructure.Token;
 using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Infrastructure.Helpers;
 using Microsoft.OpenApi.Models;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using System.Text;
+using OMS.WMS.Inventory.Service.Infrastructure.Commands.ProductCommands;
 
 public class StartUp
 {
@@ -53,7 +56,7 @@ public class StartUp
         services.Configure<IdentityConfig>(config);
         services.AddHttpContextAccessor();
         //services.AddTransient<HttpContextHelper>();
-        services.AddHttpClient();
+        services.AddHttpClient();        
 
 
         services.AddScoped<IAddonsService, AddonsService>();
@@ -63,6 +66,7 @@ public class StartUp
 
         services.AddTransient<IGetQuery, BaseQuery>();
         services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IAddonsService))!));
+        services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<PlaceProductOrderCommand>());
 
         services.AddScoped<ValidationFilter>();
         services.AddScoped<AuthenticationFilter>();
@@ -100,11 +104,11 @@ public class StartUp
 
         services.AddResponseCaching();
 
-        services.AddDefaultSwaggerGen("Ithuba Inventory Services", "Ithuba API Services");
+        services.AddDefaultSwaggerGen("Ithuba Inventory Services", "Ithuba API Services");       
 
         services.AddAuthentication("Bearer")
             .AddJwtBearer("Bearer", options =>
-            {
+            {                
                 options.Authority = readconfig.Issuer;
                 options.TokenValidationParameters = new TokenValidationParameters
                 {

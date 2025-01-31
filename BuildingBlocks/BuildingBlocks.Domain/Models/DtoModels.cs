@@ -2880,3 +2880,76 @@ public class CRMCaseClassificationDto : BaseDtoType<CRMCaseClassificationDto, En
     [JsonIgnore]
     public JobCardTypeDto? JobCardType { get; set; }
 }
+
+public class OrderDto : BaseDtoType<OrderDto, Order>
+{
+    public Guid Id { get; set; }
+
+    public int RetailerId { get; set; }
+
+    public string? TellerId { get; set; }
+
+    public string? TerminalId { get; set; }
+
+    public string? Comments { get; set; }
+
+    public int? OrderStatusId { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid? CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    [JsonIgnore]
+    public virtual ICollection<OrderItem> OrderItems { get; } = new List<OrderItem>();
+
+    [JsonIgnore]
+    public virtual OrderStatusDto? OrderStatus { get; set; } = null!;
+}
+
+public class OrderItemDto : BaseDtoType<OrderItemDto, OrderItem>
+{
+    public Guid Id { get; set; }
+
+    public Guid ProductId { get; set; }
+
+    public Guid OrderId { get; set; }
+
+    public int Quantity { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    [JsonIgnore]
+    public virtual OrderDto Order { get; set; } = null!;
+
+    [JsonIgnore]
+    public virtual ProductDto Product { get; set; } = null!;
+}
+
+public class OrderStatusDto:BaseDtoType<OrderStatusDto, OrderStatus>
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<OrderDto> Orders { get; } = new List<OrderDto>();
+}

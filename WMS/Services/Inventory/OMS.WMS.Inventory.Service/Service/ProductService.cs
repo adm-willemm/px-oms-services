@@ -1,8 +1,10 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Enums;
 using BuildingBlocks.Domain.Models;
+using Mapster.Utils;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
+using OMS.WMS.Inventory.Service.Models;
 using OMS.WMS.Inventory.Service.Models.Filters;
 using OMS.WMS.Inventory.Service.Models.Input;
 using System.Linq.Expressions;
@@ -260,5 +262,41 @@ public class ProductService : IProductService
                                     includeFunc: query => query.Include(e => e.ChildProducts)
                                                             .Include(e => e.ParentProducts));
         return parentProduct.ParentProducts;
+    }
+
+    public Task<Order> PlaceProductOrder(Order order)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<Order> PlaceProductOrder(OrderRequest order)
+    {
+        Order newOrder = new Order()
+        {
+            Comments = order.Comments,
+            Created = DateTime.Now,
+            CreatedBy = Guid.Empty,
+            OrderStatusId = 1,
+            RetailerId = Convert.ToInt32(order.RetailerID),
+            TellerId = order.TellerID,
+            TerminalId = order.TerminalID
+        };
+
+        newOrder.OrderItems = new List<OrderItem>();
+
+        foreach(var item in order.Items)
+        {
+            OrderItem orderItem = new OrderItem()
+            {
+                Quantity = item.Quantity,
+                Created = DateTime.Now,
+                CreatedBy = Guid.Empty,
+                ProductId = Guid.Parse("3CCB9FEE-1302-4525-B8D7-DF715A15DBCB")                
+            };
+            newOrder.OrderItems.Add(orderItem);
+        }        
+        _context.Orders.Add(newOrder);
+        await _context.SaveChangesAsync();
+        return newOrder;        
     }
 }
