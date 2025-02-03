@@ -16,4 +16,6 @@ public record JobCardOverview
 
     public CRMCase JobCardCase { get; set; } = new CRMCase();
 
+    public int TotalKmTravelled { get; set; }
+
 }

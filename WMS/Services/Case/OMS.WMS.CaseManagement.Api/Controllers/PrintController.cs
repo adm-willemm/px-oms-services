@@ -54,6 +54,26 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
                 JobCardCase = jobCardCase
             };
 
+            int startedOdometre = 0;
+            int lastOdometre = 0;
+            int total = 0;
+
+            foreach (var audit in jobCardOverview.JobCardAudit.OrderByDescending(c => c.JobCardStatusChange.Created))
+            {
+                if (audit.JobCardStatusChange.JobCardStatus.Code == "STD")
+                {
+                    startedOdometre = Convert.ToInt16(audit.JobCardStatusChange.ODOReading);
+                }
+
+                if (audit.JobCardStatusChange.JobCardStatus.Code == "ARR")
+                {
+                    lastOdometre = Convert.ToInt16(audit.JobCardStatusChange.ODOReading);
+                    total += lastOdometre - startedOdometre;
+                }
+            }
+
+            jobCardOverview.TotalKmTravelled = total;
+
             return new ViewAsPdf("JobCardOverviewAsPDFCSSV2", jobCardOverview)
             {
                 FileName = "JobCardOverview-" + jC.JobCardCaseDetail?.ReferenceNo + ".pdf"
