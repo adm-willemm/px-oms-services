@@ -130,7 +130,13 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                .Map(dest => dest.JobCardStatusChanges, src => src.JobCardStatusChanges)
                .Map(dest => dest.JobCardOperatingTimes, src => src.JobCardOperatingTimes)
                .Map(dest => dest.JobCardStatusChanges, src => src.JobCardStatusChanges)
-               .Map(dest => dest.AssignedTo, src => src.AssignedTo);
+               .Map(dest => dest.AssignedTo, src => src.AssignedTo)
+               .Map(dest => dest.JobCardResolutionType1, src => src.JobCardResolutionType1)
+               .Map(dest => dest.JobCardResolutionType1Id, src => src.JobCardResolutionType1Id)
+               .Map(dest => dest.JobCardResolutionType2, src => src.JobCardResolutionType2)
+               .Map(dest => dest.JobCardResolutionType2Id, src => src.JobCardResolutionType2Id)
+               .Map(dest => dest.JobCardResolutionType3, src => src.JobCardResolutionType3)
+               .Map(dest => dest.JobCardResolutionType3Id, src => src.JobCardResolutionType3Id);
 
             TypeAdapterConfig<DailyStartEndTime, DailyStartEndTimeDto>
                  .NewConfig()
