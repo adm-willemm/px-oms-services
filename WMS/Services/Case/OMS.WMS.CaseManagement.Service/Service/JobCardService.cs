@@ -270,6 +270,9 @@ public sealed class JobCardService : IJobCardService
                                                 .Include(e => e.CurrentStatus)
                                                 .Include(e => e.JobCardCaseDetail)
                                                 .Include(e => e.JobCardType)
+                                                .Include(e => e.JobCardResolutionType1)
+                                                .Include(e => e.JobCardResolutionType2)
+                                                .Include(e => e.JobCardResolutionType3)
                                                 .Include(e => e.JobCardStatusChanges).ThenInclude(e => e.AssignedTo)
                                                 .Include(e => e.JobCardStatusChanges).ThenInclude(e => e.JobCardStatus)
                                                 .Include(e => e.JobCardOperatingTimes).ThenInclude(e => e.JobCardStatus));
@@ -280,6 +283,9 @@ public sealed class JobCardService : IJobCardService
                                                      .Include(e => e.CurrentStatus)
                                                      .Include(e => e.JobCardCaseDetail)
                                                      .Include(e => e.JobCardType)
+                                                     .Include(e => e.JobCardResolutionType1)
+                                                     .Include(e => e.JobCardResolutionType2)
+                                                     .Include(e => e.JobCardResolutionType3)
                                                      .Include(e => e.JobCardStatusChanges)
                                                      .Include(e => e.JobCardOperatingTimes).ThenInclude(e => e.JobCardStatus)
                                                      .Where(c => c.Id == jobCardId).FirstOrDefaultAsync();

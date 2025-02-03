@@ -25,12 +25,24 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public DateTimeOffset? Modified { get; set; }
         public Guid? ModifiedBy { get; set; }
 
+        public int? JobCardResolutionType1Id { get; set; }
+
+        public int? JobCardResolutionType2Id { get; set; }
+
+        public int? JobCardResolutionType3Id { get; set; }
+
         public virtual Person? AssignedTo { get; set; }
         public virtual CrmJobCardStatus? CurrentStatus { get; set; }
         public virtual CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
         public virtual CrmJobCardType? JobCardType { get; set; }
         public virtual ICollection<CrmJobCardStatusChange>? JobCardStatusChanges { get; set; }
-        public virtual ICollection<CrmJobCardOperatingTime>? JobCardOperatingTimes { get; set; } 
+        public virtual ICollection<CrmJobCardOperatingTime>? JobCardOperatingTimes { get; set; }
+
+        public virtual JobCardResolutionType1? JobCardResolutionType1 { get; set; }
+
+        public virtual JobCardResolutionType2? JobCardResolutionType2 { get; set; }
+
+        public virtual JobCardResolutionType3? JobCardResolutionType3 { get; set; }
     }
 
 
