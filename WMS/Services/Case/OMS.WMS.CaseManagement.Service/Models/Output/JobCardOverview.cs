@@ -18,4 +18,6 @@ public record JobCardOverview
 
     public int TotalKmTravelled { get; set; }
 
+    public List<JobCardOverviewDocument> JobCardOverviewDocuments { get; set; } = new List<JobCardOverviewDocument>();
+
 }
