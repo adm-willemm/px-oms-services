@@ -7,6 +7,7 @@ using OMS.WMS.CaseManagement.Service.Models.Input;
 using OMS.WMS.CaseManagement.Service.Models.Output;
 using OMS.WMS.Company.Service.Query.Company;
 using Rotativa.AspNetCore;
+using SharpCompress.Common;
 
 namespace OMS.WMS.CaseManagement.Api.Controllers
 {
@@ -53,6 +54,24 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
                 JobCardAudit = jCA,
                 JobCardCase = jobCardCase
             };
+
+            List<JobCardOverviewDocument> documents = new List<JobCardOverviewDocument>();
+
+            foreach(var response in jobCardOverview?.JobCardActivityItemResponses)
+            {
+                foreach (var responseDoc in response.JobCardActivityItemResponseDocuments)
+                {
+                    var file = System.IO.File.ReadAllBytes(responseDoc.Document.StorageDirectory);
+
+                    documents.Add(new JobCardOverviewDocument()
+                    {
+                        JobCardActivityItemId = response.JobCardActivityItemId,
+                        Base64Document = Convert.ToBase64String(file)
+                    });
+                }
+            }
+
+            jobCardOverview.JobCardOverviewDocuments = documents;
 
             int startedOdometre = 0;
             int lastOdometre = 0;
