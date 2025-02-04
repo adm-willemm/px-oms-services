@@ -650,7 +650,7 @@ public sealed class JobCardService : IJobCardService
 
     public async Task<IEnumerable<JobCardAuditWithStatusChangesResponse>> GetJobCardAuditWithStatusChangesByIdAsync(Guid jobCardId)
     {
-        var data = await (from jcStatusChange in _context.JobCardStatusChanges
+        var data = await (from jcStatusChange in _context.JobCardStatusChanges.Include(c => c.JobCardStatus)
                           join jcAudit in _context.JobCardAudits.Include(c => c.CurrentStatus).Include(c => c.AssignedTo)
                           on new { X1 = jcStatusChange.JobCardId, X2 = jcStatusChange.Created.Date }  equals new { X1 = jcAudit.Id, X2 = jcAudit.Modified.Value.Date }
                           into g
@@ -660,14 +660,14 @@ public sealed class JobCardService : IJobCardService
                           select new JobCardAuditWithStatusChangesResponse { JobCardAudit = jcAudit, JobCardStatusChange = jcStatusChange }
                        ).ToListAsync();
 
-        if (data != null)
-        {
-            if (data.Count > 0)
-            {
-                var result = data.Where(c => c.JobCardStatusChange.Created.AddTicks(-(c.JobCardStatusChange.Created.Ticks % TimeSpan.TicksPerSecond)) == c.JobCardAudit.Modified.Value.AddTicks(-(c.JobCardAudit.Modified.Value.Ticks % TimeSpan.TicksPerSecond))).ToList();
-                return result;
-            }
-        }
+        //if (data != null)
+        //{
+        //    if (data.Count > 0)
+        //    {
+        //        var result = data.Where(c => c.JobCardStatusChange.Created.AddTicks(-(c.JobCardStatusChange.Created.Ticks % TimeSpan.TicksPerSecond)) == c.JobCardAudit.Modified.Value.AddTicks(-(c.JobCardAudit.Modified.Value.Ticks % TimeSpan.TicksPerSecond))).ToList();
+        //        return result;
+        //    }
+        //}
 
         return data;
     }
