@@ -286,17 +286,35 @@ public class ProductService : IProductService
 
         foreach(var item in order.Items)
         {
+            Guid productId = GetProductByExternalCode(item.ExternalCode);
+
             OrderItem orderItem = new OrderItem()
             {
                 Quantity = item.Quantity,
                 Created = DateTime.Now,
                 CreatedBy = Guid.Empty,
-                ProductId = Guid.Parse("3CCB9FEE-1302-4525-B8D7-DF715A15DBCB")                
+                ProductId = productId
             };
             newOrder.OrderItems.Add(orderItem);
         }        
         _context.Orders.Add(newOrder);
         await _context.SaveChangesAsync();
+        newOrder = await GetOrder(newOrder.Id);
         return newOrder;        
+    }
+
+    public async Task<Order> GetOrder(Guid orderId)
+    {
+        var query = from a in _context.Orders.Include("OrderStatus")                    
+                    join c in _context.OrderStatuses on a.OrderStatusId equals c.Id
+                    where a.Id == orderId
+                    select a;
+
+        return await query.FirstOrDefaultAsync();
+    }
+
+    public Guid GetProductByExternalCode(string externalCode)
+    {
+        return _context.Products.Where(a => a.ExternalCode == externalCode).FirstOrDefault().Id;
     }
 }
