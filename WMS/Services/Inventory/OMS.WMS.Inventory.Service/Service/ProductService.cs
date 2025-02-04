@@ -1,8 +1,10 @@
 ﻿using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Enums;
 using BuildingBlocks.Domain.Models;
+using Mapster.Utils;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
+using OMS.WMS.Inventory.Service.Models;
 using OMS.WMS.Inventory.Service.Models.Filters;
 using OMS.WMS.Inventory.Service.Models.Input;
 using System.Linq.Expressions;
@@ -260,5 +262,59 @@ public class ProductService : IProductService
                                     includeFunc: query => query.Include(e => e.ChildProducts)
                                                             .Include(e => e.ParentProducts));
         return parentProduct.ParentProducts;
+    }
+
+    public Task<Order> PlaceProductOrder(Order order)
+    {
+        throw new NotImplementedException();
+    }
+
+    public async Task<Order> PlaceProductOrder(OrderRequest order)
+    {
+        Order newOrder = new Order()
+        {
+            Comments = order.Comments,
+            Created = DateTime.Now,
+            CreatedBy = Guid.Empty,
+            OrderStatusId = 1,
+            RetailerId = Convert.ToInt32(order.RetailerID),
+            TellerId = order.TellerID,
+            TerminalId = order.TerminalID
+        };
+
+        newOrder.OrderItems = new List<OrderItem>();
+
+        foreach(var item in order.Items)
+        {
+            Guid productId = GetProductByExternalCode(item.ExternalCode);
+
+            OrderItem orderItem = new OrderItem()
+            {
+                Quantity = item.Quantity,
+                Created = DateTime.Now,
+                CreatedBy = Guid.Empty,
+                ProductId = productId
+            };
+            newOrder.OrderItems.Add(orderItem);
+        }        
+        _context.Orders.Add(newOrder);
+        await _context.SaveChangesAsync();
+        newOrder = await GetOrder(newOrder.Id);
+        return newOrder;        
+    }
+
+    public async Task<Order> GetOrder(Guid orderId)
+    {
+        var query = from a in _context.Orders.Include("OrderStatus")                    
+                    join c in _context.OrderStatuses on a.OrderStatusId equals c.Id
+                    where a.Id == orderId
+                    select a;
+
+        return await query.FirstOrDefaultAsync();
+    }
+
+    public Guid GetProductByExternalCode(string externalCode)
+    {
+        return _context.Products.Where(a => a.ExternalCode == externalCode).FirstOrDefault().Id;
     }
 }

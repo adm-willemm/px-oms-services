@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models;
+using OMS.WMS.Inventory.Service.Models;
 using OMS.WMS.Inventory.Service.Models.Filters;
 using OMS.WMS.Inventory.Service.Models.Input;
 
@@ -24,4 +25,5 @@ public interface IProductService
 
     Task<IEnumerable<Product>> GetChildProductsByParentId(Guid ParentProductId);
     Task<IEnumerable<Product>> GetParentProductsByChildId(Guid ChildProductId);
+    Task<Order> PlaceProductOrder(OrderRequest order); 
 }
