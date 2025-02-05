@@ -5,6 +5,8 @@
         public string? WebsiteUrl { get; set; }
         public string? EmailNotificationTemplatesPath { get; set; }
         public string? ImagesPath { get; set; }
+
+        public string? DocumentAPIUrl { get; set; }
     }
 }
 
