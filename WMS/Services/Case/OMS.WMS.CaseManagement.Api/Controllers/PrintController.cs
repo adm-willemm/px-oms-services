@@ -1,4 +1,6 @@
-﻿using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
+﻿using BuildingBlocks.Domain.Models.Configuration;
+using Microsoft.Extensions.Options;
+using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmJobCard;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.JobCardActivity;
@@ -17,10 +19,11 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
     public class PrintController : ControllerBase
     {
         private readonly IMediator _mediator;
-
-        public PrintController(IMediator mediator)
+        private readonly AppSettings _appSettingsConfig;
+        public PrintController(IMediator mediator, IOptions<AppSettings> appSettingsConfig)
         {
             _mediator = mediator;
+            _appSettingsConfig = appSettingsConfig.Value;
         }
 
         /// <summary>
@@ -61,13 +64,30 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             {
                 foreach (var responseDoc in response.JobCardActivityItemResponseDocuments)
                 {
-                    var file = System.IO.File.ReadAllBytes(responseDoc.Document.StorageDirectory);
 
-                    documents.Add(new JobCardOverviewDocument()
+                    using (HttpClient client = new HttpClient())
                     {
-                        JobCardActivityItemId = response.JobCardActivityItemId,
-                        Base64Document = Convert.ToBase64String(file)
-                    });
+                        var filePath = _appSettingsConfig.DocumentAPIUrl + "/utility-api/api/document/download/getdocumentbyid/" + responseDoc.DocumentId.ToString();
+                        using (var responsed = await client.GetAsync(filePath, HttpCompletionOption.ResponseContentRead))
+                        {
+                            if (responsed.IsSuccessStatusCode)
+                            {
+                                var file = await responsed.Content.ReadAsByteArrayAsync();
+                                if (file != null)
+                                {
+                                    documents.Add(new JobCardOverviewDocument()
+                                    {
+                                        JobCardActivityItemId = response.JobCardActivityItemId,
+                                        Base64Document = "data:" + responseDoc.Document?.MimeType +  ";base64," + Convert.ToBase64String(file)
+                                    });
+                                }
+                            }
+                            else
+                            {
+                                throw new Exception("Could Read File: " + filePath);
+                            }
+                        }
+                    }                   
                 }
             }
 
@@ -81,13 +101,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             {
                 if (audit.JobCardStatusChange.JobCardStatus.Code == "STD")
                 {
-                    startedOdometre = Convert.ToInt16(audit.JobCardStatusChange.ODOReading);
+                    startedOdometre = (audit.JobCardStatusChange.ODOReading != null)? Convert.ToInt16(audit.JobCardStatusChange.ODOReading) : 0;
                 }
 
                 if (audit.JobCardStatusChange.JobCardStatus.Code == "ARR")
                 {
-                    lastOdometre = Convert.ToInt16(audit.JobCardStatusChange.ODOReading);
-                    total += lastOdometre - startedOdometre;
+                    lastOdometre = (audit.JobCardStatusChange.ODOReading != null)? Convert.ToInt16(audit.JobCardStatusChange.ODOReading) : 0;
+                    total = total +  (lastOdometre - startedOdometre);
                 }
             }
 
