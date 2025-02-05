@@ -97,16 +97,16 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             int lastOdometre = 0;
             int total = 0;
 
-            foreach (var audit in jobCardOverview.JobCardAudit.OrderByDescending(c => c.JobCardStatusChange.Created))
+            foreach (var audit in jobCardOverview.JobCard.JobCardStatusChanges.OrderBy(c => c.Id))
             {
-                if (audit.JobCardStatusChange.JobCardStatus.Code == "STD")
+                if (audit.JobCardStatus.Code == "STD")
                 {
-                    startedOdometre = (audit.JobCardStatusChange.ODOReading != null)? Convert.ToInt16(audit.JobCardStatusChange.ODOReading) : 0;
+                    startedOdometre = (audit.ODOReading != null)? Convert.ToInt32(audit.ODOReading) : 0;
                 }
 
-                if (audit.JobCardStatusChange.JobCardStatus.Code == "ARR")
+                if (audit.JobCardStatus.Code == "ARR")
                 {
-                    lastOdometre = (audit.JobCardStatusChange.ODOReading != null)? Convert.ToInt16(audit.JobCardStatusChange.ODOReading) : 0;
+                    lastOdometre = (audit.ODOReading != null)? Convert.ToInt32(audit.ODOReading) : 0;
                     total = total +  (lastOdometre - startedOdometre);
                 }
             }
