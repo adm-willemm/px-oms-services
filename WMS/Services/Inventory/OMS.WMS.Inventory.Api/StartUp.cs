@@ -39,6 +39,7 @@ using Microsoft.OpenApi.Models;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using System.Text;
 using OMS.WMS.Inventory.Service.Infrastructure.Commands.ProductCommands;
+using Microsoft.IdentityModel.Logging;
 
 public class StartUp
 {
@@ -52,7 +53,7 @@ public class StartUp
     {
         var config = _config.GetSection("IdentityConfig");
         IdentityConfig readconfig = config.Get<IdentityConfig>();
-
+        IdentityModelEventSource.ShowPII = true;
         services.Configure<IdentityConfig>(config);
         services.AddHttpContextAccessor();
         //services.AddTransient<HttpContextHelper>();
