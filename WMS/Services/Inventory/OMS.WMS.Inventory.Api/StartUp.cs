@@ -35,9 +35,6 @@ using OMS.WMS.Uom.Api.Validators;
 using BuildingBlocks.Infrastructure.Token;
 using BuildingBlocks.Domain.Constants;
 using BuildingBlocks.Infrastructure.Helpers;
-using Microsoft.OpenApi.Models;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using System.Text;
 using OMS.WMS.Inventory.Service.Infrastructure.Commands.ProductCommands;
 using Microsoft.IdentityModel.Logging;
 
@@ -57,13 +54,15 @@ public class StartUp
         services.Configure<IdentityConfig>(config);
         services.AddHttpContextAccessor();
         //services.AddTransient<HttpContextHelper>();
-        services.AddHttpClient();        
-
+        services.AddHttpClient();
+        services.AddSingleton(_config);
 
         services.AddScoped<IAddonsService, AddonsService>();
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IInventoryService, InventoryService>();
-        services.AddScoped<IUomService, UomService>();
+        services.AddScoped<IUomService, UomService>();        
+        services.AddSingleton<ApiKeyAuthorizationFilter>();
+        services.AddSingleton<IApiKeyValidator, ApiKeyValidator>();
 
         services.AddTransient<IGetQuery, BaseQuery>();
         services.AddMediatR(c => c.RegisterServicesFromAssemblies(Assembly.GetAssembly(typeof(IAddonsService))!));
@@ -146,6 +145,8 @@ public class StartUp
     {
         HttpContextHelper.Configure(app.ApplicationServices.GetRequiredService<IHttpContextAccessor>());
 
+        
+
         // Configure the HTTP request pipeline.
         if (env.IsDevelopment())
         {
@@ -153,8 +154,7 @@ public class StartUp
         }
 
         // Configure the HTTP request pipeline.
-        app.UseDefaultSwaggerService("Ithuba Inventory Services API");
-
+        app.UseDefaultSwaggerService("Ithuba Inventory Services API");       
         app.ConfigureExceptionHandler();
         var supportedCultures = new[] { new CultureInfo("en-GB"), new CultureInfo("en-US") };
         app.UseRequestLocalization(new RequestLocalizationOptions
@@ -166,7 +166,7 @@ public class StartUp
 
         app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         app.UseRouting();
-
+       
         app.UseHttpsRedirection();
         app.UseResponseCaching();
 
@@ -183,5 +183,6 @@ public class StartUp
             });
             endpoints.MapControllers();
         });
+        
     }
 }
