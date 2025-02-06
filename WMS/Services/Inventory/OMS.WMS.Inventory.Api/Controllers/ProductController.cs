@@ -1,6 +1,9 @@
 ﻿using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.AttributesManager;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using MongoDB.Bson.Serialization;
 using OMS.WMS.Inventory.Api.Filters;
 using OMS.WMS.Inventory.Api.Models;
 using OMS.WMS.Inventory.Api.Request;
@@ -9,6 +12,9 @@ using OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries;
 using OMS.WMS.Inventory.Service.Models;
 using OMS.WMS.Inventory.Service.Models.Input;
 using OMS.WMS.Inventory.Service.Models.Output;
+using System;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace OMS.WMS.Inventory.Api.Controllers
 {
@@ -161,13 +167,13 @@ namespace OMS.WMS.Inventory.Api.Controllers
             var data = await _mediator.Send(new GetParentProductsByChildIdQuery(id));
             return StatusCode(data.ResponseCode, data);
         }
-
-        [Authorize]
-        [HttpPost("OrderConsumables")]       
-        public async Task<IActionResult> ControllerMethod([FromBody] Service.Models.OrderRequest request)
+        
+        [HttpPost("OrderConsumables")]
+        [ApiKey]
+        public async Task<IActionResult> OrderConsumables([FromBody] Service.Models.OrderRequest request)
         {
-            var data = await _mediator.Send(new PlaceProductOrderCommand(request));
+            var data = await _mediator.Send(new PlaceProductOrderCommand(request));            
             return StatusCode(StatusCodes.Status200OK, data.ResponseData);
-        }
+        }        
     }
 }
