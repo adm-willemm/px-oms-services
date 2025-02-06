@@ -651,11 +651,20 @@ public sealed class JobCardService : IJobCardService
 
     public async Task<IEnumerable<JobCardAuditWithStatusChangesResponse>> GetJobCardAuditWithStatusChangesByIdAsync(Guid jobCardId)
     {
-        var defaultJobCard = await _context.JobCardAudits.AsNoTracking().FirstOrDefaultAsync(c => c.Id == jobCardId);
+        var defaultJobCard = await _context.JobCardAudits.AsNoTracking().Include(c => c.AssignedTo).FirstOrDefaultAsync(c => c.Id == jobCardId);
         var data = await (from jcStatusChange in _context.JobCardStatusChanges.Include(c => c.JobCardStatus).Include(c => c.AssignedTo)
                           where jcStatusChange.JobCardId == jobCardId
                           select new JobCardAuditWithStatusChangesResponse { JobCardAudit = (defaultJobCard != null)? defaultJobCard : new JobCardAudit(), JobCardStatusChange = jcStatusChange }
                        ).ToListAsync();
+
+        foreach(var audit in data)
+        {
+            if (audit.JobCardStatusChange?.AssignedTo == null)
+            {
+                audit.JobCardStatusChange.AssignedTo = audit.JobCardAudit.AssignedTo;
+                audit.JobCardStatusChange.AssignedToId = audit.JobCardAudit.AssignedToId;
+            }
+        }
 
         return data;
     }
