@@ -18,7 +18,7 @@ namespace BuildingBlocks.Infrastructure.AttributesManager
         }
         public void OnAuthorization(AuthorizationFilterContext context)
         {
-            string apiKey = context.HttpContext.Request.Headers["wins"];
+            string apiKey = context.HttpContext.Request.Headers["Authorization"];
 
             if (!_apiKeyValidator.Validate(apiKey))
             {
