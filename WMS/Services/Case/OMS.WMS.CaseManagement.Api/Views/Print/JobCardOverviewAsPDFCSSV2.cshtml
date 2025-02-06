@@ -835,8 +835,8 @@
                                     @foreach (var audit in @Model.JobCardAudit)
                                     {
                                         <tr style="cursor: pointer; background-color: #ffffff; transition: background-color 0.3s;">
-                                            <td style="padding: 0.5rem;">@audit.JobCardStatusChange.JobCardStatus?.Description</td>
-                                            <td style="padding: 0.5rem;">@(audit.JobCardAudit.AssignedTo?.FirstName + " " + audit.JobCardAudit.AssignedTo?.Surname) </td>
+                                            <td style="padding: 0.5rem;">@audit.JobCardStatusChange?.JobCardStatus?.Description</td>
+                                            <td style="padding: 0.5rem;">@(audit.JobCardStatusChange?.AssignedTo?.FirstName + " " + audit.JobCardStatusChange?.AssignedTo?.Surname) </td>
                                             <td style="padding: 0.5rem;">@audit.JobCardStatusChange?.Created.ToString("yyyy/MM/dd hh:mm tt")</td>
                                         </tr>
                                     }
