@@ -10,7 +10,8 @@ RUN apt-get update
 COPY ["WMS/Services/Case/OMS.WMS.CaseManagement.Api/wwwroot/Rotativa/wkhtmltox_0.12.6.1-2.bullseye_amd64.deb", "./wkhtmltox_0.12.6.1-2.bullseye_amd64.deb"]
 RUN apt  -y install ./wkhtmltox_0.12.6.1-2.bullseye_amd64.deb 
 RUN mkdir -p /app/wwwroot/Rotativa/
-RUN cp -r /usr/local/bin /app/wwwroot/Rotativa/
+RUN cp -r /usr/local/bin/wkhtmltoimage /app/wwwroot/Rotativa/wkhtmltoimage
+RUN cp -r /usr/local/bin/wkhtmltopdf /app/wwwroot/Rotativa/wkhtmltopdf
 
 WORKDIR /app
 EXPOSE 80
