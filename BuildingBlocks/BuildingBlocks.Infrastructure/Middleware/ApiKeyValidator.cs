@@ -34,7 +34,7 @@ namespace BuildingBlocks.Infrastructure.Middleware
             var clientSecret = _configuration.GetSection("API").GetValue<string>("winsSecret");
             var apiKeyExpirationDuration = _configuration.GetSection("API").GetValue<int>("expirationDuration");
             
-            if (DateTime.Now >= validDate.AddMinutes(apiKeyExpirationDuration))
+            if (DateTime.Now <= validDate.AddMinutes(apiKeyExpirationDuration))
                 return false;                
 
             var correlation = apiKey.Split("|")[0];
