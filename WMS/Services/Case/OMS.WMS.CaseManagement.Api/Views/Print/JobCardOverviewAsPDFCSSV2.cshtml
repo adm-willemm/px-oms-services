@@ -391,6 +391,354 @@
                                         </table>
                                     </div>
                                 </div>
+
+                            </div>
+
+                    </td>
+                        <td valign="top">
+
+                            <!-- Right Column -->
+                            <div style="width: 500px; margin: 0; padding: 0;">
+                                <!-- Service Case Information Card -->
+                                <div style="
+              background-color: #ffffff;
+              border: 1px solid #e5e7eb;
+              width: 100%;
+              margin: 8px 0;
+            ">
+                                    <div style="padding: 1rem">
+                                        <p style="
+                  text-transform: uppercase;
+                  color: #6b7280;
+                  font-size: 14px;
+                  margin-bottom: 1rem;
+                ">
+                                            Service Case Information
+                                        </p>
+                                        <div style="width: 100%; overflow: hidden">
+                                            <!-- Reference Section -->
+                                            <div style="width: 100%; margin-bottom: 0.5rem">
+                                                <div style="
+                      display: inline-block;
+                      background-color: #65488a;
+                      color: #ffffff;
+                      text-transform: uppercase;
+                      padding: 0.25rem 0.5rem;
+                      font-size: 12px;
+                      border-radius: 4px;
+                    ">
+                                                    REFERENCE#
+                                                </div>
+                                                <p style="
+                      font-size: 12px;
+                      color: #6b7280;
+                      display: inline-block;
+                      margin-left: 0.5rem;
+                    ">
+                                                    <a style="
+                        font-size: 14px;
+                        text-decoration: underline;
+                        color: inherit;
+                      "
+                                                       href="/crm-cases/@Model.JobCard?.CRMCaseId/job-cards">@Model.JobCardCase.ReferenceNo</a>
+                                                </p>
+                                            </div>
+
+                                            <!-- Description Section -->
+                                            <div style="width: 100%; margin-bottom: 0.5rem">
+                                                <div style="
+                      display: inline-block;
+                      background-color: #65488a;
+                      color: #ffffff;
+                      text-transform: uppercase;
+                      padding: 0.25rem 0.5rem;
+                      font-size: 12px;
+                      border-radius: 4px;
+                    ">
+                                                    DESCRIPTION
+                                                </div>
+                                                <p style="
+                      font-size: 12px;
+                      color: #6b7280;
+                      display: inline-block;
+                      margin-left: 0.5rem;
+                    ">
+                                    @Model.JobCardCase.Description
+                                                </p>
+                                            </div>
+
+                                            <!-- Case Type Section -->
+                                            <div style="width: 100%; margin-bottom: 0.5rem">
+                                                <div style="
+                      display: inline-block;
+                      background-color: #65488a;
+                      color: #ffffff;
+                      text-transform: uppercase;
+                      padding: 0.25rem 0.5rem;
+                      font-size: 12px;
+                      border-radius: 4px;
+                    ">
+                                                    CASE TYPE
+                                                </div>
+                                                <p style="
+                      font-size: 12px;
+                      color: #6b7280;
+                      display: inline-block;
+                      margin-left: 0.5rem;
+                    ">
+                                    @Model.JobCardCase?.CRMCaseType?.Description
+                                                </p>
+                                            </div>
+
+                                            <!-- Priority Section -->
+                                            <div style="width: 100%; margin-bottom: 0.5rem">
+                                                <div style="
+                      display: inline-block;
+                      background-color: #65488a;
+                      color: #ffffff;
+                      text-transform: uppercase;
+                      padding: 0.25rem 0.5rem;
+                      font-size: 12px;
+                      border-radius: 4px;
+                    ">
+                                                    PRIORITY
+                                                </div>
+                                                <p style="
+                      font-size: 12px;
+                      color: #6b7280;
+                      display: inline-block;
+                      margin-left: 0.5rem;
+                    ">
+                                    @Model.JobCardCase?.CRMCasePriority?.Description
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Job Card Details Card -->
+                                <div style="
+              background-color: #ffffff;
+              border: 1px solid #e5e7eb;
+              width: 100%;
+              margin-bottom: 1rem;
+            ">
+                                    <div style="padding: 1rem">
+                                        <p style="
+                  text-transform: uppercase;
+                  color: #6b7280;
+                  font-size: 14px;
+                  margin-bottom: 1rem;
+                ">
+                                            Job Card Details
+                                        </p>
+                                        <!-- Job Card Sections -->
+                                        <div style="
+                  width: 100%;
+                  margin-bottom: 0.5rem;
+                  border-bottom: 1px solid #e5e7eb;
+                ">
+                                            <div style="
+                    display: inline-block;
+                    background-color: #65488a;
+                    color: #ffffff;
+                    text-transform: uppercase;
+                    padding: 0.25rem 0.5rem;
+                    font-size: 12px;
+                    border-radius: 4px;
+                  ">
+                                                REFERENCE #
+                                            </div>
+                                            <p style="
+                    font-size: 12px;
+                    color: #6b7280;
+                    display: inline-block;
+                    margin-left: 0.5rem;
+                  ">
+                                @Model.JobCard?.JobCardCaseDetail?.ReferenceNo
+                                            </p>
+                                        </div>
+
+                                        <div style="
+                  width: 100%;
+                  margin-bottom: 0.5rem;
+                  border-bottom: 1px solid #e5e7eb;
+                ">
+                                            <div style="
+                    display: inline-block;
+                    background-color: #65488a;
+                    color: #ffffff;
+                    text-transform: uppercase;
+                    padding: 0.25rem 0.5rem;
+                    font-size: 12px;
+                    border-radius: 4px;
+                  ">
+                                                CUSTOMER REFERENCE #
+                                            </div>
+                                            <p style="
+                    font-size: 12px;
+                    color: #6b7280;
+                    display: inline-block;
+                    margin-left: 0.5rem;
+                  ">
+                                @((Model.JobCardCase?.CustReferenceNo != string.Empty) ? Model.JobCardCase?.CustReferenceNo : "NOT PROVIDED")
+                                            </p>
+                                        </div>
+                                                                                <div style="
+                  width: 100%;
+                  margin-bottom: 0.5rem;
+                  border-bottom: 1px solid #e5e7eb;
+                ">
+                                            <div style="
+                    display: inline-block;
+                    background-color: #65488a;
+                    color: #ffffff;
+                    text-transform: uppercase;
+                    padding: 0.25rem 0.5rem;
+                    font-size: 12px;
+                    border-radius: 4px;
+                  ">
+                                                PROBLEM DETAIL
+                                            </div>
+                                            <p style="
+                    font-size: 12px;
+                    color: #6b7280;
+                    display: inline-block;
+                    margin-left: 0.5rem;
+                  ">
+                                                @Model.JobCard?.JobCardCaseDetail?.ProblemDetail
+                                            </p>
+
+                                            <div style="
+                  width: 100%;
+                  margin-bottom: 0.5rem;
+                  border-bottom: 1px solid #e5e7eb;
+                ">
+                                                <div style="
+                    display: inline-block;
+                    background-color: #65488a;
+                    color: #ffffff;
+                    text-transform: uppercase;
+                    padding: 0.25rem 0.5rem;
+                    font-size: 12px;
+                    border-radius: 4px;
+                  ">
+                                                    PROBLEM TYPE
+                                                </div>
+                                                <p style="
+                    font-size: 12px;
+                    color: #6b7280;
+                    display: inline-block;
+                    margin-left: 0.5rem;
+                  ">
+                                                    @((Model.JobCardCase?.CRMCaseProblemType != null) ? Model.JobCardCase?.CRMCaseProblemType.Description : "NOT PROVIDED")
+                                                </p>
+                                            </div>
+                                            <div style="
+                  width: 100%;
+                  margin-bottom: 0.5rem;
+                  border-bottom: 1px solid #e5e7eb;
+                ">
+                                                <div style="
+                    display: inline-block;
+                    background-color: #65488a;
+                    color: #ffffff;
+                    text-transform: uppercase;
+                    padding: 0.25rem 0.5rem;
+                    font-size: 12px;
+                    border-radius: 4px;
+                  ">
+                                                    PROBLEM SHORT DESCRIPTION
+                                                </div>
+                                                <p style="
+                    font-size: 12px;
+                    color: #6b7280;
+                    display: inline-block;
+                    margin-left: 0.5rem;
+                  ">
+                                                    @Model.JobCard?.JobCardCaseDetail?.ProblemShortDescription
+                                                </p>
+                                            </div>
+                                            <div style="
+                  width: 100%;
+                  margin-bottom: 0.5rem;
+                  border-bottom: 1px solid #e5e7eb;
+                ">
+                                                <div style="
+                    display: inline-block;
+                    background-color: #65488a;
+                    color: #ffffff;
+                    text-transform: uppercase;
+                    padding: 0.25rem 0.5rem;
+                    font-size: 12px;
+                    border-radius: 4px;
+                  ">
+                                                    ROUTE
+                                                </div>
+                                                <p style="
+                    font-size: 12px;
+                    color: #6b7280;
+                    display: inline-block;
+                    margin-left: 0.5rem;
+                  ">
+                                                    @Model.JobCard?.JobCardCaseDetail?.RouteNumber
+                                                </p>
+                                            </div>
+                                            <div style="
+                  width: 100%;
+                  margin-bottom: 0.5rem;
+                  border-bottom: 1px solid #e5e7eb;
+                ">
+                                                <div style="
+                    display: inline-block;
+                    background-color: #65488a;
+                    color: #ffffff;
+                    text-transform: uppercase;
+                    padding: 0.25rem 0.5rem;
+                    font-size: 12px;
+                    border-radius: 4px;
+                  ">
+                                                    STATUS
+                                                </div>
+                                                <p style="
+                    font-size: 12px;
+                    color: #6b7280;
+                    display: inline-block;
+                    margin-left: 0.5rem;
+                  ">
+                                                    @Model.JobCard?.CurrentStatus?.Description
+                                                </p>
+                                            </div>
+                                    </div>
+                                </div>
+
+                                
+                            </div>
+                                <!-- Job Card Audit Details -->
+                               
+                                </div>
+                    </td>
+                </tr>
+
+            </table>
+         
+
+           
+
+            <br />
+        </div>
+        
+        </div>
+
+        <div style="page-break-before: always;">
+
+            <div style="gap: 16px; padding: 16px">
+                <!-- Left Column -->
+                <table>
+                    <tr>
+                        <td valign="top">
+                            <div style="width: 260px; margin-right: 20px;margin-top: 20px;">
+                          
                                 <!--Card 4-->
                                 <div style="
               background-color: #ffffff;
@@ -601,199 +949,11 @@
                                 </div>
                             </div>
 
-                    </td>
+                        </td>
                         <td valign="top">
 
                             <!-- Right Column -->
-                            <div style="width: 500px; margin: 0; padding: 0;">
-                                <!-- Service Case Information Card -->
-                                <div style="
-              background-color: #ffffff;
-              border: 1px solid #e5e7eb;
-              width: 100%;
-              margin: 8px 0;
-            ">
-                                    <div style="padding: 1rem">
-                                        <p style="
-                  text-transform: uppercase;
-                  color: #6b7280;
-                  font-size: 14px;
-                  margin-bottom: 1rem;
-                ">
-                                            Service Case Information
-                                        </p>
-                                        <div style="width: 100%; overflow: hidden">
-                                            <!-- Reference Section -->
-                                            <div style="width: 100%; margin-bottom: 0.5rem">
-                                                <div style="
-                      display: inline-block;
-                      background-color: #65488a;
-                      color: #ffffff;
-                      text-transform: uppercase;
-                      padding: 0.25rem 0.5rem;
-                      font-size: 12px;
-                      border-radius: 4px;
-                    ">
-                                                    REFERENCE#
-                                                </div>
-                                                <p style="
-                      font-size: 12px;
-                      color: #6b7280;
-                      display: inline-block;
-                      margin-left: 0.5rem;
-                    ">
-                                                    <a style="
-                        font-size: 14px;
-                        text-decoration: underline;
-                        color: inherit;
-                      "
-                                                       href="/crm-cases/@Model.JobCard?.CRMCaseId/job-cards">@Model.JobCardCase.ReferenceNo</a>
-                                                </p>
-                                            </div>
-
-                                            <!-- Description Section -->
-                                            <div style="width: 100%; margin-bottom: 0.5rem">
-                                                <div style="
-                      display: inline-block;
-                      background-color: #65488a;
-                      color: #ffffff;
-                      text-transform: uppercase;
-                      padding: 0.25rem 0.5rem;
-                      font-size: 12px;
-                      border-radius: 4px;
-                    ">
-                                                    DESCRIPTION
-                                                </div>
-                                                <p style="
-                      font-size: 12px;
-                      color: #6b7280;
-                      display: inline-block;
-                      margin-left: 0.5rem;
-                    ">
-                                    @Model.JobCardCase.Description
-                                                </p>
-                                            </div>
-
-                                            <!-- Case Type Section -->
-                                            <div style="width: 100%; margin-bottom: 0.5rem">
-                                                <div style="
-                      display: inline-block;
-                      background-color: #65488a;
-                      color: #ffffff;
-                      text-transform: uppercase;
-                      padding: 0.25rem 0.5rem;
-                      font-size: 12px;
-                      border-radius: 4px;
-                    ">
-                                                    CASE TYPE
-                                                </div>
-                                                <p style="
-                      font-size: 12px;
-                      color: #6b7280;
-                      display: inline-block;
-                      margin-left: 0.5rem;
-                    ">
-                                    @Model.JobCardCase?.CRMCaseType?.Description
-                                                </p>
-                                            </div>
-
-                                            <!-- Priority Section -->
-                                            <div style="width: 100%; margin-bottom: 0.5rem">
-                                                <div style="
-                      display: inline-block;
-                      background-color: #65488a;
-                      color: #ffffff;
-                      text-transform: uppercase;
-                      padding: 0.25rem 0.5rem;
-                      font-size: 12px;
-                      border-radius: 4px;
-                    ">
-                                                    PRIORITY
-                                                </div>
-                                                <p style="
-                      font-size: 12px;
-                      color: #6b7280;
-                      display: inline-block;
-                      margin-left: 0.5rem;
-                    ">
-                                    @Model.JobCardCase?.CRMCasePriority?.Description
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Job Card Details Card -->
-                                <div style="
-              background-color: #ffffff;
-              border: 1px solid #e5e7eb;
-              width: 100%;
-              margin-bottom: 1rem;
-            ">
-                                    <div style="padding: 1rem">
-                                        <p style="
-                  text-transform: uppercase;
-                  color: #6b7280;
-                  font-size: 14px;
-                  margin-bottom: 1rem;
-                ">
-                                            Job Card Details
-                                        </p>
-                                        <!-- Job Card Sections -->
-                                        <div style="
-                  width: 100%;
-                  margin-bottom: 0.5rem;
-                  border-bottom: 1px solid #e5e7eb;
-                ">
-                                            <div style="
-                    display: inline-block;
-                    background-color: #65488a;
-                    color: #ffffff;
-                    text-transform: uppercase;
-                    padding: 0.25rem 0.5rem;
-                    font-size: 12px;
-                    border-radius: 4px;
-                  ">
-                                                REFERENCE #
-                                            </div>
-                                            <p style="
-                    font-size: 12px;
-                    color: #6b7280;
-                    display: inline-block;
-                    margin-left: 0.5rem;
-                  ">
-                                @Model.JobCard?.JobCardCaseDetail?.ReferenceNo
-                                            </p>
-                                        </div>
-
-                                        <div style="
-                  width: 100%;
-                  margin-bottom: 0.5rem;
-                  border-bottom: 1px solid #e5e7eb;
-                ">
-                                            <div style="
-                    display: inline-block;
-                    background-color: #65488a;
-                    color: #ffffff;
-                    text-transform: uppercase;
-                    padding: 0.25rem 0.5rem;
-                    font-size: 12px;
-                    border-radius: 4px;
-                  ">
-                                                CUSTOMER REFERENCE #
-                                            </div>
-                                            <p style="
-                    font-size: 12px;
-                    color: #6b7280;
-                    display: inline-block;
-                    margin-left: 0.5rem;
-                  ">
-                                @((Model.JobCardCase?.CustReferenceNo != string.Empty) ? Model.JobCardCase?.CustReferenceNo : "NOT PROVIDED")
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-
+                            <div style="width: 500px; padding: 0;margin-top: 20px;">
                                 <!-- Job Card Audit Details -->
                                 <div style="
               background-color: #ffffff;
@@ -845,32 +1005,33 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody style="color: #1f2937">
-                                    @foreach (var audit in @Model.JobCardAudit)
-                                    {
+                                                    @foreach (var audit in @Model.JobCardAudit)
+                                                    {
                                                         <tr style="cursor: pointer; background-color: #ffffff; transition: background-color 0.3s;">
                                                             <td style="padding: 0.5rem;">@audit.JobCardStatusChange?.JobCardStatus?.Description</td>
                                                             <td style="padding: 0.5rem;">@((audit.JobCardStatusChange?.AssignedTo != null) ? (audit.JobCardStatusChange?.AssignedTo?.FirstName + " " + audit.JobCardStatusChange?.AssignedTo?.Surname) : (audit.JobCardAudit?.AssignedTo?.FirstName + " " + audit.JobCardAudit?.AssignedTo?.Surname)) </td>
                                                             <td style="padding: 0.5rem;">@audit.JobCardStatusChange?.Created.ToString("yyyy/MM/dd hh:mm tt")</td>
                                                         </tr>
-                                    }
+                                                    }
                                                 </tbody>
                                             </table>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                    </td>
-                </tr>
+                                </div>
+                        </td>
+                    </tr>
 
-            </table>
-         
+                </table>
 
-           
 
-            <br />
-        </div>
-        
-        </div>
+
+
+                <br />
+            </div>
+
+            </div>
+
 
 
         <div style="page-break-before: always;">
@@ -992,8 +1153,8 @@
 
             <table width="95%" style="margin: 0 auto;">
                 <tr>
-                    <td width="65%" valign="top">
-                        <table cellspacing="0" cellpadding="10"
+                    <td width="450" valign="top">
+                        <table width="100%" cellspacing="0" cellpadding="10"
                                style="border-collapse: collapse;  margin-top:10px;vertical-align:top">
                             <thead>
                                 <tr>
@@ -1034,9 +1195,9 @@
                         </table>
 
                     </td>
-                    <td width="35%" valign="top">
+                    <td width="250" valign="top">
                         <!-- Right Table: Details Section -->
-                        <table cellspacing="0" cellpadding="10"
+                        <table width="100%" cellspacing="0" cellpadding="10"
                                style="border-collapse: collapse; margin-top: 10px;vertical-align:top">
                             <thead>
                                 <tr>
