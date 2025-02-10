@@ -362,6 +362,14 @@ public sealed class CRMCaseService : ICRMCaseService
         {
             predicate = predicate.And(e => e.Company != null && e.Company.TradingAs.Contains(filter.TradingAs));
         }
+        if (!string.IsNullOrEmpty(filter.CompanyName))
+        {
+            predicate = predicate.And(e => e.Company != null && e.Company.CompanyName.Contains(filter.CompanyName));
+        }
+        if (!string.IsNullOrEmpty(filter.RetailerId))
+        {
+            predicate = predicate.And(e => e.Company != null && e.Company.RetailerProfile.RetailerId.Contains(filter.RetailerId));
+        }
         if (filter.CRMCaseStatusId.HasValue)
         {
             predicate = predicate.And(e => e.CRMCaseStatusId == filter.CRMCaseStatusId.Value);
@@ -467,6 +475,46 @@ public sealed class CRMCaseService : ICRMCaseService
             {
                 predicate = predicate.And(e => e.CRMCaseStatus.Code != "CLSD" && e.CRMCaseStatus.Code != "RES" && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "CAN");
             }
+        }
+
+        if (!string.IsNullOrEmpty(filter.ReportedByFullName))
+        {
+            predicate = predicate.And(e => e.ReportedByFullName.Contains(filter.ReportedByFullName));
+        }
+
+        if (!string.IsNullOrEmpty(filter.ReportedByContactNumber))
+        {
+            predicate = predicate.And(e => e.ReportedByContactNumber.Contains(filter.ReportedByContactNumber));
+        }
+
+        if (filter.RegionId.HasValue)
+        {
+            predicate = predicate.And(e => e.RegionId == filter.RegionId.Value);
+        }
+
+        if (filter.ChannelId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseChannelId == filter.ChannelId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.ShortDescription))
+        {
+            predicate = predicate.And(e => e.CRMCaseRequestType.Description.Contains(filter.ShortDescription));
+        }
+
+        if (!string.IsNullOrEmpty(filter.RootCause))
+        {
+            predicate = predicate.And(e => e.CRMCaseCategory.Description.Contains(filter.RootCause));
+        }
+
+        if (filter.RootCauseId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseCategoryId == filter.RootCauseId.Value);
+        }
+
+        if (filter.ShortDescriptionId.HasValue)
+        {
+            predicate = predicate.And(e => e.CRMCaseRequestTypeId == filter.ShortDescriptionId.Value);
         }
 
         return predicate;
