@@ -48,6 +48,24 @@ public class GetCRMCasesFilter
 
     public bool? Closed { get; set; }
 
+    public string RetailerId { get; set; } = "";
+    public string ReportedByFullName { get; set; } = "";
+    public string ReportedByContactNumber { get; set; } = "";
+
+    public int? ChannelId { get; set; }
+
+    public string ShortDescription { get; set; } = "";
+
+    public string RootCause { get; set; } = "";
+
+    public int? ShortDescriptionId { get; set; }
+
+    public int? RootCauseId { get; set; }
+
+    public string CompanyName { get; set; } = "";
+
+
+
     public bool MustApplyFilter()
     {
         return
@@ -63,6 +81,7 @@ public class GetCRMCasesFilter
             this.Closed.HasValue ||
             this.RegionId.HasValue && (this.RegionId.Value != Guid.Empty) ||
             !string.IsNullOrEmpty(this.TradingAs) ||
+            !string.IsNullOrEmpty(this.CompanyName) ||
             !string.IsNullOrEmpty(this.AssignedToUserFirstName) ||
             !string.IsNullOrEmpty(this.AssignedToUserSurname) ||
             !string.IsNullOrEmpty(this.AssignedToUserEmployeeNumber) ||
@@ -72,6 +91,11 @@ public class GetCRMCasesFilter
             !string.IsNullOrEmpty(this.CustReferenceNo) ||
             !string.IsNullOrEmpty(this.Description) ||
             !string.IsNullOrEmpty(this.ProblemDetail) ||
+            !string.IsNullOrEmpty(this.RetailerId) ||
+            !string.IsNullOrEmpty(this.ReportedByFullName) ||
+            !string.IsNullOrEmpty(this.ReportedByContactNumber) ||
+            !string.IsNullOrEmpty(this.ShortDescription) ||
+            !string.IsNullOrEmpty(this.RootCause) ||
             this.CRMCaseStatusId.HasValue ||
             this.CRMCaseTypeId.HasValue ||
             this.CRMCaseServiceTypeId.HasValue ||
@@ -79,6 +103,8 @@ public class GetCRMCasesFilter
             this.CRMCaseCategoryId.HasValue ||
             this.CRMCaseProblemTypeId.HasValue ||
             this.CRMCaseProblemReasonId.HasValue ||
+            this.ShortDescriptionId.HasValue ||
+            this.RootCauseId.HasValue ||
             this.CRMCaseResolutionTypeId.HasValue;
     }
 }
