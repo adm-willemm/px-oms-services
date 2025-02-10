@@ -1054,6 +1054,23 @@ public sealed class CRMCaseService : ICRMCaseService
         return result;
     }
 
+    public async Task<List<CrmCaseStatusCountResponse>> GetInternalCrmCaseStatusCountResponsePerOpenAssignedOverdueCategoryAsync()
+    {
+
+        var result = await (from reg in _context.Regions.Where(c => c.IsPrimary && c.IsActive)
+                            orderby reg.SortId
+                            select new CrmCaseStatusCountResponse
+                            {
+                                Region = reg,
+                                AssignedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" || c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == false && ((DateTimeOffset.Now - c.Created).TotalHours < 72)).Count()),
+                                OpenCount = (_context.CRMCases.Where(c => c.CRMCaseStatus.Code == "NW" && c.RegionId == reg.Id && c.IsCallCenterCRMCase == false).Count()),
+                                OverdueCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN" && (DateTimeOffset.Now - c.Created).TotalHours > 72) && c.RegionId == reg.Id && c.IsCallCenterCRMCase == false).Count()),
+                                UpdatedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "NW" && c.CRMCaseStatus.Code != "CAN") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == false).Count()),
+                                ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" || c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == false).Count())
+                            }).ToListAsync();
+        return result;
+    }
+
 
     //public async Task<OMSResponse> GetCaseOverviewByIdAsync(Guid caseId)
     //{
