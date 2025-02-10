@@ -487,11 +487,6 @@ public sealed class CRMCaseService : ICRMCaseService
             predicate = predicate.And(e => e.ReportedByContactNumber.Contains(filter.ReportedByContactNumber));
         }
 
-        if (filter.RegionId.HasValue)
-        {
-            predicate = predicate.And(e => e.RegionId == filter.RegionId.Value);
-        }
-
         if (filter.ChannelId.HasValue)
         {
             predicate = predicate.And(e => e.CRMCaseChannelId == filter.ChannelId.Value);

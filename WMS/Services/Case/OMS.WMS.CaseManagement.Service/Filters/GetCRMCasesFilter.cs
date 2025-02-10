@@ -105,6 +105,7 @@ public class GetCRMCasesFilter
             this.CRMCaseProblemReasonId.HasValue ||
             this.ShortDescriptionId.HasValue ||
             this.RootCauseId.HasValue ||
+            this.ChannelId.HasValue ||
             this.CRMCaseResolutionTypeId.HasValue;
     }
 }
