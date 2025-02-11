@@ -240,6 +240,13 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             return StatusCode(response.ResponseCode, response);
         }
 
+        [HttpGet, Route("GetInternalCrmCaseStatusCountResponsePerOpenAssignedOverdueCategory")]
+        public async Task<IActionResult> GetInternalCrmCaseStatusCountResponsePerOpenAssignedOverdueCategory()
+        {
+            var response = await _mediator.Send(new GetInternalCrmCaseStatusCountResponsePerOpenAssignedOverdueCategoryQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+
         #endregion
 
         /// Get a CRM case Overview by its ID.
