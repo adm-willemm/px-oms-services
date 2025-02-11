@@ -48,6 +48,10 @@ public class GetCRMCasesFilter
 
     public bool? Closed { get; set; }
 
+    public bool? Assigned { get; set; }
+
+    public bool? Overdue { get; set; }
+
     public string RetailerId { get; set; } = "";
     public string ReportedByFullName { get; set; } = "";
     public string ReportedByContactNumber { get; set; } = "";
@@ -79,6 +83,8 @@ public class GetCRMCasesFilter
             this.Open.HasValue ||
             this.Updated.HasValue ||
             this.Closed.HasValue ||
+            this.Assigned.HasValue ||
+            this.Overdue.HasValue ||
             this.RegionId.HasValue && (this.RegionId.Value != Guid.Empty) ||
             !string.IsNullOrEmpty(this.TradingAs) ||
             !string.IsNullOrEmpty(this.CompanyName) ||
