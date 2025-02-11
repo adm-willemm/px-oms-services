@@ -478,6 +478,22 @@ public sealed class CRMCaseService : ICRMCaseService
             }
         }
 
+        if (filter.Assigned.HasValue)
+        {
+            if (filter.Assigned.Value)
+            {
+                predicate = predicate.And(e => e.CRMCaseStatus.Code != "CLSD" && e.CRMCaseStatus.Code != "RES" && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "CAN" && e.CRMCaseAssignedToUser != null);
+            }
+        }
+
+        if (filter.Overdue.HasValue)
+        {
+            if (filter.Overdue.Value)
+            {
+                predicate = predicate.And(e => e.CRMCaseStatus.Code != "CLSD" && e.CRMCaseStatus.Code != "RES" && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "CAN" && (e.Created.AddHours(72) > DateTimeOffset.Now));
+            }
+        }
+
         if (!string.IsNullOrEmpty(filter.ReportedByFullName))
         {
             predicate = predicate.And(e => e.ReportedByFullName.Contains(filter.ReportedByFullName));
