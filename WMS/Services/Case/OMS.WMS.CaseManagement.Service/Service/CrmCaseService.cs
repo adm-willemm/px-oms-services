@@ -144,7 +144,8 @@ public sealed class CRMCaseService : ICRMCaseService
                         AssignedTeam = assignedteam.Description,
                         TemplateName = "CRMCaseAssignedToTeam",
                         WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                        CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details",
+                        CaseLink = (crmCase.IsCallCenterCRMCase == false)? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details" :
+                                        _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + crmCase.Id.ToString() + "/details",
                         TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
                         LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
                     });
