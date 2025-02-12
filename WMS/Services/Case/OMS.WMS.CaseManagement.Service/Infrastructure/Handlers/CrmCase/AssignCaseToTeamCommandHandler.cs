@@ -100,7 +100,8 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                                 AssignedTeam = assignedteam.Description,
                                 TemplateName = "CRMCaseAssignedToTeam",
                                 WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                                CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details",
+                                CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
+                                            _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + castedCase.Id.ToString() + "/details",
                                 TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
                                 LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
                             });
@@ -138,7 +139,8 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                                 AssignedTeam = assignedteam.Description,
                                 TemplateName = "CRMCaseAssignedToTeam",
                                 WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                                CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details",
+                                CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
+                                            _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + castedCase.Id.ToString() + "/details",
                                 TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
                                 LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
                             });
@@ -177,7 +179,8 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                             AssignedTeam = assignedteam.Description,
                             TemplateName = "CRMCaseAssignedToTeam",
                             WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                            CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details",
+                            CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
+                                        _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + castedCase.Id.ToString() + "/details",
                             TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
                             LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
                         });
