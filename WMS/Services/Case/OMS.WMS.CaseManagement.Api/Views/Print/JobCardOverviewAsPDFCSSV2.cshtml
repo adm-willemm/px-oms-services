@@ -1160,7 +1160,14 @@
                                    style="border-collapse: separate;  margin-top:10px;vertical-align:top;border-spacing: 10px 0px;border-radius: initial;">
                             <thead>
                                 <tr>
-                                    <th style="text-align: left; padding: 10px;">EQUIPMENT CHECK</th>
+                                   @if(Model.JobCard.JobCardType.Code != "SV")
+                                   {
+                                        <th style="text-align: left; padding: 10px;">EQUIPMENT CHECK</th>
+                                    }
+                                    else
+                                    {
+                                        <th style="font-weight: bold; text-align: left; background-color: #65488a;padding: 10px; color: #fff; display: table-cell">REQUIRED PHOTO UPLOADS</th>
+                                    }
                                 </tr>
                             </thead>
                             <tbody>
@@ -1198,9 +1205,11 @@
                                 {
                                     @foreach (var doc in Model.JobCardOverviewDocuments)
                                     {
+                                        if (doc.Section == "Required Photo Uploads")
+                                        {
                                         <tr>
                                             <td style="border: 1px solid #ddd;margin-right: 20px">
-                                                <p style="font-weight: bold; text-align: left; background-color: #65488a;padding: 10px; color: #fff; display: table-cell">@doc.Section #</p>
+                                               
                                                 <p>@doc.Description</p>
 
                                                 <table>
@@ -1215,6 +1224,7 @@
                                             </td>
                                         </tr>
                                         <tr style="height: 10px;"></tr>
+                                        }
                                     }
                                 }
 
@@ -1228,10 +1238,20 @@
                                    style="border-collapse: separate; margin-top: 10px;border-spacing: 10px 0px;vertical-align:top">
                             <thead>
                                 <tr>
-                                    <th style="text-align: left; padding: 10px;">CLOSING OFF</th>
+                                    @if (Model.JobCard.JobCardType.Code != "SV")
+                                    {
+                                        <th style="text-align: left; padding: 10px;">CLOSING OFF</th>
+                                    }
+                                    else
+                                    {
+                                        <th style="font-weight: bold; text-align: left; background-color: #65488a;padding: 10px; color: #fff; display: table-cell">OPTIONAL PHOTO UPLOADS</th>
+                                    }
                                 </tr>
                             </thead>
                             <tbody>
+
+                                 @if (Model.JobCard.JobCardType.Code != "SV")
+                                {
                                 <!-- First Section -->
                                 <tr>
                                     <td style="border: 1px solid #ddd; text-align: left;">
@@ -1284,13 +1304,13 @@
                                         </div>
                                     </td>
                                 </tr>
-                                <tr style="height: 10px;"></tr>
-                                <!-- Third Section: Contact Info -->
-                                <tr>
-                                    <td style="border: 1px solid #ddd; text-align: left;">
-                                        <h3 style="text-transform: uppercase;">Contact Person</h3>
+                                    <tr style="height: 10px;"></tr>
+                                    <!-- Third Section: Contact Info -->
+                                    <tr>
+                                        <td style="border: 1px solid #ddd; text-align: left;">
+                                            <h3 style="text-transform: uppercase;">Contact Person</h3>
 
-                                        <div style="width: 48px;
+                                            <div style="width: 48px;
             height: 48px;
             text-align: center;
             vertical-align: middle;
@@ -1300,33 +1320,62 @@
             margin-right: 20px;
             margin-top: 20px;
             border-radius: 6px;
-          ">
-                                            <svg stroke="currentColor" fill="none" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true" height="20" width="20" xmlns="http://www.w3.org/2000/svg" style="padding-top: 25%;">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z">
-                                                </path>
-                                            </svg>
-                                        </div>
+              ">
+                                                <svg stroke="currentColor" fill="none" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true" height="20" width="20" xmlns="http://www.w3.org/2000/svg" style="padding-top: 25%;">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z">
+                                                    </path>
+                                                </svg>
+                                            </div>
 
-                                        @if (Model.JobCard.JobCardType.Code !="SV")
+                                            @if (Model.JobCard.JobCardType.Code != "SV")
+                                            {
+                                                <div style="overflow: hidden;">
+                                                    <p style="text-transform: uppercase; font-weight: bold;">@Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Contact Person" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
+                                                    <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Contact Number" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
+                                                    <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Position" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
+                                                    <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "E-Mail" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div style="overflow: hidden;">
+                                                    <p style="text-transform: uppercase; font-weight: bold;">@Model.JobCardCase.CompanyContactPerson?.FirstName @Model.JobCardCase.CompanyContactPerson?.Surname</p>
+                                                    <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardCase.CompanyContactPerson?.ContactDetails?.FirstOrDefault(c => c.ContactDetailType?.Code == "MOB")?.ContactValue</p>
+                                                    <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardCase.CompanyContactPerson?.Designation?.Description</p>
+                                                    <p style="text-transform: uppercase; font-weight: bold;">  @Model.JobCardCase.CompanyContactPerson?.EmailAddress</p>
+                                                </div>
+                                            }
+
+                                        </td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    @foreach (var doc in Model.JobCardOverviewDocuments)
+                                    {
+                                        if (doc.Section == "Optional Photo Uploads")
                                         {
-                                            <div style="overflow: hidden;">
-                                            <p style="text-transform: uppercase; font-weight: bold;">@Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Contact Person" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
-                                            <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Contact Number" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
-                                            <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Position" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
-                                            <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "E-Mail" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
-                                            </div>
-                                        } else
-                                        {
-                                            <div style="overflow: hidden;">
-                                                <p style="text-transform: uppercase; font-weight: bold;">@Model.JobCardCase.CompanyContactPerson?.FirstName @Model.JobCardCase.CompanyContactPerson?.Surname</p>
-                                                <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardCase.CompanyContactPerson?.ContactDetails?.FirstOrDefault(c => c.ContactDetailType?.Code == "MOB")?.ContactValue</p>
-                                                <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardCase.CompanyContactPerson?.Designation?.Description</p>
-                                                <p style="text-transform: uppercase; font-weight: bold;">  @Model.JobCardCase.CompanyContactPerson?.EmailAddress</p>
-                                            </div>
+                                        <tr>
+                                            <td style="border: 1px solid #ddd;margin-right: 20px">
+                                                
+                                                <p>@doc.Description</p>
+
+                                                <table>
+                                                    <tr>
+                                                        <td>
+
+                                                            <img src="@doc.Base64Document" alt="Image 1" width="100" style="border: 1px solid #ddd;padding: 10px; border-radius: 6px;">
+
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                        </tr>
+                                        <tr style="height: 10px;"></tr>
                                         }
-
-                                    </td>
-                                </tr>
+                                    }
+                                }
+                                
 
                                 <!-- Fourth Section: Additional Information -->
                                 <tr style="height: 10px;"></tr>
