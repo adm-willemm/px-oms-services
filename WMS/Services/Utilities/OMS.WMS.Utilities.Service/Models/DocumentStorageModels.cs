@@ -52,4 +52,6 @@ public class DocumentStorageItem
 
     [JsonIgnore]
     public Exception? Exception { get; set; } = null;
+
+    public string SourcedFrom { get; set; } = "";
 }

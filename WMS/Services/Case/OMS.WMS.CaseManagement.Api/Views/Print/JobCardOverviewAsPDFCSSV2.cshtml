@@ -1165,25 +1165,50 @@
                             </thead>
                             <tbody>
                                 <!-- Image Rows -->
-                                @foreach (var df in Model.JobCardActivityItemResponses.OrderBy(c => c.JobCardActivityItem.SortId))
+                                @if (Model.JobCard.JobCardType.Code != "SV")
                                 {
-                                    if (df.JobCardActivityItem.JobCardActivitySectionId == 1)
+                                    @foreach (var df in Model.JobCardActivityItemResponses.OrderBy(c => c.JobCardActivityItem.SortId))
+                                    {
+                                        if (df.JobCardActivityItem.JobCardActivitySectionId == 1)
+                                        {
+                                            <tr>
+                                                    <td style="border: 1px solid #ddd;margin-right: 20px">
+                                                    <p style="font-weight: bold; text-align: left; background-color: #65488a;padding: 10px; color: #fff; display: table-cell">@df.JobCardActivityItem.Description #</p>
+                                                    <p>@df.ResponseValue</p>
+
+                                                    <table>
+                                                        <tr>
+                                                            <td>
+                                                                @foreach (var doc in Model.JobCardOverviewDocuments)
+                                                                {
+                                                                    if (doc.JobCardActivityItemId == df.JobCardActivityItemId)
+                                                                    {
+                                                                        <img src="@doc.Base64Document" alt="Image 1" width="100" style="border: 1px solid #ddd;padding: 10px; border-radius: 6px;">
+                                                                    }
+                                                                }
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </td>
+                                            </tr>
+                                            <tr style="height: 10px;"></tr>
+                                        }
+                                    }
+                                } else
+                                {
+                                    @foreach (var doc in Model.JobCardOverviewDocuments)
                                     {
                                         <tr>
-                                                <td style="border: 1px solid #ddd;margin-right: 20px">
-                                                <p style="font-weight: bold; text-align: left; background-color: #65488a;padding: 10px; color: #fff; display: table-cell">@df.JobCardActivityItem.Description #</p>
-                                                <p>@df.ResponseValue</p>
+                                            <td style="border: 1px solid #ddd;margin-right: 20px">
+                                                <p style="font-weight: bold; text-align: left; background-color: #65488a;padding: 10px; color: #fff; display: table-cell">@doc.Section #</p>
+                                                <p>@doc.Description</p>
 
                                                 <table>
                                                     <tr>
                                                         <td>
-                                                            @foreach (var doc in Model.JobCardOverviewDocuments)
-                                                            {
-                                                                if (doc.JobCardActivityItemId == df.JobCardActivityItemId)
-                                                                {
-                                                                    <img src="@doc.Base64Document" alt="Image 1" width="100" style="border: 1px solid #ddd;padding: 10px; border-radius: 6px;">
-                                                                }
-                                                            }
+
+                                                         <img src="@doc.Base64Document" alt="Image 1" width="100" style="border: 1px solid #ddd;padding: 10px; border-radius: 6px;">
+                                                               
                                                         </td>
                                                     </tr>
                                                 </table>
@@ -1212,7 +1237,15 @@
                                     <td style="border: 1px solid #ddd; text-align: left;">
                                         <div style="padding: 10px; margin-bottom: 10px;">
                                             <p style="font-weight: bold; text-align: left; background-color: #65488a;padding: 10px; color: #fff; display: table-cell">WORK DONE</p>
-                                            <p>@Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Work Done" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
+                                            @if (Model.JobCard.JobCardType.Code != "SV")
+                                            {
+                                                <p>@Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Work Done" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
+                                            }
+                                            else
+                                            {
+                                                <p>NOT PROVIDED</p>
+                                            }
+                                            
                                         </div>
                                     </td>
                                 </tr>
@@ -1244,7 +1277,7 @@
                                             <table style="background-color: #ddd; color: #000; padding: 10px; width: 100%;">
                                                 <tr>
                                                     <td style="font-size: 12px; font-weight: 600;height: 100px;">
-                                                        @Model.JobCard.JobCardStatusChanges.FirstOrDefault(c => c.JobCardStatus.Code == "CMP").Comment
+                                                        @Model.JobCard.JobCardStatusChanges.FirstOrDefault(c => c.JobCardStatus.Code == "CMP")?.Comment
                                                     </td>
                                                 </tr>
                                             </table>
@@ -1273,12 +1306,24 @@
                                                 </path>
                                             </svg>
                                         </div>
-                                        <div style="overflow: hidden;">
+
+                                        @if (Model.JobCard.JobCardType.Code !="SV")
+                                        {
+                                            <div style="overflow: hidden;">
                                             <p style="text-transform: uppercase; font-weight: bold;">@Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Contact Person" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
                                             <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Contact Number" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
                                             <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Position" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
                                             <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "E-Mail" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
-                                        </div>
+                                            </div>
+                                        } else
+                                        {
+                                            <div style="overflow: hidden;">
+                                                <p style="text-transform: uppercase; font-weight: bold;">@Model.JobCardCase.CompanyContactPerson?.FirstName @Model.JobCardCase.CompanyContactPerson?.Surname</p>
+                                                <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardCase.CompanyContactPerson?.ContactDetails?.FirstOrDefault(c => c.ContactDetailType?.Code == "MOB")?.ContactValue</p>
+                                                <p style="text-transform: uppercase; font-weight: bold;"> @Model.JobCardCase.CompanyContactPerson?.Designation?.Description</p>
+                                                <p style="text-transform: uppercase; font-weight: bold;">  @Model.JobCardCase.CompanyContactPerson?.EmailAddress</p>
+                                            </div>
+                                        }
 
                                     </td>
                                 </tr>
@@ -1288,7 +1333,13 @@
                                 <tr>
                                     <td style="border: 1px solid #ddd; text-align: left;">
                                         <h3>DATE/TIME STAMP</h3>
-                                        <p>@Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Date/TimeStamp" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue </p>
+                                         @if (Model.JobCard.JobCardType.Code !="SV")
+                                        {
+                                            <p>@Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Date/TimeStamp" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue </p>
+                                        } else
+                                        {
+                                            <p>@Model.JobCard.Created.ToString("yyyy/MM/dd hh:mm tt") </p>
+                                        }
                                     </td>
                                 </tr>
                                 <tr style="height: 50px;"></tr>

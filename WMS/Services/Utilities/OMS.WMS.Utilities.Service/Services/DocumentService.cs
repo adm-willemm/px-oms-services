@@ -184,7 +184,7 @@ public class DocumentService : IDocumentService
 
                     //EncryptionSalt = null,
                     //StorageDirectory = "",
-                    //SourcedFrom = "",
+                    SourcedFrom = storedItem.SourcedFrom,
                     IsDeleted = false,
                     IsActive = true,
                     Created = DateTimeOffset.Now,
