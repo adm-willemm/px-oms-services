@@ -742,5 +742,18 @@ namespace BuildingBlocks.Infrastructure.Extensions
                 .Include(c => c.FromStatus)
                 .Include(c => c.ToStatus);
         }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<JobCardDocument> ExtendJobCardDocumentIncludes(this IQueryable<JobCardDocument> query)
+        {
+            return query.AsNoTracking()
+                        .Include(c => c.JobCard).AsNoTracking()
+                        .Include(r => r.Document).AsNoTracking();
+        }
     }
 }

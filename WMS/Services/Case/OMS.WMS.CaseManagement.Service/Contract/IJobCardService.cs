@@ -30,5 +30,7 @@ public interface IJobCardService
 
     Task<bool> VerifyCanStartNewJobCardAsync(Guid assignedToFAId);
 
+    Task<IEnumerable<JobCardDocument>> GetAllJobCardDocumentsById(Guid jobCardId);
+
     #endregion
 }

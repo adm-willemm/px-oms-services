@@ -33,13 +33,15 @@ public sealed class JobCardService : IJobCardService
     private readonly IEmailService _emailService;
     private readonly AppSettings _appSettingsConfig;
     private readonly IRepositoryService<JobCardAudit> _repositoryAuditService;
+    private readonly IRepositoryService<JobCardDocument> _jobCardDocumentRepository;
 
 
 
     public JobCardService(OMSWMSDbContext context, IRepositoryService<JobCard> jobCardRepository, IRepositoryService<JobCardCaseDetail> jobCardCaseDetailRepository,
         IRepositoryService<JobCardStatusChange> jobCardStatusChangeRepository, IRepositoryService<JobCardOperatingTime> jobCardOperatingTimeRepository,
         IRepositoryService<CRMCase> crmCaseRepository, IRepositoryService<Address> addressRepository,
-        IRepositoryService<Person> personRepository, IEmailService emailService, IOptions<AppSettings> appSettingsConfig, IRepositoryService<JobCardAudit> repositoryAuditService)
+        IRepositoryService<Person> personRepository, IEmailService emailService, IOptions<AppSettings> appSettingsConfig, IRepositoryService<JobCardAudit> repositoryAuditService,
+        IRepositoryService<JobCardDocument> jobCardDocumentRepository)
     {
         _context = context;
         _jobCardRepository = jobCardRepository;
@@ -52,6 +54,7 @@ public sealed class JobCardService : IJobCardService
         _emailService = emailService;
         _appSettingsConfig = appSettingsConfig.Value;
         _repositoryAuditService = repositoryAuditService;
+        _jobCardDocumentRepository = jobCardDocumentRepository;
     }
 
     #region JobCard 
@@ -704,6 +707,11 @@ public sealed class JobCardService : IJobCardService
             canStart = true;
         }
         return canStart;
+    }
+
+    public async Task<IEnumerable<JobCardDocument>> GetAllJobCardDocumentsById(Guid jobCardId)
+    {
+        return await _jobCardDocumentRepository.GetAsync(filter: e => e.JobCardId == jobCardId, includeFunc: query => query.ExtendJobCardDocumentIncludes());
     }
 
     #endregion

@@ -197,5 +197,18 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var response = await _mediator.Send(new VerifyCanStartNewJobCardQuery(assignedToFAId));
             return StatusCode(response.ResponseCode, response);
         }
+
+        /// <summary>
+        /// Get a Job Card Documentss by its ID.
+        /// </summary>
+        /// <param name="Id">The ID of the CRM jobCard.</param>
+        /// <returns>The CRM Job Card Documents.</returns>
+
+        [HttpGet, Route("GetAllJobCardDocumentsById/{id}")]
+        public async Task<IActionResult> GetAllJobCardDocumentsById(Guid id)
+        {
+            var response = await _mediator.Send(new GetAllJobCardDocumentsByIdQuery(id));
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

@@ -167,9 +167,9 @@
         <!-- Two Column Layout -->
         <div style="gap: 16px; padding: 16px">
             <!-- Left Column -->
-            <table>
+            <table width="100%">
                 <tr>
-                        <td valign="top" width="280">
+                        <td valign="top" width="300">
                             <div style="margin-right: 20px;">
                                 <!-- Card 1 -->
                                 <div style="
@@ -396,7 +396,7 @@
                             </div>
 
                     </td>
-                        <td valign="top" width="550">
+                        <td valign="top" width="580">
 
                             <!-- Right Column -->
                             <div style="margin: 0; padding: 0;">
@@ -735,10 +735,10 @@
 
             <div style="gap: 16px; padding: 16px">
                 <!-- Left Column -->
-                <table>
+                <table width="100%">
                     <tr>
-                        <td valign="top">
-                            <div style="width: 260px; margin-right: 20px;margin-top: 20px;">
+                        <td valign="top" width="300">
+                            <div style="margin-right: 20px;">
                           
                                 <!--Card 4-->
                                 <div style="
@@ -951,10 +951,10 @@
                             </div>
 
                         </td>
-                        <td valign="top">
+                        <td valign="top" width="580">
 
                             <!-- Right Column -->
-                            <div style="width: 500px; padding: 0;margin-top: 20px;">
+                            <div style="padding: 0;margin-top: 10px">
                                 <!-- Job Card Audit Details -->
                                 <div style="
               background-color: #ffffff;
@@ -1137,6 +1137,7 @@
         
         <div style="page-break-before: always;">
 
+
             <div style="
         background-color: #69478e;
         color: white;
@@ -1151,12 +1152,12 @@
                 </h1>
             </div>
 
-
-            <table width="95%" style="margin: 0 auto;">
+            @* <div style="gap: 16px; padding: 16px"> *@
+            <table width="100%" style="margin: 0 auto;">
                 <tr>
-                    <td width="550" valign="top">
+                    <td width="580" valign="top">
                         <table width="100%" cellspacing="0" cellpadding="10"
-                               style="border-collapse: collapse;  margin-top:10px;margin-right: 20px;vertical-align:top;border-spacing: 20px;">
+                                   style="border-collapse: separate;  margin-top:10px;vertical-align:top;border-spacing: 10px 0px;border-radius: initial;">
                             <thead>
                                 <tr>
                                     <th style="text-align: left; padding: 10px;">EQUIPMENT CHECK</th>
@@ -1169,8 +1170,8 @@
                                     if (df.JobCardActivityItem.JobCardActivitySectionId == 1)
                                     {
                                         <tr>
-                                            <td style="border: 1px solid #ddd; border-radius: 6px;">
-                                                <p style="font-weight: bold; text-align: left; background-color: #65488a;border-radius: 6px;padding: 10px; color: #fff; display: table-cell">@df.JobCardActivityItem.Description #</p>
+                                                <td style="border: 1px solid #ddd;margin-right: 20px">
+                                                <p style="font-weight: bold; text-align: left; background-color: #65488a;padding: 10px; color: #fff; display: table-cell">@df.JobCardActivityItem.Description #</p>
                                                 <p>@df.ResponseValue</p>
 
                                                 <table>
@@ -1196,10 +1197,10 @@
                         </table>
 
                     </td>
-                    <td width="280" valign="top">
+                    <td width="300" valign="top">
                         <!-- Right Table: Details Section -->
                         <table width="100%" cellspacing="0" cellpadding="10"
-                               style="border-collapse: collapse; margin-top: 10px;vertical-align:top">
+                                   style="border-collapse: separate; margin-top: 10px;border-spacing: 10px 0px;vertical-align:top">
                             <thead>
                                 <tr>
                                     <th style="text-align: left; padding: 10px;">CLOSING OFF</th>
@@ -1208,9 +1209,9 @@
                             <tbody>
                                 <!-- First Section -->
                                 <tr>
-                                    <td style="border: 1px solid #ddd; border-radius: 6px; text-align: left;">
+                                    <td style="border: 1px solid #ddd; text-align: left;">
                                         <div style="padding: 10px; margin-bottom: 10px;">
-                                            <p style="font-weight: bold; text-align: left; background-color: #65488a;border-radius: 6px;padding: 10px; color: #fff; display: table-cell">WORK DONE</p>
+                                            <p style="font-weight: bold; text-align: left; background-color: #65488a;padding: 10px; color: #fff; display: table-cell">WORK DONE</p>
                                             <p>@Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Work Done" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue</p>
                                         </div>
                                     </td>
@@ -1218,7 +1219,7 @@
                                 <tr style="height: 10px;"></tr>
                                 <!-- Second Section (Nested Rows) -->
                                 <tr>
-                                    <td style="border: 1px solid #ddd; border-radius: 6px; text-align: left;">
+                                    <td style="border: 1px solid #ddd; text-align: left;">
                                         <!-- First Row with 3 Columns -->
                                         <div style="margin-bottom: 10px;">
                                             <h4>RESOLUTION</h4>
@@ -1253,7 +1254,7 @@
                                 <tr style="height: 10px;"></tr>
                                 <!-- Third Section: Contact Info -->
                                 <tr>
-                                    <td style="border: 1px solid #ddd; border-radius: 6px; text-align: left;">
+                                    <td style="border: 1px solid #ddd; text-align: left;">
                                         <h3 style="text-transform: uppercase;">Contact Person</h3>
 
                                         <div style="width: 48px;
@@ -1285,7 +1286,7 @@
                                 <!-- Fourth Section: Additional Information -->
                                 <tr style="height: 10px;"></tr>
                                 <tr>
-                                    <td style="border: 1px solid #ddd; border-radius: 6px; text-align: left;">
+                                    <td style="border: 1px solid #ddd; text-align: left;">
                                         <h3>DATE/TIME STAMP</h3>
                                         <p>@Model.JobCardActivityItemResponses.FirstOrDefault(c => c.JobCardActivityItem.Description == "Date/TimeStamp" && c.JobCardActivityItem.JobCardActivitySectionId == 2).ResponseValue </p>
                                     </td>
@@ -1297,7 +1298,7 @@
                     </td>
                 </tr>
             </table>
-
+           @*  </div> *@
         </div>
 
 
