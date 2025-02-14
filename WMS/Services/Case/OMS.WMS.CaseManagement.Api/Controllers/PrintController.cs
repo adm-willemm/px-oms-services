@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Models.Configuration;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models.Configuration;
 using Microsoft.Extensions.Options;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Commands.JobCard;
 using OMS.WMS.CaseManagement.Service.Infrastructure.Queries.CrmCase;
@@ -49,20 +50,60 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
             var crmCase = await _mediator.Send(new GetCaseByIdQuery(jC.CRMCaseId));
             var jobCardCase = (CRMCase)crmCase.ResponseData;
 
+
+            var jobCardDocuments = await _mediator.Send(new GetAllJobCardDocumentsByIdQuery(id));
+            var jCDOCS = (List<JobCardDocument>)jobCardDocuments.ResponseData;
+
             var jobCardOverview = new JobCardOverview()
             {
                 JobCard = jC,
                 JobCardActivityItemResponses = jCAURS,
                 JobCardActivity = jCAS,
                 JobCardAudit = jCA,
-                JobCardCase = jobCardCase
+                JobCardCase = jobCardCase,
+                JobCardDocuments = jCDOCS
             };
 
             List<JobCardOverviewDocument> documents = new List<JobCardOverviewDocument>();
 
-            foreach(var response in jobCardOverview?.JobCardActivityItemResponses)
+
+            if (jobCardOverview.JobCard.JobCardType.Code != "SV")
             {
-                foreach (var responseDoc in response.JobCardActivityItemResponseDocuments)
+                foreach (var response in jobCardOverview?.JobCardActivityItemResponses)
+                {
+                    foreach (var responseDoc in response.JobCardActivityItemResponseDocuments)
+                    {
+
+                        using (HttpClient client = new HttpClient())
+                        {
+                            var filePath = _appSettingsConfig.DocumentAPIUrl + "/utility-api/api/document/download/getdocumentbyid/" + responseDoc.DocumentId.ToString();
+                            using (var responsed = await client.GetAsync(filePath, HttpCompletionOption.ResponseContentRead))
+                            {
+                                if (responsed.IsSuccessStatusCode)
+                                {
+                                    var file = await responsed.Content.ReadAsByteArrayAsync();
+                                    if (file != null)
+                                    {
+                                        documents.Add(new JobCardOverviewDocument()
+                                        {
+                                            JobCardActivityItemId = response.JobCardActivityItemId,
+                                            Base64Document = "data:" + responseDoc.Document?.MimeType + ";base64," + Convert.ToBase64String(file)
+                                        });
+                                    }
+                                }
+                                else
+                                {
+                                    throw new Exception("Could Read File: " + filePath);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+
+                foreach (var responseDoc in jobCardOverview.JobCardDocuments)
                 {
 
                     using (HttpClient client = new HttpClient())
@@ -77,8 +118,9 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
                                 {
                                     documents.Add(new JobCardOverviewDocument()
                                     {
-                                        JobCardActivityItemId = response.JobCardActivityItemId,
-                                        Base64Document = "data:" + responseDoc.Document?.MimeType +  ";base64," + Convert.ToBase64String(file)
+                                        Description = responseDoc.Document?.Description,
+                                        Base64Document = "data:" + responseDoc.Document?.MimeType + ";base64," + Convert.ToBase64String(file),
+                                        Section = (responseDoc.Document.SourcedFrom != "optional") ? "Required Photo Uploads" : "Optional Photo Uploads"
                                     });
                                 }
                             }
@@ -87,9 +129,11 @@ namespace OMS.WMS.CaseManagement.Api.Controllers
                                 throw new Exception("Could Read File: " + filePath);
                             }
                         }
-                    }                   
+                    }
                 }
+                
             }
+            
 
             jobCardOverview.JobCardOverviewDocuments = documents;
 

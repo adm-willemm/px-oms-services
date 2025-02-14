@@ -14,6 +14,8 @@ public record JobCardOverview
 
     public List<JobCardAuditWithStatusChangesResponse> JobCardAudit { get; set; } = new List<JobCardAuditWithStatusChangesResponse>();
 
+    public List<JobCardDocument> JobCardDocuments { get; set; } = new List<JobCardDocument>();
+
     public CRMCase JobCardCase { get; set; } = new CRMCase();
 
     public int TotalKmTravelled { get; set; }
