@@ -51,6 +51,8 @@ public partial class Inventory
 
     public bool IsDiscontinued { get; set; }
 
+    public bool IsAsset { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }

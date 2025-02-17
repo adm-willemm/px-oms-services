@@ -693,6 +693,7 @@ public class CRMCaseRequestTypeDto : BaseDtoReferenceType<CRMCaseRequestTypeDto,
     public bool CreateJobCard { get; set; }
 
     public int? JobCardTypeId { get; set; }
+    public bool Internal { get; set; } = false;
 
     [JsonIgnore]
     public CRMCaseCategory? CaseCategory { get; set; }
@@ -939,6 +940,7 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public int MaxStockLevel { get; set; }
     public int ReOrderLevel { get; set; }
     public bool IsDiscontinued { get; set; }
+    public bool IsAsset { get; set; }
 
     [JsonIgnore]
     public InventoryBarcodeDto? InventoryBarcode { get; set; }

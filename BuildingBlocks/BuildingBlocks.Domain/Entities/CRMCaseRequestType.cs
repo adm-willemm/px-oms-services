@@ -21,6 +21,8 @@ public partial class CRMCaseRequestType
 
     public int? JobCardTypeId { get; set; }
 
+    public bool Internal { get; set; }
+
     public DateTimeOffset Created { get; set; }
 
     public Guid CreatedBy { get; set; }
