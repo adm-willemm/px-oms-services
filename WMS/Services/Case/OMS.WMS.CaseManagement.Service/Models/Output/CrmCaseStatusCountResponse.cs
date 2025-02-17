@@ -10,6 +10,8 @@ public record CrmCaseStatusCountResponse
 
     public int OpenCount { get; set; }
 
+    public int NewCount { get; set; }
+
     public int UpdatedCount { get; set; }
 
     public int OverdueCount { get; set; }
