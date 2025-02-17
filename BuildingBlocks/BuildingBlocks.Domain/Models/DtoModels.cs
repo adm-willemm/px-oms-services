@@ -693,6 +693,7 @@ public class CRMCaseRequestTypeDto : BaseDtoReferenceType<CRMCaseRequestTypeDto,
     public bool CreateJobCard { get; set; }
 
     public int? JobCardTypeId { get; set; }
+    public bool Internal { get; set; } = false;
 
     [JsonIgnore]
     public CRMCaseCategory? CaseCategory { get; set; }
