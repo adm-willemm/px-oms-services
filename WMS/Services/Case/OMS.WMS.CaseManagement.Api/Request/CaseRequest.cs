@@ -11,7 +11,7 @@ public record CreateCaseRequest
 
     public int CaseRequestTypeId { get; set; }
 
-    public int CaseCategoryId { get; set; }
+    public int? CaseCategoryId { get; set; }
 
     public int? CaseProblemTypeId { get; set; }
 

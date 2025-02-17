@@ -6,7 +6,7 @@
         {
             RuleFor(dto => dto.CaseTypeId).GreaterThan(0).WithMessage("CaseTypeId must be greater than 0.");
             RuleFor(dto => dto.CasePriorityId).GreaterThan(0).WithMessage("CasePriorityId must be greater than 0.");
-            RuleFor(dto => dto.CaseCategoryId).GreaterThan(0).WithMessage("CaseCategoryId must be greater than 0.");
+            //RuleFor(dto => dto.CaseCategoryId).GreaterThan(0).WithMessage("CaseCategoryId must be greater than 0.");
             RuleFor(dto => dto.CaseProblemReasonId).GreaterThan(0).WithMessage("CaseProblemReasonId must be greater than 0.");
             RuleFor(dto => dto.CaseProblemTypeId).GreaterThan(0).WithMessage("CaseProblemTypeId must be greater than 0.");
             RuleFor(dto => dto.CaseRequestTypeId).GreaterThan(0).WithMessage("CaseRequestTypeId must be greater than 0.");
