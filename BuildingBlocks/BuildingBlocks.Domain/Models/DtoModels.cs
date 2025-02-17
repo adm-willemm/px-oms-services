@@ -939,6 +939,7 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public int MaxStockLevel { get; set; }
     public int ReOrderLevel { get; set; }
     public bool IsDiscontinued { get; set; }
+    public bool IsAsset { get; set; }
 
     [JsonIgnore]
     public InventoryBarcodeDto? InventoryBarcode { get; set; }
