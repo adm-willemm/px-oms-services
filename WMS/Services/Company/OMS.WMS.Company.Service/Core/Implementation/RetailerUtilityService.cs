@@ -3511,4 +3511,65 @@ public class RetailerUtilityService : IRetailerUtilityService
     {
         return await _context.CRMCaseClassifications.AsNoTracking().Where(c => c.CaseReporterTypeId == ReporterTypeId && c.CaseCategoryId == CategoryId && c.CaseRequestTypeId == RequestTypeId && c.CaseChannelId == ChannelId).FirstOrDefaultAsync();
     }
+
+    public async Task<IEnumerable<CRMCaseCategory>> GetCRMCaseClassificationRootCausesAsync(CancellationToken token = default)
+    {
+        var rootCauses = await (from cc in _context.CRMCaseClassifications.Include(c => c.CaseCategory)
+
+                            select new CRMCaseCategory
+                            {
+                                 Id = cc.CaseCategory.Id,
+                                 Code = cc.CaseCategory.Code,
+                                 Description = cc.CaseCategory.Description,
+                                 SortId = cc.CaseCategory.SortId,
+                                 IsActive = cc.CaseCategory.IsActive,
+                                 Created = cc.CaseCategory.Created,
+                                 CreatedBy = cc.CaseCategory.CreatedBy,
+                                 Modified = cc.CaseCategory.Modified,
+                                 ChannelId = cc.CaseCategory.ChannelId
+                            }).Distinct().OrderBy(c => c.SortId).ToListAsync();
+
+        return rootCauses;
+    }
+
+    public async Task<IEnumerable<CRMCaseRequestType>> GetCRMCaseClassificationShortDescriptionsAsync(CancellationToken token = default)
+    {
+        var shortDescriptions = await (from cc in _context.CRMCaseClassifications.Include(c => c.CaseRequestType)
+                                select new CRMCaseRequestType
+                                {
+                                    Id = cc.CaseRequestType.Id,
+                                    Code = cc.CaseRequestType.Code,
+                                    Description = cc.CaseRequestType.Description,
+                                    SortId = cc.CaseRequestType.SortId,
+                                    IsActive = cc.CaseRequestType.IsActive,
+                                    Created = cc.CaseRequestType.Created,
+                                    CreatedBy = cc.CaseRequestType.CreatedBy,
+                                    Modified = cc.CaseRequestType.Modified,
+                                    CreateJobCard = cc.CaseRequestType.CreateJobCard,
+                                    JobCardTypeId = cc.CaseRequestType.JobCardTypeId
+                                }).Distinct().OrderBy(c => c.SortId).ToListAsync();
+
+        return shortDescriptions;
+    }
+
+    public async Task<IEnumerable<CRMCaseChannel>> GetCRMCaseClassificationChannelsAsync(CancellationToken token = default)
+    {
+        var channels = await (from cc in _context.CRMCaseClassifications.Include(c => c.CaseChannel)
+
+                                       select new CRMCaseChannel
+                                       {
+                                           Id = cc.CaseChannel.Id,
+                                           Code = cc.CaseChannel.Code,
+                                           Description = cc.CaseChannel.Description,
+                                           SortId = cc.CaseChannel.SortId,
+                                           ViewTemplate = cc.CaseChannel.ViewTemplate,
+                                           IsActive = cc.CaseChannel.IsActive,
+                                           Created = cc.CaseChannel.Created,
+                                           CreatedBy = cc.CaseChannel.CreatedBy,
+                                           Modified = cc.CaseChannel.Modified,
+                                           DefaultCRMTeamId = cc.CaseChannel.DefaultCRMTeamId
+                                       }).Distinct().OrderBy(c => c.SortId).ToListAsync();
+
+        return channels;
+    }
 }
