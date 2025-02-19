@@ -66,6 +66,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                 Comment = caseAssgnInput.Comment,
                 Created = DateTimeOffset.Now,
                 CreatedBy = caseAssgnInput.CreatedBy,
+                AssignedToUserId = caseAssgnInput.AssignToUserId,
                 IsDeleted = false
             };
 
@@ -122,6 +123,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                             Created = DateTimeOffset.Now,
                             CreatedBy = caseAssgnInput.CreatedBy,
                             Modified = DateTimeOffset.Now,
+                            AssignedToId = caseAssgnInput.AssignToUserId,
                             ModifiedBy = caseAssgnInput.CreatedBy,
                         };
 
@@ -189,6 +191,7 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                             CreatedBy = caseAssgnInput.CreatedBy,
                             Modified = DateTimeOffset.Now,
                             ModifiedBy = caseAssgnInput.CreatedBy,
+                            AssignedToId = caseAssgnInput.AssignToUserId,
                         };
 
                         jobCard.AssignedToId = caseAssgnInput.AssignToUserId;
