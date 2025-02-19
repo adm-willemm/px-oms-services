@@ -572,4 +572,10 @@ public interface IRetailerUtilityService
 
     Task<IEnumerable<CRMCaseClassification>> GetCRMCaseClassificationByFilterAsync(GetCRMCaseClassificationFilter filter, CancellationToken token = default);
 
+    Task<IEnumerable<CRMCaseCategory>> GetCRMCaseClassificationRootCausesAsync(CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseRequestType>> GetCRMCaseClassificationShortDescriptionsAsync(CancellationToken token = default);
+
+    Task<IEnumerable<CRMCaseChannel>> GetCRMCaseClassificationChannelsAsync(CancellationToken token = default);
+
 }
