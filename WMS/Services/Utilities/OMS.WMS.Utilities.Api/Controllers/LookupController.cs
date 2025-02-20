@@ -1567,21 +1567,21 @@ public class LookupController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
-    [HttpPost, Route("GetCRMCaseClassificationShortDescriptions")]
+    [HttpGet, Route("GetCRMCaseClassificationShortDescriptions")]
     public async Task<IActionResult> GetCRMCaseClassificationShortDescriptions(CancellationToken token = default)
     {
         var response = await _mediator.Send(new GetCRMCaseClassificationShortDescriptionsQuery(), token);
         return StatusCode(response.ResponseCode, response);
     }
 
-    [HttpPost, Route("GetCRMCaseClassificationChannels")]
+    [HttpGet, Route("GetCRMCaseClassificationChannels")]
     public async Task<IActionResult> GetCRMCaseClassificationChannels(CancellationToken token = default)
     {
         var response = await _mediator.Send(new GetCRMCaseClassificationChannelsQuery(), token);
         return StatusCode(response.ResponseCode, response);
     }
 
-    [HttpPost, Route("GetCRMCaseClassificationRootCauses")]
+    [HttpGet, Route("GetCRMCaseClassificationRootCauses")]
     public async Task<IActionResult> GetCRMCaseClassificationRootCauses(CancellationToken token = default)
     {
         var response = await _mediator.Send(new GetCRMCaseClassificationRootCausesQuery(), token);
