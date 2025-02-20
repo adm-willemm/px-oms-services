@@ -59,6 +59,18 @@ namespace OMS.WMS.Inventory.Api.Mapping
                 .NewConfig()
                 .PreserveReference(true);
 
+            TypeAdapterConfig<Order, OrderDto>
+                .NewConfig()
+                .PreserveReference(true);
+
+            TypeAdapterConfig<OrderItem, OrderItemDto>
+                .NewConfig()
+                .PreserveReference(true);
+
+            TypeAdapterConfig<OrderStatusDto, OrderStatus>
+                .NewConfig()
+                .PreserveReference(true);
+
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

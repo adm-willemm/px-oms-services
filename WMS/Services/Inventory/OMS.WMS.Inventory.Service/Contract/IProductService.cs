@@ -25,5 +25,7 @@ public interface IProductService
 
     Task<IEnumerable<Product>> GetChildProductsByParentId(Guid ParentProductId);
     Task<IEnumerable<Product>> GetParentProductsByChildId(Guid ChildProductId);
-    Task<Order> PlaceProductOrder(OrderRequest order); 
+    Task<Order> PlaceProductOrder(OrderRequest order);
+
+    Task<List<Order>> GetOrders();
 }

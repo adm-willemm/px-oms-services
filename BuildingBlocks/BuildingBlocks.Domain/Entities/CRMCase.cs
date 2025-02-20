@@ -97,6 +97,8 @@ public partial class CRMCase
 
     public bool IsCompleted { get; set; }
 
+    public string? CompanyContactPersonOther { get; set; }
+
     public virtual CRMCaseAssignedToTeam? CRMCaseAssignedToTeam { get; set; }
 
     public virtual CRMCaseAssignedToUser? CRMCaseAssignedToUser { get; set; }

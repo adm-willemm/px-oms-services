@@ -317,4 +317,9 @@ public class ProductService : IProductService
     {
         return _context.Products.Where(a => a.ExternalCode == externalCode).FirstOrDefault().Id;
     }
+
+    public async Task<List<Order>> GetOrders()
+    {
+        return await _context.Orders.Include(a => a.OrderItems).Include(b => b.OrderStatus).ToListAsync();
+    }
 }

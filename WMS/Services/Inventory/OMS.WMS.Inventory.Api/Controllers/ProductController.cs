@@ -174,6 +174,14 @@ namespace OMS.WMS.Inventory.Api.Controllers
         {
             var data = await _mediator.Send(new PlaceProductOrderCommand(request));            
             return StatusCode(StatusCodes.Status200OK, data.ResponseData);
-        }        
+        }
+
+        [HttpGet("GetOrders")]
+        [ApiKey]
+        public async Task<IActionResult> GetOrders()
+        {
+            var data = await _mediator.Send(new GetOrdersQuery());
+            return StatusCode(StatusCodes.Status200OK, data);
+        }
     }
 }

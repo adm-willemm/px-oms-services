@@ -708,6 +708,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasDefaultValueSql("('')");
             entity.Property(e => e.CRMCaseRequestTypeOther).HasMaxLength(100);
             entity.Property(e => e.CRMCaseResolutionTypeOther).HasMaxLength(50);
+            entity.Property(e => e.CompanyContactPersonOther).HasMaxLength(100);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.CustReferenceNo)
                 .HasMaxLength(50)
@@ -2532,10 +2533,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.GPSCoOrdinates)
                 .HasMaxLength(100)
                 .HasDefaultValueSql("('')");
-            entity.Property(e => e.ProblemDescription).HasMaxLength(150);
-            entity.Property(e => e.ProblemDetail).HasMaxLength(300);
             entity.Property(e => e.ProblemShortDescription)
-                .HasMaxLength(10)
+                .HasMaxLength(150)
                 .IsFixedLength();
             entity.Property(e => e.ReferenceNo).HasMaxLength(50);
             entity.Property(e => e.RetailerId).HasMaxLength(50);

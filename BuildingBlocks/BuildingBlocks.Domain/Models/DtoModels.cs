@@ -538,7 +538,7 @@ public class CRMCaseDto : BaseDtoType<CRMCaseDto, Entities.CRMCase>
     public string? ReportedByFullName { get; set; }
 
     public string? ReportedByContactNumber { get; set; }
-
+    public string? CompanyContactPersonOther { get; set; }
     public Guid? RegionId { get; set; }
     public bool IsResolved { get; set; }
     public bool IsCallCenterCRMCase { get; set; }
@@ -2924,7 +2924,7 @@ public class OrderItemDto : BaseDtoType<OrderItemDto, OrderItem>
 
     public DateTimeOffset Created { get; set; }
 
-    public Guid CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
 
     public DateTimeOffset? Modified { get; set; }
 
@@ -2937,7 +2937,7 @@ public class OrderItemDto : BaseDtoType<OrderItemDto, OrderItem>
     public virtual ProductDto Product { get; set; } = null!;
 }
 
-public class OrderStatusDto:BaseDtoType<OrderStatusDto, OrderStatus>
+public class OrderStatusDto: BaseDtoReferenceType<OrderStatusDto, OrderStatus>
 {
     public int Id { get; set; }
 
@@ -2947,11 +2947,12 @@ public class OrderStatusDto:BaseDtoType<OrderStatusDto, OrderStatus>
 
     public DateTimeOffset Created { get; set; }
 
-    public Guid CreatedBy { get; set; }
+    public Guid? CreatedBy { get; set; }
 
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
 
+    [JsonIgnore]
     public virtual ICollection<OrderDto> Orders { get; } = new List<OrderDto>();
 }
