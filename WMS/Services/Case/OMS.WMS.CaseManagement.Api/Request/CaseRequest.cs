@@ -73,6 +73,8 @@ public record CreateCaseRequest
     public Guid? RegionId { get; set; }
 
     public bool IsCallCenterCRMCase { get; set; }
+
+    public string? CompanyContactPersonOther { get; set; }
 }
 
 public record UpdateCaseRequest
@@ -123,6 +125,8 @@ public record UpdateCaseRequest
     public Guid? RegionId { get; set; }
 
     public bool IsCallCenterCRMCase { get; set; }
+
+    public string? CompanyContactPersonOther { get; set; }
 }
 
 public record DeleteCaseRequest
