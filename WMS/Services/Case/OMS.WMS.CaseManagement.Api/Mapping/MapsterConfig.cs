@@ -23,7 +23,9 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                 .Map(dest => dest.CRMCaseTypeId, src => src.CaseTypeId)
                 .Map(dest => dest.CRMCaseProblemReasonOther, src => src.CaseProblemReasonOther)
                 .Map(dest => dest.CRMCaseProblemTypeOther, src => src.CaseProblemTypeOther)
-                .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther);
+                .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther)
+                .Map(dest => dest.IsCallCenterCRMCase, src => src.IsCallCenterCRMCase)
+                .Map(dest => dest.CompanyContactPersonOther, src => src.CompanyContactPersonOther);
 
             TypeAdapterConfig<UpdateCaseInputModel, CRMCase>
                 .NewConfig()
@@ -38,7 +40,9 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                 .Map(dest => dest.CRMCaseTypeId, src => src.CaseTypeId)
                 .Map(dest => dest.CRMCaseProblemReasonOther, src => src.CaseProblemReasonOther)
                 .Map(dest => dest.CRMCaseProblemTypeOther, src => src.CaseProblemTypeOther)
-                .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther);
+                .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther)
+                .Map(dest => dest.IsCallCenterCRMCase, src => src.IsCallCenterCRMCase)
+                .Map(dest => dest.CompanyContactPersonOther, src => src.CompanyContactPersonOther);
 
             TypeAdapterConfig<DeleteCaseInputModel, CRMCase>
                   .NewConfig()
