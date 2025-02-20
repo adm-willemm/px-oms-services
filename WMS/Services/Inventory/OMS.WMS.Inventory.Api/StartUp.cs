@@ -87,9 +87,7 @@ public class StartUp
         services.AddSingleton<IReportManager, ReportManager>();
 
         services.AddValidationServiceFactory();
-        services.AddValidationExceptionHandler();
-
-        services.RegisterMapsterConfiguration();
+        services.AddValidationExceptionHandler();        
 
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         services.AddEndpointsApiExplorer();
@@ -138,6 +136,7 @@ public class StartUp
             options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
         });
 
+        services.RegisterMapsterConfiguration();
         services.AddRouting(opt => opt.LowercaseUrls = true);
         services.AddHealthChecks();
     }
