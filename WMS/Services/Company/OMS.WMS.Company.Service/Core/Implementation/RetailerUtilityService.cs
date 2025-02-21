@@ -2,6 +2,7 @@
 using BuildingBlocks.Domain.Filters;
 using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
 using System.Linq.Expressions;
@@ -3571,5 +3572,30 @@ public class RetailerUtilityService : IRetailerUtilityService
                                        }).Distinct().OrderBy(c => c.SortId).ToListAsync();
 
         return channels;
+    }
+
+    public async Task<IEnumerable<CRMCaseRequestType>> GetCRMCaseClassificationShortDescriptionsIncludingInternalAsync(CancellationToken token = default)
+    {
+        var internalShortDescriptions = await _context.CRMCaseRequestTypes.Where(c => c.Internal).OrderBy(c => c.SortId).ToListAsync();
+
+        var shortDescriptionsClassification = await (from cc in _context.CRMCaseClassifications.Include(c => c.CaseRequestType)
+                                       select new CRMCaseRequestType
+                                       {
+                                           Id = cc.CaseRequestType.Id,
+                                           Code = cc.CaseRequestType.Code,
+                                           Description = cc.CaseRequestType.Description,
+                                           SortId = cc.CaseRequestType.SortId,
+                                           IsActive = cc.CaseRequestType.IsActive,
+                                           Created = cc.CaseRequestType.Created,
+                                           CreatedBy = cc.CaseRequestType.CreatedBy,
+                                           Modified = cc.CaseRequestType.Modified,
+                                           CreateJobCard = cc.CaseRequestType.CreateJobCard,
+                                           JobCardTypeId = cc.CaseRequestType.JobCardTypeId
+                                       }).Distinct().OrderBy(c => c.SortId).ToListAsync();
+
+
+        var shortDescriptions = internalShortDescriptions.ToList().Union(shortDescriptionsClassification.ToList()).ToList();
+
+        return shortDescriptions;
     }
 }

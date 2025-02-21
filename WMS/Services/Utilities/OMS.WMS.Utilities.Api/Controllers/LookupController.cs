@@ -1588,4 +1588,10 @@ public class LookupController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
+    [HttpGet, Route("GetCRMCaseClassificationShortDescriptionsIncludingInternal")]
+    public async Task<IActionResult> GetCRMCaseClassificationShortDescriptionsIncludingInternal(CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetCRMCaseClassificationShortDescriptionsIncludingInternalQuery(), token);
+        return StatusCode(response.ResponseCode, response);
+    }
 }
