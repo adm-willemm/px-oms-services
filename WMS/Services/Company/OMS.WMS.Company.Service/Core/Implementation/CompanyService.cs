@@ -521,6 +521,8 @@ public class CompanyService : ICompanyService
             predicate = predicate.And(e => filter.CompanyId.Contains(e.Id));
         }
 
+        predicate = predicate.And(e => e.ContextId != (int)CompanyContextIdFilter.Lead);
+
         if (filter.ContextId.HasValue && filter.ContextId.Value != null)
         {
             predicate = predicate.And(e => e.ContextId == filter.ContextId.Value);
