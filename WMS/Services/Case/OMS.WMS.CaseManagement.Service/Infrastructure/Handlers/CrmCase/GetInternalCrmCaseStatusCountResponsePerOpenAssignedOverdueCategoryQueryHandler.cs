@@ -11,7 +11,7 @@ public class GetInternalCrmCaseStatusCountResponsePerOpenAssignedOverdueCategory
 
     public async Task<OMSResponse> Handle(GetInternalCrmCaseStatusCountResponsePerOpenAssignedOverdueCategoryQuery query, CancellationToken cancellationToken)
     {
-        var data = await _crmCaseService.GetInternalCrmCaseStatusCountResponsePerOpenAssignedOverdueCategoryAsync();
+        var data = await _crmCaseService.GetInternalV2CrmCaseStatusCountResponsePerOpenAssignedOverdueCategoryAsync();
         return OMSResponse.CustomExistsResponse(data);
     }
 }
