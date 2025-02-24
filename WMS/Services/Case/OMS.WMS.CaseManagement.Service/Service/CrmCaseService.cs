@@ -12,10 +12,12 @@ using OMS.WMS.CaseManagement.Service.Filters;
 using OMS.WMS.Data;
 using OMS.WMS.Email.Service.Core.Interfaces;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Intrinsics.Arm;
 
 namespace OMS.WMS.CaseManagement.Service.Service;
 
@@ -1074,6 +1076,23 @@ public sealed class CRMCaseService : ICRMCaseService
                             {
                                 Region = reg,
                                 AssignedCount = (_context.CRMCases.Where(c => ((c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") && (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS")) && c.IsCallCenterCRMCase == false && c.RegionId == reg.Id && (c.CRMCaseAssignedToUser != null || c.CRMCaseAssignedToTeam != null)).Count()),
+                                OpenCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") && c.RegionId == reg.Id).Count()),
+                                NewCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "NW") && c.RegionId == reg.Id).Count()),
+                                OverdueCount = _context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") && c.RegionId == reg.Id && (c.Created.AddHours(72) > DateTimeOffset.Now)).Count(),
+                                ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" || c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id).Count())
+                            }).ToListAsync();
+
+        return result;
+    }
+
+    public async Task<List<CrmCaseStatusCountResponse>> GetInternalV2CrmCaseStatusCountResponsePerOpenAssignedOverdueCategoryAsync()
+    {
+        var result = await (from reg in _context.Regions.Where(c => c.IsPrimary && c.IsActive)
+                            orderby reg.SortId
+                            select new CrmCaseStatusCountResponse
+                            {
+                                Region = reg,
+                                AssignedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS") && c.RegionId == reg.Id).Count()),
                                 OpenCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") && c.RegionId == reg.Id).Count()),
                                 NewCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "NW") && c.RegionId == reg.Id).Count()),
                                 OverdueCount = _context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") && c.RegionId == reg.Id && (c.Created.AddHours(72) > DateTimeOffset.Now)).Count(),

@@ -33,7 +33,9 @@ public interface ICRMCaseService
     Task<List<CrmCaseStatusCountResponse>> GetCrmCaseStatusCountResponsePerRegionAsync();
 
     Task<List<CrmCaseStatusCountResponse>> GetInternalCrmCaseStatusCountResponsePerOpenAssignedOverdueCategoryAsync();
-    
+
+    Task<List<CrmCaseStatusCountResponse>> GetInternalV2CrmCaseStatusCountResponsePerOpenAssignedOverdueCategoryAsync();
+
     #endregion
 
 }
