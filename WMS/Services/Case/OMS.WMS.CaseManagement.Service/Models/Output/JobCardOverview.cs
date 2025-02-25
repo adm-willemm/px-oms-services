@@ -22,4 +22,6 @@ public record JobCardOverview
 
     public List<JobCardOverviewDocument> JobCardOverviewDocuments { get; set; } = new List<JobCardOverviewDocument>();
 
+    public string UOM { get; set; } = "KM";
+
 }
