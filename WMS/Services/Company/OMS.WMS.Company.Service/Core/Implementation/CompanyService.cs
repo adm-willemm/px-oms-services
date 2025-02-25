@@ -506,10 +506,13 @@ public class CompanyService : ICompanyService
     }
     private static Expression<Func<Company, bool>> BuildFilterParams(GetCompaniesFilter filter)
     {
-        if (filter == null || !filter.MustApplyFilter())
-            return null;
-
         Expression<Func<Company, bool>> predicate = e => true;
+
+        if (filter == null || !filter.MustApplyFilter())
+        {
+            predicate = predicate.And(e => e.ContextId != (int)CompanyContextIdFilter.Lead);
+            return predicate;
+        }
 
         if (!filter.CurrentUserId.Equals(Guid.Empty))
         {
