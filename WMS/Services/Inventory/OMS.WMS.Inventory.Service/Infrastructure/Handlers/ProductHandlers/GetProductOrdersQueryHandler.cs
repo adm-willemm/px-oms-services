@@ -8,20 +8,20 @@ using System.Threading.Tasks;
 
 namespace OMS.WMS.Inventory.Service.Infrastructure.Handlers.ProductHandlers
 {
-    public class GetOrdersQueryHandler : IRequestHandler<GetOrdersQuery, List<OrderDto>>
+    public class GetProdutcListQueryHandler : IRequestHandler<GetProdutcListQuery, List<ProductDto>>
     {
         IProductService _productService;
-        public GetOrdersQueryHandler(IProductService productService)
+        public GetProdutcListQueryHandler(IProductService productService)
         {
             _productService = productService;
         }
 
-        async Task<List<OrderDto>> IRequestHandler<GetOrdersQuery, List<OrderDto>>.Handle(GetOrdersQuery request, CancellationToken cancellationToken)
+        async Task<List<ProductDto>> IRequestHandler<GetProdutcListQuery, List<ProductDto>>.Handle(GetProdutcListQuery request, CancellationToken cancellationToken)
         {
             try
             {
-                var data = await _productService.GetOrders();
-                return data.Adapt<List<OrderDto>>();
+                var data = await _productService.GetProductList();               
+                return data.Adapt<List<ProductDto>>();
             }
             catch(Exception ex)
             {

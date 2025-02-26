@@ -2,7 +2,7 @@
 
 namespace OMS.WMS.Inventory.Service.Infrastructure.Queries.ProductQueries
 {
-    public record GetOrdersQuery : IRequest<List<OrderDto>>
+    public record GetProdutcListQuery() : IRequest<List<ProductDto>>
     {
     }
 }

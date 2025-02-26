@@ -5,6 +5,7 @@ namespace OMS.WMS.Inventory.Api.Mapping
 {
     using BuildingBlocks.Domain.Entities;
     using BuildingBlocks.Domain.Models;
+    using OMS.WMS.Inventory.Api.Models;
     using OMS.WMS.Uom.Api.Request;
 
     public static class MapsterConfig
@@ -50,6 +51,12 @@ namespace OMS.WMS.Inventory.Api.Mapping
             TypeAdapterConfig<Product, ProductDto>
                 .NewConfig()
                 .PreserveReference(true);
+
+            TypeAdapterConfig<ProductDto, WinsProdListResponseModel>
+                .NewConfig()
+                .Map(dest => dest.Active, src => src.IsActive)
+                .Map(dest => dest.Code, src => src.ExternalCode)
+                .Map(dest => dest.Description, src => src.Description);
 
             TypeAdapterConfig<UOM, UOMDto>
                 .NewConfig()

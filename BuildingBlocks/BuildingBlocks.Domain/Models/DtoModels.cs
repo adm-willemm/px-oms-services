@@ -1271,6 +1271,7 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     public int? mig_prod_id { get; set; }
 
     public bool IsAsset { get; set; }
+    public string ExternalCode { get; set; }
 
     [JsonIgnore]
     public IList<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
