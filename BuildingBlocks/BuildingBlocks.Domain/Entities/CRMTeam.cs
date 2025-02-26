@@ -29,5 +29,7 @@ public partial class CRMTeam
 
     public virtual ICollection<DailyStartEndTime> DailyStartEndTimes { get; } = new List<DailyStartEndTime>();
 
+    public virtual ICollection<StockAudit> StockAudits { get; } = new List<StockAudit>();
+
     public virtual ICollection<Person> People { get; } = new List<Person>();
 }
