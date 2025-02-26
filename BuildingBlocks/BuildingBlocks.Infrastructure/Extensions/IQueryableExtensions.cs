@@ -755,5 +755,22 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.JobCard).AsNoTracking()
                         .Include(r => r.Document).AsNoTracking();
         }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<StockAudit> ExtendStockAuditIncludes(this IQueryable<StockAudit> query)
+        {
+            var wer = query.ExtendOrderBy(e => e.Created);
+            return query.Include(c => c.StockAuditStatus)
+                        .Include(c => c.StockAuditType)
+                        .Include(c => c.AssignedTo)
+                        .Include(c => c.CRMTeam)
+                        .Include(c => c.Warehouse)
+                        .Include(c => c.StockAuditItems);
+        }
     }
 }

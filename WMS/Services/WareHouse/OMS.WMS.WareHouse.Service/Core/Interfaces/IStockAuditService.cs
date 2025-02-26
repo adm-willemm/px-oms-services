@@ -1,0 +1,23 @@
+﻿
+using BuildingBlocks.Domain.Filters;
+using System.Collections.Generic;
+using Entities = BuildingBlocks.Domain.Entities;
+using Models = BuildingBlocks.Domain.Models;
+
+namespace OMS.WMS.WareHouse.Service.Core.Interfaces;
+
+public interface IStockAuditService
+{
+    Task<PageData<Entities.StockAudit>> GetAllStockAudits(Models.PaginationModel paginationModel, GetStockAuditsFilter stockAuditFilter);
+    Task<IEnumerable<Entities.StockAuditItem>> GetStockAuditItemsByStockAuditId(Guid stockAuditId);
+    Task<bool> UpdateStockAudit(Entities.StockAudit stockAudit);
+    Task<Entities.StockAudit> GetStockAuditById(Guid id);
+    Task<Entities.StockAudit> CreateStockAudit(Entities.StockAudit stockAudit);
+
+    Task<Entities.StockAuditItem> CreateStockAuditItem(Entities.StockAuditItem stockAuditItem);
+
+    Task<bool> UpdateStockAuditItem(Entities.StockAuditItem stockAuditItem);
+
+    Task<Entities.StockAuditItem> GetStockAuditItemById(Guid id);
+
+}
