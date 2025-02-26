@@ -580,4 +580,20 @@ public interface IRetailerUtilityService
 
     Task<IEnumerable<CRMCaseRequestType>> GetCRMCaseClassificationShortDescriptionsIncludingInternalAsync(CancellationToken token = default);
 
+    Task<StockAuditType> GetStockAuditTypeById(int Id, CancellationToken token = default);
+
+    Task<StockAuditType> GetStockAuditTypeByCode(string code, CancellationToken token = default);
+
+    Task<StockAuditType> GetStockAuditTypeByDescription(string description, CancellationToken token = default);
+
+    Task<IEnumerable<StockAuditType>> GetAllStockAuditType(CancellationToken token = default);
+
+    Task<StockAuditStatus> GetStockAuditStatusById(int Id, CancellationToken token = default);
+
+    Task<StockAuditStatus> GetStockAuditStatusByCode(string code, CancellationToken token = default);
+
+    Task<StockAuditStatus> GetStockAuditStatusByDescription(string description, CancellationToken token = default);
+
+    Task<IEnumerable<StockAuditStatus>> GetAllStockAuditStatus(CancellationToken token = default);
+
 }
