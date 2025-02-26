@@ -226,8 +226,8 @@ public class ProductService : IProductService
     {
         var parentProduct = await _productRepository.GetOneAsync(c => c.Id == ParentProductId);
         var childProduct = await _productRepository.GetOneAsync(c => c.Id == ChildProductId);
-        
-        if(parentProduct.IsComposite)
+
+        if (parentProduct.IsComposite)
             parentProduct.ChildProducts.Add(childProduct);
 
         var result = await _productRepository.UpdateEntityAsync(parentProduct);
@@ -240,7 +240,7 @@ public class ProductService : IProductService
         var parentProduct = await _productRepository.GetOneAsync(c => c.Id == ParentProductId);
 
         if (parentProduct.IsComposite)
-        childProduct.ParentProducts.Add(parentProduct);
+            childProduct.ParentProducts.Add(parentProduct);
 
         var result = await _productRepository.UpdateEntityAsync(childProduct);
         return result.GetSpUpdateResponse<Product>();
@@ -284,7 +284,7 @@ public class ProductService : IProductService
 
         newOrder.OrderItems = new List<OrderItem>();
 
-        foreach(var item in order.Items)
+        foreach (var item in order.Items)
         {
             Guid productId = GetProductByExternalCode(item.ExternalCode);
 
@@ -296,16 +296,16 @@ public class ProductService : IProductService
                 ProductId = productId
             };
             newOrder.OrderItems.Add(orderItem);
-        }        
+        }
         _context.Orders.Add(newOrder);
         await _context.SaveChangesAsync();
         newOrder = await GetOrder(newOrder.Id);
-        return newOrder;        
+        return newOrder;
     }
 
     public async Task<Order> GetOrder(Guid orderId)
     {
-        var query = from a in _context.Orders.Include("OrderStatus")                    
+        var query = from a in _context.Orders.Include("OrderStatus")
                     join c in _context.OrderStatuses on a.OrderStatusId equals c.Id
                     where a.Id == orderId
                     select a;
@@ -321,5 +321,11 @@ public class ProductService : IProductService
     public async Task<List<Order>> GetOrders()
     {
         return await _context.Orders.Include(a => a.OrderItems).Include(b => b.OrderStatus).ToListAsync();
+    }
+
+    public async Task<List<Product>> GetProductList()
+    {
+        var result = await _context.Products.Where(a => a.IsActive == true && a.ExternalCode != "" && a.ExternalCode != null).ToListAsync();
+        return result;
     }
 }

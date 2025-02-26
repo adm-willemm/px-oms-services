@@ -168,7 +168,7 @@ namespace OMS.WMS.Inventory.Api.Controllers
             return StatusCode(data.ResponseCode, data);
         }
         
-        [HttpPost("OrderConsumables")]
+        [HttpPut("OrderConsumables")]
         [ApiKey]
         public async Task<IActionResult> OrderConsumables([FromBody] Service.Models.OrderRequest request)
         {
@@ -176,12 +176,13 @@ namespace OMS.WMS.Inventory.Api.Controllers
             return StatusCode(StatusCodes.Status200OK, data.ResponseData);
         }
 
-        [HttpGet("GetOrders")]
+        [HttpGet("GetProductList")]
         [ApiKey]
-        public async Task<IActionResult> GetOrders()
+        public async Task<IActionResult> GetProductList()
         {
-            var data = await _mediator.Send(new GetOrdersQuery());
-            return StatusCode(StatusCodes.Status200OK, data);
+            var data = await _mediator.Send(new GetProdutcListQuery());
+            var result = data.Adapt<List<WinsProdListResponseModel>>();
+            return StatusCode(StatusCodes.Status200OK, result);
         }
     }
 }

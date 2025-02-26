@@ -28,4 +28,6 @@ public interface IProductService
     Task<Order> PlaceProductOrder(OrderRequest order);
 
     Task<List<Order>> GetOrders();
+
+    Task<List<Product>> GetProductList();
 }
