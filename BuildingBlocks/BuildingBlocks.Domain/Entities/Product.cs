@@ -41,6 +41,8 @@ public partial class Product
 
     public bool IsActive { get; set; }
 
+    public bool IsAsset { get; set; }
+
     public DateTimeOffset Created { get; set; }
 
     public Guid CreatedBy { get; set; }

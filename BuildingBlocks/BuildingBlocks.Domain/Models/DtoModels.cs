@@ -939,8 +939,7 @@ public class InventoryDto : BaseDtoType<InventoryDto, Entities.Inventory>
     public int MinStockLevel { get; set; }
     public int MaxStockLevel { get; set; }
     public int ReOrderLevel { get; set; }
-    public bool IsDiscontinued { get; set; }
-    public bool IsAsset { get; set; }
+    public bool IsDiscontinued { get; set; }    
 
     [JsonIgnore]
     public InventoryBarcodeDto? InventoryBarcode { get; set; }
@@ -1270,6 +1269,8 @@ public class ProductDto : BaseDtoType<ProductDto, Entities.Product>
     public bool EnforceUniqueness { get; set; }
     public bool IsDiscontinued { get; set; }
     public int? mig_prod_id { get; set; }
+
+    public bool IsAsset { get; set; }
 
     [JsonIgnore]
     public IList<InventoryDto> Inventories { get; set; } = new List<InventoryDto>();
