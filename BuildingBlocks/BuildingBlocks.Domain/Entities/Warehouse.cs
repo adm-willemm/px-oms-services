@@ -77,6 +77,8 @@ public partial class Warehouse
 
     public virtual Region? Region { get; set; }
 
+    public virtual ICollection<StockAudit> StockAudits { get; } = new List<StockAudit>();
+
     public virtual ICollection<StockTake> StockTakes { get; } = new List<StockTake>();
 
     public virtual ICollection<StockTicketApprovalEvidence> StockTicketApprovalEvidences { get; } = new List<StockTicketApprovalEvidence>();

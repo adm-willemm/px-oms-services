@@ -71,6 +71,8 @@ public partial class Product
 
     public virtual ProductType ProductType { get; set; } = null!;
 
+    public virtual ICollection<StockAuditItem> StockAuditItems { get; } = new List<StockAuditItem>();
+
     public virtual Supplier Supplier { get; set; } = null!;
 
     public virtual ICollection<Barcode> Barcodes { get; } = new List<Barcode>();

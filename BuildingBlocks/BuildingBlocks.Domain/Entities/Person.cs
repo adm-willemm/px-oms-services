@@ -93,6 +93,12 @@ public partial class Person
 
     public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
 
+    public virtual ICollection<StockAuditStatusChange1> StockAuditStatusChange1s { get; } = new List<StockAuditStatusChange1>();
+
+    public virtual ICollection<StockAuditStatusChange> StockAuditStatusChanges { get; } = new List<StockAuditStatusChange>();
+
+    public virtual ICollection<StockAudit> StockAudits { get; } = new List<StockAudit>();
+
     public virtual ICollection<StockTicketApprovalEvidence> StockTicketApprovalEvidences { get; } = new List<StockTicketApprovalEvidence>();
 
     public virtual Title Title { get; set; } = null!;

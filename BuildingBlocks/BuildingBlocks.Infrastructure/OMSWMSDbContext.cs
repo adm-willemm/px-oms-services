@@ -3593,6 +3593,104 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<StockAudit>(entity =>
+        {
+            entity.ToTable("StockAudit", "wms");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.RetailerId).HasMaxLength(50);
+
+            entity.HasOne(d => d.AssignedTo).WithMany(p => p.StockAudits)
+                .HasForeignKey(d => d.AssignedToId)
+                .HasConstraintName("FK_StockAudit_Person");
+
+            entity.HasOne(d => d.CRMTeam).WithMany(p => p.StockAudits)
+                .HasForeignKey(d => d.CRMTeamId)
+                .HasConstraintName("FK_StockAudit_CRMTeam");
+
+            entity.HasOne(d => d.StockAuditStatus).WithMany(p => p.StockAudits)
+                .HasForeignKey(d => d.StockAuditStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockAudit_StockAuditStatus");
+
+            entity.HasOne(d => d.StockAuditType).WithMany(p => p.StockAudits)
+                .HasForeignKey(d => d.StockAuditTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockAudit_StockAuditType");
+
+            entity.HasOne(d => d.Warehouse).WithMany(p => p.StockAudits)
+                .HasForeignKey(d => d.WarehouseId)
+                .HasConstraintName("FK_StockAudit_Warehouse");
+        });
+
+        modelBuilder.Entity<StockAuditItem>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_StockAutiItem");
+
+            entity.ToTable("StockAuditItem", "wms");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.SerialNumber).HasMaxLength(150);
+
+            entity.HasOne(d => d.Product).WithMany(p => p.StockAuditItems)
+                .HasForeignKey(d => d.ProductId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockAuditItem_Product");
+
+            entity.HasOne(d => d.StockAudit).WithMany(p => p.StockAuditItems)
+                .HasForeignKey(d => d.StockAuditId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockAutiItem_StockAudit");
+        });
+
+        modelBuilder.Entity<StockAuditStatus>(entity =>
+        {
+            entity.ToTable("StockAuditStatus", "wms");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+        });
+
+        modelBuilder.Entity<StockAuditStatusChange>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_StockAuditStatusChange_1");
+
+            entity.ToTable("StockAuditStatusChange", "crm");
+
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+
+            entity.HasOne(d => d.AssignedTo).WithMany(p => p.StockAuditStatusChanges)
+                .HasForeignKey(d => d.AssignedToId)
+                .HasConstraintName("FK_StockAuditStatusChange_Person");
+        });
+
+        modelBuilder.Entity<StockAuditStatusChange1>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_StockAuditStatusChange_1");
+
+            entity.ToTable("StockAuditStatusChange", "wms");
+
+            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
+            entity.Property(e => e.GPSCoOrdinates).HasMaxLength(100);
+
+            entity.HasOne(d => d.AssignedTo).WithMany(p => p.StockAuditStatusChange1s)
+                .HasForeignKey(d => d.AssignedToId)
+                .HasConstraintName("FK_StockAuditStatusChange_Person");
+
+            entity.HasOne(d => d.StockAuditStatus).WithMany(p => p.StockAuditStatusChange1s)
+                .HasForeignKey(d => d.StockAuditStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockAuditStatusChange_StockAuditStatus");
+        });
+
+        modelBuilder.Entity<StockAuditType>(entity =>
+        {
+            entity.ToTable("StockAuditType", "wms");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(100);
+        });
+
         modelBuilder.Entity<StockTake>(entity =>
         {
             entity.ToTable("StockTake", "wms");
