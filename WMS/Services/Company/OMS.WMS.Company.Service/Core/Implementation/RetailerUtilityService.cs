@@ -3616,7 +3616,7 @@ public class RetailerUtilityService : IRetailerUtilityService
 
     public async Task<IEnumerable<StockAuditType>> GetAllStockAuditType(CancellationToken token = default)
     {
-        return await _context.StockAuditTypes.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+        return await _context.StockAuditTypes.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
     }
 
     public async Task<StockAuditStatus> GetStockAuditStatusById(int Id, CancellationToken token = default)
@@ -3636,6 +3636,6 @@ public class RetailerUtilityService : IRetailerUtilityService
 
     public async Task<IEnumerable<StockAuditStatus>> GetAllStockAuditStatus(CancellationToken token = default)
     {
-        return await _context.StockAuditStatuses.AsNoTracking().OrderBy(c => c.Description).ToListAsync();
+        return await _context.StockAuditStatuses.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
     }
 }
