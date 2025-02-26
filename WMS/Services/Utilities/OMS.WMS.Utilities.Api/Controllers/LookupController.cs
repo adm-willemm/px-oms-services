@@ -1594,4 +1594,60 @@ public class LookupController : ControllerBase
         var response = await _mediator.Send(new GetCRMCaseClassificationShortDescriptionsIncludingInternalQuery(), token);
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpGet, Route("GetAllStockAuditType")]
+    public async Task<IActionResult> GetAllStockAuditType()
+    {
+        var response = await _mediator.Send(new GetAllStockAuditTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetStockAuditTypeById/{Id}")]
+    public async Task<IActionResult> GetStockAuditTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetStockAuditTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetStockAuditTypeByCode/{Code}")]
+    public async Task<IActionResult> GetStockAuditTypeByCode(string Code)
+    {
+        var response = await _mediator.Send(new GetStockAuditTypeByCodeQuery(Code));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetStockAuditTypeByDescription/{Description}")]
+    public async Task<IActionResult> GetStockAuditTypeByDescription(string Description)
+    {
+        var response = await _mediator.Send(new GetStockAuditTypeByDescriptionQuery(Description));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllStockAuditStatus")]
+    public async Task<IActionResult> GetAllStockAuditStatus()
+    {
+        var response = await _mediator.Send(new GetAllStockAuditStatusQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetStockAuditStatusById/{Id}")]
+    public async Task<IActionResult> GetStockAuditStatusById(int Id)
+    {
+        var response = await _mediator.Send(new GetStockAuditStatusByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetStockAuditStatusByCode/{Code}")]
+    public async Task<IActionResult> GetStockAuditStatusByCode(string Code)
+    {
+        var response = await _mediator.Send(new GetStockAuditStatusByCodeQuery(Code));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetStockAuditStatusByDescription/{Description}")]
+    public async Task<IActionResult> GetStockAuditStatusByDescription(string Description)
+    {
+        var response = await _mediator.Send(new GetStockAuditStatusByDescriptionQuery(Description));
+        return StatusCode(response.ResponseCode, response);
+    }
 }

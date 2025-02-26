@@ -3598,4 +3598,44 @@ public class RetailerUtilityService : IRetailerUtilityService
 
         return shortDescriptions;
     }
+
+    public async Task<StockAuditType> GetStockAuditTypeById(int Id, CancellationToken token = default)
+    {
+        return await _context.StockAuditTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
+    }
+
+    public async Task<StockAuditType> GetStockAuditTypeByCode(string code, CancellationToken token = default)
+    {
+        return await _context.StockAuditTypes.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<StockAuditType> GetStockAuditTypeByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.StockAuditTypes.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<IEnumerable<StockAuditType>> GetAllStockAuditType(CancellationToken token = default)
+    {
+        return await _context.StockAuditTypes.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
+    }
+
+    public async Task<StockAuditStatus> GetStockAuditStatusById(int Id, CancellationToken token = default)
+    {
+        return await _context.StockAuditStatuses.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
+    }
+
+    public async Task<StockAuditStatus> GetStockAuditStatusByCode(string code, CancellationToken token = default)
+    {
+        return await _context.StockAuditStatuses.AsNoTracking().Where(c => c.Code == code).FirstOrDefaultAsync();
+    }
+
+    public async Task<StockAuditStatus> GetStockAuditStatusByDescription(string description, CancellationToken token = default)
+    {
+        return await _context.StockAuditStatuses.AsNoTracking().Where(c => c.Description == description).FirstOrDefaultAsync();
+    }
+
+    public async Task<IEnumerable<StockAuditStatus>> GetAllStockAuditStatus(CancellationToken token = default)
+    {
+        return await _context.StockAuditStatuses.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
+    }
 }

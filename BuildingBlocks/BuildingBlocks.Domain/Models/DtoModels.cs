@@ -2956,3 +2956,13 @@ public class OrderStatusDto: BaseDtoReferenceType<OrderStatusDto, OrderStatus>
     [JsonIgnore]
     public virtual ICollection<OrderDto> Orders { get; } = new List<OrderDto>();
 }
+
+public class StockAuditStatusDto : BaseDtoReferenceType<StockAuditStatusDto, Entities.StockAuditStatus>
+{
+   
+}
+
+public class StockAuditTypeDto : BaseDtoReferenceType<StockAuditTypeDto, Entities.StockAuditType>
+{
+
+}
