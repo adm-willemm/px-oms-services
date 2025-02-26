@@ -93,8 +93,6 @@ public partial class Person
 
     public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
 
-    public virtual ICollection<StockAuditStatusChange1> StockAuditStatusChange1s { get; } = new List<StockAuditStatusChange1>();
-
     public virtual ICollection<StockAuditStatusChange> StockAuditStatusChanges { get; } = new List<StockAuditStatusChange>();
 
     public virtual ICollection<StockAudit> StockAudits { get; } = new List<StockAudit>();
@@ -109,7 +107,7 @@ public partial class Person
 
     public virtual ICollection<Company> Companies { get; } = new List<Company>();
 
-    public virtual ICollection<Company> PersonCompanyAccess { get; } = new List<Company>();
+    public virtual ICollection<Company> CompaniesNavigation { get; } = new List<Company>();
 
-    public virtual ICollection<Warehouse> PersonWarehouseAccess { get; } = new List<Warehouse>();
+    public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 }

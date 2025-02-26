@@ -21,7 +21,7 @@ public partial class StockAuditStatus
 
     public DateTimeOffset Created { get; set; }
 
-    public virtual ICollection<StockAuditStatusChange1> StockAuditStatusChange1s { get; } = new List<StockAuditStatusChange1>();
+    public virtual ICollection<StockAuditStatusChange> StockAuditStatusChanges { get; } = new List<StockAuditStatusChange>();
 
     public virtual ICollection<StockAudit> StockAudits { get; } = new List<StockAudit>();
 }

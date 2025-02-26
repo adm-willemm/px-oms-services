@@ -344,6 +344,16 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<StockAdjustmentReason> StockAdjustmentReasons { get; set; }
 
+    public virtual DbSet<StockAudit> StockAudits { get; set; }
+
+    public virtual DbSet<StockAuditItem> StockAuditItems { get; set; }
+
+    public virtual DbSet<StockAuditStatus> StockAuditStatuses { get; set; }
+
+    public virtual DbSet<StockAuditStatusChange> StockAuditStatusChanges { get; set; }
+
+    public virtual DbSet<StockAuditType> StockAuditTypes { get; set; }
+
     public virtual DbSet<StockTake> StockTakes { get; set; }
 
     public virtual DbSet<StockTakeApproval> StockTakeApprovals { get; set; }
@@ -3655,29 +3665,16 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.HasKey(e => e.Id).HasName("PK_StockAuditStatusChange_1");
 
-            entity.ToTable("StockAuditStatusChange", "crm");
-
-            entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
-
-            entity.HasOne(d => d.AssignedTo).WithMany(p => p.StockAuditStatusChanges)
-                .HasForeignKey(d => d.AssignedToId)
-                .HasConstraintName("FK_StockAuditStatusChange_Person");
-        });
-
-        modelBuilder.Entity<StockAuditStatusChange1>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK_StockAuditStatusChange_1");
-
             entity.ToTable("StockAuditStatusChange", "wms");
 
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.GPSCoOrdinates).HasMaxLength(100);
 
-            entity.HasOne(d => d.AssignedTo).WithMany(p => p.StockAuditStatusChange1s)
+            entity.HasOne(d => d.AssignedTo).WithMany(p => p.StockAuditStatusChanges)
                 .HasForeignKey(d => d.AssignedToId)
                 .HasConstraintName("FK_StockAuditStatusChange_Person");
 
-            entity.HasOne(d => d.StockAuditStatus).WithMany(p => p.StockAuditStatusChange1s)
+            entity.HasOne(d => d.StockAuditStatus).WithMany(p => p.StockAuditStatusChanges)
                 .HasForeignKey(d => d.StockAuditStatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_StockAuditStatusChange_StockAuditStatus");
@@ -4451,6 +4448,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
         });
+
         modelBuilder.Entity<vw_IDS_Person>(entity =>
         {
             //*****Updated Key to IDS_USR_SUB****

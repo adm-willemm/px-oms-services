@@ -15,6 +15,8 @@ public partial class StockAuditStatusChange
 
     public Guid? AssignedToId { get; set; }
 
+    public string? GPSCoOrdinates { get; set; }
+
     public DateTimeOffset Created { get; set; }
 
     public Guid CreatedBy { get; set; }
@@ -24,4 +26,6 @@ public partial class StockAuditStatusChange
     public Guid? ModifiedBy { get; set; }
 
     public virtual Person? AssignedTo { get; set; }
+
+    public virtual StockAuditStatus StockAuditStatus { get; set; } = null!;
 }
