@@ -107,7 +107,7 @@ public partial class Person
 
     public virtual ICollection<Company> Companies { get; } = new List<Company>();
 
-    public virtual ICollection<Company> CompaniesNavigation { get; } = new List<Company>();
+    public virtual ICollection<Company> PersonCompanyAccess { get; } = new List<Company>();
 
-    public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
+    public virtual ICollection<Warehouse> PersonWarehouseAccess { get; } = new List<Warehouse>();
 }
