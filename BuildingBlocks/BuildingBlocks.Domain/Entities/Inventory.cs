@@ -49,9 +49,7 @@ public partial class Inventory
 
     public int ReOrderLevel { get; set; }
 
-    public bool IsDiscontinued { get; set; }
-
-    public bool IsAsset { get; set; }
+    public bool IsDiscontinued { get; set; }    
 
     public bool IsDeleted { get; set; }
 
