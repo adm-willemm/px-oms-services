@@ -13,6 +13,8 @@ public partial class StockAuditStatus
 
     public int? SortId { get; set; }
 
+    public bool IsActive { get; set; }
+
     public Guid? ModifiedBy { get; set; }
 
     public DateTimeOffset? Modified { get; set; }
