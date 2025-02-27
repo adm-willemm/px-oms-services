@@ -4,6 +4,7 @@ using BuildingBlocks.Domain.Models.Response;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Warehouse.Data.Models.Requests;
+using OMS.WMS.Warehouse.Domain.Models.Requests;
 using OMS.WMS.WareHouse.Service.Commands.StockAudits;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Query.StockAudits;
@@ -100,6 +101,13 @@ public class StockAuditController : ControllerBase
     public async Task<IActionResult> UpdateStockAuditItem(StockAuditItemDto stockAuditItemDto)
     {
         var response = await _mediator.Send(new UpdateStockAuditItemCommand(stockAuditItemDto));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpPost, Route("CompleteStockAudit")]
+    public async Task<IActionResult> CompleteStockAudit([FromBody] CompleteStockAuditRequest request, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new CompleteStockAuditCommand(request), token);
         return StatusCode(response.ResponseCode, response);
     }
 }
