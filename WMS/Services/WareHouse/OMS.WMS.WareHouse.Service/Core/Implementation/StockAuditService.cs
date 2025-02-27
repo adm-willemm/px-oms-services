@@ -161,6 +161,10 @@ public class StockAuditService : IStockAuditService
 
     public async Task<StockAuditItem> CreateStockAuditItem(StockAuditItem model)
     {
+
+        if(await this.StockAuditItemAlreadyExists(model))
+            throw new InvalidDataException("Stock Audit Item already exists, insert failed!");
+
         model.Id = Guid.NewGuid();
         model.Created = DateTimeOffset.Now;
 
@@ -192,5 +196,30 @@ public class StockAuditService : IStockAuditService
     public async Task<StockAuditItem> GetStockAuditItemById(Guid id)
     {
         return await this.context.StockAuditItems.AsNoTracking().Where(c => c.Id == id).FirstOrDefaultAsync();
+    }
+
+    public async Task<bool> StockAuditItemAlreadyExists(StockAuditItem model)
+    {
+        bool exists = false;
+
+        var product = await this.context.Products.AsNoTracking().FirstOrDefaultAsync(c => c.Id == model.ProductId);
+
+        if (product.IsAsset)
+        {
+            var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == m.ProductId && m.SerialNumber == model.SerialNumber);
+            if (instance != null)
+            {
+                exists = true;
+            }
+        }
+        else
+        {
+            var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == m.ProductId);
+            if (instance != null)
+            {
+                exists = true;
+            }
+        }    
+        return exists;
     }
 }
