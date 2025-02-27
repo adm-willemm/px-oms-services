@@ -20,4 +20,6 @@ public interface IStockAuditService
 
     Task<Entities.StockAuditItem> GetStockAuditItemById(Guid id);
 
+    Task<bool> StockAuditItemAlreadyExists(Entities.StockAuditItem stockAuditItem);
+
 }
