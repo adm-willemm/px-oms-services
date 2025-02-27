@@ -1,5 +1,6 @@
 ﻿
 using BuildingBlocks.Domain.Filters;
+using OMS.WMS.Warehouse.Domain.Models.Requests;
 using System.Collections.Generic;
 using Entities = BuildingBlocks.Domain.Entities;
 using Models = BuildingBlocks.Domain.Models;
@@ -21,5 +22,7 @@ public interface IStockAuditService
     Task<Entities.StockAuditItem> GetStockAuditItemById(Guid id);
 
     Task<bool> StockAuditItemAlreadyExists(Entities.StockAuditItem stockAuditItem);
+
+    Task<BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse> CompleteStockAudit(CompleteStockAuditRequest request);
 
 }

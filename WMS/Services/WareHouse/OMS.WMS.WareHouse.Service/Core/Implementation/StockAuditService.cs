@@ -20,6 +20,7 @@ using System.Data.Common;
 using System.Data;
 using System.Runtime.Intrinsics.Arm;
 using BuildingBlocks.Domain.Enums;
+using OMS.WMS.Warehouse.Domain.Models.Requests;
 
 public class StockAuditService : IStockAuditService
 {
@@ -139,14 +140,71 @@ public class StockAuditService : IStockAuditService
     public async Task<bool> UpdateStockAudit(StockAudit model)
     {
         model.Modified = DateTimeOffset.Now;
+        model.StockAuditStatusId = (int)StockAuditStatusEnum.Saved;
         var instance = await this.context.StockAudits.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance != null)
         {
             model.Adapt(instance);
-            return await this.context.SaveChangesAsync() > 0;
+            if (await this.context.SaveChangesAsync() > 0)
+            {
+                var statusChange = new StockAuditStatusChange
+                {
+                    StockAuditId = model.Id,
+                    StockAuditStatusId = model.StockAuditStatusId,
+                    Created = model.Created,
+                    CreatedBy = model.CreatedBy,
+                    AssignedToId = model.AssignedToId
+                };
+
+                _ = await _stockAuditStatusChangeRepository.InsertAsync(statusChange);
+
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+                               
         }
 
         throw new InvalidDataException("No matching record for specified Id, update failed!");
+    }
+
+    public async Task<BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse> CompleteStockAudit(CompleteStockAuditRequest request)
+    {
+        try
+        {
+            var stockAudit = await this.context.StockAudits.FirstOrDefaultAsync(m => m.Id == request.StockAuditId);
+            stockAudit.StockAuditStatusId = (int)StockAuditStatusEnum.Completed;
+            stockAudit.Modified = DateTimeOffset.Now;
+            stockAudit.ModifiedBy = request.CurrentUserId;
+
+            if (await this.context.SaveChangesAsync() > 0)
+            {
+                var statusChange = new StockAuditStatusChange
+                {
+                    StockAuditId = stockAudit.Id,
+                    StockAuditStatusId = stockAudit.StockAuditStatusId,
+                    Created = DateTimeOffset.Now,
+                    CreatedBy = request.CurrentUserId,
+                    AssignedToId = stockAudit.AssignedToId,
+                    Note = request.Note,
+                    GPSCoOrdinates = request.GPSCoOrdinates
+                };
+
+                _ = await _stockAuditStatusChangeRepository.InsertAsync(statusChange);
+
+                return new BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse { ResultId = 1, Code = "SUCC", Description = "Completed Stock Audit" };
+            }
+            else
+            {
+               return new BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse { ResultId = 0, Code = "ERROR", Description = "No response from stored procedure." };
+            }
+        }
+        catch (Exception ex)
+        {
+            throw;
+        }
     }
 
     public async Task<StockAudit> GetStockAuditById(Guid id)
