@@ -2959,12 +2959,89 @@ public class OrderStatusDto: BaseDtoReferenceType<OrderStatusDto, OrderStatus>
     public virtual ICollection<OrderDto> Orders { get; } = new List<OrderDto>();
 }
 
+public class StockAuditStatusChangeDto : BaseDtoReferenceType<StockAuditStatusChangeDto, Entities.StockAuditStatusChange>
+{
+    public Guid StockAuditId { get; set; }
+
+    public int StockAuditStatusId { get; set; }
+
+    public string? Note { get; set; }
+
+    public Guid? AssignedToId { get; set; }
+
+    public string? GPSCoOrdinates { get; set; }
+
+    [JsonIgnore]
+    public virtual PersonDto? AssignedTo { get; set; }
+
+    [JsonIgnore]
+    public virtual StockAuditStatusDto StockAuditStatus { get; set; } = null!;
+}
+
 public class StockAuditStatusDto : BaseDtoReferenceType<StockAuditStatusDto, Entities.StockAuditStatus>
 {
-   
+    [JsonIgnore]
+    public virtual ICollection<StockAuditStatusChangeDto> StockAuditStatusChanges { get; } = new List<StockAuditStatusChangeDto>();
+
+    [JsonIgnore]
+    public virtual ICollection<StockAuditDto> StockAudits { get; } = new List<StockAuditDto>();
 }
 
 public class StockAuditTypeDto : BaseDtoReferenceType<StockAuditTypeDto, Entities.StockAuditType>
 {
+    public virtual ICollection<StockAuditDto> StockAudits { get; } = new List<StockAuditDto>();
+}
 
+public class StockAuditDto : BaseDtoReferenceType<StockAuditDto, Entities.StockAudit>
+{
+    public Guid Id { get; set; }
+    public int StockAuditStatusId { get; set; }
+
+    public int StockAuditTypeId { get; set; }
+
+    public string? RetailerId { get; set; }
+
+    public Guid? WarehouseId { get; set; }
+
+    public Guid? CRMTeamId { get; set; }
+
+    public Guid? AssignedToId { get; set; }
+
+    public string? Notes { get; set; }
+
+    [JsonIgnore]
+    public virtual PersonDto? AssignedTo { get; set; }
+
+    [JsonIgnore]
+    public virtual CRMTeamDto? CRMTeam { get; set; }
+
+    [JsonIgnore]
+    public virtual ICollection<StockAuditItemDto> StockAuditItems { get; } = new List<StockAuditItemDto>();
+
+    [JsonIgnore]
+    public virtual StockAuditStatusDto? StockAuditStatus { get; set; } = null!;
+
+    [JsonIgnore]
+    public virtual StockAuditTypeDto? StockAuditType { get; set; } = null!;
+
+    [JsonIgnore]
+    public virtual WarehouseDto? Warehouse { get; set; }
+}
+
+public class StockAuditItemDto : BaseDtoReferenceType<StockAuditItemDto, Entities.StockAuditItem>
+{
+    public Guid Id { get; set; }
+    public Guid StockAuditId { get; set; }
+
+    public Guid ProductId { get; set; }
+
+    public string? SerialNumber { get; set; }
+
+    public int Quantity { get; set; }
+
+    [JsonIgnore]
+    public virtual ProductDto? Product { get; set; } = null!;
+
+    [JsonIgnore]
+    public virtual StockAuditDto? StockAudit { get; set; } = null!;
 }

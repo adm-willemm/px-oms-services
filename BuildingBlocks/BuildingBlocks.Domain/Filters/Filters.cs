@@ -519,3 +519,39 @@ public class GetCRMCaseClassificationFilter
              (this.ChannelId.HasValue && this.ChannelId.Value != -1);
     }
 }
+
+public class GetStockAuditsFilter
+{
+    public int? StockAuditTypeId { get; set; } = null;
+    public int? StockAuditStatusId { get; set; } = null;
+    public bool? IsActive { get; set; } = null;
+    public string TryMatch { get; set; } = "";
+
+    public string RetailerId { get; set; } = "";
+    public Guid? WarehouseId { get; set; } = null;
+    public string WarehouseName { get; set; } = "";
+
+    public Guid? CRMTeamId { get; set; } = null;
+    public Guid? AssignedToId { get; set; } = null;
+
+    public string AssignedToFirstName { get; set; } = "";
+
+    public string AssignedToSurname { get; set; } = "";
+
+    public bool MustApplyFilter()
+    {
+        return
+
+            this.WarehouseId.HasValue && (this.WarehouseId.Value != null) ||
+            this.CRMTeamId.HasValue && (this.CRMTeamId.Value != null) ||
+            this.AssignedToId.HasValue && (this.AssignedToId.Value != null) ||
+            this.StockAuditTypeId.HasValue && (this.StockAuditTypeId.Value != null) ||
+            this.StockAuditStatusId.HasValue && (this.StockAuditStatusId.Value != null) ||
+            this.IsActive.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.WarehouseName) ||
+            !string.IsNullOrEmpty(this.AssignedToFirstName) ||
+            !string.IsNullOrEmpty(this.AssignedToSurname) ||
+            !string.IsNullOrEmpty(this.RetailerId);
+    }
+}

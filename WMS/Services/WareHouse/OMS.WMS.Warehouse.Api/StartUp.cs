@@ -63,6 +63,7 @@ public class StartUp
         services.AddTransient<WareHouse.Service.Core.Interfaces.IRegionService, WareHouse.Service.Core.Implementation.RegionService>();
         services.AddTransient<WareHouse.Service.Core.Interfaces.ICompanyService, WareHouse.Service.Core.Implementation.CompanyService>();
         services.AddTransient<WareHouse.Service.Core.Interfaces.IPersonService, WareHouse.Service.Core.Implementation.PersonService>();
+        services.AddTransient<WareHouse.Service.Core.Interfaces.IStockAuditService, WareHouse.Service.Core.Implementation.StockAuditService>();
         services.AddTransient<IReportManager, ReportManager>();
 
         services.AddAuthorization();
