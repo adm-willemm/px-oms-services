@@ -77,6 +77,13 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                     operation = await _crmCaseService.UpdateCaseAssignedToTeamAsync(caseAssgnInput.Adapt(existingAssgn), castedCase);
                     operation.Message = "Case Successfully Reassigned to Team";
 
+                    if (castedCase.IsCallCenterCRMCase)
+                    {
+                        castedCase.IsCallCenterCRMCase = false;
+                        castedCase.ModifiedBy = caseAssgnInput.CreatedBy;
+                        await _crmCaseService.UpdateCaseAsync(castedCase);
+                    }
+
                     var assignedteam = await _crmTeamService.GetCrmTeamByIdAsync(caseAssgnInput.AssignToTeamId);
                     if (assignedteam != null)
                     {
@@ -115,7 +122,12 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                     castedCase.CRMCaseStatusId = (int)CrmCaseStatusEnum.ReAssign;                    
                     castedCase.CRMCaseStatusChanges.Add(statusChange);
                     castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
-                    await _crmCaseService.UpdateCaseAsync(castedCase);
+                    if (castedCase.IsCallCenterCRMCase)
+                    {
+                        castedCase.IsCallCenterCRMCase = false;
+                        castedCase.ModifiedBy = caseAssgnInput.CreatedBy;
+                        await _crmCaseService.UpdateCaseAsync(castedCase);
+                    }
 
                     var assignedteam = await _crmTeamService.GetCrmTeamByIdAsync(caseAssgnInput.AssignToTeamId);
                     if (assignedteam != null)
@@ -156,7 +168,13 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                 castedCase.CRMCaseStatusId = (int)CrmCaseStatusEnum.Assigned;
                 castedCase.CRMCaseStatusChanges.Add(statusChange);
                 castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
-                await _crmCaseService.UpdateCaseAsync(castedCase);
+
+                if (castedCase.IsCallCenterCRMCase)
+                {
+                    castedCase.IsCallCenterCRMCase = false;
+                    castedCase.ModifiedBy = caseAssgnInput.CreatedBy;
+                    await _crmCaseService.UpdateCaseAsync(castedCase);
+                }
 
                 var assignedteam = await _crmTeamService.GetCrmTeamByIdAsync(caseAssgnInput.AssignToTeamId);
                 if (assignedteam != null)
