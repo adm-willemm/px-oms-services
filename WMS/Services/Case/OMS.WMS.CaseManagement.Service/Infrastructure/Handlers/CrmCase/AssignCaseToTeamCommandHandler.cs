@@ -123,11 +123,10 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                     castedCase.CRMCaseStatusChanges.Add(statusChange);
                     castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
                     if (castedCase.IsCallCenterCRMCase)
-                    {
                         castedCase.IsCallCenterCRMCase = false;
-                        castedCase.ModifiedBy = caseAssgnInput.CreatedBy;
-                        await _crmCaseService.UpdateCaseAsync(castedCase);
-                    }
+
+                    castedCase.ModifiedBy = caseAssgnInput.CreatedBy;
+                    await _crmCaseService.UpdateCaseAsync(castedCase);
 
                     var assignedteam = await _crmTeamService.GetCrmTeamByIdAsync(caseAssgnInput.AssignToTeamId);
                     if (assignedteam != null)
@@ -170,11 +169,10 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                 castedCase.CurrentStatusId = castedCase.CRMCaseStatusId != null ? castedCase.CRMCaseStatusId.Value : 1;
 
                 if (castedCase.IsCallCenterCRMCase)
-                {
                     castedCase.IsCallCenterCRMCase = false;
-                    castedCase.ModifiedBy = caseAssgnInput.CreatedBy;
-                    await _crmCaseService.UpdateCaseAsync(castedCase);
-                }
+
+                castedCase.ModifiedBy = caseAssgnInput.CreatedBy;
+                await _crmCaseService.UpdateCaseAsync(castedCase);
 
                 var assignedteam = await _crmTeamService.GetCrmTeamByIdAsync(caseAssgnInput.AssignToTeamId);
                 if (assignedteam != null)
