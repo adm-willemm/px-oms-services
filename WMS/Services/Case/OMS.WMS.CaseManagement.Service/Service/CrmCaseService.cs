@@ -461,7 +461,7 @@ public sealed class CRMCaseService : ICRMCaseService
         {
             if (filter.Open.Value)
             {
-                predicate = predicate.And(e => e.CRMCaseStatus.Code == "NW");
+                predicate = predicate.And(e => (e.CRMCaseStatus.Code != "CLSD" && e.CRMCaseStatus.Code != "RES" && e.CRMCaseStatus.Code != "CAN") || e.CRMCaseStatus.Code == "NW");
             }
         }
 
@@ -485,7 +485,7 @@ public sealed class CRMCaseService : ICRMCaseService
         {
             if (filter.Assigned.Value)
             {
-                predicate = predicate.And(e => e.CRMCaseStatus.Code != "CLSD" && e.CRMCaseStatus.Code != "RES" && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "CAN" && e.CRMCaseAssignedToUser != null);
+                predicate = predicate.And(e => e.CRMCaseStatus.Code == "ASS" || e.CRMCaseStatus.Code == "REAS");
             }
         }
 
@@ -493,7 +493,7 @@ public sealed class CRMCaseService : ICRMCaseService
         {
             if (filter.Overdue.Value)
             {
-                predicate = predicate.And(e => e.CRMCaseStatus.Code != "CLSD" && e.CRMCaseStatus.Code != "RES" && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "CAN" && (e.Created.AddHours(72) > DateTimeOffset.Now));
+                predicate = predicate.And(e => (e.CRMCaseStatus.Code != "CLSD" && e.CRMCaseStatus.Code != "RES" && e.CRMCaseStatus.Code != "CAN") && (e.Created.AddHours(72) > DateTimeOffset.Now));
             }
         }
 
