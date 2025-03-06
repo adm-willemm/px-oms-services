@@ -3,7 +3,7 @@ using BuildingBlocks.Domain.Models.Response;
 
 namespace OMS.WMS.CaseManagement.Service.Models.Output;
 
-public record CrmCaseStatusCountResponse
+public class CrmCaseStatusCountResponse
 {
     public Region? Region { get; set; }
     public int ClosedCount { get; set; }
