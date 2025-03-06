@@ -277,9 +277,9 @@ public class ProductService : IProductService
             Created = DateTime.Now,
             CreatedBy = Guid.Empty,
             OrderStatusId = 1,
-            RetailerId = Convert.ToInt32(order.RetailerID),
-            TellerId = order.TellerID,
-            TerminalId = order.TerminalID
+            RetailerId = order.RetailerID,
+            TellerId = order.TellerID.ToString(),
+            TerminalId = order.TerminalID.ToString()
         };
 
         newOrder.OrderItems = new List<OrderItem>();
