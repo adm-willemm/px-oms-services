@@ -18,10 +18,9 @@ namespace BuildingBlocks.Infrastructure.Middleware
         private readonly Microsoft.Extensions.Configuration.IConfiguration _configuration;
         private readonly ILogger _logger;
 
-        public ApiKeyValidator(Microsoft.Extensions.Configuration.IConfiguration configuration, ILogger logger)
+        public ApiKeyValidator(Microsoft.Extensions.Configuration.IConfiguration configuration)
         {
-            _configuration = configuration;
-            _logger = logger;
+            _configuration = configuration;            
         }
 
         public bool Validate(string apiKey)
@@ -57,7 +56,7 @@ namespace BuildingBlocks.Infrastructure.Middleware
             }
             catch(Exception e)
             {
-                _logger.Error(e.Message, e);
+                Console.WriteLine(e.Message + e.Source);
                 return false;
             }
         }        
