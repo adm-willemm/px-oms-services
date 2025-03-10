@@ -40,6 +40,21 @@ public class StockAuditService : IStockAuditService
         model.Id = Guid.NewGuid();
         model.StockAuditStatusId = (int)StockAuditStatusEnum.New;
 
+        if (model.StockAuditTypeId == (int)StockAuditTypeEnum.RetailerAudit)
+        {
+            if (model.WarehouseId == null)
+            {
+                var warehouseType = await context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "RET");
+
+                var retailer = await context.RetailerProfiles.FirstOrDefaultAsync(x => x.RetailerId == model.RetailerId);
+                var warehouse = await context.Warehouses.FirstOrDefaultAsync(c => c.CompanyId == retailer.CompanyId 
+                && c.WarehouseTypeId == warehouseType.Id);
+
+                if (warehouse != null)
+                    model.WarehouseId = warehouse.Id;
+            }
+        }
+
         var instance = await this.context.StockAudits.FirstOrDefaultAsync(m => m.Id == model.Id);
         if (instance == null)
         {
