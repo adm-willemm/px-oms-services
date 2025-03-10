@@ -84,7 +84,7 @@ public class StockAuditService : IStockAuditService
     {
         Expression<Func<StockAudit, bool>> query_filter = BuildFilterParams(filter);
         return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendStockAuditIncludes(),
-                                                        paginationModel.SortBy);
+                                                        ((paginationModel.SortBy != string.Empty) ? paginationModel.SortBy : "Created|desc"));
     }
     private static Expression<Func<StockAudit, bool>> BuildFilterParams(GetStockAuditsFilter filter)
     {

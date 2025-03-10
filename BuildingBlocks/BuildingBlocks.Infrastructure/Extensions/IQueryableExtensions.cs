@@ -764,12 +764,12 @@ namespace BuildingBlocks.Infrastructure.Extensions
         /// <returns>modified query</returns>
         public static IQueryable<StockAudit> ExtendStockAuditIncludes(this IQueryable<StockAudit> query)
         {
-            var wer = query.ExtendOrderBy(e => e.Created);
             return query.Include(c => c.StockAuditStatus)
                         .Include(c => c.StockAuditType)
                         .Include(c => c.AssignedTo)
                         .Include(c => c.CRMTeam)
-                        .Include(c => c.Warehouse)
+                        .Include(c => c.Warehouse).ThenInclude(g => g.Region)
+                        .Include(c => c.Warehouse).ThenInclude(g => g.WarehouseType)
                         .Include(c => c.StockAuditItems);
         }
     }
