@@ -160,6 +160,22 @@ public class StockAuditService : IStockAuditService
         if (instance != null)
         {
             model.Adapt(instance);
+
+            if (model.StockAuditTypeId == (int)StockAuditTypeEnum.RetailerAudit)
+            {
+                if (model.WarehouseId == null)
+                {
+                    var warehouseType = await context.WarehouseTypes.FirstOrDefaultAsync(x => x.Code == "RET");
+
+                    var retailer = await context.RetailerProfiles.FirstOrDefaultAsync(x => x.RetailerId == model.RetailerId);
+                    var warehouse = await context.Warehouses.FirstOrDefaultAsync(c => c.CompanyId == retailer.CompanyId
+                    && c.WarehouseTypeId == warehouseType.Id);
+
+                    if (warehouse != null)
+                        model.WarehouseId = warehouse.Id;
+                }
+            }
+
             if (await this.context.SaveChangesAsync() > 0)
             {
                 var statusChange = new StockAuditStatusChange
@@ -172,6 +188,7 @@ public class StockAuditService : IStockAuditService
                 };
 
                 _ = await _stockAuditStatusChangeRepository.InsertAsync(statusChange);
+
 
                 return true;
             }
