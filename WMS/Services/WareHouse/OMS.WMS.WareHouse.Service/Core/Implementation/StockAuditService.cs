@@ -164,7 +164,7 @@ public class StockAuditService : IStockAuditService
 
     public async Task<IEnumerable<StockAuditItem>> GetStockAuditItemsByStockAuditId(Guid stockAuditId)
     {
-        return await this.context.StockAuditItems.AsNoTracking().Where(c => c.StockAuditId == stockAuditId).ToListAsync();
+        return await this.context.StockAuditItems.Include(c=> c.Product).AsNoTracking().Where(c => c.StockAuditId == stockAuditId).ToListAsync();
     }
 
     public async Task<bool> UpdateStockAudit(StockAudit model)
