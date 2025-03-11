@@ -538,6 +538,13 @@ public class GetStockAuditsFilter
 
     public string AssignedToSurname { get; set; } = "";
 
+    public Guid? RegionId { get; set; } = null;
+
+    public string RegionName { get; set; } = "";
+
+    public int? WarehouseTypeId { get; set; } = null;
+
+
     public bool MustApplyFilter()
     {
         return
@@ -545,13 +552,16 @@ public class GetStockAuditsFilter
             this.WarehouseId.HasValue && (this.WarehouseId.Value != null) ||
             this.CRMTeamId.HasValue && (this.CRMTeamId.Value != null) ||
             this.AssignedToId.HasValue && (this.AssignedToId.Value != null) ||
+            this.RegionId.HasValue && (this.RegionId.Value != null) ||
             this.StockAuditTypeId.HasValue && (this.StockAuditTypeId.Value != null) ||
             this.StockAuditStatusId.HasValue && (this.StockAuditStatusId.Value != null) ||
+            this.WarehouseTypeId.HasValue && (this.WarehouseTypeId.Value != null) ||
             this.IsActive.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.WarehouseName) ||
             !string.IsNullOrEmpty(this.AssignedToFirstName) ||
             !string.IsNullOrEmpty(this.AssignedToSurname) ||
-            !string.IsNullOrEmpty(this.RetailerId);
+            !string.IsNullOrEmpty(this.RetailerId) ||
+            !string.IsNullOrEmpty(this.RegionName);
     }
 }

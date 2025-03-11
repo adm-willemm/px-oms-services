@@ -124,9 +124,24 @@ public class StockAuditService : IStockAuditService
             predicate = predicate.And(e => e.WarehouseId == filter.WarehouseId.Value);
         }
 
+        if (filter.RegionId.HasValue && filter.RegionId.Value != Guid.Empty)
+        {
+            predicate = predicate.And(e => e.Warehouse.Region.Id == filter.RegionId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.RegionName))
+        {
+            predicate = predicate.And(e => e.Warehouse.Region.Description.Contains(filter.RegionName));
+        }
+
         if (!string.IsNullOrEmpty(filter.WarehouseName))
         {
-            predicate = predicate.And(e => e.Warehouse.Description == filter.WarehouseName);
+            predicate = predicate.And(e => e.Warehouse.Description.Contains(filter.WarehouseName));
+        }
+
+        if (filter.WarehouseTypeId.HasValue && filter.WarehouseTypeId >= 0)
+        {
+            predicate = predicate.And(e => e.Warehouse.WarehouseTypeId == filter.WarehouseTypeId.Value);
         }
 
         if (filter.AssignedToId.HasValue && filter.AssignedToId.Value != Guid.Empty)
