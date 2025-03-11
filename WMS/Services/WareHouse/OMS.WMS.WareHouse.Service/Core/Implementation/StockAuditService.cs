@@ -261,7 +261,7 @@ public class StockAuditService : IStockAuditService
                         .Include(c => c.AssignedTo)
                         .Include(c => c.CRMTeam)
                         .Include(c => c.Warehouse)
-                        .Include(c => c.StockAuditItems).Where(c => c.Id == id).FirstOrDefaultAsync();
+                        .Include(c => c.StockAuditItems).ThenInclude(c => c.Product).Where(c => c.Id == id).FirstOrDefaultAsync();
     }
 
     public async Task<StockAuditItem> CreateStockAuditItem(StockAuditItem model)
@@ -300,7 +300,7 @@ public class StockAuditService : IStockAuditService
 
     public async Task<StockAuditItem> GetStockAuditItemById(Guid id)
     {
-        return await this.context.StockAuditItems.AsNoTracking().Where(c => c.Id == id).FirstOrDefaultAsync();
+        return await this.context.StockAuditItems.Include(c => c.Product).AsNoTracking().Where(c => c.Id == id).FirstOrDefaultAsync();
     }
 
     public async Task<bool> StockAuditItemAlreadyExists(StockAuditItem model)
