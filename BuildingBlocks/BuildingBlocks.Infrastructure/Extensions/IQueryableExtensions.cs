@@ -770,7 +770,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.CRMTeam)
                         .Include(c => c.Warehouse).ThenInclude(g => g.Region)
                         .Include(c => c.Warehouse).ThenInclude(g => g.WarehouseType)
-                        .Include(c => c.StockAuditItems);
+                        .Include(c => c.StockAuditItems).ThenInclude(c => c.Product);
         }
     }
 }
