@@ -110,4 +110,11 @@ public class StockAuditController : ControllerBase
         var response = await _mediator.Send(new CompleteStockAuditCommand(request), token);
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpDelete, Route("DeleteStockAuditItem/{Id}")]
+    public async Task<IActionResult> DeleteStockTicketItem(Guid Id)
+    {
+        var response = await _mediator.Send(new DeleteStockAuditItemCommand(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
 }

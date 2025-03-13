@@ -25,4 +25,6 @@ public interface IStockAuditService
 
     Task<BuildingBlocks.Domain.Models.Response.ProcessWorkflowResponse> CompleteStockAudit(CompleteStockAuditRequest request);
 
+    Task<bool> DeleteStockAuditItem(Guid id);
+
 }
