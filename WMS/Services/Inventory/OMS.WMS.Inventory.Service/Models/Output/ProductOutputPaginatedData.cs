@@ -47,6 +47,8 @@ namespace OMS.WMS.Inventory.Service.Models.Output
 
         public bool IsActive { get; set; }
 
+        public bool IsAsset { get; set; }
+
         public DateTimeOffset Created { get; set; }
 
         public Guid CreatedBy { get; set; }
@@ -101,6 +103,8 @@ namespace OMS.WMS.Inventory.Service.Models.Output
         public bool IsDeleted { get; set; }
 
         public bool IsActive { get; set; }
+
+        public bool IsAsset { get; set; }
 
         public DateTimeOffset Created { get; set; }
 
