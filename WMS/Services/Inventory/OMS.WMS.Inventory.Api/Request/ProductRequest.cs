@@ -23,6 +23,8 @@ namespace OMS.WMS.Inventory.Api.Request
 
         public DateTimeOffset Modified { get; set; }
 
+        public bool IsAsset { get; set; }
+
     }
     public class UpdateProductRequest
     {
@@ -41,6 +43,8 @@ namespace OMS.WMS.Inventory.Api.Request
         public Guid ModifiedBy { get; set; }
 
         public DateTimeOffset Modified { get; set; }
+
+        public bool IsAsset { get; set; }
     }
     public record DeleteProductRequest { public Guid ProductId { get; set; } }
 
