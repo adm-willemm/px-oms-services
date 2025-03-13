@@ -327,4 +327,24 @@ public class StockAuditService : IStockAuditService
         }    
         return exists;
     }
+
+    public async Task<bool> DeleteStockAuditItem(Guid id)
+    {
+        var instance = await this.context.StockAuditItems.Include(c=> c.StockAudit).SingleOrDefaultAsync(m => m.Id == id);
+        if (instance != null)
+        {
+            if (instance.StockAudit.StockAuditStatusId != (int)StockAuditStatusEnum.Completed)
+            {
+                this.context.StockAuditItems.Remove(instance);
+
+                return await this.context.SaveChangesAsync() > 0;
+            }
+            else
+            {
+                throw new InvalidDataException("Stock Audit has already been Completed, delete failed!");
+            }
+        }
+
+        throw new InvalidDataException("No matching record for specified Id, delete failed!");
+    }
 }
