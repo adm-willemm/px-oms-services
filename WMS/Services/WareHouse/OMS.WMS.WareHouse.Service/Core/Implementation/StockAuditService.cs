@@ -287,6 +287,10 @@ public class StockAuditService : IStockAuditService
 
     public async Task<bool> UpdateStockAuditItem(StockAuditItem model)
     {
+
+        if (await this.OnUpdateStockAuditItemAlreadyExists(model))
+            throw new InvalidDataException("Stock Audit Item already exists, update failed!");
+
         model.Modified = DateTimeOffset.Now;
         var instance = await this.context.StockAuditItems.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance != null)
@@ -311,10 +315,13 @@ public class StockAuditService : IStockAuditService
 
         if (product.IsAsset)
         {
-            var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == m.ProductId && m.SerialNumber == model.SerialNumber);
-            if (instance != null)
+            if (model.SerialNumber != null)
             {
-                exists = true;
+                var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == m.ProductId && m.SerialNumber == model.SerialNumber);
+                if (instance != null)
+                {
+                    exists = true;
+                }
             }
         }
         else
@@ -325,6 +332,31 @@ public class StockAuditService : IStockAuditService
                 exists = true;
             }
         }    
+        return exists;
+    }
+
+    public async Task<bool> OnUpdateStockAuditItemAlreadyExists(StockAuditItem model)
+    {
+        bool exists = false;
+
+        var product = await this.context.Products.AsNoTracking().FirstOrDefaultAsync(c => c.Id == model.ProductId);
+
+        if (product.IsAsset)
+        {
+            if (model.SerialNumber != null)
+            {
+                var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == m.ProductId && m.SerialNumber == model.SerialNumber);
+
+                if (instance.Id != model.Id)
+                {
+                    exists = true;
+                }
+            }
+        }
+        else
+        {
+            exists = false;
+        }
         return exists;
     }
 

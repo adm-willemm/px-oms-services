@@ -27,4 +27,6 @@ public interface IStockAuditService
 
     Task<bool> DeleteStockAuditItem(Guid id);
 
+    Task<bool> OnUpdateStockAuditItemAlreadyExists(Entities.StockAuditItem stockAuditItem);
+
 }
