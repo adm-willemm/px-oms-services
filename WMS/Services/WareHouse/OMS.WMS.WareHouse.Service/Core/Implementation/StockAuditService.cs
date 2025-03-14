@@ -317,7 +317,7 @@ public class StockAuditService : IStockAuditService
         {
             if (model.SerialNumber != null)
             {
-                var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == m.ProductId && m.SerialNumber == model.SerialNumber);
+                var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == model.ProductId && m.SerialNumber == model.SerialNumber);
                 if (instance != null)
                 {
                     exists = true;
@@ -326,7 +326,7 @@ public class StockAuditService : IStockAuditService
         }
         else
         {
-            var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == m.ProductId);
+            var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == model.ProductId);
             if (instance != null)
             {
                 exists = true;
@@ -345,7 +345,7 @@ public class StockAuditService : IStockAuditService
         {
             if (model.SerialNumber != null)
             {
-                var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == m.ProductId && m.SerialNumber == model.SerialNumber);
+                var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == model.ProductId && m.SerialNumber == model.SerialNumber);
 
                 if (instance.Id != model.Id)
                 {
