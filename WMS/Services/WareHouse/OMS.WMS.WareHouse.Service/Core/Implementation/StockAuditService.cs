@@ -347,9 +347,12 @@ public class StockAuditService : IStockAuditService
             {
                 var instance = await this.context.StockAuditItems.FirstOrDefaultAsync(m => m.StockAuditId == model.StockAuditId && m.ProductId == model.ProductId && m.SerialNumber == model.SerialNumber);
 
-                if (instance.Id != model.Id)
+                if (instance != null)
                 {
-                    exists = true;
+                    if (instance.Id != model.Id)
+                    {
+                        exists = true;
+                    }
                 }
             }
         }
