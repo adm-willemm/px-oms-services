@@ -17,4 +17,6 @@ public class CrmCaseStatusCountResponse
     public int OverdueCount { get; set; }
 
     public int AssignedCount { get; set; }
+
+    public int ResolvedCount { get; set; }
 }

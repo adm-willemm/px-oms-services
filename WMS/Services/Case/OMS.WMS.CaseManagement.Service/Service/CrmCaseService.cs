@@ -15,6 +15,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.Intrinsics.Arm;
@@ -482,11 +483,43 @@ public sealed class CRMCaseService : ICRMCaseService
             }
         }
 
+        if (filter.New.HasValue)
+        {
+            if (filter.New.Value)
+            {
+
+                if (filter.IsCallCenterCRMCase.HasValue)
+                {
+                    if (filter.IsCallCenterCRMCase.Value)
+                    {
+                        predicate = predicate.And(e => e.IsCallCenterCRMCase == true && e.CRMCaseStatus.Code == "NW");
+                    }
+                    else
+                    {
+                        predicate = predicate.And(e => e.IsCallCenterCRMCase == false && e.CRMCaseStatus.Code == "NW");
+                    }
+                }
+                else
+                {
+                    predicate = predicate.And(e => e.IsCallCenterCRMCase == false && e.CRMCaseStatus.Code == "NW");
+                }
+
+            }
+        }
+
         if (filter.Closed.HasValue)
         {
             if (filter.Closed.Value)
             {
-                predicate = predicate.And(e => e.CRMCaseStatus.Code == "CLSD" || e.CRMCaseStatus.Code == "RES");
+                predicate = predicate.And(e => e.CRMCaseStatus.Code == "CLSD");
+            }
+        }
+
+        if (filter.Resolved.HasValue)
+        {
+            if (filter.Resolved.Value)
+            {
+                predicate = predicate.And(e => e.CRMCaseStatus.Code == "RES");
             }
         }
 
@@ -510,7 +543,7 @@ public sealed class CRMCaseService : ICRMCaseService
         {
             if (filter.Overdue.Value)
             {
-                predicate = predicate.And(e => (e.CRMCaseStatus.Code != "CLSD" && e.CRMCaseStatus.Code != "RES" && e.CRMCaseStatus.Code != "CAN") && (e.Created.AddHours(72) < DateTimeOffset.Now));
+                predicate = predicate.And(e => ((e.IsCallCenterCRMCase == false && e.CRMCaseStatus.Code != "CLSD" && e.CRMCaseStatus.Code != "RES" && e.CRMCaseStatus.Code != "CAN") || (e.IsCallCenterCRMCase == true && (e.CRMCaseStatus.Code == "ASS" || e.CRMCaseStatus.Code == "REAS"))) && (e.Created.AddHours(72) < DateTimeOffset.Now));
             }
         }
 
@@ -1090,9 +1123,10 @@ public sealed class CRMCaseService : ICRMCaseService
     {
         var TotalResult = new TotalCrmCaseStatusCountResponse()
         {
-            ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" || c.CRMCaseStatus.Code == "RES") && c.IsCallCenterCRMCase == true).Count()),
-            OpenCount = (_context.CRMCases.Where(c => c.CRMCaseStatus.Code == "NW" && c.IsCallCenterCRMCase == true).Count()),
-            UpdatedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "NW" && c.CRMCaseStatus.Code != "CAN") && c.IsCallCenterCRMCase == true).Count())
+            ResolvedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "RES") && c.IsCallCenterCRMCase == true).Count()),
+            ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD") && c.IsCallCenterCRMCase == true).Count()),
+            NewCount = (_context.CRMCases.Where(c => c.CRMCaseStatus.Code == "NW" && c.IsCallCenterCRMCase == true).Count()),
+            AssignedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS") && c.IsCallCenterCRMCase == true).Count())
         };
 
         var result = await (from reg in _context.Regions.Where(c => c.IsPrimary && c.IsActive)
@@ -1100,9 +1134,10 @@ public sealed class CRMCaseService : ICRMCaseService
                             select new CrmCaseStatusCountResponse
                             {
                                 Region = reg,
-                                ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" || c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
-                                OpenCount = (_context.CRMCases.Where(c => c.CRMCaseStatus.Code == "NW" && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
-                                UpdatedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "NW" && c.CRMCaseStatus.Code != "CAN") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count())
+                                ResolvedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
+                                ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
+                                NewCount = (_context.CRMCases.Where(c => c.CRMCaseStatus.Code == "NW" && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count()),
+                                AssignedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS") && c.RegionId == reg.Id && c.IsCallCenterCRMCase == true).Count())
                             }).ToListAsync();
 
         TotalResult.CrmCaseStatusCountResponses = result;
@@ -1148,7 +1183,8 @@ public sealed class CRMCaseService : ICRMCaseService
         {
            OpenCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN")).Count()),
            AssignedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS")).Count()),
-           OverdueCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") && (c.Created.AddHours(72) < DateTimeOffset.Now)).Count())
+           OverdueCount = (_context.CRMCases.Where(c => ((c.IsCallCenterCRMCase == false && c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") || (c.IsCallCenterCRMCase == true && (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS"))) && (c.Created.AddHours(72) < DateTimeOffset.Now)).Count()),
+           NewCount = (_context.CRMCases.Where(c => c.CRMCaseStatus.Code == "NW" && c.IsCallCenterCRMCase == false).Count()),
         };
         var result = await (from reg in _context.Regions.Where(c => c.IsPrimary && c.IsActive)
                             orderby reg.SortId
@@ -1157,9 +1193,10 @@ public sealed class CRMCaseService : ICRMCaseService
                                 Region = reg,
                                 AssignedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS") && c.RegionId == reg.Id).Count()),
                                 OpenCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") && c.RegionId == reg.Id).Count()),
-                                NewCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "NW") && c.RegionId == reg.Id).Count()),
-                                OverdueCount = _context.CRMCases.Where(c => (c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") && c.RegionId == reg.Id && (c.Created.AddHours(72) < DateTimeOffset.Now)).Count(),
-                                ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD" || c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id).Count())
+                                NewCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "NW" && c.IsCallCenterCRMCase == false) && c.RegionId == reg.Id).Count()),
+                                OverdueCount = _context.CRMCases.Where(c => ((c.IsCallCenterCRMCase == false && c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") || (c.IsCallCenterCRMCase == true && (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS"))) && c.RegionId == reg.Id && (c.Created.AddHours(72) < DateTimeOffset.Now)).Count(),
+                                ResolvedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "RES") && c.RegionId == reg.Id).Count()),
+                                ClosedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "CLSD") && c.RegionId == reg.Id).Count())
                             }).ToListAsync();
 
 
