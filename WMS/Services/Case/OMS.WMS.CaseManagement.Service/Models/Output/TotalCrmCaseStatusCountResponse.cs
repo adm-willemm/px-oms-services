@@ -17,5 +17,7 @@ public record TotalCrmCaseStatusCountResponse
 
     public int AssignedCount { get; set; }
 
+    public int ResolvedCount { get; set; }
+
     public List<CrmCaseStatusCountResponse> CrmCaseStatusCountResponses { get; set; } = new List<CrmCaseStatusCountResponse>();
 }

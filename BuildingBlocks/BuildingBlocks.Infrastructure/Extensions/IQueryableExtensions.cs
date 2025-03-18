@@ -154,7 +154,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(e => e.CRMCaseSource)
                         .Include(e => e.CRMCaseReporterType)
                         .Include(e => e.CRMCaseChannel)
-                        .Include(e => e.Company)
+                        .Include(e => e.Company).ThenInclude(e=> e.RetailerProfile)
                         .Include(e => e.Region)
                         .Include(e => e.CompanyAddress)
                         .Include(e => e.CompanyContactPerson)
