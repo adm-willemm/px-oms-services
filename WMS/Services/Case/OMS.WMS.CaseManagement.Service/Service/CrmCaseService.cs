@@ -450,7 +450,22 @@ public sealed class CRMCaseService : ICRMCaseService
 
         if (filter.RegionId.HasValue && filter.RegionId.Value != Guid.Empty)
         {
-            predicate = predicate.And(e => e.RegionId == filter.RegionId.Value);
+            if (filter.IsCallCenterCRMCase.HasValue)
+            {
+                if (filter.IsCallCenterCRMCase.Value)
+                {
+                    predicate = predicate.And(e => e.RegionId == filter.RegionId.Value && e.IsCallCenterCRMCase == true);
+                }
+                else
+                {
+                    predicate = predicate.And(e => e.RegionId == filter.RegionId.Value && e.IsCallCenterCRMCase == false);
+                }
+            }
+            else
+            {
+                predicate = predicate.And(e => e.RegionId == filter.RegionId.Value && e.IsCallCenterCRMCase == false);
+                predicate = predicate.Or(e => (e.IsCallCenterCRMCase == true && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "RES"));
+            }
         }
 
         if (filter.IsResolved.HasValue)
