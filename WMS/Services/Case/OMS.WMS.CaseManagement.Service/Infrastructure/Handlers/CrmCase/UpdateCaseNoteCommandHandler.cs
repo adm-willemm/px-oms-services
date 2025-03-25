@@ -12,13 +12,19 @@ public class UpdateCaseNoteCommandHandler : IRequestHandler<UpdateCaseNoteComman
     public async Task<OMSResponse> Handle(UpdateCaseNoteCommand command, CancellationToken cancellationToken)
     {
         SpResponse operation = new();
-        HttpContext context = HttpContextHelper.Current;
 
-        var existingCaseNote = context.Items["crmCaseNote"];
+        var existingCaseNote = await _crmCaseNoteService.GetCaseNoteByIdAsync(command.UpdateCaseNoteInputModel.NoteId);
 
         if (existingCaseNote.IsNotNull())
         {
-            var mappedCaseNote = command.UpdateCaseNoteInputModel.Adapt((CRMCaseNote)existingCaseNote);
+            var created = existingCaseNote.Created;
+            var createdBy = existingCaseNote.CreatedBy;
+
+            var mappedCaseNote = command.UpdateCaseNoteInputModel.Adapt(existingCaseNote);
+
+            mappedCaseNote.Created = created;
+            mappedCaseNote.CreatedBy = createdBy;
+            mappedCaseNote.Modified = DateTimeOffset.Now;
 
             operation = await _crmCaseNoteService.UpdateCaseNoteAsync(mappedCaseNote);
         }

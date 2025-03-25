@@ -9,6 +9,8 @@ public partial class CRMCaseAssignedToUser
 
     public Guid PersonId { get; set; }
 
+    public DateTimeOffset? Created { get; set; }
+
     public virtual CRMCase CRMCase { get; set; } = null!;
 
     public virtual Person Person { get; set; } = null!;

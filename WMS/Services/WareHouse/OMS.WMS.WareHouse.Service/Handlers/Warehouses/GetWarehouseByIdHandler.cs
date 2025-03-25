@@ -16,6 +16,6 @@ public class GetWarehouseByIdHandler : IRequestHandler<GetWarehouseByIdQuery, OM
     public async Task<OMSResponse> Handle(GetWarehouseByIdQuery request, CancellationToken cancellationToken)
     {
         var result = await _warehouseService.GetWarehouseById(request.WarehouseId);
-            return OMSResponse.CustomExistsResponse(result.Adapt<WarehouseDto>());
+            return OMSResponse.CustomExistsResponse(result);
     }
 }

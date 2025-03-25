@@ -2,6 +2,9 @@
 using Microsoft.EntityFrameworkCore;
 
 using Mapster;
+using System.Security.Cryptography;
+using MongoDB.Bson.Serialization.Conventions;
+using OMS.WMS.Mobile.Domain.Models;
 
 namespace OMS.WMS.Mobile.Domain.Services;
 
@@ -23,66 +26,145 @@ public class DataService : IDataService
     {
         return await context.People.SingleOrDefaultAsync(e => e.Id == pid) != null;
     }
+    /// <summary>
+    /// check if an existing device-link record is in progress
+    /// </summary>
+    /// <param name="pid"></param>
+    /// <returns></returns>
+    public async Task<bool> InitDeviceLlinkExists(Guid pid)
+    {
+        return await context.Devices
+                                .Include(e => e.DeviceStatus)
+                                .FirstOrDefaultAsync(e => e.PersonId == pid && e.DeviceStatus.Code == "DEV-LNK") != null;
+    }
+    /// <summary>
+    /// create an device record with an DEV-LNK status, mobile warehouse will be created if not already exists
+    /// </summary>
+    /// <param name="personId"></param>
+    /// <param name="token"></param>
+    /// <returns></returns>
+    public async Task<Models.PersonDeviceModel> CreateDeviceLink(InitDeviceLinkRequest request, CancellationToken token = default)
+    {
+        using (var transaction = context.Database.BeginTransaction())
+        {
+            try
+            {
+                var dvcLinkStatus = await context.DeviceStatuses.SingleAsync(e => e.Code == "DEV-LNK", token);
+                var person = await context.People.Include(e => e.Companies).SingleAsync(e => e.Id == request.PersonId, token);
+                var personWarehouse = await context.Warehouses.SingleOrDefaultAsync(e => e.PersonId == request.PersonId, token);
+
+                if (personWarehouse == null)
+                {
+                    //  person has no mobile warehouse, create one
+                    var mobWHType = await context.WarehouseTypes.SingleAsync(e => e.Code == "MOB", token);
+                    var empNo = !string.IsNullOrEmpty(person.EmployeeNumber) ? person.EmployeeNumber + "|" : "";
+                    var whCaption = $"{empNo}{person.Surname}, {person.FirstName}";
+                    personWarehouse = new BuildingBlocks.Domain.Entities.Warehouse
+                    {
+                        Id = Guid.NewGuid(),
+                        PersonId = request.PersonId,
+                        Code = person.Id.ToString(),
+                        Description = whCaption,
+                        GPSLocation = string.Empty,
+                        WarehouseTypeId = mobWHType.Id,
+                        ManagerId = request.PersonId,
+                        IsActive = true,
+                        Created = DateTimeOffset.Now,
+                        CreatedBy = request.CreatedBy,
+                        Modified = DateTimeOffset.Now,
+                        ModifiedBy = request.ModifiedBy
+                    };
+
+                    await context.Warehouses.AddAsync(personWarehouse, token);
+                }
+
+                var device = new BuildingBlocks.Domain.Entities.Device
+                {
+                    Id = Guid.NewGuid(),
+                    PersonId = request.PersonId,
+                    WarehouseId = personWarehouse.Id,
+                    DeviceStatusId = dvcLinkStatus.Id,
+                    IsActive = true,
+                    StatusDescription = dvcLinkStatus.Description,
+                    Created = DateTimeOffset.Now,
+                    CreatedBy = request.CreatedBy,
+                    Modified = DateTimeOffset.Now,
+                    ModifiedBy = request.ModifiedBy
+                };
+
+                await context.Devices.AddAsync(device, token);
+                await context.SaveChangesAsync(token);
+
+                transaction.Commit();
+
+                return new Models.PersonDeviceModel
+                {
+                    PersonId = request.PersonId,
+                    WarehouseId = personWarehouse.Id,
+                    DeviceId = device.Id
+                };
+            }
+            catch (Exception ex)
+            {
+                transaction.Rollback();
+                throw;
+            }
+        }
+    }
     public async Task<bool> PersonDeviceExists(Guid did, Guid pid, Guid whid)
     {
-        return await context.PersonDevices
-                                    .Include(e => e.Device)
-                                    .ThenInclude(e => e.DeviceStatus)
-                                    .SingleOrDefaultAsync(e => e.DeviceId == did && e.PersonId == pid && e.WarehouseId == whid && e.Device.DeviceStatusId == 1) != null;
+        return await context.Devices
+                                .Include(e => e.DeviceStatus)
+                                .SingleOrDefaultAsync(e => e.Id == did && e.PersonId == pid && e.DeviceStatus.Code == "DEV-LNK") != null &&
+                await context.Warehouses.SingleOrDefaultAsync(e => e.Id == whid && e.PersonId == pid) != null;
     }
-    public async Task<BuildingBlocks.Domain.Entities.PersonDevice> CreateDeviceLink(Guid personId, CancellationToken token = default)
-    {
-        var person = await context.People.Include(e => e.Companies).SingleAsync(e => e.Id == personId, token);
-        var whType = await context.WarehouseTypes.SingleAsync(e => e.Code == "MOB", token);
-        var dvcStatus = await context.DeviceStatuses.SingleAsync(e => e.Code == "DEV-LNK", token);
-        var personDevice = new BuildingBlocks.Domain.Entities.PersonDevice
-        {
-            PersonId = personId,
-            Warehouse = new BuildingBlocks.Domain.Entities.Warehouse
-            {
-                Code = person.Id.ToString(),
-                Description = $"{person.EmployeeNumber}|{person.Surname}, {person.FirstName}",
-                CompanyId = person.CompanyId,
-                GPSLocation = string.Empty,
-                WarehouseTypeId = whType.Id
-            },
-            Device = new BuildingBlocks.Domain.Entities.Device
-            {
-                IsActive = true,
-                DeviceStatusId = dvcStatus.Id,
-                StatusDescription = dvcStatus.Description
-            }
-        };
-
-        await context.PersonDevices.AddAsync(personDevice, token);
-        await context.SaveChangesAsync(true);
-
-        return personDevice;
-    }
-    public async Task<bool> UpdateDeviceLink(Models.CompleteLinkRequest request, CancellationToken token = default)
+    public async Task<bool> UpdateDeviceLink(CompleteLinkRequest request, CancellationToken token = default)
     {
         using (var transaction = await context.Database.BeginTransactionAsync(token))
         {
             try
             {
-                //  update person-device mapping record with IDS user-id
-                var personDeviceMapping = await context.PersonDevices
-                                                        .SingleAsync(e =>
-                                                               e.DeviceId == request.Mapping.DeviceId &&
-                                                               e.PersonId == request.Mapping.PersonId &&
-                                                               e.WarehouseId == request.Mapping.WarehouseId, token);
-                personDeviceMapping.ids_usr_sub = request.Mapping.ids_usr_sub;
-                personDeviceMapping.push_token = request.Mapping.push_token;
-                context.PersonDevices.Update(personDeviceMapping);
-
-                //  update device with data from mobile os library
-                var dvcStatus = await context.DeviceStatuses.SingleAsync(e => e.Code == "OP", token);
+                var dvcOpStatus = await context.DeviceStatuses.FirstOrDefaultAsync(e => e.Code == "OP", token);
+                var person = await context.People.FirstOrDefaultAsync(e => e.Id == request.Model.PersonId);
                 var device = await context.Devices
-                                            .SingleAsync(e => e.Id == request.Mapping.DeviceId, token);
-                request.Model.Adapt(device);
-                device.Id = request.Mapping.DeviceId;
-                device.DeviceStatusId = dvcStatus.Id;
-                device.StatusDescription = dvcStatus.Description;
+                                        .Include(e => e.DeviceStatus)
+                                        .FirstOrDefaultAsync(e => e.Id == request.Mapping.DeviceId && e.PersonId == request.Mapping.PersonId && e.DeviceStatus.Code == "DEV-LNK");
+
+                //  update person with ids-usr-sub
+                person.ids_usr_sub = request.Mapping.ids_usr_sub;
+                person.Modified = DateTimeOffset.Now;
+                person.ModifiedBy = request.Model.ModifiedBy;
+                context.People.Update(person);
+
+                //  update device record details
+
+                var createdBy = device.CreatedBy;
+                var created = device.Created;
+
+                request.Adapt(device);
+                //device.Id = request.Mapping.DeviceId;
+                device.DeviceId = request.Model.DeviceId;
+                device.DeviceStatusId = dvcOpStatus.Id;
+                device.StatusDescription = dvcOpStatus.Description;
+                device.Created = created;
+                device.CreatedBy = createdBy;
+                device.Modified = DateTimeOffset.Now;
+                device.ModifiedBy = request.Model.ModifiedBy;
+                device.DeviceName = request.Model.DeviceName;
+                device.DeviceType = request.Model.DeviceType;
+                device.Brand = request.Model.Brand;
+                device.BuildId = request.Model.BuildId;
+                device.IMEI_1 = request.Model.IMEI_1;
+                device.IMEI_2 = request.Model.IMEI_2;
+                device.Manufacturer = request.Model.Manufacturer;
+                device.ModelName = request.Model.ModelName;
+                device.OSName = request.Model.OSName;
+                device.OSVersion = request.Model.OSVersion;
+                device.YearClass = request.Model.YearClass;
+                device.WarehouseId = request.Model.WarehouseId;
+                device.SerialNo = request.Model.SerialNo;
+                device.PersonId = request.Model.PersonId;
+
                 context.Devices.Update(device);
 
                 //  commit txn only if txn count matches exactly 2 records

@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Models;
 
 namespace OMS.WMS.WareHouse.Service.Query.Warehouses;
 

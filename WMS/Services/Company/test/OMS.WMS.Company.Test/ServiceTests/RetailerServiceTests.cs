@@ -13,8 +13,14 @@ public class RetailerServiceTests
     private readonly Mock<IRepositoryService<RetailerTeller>> _repositoryTellerMock;
     private readonly Mock<IRepositoryService<RetailerTerminal>> _repositoryTerminalMock;
     private readonly Mock<IRepositoryService<RetailerStatus>> _repositoryStatusMock;
+    private readonly Mock<IRepositoryService<ITCRiskType>> _repositoryITCRiskType;
+    private readonly Mock<IRepositoryService<OnlineType>> _repositoryOnlineTypeMock;
+    private readonly Mock<IRepositoryService<CashingType>> _repositoryCashingTypeMock;
+    private readonly Mock<IRepositoryService<CompanyDeltaSynch>> _companyDeltaServiceInter;
+    private readonly ICompanyDeltaService _companyDeltaService;
     private readonly IRetailerService _retailerService;
     private readonly Mock<OMSWMSDbContext> _contextMock;
+    private readonly Mock<IRepositoryService<RetailerProfileAudit>> _repositoryAuditService;
 
     public RetailerServiceTests()
     {
@@ -22,9 +28,21 @@ public class RetailerServiceTests
         _repositoryTellerMock = new Mock<IRepositoryService<RetailerTeller>>();
         _repositoryTerminalMock = new Mock<IRepositoryService<RetailerTerminal>>();
         _repositoryStatusMock = new Mock<IRepositoryService<RetailerStatus>>();
+        _repositoryITCRiskType = new Mock<IRepositoryService<ITCRiskType>>();
+        _companyDeltaService = new CompanyDeltaService(_contextMock.Object, _companyDeltaServiceInter.Object);
         _contextMock = new Mock<OMSWMSDbContext>();
-        _retailerService = new RetailerService(_repositoryMock.Object, _repositoryTellerMock.Object, _repositoryTerminalMock.Object, _contextMock.Object,
-                                                _repositoryStatusMock.Object);
+        _repositoryAuditService = new Mock<IRepositoryService<RetailerProfileAudit>>();
+    _retailerService = new RetailerService(
+                                _repositoryMock.Object, 
+                                _repositoryTellerMock.Object, 
+                                _repositoryTerminalMock.Object, 
+                                _contextMock.Object,
+                                _repositoryStatusMock.Object, 
+                                _repositoryITCRiskType.Object, 
+                                _repositoryOnlineTypeMock.Object, 
+                                _repositoryCashingTypeMock.Object, 
+                                _companyDeltaService,
+                                _repositoryAuditService.Object);
     }
 
     [Fact]
@@ -32,7 +50,7 @@ public class RetailerServiceTests
     {
         // Arrange
         string retailerId = "123";
-        var retailerProfile = new RetailerProfile { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClass = "S234" };
+        var retailerProfile = new RetailerProfile { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClassId = 1 };
 
         //_repositoryMock.Setup(repo => repo.GetAsync(
         //                                    It.IsAny<Expression<Func<RetailerProfile, bool>>>(),
@@ -99,7 +117,7 @@ public class RetailerServiceTests
         // Arrange
         string retailerId = "123";
         var id = Guid.NewGuid();
-        var retailerProfile = new RetailerProfile { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = id, AgeComplianceSticker = 2, CommissionClass = "S234" };
+        var retailerProfile = new RetailerProfile { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = id, AgeComplianceSticker = 2, CommissionClassId = 1 };
 
         _repositoryMock.Setup(repo =>
                         repo.GetSingleAsync(
@@ -163,10 +181,10 @@ public class RetailerServiceTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,            
             TellerNumber = tellerNumber,
-            TellerType = "ClAS12",
-            TemplateName = "Ind",
+            TellerTypeId = 1,
+            TemplateId = 3,
             CompanyId = Guid.NewGuid()
         };
 
@@ -228,10 +246,10 @@ public class RetailerServiceTests
         // Arrange
         string terminalNumber = "TER-ER2344";
         var terminalResponse = new RetailerTerminal { TerminalNumber = terminalNumber,
-            TemplateName = "test",
-            FinancialClass = "123TYS",
+            TemplateId = 2,
+            FinancialClassId = 1,
             ActivationDate = DateTime.Now,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = Guid.NewGuid(),
             TerminalTypeId = 3,
             CompanyId = Guid.NewGuid()
@@ -300,7 +318,7 @@ public class RetailerServiceTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234",
+            CommissionClassId = 1,
             CompanyId = companyId
         };
 
@@ -309,7 +327,7 @@ public class RetailerServiceTests
             A3Frame = 3,
             CompanyId = companyId,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClassId = 1
         };
         _repositoryMock
             .Setup(repo => repo.InsertAsync(It.IsAny<RetailerProfile>(), default))
@@ -331,7 +349,7 @@ public class RetailerServiceTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234",
+            CommissionClassId = 1,
             CompanyId = companyId
         };
         
@@ -352,10 +370,10 @@ public class RetailerServiceTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
-            TemplateName = "Ind"
+            TellerTypeId = 1,
+            TemplateId = 3
         };
 
         var expectedResult = new RetailerTeller
@@ -363,10 +381,10 @@ public class RetailerServiceTests
             Id = Guid.NewGuid(),
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
-            TemplateName = "Ind",
+            TellerTypeId = 1,
+            TemplateId = 3,
             CompanyId = companyId
         };
 
@@ -390,10 +408,10 @@ public class RetailerServiceTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
-            TemplateName = "Ind"
+            TellerTypeId = 1,
+            TemplateId = 3
         };
 
         _repositoryTellerMock
@@ -413,10 +431,10 @@ public class RetailerServiceTests
         var tellerId = Guid.NewGuid();
         var createTerminalRequest = new RetailerTerminal
         {
-            TemplateName = "test",
-            FinancialClass = "123TYS",
+            TemplateId = 2,
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -425,10 +443,10 @@ public class RetailerServiceTests
 
         var expectedResult = new RetailerTerminal
         {
-            TemplateName = "test",
-            FinancialClass = "123TYS",
+            TemplateId = 2,
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -455,10 +473,10 @@ public class RetailerServiceTests
 
         var createTerminalRequest = new RetailerTerminal
         {
-            TemplateName = "test",
-            FinancialClass = "123TYS",
+            TemplateId = 2,
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -480,7 +498,7 @@ public class RetailerServiceTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClassId = 1
         };
 
         _repositoryMock.Setup(repo => repo.UpdateAsync(It.IsAny<RetailerProfile>(), default)).ReturnsAsync(true);
@@ -500,7 +518,7 @@ public class RetailerServiceTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClassId = 1
         };
 
         _repositoryMock.Setup(repo => repo.UpdateAsync(It.IsAny<RetailerProfile>(), default)).ReturnsAsync(false);
@@ -520,7 +538,7 @@ public class RetailerServiceTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClassId = 1
         };                 
         
         _repositoryMock.Setup(repo => repo.UpdateAsync(It.IsAny<RetailerProfile>(), default))

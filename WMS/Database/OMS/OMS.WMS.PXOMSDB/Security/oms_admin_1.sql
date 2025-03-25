@@ -1,0 +1,3 @@
+﻿CREATE LOGIN [oms_admin]
+    WITH PASSWORD = N';qfvdsh|zdulaxbbr7baoCqnmsFT7_&#$!~<9vuQzlbn3qm?', SID = 0x4119A8B3BF91254684368EFB7DFB0F43, DEFAULT_DATABASE = [OMS_WMS], DEFAULT_LANGUAGE = [us_english], CHECK_POLICY = OFF;
+

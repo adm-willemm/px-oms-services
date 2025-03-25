@@ -5,13 +5,25 @@ namespace BuildingBlocks.Domain.Entities;
 
 public partial class StockTicketApprovalHeader
 {
-    public Guid ApprovalHeaderId { get; set; }
+    public Guid StockTicketApprovalHeaderId { get; set; }
 
-    public int StockTicketTypeId { get; set; }
+    public Guid ApprovalId { get; set; }
 
-    public virtual ApprovalHeader ApprovalHeader { get; set; } = null!;
+    public Guid StockTicketId { get; set; }
 
-    public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; } = new List<StockTicketApproval>();
+    public bool IsDeleted { get; set; }
 
-    public virtual StockTicketType StockTicketType { get; set; } = null!;
+    public bool IsActive { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual Approval Approval { get; set; } = null!;
+
+    public virtual ICollection<StockTicketApprovalEvidence> StockTicketApprovalEvidences { get; } = new List<StockTicketApprovalEvidence>();
 }

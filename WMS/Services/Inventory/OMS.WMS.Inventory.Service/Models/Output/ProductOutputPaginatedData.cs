@@ -15,6 +15,7 @@ namespace OMS.WMS.Inventory.Service.Models.Output
     public record ProductOutputModel
     {
         public Guid? Id { get; set; }
+        public bool IsComposite { get; set; } = false;
 
         public Guid? SupplierId { get; set; }
 
@@ -46,6 +47,8 @@ namespace OMS.WMS.Inventory.Service.Models.Output
 
         public bool IsActive { get; set; }
 
+        public bool IsAsset { get; set; }
+
         public DateTimeOffset Created { get; set; }
 
         public Guid CreatedBy { get; set; }
@@ -65,9 +68,8 @@ namespace OMS.WMS.Inventory.Service.Models.Output
         public ProductTypeOutputModel? ProductType { get; set; }
 
         public SupplierOutputModel? Supplier { get; set; }
-
     }
-    
+
     public record ProductExportOutputModel 
     {
         public Guid? Id { get; set; }
@@ -101,6 +103,8 @@ namespace OMS.WMS.Inventory.Service.Models.Output
         public bool IsDeleted { get; set; }
 
         public bool IsActive { get; set; }
+
+        public bool IsAsset { get; set; }
 
         public DateTimeOffset Created { get; set; }
 

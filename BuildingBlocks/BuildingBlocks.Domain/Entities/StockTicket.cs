@@ -11,25 +11,25 @@ public partial class StockTicket
 
     public int StockTicketStatusId { get; set; }
 
-    public string Description { get; set; } = null!;
-
-    public string TrackingNo { get; set; } = null!;
-
-    public string TicketNo { get; set; } = null!;
-
-    public string HashId { get; set; } = null!;
-
     public Guid FromWarehouseId { get; set; }
 
     public Guid ToWarehouseId { get; set; }
 
-    public string Notes { get; set; } = null!;
+    public string? Description { get; set; }
+
+    public string? TrackingNo { get; set; }
+
+    public string? TicketNo { get; set; }
+
+    public string? HashId { get; set; }
+
+    public string? Notes { get; set; }
 
     public Guid? ParentId { get; set; }
 
     public bool IsDeleted { get; set; }
 
-    public bool IsActive { get; set; }
+    public bool? IsActive { get; set; }
 
     public DateTimeOffset Created { get; set; }
 
@@ -41,7 +41,11 @@ public partial class StockTicket
 
     public virtual Warehouse FromWarehouse { get; set; } = null!;
 
-    public virtual ICollection<StockTicketApproval> StockTicketApprovals { get; } = new List<StockTicketApproval>();
+    public virtual ICollection<StockTicket> InverseParent { get; } = new List<StockTicket>();
+
+    public virtual StockTicket? Parent { get; set; }
+
+    public virtual ICollection<StockTicketDocument> StockTicketDocuments { get; } = new List<StockTicketDocument>();
 
     public virtual ICollection<StockTicketItem> StockTicketItems { get; } = new List<StockTicketItem>();
 

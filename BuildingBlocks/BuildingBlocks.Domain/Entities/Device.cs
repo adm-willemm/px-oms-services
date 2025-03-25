@@ -7,6 +7,10 @@ public partial class Device
 {
     public Guid Id { get; set; }
 
+    public Guid PersonId { get; set; }
+
+    public Guid? WarehouseId { get; set; }
+
     public int DeviceStatusId { get; set; }
 
     public string SerialNo { get; set; } = null!;
@@ -35,6 +39,8 @@ public partial class Device
 
     public string StatusDescription { get; set; } = null!;
 
+    public string DeviceId { get; set; } = null!;
+
     public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }
@@ -49,5 +55,5 @@ public partial class Device
 
     public virtual DeviceStatus DeviceStatus { get; set; } = null!;
 
-    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
+    public virtual Person Person { get; set; } = null!;
 }

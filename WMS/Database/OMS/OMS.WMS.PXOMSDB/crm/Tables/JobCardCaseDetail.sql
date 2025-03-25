@@ -1,0 +1,28 @@
+﻿CREATE TABLE [crm].[JobCardCaseDetail] (
+    [JobCardId]               UNIQUEIDENTIFIER NOT NULL,
+    [RetailerId]              NVARCHAR (50)    NULL,
+    [ReferenceNo]             NVARCHAR (50)    NOT NULL,
+    [CustReferenceNo]         NVARCHAR (50)    NULL,
+    [RouteNumber]             NVARCHAR (10)    NOT NULL,
+    [Description]             NVARCHAR (150)   NULL,
+    [ProblemDetail]           NVARCHAR (150)   NULL,
+    [SalesRegionName]         NVARCHAR (100)   NOT NULL,
+    [TeamName]                NVARCHAR (100)   NULL,
+    [ProblemShortDescription] NCHAR (10)       NOT NULL,
+    [ProblemTypeId]           INT              NULL,
+    [ProblemDescription]      NVARCHAR (150)   NOT NULL,
+    [CompanyName]             NVARCHAR (150)   NOT NULL,
+    [ContactName]             NVARCHAR (150)   NOT NULL,
+    [ContactNumber]           NVARCHAR (100)   NOT NULL,
+    [AddressRegionId]         UNIQUEIDENTIFIER NOT NULL,
+    [AddressLine1]            NVARCHAR (200)   NOT NULL,
+    [AddressLine2]            NVARCHAR (100)   NOT NULL,
+    [AddressLine3]            NVARCHAR (100)   NOT NULL,
+    [AddressLine4]            NVARCHAR (100)   CONSTRAINT [DF_JobCardCaseDetail_Line4] DEFAULT ('') NULL,
+    [AddressPostalCode]       NVARCHAR (20)    CONSTRAINT [DF_JobCardCaseDetail_PostalCode] DEFAULT ('') NULL,
+    [AddressCity]             NVARCHAR (100)   NULL,
+    [GPSCoOrdinates]          NVARCHAR (100)   CONSTRAINT [DF_JobCardCaseDetail_GPSCoOrdinates] DEFAULT ('') NULL,
+    CONSTRAINT [PK_JobCardCaseDetail] PRIMARY KEY CLUSTERED ([JobCardId] ASC),
+    CONSTRAINT [FK_JobCardCaseDetail_JobCard] FOREIGN KEY ([JobCardId]) REFERENCES [crm].[JobCard] ([Id])
+);
+

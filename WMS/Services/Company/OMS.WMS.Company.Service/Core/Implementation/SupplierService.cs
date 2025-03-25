@@ -7,17 +7,28 @@ namespace OMS.WMS.Company.Service.Core.Implementation;
 public class SupplierService : ISupplierService
 {
     private readonly IRepositoryService<Supplier> _repositoryService;
+    private ICompanyDeltaService _companyDeltaService;
     private readonly OMSWMSDbContext _context;
-    public SupplierService(IRepositoryService<Supplier> repositoryService, OMSWMSDbContext context)
+    public SupplierService(IRepositoryService<Supplier> repositoryService, OMSWMSDbContext context, ICompanyDeltaService companyDeltaService)
     {
         _repositoryService = repositoryService;
         _context = context;
+        _companyDeltaService = companyDeltaService; 
     }
 
     public async Task<Supplier> CreateSupplier(Supplier model)
     {
        Supplier supplierDb = null;
        var result = await _repositoryService.InsertAsync(model);
+
+        var companyDelta = await _companyDeltaService.GetCompanyDelta(model.CompanyId);
+
+        if (companyDelta != null && companyDelta.IsComplete == false)
+        {
+            companyDelta.Modified = DateTime.Now;            
+            await _companyDeltaService.SaveDelta(companyDelta);
+        }
+
         if (result.IsNull())
             return supplierDb;
         return result;
@@ -39,5 +50,8 @@ public class SupplierService : ISupplierService
     }
 
     public async Task<bool> UpdateSupplier(Supplier model)
-        => await _repositoryService.UpdateAsync(model);
+    {
+        await _companyDeltaService.SaveDelta(new CompanyDeltaSynch() { CompanyId = model.CompanyId, ModifiedBy = Guid.Empty, Modified = DateTime.Now });
+        return await _repositoryService.UpdateAsync(model);
+    }        
 }

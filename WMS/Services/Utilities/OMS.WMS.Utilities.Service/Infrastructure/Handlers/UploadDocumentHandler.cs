@@ -1,5 +1,6 @@
 ﻿
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Enums;
 
 namespace OMS.WMS.Utilities.Service.Infrastructure.Handlers;
 
@@ -24,14 +25,29 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
                     item.HashId = hashId;
                     switch (command.request.StorageContext)
                     {
-                        case BuildingBlocks.Domain.Enums.DocumentUploadContextEnum.Company:
+                        case DocumentUploadContextEnum.Company:
                             var companyDocument = await _documentService.InsertCompanyDocument(command.request.ReferenceId, item);
                             item.ReferenceId = companyDocument.DocumentId;
                             break;
 
-                        case BuildingBlocks.Domain.Enums.DocumentUploadContextEnum.CRMCase:
+                        case DocumentUploadContextEnum.CRMCase:
                             var crmCaseDocument = await _documentService.InsertCRMCaseDocument(command.request.ReferenceId, item);
                             item.ReferenceId = crmCaseDocument.DocumentId;
+                            break;
+
+                        case DocumentUploadContextEnum.JobCard:
+                            var crmJobCardDocument = await _documentService.InsertJobCardDocument(command.request.ReferenceId, item);
+                            item.ReferenceId = crmJobCardDocument.DocumentId;
+                            break;
+
+                        case DocumentUploadContextEnum.JobCardActivityItemResponse:
+                            var crmJobCardActivityItemResponseDocument = await _documentService.InsertJobCardActivityItemResponseDocument(command.request.ReferenceId, item);
+                            item.ReferenceId = crmJobCardActivityItemResponseDocument.DocumentId;
+                            break;
+
+                        case DocumentUploadContextEnum.StockTicket:
+                            var stockTicketDocument = await _documentService.InsertStockTicketDocument(command.request.ReferenceId, item);
+                            item.ReferenceId = stockTicketDocument.DocumentId;
                             break;
 
                         default: throw new ArgumentException($"Unsupported storage context specified: {(int)command.request.StorageContext} - {command.request.FolderName.ToLower()}");
@@ -51,7 +67,7 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
                                 StorageContext = command.request.StorageContext,
                                 ReferenceId = command.request.ReferenceId,
                                 DocumentStorageItems = command.request.DocumentStorageItems,
-                                HasErrors = command.request.DocumentStorageItems.Any(item => item.Exception == null)
+                                HasErrors = !command.request.DocumentStorageItems.Any(item => item.Exception == null)
                             };
     }
     /// <summary>
@@ -66,20 +82,23 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
     {
         hashId = string.Empty;
 
-        if(string.IsNullOrEmpty(item.Base64Content))
+        if(!string.IsNullOrEmpty(item.Base64Content))
         {
             byte[] fileBytes = Convert.FromBase64String(item.Base64Content);
             item.ReferenceId = Guid.NewGuid();
+
             item.StorePath = Path.Combine(
-                                rootPath,
-                                $"{item.ReferenceId.ToString().ToUpper()}|{Path.GetFileNameWithoutExtension(item.FileName)}",
-                                Path.GetExtension(item.FileName));
+                    rootPath,
+                    $"{item.ReferenceId.ToString().ToUpper()}",
+                    $"{Path.GetFileNameWithoutExtension(item.FileName)}" + $"{Path.GetExtension(item.FileName)}");
 
             using (var stream = new MemoryStream(fileBytes))
             {
                 //  compute hash & reset stream position
                 hashId = GenerateDocumentHashId(stream);
                 stream.Position = 0;
+
+                Directory.CreateDirectory(Path.GetDirectoryName(item.StorePath));
 
                 //  flush stream to disk!
                 using (var fileStream = new FileStream(item.StorePath, FileMode.Create))

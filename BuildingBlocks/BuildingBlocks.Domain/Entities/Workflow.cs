@@ -23,6 +23,12 @@ public partial class Workflow
 
     public virtual ICollection<CRMCaseWorkflow> CRMCaseWorkflows { get; } = new List<CRMCaseWorkflow>();
 
+    public virtual ICollection<CompanyWorkflow> CompanyWorkflows { get; } = new List<CompanyWorkflow>();
+
+    public virtual ICollection<JobCardActivityWorkflow> JobCardActivityWorkflows { get; } = new List<JobCardActivityWorkflow>();
+
+    public virtual ICollection<JobCardWorkflow> JobCardWorkflows { get; } = new List<JobCardWorkflow>();
+
     public virtual ICollection<StockTicketWorkflow> StockTicketWorkflows { get; } = new List<StockTicketWorkflow>();
 
     public virtual WorkflowType WorkflowType { get; set; } = null!;

@@ -17,9 +17,23 @@ namespace OMS.WMS.Inventory.Api.Request
         public double? UnitPrice { get; set; }
         public int? QtyOnHand { get; set; }
         public string? Notes { get; set; }
+        public string? Extended1 { get; set; }
+        public string? Extended2 { get; set; }
+        public string? Extended3 { get; set; }
+
         public int? MinStockLevel { get; set; }
         public int? MaxStockLevel { get; set; }
         public int? ReOrderLevel { get; set; }
+
+        public bool IsComposite { get; set; }
+
+        public Guid CreatedBy { get; set; }
+
+        public DateTimeOffset Created { get; set; }
+
+        public Guid ModifiedBy { get; set; }
+
+        public DateTimeOffset Modified { get; set; }
     }
     public class UpdateInventoryRequest
     {
@@ -41,7 +55,33 @@ namespace OMS.WMS.Inventory.Api.Request
         public int? MinStockLevel { get; set; }
         public int? MaxStockLevel { get; set; }
         public int? ReOrderLevel { get; set; }
+
+        public bool IsComposite { get; set; }
+
+        public Guid ModifiedBy { get; set; }
+
+        public DateTimeOffset Modified { get; set; }
     }
-    public record DeleteInventoryRequest { public Guid InventoryId { get; set; } }
+    public record DeleteInventoryRequest { 
+        public Guid InventoryId { get; set; }
+
+        public Guid CreatedBy { get; set; }
+
+        public DateTimeOffset Created { get; set; }
+
+        public Guid ModifiedBy { get; set; }
+
+        public DateTimeOffset Modified { get; set; }
+    }
+
+    public record CreateCompositeInventoryRequest
+    {
+        public Guid ParentProductId { get; set; }
+
+        public Guid ChildProductId { get; set; }
+
+        public bool IsParent { get; set; }
+
+    }
 
 }

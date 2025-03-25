@@ -1,6 +1,9 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Company.Data.Requests;
 using OMS.WMS.Company.Service.Command.Address;
 using OMS.WMS.Company.Service.Command.Contacts;
+using OMS.WMS.Company.Service.Query.BankDetail;
+using OMS.WMS.Company.Service.Query.Company;
 using OMS.WMS.Company.Service.Query.Contacts;
 
 namespace OMS.WMS.Company.Api.Controllers;
@@ -54,6 +57,20 @@ public class AddressController : ControllerBase
     public async Task<IActionResult> GetAddressTypes()
     {
         var response = await _mediator.Send(new GetAddressTypesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpPost, Route("GetAddresses")]
+    public async Task<IActionResult> GetAddresses([FromBody] GetAddressesRequest request, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetAddressesQuery(request.Pagination, request.Filter), token);
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAddressAuditByIdAndVersionId/{id}/versionId/{versionId}")]
+    public async Task<IActionResult> GetAddressAuditByIdAndVersionId(Guid id, int versionId)
+    {
+        var response = await _mediator.Send(new GetAddressAuditByIdAndVersionIdQuery(id, versionId));
         return StatusCode(response.ResponseCode, response);
     }
 }

@@ -1,0 +1,544 @@
+﻿@model OMS.WMS.CaseManagement.Service.Models.Output.JobCardOverview;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OMS- PRINT TO PDF - OVERVIEW-ACTIVITY-SUMMARY</title>
+    <!-- Google Fonts: Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+          rel="stylesheet" />
+
+</head>
+<body style="
+      background-color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;width: 700px; margin: 0 auto;
+    ">
+    <!-- Main Content Wrapper -->
+    <div style="
+        width: 100%;
+        background-color: #ffffff;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+        overflow: hidden;
+      ">
+        <!-- Header Section -->
+        <header style="
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+          align-items: center;
+          padding: 16px;
+          background-color: #ffffff;
+          box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        ">
+            <!-- Logo -->
+            <div style="display: flex; align-items: center">
+                <img src="~/css/images/SALogo.png" alt="Logo" style="height: 100px" />
+            </div>
+            <!-- Dynamic Text -->
+            <div style="
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            border: 2px solid #d1d5db;
+            padding: 15px;
+          ">
+                FIELD AGENT: @(Model.JobCardActivityItemResponses?.FirstOrDefault().JobCard?.AssignedTo?.FirstName + " " + Model.JobCardActivityItemResponses?.FirstOrDefault().JobCard?.AssignedTo?.Surname)
+            </div>
+            <!-- Dynamic Text -->
+            <div style="text-align: right; color: #4b5563">@Model.JobCardActivityItemResponses?.FirstOrDefault().JobCard?.CRMCase?.ReferenceNo</div>
+        </header>
+
+        <!-- Centered Heading Section -->
+        <div style="
+          background-color: #69478e;
+          color: white;
+          text-align: center;
+          padding: 16px;
+        ">
+            <h1 style="font-size: 24px; font-weight: bold; margin: 0">OVERVIEW</h1>
+        </div>
+
+        <!-- Table Section -->
+        <div style="padding: 16px">
+            <table style="
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #d1d5db;
+            font-size: 16px;
+          ">
+                <thead>
+                    <tr style="
+                background-color: #ffffff;
+                border-bottom: 1px solid #d1d5db;
+              ">
+                        <th style="display: flex; padding: 20px;">
+                            <span style="
+                    background: #69478e;
+                    width: 100px;
+                    height: unset;
+                    display: block;
+                    padding: 20px 0px;
+                    border-radius: 6px;
+                  ">
+                                <svg stroke="white"
+                                     fill="none"
+                                     stroke-width="1.5"
+                                     viewBox="0 0 24 24"
+                                     aria-hidden="true"
+                                     height="45"
+                                     width="45"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M21.75 6.75a4.5 4.5 0 01-4.884 4.484c-1.076-.091-2.264.071-2.95.904l-7.152 8.684a2.548 2.548 0 11-3.586-3.586l8.684-7.152c.833-.686.995-1.874.904-2.95a4.5 4.5 0 016.336-4.486l-3.276 3.276a3.004 3.004 0 002.25 2.25l3.276-3.276c.256.565.398 1.192.398 1.852z"></path>
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M4.867 19.125h.008v.008h-.008v-.008z"></path>
+                                </svg>
+                            </span><span style="padding: 15px;">NAME <br>REFERENCE#</br>@Model.JobCard?.JobCardCaseDetail?.ReferenceNo</span>
+                        </th>
+                        <th class="text-gray-500">TYPE<br><span style="color: black">@Model.JobCard?.JobCardType?.Description</span></th>
+                        <th class="text-gray-500">STATUS<br><span style="color: black">@Model.JobCard?.CurrentStatus?.Description</span></th>
+                        <th class="text-gray-500">CREATED ON<br><span style="color: black">@Model.JobCard?.Created</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div style="
+          display: grid;
+          grid-template-columns: 1fr 3fr;
+          gap: 16px;
+          padding: 16px;
+        ">
+            <!-- Left Column -->
+            <div style="display: flex; flex-direction: column; gap: 16px">
+                <!-- Card 1 -->
+                <div style="
+    width: 250px; 
+    background-color: #f9fafb;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  ">
+                    <div style="padding: 1rem;">
+                        <!-- Company Information -->
+                        <p style="text-transform: uppercase; color: #6b7280; font-size: 0.875rem; margin-bottom: 0.75rem;">
+                            Company Information
+                        </p>
+
+                        <!-- First Section -->
+                        <div style="
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        border-bottom: 2px solid #e5e7eb;
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+      ">
+                            <!-- Avatar -->
+                            <div style="
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background-color: #65488a;
+          color: white;
+          border-radius: 50%;
+          width: 3rem;
+          height: 3rem;
+        ">
+                                <span style="font-size: 1.25rem;">
+                                    <svg stroke="currentColor"
+                                         fill="none"
+                                         stroke-width="1.5"
+                                         viewBox="0 0 24 24"
+                                         aria-hidden="true"
+                                         height="20"
+                                         width="20"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"></path>
+                                    </svg>
+                                </span>
+                            </div>
+                            <!-- Details -->
+                            <div>
+                                <p style="text-transform: uppercase; font-size: 0.875rem; margin: 0;">@Model.JobCard?.JobCardCaseDetail?.CompanyName</p>
+                                <p style="
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin: 0;
+          ">
+                                    @Model.JobCard?.JobCardCaseDetail?.CompanyName
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Second Section -->
+                        <div style="
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        border-bottom: 2px solid #e5e7eb;
+        padding-bottom: 0.5rem;
+      ">
+                            <!-- Icon -->
+                            <span style="font-size: 1.25rem;">
+                                <svg stroke="currentColor"
+                                     fill="none"
+                                     stroke-width="1.5"
+                                     viewBox="0 0 24 24"
+                                     aria-hidden="true"
+                                     height="20"
+                                     width="20"
+                                     xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round"
+                                          stroke-linejoin="round"
+                                          d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"></path>
+                                </svg>
+                            </span>
+                            <!-- Details -->
+                            <div>
+                                <p style="
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            text-decoration: underline;
+            color: #2563eb;
+            cursor: pointer;
+            margin: 0;
+          ">
+                                    @Model.JobCard?.JobCardCaseDetail?.ContactName
+                                </p>
+                                <p style="
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            color: #6b7280;
+            margin: 0;
+          ">
+                                    @Model.JobCard?.JobCardCaseDetail?.ContactNumber
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div style="
+            width: 100%;
+            background-color: #f9fafb;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+          ">
+                    <div style="padding: 1rem;">
+                        <!-- Assigned Team Title -->
+                        <p style="
+                text-transform: uppercase;
+                color: #6b7280;
+                font-size: 0.875rem;
+                margin-bottom: 1rem;
+              ">
+                            Assigned Team
+                        </p>
+
+                        <!-- Assigned Team Content -->
+                        <div style="
+                display: flex;
+                gap: 0.75rem;
+                align-items: center;
+              ">
+                            <!-- Avatar -->
+                            <div style="
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  background-color: #65488a;
+                  color: white;
+                  border-radius: 50%;
+                  width: 3rem;
+                  height: 3rem;
+                ">
+                                <span style="font-size: 1.25rem;">
+                                    <svg stroke="currentColor"
+                                         fill="none"
+                                         stroke-width="1.5"
+                                         viewBox="0 0 24 24"
+                                         aria-hidden="true"
+                                         height="20"
+                                         width="20"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"></path>
+                                    </svg>
+                                </span>
+                            </div>
+
+                            <!-- Team Information -->
+                            <div>
+                                <p style="
+                    text-transform: uppercase;
+                    font-size: 0.875rem;
+                    margin: 0;
+                  ">
+                                    @Model.JobCard?.JobCardCaseDetail?.TeamName
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div style="
+            width: 100%;
+            background-color: #f9fafb;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+          ">
+                    <div style="padding: 1rem;">
+                        <!-- Assigned Team Title -->
+                        <p style="
+                text-transform: uppercase;
+                color: #6b7280;
+                font-size: 0.875rem;
+                margin-bottom: 1rem;
+              ">
+                            Assigned Person
+                        </p>
+
+                        <!-- Assigned Team Content -->
+                        <div style="
+                display: flex;
+                gap: 0.75rem;
+                align-items: center;
+              ">
+                            <!-- Avatar -->
+                            <div style="
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  background-color: #65488a;
+                  color: white;
+                  border-radius: 50%;
+                  width: 3rem;
+                  height: 3rem;
+                ">
+                                <span style="font-size: 1.25rem;">
+                                    <svg stroke="currentColor"
+                                         fill="none"
+                                         stroke-width="1.5"
+                                         viewBox="0 0 24 24"
+                                         aria-hidden="true"
+                                         height="20"
+                                         width="20"
+                                         xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round"
+                                              stroke-linejoin="round"
+                                              d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"></path>
+                                    </svg>
+                                </span>
+                            </div>
+
+                            <!-- Team Information -->
+                            <div>
+                                <p style="
+                    text-transform: uppercase;
+                    font-size: 0.875rem;
+                    margin: 0;
+                  ">
+                                    @(Model.JobCardActivityItemResponses?.FirstOrDefault().JobCard?.AssignedTo?.FirstName + " " + Model.JobCardActivityItemResponses?.FirstOrDefault().JobCard?.AssignedTo?.Surname)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div style="width: 100%; background-color: #ffffff; box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1), 0px 1px 2px rgba(0, 0, 0, 0.06); margin-top: 8px; border-radius: 6px; overflow: hidden;">
+                    <div style="padding: 20px;">
+                        <p style="text-transform: uppercase; color: #6B7280; font-size: 14px;">Address</p>
+                        <div style="display: flex; gap: 12px; align-items: center; width: 100%;"></div>
+                        <div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;">
+                            <div style="background-color: #65488A; color: #ffffff; border-radius: 50%; width: 48px; height: 48px; display: flex; justify-content: center; align-items: center;">
+                                <span style="font-size: 20px;">
+                                    <svg stroke="currentColor" fill="none" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true" height="20" width="20" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"></path>
+                                    </svg>
+                                </span>
+                            </div>
+                            <p style="text-transform: uppercase; font-size: 14px;">@Model.JobCard?.JobCardCaseDetail?.AddressLine1 @Model.JobCard?.JobCardCaseDetail?.AddressLine2 @Model.JobCard?.JobCardCaseDetail?.AddressLine3 @Model.JobCard?.JobCardCaseDetail?.AddressLine4</p>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;">
+                            <p style="text-transform: uppercase; font-size: 14px;">@Model.JobCard?.JobCardCaseDetail?.AddressCity</p>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px;">
+                            <p style="text-transform: uppercase; font-size: 14px;">@Model.JobCard?.JobCardCaseDetail?.AddressPostalCode</p>
+                        </div>
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <p style="text-transform: uppercase; font-size: 14px;">gps: @Model.JobCard?.JobCardCaseDetail?.GPSCoOrdinates</p>
+                        </div>
+                    </div>
+                </div>
+                <!--Card 5-->
+                <div style="box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1), 0px 1px 2px rgba(0, 0, 0, 0.06); background-color: #ffffff; margin-top: 20px; border-radius: 6px; overflow: hidden;">
+                    <div style="padding: 20px;">
+                        <p style="text-transform: uppercase; color: #6B7280; font-size: 14px;">Status Information</p>
+
+                        <div style="display: flex; flex-direction: row; gap: 12px; justify-content: space-between; width: 100%;">
+                            <div style="background-color: #65488A; color: #ffffff; text-transform: uppercase; padding: 8px 8px; border-radius: 12px; font-size: 12px;height: fit-content;    border-bottom: 2px solid #e5e7eb;">Active</div>
+                            <span style="align-self: flex-end;">
+                                <span style="display: grid; position: relative; width: 33.333333%; text-align: center;">
+                                    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </span>
+                            </span>
+                        </div>
+                        <hr style="margin: 10px 0;">
+                        <div style="display: flex; flex-direction: row; gap: 12px; justify-content: space-between; width: 100%;">
+                            <div style="background-color: #65488A; color: #ffffff; text-transform: uppercase; padding: 8px 8px; border-radius: 12px; font-size: 12px;height: fit-content;    border-bottom: 2px solid #e5e7eb;">Deleted</div>
+                            <span style="align-self: flex-end;">
+                                <span style="display: grid; position: relative; width: 33.333333%; text-align: center;">
+                                    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 24 24" aria-hidden="true" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                                        <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm-1.72 6.97a.75.75 0 10-1.06 1.06L10.94 12l-1.72 1.72a.75.75 0 101.06 1.06L12 13.06l1.72 1.72a.75.75 0 101.06-1.06L13.06 12l1.72-1.72a.75.75 0 10-1.06-1.06L12 10.94l-1.72-1.72z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <!--Card 6-->
+                <div style="box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1), 0px 1px 2px rgba(0, 0, 0, 0.06); margin-top: 20px; background-color: #ffffff; border-radius: 8px; padding: 20px;">
+                    <div style="flex-grow: 1;">
+                        <p style="text-transform: uppercase; color: #6B7280; font-size: 14px;">Audit Information</p>
+                        <hr style="border: 0; border-top: 2px solid #e5e7eb; margin: 12px 0;">
+                        <div style="display: flex; gap: 12px; justify-content: space-between; width: 100%;">
+                            <div style="background-color: #65488A; color: #ffffff; text-transform: uppercase; padding: 8px 8px; border-radius: 12px; font-size: 12px;height: fit-content;">CREATED AT</div>
+                            <div style="align-self: flex-end;">
+                                <p style="font-size: 14px;">@Model.JobCard?.Created</p>
+                            </div>
+                        </div>
+                        <hr style="border: 0; border-top: 2px solid #e5e7eb; margin: 12px 0;">
+                        <div style="display: flex; gap: 12px; justify-content: space-between; width: 100%;">
+                            <div style="background-color: #65488A; color: #ffffff; text-transform: uppercase; padding: 8px 8px; border-radius: 12px; font-size: 12px; height: fit-content;">MODIFIED AT</div>
+                            <div style="align-self: flex-end;">
+                                <p style="font-size: 14px;">@Model.JobCard?.Modified</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- Right Column -->
+            <div style="display: flex; flex-direction: column; align-items: flex-start; width: 520px; gap: 0.5rem;">
+                <!-- Service Case Information Card -->
+                <div style="background-color: #ffffff; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 0.5rem; width: 100%;">
+                    <div style="padding: 1rem;">
+                        <p style="text-transform: uppercase; color: #6b7280; font-size: 0.875rem; margin-bottom: 1rem;">Service Case Information</p>
+                        <div style="display: flex; justify-content: space-between;">
+                            <!-- Reference Section -->
+                            <div style="display: flex; gap: 0.75rem; align-items: center; padding-bottom: 0.5rem;">
+                                <div>
+                                    <p style="text-transform: uppercase; font-size: 0.875rem; background-color: #65488a; color: #ffffff; padding: 0.25rem 0.5rem; border-radius: 0.25rem;">REFERENCE#</p>
+                                    <p style="text-transform: uppercase; font-size: 0.75rem; color: #6b7280; padding: 0.25rem;">
+                                        <a style="font-size: 0.875rem; text-decoration: underline; color: inherit;" href="/crm-cases/{@Model.JobCard?.CRMCaseId}/job-cards">@Model.JobCardCase.ReferenceNo</a>
+                                    </p>
+                                </div>
+                            </div>
+                            <!-- Description Section -->
+                            <div style="display: flex; gap: 0.75rem; align-items: center; padding-bottom: 0.5rem;">
+                                <div>
+                                    <p style="text-transform: uppercase; font-size: 0.875rem; background-color: #65488a; color: #ffffff; padding: 0.25rem 0.5rem; border-radius: 0.25rem;">DESCRIPTION</p>
+                                    <p style="text-transform: uppercase; font-size: 0.75rem; color: #6b7280; padding: 0.25rem;">@Model.JobCardCase.Description</p>
+                                </div>
+                            </div>
+                            <!-- Case Type Section -->
+                            <div style="display: flex; gap: 0.75rem; align-items: center; padding-bottom: 0.5rem;">
+                                <div>
+                                    <p style="text-transform: uppercase; font-size: 0.875rem; background-color: #65488a; color: #ffffff; padding: 0.25rem 0.5rem; border-radius: 0.25rem;">CASE TYPE</p>
+                                    <p style="text-transform: uppercase; font-size: 0.75rem; color: #6b7280; padding: 0.25rem;">@Model.JobCardCase?.CRMCaseType?.Description</p>
+                                </div>
+                            </div>
+                            <!-- Priority Section -->
+                            <div style="display: flex; gap: 0.75rem; align-items: center; padding-bottom: 0.5rem;">
+                                <div>
+                                    <p style="text-transform: uppercase; font-size: 0.875rem; background-color: #65488a; color: #ffffff; padding: 0.25rem 0.5rem; border-radius: 0.25rem;">PRIORITY</p>
+                                    <p style="text-transform: uppercase; font-size: 0.75rem; color: #6b7280; padding: 0.25rem;">@Model.JobCardCase?.CRMCasePriority?.Description</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Card Details Card -->
+                <div style="background-color: #ffffff; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 0.5rem; width: 100%;">
+                    <div style="padding: 1rem;">
+                        <p style="text-transform: uppercase; color: #6b7280; font-size: 0.875rem; margin-bottom: 1rem;">Job Card Details</p>
+                        <!-- Job Card Sections -->
+                        <div style="display: flex; gap: 0.75rem; align-items: center; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem;">
+                            <div>
+                                <p style="text-transform: uppercase; font-size: 0.875rem; background-color: #65488a; color: #ffffff; padding: 0.25rem 0.5rem; border-radius: 0.25rem;">REFERENCE #</p>
+                                <p style="text-transform: uppercase; font-size: 0.75rem; color: #6b7280; padding: 0.25rem;">@Model.JobCard?.JobCardCaseDetail?.ReferenceNo</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 0.75rem; align-items: center; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem;">
+                            <div>
+                                <p style="text-transform: uppercase; font-size: 0.875rem; background-color: #65488a; color: #ffffff; padding: 0.25rem 0.5rem; border-radius: 0.25rem;">CUSTOMER REFERENCE #</p>
+                                <p style="text-transform: uppercase; font-size: 0.75rem; color: #6b7280; padding: 0.25rem;">@Model.JobCardCase?.CustReferenceNo</p>
+                            </div>
+                        </div>
+                        <!-- Add other sections similarly -->
+                    </div>
+                </div>
+
+                <!-- Job Card Audit Details -->
+                <div style="background-color: #ffffff; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); border-radius: 0.5rem; width: 100%;">
+                    <div style="padding: 1rem;">
+                        <p style="text-transform: uppercase; color: #6b7280; font-size: 0.875rem; margin-bottom: 1rem;">Job Card Audit Details</p>
+                        <div style="overflow: auto; width: 100%;">
+                            <table style="width: 100%; font-size: 0.875rem; border-collapse: collapse;">
+                                <thead>
+                                    <tr>
+                                        <th style="text-align: left; color: #65488a; padding: 0.5rem;">STATUS</th>
+                                        <th style="text-align: left; color: #65488a; padding: 0.5rem;">Assigned To</th>
+                                        <th style="text-align: left; color: #65488a; padding: 0.5rem;">Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody style="color: #1f2937;">
+
+                                    @foreach (var audit in @Model.JobCardAudit)
+                                    {
+                                        <tr style="cursor: pointer; background-color: #ffffff; transition: background-color 0.3s;">
+                                            <td style="padding: 0.5rem;">@audit.JobCardStatusChange.JobCardStatus?.Description</td>
+                                            <td style="padding: 0.5rem;">@(audit.JobCardAudit.AssignedTo?.FirstName + " " + audit.JobCardAudit.AssignedTo?.Surname) </td>
+                                            <td style="padding: 0.5rem;">@audit.JobCardStatusChange?.Created</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
+

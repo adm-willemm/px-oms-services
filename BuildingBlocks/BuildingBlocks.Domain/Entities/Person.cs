@@ -7,8 +7,6 @@ public partial class Person
 {
     public Guid Id { get; set; }
 
-    public Guid CompanyId { get; set; }
-
     public int? UserProfileId { get; set; }
 
     public int TitleId { get; set; }
@@ -29,9 +27,21 @@ public partial class Person
 
     public string? PassportNumber { get; set; }
 
-    public string EmployeeNumber { get; set; } = null!;
+    public DateTime? PassportExpiryDate { get; set; }
+
+    public string? PermitType { get; set; }
+
+    public DateTime? PermitExpiryDate { get; set; }
+
+    public string? PermitConditions { get; set; }
+
+    public DateTime? PermitDateIssued { get; set; }
+
+    public string? EmployeeNumber { get; set; }
 
     public string? Department { get; set; }
+
+    public Guid? ids_usr_sub { get; set; }
 
     public int? mig_comp_id { get; set; }
 
@@ -51,7 +61,13 @@ public partial class Person
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual ICollection<ApprovalRequiredAuth> ApprovalRequiredAuths { get; } = new List<ApprovalRequiredAuth>();
+    public string? EmailAddress { get; set; }
+
+    public string? ContactNumber { get; set; }
+
+    public virtual ICollection<Address> Addresses { get; } = new List<Address>();
+
+    public virtual ICollection<ApprovalPerson> ApprovalPeople { get; } = new List<ApprovalPerson>();
 
     public virtual ICollection<CRMCaseAssignedToUser> CRMCaseAssignedToUsers { get; } = new List<CRMCaseAssignedToUser>();
 
@@ -59,25 +75,39 @@ public partial class Person
 
     public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
 
-    public virtual Company Company { get; set; } = null!;
+    public virtual ICollection<CompanyApprovalEvidence> CompanyApprovalEvidences { get; } = new List<CompanyApprovalEvidence>();
 
-    public virtual ICollection<CompanyContactPerson> CompanyContactPeople { get; } = new List<CompanyContactPerson>();
+    public virtual ICollection<ContactDetail> ContactDetails { get; } = new List<ContactDetail>();
 
     public virtual ICollection<CourierDriver> CourierDrivers { get; } = new List<CourierDriver>();
 
+    public virtual ICollection<DailyStartEndTime> DailyStartEndTimes { get; } = new List<DailyStartEndTime>();
+
     public virtual Designation? Designation { get; set; }
+
+    public virtual ICollection<Device> Devices { get; } = new List<Device>();
 
     public virtual Gender Gender { get; set; } = null!;
 
-    public virtual ICollection<PersonContactDetail> PersonContactDetails { get; } = new List<PersonContactDetail>();
+    public virtual ICollection<JobCardStatusChange> JobCardStatusChanges { get; } = new List<JobCardStatusChange>();
 
-    public virtual ICollection<PersonDevice> PersonDevices { get; } = new List<PersonDevice>();
+    public virtual ICollection<JobCard> JobCards { get; } = new List<JobCard>();
+
+    public virtual ICollection<StockAuditStatusChange> StockAuditStatusChanges { get; } = new List<StockAuditStatusChange>();
+
+    public virtual ICollection<StockAudit> StockAudits { get; } = new List<StockAudit>();
+
+    public virtual ICollection<StockTicketApprovalEvidence> StockTicketApprovalEvidences { get; } = new List<StockTicketApprovalEvidence>();
 
     public virtual Title Title { get; set; } = null!;
 
-    public virtual UserProfile? UserProfile { get; set; }
+    public virtual Warehouse? Warehouse { get; set; }
 
     public virtual ICollection<CRMTeam> CRMTeams { get; } = new List<CRMTeam>();
 
     public virtual ICollection<Company> Companies { get; } = new List<Company>();
+
+    public virtual ICollection<Company> PersonCompanyAccess { get; } = new List<Company>();
+
+    public virtual ICollection<Warehouse> PersonWarehouseAccess { get; } = new List<Warehouse>();
 }

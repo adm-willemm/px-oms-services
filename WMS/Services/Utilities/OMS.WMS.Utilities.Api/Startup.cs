@@ -24,7 +24,11 @@ using BuildingBlocks.Infrastructure.Validation;
 
 namespace OMS.WMS.Utilities.Api;
 
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using MongoDB.Bson.IO;
+using OMS.WMS.Company.Service.Core.Implementation;
+using OMS.WMS.Company.Service.Core.Interfaces;
+using OMS.WMS.Utilities.Service.Services;
 using System.Text.Json;
 using Validators;
 
@@ -42,7 +46,7 @@ public class StartUp
     public void ConfigureServices(IServiceCollection services)
     {
         var config = _config.GetSection("IdentityConfig");
-
+        
         services.Configure<IdentityConfig>(config);
         services.AddHttpContextAccessor();
         services.AddHttpClient();
@@ -54,10 +58,13 @@ public class StartUp
 
         services.RegisterDatabaseService(_config);
         services.AddMapster(maxDepth: 2, withPreserve: false);
-
+        Service.Config.MapsterConfig.RegisterMapsterConfiguration(services);
+        services.AddTransient(typeof(IRepositoryService<>), typeof(RepositoryService<>));
         services.AddSingleton<ICreateUpdateQuery, BaseQuery>();
         services.AddSingleton<IGetQuery, BaseQuery>();
         services.AddSingleton<IReportManager, ReportManager>();
+        services.AddTransient<IUtilitiesService, UtiltiesService>();
+        services.AddTransient<IExportFileService, ExportFileService>();
 
         services.AddScoped<ValidationFilter>();
 
@@ -71,6 +78,9 @@ public class StartUp
         services.AddScoped(typeof(IValidationService<>), typeof(ValidationService<>));
         services.AddScoped<Service.Services.IDocumentService, Service.Services.DocumentService>();
         services.AddScoped<IDocumentManagementService, Service.Service.DocumentManagementService>();
+        services.AddScoped<IPersonAccessService, PersonAccessService>();
+        services.AddScoped<IRetailerUtilityService, RetailerUtilityService>();
+        services.AddScoped<IRegionService, RegionService>();
 
         services.AddControllers().AddJsonOptions(options =>
         {
@@ -179,9 +189,9 @@ public class StartUp
 
         //if (securityConfigSection.UseHsts)
         //{
-            //app.UseHsts();
-        //}
-
+        //app.UseHsts();
+        //}        
+        
         app.UseCors(GlobalConstants.DefaultCorsPolicyName);
         //if (Configuration.BindConfigSection<AdminConfiguration>().UseCors)
         //{

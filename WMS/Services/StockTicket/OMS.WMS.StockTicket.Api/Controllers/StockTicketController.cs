@@ -1,133 +1,95 @@
-﻿using BuildingBlocks.Domain.Entities;
+﻿using Azure;
+using Azure.Core;
+using BuildingBlocks.Domain.Entities;
 using BuildingBlocks.Domain.Models;
+using BuildingBlocks.Domain.Models.Request;
 using BuildingBlocks.Domain.Models.Response;
 using BuildingBlocks.Infrastructure;
-using Mapster;
-using Microsoft.AspNetCore.Http;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.StockTicket.Service.Query;
+using OMS.WMS.StockTicket.Service.Query.StockTicket;
+using OMS.WMS.StockTicket.Service.Query.StockTicketItem;
 
-namespace OMS.WMS.StockTicket.Api.Controllers;
-
-[Route("api/[controller]")]
-[ApiController]
-public class StockTicketController : ControllerBase
+namespace OMS.WMS.StockTicket.Api.Controllers
 {
-    private readonly Services.StockTicketService.IStockTicketService repository;
-
-    public StockTicketController(
-                        Services.StockTicketService.IStockTicketService stktsvc)
+    [Route("api/[controller]")]
+    [ApiController]
+    public class StockTicketController : Controller
     {
-        this.repository = stktsvc;
-    }
+        private readonly IMediator _mediator;
+        private readonly IConfiguration _configuration;
 
-    [HttpGet, Route("GetAllStockTickets")]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
-    public async Task<IActionResult> GetAllStockTickets(CancellationToken token = default)
-    {
-        try
+        public StockTicketController(
+                        IMediator mediator,
+                        IConfiguration configuration)
         {
-            var data = await this.repository.GetAllAsync(token);
-            return await ResponseHandler.Success(data.Adapt<List<StockTicketDto>>());
+            _mediator = mediator;
+            _configuration = configuration;
         }
-        catch (Exception ex)
+        
+
+        [HttpPost, Route("GetStockTickets")]
+        public async Task<IActionResult> GetStockTickets([FromBody] GetStockTicketsRequest request, CancellationToken token = default)
         {
-            return await ResponseHandler.BadRequest(ex);
+            var response = await _mediator.Send(new GetAllStockTicketsQuery(request.Pagination, request.Filter), token);
+            return StatusCode(response.ResponseCode, response);
         }
-    }
 
-    [HttpGet, Route("GetStockTicketById/{id}")]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
- 
-
-    public async Task<IActionResult> GetStockTicketById(Guid id, CancellationToken token = default)
-    {
-        try
+        [HttpPost, Route("CreateStockTicket")]
+        public async Task<IActionResult> CreateStockTicket([FromBody] StockTicketDto stockTicket)
         {
-            var data = await this.repository.GetAsync(id, token);
-            return await ResponseHandler.Success(data?.Adapt<StockTicketDto>());
+            var response = await _mediator.Send(new CreateStockTicketCommand(stockTicket));
+            return StatusCode(response.ResponseCode, response);
         }
-        catch (Exception ex)
+
+        [HttpPut, Route("UpdateStockTicket")]
+        public async Task<IActionResult> UpdateStockTicket([FromBody] StockTicketDto stockTicket)
         {
-            return await ResponseHandler.BadRequest(ex);
+            var response = await _mediator.Send(new UpdateStockTicketCommand(stockTicket));
+            return StatusCode(response.ResponseCode, response);
         }
-    }
 
-    [HttpGet, Route("GetStockTicketByJobCardId/{id}")]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status200OK)]
-
-    public async Task<IActionResult> GetStockTicketByJobCardId(Guid id, CancellationToken token = default)
-    {
-        try
+        [HttpGet, Route("GetStockTicketById/{stockTicketId}")]
+        public async Task<IActionResult> GetStockTicketById(Guid stockTicketId)
         {
-            var data = await this.repository.GetStockTicketByJobCardId(id, token);
-            return await ResponseHandler.Success(data?.Adapt<StockTicketDto>());
+            var response = await _mediator.Send(new GetStockTicketByIdQuery(stockTicketId));
+            return StatusCode(response.ResponseCode, response);
         }
-        catch (Exception ex)
+
+        [HttpDelete, Route("DeleteStockTicket/{stockTicketId}")]
+        public async Task<IActionResult> DeleteStockTicket(Guid stockTicketItemId)
         {
-            return await ResponseHandler.BadRequest(ex);
+            var response = await _mediator.Send(new DeleteStockTicketCommand(stockTicketItemId));
+            return StatusCode(response.ResponseCode, response);
         }
-    }
 
-    [HttpPost, Route("CreateStockTicket")]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status201Created)]
-
-    public async Task<IActionResult> CreateStockTicket([FromBody] StockTicketDto model, CancellationToken token = default)
-    {
-        try
-        {
-            var newId = await this.repository.InsertAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicket>(), token);
-            if (!newId.Equals(Guid.Empty))
-            {
-                var data = await this.repository.GetAsync(newId);
-                return await ResponseHandler.Accepted($"/Get/{newId}", data);
-            }
-
-            return await ResponseHandler.UnprocessableEntity(new Exception("The system was unable to process this entity!"));
+        [HttpGet, Route("GetStockTicketByJobCardId/{jobCardId}")]
+        public async Task<IActionResult> GetStockTicketByJobCardId(Guid jobCardId)
+        {            
+            var response = await _mediator.Send(new GetStockTicketByJobCardIdQuery(jobCardId));
+            return StatusCode(response.ResponseCode, response);
         }
-        catch (Exception ex)
-        {
-            return await ResponseHandler.BadRequest(ex);
-        }
-    }
 
-    [HttpPut, Route("UpdateStockTicket")]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status202Accepted)]
-    public async Task<IActionResult> UpdateStockTicket(Guid id, [FromBody] StockTicketDto model)
-    {
-        try
+        [HttpGet, Route("GetStockTicketTypes")]
+        public async Task<IActionResult> GetStockTicketTypes()
         {
-            //await new Data.Validators.StockTicketValidator().ValidateAndThrowAsync(model);
-            if (await this.repository.UpdateAsync(model.Adapt<BuildingBlocks.Domain.Entities.StockTicket>()))
-            {
-                var data = await this.repository.GetAsync(model.Id);
-                return await ResponseHandler.Accepted($"/Get/{model.Id}", data);
-            }
-
-            return await ResponseHandler.BadRequest();
+            var response = await _mediator.Send(new GetAllStockTicketTypesQuery());
+            return StatusCode(response.ResponseCode, response);
         }
-        catch (Exception ex)
-        {
-            return await ResponseHandler.BadRequest(ex);
-        }
-    }
 
-    [HttpDelete, Route("DeleteStockTicketById/{id}")]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status204NoContent)]
-    [ProducesResponseType(typeof(StockTicketDto), StatusCodes.Status202Accepted)]
-    public async Task<IActionResult> DeleteStockTicketById(Guid id)
-    {
-        try
+        [HttpGet, Route("GetStockTicketStatuses")]
+        public async Task<IActionResult> GetStockTicketStatuses()
         {
-            if (await this.repository.DeleteAsync(id))
-            {
-                return await ResponseHandler.Accepted(string.Empty, id);
-            }
-
-            return await ResponseHandler.NoContent();
+            var response = await _mediator.Send(new GetAllStockTicketStatusesQuery());
+            return StatusCode(response.ResponseCode, response);
         }
-        catch (Exception ex)
+
+        [HttpGet, Route("GetTotalOfAssignedStockTicketsToFAFromOrToWarehouseByWarehouseId/{id}")]
+        public async Task<IActionResult> GetTotalOfAssignedStockTicketsToFAFromOrToWarehouseByWarehouseId(Guid id)
         {
-            return await ResponseHandler.BadRequest(ex);
+            var response = await _mediator.Send(new GetTotalOfAssignedStockTicketsToFAFromOrToWarehouseByWarehouseIdQuery(id));
+            return StatusCode(response.ResponseCode, response);
         }
     }
 }

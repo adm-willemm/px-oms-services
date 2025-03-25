@@ -14,10 +14,10 @@ public partial class RetailerControllerTests
 
         var createTerminalRequest = new RetailerTerminalDto
         {
-            TemplateName = "test",
-            FinancialClass = "123TYS",
+            TemplateId = 2,
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -27,10 +27,10 @@ public partial class RetailerControllerTests
         var expectedResult = new RetailerTerminalDto
         {
             Id = Guid.NewGuid(),
-            TemplateName = "test",
-            FinancialClass = "123TYS",
+            TemplateId = 2,
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -61,10 +61,10 @@ public partial class RetailerControllerTests
 
         var createTerminalRequest = new RetailerTerminalDto
         {
-            TemplateName = "test",
-            FinancialClass = "123TYS",
+            TemplateId = 2,
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -74,10 +74,10 @@ public partial class RetailerControllerTests
         var expectedResult = new RetailerTerminalDto
         {
             Id = Guid.NewGuid(),
-            TemplateName = "test",
-            FinancialClass = "123TYS",
+            TemplateId = 2,
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -107,10 +107,10 @@ public partial class RetailerControllerTests
 
         var createTerminalRequest = new RetailerTerminalDto
         {
-            TemplateName = "test",
-            FinancialClass = "123TYS",
+            TemplateId = 2,
+            FinancialClassId = 1,
             ActivationDate = activationDate,
-            CommisionClass = "test",
+            CommissionClassId = 1,
             RetailerTellerId = tellerId,
             TerminalNumber = "12DGSH",
             TerminalTypeId = 3,
@@ -200,7 +200,7 @@ public partial class RetailerControllerTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234",
+            CommissionClassId = 1,
             CompanyId = retailerId
         };
 
@@ -210,7 +210,7 @@ public partial class RetailerControllerTests
             A3Frame = 3,
             CompanyId = Guid.NewGuid(),
             AgeComplianceSticker = 2,
-            CommissionClass = "S234",
+            CommissionClassId = 1,
             RetailerId = "RET273828"
         };
 
@@ -237,7 +237,7 @@ public partial class RetailerControllerTests
         {
             A3Frame = 3,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234",
+            CommissionClassId = 1,
             CompanyId = retailerId
         };
 

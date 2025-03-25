@@ -37,9 +37,12 @@ namespace BuildingBlocks.Infrastructure.Middleware
                             }
                             else
                             {
+                                string errorMessage = "Exception Message: " + exception.Message;
+                                if (exception.InnerException != null)
+                                    errorMessage += " Inner Exception: " + exception.InnerException.Message;
                                 // Handle other exceptions
                                 await context.Response.WriteAsync(
-                                    OMSResponse.ExceptionResponse("Unable to process your request at this time.").ToString());
+                                    OMSResponse.ExceptionResponse(errorMessage).ToString());
                             }
                         }
                     });

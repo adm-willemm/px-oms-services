@@ -1,0 +1,26 @@
+﻿CREATE TABLE [doc].[Document] (
+    [Id]                 UNIQUEIDENTIFIER   CONSTRAINT [DF_Document_Id] DEFAULT (newsequentialid()) NOT NULL,
+    [DocumentCategoryId] INT                NULL,
+    [DocumentTypeId]     INT                NOT NULL,
+    [Description]        NVARCHAR (100)     NOT NULL,
+    [Comment]            NVARCHAR (250)     NULL,
+    [FileName]           NVARCHAR (100)     NOT NULL,
+    [MimeType]           NVARCHAR (50)      NOT NULL,
+    [HashSignature]      NVARCHAR (150)     NULL,
+    [ReferenceNo]        UNIQUEIDENTIFIER   NULL,
+    [EncryptionSalt]     UNIQUEIDENTIFIER   CONSTRAINT [DF_Document_EncryptionSalt] DEFAULT (newid()) NULL,
+    [StorageDate]        DATETIMEOFFSET (7) NOT NULL,
+    [StorageDirectory]   NVARCHAR (MAX)     CONSTRAINT [DF_Document_StorageDirectory] DEFAULT ('') NOT NULL,
+    [SourcedFrom]        NVARCHAR (150)     CONSTRAINT [DF_Document_SourcedFrom] DEFAULT ('') NOT NULL,
+    [UploadedBy]         UNIQUEIDENTIFIER   NOT NULL,
+    [IsDeleted]          BIT                NOT NULL,
+    [IsActive]           BIT                NOT NULL,
+    [Created]            DATETIMEOFFSET (7) CONSTRAINT [DF_Document_Created] DEFAULT (getdate()) NOT NULL,
+    [CreatedBy]          UNIQUEIDENTIFIER   NOT NULL,
+    [Modified]           DATETIMEOFFSET (7) NULL,
+    [ModifiedBy]         UNIQUEIDENTIFIER   NULL,
+    CONSTRAINT [PK_Document] PRIMARY KEY CLUSTERED ([Id] ASC),
+    CONSTRAINT [FK_Document_DocumentCategory] FOREIGN KEY ([DocumentCategoryId]) REFERENCES [doc].[DocumentCategory] ([Id]),
+    CONSTRAINT [FK_Document_DocumentType] FOREIGN KEY ([DocumentTypeId]) REFERENCES [doc].[DocumentType] ([Id])
+);
+

@@ -20,6 +20,7 @@ public class CreateAddressHandler : IRequestHandler<CreateAddressCommand, OMSRes
     public async Task<OMSResponse> Handle(CreateAddressCommand command, CancellationToken cancellationToken)
     {
         command.model.Id = Guid.NewGuid();
+        command.model.IsActive = true;
 
         var instance = await _addressService.CreateAddress(command.model.Adapt<Address>());
         if (instance.IsNotNull())

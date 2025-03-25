@@ -9,18 +9,18 @@ namespace OMS.WMS.Company.Service.Handler.BankDetail;
 public class CreateCompanyBankDetailHandler : IRequestHandler<CreateCompanyBankDetailCommand, OMSResponse>
 {
     private readonly ICompanyService _companyService;
-    private readonly IContactService _contactService;
-    public CreateCompanyBankDetailHandler(ICompanyService companyService, IContactService contactService)
+    //private readonly IContactService _contactService;
+    public CreateCompanyBankDetailHandler(ICompanyService companyService)
     {
         _companyService = companyService;
-        _contactService = contactService;
+        //_contactService = contactService;
     }
 
     public async Task<OMSResponse> Handle(CreateCompanyBankDetailCommand command, CancellationToken cancellationToken)
     {
         command.model.Id = Guid.NewGuid();
         var instance = await _companyService.GetCompanyBankDetails(command.model.CompanyId, command.model.BankId, command.model.BankAccountTypeId, command.model.BankBranchId);
-        if (instance != null)
+        if (instance != null && instance.AccountNo == command.model.AccountNo)
             return OMSResponse.RecordExistsConflictResponse(instance.Adapt<CompanyBankDetail>(), "Company Bank Detail already exists!");
 
         instance = await _companyService.CreateCompanyBankDetail(command.model.Adapt<CompanyBankDetail>());

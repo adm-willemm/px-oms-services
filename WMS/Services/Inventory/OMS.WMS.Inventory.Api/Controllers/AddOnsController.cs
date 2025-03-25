@@ -57,5 +57,25 @@ namespace OMS.WMS.Inventory.Api.Controllers
             var data = await _mediator.Send(new GetUOMCategoriesQuery());
             return StatusCode(data.ResponseCode, data);
         }
+
+        [HttpGet("GetInventoryStatus")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ProductTypeOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetInventoryStatus()
+        {
+            var data = await _mediator.Send(new GetInventoryStatusQuery());
+            return StatusCode(data.ResponseCode, data);
+        }
+
+        [HttpGet("GetProductStatus")]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(OMSResponse), StatusCodes.Status404NotFound)]
+        [ProducesResponseType(typeof(ProductTypeOutputModel), StatusCodes.Status200OK)]
+        public async Task<IActionResult> GetProductStatus()
+        {
+            var data = await _mediator.Send(new GetProductStatusQuery());
+            return StatusCode(data.ResponseCode, data);
+        }
     }
 }

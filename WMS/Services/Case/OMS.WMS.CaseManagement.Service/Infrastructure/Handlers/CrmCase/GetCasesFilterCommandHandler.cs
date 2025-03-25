@@ -1,4 +1,7 @@
-﻿namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
+﻿using Azure.Core;
+using Azure;
+
+namespace OMS.WMS.CaseManagement.Service.Infrastructure.Handlers.CrmCase;
 
 public class GetCasesFilterCommandHandler : IRequestHandler<GetAllCRMCasesQuery, OMSResponse>
 {
@@ -12,28 +15,17 @@ public class GetCasesFilterCommandHandler : IRequestHandler<GetAllCRMCasesQuery,
     public async Task<OMSResponse> Handle(GetAllCRMCasesQuery query, CancellationToken token)
     {
         var crmPaginatedData = new CrmCaseOutputPaginatedData();
-        var data = await _crmCaseService.GetCasesByFilterAsync(query.pagination, query.Filter, token);
-        var mappedData = data.EntityData.Adapt(crmPaginatedData.CrmCaseData);
-
-        CrmCaseOutputPaginatedData pagedData = new()
-        {
-            TotalCases = data.TotalCount,
-            CrmCaseData = mappedData
-        };
-
-        var details = PagedList<CrmCaseOutputModel>.Create(mappedData!, query.pagination.Page, query.pagination.PageSize, pagedData.TotalCases);
-
-        if (details.IsNull())
-        {
-            return OMSResponse.CustomExistsResponse(details);
-        }
-
-        pagedData.TotalPages = details.TotalPages;
-        pagedData.TotalCases = details.TotalCount;
-        pagedData.CurrentPage = details.CurrentPage;
-        pagedData.PageSize = details.PageSize;
-
-        return OMSResponse.CustomExistsResponse(pagedData);
+        var data = await _crmCaseService.GetCasesByFilterAsync(query.pagination, query.Filter, token);       
+        
+        return OMSResponse.CustomExistsResponse(
+                    new
+                    {
+                        Data = data.EntityData,
+                        CurrentPage = query.pagination.Page,
+                        PageSize = query.pagination.PageSize,
+                        OrderBy = query.pagination.SortBy,
+                        TotalPages = (int)Math.Ceiling(data.TotalCount / (double)query.pagination.PageSize)
+                    });        
     }
 }
 

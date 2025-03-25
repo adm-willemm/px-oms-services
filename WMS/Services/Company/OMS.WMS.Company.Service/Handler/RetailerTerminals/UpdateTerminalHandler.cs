@@ -1,4 +1,5 @@
-﻿using Mapster;
+﻿using BuildingBlocks.Domain.Entities;
+using Mapster;
 using OMS.WMS.Company.Data.Validators.Retailers;
 using OMS.WMS.Company.Service.Command.Retailer;
 
@@ -18,10 +19,15 @@ public class UpdateTerminalHandler : IRequestHandler<UpdateTerminalCommand, OMSR
         if (!validationResult.IsValid)
             return OMSResponse.BadRequestResponse(validationResult.Errors);
 
-        if (await _retailerService.GetRetailerTerminalById(command.model.Id) == null)
+        var retailerTerminal = await _retailerService.GetRetailerTerminalById(command.model.Id);
+        if (retailerTerminal == null)
             return OMSResponse.CustomExistsResponse(command.model, "Could not find Retailer Terminal record to update!");
 
-        if(await _retailerService.UpdateRetailerTerminal(command.model.Adapt<RetailerTerminal>()))
+        command.model.Created = retailerTerminal.Created;
+        command.model.CreatedBy = retailerTerminal.CreatedBy;
+        command.model.Modified = DateTimeOffset.Now;
+
+        if (await _retailerService.UpdateRetailerTerminal(command.model.Adapt<RetailerTerminal>()))
             return OMSResponse.SuccessResponse(command.model);
 
         return OMSResponse.CustomResponse(false);

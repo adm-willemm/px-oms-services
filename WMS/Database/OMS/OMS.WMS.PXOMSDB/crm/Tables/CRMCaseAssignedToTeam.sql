@@ -1,0 +1,8 @@
+﻿CREATE TABLE [crm].[CRMCaseAssignedToTeam] (
+    [CRMCaseId] UNIQUEIDENTIFIER NOT NULL,
+    [CRMTeamId] UNIQUEIDENTIFIER NOT NULL,
+    CONSTRAINT [PK_CRMCaseAssignedToTeam] PRIMARY KEY CLUSTERED ([CRMCaseId] ASC),
+    CONSTRAINT [FK_CRMCaseAssignedToTeam_CRMCase] FOREIGN KEY ([CRMCaseId]) REFERENCES [crm].[CRMCase] ([Id]),
+    CONSTRAINT [FK_CRMCaseAssignedToTeam_CRMTeam] FOREIGN KEY ([CRMTeamId]) REFERENCES [crm].[CRMTeam] ([Id])
+);
+

@@ -6,4 +6,8 @@ public interface IAddonsService
     Task<IEnumerable<ProductClass>> GetAllProductClassesAsync();
     Task<IEnumerable<ProductType>> GetAllProductTypesAsync();
     Task<IEnumerable<UOMCategory>> GetAllUOMCategoriesAsync();
+
+    Task<IEnumerable<InventoryStatus>> GetAllInventoryStatusAsync();
+
+    Task<IEnumerable<ProductStatus>> GetAllProductStatusAsync();
 }

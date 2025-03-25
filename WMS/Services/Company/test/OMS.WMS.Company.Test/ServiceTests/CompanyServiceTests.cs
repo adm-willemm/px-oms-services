@@ -6,8 +6,8 @@ using BuildingBlocks.Domain.Entities;
 public class CompanyServiceTests
 {
     private readonly Mock<IRepositoryService<Company>> _repositoryMock;
-    private readonly Mock<IRepositoryService<CompanyAddress>> _companyAddressRepositoryMock;
-    private readonly Mock<IRepositoryService<CompanyContactPerson>> _companyContactRepositoryMock;
+    //private readonly Mock<IRepositoryService<CompanyAddress>> _companyAddressRepositoryMock;
+    //private readonly Mock<IRepositoryService<CompanyContactPerson>> _companyContactRepositoryMock;
     private readonly Mock<IRepositoryService<CompanyType>> _companyTypeRepositoryMock;
     private readonly ICompanyService _companyService;
     private readonly Mock<OMSWMSDbContext> _contextMock;
@@ -93,126 +93,126 @@ public class CompanyServiceTests
         await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompany(request));
     }
 
-    [Fact]
-    public async Task CreateCompanyAddress_Success()
-    {
-        // Arrange
-        var companyId = Guid.NewGuid();
-        int addressTypeId = 2;
-        bool isPrimary = true;
-        var addressId = Guid.NewGuid();
-        var createCompanyAddressRequest = new CompanyAddress
-        {
-            AddressTypeId = addressTypeId,
-            IsPrimary = isPrimary,
-            AddressId = addressId
-        };
+    //[Fact]
+    //public async Task CreateCompanyAddress_Success()
+    //{
+    //    // Arrange
+    //    var companyId = Guid.NewGuid();
+    //    int addressTypeId = 2;
+    //    bool isPrimary = true;
+    //    var addressId = Guid.NewGuid();
+    //    var createCompanyAddressRequest = new CompanyAddress
+    //    {
+    //        AddressTypeId = addressTypeId,
+    //        IsPrimary = isPrimary,
+    //        AddressId = addressId
+    //    };
 
-        var expectedResult = new CompanyAddress
-        {
-            AddressId = addressId,
-            AddressTypeId = addressTypeId,
-            CompanyId = companyId,
-            IsPrimary = isPrimary
-        };
+    //    var expectedResult = new CompanyAddress
+    //    {
+    //        AddressId = addressId,
+    //        AddressTypeId = addressTypeId,
+    //        CompanyId = companyId,
+    //        IsPrimary = isPrimary
+    //    };
 
-        _companyAddressRepositoryMock
-            .Setup(repo => repo.InsertAsync(It.IsAny<CompanyAddress>(), default))
-            .ReturnsAsync(expectedResult);
+    //    _companyAddressRepositoryMock
+    //        .Setup(repo => repo.InsertAsync(It.IsAny<CompanyAddress>(), default))
+    //        .ReturnsAsync(expectedResult);
 
-        // Act
-        var result = await _companyService.CreateCompanyAddress(createCompanyAddressRequest);
+    //    // Act
+    //    var result = await _companyService.CreateCompanyAddress(createCompanyAddressRequest);
 
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(expectedResult, result);
-    }
+    //    // Assert
+    //    Assert.NotNull(result);
+    //    Assert.Equal(expectedResult, result);
+    //}
 
-    [Fact]
-    public async Task CreateCompanyAddress_ErrorResponse()
-    {
-        // Arrange
-        var companyId = Guid.NewGuid();
-        int addressTypeId = 2;
-        bool isPrimary = true;
-        var addressId = Guid.NewGuid();
-        var createCompanyAddressRequest = new CompanyAddress
-        {
-            AddressTypeId = addressTypeId,
-            IsPrimary = isPrimary,
-            AddressId = addressId,
-            CompanyId= companyId
-        };
+    //[Fact]
+    //public async Task CreateCompanyAddress_ErrorResponse()
+    //{
+    //    // Arrange
+    //    var companyId = Guid.NewGuid();
+    //    int addressTypeId = 2;
+    //    bool isPrimary = true;
+    //    var addressId = Guid.NewGuid();
+    //    var createCompanyAddressRequest = new CompanyAddress
+    //    {
+    //        AddressTypeId = addressTypeId,
+    //        IsPrimary = isPrimary,
+    //        AddressId = addressId,
+    //        CompanyId= companyId
+    //    };
 
-        _companyAddressRepositoryMock
-            .Setup(repo => repo.InsertAsync(It.IsAny<CompanyAddress>(), default))
-            .ThrowsAsync(new Exception("Some error occurred."));
+    //    _companyAddressRepositoryMock
+    //        .Setup(repo => repo.InsertAsync(It.IsAny<CompanyAddress>(), default))
+    //        .ThrowsAsync(new Exception("Some error occurred."));
 
-        // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyAddress(createCompanyAddressRequest));
-    }            
+    //    // Act & Assert
+    //    await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyAddress(createCompanyAddressRequest));
+    //}            
 
     
 
-    [Fact]
-    public async Task CreateCompanyContactPerson_Success()
-    {
-        // Arrange
-        var companyId = Guid.NewGuid();
-        int contactTypeId = 2;
-        var personId = Guid.NewGuid();
-        bool isPrimary = true;
-        var createCompanyContactPersonRequest = new CompanyContactPerson
-        {
-            ContactTypeId = contactTypeId,
-            IsPrimary = isPrimary,
-            PersonId = personId,
-            CompanyId = companyId
-        };
+    //[Fact]
+    //public async Task CreateCompanyContactPerson_Success()
+    //{
+    //    // Arrange
+    //    var companyId = Guid.NewGuid();
+    //    int contactTypeId = 2;
+    //    var personId = Guid.NewGuid();
+    //    bool isPrimary = true;
+    //    var createCompanyContactPersonRequest = new CompanyContactPerson
+    //    {
+    //        ContactTypeId = contactTypeId,
+    //        IsPrimary = isPrimary,
+    //        PersonId = personId,
+    //        CompanyId = companyId
+    //    };
 
-        var expectedResult = new CompanyContactPerson
-        {
-            ContactTypeId = contactTypeId,
-            IsPrimary = isPrimary,
-            PersonId = personId,
-            CompanyId = companyId
-        };
+    //    var expectedResult = new CompanyContactPerson
+    //    {
+    //        ContactTypeId = contactTypeId,
+    //        IsPrimary = isPrimary,
+    //        PersonId = personId,
+    //        CompanyId = companyId
+    //    };
 
-        _companyContactRepositoryMock
-            .Setup(repo => repo.InsertAsync(It.IsAny<CompanyContactPerson>(), default))
-            .ReturnsAsync(expectedResult);
+    //    _companyContactRepositoryMock
+    //        .Setup(repo => repo.InsertAsync(It.IsAny<CompanyContactPerson>(), default))
+    //        .ReturnsAsync(expectedResult);
 
-        // Act
-        var result = await _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest);
+    //    // Act
+    //    var result = await _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest);
 
-        // Assert
-        Assert.NotNull(result);
-        Assert.Equal(expectedResult, result);
-    }
+    //    // Assert
+    //    Assert.NotNull(result);
+    //    Assert.Equal(expectedResult, result);
+    //}
 
-    [Fact]
-    public async Task CreateCompanyContactPerson_ErrorResponse()
-    {
-        // Arrange
-        var companyId = Guid.NewGuid();
-        int contactTypeId = 2;
-        var personId = Guid.NewGuid();
-        bool isPrimary = true;
-        var createCompanyContactPersonRequest = new CompanyContactPerson
-        {
-            ContactTypeId = contactTypeId,
-            IsPrimary = isPrimary,
-            PersonId = personId,
-            CompanyId = companyId
-        };
+    //[Fact]
+    //public async Task CreateCompanyContactPerson_ErrorResponse()
+    //{
+    //    // Arrange
+    //    var companyId = Guid.NewGuid();
+    //    int contactTypeId = 2;
+    //    var personId = Guid.NewGuid();
+    //    bool isPrimary = true;
+    //    var createCompanyContactPersonRequest = new CompanyContactPerson
+    //    {
+    //        ContactTypeId = contactTypeId,
+    //        IsPrimary = isPrimary,
+    //        PersonId = personId,
+    //        CompanyId = companyId
+    //    };
 
-        _companyContactRepositoryMock
-            .Setup(repo => repo.InsertAsync(It.IsAny<CompanyContactPerson>(), default))
-            .ThrowsAsync(new Exception("Some error occurred."));
+    //    _companyContactRepositoryMock
+    //        .Setup(repo => repo.InsertAsync(It.IsAny<CompanyContactPerson>(), default))
+    //        .ThrowsAsync(new Exception("Some error occurred."));
 
-        // Act & Assert
-        await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest));
-    }
+    //    // Act & Assert
+    //    await Assert.ThrowsAsync<Exception>(() => _companyService.CreateCompanyContactPerson(createCompanyContactPersonRequest));
+    //}
 
     [Fact]
     public async Task UpdateCompany_Successful()

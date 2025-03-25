@@ -45,6 +45,8 @@ public partial class Document
 
     public Guid? ModifiedBy { get; set; }
 
+    public string? DocumentReference { get; set; }
+
     public virtual ICollection<CRMCaseDocument> CRMCaseDocuments { get; } = new List<CRMCaseDocument>();
 
     public virtual ICollection<CompanyDocument> CompanyDocuments { get; } = new List<CompanyDocument>();
@@ -54,4 +56,10 @@ public partial class Document
     public virtual DocumentCategory? DocumentCategory { get; set; }
 
     public virtual DocumentType DocumentType { get; set; } = null!;
+
+    public virtual ICollection<JobCardActivityItemResponseDocument> JobCardActivityItemResponseDocuments { get; } = new List<JobCardActivityItemResponseDocument>();
+
+    public virtual ICollection<JobCardDocument> JobCardDocuments { get; } = new List<JobCardDocument>();
+
+    public virtual ICollection<StockTicketDocument> StockTicketDocuments { get; } = new List<StockTicketDocument>();
 }

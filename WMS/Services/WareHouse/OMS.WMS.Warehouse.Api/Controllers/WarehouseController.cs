@@ -1,7 +1,9 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Warehouse.Data.Models.Requests;
 using OMS.WMS.WareHouse.Service.Commands.Warehouses;
 using OMS.WMS.WareHouse.Service.Query.Warehouses;
 using Swashbuckle.AspNetCore.Annotations;
@@ -13,16 +15,15 @@ namespace OMS.WMS.Warehouse.Api.Controllers;
 public class WarehouseController : ControllerBase
 {
     private readonly IMediator _mediator;
-    public WarehouseController(IMediator mediator) => _mediator = mediator;
-
-
-    [Produces("application/json")]
-    [SwaggerResponse(200, type: typeof(OMSResponse))]
-    [SwaggerResponse(404, type: typeof(OMSResponse))]
-    [HttpGet, Route("GetAllWarehouses")]
-    public async Task<IActionResult> GetAllWarehouses([FromQuery] PaginationModel paginationModel, [FromQuery] GetWarehousesFilter getWarehousesFilter)
+    public WarehouseController(IMediator mediator)
     {
-        var response = await _mediator.Send(new GetAllWarehousesQuery(paginationModel, getWarehousesFilter));
+        _mediator = mediator;
+    }
+
+    [HttpPost, Route("GetAllWarehouses")]
+    public async Task<IActionResult> GetAllWarehouses([FromBody] GetWarehousesRequest request)
+    {
+        var response = await _mediator.Send(new GetAllWarehousesQuery(request.Pagination, request.Filter));
         return StatusCode(response.ResponseCode, response);
     }
 
@@ -53,7 +54,7 @@ public class WarehouseController : ControllerBase
     [HttpPatch, Route("UpdateWarehouse")]
     public async Task<IActionResult> UpdateWarehouse(WarehouseDto warehouseDto)
     {
-        var response = await _mediator.Send(new UpdateWarehouseCommand(warehouseDto));
+        var response = await _mediator.Send(new UpdateWarehouseCommand(warehouseDto));                
         return StatusCode(response.ResponseCode, response);
     }
 
@@ -80,10 +81,38 @@ public class WarehouseController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
-    [HttpGet, Route("ExportWarehouse")]
-    public async Task<IActionResult> ExportWarehouse([FromQuery] PaginationModel paginationModel, [FromQuery] GetWarehousesFilter getWarehousesFilter)
+    [HttpPost, Route("ExportWarehouse")]
+    public async Task<IActionResult> ExportWarehouse([FromBody] GetWarehousesRequest request)
     {
-        var response = await _mediator.Send(new ExportWarehouseCsvQuery(paginationModel, getWarehousesFilter));
+        var response = await _mediator.Send(new ExportWarehouseCsvQuery(request.Pagination, request.Filter));
         return File(response.Content, response.ContentType, response.FileName);
+    }
+
+    [Produces("application/json")]
+    [HttpGet, Route("GetManagerByWarehouseId")]
+    public async Task<IActionResult> GetManagerByWarehouseId(Guid warehouseId)
+    {
+        var response = await _mediator.Send(new GetManagerByWarehouseIdQuery(warehouseId));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [HttpGet, Route("GetChildWarehousesByParentId/{id}")]
+    public async Task<IActionResult> GetChildWarehousesByParentId(Guid id)
+    {
+        var response = await _mediator.Send(new GetChildWarehousesByParentIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [Produces("application/json")]
+    [SwaggerResponse(200, type: typeof(OMSResponse))]
+    [SwaggerResponse(404, type: typeof(OMSResponse))]
+    [HttpGet, Route("GetParentWarehouseByChildIdQuery/{id}")]
+    public async Task<IActionResult> GetParentWarehouseByChildId(Guid id)
+    {
+        var response = await _mediator.Send(new GetParentWarehouseByChildIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
     }
 }

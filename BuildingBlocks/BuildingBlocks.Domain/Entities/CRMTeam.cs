@@ -9,6 +9,8 @@ public partial class CRMTeam
 
     public string Description { get; set; } = null!;
 
+    public string? Email { get; set; }
+
     public bool IsDeleted { get; set; }
 
     public bool IsActive { get; set; }
@@ -22,6 +24,12 @@ public partial class CRMTeam
     public Guid? ModifiedBy { get; set; }
 
     public virtual ICollection<CRMCaseAssignedToTeam> CRMCaseAssignedToTeams { get; } = new List<CRMCaseAssignedToTeam>();
+
+    public virtual ICollection<CRMCaseChannel> CRMCaseChannels { get; } = new List<CRMCaseChannel>();
+
+    public virtual ICollection<DailyStartEndTime> DailyStartEndTimes { get; } = new List<DailyStartEndTime>();
+
+    public virtual ICollection<StockAudit> StockAudits { get; } = new List<StockAudit>();
 
     public virtual ICollection<Person> People { get; } = new List<Person>();
 }

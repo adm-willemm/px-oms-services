@@ -24,11 +24,25 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public Guid CreatedBy { get; set; }
         public DateTimeOffset? Modified { get; set; }
         public Guid? ModifiedBy { get; set; }
+
+        public int? JobCardResolutionType1Id { get; set; }
+
+        public int? JobCardResolutionType2Id { get; set; }
+
+        public int? JobCardResolutionType3Id { get; set; }
+
+        public virtual Person? AssignedTo { get; set; }
         public virtual CrmJobCardStatus? CurrentStatus { get; set; }
         public virtual CrmJobCardCaseDetail? JobCardCaseDetail { get; set; }
         public virtual CrmJobCardType? JobCardType { get; set; }
         public virtual ICollection<CrmJobCardStatusChange>? JobCardStatusChanges { get; set; }
-        public virtual ICollection<CrmJobCardOperatingTime>? JobCardOperatingTimes { get; set; } 
+        public virtual ICollection<CrmJobCardOperatingTime>? JobCardOperatingTimes { get; set; }
+
+        public virtual JobCardResolutionType1? JobCardResolutionType1 { get; set; }
+
+        public virtual JobCardResolutionType2? JobCardResolutionType2 { get; set; }
+
+        public virtual JobCardResolutionType3? JobCardResolutionType3 { get; set; }
     }
 
 
@@ -47,6 +61,10 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
         public Guid CreatedBy { get; set; }
         public DateTimeOffset? Modified { get; set; }
         public Guid? ModifiedBy { get; set; }
+        public int? ODOReading { get; set; }
+        public Guid? AssignedToId { get; set; }
+        public string? GPSCoOrdinates { get; set; }
+        public string? Comment { get; set; }
         public CrmJobCardStatus? JobCardStatus { get; set; }
     }
 
@@ -101,8 +119,10 @@ namespace OMS.WMS.CaseManagement.Service.Models.Output
 
     public record CrmJobCardOperatingTime
     {
+        public Guid? Id { get; set; }
         public Guid? JobCardId { get; set; }
         public int? JobCardStatusId { get; set; }
+        public virtual JobCardStatus? JobCardStatus { get; set; }
         public DateTimeOffset RecordedAt { get; set; }
         public string? OdometerReading { get; set; }
         public string? GPSCoOrdinates { get; set; }

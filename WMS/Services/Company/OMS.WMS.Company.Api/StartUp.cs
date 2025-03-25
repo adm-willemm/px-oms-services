@@ -20,6 +20,7 @@ using Service.Handler.Retailers;
 using Service.Core.Implementation;
 using Service.Core.Interfaces;
 using BuildingBlocks.Domain.Constants;
+using Microsoft.AspNetCore.Http.Features;
 
 public class StartUp
 {
@@ -47,7 +48,11 @@ public class StartUp
         services.AddTransient<ISupplierService, SupplierService>();
         services.AddTransient<IRegionService, RegionService>();
         services.AddTransient<IProvinceService, ProvinceService>();
+        services.AddTransient<ICountryService, CountryService>();
         services.AddTransient<IReportManager, ReportManager>();
+        services.AddTransient<ICompanyDeltaService, CompanyDeltaService>();
+        services.AddTransient<IBusinessHourService, BusinessHourService>();
+        services.AddTransient<IBankBranchService, BankBranchService>();
         services.AddAuthorization();
 
         services.AddFluentValidationAutoValidation();
@@ -60,6 +65,10 @@ public class StartUp
             options.JsonSerializerOptions.DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull;
             options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
         });
+
+        services.Configure<FormOptions>(options => {
+            options.MultipartBodyLengthLimit = 104857600;
+        }) ;
 
 
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

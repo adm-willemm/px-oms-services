@@ -23,7 +23,7 @@ public partial class District
 
     public bool IsDistrict { get; set; }
 
-    public string? IsMetro { get; set; }
+    public bool? IsMetro { get; set; }
 
     public int ProvinceId { get; set; }
 
@@ -40,4 +40,6 @@ public partial class District
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<RetailerProfile> RetailerProfiles { get; } = new List<RetailerProfile>();
 }

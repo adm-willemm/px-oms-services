@@ -1,43 +1,81 @@
-﻿using Mapster;
+﻿using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Domain.Models;
+using Mapster;
 using Microsoft.EntityFrameworkCore;
 using OMS.WMS.Data;
+using System.Linq.Expressions;
+using OMS.WMS.Company.Data.Filters;
+using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
+//using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.ExtensionsManager;
+using BuildingBlocks.Infrastructure.Extensions;
+using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Enums;
 
 namespace OMS.WMS.Services.StockTicketService;
 
 public class StockTicketService : IStockTicketService
 {
     private readonly OMSWMSDbContext context;
-
+    private readonly IRepositoryService<StockTicket> _stockTicketRepository;
+    private readonly IRepositoryService<StockTicketType> _stockTicketTypeRepository;
+    private readonly IRepositoryService<StockTicketStatusChange> _stockTicketStatusChangeRepository;
+    private readonly IRepositoryService<StockTicketStatus> _stockTicketStatusRepository;
     public StockTicketService(
-                        Data.OMSWMSDbContext ctxt)
+                        Data.OMSWMSDbContext ctxt,
+                        IRepositoryService<StockTicket> stockTicketRepository,
+                        IRepositoryService<StockTicketType> stockTicketTypeRepository,
+                        IRepositoryService<StockTicketStatusChange> stockTicketStatusChangeRepository,
+                        IRepositoryService<StockTicketStatus> stockTicketStatusRepository)
     {
         this.context = ctxt;
+        this._stockTicketRepository = stockTicketRepository;
+        _stockTicketTypeRepository = stockTicketTypeRepository;
+        _stockTicketStatusChangeRepository = stockTicketStatusChangeRepository;
+        _stockTicketStatusRepository = stockTicketStatusRepository;
     }
 
     public async Task<List<StockTicket>> GetAllAsync(CancellationToken token = default)
     {
         return await this.context.StockTickets
-                                        .Where(m => m.IsActive)
+                                        .Where(m => m.IsActive.Value)
                                         .ToListAsync(token);
     }
     public async Task<StockTicket?> GetAsync(Guid id, CancellationToken token = default)
     {
-        return await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == id);
+        return await _stockTicketRepository.GetByKeyAsync(filter: e => e.Id == id, includeFunc: query => query.ExtendStockTicketsIncludes());
     }
 
 
     public async Task<StockTicket?> GetStockTicketByJobCardId(Guid id, CancellationToken token = default)
     {
-        return await this.context.StockTickets.SingleOrDefaultAsync(m => m.JobCards.Any(j => j.Id == id));
+        return await _stockTicketRepository.GetByKeyAsync(filter: m => m.JobCards.All(j => j.Id == id), includeFunc: query => query.ExtendStockTicketsIncludes());
     }
 
     public async Task<Guid> InsertAsync(StockTicket model, CancellationToken token = default)
     {
+        model.Id = Guid.NewGuid();
+        model.IsActive = true;
+        model.StockTicketStatusId = 1;
         var instance = await this.context.StockTickets.SingleOrDefaultAsync(m => m.Id == model.Id);
         if (instance == null)
         {
             this.context.StockTickets.Add(model);
-            await this.context.SaveChangesAsync();
+            if (await this.context.SaveChangesAsync() == 1)
+            {
+                var statusChange = new StockTicketStatusChange
+                {
+                    IsActive = true,
+                    StockTicketId = model.Id,
+                    StockTicketStatusId = model.StockTicketStatusId,
+                    SortId = 1,
+                    Created = model.Created,
+                    CreatedBy = model.CreatedBy,
+                    IsDeleted = false
+                };
+
+                _ = await _stockTicketStatusChangeRepository.InsertAsync(statusChange);
+            }
 
             return model.Id;
         }
@@ -67,4 +105,76 @@ public class StockTicketService : IStockTicketService
 
         throw new InvalidDataException("No matching record for specified Id, delete failed!");
     }
+
+    public async Task<PageData<StockTicket>> GetAllStockTickets(PaginationModel pagination, GetStockTicketsFilter filter, CancellationToken token = default)
+    {
+        Expression<Func<StockTicket, bool>> query_filter = BuildFilterParams(filter);
+        return await this._stockTicketRepository.GetPagedAsync(
+                                pagination, query_filter,
+                                query => query.ExtendStockTicketsIncludes(),
+                                pagination.SortBy, token);
+    }
+
+    private static Expression<Func<StockTicket, bool>> BuildFilterParams(GetStockTicketsFilter filter)
+    {
+        if (filter == null || !filter.MustApplyFilter())
+            return null;
+
+        Expression<Func<StockTicket, bool>> predicate = e => true;
+
+        if (filter.FromWarehouseId.HasValue && filter.FromWarehouseId.Value != null)
+        {
+            predicate = predicate.And(e => e.FromWarehouseId == filter.FromWarehouseId.Value);
+        }
+
+        if (filter.ToWarehouseId.HasValue && filter.ToWarehouseId.Value != null)
+        {
+            predicate = predicate.And(e => e.ToWarehouseId == filter.ToWarehouseId.Value);
+        }
+
+        if (filter.StockTicketTypeId.HasValue && filter.StockTicketTypeId.Value != null)
+        {
+            predicate = predicate.And(e => e.StockTicketTypeId == filter.StockTicketTypeId.Value);
+        }
+
+        if (filter.StockTicketStatusId.HasValue && filter.StockTicketStatusId.Value != null)
+        {
+            predicate = predicate.And(e => e.StockTicketStatusId == filter.StockTicketStatusId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.TryMatch))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.TryMatch));
+        }
+
+        if (!string.IsNullOrEmpty(filter.Description))
+        {
+            predicate = predicate.And(e => e.Description.Contains(filter.Description));
+        }
+
+        if (!string.IsNullOrEmpty(filter.TrackingNo))
+        {
+            predicate = predicate.And(e => e.TrackingNo.Contains(filter.TrackingNo));
+        }
+
+        if (!string.IsNullOrEmpty(filter.TicketNo))
+        {
+            predicate = predicate.And(e => e.TicketNo.Contains(filter.TicketNo));
+        }
+
+        if (filter.IsActive.HasValue && filter.IsActive.Value != null)
+        {
+            predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+        }
+
+        return predicate;
+    }
+
+    public async Task<List<StockTicketType>> GetAllStockTicketTypesAsync(CancellationToken token = default)
+    {
+        return await _stockTicketTypeRepository.GetAsync(filter: e => e.IsActive);
+    }
+
+    public async Task<IEnumerable<StockTicketStatus>> GetAllStockTicketStatusesAsync()
+        => await _stockTicketStatusRepository.GetAsync(filter: e => e.IsActive);    
 }

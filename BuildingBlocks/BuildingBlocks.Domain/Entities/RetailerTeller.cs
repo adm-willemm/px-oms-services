@@ -11,15 +11,15 @@ public partial class RetailerTeller
 
     public string TellerNumber { get; set; } = null!;
 
-    public string TellerType { get; set; } = null!;
+    public int TellerTypeId { get; set; }
 
-    public string TemplateName { get; set; } = null!;
+    public int? TemplateId { get; set; }
 
     public string DefaultLangCode { get; set; } = null!;
 
     public string FinancialClass { get; set; } = null!;
 
-    public bool IsSST { get; set; }
+    public int TellerSSTId { get; set; }
 
     public int? mig_tell_id { get; set; }
 
@@ -46,4 +46,10 @@ public partial class RetailerTeller
     public Guid? ModifiedBy { get; set; }
 
     public virtual RetailerProfile Company { get; set; } = null!;
+
+    public virtual TellerSST TellerSST { get; set; } = null!;
+
+    public virtual TellerType TellerType { get; set; } = null!;
+
+    public virtual TemplateName? Template { get; set; }
 }

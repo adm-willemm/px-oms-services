@@ -8,6 +8,7 @@ public enum JobCardStatusEnum
     Arrived = 4,
     Completed = 5,
     Closed = 6,
-    Cancelled = 7
+    Cancelled = 7,
+    ReAssigned = 8
 }
 

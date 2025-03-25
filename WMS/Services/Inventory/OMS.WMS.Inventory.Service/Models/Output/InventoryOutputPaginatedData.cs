@@ -15,6 +15,7 @@ namespace OMS.WMS.Inventory.Service.Models.Output
     public record InventoryOutputModel 
     {
         public Guid Id { get; set; }
+        public bool IsComposite { get; set; } = false;
         public Guid? ParentId { get; set; }
         public Guid? WarehouseId { get; set; }
         public Guid? WarehouseLocationId { get; set; }
@@ -39,15 +40,10 @@ namespace OMS.WMS.Inventory.Service.Models.Output
         public DateTimeOffset? Modified { get; set; }
         public Guid? ModifiedBy { get; set; }
         public UOMCategoryOutputModel? UOMCategory { get; set; } 
-
         //public InventoryClassOutputModel? InventoryClass { get; set; }
-
         public InventoryStatusOutputModel? InventoryStatus { get; set; }
-
         //public InventoryTypeOutputModel? InventoryType { get; set; }
-
         public SupplierOutputModel? Supplier { get; set; }
-
     }
 
     public record InventoryStatusOutputModel : BaseOutputModel

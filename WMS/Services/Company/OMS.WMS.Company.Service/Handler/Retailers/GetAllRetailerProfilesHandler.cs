@@ -18,10 +18,10 @@ public class GetAllRetailerProfilesHandler : IRequestHandler<GetAllRetailerProfi
         var response = await _retailerService.GetAllRetailerProfiles(query.Page, query.PageSize, query.filter);
         return OMSResponse.CustomExistsResponse(new 
                     {
-                        RetailerProfiles = response.Item1.Adapt<List<RetailerProfileDto>>(),
+                        RetailerProfiles = response.EntityData.Adapt<List<RetailerProfileDto>>(),
                         CurrentPage = query.Page,
                         PageSize = query.PageSize,
-                        TotalPages = (int)Math.Ceiling(response.Item2 / (double)query.PageSize)
+                        TotalPages = (int)Math.Ceiling(response.TotalCount / (double)query.PageSize)
                     });
     }
 }

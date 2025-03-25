@@ -1,4 +1,5 @@
-﻿using OMS.WMS.Inventory.Api.Request;
+﻿using FluentValidation;
+using OMS.WMS.Inventory.Api.Request;
 
 namespace OMS.WMS.Inventory.Api.Validators
 {
@@ -12,7 +13,7 @@ namespace OMS.WMS.Inventory.Api.Validators
             RuleFor(req => req.ProductTypeId).GreaterThan(0).WithMessage("ProductTypeId must be greater than 0.");
             RuleFor(req => req.Description).NotEmpty().WithMessage("Description is required.");
             RuleFor(req => req.UnitPrice).GreaterThan(0).WithMessage("UnitPrice must be greater than 0.");
-            RuleFor(req => req.CurrencyCode).NotEmpty().WithMessage("CurrencyCode is required.");
+            RuleFor(req => req.CurrencyId).GreaterThan(0).WithMessage("Currency is required.");
         }
     }
 }

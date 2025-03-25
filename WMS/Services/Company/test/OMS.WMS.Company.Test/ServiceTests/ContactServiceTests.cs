@@ -89,8 +89,9 @@ public class ContactServiceTests
             OtherName = "Test",
             PassportNumber = "Test",
             Surname = "Test",
-            TitleId = 2,
-            CompanyId = companyId
+            TitleId = 2
+            //,
+            //CompanyId = companyId
         };
 
         var expectedResult = new Person
@@ -105,8 +106,7 @@ public class ContactServiceTests
             OtherName = "Test",
             PassportNumber = "Test",
             Surname = "Test",
-            TitleId = 2,
-            CompanyId = companyId
+            TitleId = 2
         };
 
         _repositoryPersonMock.Setup(repo => repo.InsertAsync(It.IsAny<Person>(), default)).ReturnsAsync(expectedResult);
@@ -139,8 +139,7 @@ public class ContactServiceTests
             OtherName = "Test",
             PassportNumber = "Test",
             Surname = "Test",
-            TitleId = 2,
-            CompanyId = companyId
+            TitleId = 2
         };
 
         _repositoryPersonMock.Setup(repo =>

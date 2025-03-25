@@ -23,7 +23,9 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                 .Map(dest => dest.CRMCaseTypeId, src => src.CaseTypeId)
                 .Map(dest => dest.CRMCaseProblemReasonOther, src => src.CaseProblemReasonOther)
                 .Map(dest => dest.CRMCaseProblemTypeOther, src => src.CaseProblemTypeOther)
-                .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther);
+                .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther)
+                .Map(dest => dest.IsCallCenterCRMCase, src => src.IsCallCenterCRMCase)
+                .Map(dest => dest.CompanyContactPersonOther, src => src.CompanyContactPersonOther);
 
             TypeAdapterConfig<UpdateCaseInputModel, CRMCase>
                 .NewConfig()
@@ -38,7 +40,9 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                 .Map(dest => dest.CRMCaseTypeId, src => src.CaseTypeId)
                 .Map(dest => dest.CRMCaseProblemReasonOther, src => src.CaseProblemReasonOther)
                 .Map(dest => dest.CRMCaseProblemTypeOther, src => src.CaseProblemTypeOther)
-                .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther);
+                .Map(dest => dest.CRMCaseResolutionTypeOther, src => src.CaseResolutionTypeOther)
+                .Map(dest => dest.IsCallCenterCRMCase, src => src.IsCallCenterCRMCase)
+                .Map(dest => dest.CompanyContactPersonOther, src => src.CompanyContactPersonOther);
 
             TypeAdapterConfig<DeleteCaseInputModel, CRMCase>
                   .NewConfig()
@@ -108,6 +112,39 @@ namespace OMS.WMS.CaseManagement.Api.Mapping
                 .Map(dest => dest.AddressPostalCode, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.PostalCode : "")
                 .Map(dest => dest.AddressCity, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.City : "")
                 .Map(dest => dest.GPSCoOrdinates, src => src.CompanyAddress.IsNotNull() ? src.CompanyAddress.GPSCoOrdinates : "");
+
+            TypeAdapterConfig<CancelCaseRequest, CancelCaseInputModel>
+                 .NewConfig()
+                 .Map(dest => dest.CaseId, src => src.CaseId)
+                 .Map(dest => dest.ResolutionTypeId, src => src.ResolutionTypeId)
+                 .Map(dest => dest.ResolutionTypeOther, src => src.ResolutionTypeOther)
+                 .Map(dest => dest.Comment, src => src.Comment);
+
+            TypeAdapterConfig<JobCard, JobCardOutputModel>
+               .NewConfig()
+               .Map(dest => dest.Id, src => src.Id)
+               .Map(dest => dest.CRMCaseId, src => src.CRMCaseId)
+               .Map(dest => dest.JobCardTypeId, src => src.JobCardTypeId)
+               .Map(dest => dest.CurrentStatusId, src => src.CurrentStatusId)
+               .Map(dest => dest.AssignedToId, src => src.AssignedToId)
+               .Map(dest => dest.IsActive, src => src.IsActive)
+               .Map(dest => dest.JobCardCaseDetail, src => src.JobCardCaseDetail)
+               .Map(dest => dest.JobCardType, src => src.JobCardType)
+               .Map(dest => dest.CurrentStatus, src => src.CurrentStatus)
+               .Map(dest => dest.JobCardStatusChanges, src => src.JobCardStatusChanges)
+               .Map(dest => dest.JobCardOperatingTimes, src => src.JobCardOperatingTimes)
+               .Map(dest => dest.JobCardStatusChanges, src => src.JobCardStatusChanges)
+               .Map(dest => dest.AssignedTo, src => src.AssignedTo)
+               .Map(dest => dest.JobCardResolutionType1, src => src.JobCardResolutionType1)
+               .Map(dest => dest.JobCardResolutionType1Id, src => src.JobCardResolutionType1Id)
+               .Map(dest => dest.JobCardResolutionType2, src => src.JobCardResolutionType2)
+               .Map(dest => dest.JobCardResolutionType2Id, src => src.JobCardResolutionType2Id)
+               .Map(dest => dest.JobCardResolutionType3, src => src.JobCardResolutionType3)
+               .Map(dest => dest.JobCardResolutionType3Id, src => src.JobCardResolutionType3Id);
+
+            TypeAdapterConfig<DailyStartEndTime, DailyStartEndTimeDto>
+                 .NewConfig()
+                 .Map(dest => dest.Id, src => src.Id).TwoWays();
 
             TypeAdapterConfig.GlobalSettings.Default.IgnoreNullValues(true);
             TypeAdapterConfig.GlobalSettings.Scan(Assembly.GetExecutingAssembly());

@@ -1,0 +1,25 @@
+﻿CREATE TABLE [crm].[CompanyWorkflow] (
+    [Id]                        UNIQUEIDENTIFIER   CONSTRAINT [DF_CompanyWorkflow_Id] DEFAULT (newsequentialid()) NOT NULL,
+    [WorkflowId]                UNIQUEIDENTIFIER   NOT NULL,
+    [ProcessTypeCode]           NVARCHAR (50)      NOT NULL,
+    [ContextId]                 INT                NULL,
+    [FromStatusId]              INT                NULL,
+    [CompanyWorkflowActionId]   INT                NOT NULL,
+    [ToStatusId]                INT                NOT NULL,
+    [RequireApproval]           BIT                CONSTRAINT [DF_CompanyWorkflow_RequireApproval] DEFAULT ((0)) NOT NULL,
+    [ExtendedActionTypeHandler] NVARCHAR (150)     CONSTRAINT [DF_CompanyWorkflow_ExtendedActionTypeHandler] DEFAULT ('') NOT NULL,
+    [Description]               NVARCHAR (150)     CONSTRAINT [DF_CompanyWorkflow_Description] DEFAULT ('') NOT NULL,
+    [SortId]                    INT                CONSTRAINT [DF_CompanyWorkflow_SortId] DEFAULT ((0)) NOT NULL,
+    [IsDeleted]                 BIT                CONSTRAINT [DF_CompanyWorkflow_IsDeleted] DEFAULT ((0)) NOT NULL,
+    [IsActive]                  BIT                CONSTRAINT [DF_CompanyWorkflow_IsActive] DEFAULT ((0)) NOT NULL,
+    [Created]                   DATETIMEOFFSET (7) CONSTRAINT [DF_CompanyWorkflow_Created] DEFAULT (getdate()) NOT NULL,
+    [CreatedBy]                 UNIQUEIDENTIFIER   NOT NULL,
+    [Modified]                  DATETIMEOFFSET (7) NULL,
+    [ModifiedBy]                UNIQUEIDENTIFIER   NULL,
+    CONSTRAINT [PK_CompanyWorkflow] PRIMARY KEY CLUSTERED ([Id] ASC),
+    CONSTRAINT [FK_CompanyWorkflow_CompanyStatus] FOREIGN KEY ([FromStatusId]) REFERENCES [crm].[CompanyStatus] ([Id]),
+    CONSTRAINT [FK_CompanyWorkflow_CompanyStatus1] FOREIGN KEY ([ToStatusId]) REFERENCES [crm].[CompanyStatus] ([Id]),
+    CONSTRAINT [FK_CompanyWorkflow_CompanyWorkflowAction] FOREIGN KEY ([CompanyWorkflowActionId]) REFERENCES [crm].[CompanyWorkflowAction] ([Id]),
+    CONSTRAINT [FK_CompanyWorkflow_Workflow] FOREIGN KEY ([WorkflowId]) REFERENCES [wrkflw].[Workflow] ([Id])
+);
+

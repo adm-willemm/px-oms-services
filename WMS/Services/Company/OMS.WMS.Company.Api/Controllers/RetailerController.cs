@@ -1,7 +1,8 @@
-﻿using BuildingBlocks.Domain.Models;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Company.Data.Filters;
+using OMS.WMS.Company.Data.Requests;
 using OMS.WMS.Company.Service.Command.Retailer;
+using OMS.WMS.Company.Service.Query.Company;
 using OMS.WMS.Company.Service.Query.Retailer;
 using OMS.WMS.Company.Service.Query.RetailerUtilities;
 
@@ -24,7 +25,7 @@ public class RetailerController : ControllerBase
     [HttpGet, Route("GetRetailerProfileByRetailerId/{retailerId}")]
     public async Task<IActionResult> GetRetailerByRetailerId(string retailerId)
     {
-        var response = await _mediator.Send(new GetRetailerByRetailerIdQuery(retailerId));
+        var response = await _mediator.Send(new GetRetailerByRetailerIdQuery(retailerId));        
         return StatusCode(response.ResponseCode, response);
     }
   
@@ -70,6 +71,38 @@ public class RetailerController : ControllerBase
         return StatusCode(response.ResponseCode, response);
     }
 
+    [HttpGet, Route("GetITCRiskTypes")]
+    public async Task<IActionResult> GetITCRiskTypes()
+    {
+        var response = await _mediator.Send(new GetITCStatusesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetOnlineTypes")]
+    public async Task<IActionResult> GetOnlineTypes()
+    {
+        var response = await _mediator.Send(new GetOnlineTypesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetCashingTypes")]
+    public async Task<IActionResult> GetCashingTypes()
+    {
+        var response = await _mediator.Send(new GetCashingTypesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+    [HttpGet, Route("GetFinancialClasses")]
+    public async Task<IActionResult> GetFinancialClasses()
+    {
+        var response = await _mediator.Send(new Service.Query.RetailerUtilities.GetFinancialClassesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+    [HttpGet, Route("GetCommissionClasses")]
+    public async Task<IActionResult> GetCommissionClasses()
+    {
+        var response = await _mediator.Send(new Service.Query.RetailerUtilities.GetCommissionClassesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
     [Produces("application/json")]
     [HttpPost, Route("CreateRetailer")]
     public async Task<IActionResult> CreateRetailer(BuildingBlocks.Domain.Models.RetailerProfileDto model)
@@ -148,5 +181,47 @@ public class RetailerController : ControllerBase
     {
         var response = await _mediator.Send(new DeleteTerminalCommand(retailerId, tellerId));
         return StatusCode(response.ResponseCode, response);
-    }       
+    }
+
+    [HttpGet, Route("GetRetailerTellerById/{id}")]
+    public async Task<IActionResult> GetTellerById(Guid id)
+    {
+        var response = await _mediator.Send(new GetTellerByIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpPost, Route("GetRetailerTerminals")]
+    public async Task<IActionResult> GetRetailerTerminals([FromBody] GetRetailerTerminalsRequest request, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetAllRetailerTerminalsQuery(request.Pagination, request.Filter), token);
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpPost, Route("GetRetailerTellers")]
+    public async Task<IActionResult> GetRetailerTellers([FromBody] GetRetailerTellersRequest request, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetAllRetailerTellersQuery(request.Pagination, request.Filter), token);
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetRetailerTerminalTellerCountByCompanyId/{id}")]
+    public async Task<IActionResult> GetRetailerTerminalTellerCountByCompanyId(Guid id)
+    {
+        var response = await _mediator.Send(new GetRetailerTerminalTellerCountByCompanyIdQuery(id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetTellerTypes")]
+    public async Task<IActionResult> GetTellerTypes(CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetRetailerTellerTypesQuery(), token);
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetRetailerProfileAuditByIdAndVersionId/{id}/versionId/{versionId}")]
+    public async Task<IActionResult> GetRetailerProfileAuditByIdAndVersionId(Guid id, int versionId)
+    {
+        var response = await _mediator.Send(new GetRetailerProfileAuditByIdAndVersionIdQuery(id, versionId));
+        return StatusCode(response.ResponseCode, response);
+    }
 }

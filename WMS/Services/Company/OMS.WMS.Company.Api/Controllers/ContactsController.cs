@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using OMS.WMS.Company.Data.Requests;
 using OMS.WMS.Company.Service.Command.Contacts;
+using OMS.WMS.Company.Service.Query.BankDetail;
 using OMS.WMS.Company.Service.Query.CompanyUtilities;
 using OMS.WMS.Company.Service.Query.Contacts;
 
@@ -35,7 +37,7 @@ public class ContactsController : ControllerBase
     [HttpDelete, Route("DeletePerson/{companyId}/{personId}")]
     public async Task<IActionResult> DeletePerson(Guid personId, Guid companyId)
     {
-        var response = await _mediator.Send(new DeletePersonCommand(companyId, personId));
+        var response = await _mediator.Send(new DeletePersonCommand(personId, companyId));
         return StatusCode(response.ResponseCode, response);
     }
 
@@ -78,6 +80,13 @@ public class ContactsController : ControllerBase
     public async Task<IActionResult> GetContactType()
     {
         var response = await _mediator.Send(new GetContactTypesQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpPost, Route("GetPersons")]
+    public async Task<IActionResult> GetPersons([FromBody] GetPersonsRequest request, CancellationToken token = default)
+    {
+        var response = await _mediator.Send(new GetAllPersonsQuery(request.Pagination, request.Filter), token);
         return StatusCode(response.ResponseCode, response);
     }
 }

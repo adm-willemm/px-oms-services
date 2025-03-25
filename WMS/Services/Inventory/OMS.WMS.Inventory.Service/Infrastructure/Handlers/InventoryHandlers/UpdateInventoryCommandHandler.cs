@@ -15,16 +15,24 @@ public class UpdateInventoryCommandHandler : IRequestHandler<UpdateInventoryComm
     public async Task<OMSResponse> Handle(UpdateInventoryCommand command, CancellationToken cancellationToken)
     {
         SpResponse operation = new();
-        HttpContext context = HttpContextHelper.Current;
 
-        var existingInventory = context.Items["inventory"];
+        var existingInventory = await _inventoryService.GetInventoryByIdAsync(command.UpdateInventoryInputModel.InventoryId);
 
         if (existingInventory.IsNotNull())
         {
-            var mappedInventory = command.UpdateInventoryInputModel.Adapt((Inventory)existingInventory);
+
+            var created = existingInventory.Created;
+            var createdBy = existingInventory.CreatedBy;
+
+            var mappedInventory = command.UpdateInventoryInputModel.Adapt(existingInventory);
+
+            mappedInventory.Created = created;
+            mappedInventory.CreatedBy = createdBy;
+            mappedInventory.Modified = DateTimeOffset.Now;
 
             operation = await _inventoryService.UpdateInventoryAsync(mappedInventory);
         }
+
         return OMSResponse.UpdateResponse(operation);
     }
 }

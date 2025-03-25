@@ -14,7 +14,7 @@ public class CompanyAddressController : ControllerBase
 
     [Produces("application/json")]
     [HttpPost, Route("CreateCompanyAddress")]
-    public async Task<IActionResult> CreateCompanyAddress(CompanyAddressDto model)
+    public async Task<IActionResult> CreateCompanyAddress(AddressDto model)
     {
         var response = await _mediator.Send(new CreateCompanyAddressCommand(model));
         return StatusCode(response.ResponseCode, response);
@@ -22,7 +22,7 @@ public class CompanyAddressController : ControllerBase
 
     [Produces("application/json")]
     [HttpPatch, Route("UpdateCompanyAddress")]
-    public async Task<IActionResult> UpdateCompanyAddress(CompanyAddressDto model)
+    public async Task<IActionResult> UpdateCompanyAddress(AddressDto model)
     {
         var response = await _mediator.Send(new UpdateCompanyAddressCommand(model));
         return StatusCode(response.ResponseCode, response);

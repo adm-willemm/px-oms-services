@@ -28,22 +28,33 @@ public class DeviceLinkController : ControllerBase
 
     #endregion
 
-    [HttpPost("InitiateLink/{pid}")]
-    public async Task<IActionResult> InitiateLink(string pid, CancellationToken token = default)
+    [HttpPost("Initiate")]
+    public async Task<IActionResult> Initiate(InitDeviceLinkRequest request, CancellationToken token = default)
     {
         try
         {
-            var result = await _mediator.Send(new Domain.Models.InitDeviceLinkCommand(Guid.Parse(pid)), token);
+            var result = await _mediator.Send(new Domain.Models.InitDeviceLinkCommand(request), token);
 
-            return Ok(new InitDeviceLinkResponse { StatusCode = HttpStatusCode.OK, Mapping = result });
+            return Ok(new
+            {
+                StatusCode = HttpStatusCode.OK,
+                Result = new
+                {
+                    PersonId = result.PersonId,
+                    DeviceId = result.DeviceId,
+                    WarehouseId = result.WarehouseId,
+                    ids_usr_sub = Guid.Empty,
+                    push_token = Guid.Empty
+                }
+            });
         }
         catch (Exception ex)
         {
             return BadRequest(new InitDeviceLinkResponse { StatusCode = HttpStatusCode.InternalServerError, Error = ex });
         }
     }
-    [HttpPost("CompleteLink")]
-    public async Task<IActionResult> CompleteLink([FromBody] CompleteLinkRequest request, CancellationToken token = default)
+    [HttpPost("Complete")]
+    public async Task<IActionResult> Complete([FromBody] CompleteLinkRequest request, CancellationToken token = default)
     {
         try
         {

@@ -1,4 +1,5 @@
 ﻿using BuildingBlocks.Domain.Models.Request;
+using System.Text.Json.Serialization;
 
 namespace OMS.WMS.Inventory.Service.Models.Input
 {
@@ -12,12 +13,16 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public Guid? ManufacturerId { get; set; }
         public string? Code { get; set; }
         public string? Description { get; set; }
-        public string? CurrencyCode { get; set; }
+        public string? CurrencyId { get; set; }
         public bool? EnforceUniqueness { get; set; } = false;
         public bool IsDiscontinued { get => false; }
         public int ProductStatusId { get => 1; }
         public bool IsDeleted { get => false; }
         public bool IsActive { get => true; }
+
+        public bool IsComposite { get; set; }
+
+
     }
 
     public record UpdateProductInputModel : BaseInputModel
@@ -31,7 +36,7 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public Guid? ManufacturerId { get; set; }
         public string? Code { get; set; }
         public string? Description { get; set; }
-        public string? CurrencyCode { get; set; }
+        public string? CurrencyId{ get; set; }
         public bool? EnforceUniqueness { get; set; } = false;
         public virtual Manufacturer? Manufacturer { get; set; }
 
@@ -44,6 +49,8 @@ namespace OMS.WMS.Inventory.Service.Models.Input
         public virtual ProductType ProductType { get; set; } = null!;
 
         public virtual Supplier Supplier { get; set; } = null!;
+
+        public bool IsComposite { get; set; }
 
     }
 
@@ -62,5 +69,18 @@ namespace OMS.WMS.Inventory.Service.Models.Input
     {
         public Guid ProductId { get; set; }
         public int ProductStatusId { get; set; }
+    }
+
+    public class CreateProductOrderInputModel
+    {       
+        public int RetailerId { get; set; }
+        public string TellerId { get; set; }
+        public string TerminalId { get; set; }
+        public string Comments { get; set; }
+
+        [JsonIgnore]
+        OrderStatusInputModel OrderStatus { get; set; }
+        [JsonIgnore]
+        IList<OrderItemInputModel> Items { get; set; }
     }
 }

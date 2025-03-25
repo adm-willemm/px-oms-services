@@ -15,11 +15,11 @@ public partial class RetailerTerminal
 
     public string TerminalNumber { get; set; } = null!;
 
-    public string TemplateName { get; set; } = null!;
+    public int? TemplateId { get; set; }
 
-    public string FinancialClass { get; set; } = null!;
+    public int FinancialClassId { get; set; }
 
-    public string CommisionClass { get; set; } = null!;
+    public int CommissionClassId { get; set; }
 
     public DateTimeOffset? ActivationDate { get; set; }
 
@@ -62,6 +62,8 @@ public partial class RetailerTerminal
     public Guid? ModifiedBy { get; set; }
 
     public virtual RetailerProfile Company { get; set; } = null!;
+
+    public virtual TemplateName? Template { get; set; }
 
     public virtual TerminalType? TerminalType { get; set; }
 }

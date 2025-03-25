@@ -11,4 +11,7 @@ public interface ICrmAddonsService
     Task<IEnumerable<CRMCaseServiceType>> GetAllCaseServiceTypesAsync();
     Task<IEnumerable<CRMCaseType>> GetAllCaseTypesAsync();
     Task<IEnumerable<JobCardType>> GetAllJobCardTypesAsync();
+
+    Task<IEnumerable<CRMCaseStatus>> GetAllCaseStatusesAsync();
+    Task<IEnumerable<JobCardStatus>> GetAllJobCardStatusAsync();
 }

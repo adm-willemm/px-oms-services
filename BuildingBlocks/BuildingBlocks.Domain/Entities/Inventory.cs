@@ -15,6 +15,8 @@ public partial class Inventory
 
     public Guid ProductId { get; set; }
 
+    public bool IsComposite { get; set; }
+
     public int UOMId { get; set; }
 
     public int InventoryStatusId { get; set; }
@@ -35,13 +37,19 @@ public partial class Inventory
 
     public string? Notes { get; set; }
 
+    public string? Extended1 { get; set; }
+
+    public string? Extended2 { get; set; }
+
+    public string? Extended3 { get; set; }
+
     public int MinStockLevel { get; set; }
 
     public int MaxStockLevel { get; set; }
 
     public int ReOrderLevel { get; set; }
 
-    public bool IsDiscontinued { get; set; }
+    public bool IsDiscontinued { get; set; }    
 
     public bool IsDeleted { get; set; }
 
@@ -80,6 +88,10 @@ public partial class Inventory
     public virtual Warehouse Warehouse { get; set; } = null!;
 
     public virtual WarehouseLocation WarehouseLocation { get; set; } = null!;
+
+    public virtual ICollection<Inventory> ChildInventories { get; } = new List<Inventory>();
+
+    public virtual ICollection<Inventory> ParentInventories { get; } = new List<Inventory>();
 
     public virtual ICollection<Photo> Photos { get; } = new List<Photo>();
 }

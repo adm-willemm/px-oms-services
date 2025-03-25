@@ -9,17 +9,21 @@ public partial class StockTicketItem
 
     public Guid StockTicketId { get; set; }
 
-    public int StockTicketItemStatusId { get; set; }
+    public int? StockTicketItemStatusId { get; set; }
 
-    public Guid? InventoryId { get; set; }
+    public Guid InventoryId { get; set; }
+
+    public string? SerialNumber { get; set; }
+
+    public string? Barcode { get; set; }
 
     public int Quantity { get; set; }
 
-    public string Notes { get; set; } = null!;
+    public string? Notes { get; set; }
 
     public bool IsDeleted { get; set; }
 
-    public bool IsActive { get; set; }
+    public bool? IsActive { get; set; }
 
     public DateTimeOffset Created { get; set; }
 
@@ -29,9 +33,9 @@ public partial class StockTicketItem
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual Inventory? Inventory { get; set; }
+    public virtual Inventory Inventory { get; set; } = null!;
 
     public virtual StockTicket StockTicket { get; set; } = null!;
 
-    public virtual StockTicketItemStatus StockTicketItemStatus { get; set; } = null!;
+    public virtual StockTicketItemStatus? StockTicketItemStatus { get; set; }
 }

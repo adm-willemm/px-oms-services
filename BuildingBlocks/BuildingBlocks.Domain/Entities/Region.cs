@@ -13,7 +13,7 @@ public partial class Region
 
     public string Description { get; set; } = null!;
 
-    public int ProvinceId { get; set; }
+    public int? ProvinceId { get; set; }
 
     public string? SubDistrict { get; set; }
 
@@ -31,6 +31,8 @@ public partial class Region
 
     public bool IsActive { get; set; }
 
+    public bool IsPrimary { get; set; }
+
     public DateTimeOffset Created { get; set; }
 
     public Guid CreatedBy { get; set; }
@@ -39,11 +41,15 @@ public partial class Region
 
     public Guid? ModifiedBy { get; set; }
 
+    public virtual ICollection<CRMCase> CRMCases { get; } = new List<CRMCase>();
+
     public virtual ICollection<Company> Companies { get; } = new List<Company>();
 
     public virtual Country Country { get; set; } = null!;
 
-    public virtual Province Province { get; set; } = null!;
+    public virtual ICollection<DailyStartEndTime> DailyStartEndTimes { get; } = new List<DailyStartEndTime>();
+
+    public virtual Province? Province { get; set; }
 
     public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
 

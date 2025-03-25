@@ -1,4 +1,5 @@
-﻿using BuildingBlocks.Domain.Models;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using OMS.WMS.Company.Data.Filters;
 
 namespace OMS.WMS.Company.Test.ControllerTests;
@@ -20,7 +21,7 @@ public partial class RetailerControllerTests
         string retailerId = "123";
         var retailers = new List<RetailerProfileDto>
         {
-           new RetailerProfileDto { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClass = "S234" }
+           new RetailerProfileDto { RetailerId = retailerId, RetailerStatusId = 2, A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClassId = 1 }
         };
 
         var expectedResponse = OMSResponse.SuccessResponse(retailers);
@@ -64,7 +65,7 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var retailerId = "RET12THS";
-        var retailer = new RetailerProfileDto { RetailerStatusId = 2, A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClass = "S234"};
+        var retailer = new RetailerProfileDto { RetailerStatusId = 2, A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClassId = 1};
         _mediatorMock.Setup(m => m.Send(It.IsAny<GetRetailerByRetailerIdQuery>(), default))
                     .ReturnsAsync(OMSResponse.SuccessResponse(retailer));
 
@@ -103,7 +104,7 @@ public partial class RetailerControllerTests
     {
         // Arrange
         var retailerId = Guid.NewGuid();
-        var retailer = new RetailerProfileDto { A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClass = "S234" };
+        var retailer = new RetailerProfileDto { A3Frame = 3, CompanyId = Guid.NewGuid(), AgeComplianceSticker = 2, CommissionClassId = 1 };
         _mediatorMock.Setup(m => m.Send(It.IsAny<GetRetailerByIdQuery>(), default))
                     .ReturnsAsync(OMSResponse.SuccessResponse(retailer));
 
@@ -144,7 +145,7 @@ public partial class RetailerControllerTests
         var companyId = Guid.NewGuid();
         var createRetailerRequest = new RetailerProfileDto
         {
-            CommissionClass = "S234",
+            CommissionClassId = 1,
             CompanyId = companyId,
         };
 
@@ -154,7 +155,7 @@ public partial class RetailerControllerTests
              A3Frame = 3,
             CompanyId = companyId,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClassId = 1
         };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<CreateRetailerCommand>(), default))
@@ -178,7 +179,7 @@ public partial class RetailerControllerTests
         var companyId = Guid.NewGuid();
         var createRetailerRequest = new RetailerProfileDto
         {
-            CommissionClass = "S234",
+            CommissionClassId = 1,
             CompanyId = companyId
         };
 
@@ -188,7 +189,7 @@ public partial class RetailerControllerTests
             A3Frame = 3,
             CompanyId = companyId,
             AgeComplianceSticker = 2,
-            CommissionClass = "S234"
+            CommissionClassId = 1
         };
 
 
@@ -212,7 +213,7 @@ public partial class RetailerControllerTests
         var companyId = Guid.NewGuid();
         var createRetailerRequest = new RetailerProfileDto
         {
-            CommissionClass = "S234",
+            CommissionClassId = 1,
             CompanyId = companyId
         };
 
@@ -238,10 +239,10 @@ public partial class RetailerControllerTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
-            TemplateName = "Ind",
+            TellerTypeId = 1,
+            TemplateId = 3,
             CompanyId = companyId
         };
 
@@ -250,10 +251,10 @@ public partial class RetailerControllerTests
             Id = Guid.NewGuid(),
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
-            TemplateName = "Ind",
+            TellerTypeId = 1,
+            TemplateId = 3,
             CompanyId = companyId
         };
 
@@ -280,10 +281,10 @@ public partial class RetailerControllerTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+           TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
-            TemplateName = "Ind",
+            TellerTypeId = 1,
+            TemplateId = 3,
             CompanyId = companyId
         };
 
@@ -292,10 +293,10 @@ public partial class RetailerControllerTests
             Id = Guid.NewGuid(),
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
-            TemplateName = "Ind",
+            TellerTypeId = 1,
+            TemplateId = 3,
             CompanyId = companyId
         };
 
@@ -321,10 +322,10 @@ public partial class RetailerControllerTests
         {
             DefaultLangCode = "en",
             FinancialClass = "12SD",
-            IsSST = false,
+            TellerSSTId = (int)TellerSSTEnum.Teller,
             TellerNumber = "GHS1233",
-            TellerType = "ClAS12",
-            TemplateName = "Ind",
+            TellerTypeId = 1,
+            TemplateId = 3,
             CompanyId = retailerId
         };
 

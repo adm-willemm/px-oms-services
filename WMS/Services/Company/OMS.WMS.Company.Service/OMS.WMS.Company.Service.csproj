@@ -7,6 +7,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Handler\Companies\CreateCompanyContactPersonHandler.cs" />
+    <Compile Remove="Handler\Companies\UpdateCompanyContactPersonHandler.cs" />
+    <Compile Remove="Handler\Contact\CreatePersonHandler.cs" />
+    <Compile Remove="Handler\CreateAddressHandler.cs" />
+    <Compile Remove="Handler\DeleteAddressHandler.cs" />
+    <Compile Remove="Handler\GetAddressByIdHandler.cs" />
+    <Compile Remove="Handler\GetAddressTypesHandler.cs" />
+    <Compile Remove="Handler\GetAllAddressesHandler.cs" />
+    <Compile Remove="Handler\UpdateAddressHandler.cs" />
     <Compile Remove="Helpers\Mapping\MapsterConfig.cs" />
   </ItemGroup>
 
