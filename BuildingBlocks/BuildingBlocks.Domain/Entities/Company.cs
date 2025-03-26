@@ -163,6 +163,10 @@ public partial class Company
 
     public virtual VATType? VATType { get; set; }
 
+    public virtual ICollection<VehicleFuel> VehicleFuels { get; } = new List<VehicleFuel>();
+
+    public virtual ICollection<Vehicle> Vehicles { get; } = new List<Vehicle>();
+
     public virtual WHTClass? WHTClass { get; set; }
 
     public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
