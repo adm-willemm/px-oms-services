@@ -192,6 +192,10 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<FinancialClass> FinancialClasses { get; set; }
 
+    public virtual DbSet<FleetType> FleetTypes { get; set; }
+
+    public virtual DbSet<FuelType> FuelTypes { get; set; }
+
     public virtual DbSet<Gender> Genders { get; set; }
 
     public virtual DbSet<GroupOption> GroupOptions { get; set; }
@@ -259,6 +263,10 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<KeyAccountOption> KeyAccountOptions { get; set; }
 
     public virtual DbSet<Language> Languages { get; set; }
+
+    public virtual DbSet<LicenceStatus> LicenceStatuses { get; set; }
+
+    public virtual DbSet<LicenceType> LicenceTypes { get; set; }
 
     public virtual DbSet<Manufacturer> Manufacturers { get; set; }
 
@@ -418,6 +426,16 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<VATType> VATTypes { get; set; }
 
+    public virtual DbSet<Vehicle> Vehicles { get; set; }
+
+    public virtual DbSet<VehicleAllocation> VehicleAllocations { get; set; }
+
+    public virtual DbSet<VehicleFuel> VehicleFuels { get; set; }
+
+    public virtual DbSet<VehicleRepair> VehicleRepairs { get; set; }
+
+    public virtual DbSet<VehicleStatus> VehicleStatuses { get; set; }
+
     public virtual DbSet<WHTClass> WHTClasses { get; set; }
 
     public virtual DbSet<WHTType> WHTTypes { get; set; }
@@ -439,7 +457,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Workflow> Workflows { get; set; }
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
-
+    
     public virtual DbSet<vw_IDS_Person> vw_IDS_People { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -2050,6 +2068,24 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<FleetType>(entity =>
+        {
+            entity.ToTable("FleetType", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(120);
+        });
+
+        modelBuilder.Entity<FuelType>(entity =>
+        {
+            entity.ToTable("FuelType", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(120);
+        });
+
         modelBuilder.Entity<Gender>(entity =>
         {
             entity.ToTable("Gender", "crm");
@@ -2741,6 +2777,22 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<LicenceStatus>(entity =>
+        {
+            entity.ToTable("LicenceStatus", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(150);
+        });
+
+        modelBuilder.Entity<LicenceType>(entity =>
+        {
+            entity.ToTable("LicenceType", "crm");
+
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(150);
+        });
+
         modelBuilder.Entity<Manufacturer>(entity =>
         {
             entity.ToTable("Manufacturer", "crm");
@@ -2822,6 +2874,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
             entity.Property(e => e.FirstName).HasMaxLength(100);
             entity.Property(e => e.IDNumber).HasMaxLength(50);
+            entity.Property(e => e.LicenceCode).HasMaxLength(50);
+            entity.Property(e => e.LicenceNo).HasMaxLength(50);
             entity.Property(e => e.OtherName).HasMaxLength(100);
             entity.Property(e => e.PassportExpiryDate).HasColumnType("date");
             entity.Property(e => e.PassportNumber).HasMaxLength(50);
@@ -4250,6 +4304,114 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Name).HasMaxLength(30);
         });
 
+        modelBuilder.Entity<Vehicle>(entity =>
+        {
+            entity.ToTable("Vehicle", "crm");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.Make).HasMaxLength(200);
+            entity.Property(e => e.Model).HasMaxLength(200);
+            entity.Property(e => e.PurchasePrice).HasColumnType("money");
+            entity.Property(e => e.RegistrationNumber).HasMaxLength(20);
+            entity.Property(e => e.ServiceRequirements).HasMaxLength(100);
+            entity.Property(e => e.VINNumber).HasMaxLength(50);
+
+            entity.HasOne(d => d.FleetType).WithMany(p => p.Vehicles)
+                .HasForeignKey(d => d.FleetTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Vehicle_FleetType");
+
+            entity.HasOne(d => d.FuelType).WithMany(p => p.Vehicles)
+                .HasForeignKey(d => d.FuelTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Vehicle_FuelType");
+
+            entity.HasOne(d => d.Supplier).WithMany(p => p.Vehicles)
+                .HasForeignKey(d => d.SupplierId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Vehicle_Company");
+
+            entity.HasOne(d => d.VehicleStatus).WithMany(p => p.Vehicles)
+                .HasForeignKey(d => d.VehicleStatusId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Vehicle_VehicleStatus");
+        });
+
+        modelBuilder.Entity<VehicleAllocation>(entity =>
+        {
+            entity.ToTable("VehicleAllocation", "crm");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
+
+            entity.HasOne(d => d.Driver).WithMany(p => p.VehicleAllocations)
+                .HasForeignKey(d => d.DriverId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleAllocation_Person");
+
+            entity.HasOne(d => d.FleetType).WithMany(p => p.VehicleAllocations)
+                .HasForeignKey(d => d.FleetTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleAllocation_FleetType");
+
+            entity.HasOne(d => d.Region).WithMany(p => p.VehicleAllocations)
+                .HasForeignKey(d => d.RegionId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleAllocation_Region");
+
+            entity.HasOne(d => d.Vehicle).WithMany(p => p.VehicleAllocations)
+                .HasForeignKey(d => d.VehicleId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleAllocation_Vehicle");
+        });
+
+        modelBuilder.Entity<VehicleFuel>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK_Fuel");
+
+            entity.ToTable("VehicleFuel", "crm");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.PurchasePrice).HasColumnType("money");
+            entity.Property(e => e.PurchaseQuantity).HasColumnType("numeric(5, 2)");
+
+            entity.HasOne(d => d.FuelType).WithMany(p => p.VehicleFuels)
+                .HasForeignKey(d => d.FuelTypeId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Fuel_FuelType");
+
+            entity.HasOne(d => d.Supplier).WithMany(p => p.VehicleFuels)
+                .HasForeignKey(d => d.SupplierId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_Fuel_Company");
+        });
+
+        modelBuilder.Entity<VehicleRepair>(entity =>
+        {
+            entity.ToTable("VehicleRepair", "crm");
+
+            entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.RepairCost).HasColumnType("money");
+
+            entity.HasOne(d => d.Driver).WithMany(p => p.VehicleRepairs)
+                .HasForeignKey(d => d.DriverId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleRepair_Person");
+
+            entity.HasOne(d => d.Vehicle).WithMany(p => p.VehicleRepairs)
+                .HasForeignKey(d => d.VehicleId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleRepair_Vehicle");
+        });
+
+        modelBuilder.Entity<VehicleStatus>(entity =>
+        {
+            entity.ToTable("VehicleStatus", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Code).HasMaxLength(20);
+            entity.Property(e => e.Description).HasMaxLength(120);
+        });
+
         modelBuilder.Entity<WHTClass>(entity =>
         {
             entity.ToTable("WHTClass", "crm");
@@ -4447,8 +4609,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });        
-
+        });
+       
         modelBuilder.Entity<vw_IDS_Person>(entity =>
         {
             //*****Updated Key to IDS_USR_SUB****
