@@ -236,6 +236,9 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 
     [JsonIgnore]
     public KeyAccountOptionDto? KeyAccountOption { get; set; }
+    public virtual ICollection<VehicleFuel> VehicleFuels { get; } = new List<VehicleFuel>();
+
+    public virtual ICollection<Vehicle> Vehicles { get; } = new List<Vehicle>();
 }
 public class CompanyApprovalEvidenceDto : BaseDtoType<CompanyApprovalEvidenceDto, Entities.CompanyApprovalEvidence>
 {
@@ -1205,6 +1208,19 @@ public class PersonDto : BaseDtoType<PersonDto, Entities.Person>
     public Guid? ids_usr_sub { get; set; }
     public string? EmailAddress { get; set;} = null!;
     public string? ContactNumber { get; set;} = null!;
+    public bool IsDriver { get; set; }
+
+    public string? LicenceNo { get; set; }
+
+    public DateTimeOffset? LicenceIssueDate { get; set; }
+
+    public DateTimeOffset? LicenceExpiryDate { get; set; }
+
+    public bool? LicenceStatus { get; set; }
+
+    public string? LicenceCode { get; set; }
+
+    public string? Comment { get; set; }
 
     [JsonIgnore]
     public DesignationDto? Designation { get; set; }
@@ -3044,4 +3060,204 @@ public class StockAuditItemDto : BaseDtoReferenceType<StockAuditItemDto, Entitie
 
     [JsonIgnore]
     public virtual StockAuditDto? StockAudit { get; set; } = null!;
+}
+
+public class VehicleFuelDto
+{
+    public Guid Id { get; set; }
+
+    public Guid VehicleId { get; set; }
+
+    public DateTimeOffset PurchaseDate { get; set; }
+
+    public TimeSpan PurchaseTime { get; set; }
+
+    public decimal PurchasePrice { get; set; }
+
+    public int FuelTypeId { get; set; }
+
+    public decimal PurchaseQuantity { get; set; }
+
+    public Guid SupplierId { get; set; }
+
+    public Guid DriverId { get; set; }
+
+    public int VehicleODOReading { get; set; }
+
+    public string? Comments { get; set; }
+
+    public virtual FuelTypeDto FuelType { get; set; } = null!;
+
+    public virtual CompanyDto Supplier { get; set; } = null!;
+}
+
+public class FuelTypeDto
+{
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<VehicleFuelDto> VehicleFuels { get; } = new List<VehicleFuelDto>();
+
+    public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
+}
+public class VehicleDto
+{
+    public Guid Id { get; set; }
+
+    public string Make { get; set; } = null!;
+
+    public string Model { get; set; } = null!;
+
+    public string RegistrationNumber { get; set; } = null!;
+
+    public int FleetTypeId { get; set; }
+
+    public string VINNumber { get; set; } = null!;
+
+    public DateTimeOffset LicenceDiscExpiryDate { get; set; }
+
+    public int FuelTypeId { get; set; }
+
+    public DateTimeOffset PurchaseDate { get; set; }
+
+    public decimal PurchasePrice { get; set; }
+
+    public Guid SupplierId { get; set; }
+
+    public int VehicleStatusId { get; set; }
+
+    public DateTimeOffset WarrantyExpiryDate { get; set; }
+
+    public string ServiceRequirements { get; set; } = null!;
+
+    public string? Comments { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual FleetTypeDto FleetType { get; set; } = null!;
+
+    public virtual FuelTypeDto FuelType { get; set; } = null!;
+
+    public virtual CompanyDto Supplier { get; set; } = null!;
+
+    [JsonIgnore]
+    public virtual ICollection<VehicleAllocationDto> VehicleAllocations { get; } = new List<VehicleAllocationDto>();
+
+    [JsonIgnore]
+    public virtual ICollection<VehicleRepairDto> VehicleRepairs { get; } = new List<VehicleRepairDto>();
+
+    public virtual VehicleStatusDto VehicleStatus { get; set; } = null!;
+}
+
+public class VehicleStatusDto
+{
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
+}
+
+public class VehicleRepairDto
+{
+    public Guid Id { get; set; }
+
+    public Guid VehicleId { get; set; }
+
+    public DateTimeOffset RepairDate { get; set; }
+
+    public TimeSpan RepairTime { get; set; }
+
+    public decimal RepairCost { get; set; }
+
+    public Guid Supplier { get; set; }
+
+    public Guid DriverId { get; set; }
+
+    public int VehicleODOReading { get; set; }
+
+    public string RepairsDone { get; set; } = null!;
+
+    [JsonIgnore]
+    public PersonDto Driver { get; set; } = null!;
+
+    [JsonIgnore]
+    public VehicleDto Vehicle { get; set; } = null!;
+}
+
+public class VehicleAllocationDto
+{
+    public Guid Id { get; set; }
+
+    public Guid VehicleId { get; set; }
+
+    public Guid RegionId { get; set; }
+
+    public DateTimeOffset AllocationDate { get; set; }
+
+    public Guid DriverId { get; set; }
+
+    public int VehicleODOReading { get; set; }
+
+    public int FleetTypeId { get; set; }
+
+    public string? Comments { get; set; }
+
+    public virtual PersonDto Driver { get; set; } = null!;
+
+    public virtual FleetTypeDto FleetType { get; set; } = null!;
+
+    public virtual RegionDto Region { get; set; } = null!;
+
+    public virtual VehicleDto Vehicle { get; set; } = null!;
+}
+
+public class FleetTypeDto
+{
+    public int Id { get; set; }
+
+    public string Code { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    [JsonIgnore]
+    public virtual ICollection<VehicleAllocation> VehicleAllocations { get; } = new List<VehicleAllocation>();
+
+    [JsonIgnore]
+    public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
 }
