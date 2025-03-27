@@ -117,6 +117,8 @@ public partial class Person
 
     public virtual ICollection<VehicleAllocation> VehicleAllocations { get; } = new List<VehicleAllocation>();
 
+    public virtual ICollection<VehicleFuel> VehicleFuels { get; } = new List<VehicleFuel>();
+
     public virtual ICollection<VehicleRepair> VehicleRepairs { get; } = new List<VehicleRepair>();
 
     public virtual Warehouse? Warehouse { get; set; }

@@ -27,6 +27,8 @@ public partial class VehicleFuel
 
     public string? Comments { get; set; }
 
+    public virtual Person Driver { get; set; } = null!;
+
     public virtual FuelType FuelType { get; set; } = null!;
 
     public virtual Company Supplier { get; set; } = null!;
