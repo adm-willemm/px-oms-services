@@ -157,6 +157,21 @@ public class PersonService : IPersonService
                 e.FirstName.Contains(filter.TryMatch) || e.Surname.Contains(filter.TryMatch) || e.OtherName.Contains(filter.TryMatch));
         }
 
+        if (filter.IsDriver.HasValue && filter.IsDriver.Value != null)
+        {
+            predicate = predicate.And(e => e.IsDriver == filter.IsDriver.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.LicenceCode))
+        {
+            predicate = predicate.And(e => e.LicenceCode.Contains(filter.LicenceCode));
+        }
+
+        if (!string.IsNullOrEmpty(filter.LicenceNo))
+        {
+            predicate = predicate.And(e => e.LicenceNo.Contains(filter.LicenceNo));
+        }
+
         return predicate;
     }
 
@@ -290,6 +305,29 @@ public class PersonService : IPersonService
         person.Created = DateTimeOffset.Now;
         person.Modified = DateTimeOffset.Now;
 
+        if (person.IsDriver)
+        {
+            //Validate ID Number is unique
+            if (person.IDNumber != null)
+            {
+                var driver = _context.People.Where(c => c.IDNumber == person.IDNumber).FirstOrDefault();
+                if (driver != null)
+                {
+                    throw new Exception("Driver with ID number already exist");
+                }
+            }
+
+            //Validate Licence Number is unique
+            if (person.LicenceNo != null)
+            {
+                var driver = _context.People.Where(c => c.LicenceNo == person.LicenceNo).FirstOrDefault();
+                if (driver != null)
+                {
+                    throw new Exception("Driver Licence Number already exist");
+                }
+            }
+        }
+
         await _context.AddAsync(person);
 
         // Add Initial Person Audit or History Record
@@ -349,6 +387,37 @@ public class PersonService : IPersonService
             throw new ArgumentNullException(nameof(person));
 
         person.Modified = DateTimeOffset.Now;
+
+
+        if (person.IsDriver)
+        {
+            //Validate ID Number is unique
+            if (person.IDNumber != null)
+            {
+                var driver = _context.People.Where(c => c.IDNumber == person.IDNumber).FirstOrDefault();
+                if (driver != null)
+                {
+                    if (driver.Id != person.Id)
+                    {
+                        throw new Exception("Driver with ID number already exist");
+                    }
+                }
+               
+            }
+
+            //Validate Licence Number is unique
+            if (person.LicenceNo != null)
+            {
+                var driver = _context.People.Where(c => c.LicenceNo == person.LicenceNo).FirstOrDefault();
+                if (driver != null)
+                {
+                    if (driver.Id != person.Id)
+                    {
+                        throw new Exception("Driver Licence Number already exist");
+                    }
+                }
+            }
+        }
 
         _context.Update(person);
 
