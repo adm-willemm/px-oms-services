@@ -172,6 +172,16 @@ public class PersonService : IPersonService
             predicate = predicate.And(e => e.LicenceNo.Contains(filter.LicenceNo));
         }
 
+        if (filter.LicenceStatus.HasValue && filter.LicenceStatus.Value != null)
+        {
+            predicate = predicate.And(e => e.LicenceStatus == filter.LicenceStatus.Value);
+        }
+
+        if (filter.DriversLicenceIssueDate != null)
+        {
+            predicate = predicate.And(e => e.LicenceIssueDate >= filter.DriversLicenceIssueDate & e.LicenceIssueDate <= filter.DriversLicenceIssueDate);
+        }
+
         return predicate;
     }
 

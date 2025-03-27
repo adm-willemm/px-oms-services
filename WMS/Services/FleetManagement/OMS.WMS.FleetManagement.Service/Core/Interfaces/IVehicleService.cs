@@ -1,4 +1,8 @@
-﻿using System;
+﻿using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Filters;
+using BuildingBlocks.Domain.Models.Response;
+using OMS.WMS.FleetManagement.Data.Filters;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +12,9 @@ namespace OMS.WMS.FleetManagement.Service.Core.Interfaces
 {
     public interface IVehicleService
     {
-
+        Task<PageData<Vehicle>> GetAllVehicles(BuildingBlocks.Domain.Models.PaginationModel paginationModel, GetVehiclesFilter VehicleFilter);
+        Task<bool> UpdateVehicle(Vehicle vehicle);
+        Task<Vehicle> GetVehicleById(Guid id);
+        Task<Vehicle> CreateVehicle(Vehicle vehicle);
     }
 }
