@@ -313,7 +313,7 @@ public class PersonService : IPersonService
                 var driver = _context.People.Where(c => c.IDNumber == person.IDNumber).FirstOrDefault();
                 if (driver != null)
                 {
-                    throw new ArgumentNullException("Driver with ID number already exist");
+                    throw new Exception("Driver with ID number already exist");
                 }
             }
 
@@ -323,7 +323,7 @@ public class PersonService : IPersonService
                 var driver = _context.People.Where(c => c.LicenceNo == person.LicenceNo).FirstOrDefault();
                 if (driver != null)
                 {
-                    throw new ArgumentNullException("Driver Licence Number already exist");
+                    throw new Exception("Driver Licence Number already exist");
                 }
             }
         }
@@ -399,7 +399,7 @@ public class PersonService : IPersonService
                 {
                     if (driver.Id != person.Id)
                     {
-                        throw new ArgumentNullException("Driver with ID number already exist");
+                        throw new Exception("Driver with ID number already exist");
                     }
                 }
                
@@ -413,7 +413,7 @@ public class PersonService : IPersonService
                 {
                     if (driver.Id != person.Id)
                     {
-                        throw new ArgumentNullException("Driver Licence Number already exist");
+                        throw new Exception("Driver Licence Number already exist");
                     }
                 }
             }
