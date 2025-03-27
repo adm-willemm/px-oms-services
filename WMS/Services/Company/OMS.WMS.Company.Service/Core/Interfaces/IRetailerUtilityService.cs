@@ -596,4 +596,22 @@ public interface IRetailerUtilityService
 
     Task<IEnumerable<StockAuditStatus>> GetAllStockAuditStatus(CancellationToken token = default);
 
+    Task<IEnumerable<VehicleStatus>> GetAllVehicleStatus(CancellationToken token = default);
+
+    Task<IEnumerable<VehicleStatus>> GetAllActiveVehicleStatus(CancellationToken token = default);
+
+    Task<VehicleStatus> GetVehicleStatusById(int Id, CancellationToken token = default);
+
+    Task<IEnumerable<FuelType>> GetAllFuelType(CancellationToken token = default);
+
+    Task<IEnumerable<FuelType>> GetAllActiveFuelType(CancellationToken token = default);
+
+    Task<FuelType> GetFuelTypeById(int Id, CancellationToken token = default);
+
+    Task<IEnumerable<FleetType>> GetAllFleetType(CancellationToken token = default);
+
+    Task<IEnumerable<FleetType>> GetAllActiveFleetType(CancellationToken token = default);
+
+    Task<FleetType> GetFleetTypeById(int Id, CancellationToken token = default);
+
 }

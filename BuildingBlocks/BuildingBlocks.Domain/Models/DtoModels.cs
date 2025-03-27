@@ -3062,7 +3062,7 @@ public class StockAuditItemDto : BaseDtoReferenceType<StockAuditItemDto, Entitie
     public virtual StockAuditDto? StockAudit { get; set; } = null!;
 }
 
-public class VehicleFuelDto
+public class VehicleFuelDto : BaseDtoReferenceType<VehicleFuelDto, Entities.VehicleFuel>
 {
     public Guid Id { get; set; }
 
@@ -3091,7 +3091,7 @@ public class VehicleFuelDto
     public virtual CompanyDto Supplier { get; set; } = null!;
 }
 
-public class FuelTypeDto
+public class FuelTypeDto : BaseDtoReferenceType<FuelTypeDto, Entities.FuelType>
 {
     public int Id { get; set; }
 
@@ -3111,7 +3111,7 @@ public class FuelTypeDto
 
     public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
 }
-public class VehicleDto
+public class VehicleDto : BaseDtoReferenceType<VehicleDto, Entities.Vehicle>
 {
     public Guid Id { get; set; }
 
@@ -3166,7 +3166,7 @@ public class VehicleDto
     public virtual VehicleStatusDto VehicleStatus { get; set; } = null!;
 }
 
-public class VehicleStatusDto
+public class VehicleStatusDto : BaseDtoReferenceType<VehicleStatusDto, Entities.VehicleStatus>
 {
     public int Id { get; set; }
 
@@ -3185,7 +3185,7 @@ public class VehicleStatusDto
     public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
 }
 
-public class VehicleRepairDto
+public class VehicleRepairDto : BaseDtoReferenceType<VehicleRepairDto, Entities.VehicleRepair>
 {
     public Guid Id { get; set; }
 
@@ -3212,7 +3212,7 @@ public class VehicleRepairDto
     public VehicleDto Vehicle { get; set; } = null!;
 }
 
-public class VehicleAllocationDto
+public class VehicleAllocationDto : BaseDtoReferenceType<VehicleAllocationDto, Entities.VehicleAllocation>
 {
     public Guid Id { get; set; }
 
@@ -3239,7 +3239,7 @@ public class VehicleAllocationDto
     public virtual VehicleDto Vehicle { get; set; } = null!;
 }
 
-public class FleetTypeDto
+public class FleetTypeDto : BaseDtoReferenceType<FleetTypeDto, Entities.FleetType>
 {
     public int Id { get; set; }
 
