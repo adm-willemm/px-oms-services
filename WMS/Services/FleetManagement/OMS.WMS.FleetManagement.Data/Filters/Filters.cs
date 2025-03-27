@@ -5,66 +5,39 @@ namespace OMS.WMS.FleetManagement.Data.Filters;
 
 public class GetVehiclesFilter
 {
-    public Guid? PersonId { get; set; } = null;
-    public Guid? CompanyId { get; set; } = null;
     public bool? IsActive { get; set; } = null;
-
-    public bool? IsDeleted { get; set; } = null;
     public string TryMatch { get; set; } = "";
 
-    public string FirstName { get; set; } = "";
-    public string Surname { get; set; } = "";
+    public string Make { get; set; } = "";
+    public string Model { get; set; } = "";
 
-    public string OtherName { get; set; } = "";
+    public string RegistrationNumber { get; set; } = "";
 
-    public string EmployeeNumber { get; set; } = "";
+    public string VINNumber { get; set; } = "";
 
-    public string CompanyName { get; set; } = "";
+    public int? FleetTypeId { get; set; } = null;
+    public int? FuelTypeId { get; set; } = null;
 
-    public string IDNumber { get; set; } = "";
+    public DateTime? PurchaseDate { get; set; }
 
-    public string PassportNumber { get; set; } = "";
+    public int? VehicleStatusId { get; set; } = null;
 
-    public string Department { get; set; } = "";
+    public DateTime? WarrantExpiryDate { get; set; }
 
-    public int? DesignationId { get; set; } = null;
-
-    public int? GenderId { get; set; } = null;
-
-    public int? TitleId { get; set; } = null;
-
-    public DateTime? DateOfBirth { get; set; }
-
-    public bool? IsDriver { get; set; } = null;
-
-    public string LicenceNo { get; set; } = "";
-
-    public string LicenceCode { get; set; } = "";
-
-    public Guid[] PersonIds { get; set; } = new Guid[] { };
     public bool MustApplyFilter()
     {
         return
-            this.PersonIds.Length > 0 && this.PersonIds.All(e => !e.Equals(Guid.Empty)) ||
-            this.PersonId.HasValue && (this.PersonId.Value != null) ||
-            this.CompanyId.HasValue && (this.CompanyId.Value != null) ||
-             this.DesignationId.HasValue && (this.DesignationId.Value > 0) ||
-              this.GenderId.HasValue && (this.GenderId.Value > 0) ||
-               this.TitleId.HasValue && (this.TitleId.Value > 0) ||
+
+             this.FleetTypeId.HasValue && (this.FleetTypeId.Value > 0) ||
+              this.FuelTypeId.HasValue && (this.FuelTypeId.Value > 0) ||
             this.IsActive.HasValue ||
-             this.IsDeleted.HasValue ||
-            this.DateOfBirth.HasValue ||
-            this.IsDriver.HasValue ||
+            this.PurchaseDate.HasValue ||
+            this.VehicleStatusId.HasValue && (this.VehicleStatusId.Value > 0) ||
+            this.WarrantExpiryDate.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
-            !string.IsNullOrEmpty(this.FirstName) ||
-            !string.IsNullOrEmpty(this.Surname) ||
-            !string.IsNullOrEmpty(this.OtherName) ||
-            !string.IsNullOrEmpty(this.EmployeeNumber) ||
-            !string.IsNullOrEmpty(this.CompanyName) ||
-            !string.IsNullOrEmpty(this.IDNumber) ||
-            !string.IsNullOrEmpty(this.PassportNumber) ||
-             !string.IsNullOrEmpty(this.LicenceNo) ||
-              !string.IsNullOrEmpty(this.LicenceCode) ||
-            !string.IsNullOrEmpty(this.Department);
+            !string.IsNullOrEmpty(this.Make) ||
+            !string.IsNullOrEmpty(this.Model) ||
+            !string.IsNullOrEmpty(this.RegistrationNumber) ||
+            !string.IsNullOrEmpty(this.VINNumber);
     }
 }
