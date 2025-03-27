@@ -35,6 +35,12 @@ public class GetPersonsFilter
 
     public DateTime? DateOfBirth { get; set; }
 
+    public bool? IsDriver { get; set; } = null;
+
+    public string LicenceNo { get; set; } = "";
+
+    public string LicenceCode { get; set; } = "";
+
     public Guid[] PersonIds { get; set; } = new Guid[] { };
     public bool MustApplyFilter()
     {
@@ -48,6 +54,7 @@ public class GetPersonsFilter
             this.IsActive.HasValue ||
              this.IsDeleted.HasValue ||
             this.DateOfBirth.HasValue ||
+            this.IsDriver.HasValue ||
             !string.IsNullOrEmpty(this.TryMatch) ||
             !string.IsNullOrEmpty(this.FirstName) ||
             !string.IsNullOrEmpty(this.Surname) ||
@@ -56,6 +63,8 @@ public class GetPersonsFilter
             !string.IsNullOrEmpty(this.CompanyName) ||
             !string.IsNullOrEmpty(this.IDNumber) ||
             !string.IsNullOrEmpty(this.PassportNumber) ||
+             !string.IsNullOrEmpty(this.LicenceNo) ||
+              !string.IsNullOrEmpty(this.LicenceCode) ||
             !string.IsNullOrEmpty(this.Department);
     }
 }

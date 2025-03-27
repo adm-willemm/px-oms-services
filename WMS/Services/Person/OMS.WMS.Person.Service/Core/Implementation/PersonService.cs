@@ -157,6 +157,21 @@ public class PersonService : IPersonService
                 e.FirstName.Contains(filter.TryMatch) || e.Surname.Contains(filter.TryMatch) || e.OtherName.Contains(filter.TryMatch));
         }
 
+        if (filter.IsDriver.HasValue && filter.IsDriver.Value != null)
+        {
+            predicate = predicate.And(e => e.IsDriver == filter.IsDriver.Value);
+        }
+
+        if (!string.IsNullOrEmpty(filter.LicenceCode))
+        {
+            predicate = predicate.And(e => e.LicenceCode.Contains(filter.LicenceCode));
+        }
+
+        if (!string.IsNullOrEmpty(filter.LicenceNo))
+        {
+            predicate = predicate.And(e => e.LicenceNo.Contains(filter.LicenceNo));
+        }
+
         return predicate;
     }
 
