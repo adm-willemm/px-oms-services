@@ -3173,6 +3173,8 @@ public class VehicleStatusDto : BaseDtoReferenceType<VehicleStatusDto, Entities.
     public string Code { get; set; } = null!;
 
     public string? Description { get; set; }
+    public int SortId { get; set; }
+    public bool IsActive { get; set; }
 
     public DateTimeOffset Created { get; set; }
 
