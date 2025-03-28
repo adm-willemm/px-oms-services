@@ -785,5 +785,19 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.FleetType)
                         .Include(c => c.VehicleStatus);
         }
+
+        /// <summary>
+        /// apply includes list to source query
+        /// NB! must only use for GET queries!
+        /// </summary>
+        /// <param name="query">source query being modified</param>
+        /// <returns>modified query</returns>
+        public static IQueryable<VehicleFuel> ExtendVehicleFuelIncludes(this IQueryable<VehicleFuel> query)
+        {
+            return query.Include(c => c.FuelType)
+                        .Include(c => c.Supplier)
+                        //.Include(c => c.Vehicle)
+                        .Include(c => c.Driver);
+        }
     }
 }

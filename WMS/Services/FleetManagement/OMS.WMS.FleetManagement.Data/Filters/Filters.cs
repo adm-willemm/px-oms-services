@@ -41,3 +41,39 @@ public class GetVehiclesFilter
             !string.IsNullOrEmpty(this.VINNumber);
     }
 }
+
+public class GetVehiclesFuelFilter
+{
+    public string TryMatch { get; set; } = "";
+
+    public Guid? VehicleId { get; set; }
+
+    public string VehicleRegistationNumber { get; set; } = "";
+
+    public string VehicleVINNumber { get; set; } = "";
+    public int? FuelTypeId { get; set; } = null;
+    public DateTime? PurchaseDate { get; set; }
+    public Guid? SupplierId { get; set; }
+    public string SupplierName { get; set; } = "";
+    public Guid? DriverId { get; set; }
+    public string DriverFirstName { get; set; } = "";
+
+    public string DriverSurname { get; set; } = "";
+
+    public bool MustApplyFilter()
+    {
+        return
+
+            this.FuelTypeId.HasValue && (this.FuelTypeId.Value > 0) ||
+            this.VehicleId.HasValue && (this.VehicleId.Value != null) ||
+            this.PurchaseDate.HasValue ||
+            this.SupplierId.HasValue && (this.SupplierId.Value != null) ||
+            this.DriverId.HasValue && (this.DriverId.Value != null) ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.VehicleRegistationNumber) ||
+            !string.IsNullOrEmpty(this.VehicleVINNumber) ||
+            !string.IsNullOrEmpty(this.SupplierName) ||
+            !string.IsNullOrEmpty(this.DriverFirstName) ||
+            !string.IsNullOrEmpty(this.DriverSurname);
+    }
+}
