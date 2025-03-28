@@ -51,6 +51,8 @@ public partial class Vehicle
 
     public virtual ICollection<VehicleAllocation> VehicleAllocations { get; } = new List<VehicleAllocation>();
 
+    public virtual ICollection<VehicleFuel> VehicleFuels { get; } = new List<VehicleFuel>();
+
     public virtual ICollection<VehicleRepair> VehicleRepairs { get; } = new List<VehicleRepair>();
 
     public virtual VehicleStatus VehicleStatus { get; set; } = null!;
