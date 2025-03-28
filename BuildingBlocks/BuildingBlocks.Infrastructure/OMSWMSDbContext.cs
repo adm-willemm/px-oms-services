@@ -4406,6 +4406,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.SupplierId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_VehicleFuel_Company");
+
+            entity.HasOne(d => d.Vehicle).WithMany(p => p.VehicleFuels)
+                .HasForeignKey(d => d.VehicleId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleFuel_Vehicle");
         });
 
         modelBuilder.Entity<VehicleRepair>(entity =>
@@ -4635,7 +4640,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });
+        });        
 
         modelBuilder.Entity<vw_IDS_Person>(entity =>
         {
