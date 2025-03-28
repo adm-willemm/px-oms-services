@@ -14,13 +14,10 @@
 
   <ItemGroup>
     <Folder Include="Command\VehicleRepair\" />
-    <Folder Include="Command\VehicleFuel\" />
     <Folder Include="Command\VehicleAllocation\" />
     <Folder Include="Handler\VehicleAllocation\" />
-    <Folder Include="Handler\VehicleFuel\" />
     <Folder Include="Handler\VehicleRepair\" />
     <Folder Include="Query\VehicleRepair\" />
-    <Folder Include="Query\VehicleFuel\" />
     <Folder Include="Query\VehicleAllocation\" />
   </ItemGroup>
 

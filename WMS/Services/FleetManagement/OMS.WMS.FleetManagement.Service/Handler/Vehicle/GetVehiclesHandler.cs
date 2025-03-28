@@ -6,7 +6,7 @@ using OMS.WMS.FleetManagement.Service.Core.Interfaces;
 using OMS.WMS.FleetManagement.Service.Query.Vehicles;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
-namespace OMS.WMS.WareHouse.Service.Handlers.Warehouses;
+namespace OMS.WMS.FleetManagement.Service.Handlers.Vehicles;
 
 public class GetVehiclesHandler : IRequestHandler<GetAllVehiclesQuery, OMSResponse>
 {

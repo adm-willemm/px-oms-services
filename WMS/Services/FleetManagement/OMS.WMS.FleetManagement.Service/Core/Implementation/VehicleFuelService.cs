@@ -44,9 +44,8 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             {
                 try
                 {
-
                     vehicleFuel.Id = Guid.NewGuid();
-                    //vehicleFuel.Created = DateTimeOffset.Now;
+                    vehicleFuel.Created = DateTimeOffset.Now;
                     await _context.VehicleFuels.AddAsync(vehicleFuel);
 
                     var countOfSavedEntities = await _context.SaveChangesAsync();
@@ -75,11 +74,16 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             if (filter == null || !filter.MustApplyFilter())
                 return null;
 
-            //if (filter == null)
-            //    return null;
-
             Expression<Func<VehicleFuel, bool>> predicate = e => true;
 
+
+            if (!string.IsNullOrEmpty(filter.TryMatch))
+            {
+                predicate = predicate.And(e =>
+
+                    e.Vehicle.RegistrationNumber.Contains(filter.TryMatch) ||
+                    e.Vehicle.VINNumber.Contains(filter.TryMatch));
+            }
 
             if (filter.SupplierId.HasValue && filter.SupplierId.Value != Guid.Empty)
             {
@@ -89,6 +93,16 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             if (filter.VehicleId.HasValue && filter.VehicleId.Value != Guid.Empty)
             {
                 predicate = predicate.And(e => e.VehicleId == filter.VehicleId.Value);
+            }
+
+            if (!string.IsNullOrEmpty(filter.VehicleRegistationNumber))
+            {
+                predicate = predicate.And(e => e.Vehicle.RegistrationNumber == filter.VehicleRegistationNumber);
+            }
+
+            if (!string.IsNullOrEmpty(filter.VehicleVINNumber))
+            {
+                predicate = predicate.And(e => e.Vehicle.VINNumber == filter.VehicleVINNumber);
             }
 
             if (filter.DriverId.HasValue && filter.DriverId.Value != Guid.Empty)
@@ -127,7 +141,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
         public async Task<VehicleFuel> GetVehicleFuelById(Guid id)
         {
-            return await _context.VehicleFuels.AsNoTracking().Include(c => c.FuelType).Include(c => c.Supplier).Include(c => c.Driver).Where(c => c.Id == id).FirstOrDefaultAsync();
+            return await _context.VehicleFuels.AsNoTracking().Include(c => c.Vehicle).Include(c => c.FuelType).Include(c => c.Supplier).Include(c => c.Driver).Where(c => c.Id == id).FirstOrDefaultAsync();
         }
 
         public async Task<bool> UpdateVehicleFuel(VehicleFuel vehicleFuel)
@@ -138,8 +152,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             {
                 try
                 {
-
-                    //vehicleFuel.Modified = DateTimeOffset.Now;
+                    vehicleFuel.Modified = DateTimeOffset.Now;
                     _context.Entry(vehicleFuel).State = EntityState.Modified;
                     updated = await _context.SaveChangesAsync() > 0;
                     await trans.CommitAsync();
