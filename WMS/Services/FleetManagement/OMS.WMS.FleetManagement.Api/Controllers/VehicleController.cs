@@ -10,7 +10,7 @@ using OMS.WMS.FleetManagement.Service.Commands.Vehicles;
 using OMS.WMS.FleetManagement.Service.Query.Vehicles;
 using Swashbuckle.AspNetCore.Annotations;
 
-namespace OMS.WMS.Email.Api.Controllers
+namespace OMS.WMS.FleetManagement.Api.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
