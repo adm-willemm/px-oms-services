@@ -27,6 +27,14 @@ public partial class VehicleFuel
 
     public string? Comments { get; set; }
 
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
     public virtual Person Driver { get; set; } = null!;
 
     public virtual FuelType FuelType { get; set; } = null!;

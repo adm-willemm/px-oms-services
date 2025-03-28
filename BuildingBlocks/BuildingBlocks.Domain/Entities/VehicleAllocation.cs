@@ -21,6 +21,14 @@ public partial class VehicleAllocation
 
     public string? Comments { get; set; }
 
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
     public virtual Person Driver { get; set; } = null!;
 
     public virtual FleetType FleetType { get; set; } = null!;
