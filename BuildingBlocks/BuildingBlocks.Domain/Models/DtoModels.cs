@@ -3155,6 +3155,8 @@ public class VehicleDto : BaseDtoType<VehicleDto, Entities.Vehicle>
 
     public Guid? ModifiedBy { get; set; }
 
+    public VehicleDto Vehicle {get;set;}
+
     [JsonIgnore]
     public virtual FleetTypeDto? FleetType { get; set; } = null!;
 
@@ -3171,6 +3173,9 @@ public class VehicleDto : BaseDtoType<VehicleDto, Entities.Vehicle>
     public virtual ICollection<VehicleRepairDto> VehicleRepairs { get; } = new List<VehicleRepairDto>();
     [JsonIgnore]
     public virtual VehicleStatusDto? VehicleStatus { get; set; } = null!;
+
+    [JsonIgnore]
+    public ICollection<VehicleFuelDto> VehicleFuels { get; set; }
 }
 
 public class VehicleStatusDto : BaseDtoReferenceType<VehicleStatusDto, Entities.VehicleStatus>
