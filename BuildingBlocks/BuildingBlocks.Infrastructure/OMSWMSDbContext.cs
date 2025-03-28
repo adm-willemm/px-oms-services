@@ -4433,6 +4433,9 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Description).HasMaxLength(120);
+            entity.Property(e => e.IsActive)
+                .IsRequired()
+                .HasDefaultValueSql("((1))");
         });
 
         modelBuilder.Entity<WHTClass>(entity =>
