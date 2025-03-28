@@ -46,6 +46,26 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             {
                 try
                 {
+                    //Validate Registration Number is unique
+                    if (vehicle.RegistrationNumber != null)
+                    {
+                        var existingVehicle = _context.Vehicles.Where(c => c.RegistrationNumber == vehicle.RegistrationNumber).FirstOrDefault();
+                        if (existingVehicle != null)
+                        {
+                            throw new Exception("Cannot add a vehicle with the same registration number");
+                        }
+                    }
+
+                    //Validate VIN Number is unique
+                    if (vehicle.VINNumber != null)
+                    {
+                        var existingVehicle = _context.Vehicles.Where(c => c.VINNumber == vehicle.VINNumber).FirstOrDefault();
+                        if (existingVehicle != null)
+                        {
+                            throw new Exception("Cannot add a vehicle with the same VIN number");
+                        }
+                    }
+
                     vehicle.Id = Guid.NewGuid();
                     vehicle.Created = DateTimeOffset.Now;
                     await _context.Vehicles.AddAsync(vehicle);
@@ -144,6 +164,32 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             {
                 try
                 {
+                    //Validate Registration Number is unique
+                    if (vehicle.RegistrationNumber != null)
+                    {
+                        var existingVehicle = _context.Vehicles.Where(c => c.RegistrationNumber == vehicle.RegistrationNumber).FirstOrDefault();
+                        if (existingVehicle != null)
+                        {
+                            if (existingVehicle.Id != vehicle.Id)
+                            {
+                                throw new Exception("Cannot add a vehicle with the same registration number");
+                            }
+                        }
+                    }
+
+                    //Validate VIN Number is unique
+                    if (vehicle.VINNumber != null)
+                    {
+                        var existingVehicle = _context.Vehicles.Where(c => c.VINNumber == vehicle.VINNumber).FirstOrDefault();
+                        if (existingVehicle != null)
+                        {
+                            if (existingVehicle.Id != vehicle.Id)
+                            {
+                                throw new Exception("Cannot add a vehicle with the same VIN number");
+                            }
+                        }
+                    }
+
                     vehicle.Modified = DateTimeOffset.Now;
                     _context.Entry(vehicle).State = EntityState.Modified;
                     updated = await _context.SaveChangesAsync() > 0;
