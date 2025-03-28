@@ -1,19 +1,24 @@
 ﻿using Azure.Core;
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using FluentEmail.Core;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using MongoDB.Bson;
 using Newtonsoft.Json;
 using OMS.WMS.Data;
+using OMS.WMS.FleetManagement.Data.Filters;
 using OMS.WMS.FleetManagement.Service.Core.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO.Pipelines;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Net;
 using System.Net.Mail;
 using System.Runtime.CompilerServices;
@@ -26,9 +31,127 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
     public class VehicleFuelService : IVehicleFuelService
     {
         private readonly OMSWMSDbContext _context;
-        public VehicleFuelService(OMSWMSDbContext context)
+        private readonly IRepositoryService<VehicleFuel> _repositoryService;
+        public VehicleFuelService(OMSWMSDbContext context, IRepositoryService<VehicleFuel> repositoryService)
         {
             _context = context;
+            _repositoryService = repositoryService;
+        }
+
+        public async Task<VehicleFuel> CreateVehicleFuel(VehicleFuel vehicleFuel)
+        {
+            using (var trans = _context.Database.BeginTransaction())
+            {
+                try
+                {
+
+                    vehicleFuel.Id = Guid.NewGuid();
+                    //vehicleFuel.Created = DateTimeOffset.Now;
+                    await _context.VehicleFuels.AddAsync(vehicleFuel);
+
+                    var countOfSavedEntities = await _context.SaveChangesAsync();
+                    await trans.CommitAsync();
+
+                    return vehicleFuel;
+                }
+                catch (Exception)
+                {
+                    // Rollback transaction in case of any error
+                    await trans.RollbackAsync();
+                    throw;
+                }
+            }
+        }
+
+        public async Task<PageData<VehicleFuel>> GetAllVehiclesFuel(PaginationModel paginationModel, GetVehiclesFuelFilter filter)
+        {
+            Expression<Func<VehicleFuel, bool>> query_filter = BuildFilterParams(filter);
+            return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendVehicleFuelIncludes(),
+                                                            ((paginationModel.SortBy != string.Empty) ? paginationModel.SortBy : "Created|desc"));
+        }
+
+        private static Expression<Func<VehicleFuel, bool>> BuildFilterParams(GetVehiclesFuelFilter filter)
+        {
+            if (filter == null || !filter.MustApplyFilter())
+                return null;
+
+            //if (filter == null)
+            //    return null;
+
+            Expression<Func<VehicleFuel, bool>> predicate = e => true;
+
+
+            if (filter.SupplierId.HasValue && filter.SupplierId.Value != Guid.Empty)
+            {
+                predicate = predicate.And(e => e.SupplierId == filter.SupplierId.Value);
+            }
+
+            if (filter.VehicleId.HasValue && filter.VehicleId.Value != Guid.Empty)
+            {
+                predicate = predicate.And(e => e.VehicleId == filter.VehicleId.Value);
+            }
+
+            if (filter.DriverId.HasValue && filter.DriverId.Value != Guid.Empty)
+            {
+                predicate = predicate.And(e => e.DriverId == filter.DriverId.Value);
+            }
+
+            if (!string.IsNullOrEmpty(filter.SupplierName))
+            {
+                predicate = predicate.And(e => e.Supplier.CompanyName == filter.SupplierName || e.Supplier.TradingAs == filter.SupplierName);
+            }
+
+            if (!string.IsNullOrEmpty(filter.DriverFirstName))
+            {
+                predicate = predicate.And(e => e.Driver.FirstName == filter.DriverFirstName);
+            }
+
+            if (!string.IsNullOrEmpty(filter.DriverSurname))
+            {
+                predicate = predicate.And(e => e.Driver.Surname == filter.DriverSurname);
+            }
+
+            if (filter.FuelTypeId.HasValue && filter.FuelTypeId >= 0)
+            {
+                predicate = predicate.And(e => e.FuelTypeId == filter.FuelTypeId.Value);
+            }
+
+            if (filter.PurchaseDate != null)
+            {
+                predicate = predicate.And(e => e.PurchaseDate >= filter.PurchaseDate & e.PurchaseDate <= filter.PurchaseDate);
+            }
+
+            return predicate;
+        }
+
+
+        public async Task<VehicleFuel> GetVehicleFuelById(Guid id)
+        {
+            return await _context.VehicleFuels.AsNoTracking().Include(c => c.FuelType).Include(c => c.Supplier).Include(c => c.Driver).Where(c => c.Id == id).FirstOrDefaultAsync();
+        }
+
+        public async Task<bool> UpdateVehicleFuel(VehicleFuel vehicleFuel)
+        {
+            bool updated = false;
+
+            using (var trans = _context.Database.BeginTransaction())
+            {
+                try
+                {
+
+                    //vehicleFuel.Modified = DateTimeOffset.Now;
+                    _context.Entry(vehicleFuel).State = EntityState.Modified;
+                    updated = await _context.SaveChangesAsync() > 0;
+                    await trans.CommitAsync();
+                }
+                catch (Exception)
+                {
+                    // Rollback transaction in case of any error
+                    await trans.RollbackAsync();
+                    throw;
+                }
+            }
+            return updated;
         }
     }
 }
