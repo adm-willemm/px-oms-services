@@ -46,6 +46,8 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             {
                 try
                 {
+                    vehicle.Id = Guid.NewGuid();
+                    vehicle.Created = DateTimeOffset.Now;
                     await _context.Vehicles.AddAsync(vehicle);
 
                     var countOfSavedEntities = await _context.SaveChangesAsync();
@@ -142,6 +144,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             {
                 try
                 {
+                    vehicle.Modified = DateTimeOffset.Now;
                     _context.Entry(vehicle).State = EntityState.Modified;
                     updated = await _context.SaveChangesAsync() > 0;
                     await trans.CommitAsync();

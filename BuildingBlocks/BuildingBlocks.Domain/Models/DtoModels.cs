@@ -2975,7 +2975,7 @@ public class OrderStatusDto: BaseDtoReferenceType<OrderStatusDto, OrderStatus>
     public virtual ICollection<OrderDto> Orders { get; } = new List<OrderDto>();
 }
 
-public class StockAuditStatusChangeDto : BaseDtoReferenceType<StockAuditStatusChangeDto, Entities.StockAuditStatusChange>
+public class StockAuditStatusChangeDto : BaseDtoType<StockAuditStatusChangeDto, Entities.StockAuditStatusChange>
 {
     public Guid StockAuditId { get; set; }
 
@@ -3008,7 +3008,7 @@ public class StockAuditTypeDto : BaseDtoReferenceType<StockAuditTypeDto, Entitie
     public virtual ICollection<StockAuditDto> StockAudits { get; } = new List<StockAuditDto>();
 }
 
-public class StockAuditDto : BaseDtoReferenceType<StockAuditDto, Entities.StockAudit>
+public class StockAuditDto : BaseDtoType<StockAuditDto, Entities.StockAudit>
 {
     public Guid Id { get; set; }
     public int StockAuditStatusId { get; set; }
@@ -3044,7 +3044,7 @@ public class StockAuditDto : BaseDtoReferenceType<StockAuditDto, Entities.StockA
     public virtual WarehouseDto? Warehouse { get; set; }
 }
 
-public class StockAuditItemDto : BaseDtoReferenceType<StockAuditItemDto, Entities.StockAuditItem>
+public class StockAuditItemDto : BaseDtoType<StockAuditItemDto, Entities.StockAuditItem>
 {
     public Guid Id { get; set; }
     public Guid StockAuditId { get; set; }
@@ -3062,7 +3062,7 @@ public class StockAuditItemDto : BaseDtoReferenceType<StockAuditItemDto, Entitie
     public virtual StockAuditDto? StockAudit { get; set; } = null!;
 }
 
-public class VehicleFuelDto : BaseDtoReferenceType<VehicleFuelDto, Entities.VehicleFuel>
+public class VehicleFuelDto : BaseDtoType<VehicleFuelDto, Entities.VehicleFuel>
 {
     public Guid Id { get; set; }
 
@@ -3086,9 +3086,11 @@ public class VehicleFuelDto : BaseDtoReferenceType<VehicleFuelDto, Entities.Vehi
 
     public string? Comments { get; set; }
 
-    public virtual FuelTypeDto FuelType { get; set; } = null!;
+    [JsonIgnore]
+    public virtual FuelTypeDto? FuelType { get; set; } = null!;
 
-    public virtual CompanyDto Supplier { get; set; } = null!;
+    [JsonIgnore]
+    public virtual CompanyDto? Supplier { get; set; } = null!;
 }
 
 public class FuelTypeDto : BaseDtoReferenceType<FuelTypeDto, Entities.FuelType>
@@ -3107,11 +3109,13 @@ public class FuelTypeDto : BaseDtoReferenceType<FuelTypeDto, Entities.FuelType>
 
     public Guid? ModifiedBy { get; set; }
 
+    [JsonIgnore]
     public virtual ICollection<VehicleFuelDto> VehicleFuels { get; } = new List<VehicleFuelDto>();
 
+    [JsonIgnore]
     public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
 }
-public class VehicleDto : BaseDtoReferenceType<VehicleDto, Entities.Vehicle>
+public class VehicleDto : BaseDtoType<VehicleDto, Entities.Vehicle>
 {
     public Guid Id { get; set; }
 
@@ -3151,19 +3155,22 @@ public class VehicleDto : BaseDtoReferenceType<VehicleDto, Entities.Vehicle>
 
     public Guid? ModifiedBy { get; set; }
 
-    public virtual FleetTypeDto FleetType { get; set; } = null!;
+    [JsonIgnore]
+    public virtual FleetTypeDto? FleetType { get; set; } = null!;
 
-    public virtual FuelTypeDto FuelType { get; set; } = null!;
+    [JsonIgnore]
+    public virtual FuelTypeDto? FuelType { get; set; } = null!;
 
-    public virtual CompanyDto Supplier { get; set; } = null!;
+    [JsonIgnore]
+    public virtual CompanyDto? Supplier { get; set; } = null!;
 
     [JsonIgnore]
     public virtual ICollection<VehicleAllocationDto> VehicleAllocations { get; } = new List<VehicleAllocationDto>();
 
     [JsonIgnore]
     public virtual ICollection<VehicleRepairDto> VehicleRepairs { get; } = new List<VehicleRepairDto>();
-
-    public virtual VehicleStatusDto VehicleStatus { get; set; } = null!;
+    [JsonIgnore]
+    public virtual VehicleStatusDto? VehicleStatus { get; set; } = null!;
 }
 
 public class VehicleStatusDto : BaseDtoReferenceType<VehicleStatusDto, Entities.VehicleStatus>
@@ -3182,10 +3189,11 @@ public class VehicleStatusDto : BaseDtoReferenceType<VehicleStatusDto, Entities.
 
     public Guid? ModifiedBy { get; set; }
 
+    [JsonIgnore]
     public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
 }
 
-public class VehicleRepairDto : BaseDtoReferenceType<VehicleRepairDto, Entities.VehicleRepair>
+public class VehicleRepairDto : BaseDtoType<VehicleRepairDto, Entities.VehicleRepair>
 {
     public Guid Id { get; set; }
 
@@ -3206,13 +3214,13 @@ public class VehicleRepairDto : BaseDtoReferenceType<VehicleRepairDto, Entities.
     public string RepairsDone { get; set; } = null!;
 
     [JsonIgnore]
-    public PersonDto Driver { get; set; } = null!;
+    public PersonDto? Driver { get; set; } = null!;
 
     [JsonIgnore]
-    public VehicleDto Vehicle { get; set; } = null!;
+    public VehicleDto? Vehicle { get; set; } = null!;
 }
 
-public class VehicleAllocationDto : BaseDtoReferenceType<VehicleAllocationDto, Entities.VehicleAllocation>
+public class VehicleAllocationDto : BaseDtoType<VehicleAllocationDto, Entities.VehicleAllocation>
 {
     public Guid Id { get; set; }
 
@@ -3230,13 +3238,17 @@ public class VehicleAllocationDto : BaseDtoReferenceType<VehicleAllocationDto, E
 
     public string? Comments { get; set; }
 
-    public virtual PersonDto Driver { get; set; } = null!;
+    [JsonIgnore]
+    public virtual PersonDto? Driver { get; set; } = null!;
 
-    public virtual FleetTypeDto FleetType { get; set; } = null!;
+    [JsonIgnore]
+    public virtual FleetTypeDto? FleetType { get; set; } = null!;
 
-    public virtual RegionDto Region { get; set; } = null!;
+    [JsonIgnore]
+    public virtual RegionDto? Region { get; set; } = null!;
 
-    public virtual VehicleDto Vehicle { get; set; } = null!;
+    [JsonIgnore]
+    public virtual VehicleDto? Vehicle { get; set; } = null!;
 }
 
 public class FleetTypeDto : BaseDtoReferenceType<FleetTypeDto, Entities.FleetType>
