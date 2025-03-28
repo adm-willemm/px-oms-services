@@ -23,6 +23,14 @@ public partial class VehicleRepair
 
     public string RepairsDone { get; set; } = null!;
 
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
     public virtual Person Driver { get; set; } = null!;
 
     public virtual Vehicle Vehicle { get; set; } = null!;

@@ -236,9 +236,9 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 
     [JsonIgnore]
     public KeyAccountOptionDto? KeyAccountOption { get; set; }
-    public virtual ICollection<VehicleFuel> VehicleFuels { get; } = new List<VehicleFuel>();
+    public virtual ICollection<VehicleFuelDto> VehicleFuels { get; } = new List<VehicleFuelDto>();
 
-    public virtual ICollection<Vehicle> Vehicles { get; } = new List<Vehicle>();
+    public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
 }
 public class CompanyApprovalEvidenceDto : BaseDtoType<CompanyApprovalEvidenceDto, Entities.CompanyApprovalEvidence>
 {
@@ -3085,6 +3085,13 @@ public class VehicleFuelDto : BaseDtoType<VehicleFuelDto, Entities.VehicleFuel>
     public int VehicleODOReading { get; set; }
 
     public string? Comments { get; set; }
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
 
     [JsonIgnore]
     public virtual FuelTypeDto? FuelType { get; set; } = null!;
@@ -3219,6 +3226,13 @@ public class VehicleRepairDto : BaseDtoType<VehicleRepairDto, Entities.VehicleRe
     public int VehicleODOReading { get; set; }
 
     public string RepairsDone { get; set; } = null!;
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
 
     [JsonIgnore]
     public PersonDto? Driver { get; set; } = null!;
@@ -3244,6 +3258,13 @@ public class VehicleAllocationDto : BaseDtoType<VehicleAllocationDto, Entities.V
     public int FleetTypeId { get; set; }
 
     public string? Comments { get; set; }
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
 
     [JsonIgnore]
     public virtual PersonDto? Driver { get; set; } = null!;
