@@ -587,4 +587,8 @@ public class PersonService : IPersonService
     {
         return await _context.People.AsNoTracking().OrderBy(c=> c.FirstName).Where(c => c.IsDriver == true).ToListAsync();
     }
+    public async Task<IEnumerable<Person>> GetAllActiveDrivers()
+    {
+        return await _context.People.AsNoTracking().OrderBy(c => c.FirstName).Where(c => c.IsDriver == true && c.LicenceStatus.Value == true).ToListAsync();
+    }
 }
