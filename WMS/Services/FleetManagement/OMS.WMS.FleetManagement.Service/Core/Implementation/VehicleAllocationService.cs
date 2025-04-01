@@ -1,19 +1,24 @@
 ﻿using Azure.Core;
 using BuildingBlocks.Domain.Entities;
+using BuildingBlocks.Domain.Models;
 using BuildingBlocks.Domain.Models.Response;
+using BuildingBlocks.Infrastructure.Extensions;
 using BuildingBlocks.Infrastructure.ExtensionsManager;
 using BuildingBlocks.Infrastructure.RepositoryManager.EfCore.Services;
 using FluentEmail.Core;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using MongoDB.Bson;
 using Newtonsoft.Json;
 using OMS.WMS.Data;
+using OMS.WMS.FleetManagement.Data.Filters;
 using OMS.WMS.FleetManagement.Service.Core.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO.Pipelines;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Net;
 using System.Net.Mail;
 using System.Runtime.CompilerServices;
@@ -26,9 +31,139 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
     public class VehicleAllocationService : IVehicleAllocationService
     {
         private readonly OMSWMSDbContext _context;
-        public VehicleAllocationService(OMSWMSDbContext context)
+        private readonly IRepositoryService<VehicleAllocation> _repositoryService;
+        public VehicleAllocationService(OMSWMSDbContext context, IRepositoryService<VehicleAllocation> repositoryService)
         {
             _context = context;
+            _repositoryService = repositoryService;
+        }
+
+        public async Task<VehicleAllocation> CreateVehicleAllocation(VehicleAllocation vehicleAllocation)
+        {
+            using (var trans = _context.Database.BeginTransaction())
+            {
+                try
+                {
+                    vehicleAllocation.Id = Guid.NewGuid();
+                    vehicleAllocation.Created = DateTimeOffset.Now;
+                    await _context.VehicleAllocations.AddAsync(vehicleAllocation);
+
+                    var countOfSavedEntities = await _context.SaveChangesAsync();
+                    await trans.CommitAsync();
+
+                    return vehicleAllocation;
+                }
+                catch (Exception)
+                {
+                    // Rollback transaction in case of any error
+                    await trans.RollbackAsync();
+                    throw;
+                }
+            }
+        }
+
+        public async Task<PageData<VehicleAllocation>> GetAllVehiclesAllocation(PaginationModel paginationModel, GetVehiclesAllocationFilter filter)
+        {
+            Expression<Func<VehicleAllocation, bool>> query_filter = BuildFilterParams(filter);
+            return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendVehicleAllocationIncludes(),
+                                                            ((paginationModel.SortBy != string.Empty) ? paginationModel.SortBy : "Created|desc"));
+        }
+
+        private static Expression<Func<VehicleAllocation, bool>> BuildFilterParams(GetVehiclesAllocationFilter filter)
+        {
+            if (filter == null || !filter.MustApplyFilter())
+                return null;
+
+            Expression<Func<VehicleAllocation, bool>> predicate = e => true;
+
+
+            if (!string.IsNullOrEmpty(filter.TryMatch))
+            {
+                predicate = predicate.And(e =>
+
+                    e.Vehicle.RegistrationNumber.Contains(filter.TryMatch) ||
+                    e.Vehicle.VINNumber.Contains(filter.TryMatch));
+            }
+
+            if (filter.RegionId.HasValue && filter.RegionId.Value != Guid.Empty)
+            {
+                predicate = predicate.And(e => e.RegionId == filter.RegionId.Value);
+            }
+
+            if (filter.VehicleId.HasValue && filter.VehicleId.Value != Guid.Empty)
+            {
+                predicate = predicate.And(e => e.VehicleId == filter.VehicleId.Value);
+            }
+
+            if (!string.IsNullOrEmpty(filter.VehicleMake))
+            {
+                predicate = predicate.And(e => e.Vehicle.Make == filter.VehicleMake);
+            }
+
+            if (!string.IsNullOrEmpty(filter.VehicleModel))
+            {
+                predicate = predicate.And(e => e.Vehicle.Model == filter.VehicleModel);
+            }
+
+            if (!string.IsNullOrEmpty(filter.VehicleRegistationNumber))
+            {
+                predicate = predicate.And(e => e.Vehicle.RegistrationNumber == filter.VehicleRegistationNumber);
+            }
+
+            if (!string.IsNullOrEmpty(filter.VehicleVINNumber))
+            {
+                predicate = predicate.And(e => e.Vehicle.VINNumber == filter.VehicleVINNumber);
+            }
+
+            if (filter.DriverId.HasValue && filter.DriverId.Value != Guid.Empty)
+            {
+                predicate = predicate.And(e => e.DriverId == filter.DriverId.Value);
+            }
+
+            if (!string.IsNullOrEmpty(filter.RegionName))
+            {
+                predicate = predicate.And(e => e.Region.Description == filter.RegionName);
+            }
+
+            if (!string.IsNullOrEmpty(filter.DriverFirstName))
+            {
+                predicate = predicate.And(e => e.Driver.FirstName == filter.DriverFirstName);
+            }
+
+            if (!string.IsNullOrEmpty(filter.DriverSurname))
+            {
+                predicate = predicate.And(e => e.Driver.Surname == filter.DriverSurname);
+            }
+
+            return predicate;
+        }
+
+        public async Task<VehicleAllocation> GetVehicleAllocationById(Guid id)
+        {
+            return await _context.VehicleAllocations.AsNoTracking().Include(c => c.Region).Include(c => c.Driver).Include(c => c.Vehicle).Include(c => c.FleetType).Where(c => c.Id == id).FirstOrDefaultAsync();
+        }
+
+        public async Task<bool> UpdateVehicleAllocation(VehicleAllocation vehicleAllocation)
+        {
+            bool updated = false;
+
+            using (var trans = _context.Database.BeginTransaction())
+            {
+                try
+                {
+                    vehicleAllocation.Modified = DateTimeOffset.Now;
+                    _context.Entry(vehicleAllocation).State = EntityState.Modified;
+                    updated = await _context.SaveChangesAsync() > 0;
+                    await trans.CommitAsync();
+                }
+                catch (Exception)
+                {
+                    // Rollback transaction in case of any error
+                    await trans.RollbackAsync();
+                    throw;
+                }
+            }
+            return updated;
         }
     }
 }

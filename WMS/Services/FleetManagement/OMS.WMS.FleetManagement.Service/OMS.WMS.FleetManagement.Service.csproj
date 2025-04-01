@@ -14,11 +14,8 @@
 
   <ItemGroup>
     <Folder Include="Command\VehicleRepair\" />
-    <Folder Include="Command\VehicleAllocation\" />
-    <Folder Include="Handler\VehicleAllocation\" />
     <Folder Include="Handler\VehicleRepair\" />
     <Folder Include="Query\VehicleRepair\" />
-    <Folder Include="Query\VehicleAllocation\" />
   </ItemGroup>
 
 </Project>

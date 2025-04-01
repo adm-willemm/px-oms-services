@@ -48,6 +48,9 @@ public class GetVehiclesFuelFilter
 
     public Guid? VehicleId { get; set; }
 
+    public string VehicleMake { get; set; } = "";
+    public string VehicleModel { get; set; } = "";
+
     public string VehicleRegistationNumber { get; set; } = "";
 
     public string VehicleVINNumber { get; set; } = "";
@@ -70,9 +73,47 @@ public class GetVehiclesFuelFilter
             this.SupplierId.HasValue && (this.SupplierId.Value != null) ||
             this.DriverId.HasValue && (this.DriverId.Value != null) ||
             !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.VehicleMake) ||
+            !string.IsNullOrEmpty(this.VehicleModel) ||
             !string.IsNullOrEmpty(this.VehicleRegistationNumber) ||
             !string.IsNullOrEmpty(this.VehicleVINNumber) ||
             !string.IsNullOrEmpty(this.SupplierName) ||
+            !string.IsNullOrEmpty(this.DriverFirstName) ||
+            !string.IsNullOrEmpty(this.DriverSurname);
+    }
+}
+
+public class GetVehiclesAllocationFilter
+{
+    public string TryMatch { get; set; } = "";
+
+    public Guid? VehicleId { get; set; }
+    public string VehicleMake { get; set; } = "";
+    public string VehicleModel { get; set; } = "";
+    public string VehicleRegistationNumber { get; set; } = "";
+    public string VehicleVINNumber { get; set; } = "";
+    public DateTime? AllocationDate { get; set; }
+    public Guid? RegionId { get; set; }
+    public string RegionName { get; set; } = "";
+    public Guid? DriverId { get; set; }
+    public string DriverFirstName { get; set; } = "";
+
+    public string DriverSurname { get; set; } = "";
+
+    public bool MustApplyFilter()
+    {
+        return
+
+            this.VehicleId.HasValue && (this.VehicleId.Value != null) ||
+            this.AllocationDate.HasValue ||
+            this.RegionId.HasValue && (this.RegionId.Value != null) ||
+            this.DriverId.HasValue && (this.DriverId.Value != null) ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.VehicleMake) ||
+            !string.IsNullOrEmpty(this.VehicleModel) ||
+            !string.IsNullOrEmpty(this.VehicleRegistationNumber) ||
+            !string.IsNullOrEmpty(this.VehicleVINNumber) ||
+            !string.IsNullOrEmpty(this.RegionName) ||
             !string.IsNullOrEmpty(this.DriverFirstName) ||
             !string.IsNullOrEmpty(this.DriverSurname);
     }
