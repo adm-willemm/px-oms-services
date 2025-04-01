@@ -95,6 +95,16 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 predicate = predicate.And(e => e.VehicleId == filter.VehicleId.Value);
             }
 
+            if (!string.IsNullOrEmpty(filter.VehicleMake))
+            {
+                predicate = predicate.And(e => e.Vehicle.Make == filter.VehicleMake);
+            }
+
+            if (!string.IsNullOrEmpty(filter.VehicleModel))
+            {
+                predicate = predicate.And(e => e.Vehicle.Model == filter.VehicleModel);
+            }
+
             if (!string.IsNullOrEmpty(filter.VehicleRegistationNumber))
             {
                 predicate = predicate.And(e => e.Vehicle.RegistrationNumber == filter.VehicleRegistationNumber);
@@ -132,7 +142,8 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (filter.PurchaseDate != null)
             {
-                predicate = predicate.And(e => e.PurchaseDate >= filter.PurchaseDate & e.PurchaseDate <= filter.PurchaseDate);
+                predicate = predicate.And(e => e.PurchaseDate.Year == filter.PurchaseDate.Value.Year & e.PurchaseDate.Month == filter.PurchaseDate.Value.Month
+                                            & e.PurchaseDate.Day == filter.PurchaseDate.Value.Day);
             }
 
             return predicate;
