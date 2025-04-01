@@ -29,6 +29,8 @@ public partial class VehicleAllocation
 
     public Guid? ModifiedBy { get; set; }
 
+    public bool? IsActive { get; set; }
+
     public virtual Person Driver { get; set; } = null!;
 
     public virtual FleetType FleetType { get; set; } = null!;
