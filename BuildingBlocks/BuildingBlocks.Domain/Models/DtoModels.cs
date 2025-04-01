@@ -3265,6 +3265,7 @@ public class VehicleAllocationDto : BaseDtoType<VehicleAllocationDto, Entities.V
     public DateTimeOffset? Modified { get; set; }
 
     public Guid? ModifiedBy { get; set; }
+    public bool IsActive { get; set; }
 
     [JsonIgnore]
     public virtual PersonDto? Driver { get; set; } = null!;
