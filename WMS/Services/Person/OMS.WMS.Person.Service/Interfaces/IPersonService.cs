@@ -35,4 +35,6 @@ public interface IPersonService
     Task<ContactDetailAudit> GetContactDetailAuditByIdAndVersionId(Guid id, int versionId);
 
     Task<PageData<Person>> GetAllContactsDetailsPersons(PaginationModel Pagination, GetContactsDetailsFilter filter, CancellationToken token = default);
+
+    Task<IEnumerable<Person>> GetAllDrivers();
 }
