@@ -165,5 +165,35 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             }
             return updated;
         }
+
+        public async Task<bool> SoftDeleteVehicleAllocation(Guid vehicleAllocationId, Guid modifiedById)
+        {
+            bool updated = false;
+
+            using (var trans = _context.Database.BeginTransaction())
+            {
+                try
+                {
+                    var vehicleAllocation = await _context.VehicleAllocations.Where(c => c.Id == vehicleAllocationId).FirstOrDefaultAsync();
+
+                    if (vehicleAllocation != null)
+                    {
+                        vehicleAllocation.ModifiedBy = modifiedById;
+                        vehicleAllocation.Modified = DateTimeOffset.Now;
+                        vehicleAllocation.IsActive = false;
+                        _context.Entry(vehicleAllocation).State = EntityState.Modified;
+                        updated = await _context.SaveChangesAsync() > 0;
+                        await trans.CommitAsync();
+                    }
+                }
+                catch (Exception)
+                {
+                    // Rollback transaction in case of any error
+                    await trans.RollbackAsync();
+                    throw;
+                }
+            }
+            return updated;
+        }
     }
 }

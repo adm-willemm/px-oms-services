@@ -3661,7 +3661,7 @@ public class RetailerUtilityService : IRetailerUtilityService
 
     public async Task<IEnumerable<FuelType>> GetAllActiveFuelType(CancellationToken token = default)
     {
-        return await _context.FuelTypes.AsNoTracking().ToListAsync();
+        return await _context.FuelTypes.AsNoTracking().OrderBy(c => c.SortId).Where(c => c.IsActive.Value == true).ToListAsync();
     }
 
     public async Task<FuelType> GetFuelTypeById(int Id, CancellationToken token = default)
@@ -3676,7 +3676,7 @@ public class RetailerUtilityService : IRetailerUtilityService
 
     public async Task<IEnumerable<FleetType>> GetAllActiveFleetType(CancellationToken token = default)
     {
-        return await _context.FleetTypes.AsNoTracking().ToListAsync();
+        return await _context.FleetTypes.AsNoTracking().OrderBy(c => c.SortId).Where(c => c.IsActive.Value == true).ToListAsync();
     }
 
     public async Task<FleetType> GetFleetTypeById(int Id, CancellationToken token = default)

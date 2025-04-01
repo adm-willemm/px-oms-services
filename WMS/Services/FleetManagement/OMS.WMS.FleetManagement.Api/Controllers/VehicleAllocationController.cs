@@ -59,5 +59,12 @@ namespace OMS.WMS.FleetManagement.Api.Controllers
             var response = await _mediator.Send(new UpdateVehicleAllocationCommand(VehicleAllocationDto));
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpDelete, Route("SoftDeleteVehicleAllocation/{vehicleAllocationId}/modifiedById/{modifiedById}")]
+        public async Task<IActionResult> SoftDeleteVehicleAllocation(Guid vehicleAllocationId, Guid modifiedById)
+        {
+            var response = await _mediator.Send(new SoftDeleteVehicleAllocationCommand(vehicleAllocationId, modifiedById));
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
