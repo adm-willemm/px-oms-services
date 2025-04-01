@@ -17,5 +17,9 @@ namespace OMS.WMS.FleetManagement.Service.Core.Interfaces
         Task<VehicleAllocation> CreateVehicleAllocation(VehicleAllocation vehicleAllocation);
 
         Task<bool> SoftDeleteVehicleAllocation(Guid vehicleAllocationId, Guid modifiedById);
+
+        Task<bool> IsVehicleAlreadyAllocated(VehicleAllocation vehicleAllocation, bool IsUpdate = false);
+
+        Task<bool> IsDriverAlreadyAllocated(VehicleAllocation vehicleAllocation, bool IsUpdate = false);
     }
 }
