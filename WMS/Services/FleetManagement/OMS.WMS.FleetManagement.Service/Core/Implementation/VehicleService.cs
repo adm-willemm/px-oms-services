@@ -160,7 +160,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
         public async Task<Vehicle> GetVehicleById(Guid id)
         {
-            return await _context.Vehicles.AsNoTracking().Include(c => c.FuelType).Include(c => c.FleetType).Include(c => c.VehicleStatus).Where(c => c.Id == id).FirstOrDefaultAsync();
+            return await _context.Vehicles.AsNoTracking().Include(c => c.FuelType).Include(c => c.FleetType).Include(c => c.Supplier).Include(c => c.VehicleStatus).Where(c => c.Id == id).FirstOrDefaultAsync();
         }
 
         public async Task<bool> UpdateVehicle(Vehicle vehicle)
