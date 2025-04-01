@@ -165,5 +165,12 @@ namespace OMS.WMS.Person.Api.Controllers
             var response = await _mediator.Send(new GetAllContactsDetailsPersonsQuery(request.Pagination, request.Filter), token);
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet, Route("GetAllDrivers")]
+        public async Task<IActionResult> GetAllDrivers()
+        {
+            var response = await _mediator.Send(new GetAllDriversQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

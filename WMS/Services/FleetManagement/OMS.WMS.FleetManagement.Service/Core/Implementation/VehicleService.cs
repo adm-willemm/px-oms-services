@@ -211,5 +211,10 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             }
             return updated;
         }
+
+        public async Task<IEnumerable<Vehicle>> GetAllActiveVehicles()
+        {
+            return await _context.Vehicles.AsNoTracking().OrderBy(c => c.RegistrationNumber).Where(c => c.VehicleStatus.Code == "Active").ToListAsync();
+        }
     }
 }

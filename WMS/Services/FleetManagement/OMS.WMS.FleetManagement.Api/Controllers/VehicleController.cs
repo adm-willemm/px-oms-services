@@ -57,5 +57,15 @@ namespace OMS.WMS.FleetManagement.Api.Controllers
             var response = await _mediator.Send(new UpdateVehicleCommand(VehicleDto));
             return StatusCode(response.ResponseCode, response);
         }
+
+        [Produces("application/json")]
+        [SwaggerResponse(200, type: typeof(OMSResponse))]
+        [SwaggerResponse(404, type: typeof(OMSResponse))]
+        [HttpGet, Route("GetAllActiveVehicle")]
+        public async Task<IActionResult> GetAllActiveVehicle()
+        {
+            var response = await _mediator.Send(new GetAllActiveVehicleQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

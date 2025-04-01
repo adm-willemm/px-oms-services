@@ -583,4 +583,8 @@ public class PersonService : IPersonService
     public async Task<ContactDetailAudit> GetContactDetailAuditByIdAndVersionId(Guid id, int versionId)
     => await _contactDetailAuditService.GetByKeyAsync(filter: e => e.Id == id && e.VersionId == versionId);
 
+    public async Task<IEnumerable<Person>> GetAllDrivers()
+    {
+        return await _context.People.AsNoTracking().OrderBy(c=> c.FirstName).Where(c => c.IsDriver == true).ToListAsync();
+    }
 }
