@@ -143,9 +143,16 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 predicate = predicate.And(e => e.VehicleStatusId == filter.VehicleStatusId.Value);
             }
 
+            if (filter.PurchaseDate != null)
+            {
+                predicate = predicate.And(e => e.PurchaseDate.Year == filter.PurchaseDate.Value.Year & e.PurchaseDate.Month == filter.PurchaseDate.Value.Month
+                                            & e.PurchaseDate.Day == filter.PurchaseDate.Value.Day);
+            }
+
             if (filter.WarrantExpiryDate != null)
             {
-                predicate = predicate.And(e => e.WarrantyExpiryDate >= filter.WarrantExpiryDate & e.WarrantyExpiryDate <= filter.WarrantExpiryDate);
+                predicate = predicate.And(e => e.WarrantyExpiryDate.Year == filter.WarrantExpiryDate.Value.Year & e.WarrantyExpiryDate.Month == filter.WarrantExpiryDate.Value.Month
+                                            & e.WarrantyExpiryDate.Day == filter.WarrantExpiryDate.Value.Day);
             }
 
             return predicate;
