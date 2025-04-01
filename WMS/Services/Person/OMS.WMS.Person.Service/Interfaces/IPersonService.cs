@@ -37,4 +37,6 @@ public interface IPersonService
     Task<PageData<Person>> GetAllContactsDetailsPersons(PaginationModel Pagination, GetContactsDetailsFilter filter, CancellationToken token = default);
 
     Task<IEnumerable<Person>> GetAllDrivers();
+
+    Task<IEnumerable<Person>> GetAllActiveDrivers();
 }

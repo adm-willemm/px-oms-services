@@ -172,5 +172,12 @@ namespace OMS.WMS.Person.Api.Controllers
             var response = await _mediator.Send(new GetAllDriversQuery());
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet, Route("GetAllActiveDrivers")]
+        public async Task<IActionResult> GetAllActiveDrivers()
+        {
+            var response = await _mediator.Send(new GetAllActiveDriversQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }
