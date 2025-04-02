@@ -3,22 +3,18 @@ using BuildingBlocks.Domain.Models;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.FleetManagement.Data.Requests;
-using OMS.WMS.FleetManagement.Service.Commands.VehiclesAllocation;
-using OMS.WMS.FleetManagement.Service.Query.VehiclesAllocation;
 using Swashbuckle.AspNetCore.Annotations;
 using OMS.WMS.FleetManagement.Service.Query.VehicleRepair;
 using OMS.WMS.FleetManagement.Service.Commands.VehicleRepair;
 
 namespace OMS.WMS.FleetManagement.Api.Controllers
-{
-    public class VehicleRepairController : Controller
-    {
+{   
         [Route("api/[controller]")]
         [ApiController]
-        public class VehicleAllocationController : ControllerBase
+        public class VehicleRepairController : ControllerBase
         {
             private readonly IMediator _mediator;
-            public VehicleAllocationController(IMediator mediator) => _mediator = mediator;
+            public VehicleRepairController(IMediator mediator) => _mediator = mediator;
 
             [HttpPost, Route("GetAllVehiclesRepairs")]
             public async Task<IActionResult> GetAllVehiclesRepairs([FromBody] GetVehiclesRepairRequest request)
@@ -65,6 +61,5 @@ namespace OMS.WMS.FleetManagement.Api.Controllers
                 var response = await _mediator.Send(new SoftDeleteVehicleRepairCommand(vehicleRepairId, modifiedById));
                 return StatusCode(response.ResponseCode, response);
             }
-        }
-    }
+        }    
 }
