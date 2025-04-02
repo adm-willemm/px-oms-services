@@ -16,6 +16,7 @@ using OMS.WMS.FleetManagement.Service.Core.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.Eventing.Reader;
 using System.IO.Pipelines;
 using System.Linq;
 using System.Linq.Expressions;
@@ -40,6 +41,17 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
         public async Task<VehicleAllocation> CreateVehicleAllocation(VehicleAllocation vehicleAllocation)
         {
+
+            if (await this.IsVehicleAlreadyAllocated(vehicleAllocation))
+            {
+                throw new Exception("A vehicle cannot be allocated to more than one driver on the same day");
+            }
+
+            if (await this.IsDriverAlreadyAllocated(vehicleAllocation))
+            {
+                throw new Exception("A driver cannot be allocated to more than one vehicle on the same day");
+            }
+
             using (var trans = _context.Database.BeginTransaction())
             {
                 try
@@ -147,6 +159,16 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
         {
             bool updated = false;
 
+            if (await this.IsVehicleAlreadyAllocated(vehicleAllocation, true))
+            {
+                throw new Exception("A vehicle cannot be allocated to more than one driver on the same day");
+            }
+
+            if (await this.IsDriverAlreadyAllocated(vehicleAllocation, true))
+            {
+                throw new Exception("A driver cannot be allocated to more than one vehicle on the same day");
+            }
+
             using (var trans = _context.Database.BeginTransaction())
             {
                 try
@@ -194,6 +216,64 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 }
             }
             return updated;
+        }
+
+        public async Task<bool> IsVehicleAlreadyAllocated(VehicleAllocation vehicleAllocation, bool IsUpdate = false)
+        {
+            bool isAllocated = false;
+            var savedVehicleAllocation = await _context.VehicleAllocations.Where(c => c.VehicleId == vehicleAllocation.VehicleId && c.IsActive == true &&
+            (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
+                                            & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).FirstOrDefaultAsync();
+
+            if (savedVehicleAllocation != null)
+            {
+                if (IsUpdate)
+                {
+                    if (savedVehicleAllocation.Id == vehicleAllocation.Id)
+                    {
+                        isAllocated = false;
+                    }
+                    else
+                    {
+                        isAllocated = true;
+                    }
+                }
+                else
+                {
+                    isAllocated = true;
+                }
+            }
+
+            return isAllocated;
+        }
+
+        public async Task<bool> IsDriverAlreadyAllocated(VehicleAllocation vehicleAllocation, bool IsUpdate = false)
+        {
+            bool isAllocated = false;
+            var savedVehicleAllocation = await _context.VehicleAllocations.Where(c => c.DriverId == vehicleAllocation.DriverId && c.IsActive == true &&
+            (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
+                                            & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).FirstOrDefaultAsync();
+
+            if (savedVehicleAllocation != null)
+            {
+                if (IsUpdate)
+                {
+                    if (savedVehicleAllocation.Id == vehicleAllocation.Id)
+                    {
+                        isAllocated = false;
+                    }
+                    else
+                    {
+                        isAllocated = true;
+                    }
+                }
+                else
+                {
+                    isAllocated = true;
+                }
+            }
+
+            return isAllocated;
         }
     }
 }
