@@ -15,7 +15,7 @@ public partial class VehicleRepair
 
     public decimal RepairCost { get; set; }
 
-    public Guid Supplier { get; set; }
+    public Guid SupplierId { get; set; }
 
     public Guid DriverId { get; set; }
 
@@ -34,6 +34,8 @@ public partial class VehicleRepair
     public Guid? ModifiedBy { get; set; }
 
     public virtual Person Driver { get; set; } = null!;
+
+    public virtual Company Supplier { get; set; } = null!;
 
     public virtual Vehicle Vehicle { get; set; } = null!;
 }

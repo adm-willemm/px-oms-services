@@ -457,7 +457,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Workflow> Workflows { get; set; }
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
-    
+
     public virtual DbSet<vw_IDS_Person> vw_IDS_People { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -4431,6 +4431,11 @@ public partial class OMSWMSDbContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_VehicleRepair_Person");
 
+            entity.HasOne(d => d.Supplier).WithMany(p => p.VehicleRepairs)
+                .HasForeignKey(d => d.SupplierId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleRepair_Company");
+
             entity.HasOne(d => d.Vehicle).WithMany(p => p.VehicleRepairs)
                 .HasForeignKey(d => d.VehicleId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -4646,7 +4651,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });       
+        });
 
         modelBuilder.Entity<vw_IDS_Person>(entity =>
         {

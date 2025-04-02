@@ -165,6 +165,8 @@ public partial class Company
 
     public virtual ICollection<VehicleFuel> VehicleFuels { get; } = new List<VehicleFuel>();
 
+    public virtual ICollection<VehicleRepair> VehicleRepairs { get; } = new List<VehicleRepair>();
+
     public virtual ICollection<Vehicle> Vehicles { get; } = new List<Vehicle>();
 
     public virtual WHTClass? WHTClass { get; set; }
