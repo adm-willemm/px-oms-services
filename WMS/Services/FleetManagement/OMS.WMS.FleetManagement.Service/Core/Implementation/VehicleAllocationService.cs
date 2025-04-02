@@ -89,12 +89,14 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             Expression<Func<VehicleAllocation, bool>> predicate = e => true;
 
 
-            if (!string.IsNullOrEmpty(filter.TryMatch))
+            if (!string.IsNullOrEmpty(filter.TryMatchVehicle))
             {
                 predicate = predicate.And(e =>
 
-                    e.Vehicle.RegistrationNumber.Contains(filter.TryMatch) ||
-                    e.Vehicle.VINNumber.Contains(filter.TryMatch));
+                    e.Vehicle.RegistrationNumber.Contains(filter.TryMatchVehicle) ||
+                    e.Vehicle.Make.Contains(filter.TryMatchVehicle) ||
+                    e.Vehicle.Model.Contains(filter.TryMatchVehicle) ||
+                    e.Vehicle.VINNumber.Contains(filter.TryMatchVehicle));
             }
 
             if (filter.RegionId.HasValue && filter.RegionId.Value != Guid.Empty)
@@ -145,6 +147,11 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             if (!string.IsNullOrEmpty(filter.DriverSurname))
             {
                 predicate = predicate.And(e => e.Driver.Surname == filter.DriverSurname);
+            }
+
+            if (!string.IsNullOrEmpty(filter.TryMatchDriver))
+            {
+                predicate = predicate.And(e => e.Driver.FirstName.Contains(filter.TryMatchDriver) || e.Driver.Surname.Contains(filter.TryMatchDriver));
             }
 
             return predicate;

@@ -44,7 +44,7 @@ public class GetVehiclesFilter
 
 public class GetVehiclesFuelFilter
 {
-    public string TryMatch { get; set; } = "";
+    public string TryMatchVehicle { get; set; } = "";
 
     public Guid? VehicleId { get; set; }
 
@@ -63,6 +63,10 @@ public class GetVehiclesFuelFilter
 
     public string DriverSurname { get; set; } = "";
 
+    public string TryMatchSupplier { get; set; } = "";
+
+    public string TryMatchDriver { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
@@ -72,7 +76,9 @@ public class GetVehiclesFuelFilter
             this.PurchaseDate.HasValue ||
             this.SupplierId.HasValue && (this.SupplierId.Value != null) ||
             this.DriverId.HasValue && (this.DriverId.Value != null) ||
-            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.TryMatchDriver) ||
+            !string.IsNullOrEmpty(this.TryMatchSupplier) ||
+            !string.IsNullOrEmpty(this.TryMatchVehicle) ||
             !string.IsNullOrEmpty(this.VehicleMake) ||
             !string.IsNullOrEmpty(this.VehicleModel) ||
             !string.IsNullOrEmpty(this.VehicleRegistationNumber) ||
@@ -85,7 +91,7 @@ public class GetVehiclesFuelFilter
 
 public class GetVehiclesAllocationFilter
 {
-    public string TryMatch { get; set; } = "";
+    public string TryMatchVehicle { get; set; } = "";
 
     public Guid? VehicleId { get; set; }
     public string VehicleMake { get; set; } = "";
@@ -100,6 +106,8 @@ public class GetVehiclesAllocationFilter
 
     public string DriverSurname { get; set; } = "";
 
+    public string TryMatchDriver { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
@@ -108,7 +116,8 @@ public class GetVehiclesAllocationFilter
             this.AllocationDate.HasValue ||
             this.RegionId.HasValue && (this.RegionId.Value != null) ||
             this.DriverId.HasValue && (this.DriverId.Value != null) ||
-            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.TryMatchVehicle) ||
+            !string.IsNullOrEmpty(this.TryMatchDriver) ||
             !string.IsNullOrEmpty(this.VehicleMake) ||
             !string.IsNullOrEmpty(this.VehicleModel) ||
             !string.IsNullOrEmpty(this.VehicleRegistationNumber) ||
