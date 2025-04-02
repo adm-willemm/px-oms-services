@@ -23,6 +23,8 @@ public partial class VehicleRepair
 
     public string RepairsDone { get; set; } = null!;
 
+    public bool? IsActive { get; set; }
+
     public DateTimeOffset Created { get; set; }
 
     public Guid CreatedBy { get; set; }

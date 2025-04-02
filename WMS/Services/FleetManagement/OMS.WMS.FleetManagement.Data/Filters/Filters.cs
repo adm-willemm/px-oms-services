@@ -126,4 +126,37 @@ public class GetVehiclesAllocationFilter
             !string.IsNullOrEmpty(this.DriverFirstName) ||
             !string.IsNullOrEmpty(this.DriverSurname);
     }
+
+    
+}
+public class GetVehiclesRepairFilter
+{
+    public string TryMatch { get; set; } = "";
+    public Guid? VehicleId { get; set; }
+    public DateTimeOffset? RepairDate { get; set; }
+    public Guid? Supplier { get; set; }
+    public Guid? DriverId { get; set; }
+    public decimal? RepairCost { get; set; }
+    public string? RepairsDone { get; set; }
+    public string VehicleRegistationNumber { get; set; } = "";
+    public string DriverFirstName { get; set; } = "";
+    public string DriverSurname { get; set; } = "";
+    public string VehicleVINNumber { get; set; } = "";
+
+    public bool MustApplyFilter()
+    {
+        return
+
+            this.VehicleId.HasValue && (this.VehicleId.Value != null) ||
+            this.RepairDate.HasValue ||
+            this.Supplier.HasValue && (this.Supplier.Value != null) ||
+            this.DriverId.HasValue && (this.DriverId.Value != null) ||
+            !string.IsNullOrEmpty(this.TryMatch) ||
+            this.RepairCost.Value > 0 ||
+            !string.IsNullOrEmpty(this.RepairsDone)||
+            !string.IsNullOrEmpty(this.VehicleRegistationNumber) ||
+            !string.IsNullOrEmpty(this.VehicleVINNumber) ||            
+            !string.IsNullOrEmpty(this.DriverFirstName) ||
+            !string.IsNullOrEmpty(this.DriverSurname); ;
+    }
 }
