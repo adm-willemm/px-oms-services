@@ -189,14 +189,33 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             Expression<Func<VehicleRepair, bool>> predicate = e => true;
 
 
-            if (!string.IsNullOrEmpty(filter.TryMatch))
+            if (!string.IsNullOrEmpty(filter.TryMatchVehicle))
             {
                 predicate = predicate.And(e =>
 
-                    e.Vehicle.RegistrationNumber.Contains(filter.TryMatch) ||
-                    e.Vehicle.VINNumber.Contains(filter.TryMatch));
+                    e.Vehicle.RegistrationNumber.Contains(filter.TryMatchVehicle) ||
+                    e.Vehicle.Make.Contains(filter.TryMatchVehicle) ||
+                    e.Vehicle.Model.Contains(filter.TryMatchVehicle) ||
+                    e.Vehicle.VINNumber.Contains(filter.TryMatchVehicle));
             }
-           
+
+            if(!string.IsNullOrEmpty(filter.TryMatchDriver))
+            {
+                predicate = predicate.And(e =>
+
+                    e.Driver.FirstName.Contains(filter.TryMatchDriver) ||
+                    e.Driver.Surname.Contains(filter.TryMatchDriver));                    
+            }
+
+            if (!string.IsNullOrEmpty(filter.TryMatchSupplier))
+            {
+                predicate = predicate.And(e =>
+
+                    e.Supplier.TradingAs.Contains(filter.TryMatchSupplier) ||
+                    e.Supplier.VatRegNumber.Contains(filter.TryMatchSupplier) ||
+                    e.Supplier.CompanyName.Contains(filter.TryMatchSupplier));
+            }
+
 
             if (filter.VehicleId.HasValue && filter.VehicleId.Value != Guid.Empty)
             {

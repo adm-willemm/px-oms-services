@@ -229,6 +229,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<PersonDto> PersonCompanyAccess { get; } = new List<PersonDto>();
     [JsonIgnore]
+    public IList<VehicleRepairDto> VehicleRepairs { get; set;}
+    [JsonIgnore]
     public VATTypeDto? VATType { get; set; }
 
     [JsonIgnore]
@@ -3219,7 +3221,7 @@ public class VehicleRepairDto : BaseDtoType<VehicleRepairDto, Entities.VehicleRe
 
     public decimal RepairCost { get; set; }
 
-    public Guid Supplier { get; set; }
+    public Guid SupplierId { get; set; }
 
     public Guid DriverId { get; set; }
 
@@ -3239,6 +3241,8 @@ public class VehicleRepairDto : BaseDtoType<VehicleRepairDto, Entities.VehicleRe
 
     [JsonIgnore]
     public VehicleDto? Vehicle { get; set; } = null!;
+    [JsonIgnore]
+    public CompanyDto? Supplier { get; set; } = null!;
 }
 
 public class VehicleAllocationDto : BaseDtoType<VehicleAllocationDto, Entities.VehicleAllocation>
