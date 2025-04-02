@@ -131,7 +131,7 @@ public class GetVehiclesAllocationFilter
 }
 public class GetVehiclesRepairFilter
 {
-    public string TryMatch { get; set; } = "";
+    public string TryMatchVehicle { get; set; } = "";
     public Guid? VehicleId { get; set; }
     public DateTimeOffset? RepairDate { get; set; }
     public Guid? Supplier { get; set; }
@@ -141,7 +141,9 @@ public class GetVehiclesRepairFilter
     public string VehicleRegistationNumber { get; set; } = "";
     public string DriverFirstName { get; set; } = "";
     public string DriverSurname { get; set; } = "";
+    public string TryMatchDriver { get; set; } = "";
     public string VehicleVINNumber { get; set; } = "";
+    public string TryMatchSupplier { get; set; } = "";
 
     public bool MustApplyFilter()
     {
@@ -151,7 +153,9 @@ public class GetVehiclesRepairFilter
             this.RepairDate.HasValue ||
             this.Supplier.HasValue && (this.Supplier.Value != null) ||
             this.DriverId.HasValue && (this.DriverId.Value != null) ||
-            !string.IsNullOrEmpty(this.TryMatch) ||
+            !string.IsNullOrEmpty(this.TryMatchVehicle) ||
+            !string.IsNullOrEmpty(this.TryMatchVehicle) ||
+            !string.IsNullOrEmpty(this.TryMatchDriver) ||
             this.RepairCost.Value > 0 ||
             !string.IsNullOrEmpty(this.RepairsDone)||
             !string.IsNullOrEmpty(this.VehicleRegistationNumber) ||
