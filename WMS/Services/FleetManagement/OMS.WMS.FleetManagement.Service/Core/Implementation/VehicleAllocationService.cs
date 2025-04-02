@@ -154,6 +154,12 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 predicate = predicate.And(e => e.Driver.FirstName.Contains(filter.TryMatchDriver) || e.Driver.Surname.Contains(filter.TryMatchDriver));
             }
 
+            if (filter.AllocationDate != null)
+            {
+                predicate = predicate.And(e => e.AllocationDate.Year == filter.AllocationDate.Value.Year & e.AllocationDate.Month == filter.AllocationDate.Value.Month
+                                            & e.AllocationDate.Day == filter.AllocationDate.Value.Day);
+            }
+
             return predicate;
         }
 
