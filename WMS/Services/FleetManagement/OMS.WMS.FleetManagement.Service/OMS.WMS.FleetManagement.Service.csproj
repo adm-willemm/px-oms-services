@@ -12,10 +12,4 @@
     <ProjectReference Include="..\OMS.WMS.FleetManagement.Data\OMS.WMS.FleetManagement.Data.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Command\VehicleRepair\" />
-    <Folder Include="Handler\VehicleRepair\" />
-    <Folder Include="Query\VehicleRepair\" />
-  </ItemGroup>
-
 </Project>

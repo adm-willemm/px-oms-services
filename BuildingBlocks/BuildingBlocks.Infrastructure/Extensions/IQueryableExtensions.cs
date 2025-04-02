@@ -814,5 +814,12 @@ namespace BuildingBlocks.Infrastructure.Extensions
                         .Include(c => c.Vehicle)
                         .Include(c => c.FleetType);
         }
+
+        public static IQueryable<VehicleRepair> ExtendVehicleRepairIncludes(this IQueryable<VehicleRepair> query)
+        {
+            return query.Include(c => c.Driver)
+                        .Include(c => c.Vehicle)
+                        .Include(c => c.Vehicle.FleetType);
+        }
     }
 }

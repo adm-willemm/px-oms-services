@@ -9,10 +9,10 @@ using OMS.WMS.FleetManagement.Service.Commands.Vehicles;
 using OMS.WMS.FleetManagement.Service.Commands.VehiclesAllocation;
 using OMS.WMS.FleetManagement.Service.Core.Interfaces;
 
-public class UpdateVehicleAllocationHandler : IRequestHandler<UpdateVehicleAllocationCommand, OMSResponse>
+public class UpdateVehicleRepairHandler : IRequestHandler<UpdateVehicleAllocationCommand, OMSResponse>
 {
     private readonly IVehicleAllocationService _vehicleAllocationService;
-    public UpdateVehicleAllocationHandler(IVehicleAllocationService vehicleAllocationService)
+    public UpdateVehicleRepairHandler(IVehicleAllocationService vehicleAllocationService)
     {
         _vehicleAllocationService = vehicleAllocationService;
     }

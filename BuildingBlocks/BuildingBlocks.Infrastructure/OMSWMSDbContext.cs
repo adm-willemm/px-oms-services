@@ -457,7 +457,7 @@ public partial class OMSWMSDbContext : DbContext
     public virtual DbSet<Workflow> Workflows { get; set; }
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
-   
+    
     public virtual DbSet<vw_IDS_Person> vw_IDS_People { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -4421,6 +4421,9 @@ public partial class OMSWMSDbContext : DbContext
             entity.ToTable("VehicleRepair", "crm");
 
             entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.IsActive)
+                .IsRequired()
+                .HasDefaultValueSql("((1))");
             entity.Property(e => e.RepairCost).HasColumnType("money");
 
             entity.HasOne(d => d.Driver).WithMany(p => p.VehicleRepairs)
@@ -4643,8 +4646,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });
-       
+        });       
+
         modelBuilder.Entity<vw_IDS_Person>(entity =>
         {
             //*****Updated Key to IDS_USR_SUB****
