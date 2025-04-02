@@ -40,16 +40,6 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
         public async Task<VehicleRepair> CreateVehicleRepair(VehicleRepair vehicleRepair)
         {
-            if (await this.IsDriverAlreadyAllocatedToRepair(vehicleRepair))
-            {
-                throw new Exception("A vehicle cannot be allocated to more than one driver on the same day");
-            }
-
-            if (await this.IsDriverAlreadyAllocatedToRepair(vehicleRepair))
-            {
-                throw new Exception("A driver cannot be allocated to more than one vehicle on the same day");
-            }
-
             using (var trans = _context.Database.BeginTransaction())
             {
                 try
@@ -170,17 +160,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
         public async Task<bool> UpdateVehicleRepair(VehicleRepair vehicleRepair)
         {
-            bool updated = false;
-
-            if (await this.IsVehicleAlreadyInForRepair(vehicleRepair, true))
-            {
-                throw new Exception("A vehicle cannot be assigned to more than one driver on the same day");
-            }
-
-            if (await this.IsDriverAlreadyAllocatedToRepair(vehicleRepair, true))
-            {
-                throw new Exception("A driver cannot be assigned to more than one vehicle on the same day");
-            }
+            bool updated = false;            
 
             using (var trans = _context.Database.BeginTransaction())
             {
