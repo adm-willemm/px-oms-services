@@ -136,8 +136,8 @@ public class GetVehiclesRepairFilter
     public DateTimeOffset? RepairDate { get; set; }
     public Guid? Supplier { get; set; }
     public Guid? DriverId { get; set; }
-    public decimal? RepairCost { get; set; }
-    public string? RepairsDone { get; set; }
+    public decimal? RepairCost { get; set; } = 0;
+    public string? RepairsDone { get; set; } = "";
     public string VehicleRegistationNumber { get; set; } = "";
     public string DriverFirstName { get; set; } = "";
     public string DriverSurname { get; set; } = "";
