@@ -31,7 +31,7 @@ namespace OMS.WMS.FleetManagement.Api.Controllers
             [SwaggerResponse(200, type: typeof(OMSResponse))]
             [SwaggerResponse(404, type: typeof(OMSResponse))]
             [HttpGet, Route("GetVehicleRepairById/{vehicleRepairId}")]
-            public async Task<IActionResult> GetVehicleAllocationById(Guid vehicleRepairId)
+            public async Task<IActionResult> GetVehicleRepairById(Guid vehicleRepairId)
             {
                 var response = await _mediator.Send(new GetVehicleRepairByIdQuery(vehicleRepairId));
                 return StatusCode(response.ResponseCode, response);
