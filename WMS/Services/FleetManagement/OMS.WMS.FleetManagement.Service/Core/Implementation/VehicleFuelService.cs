@@ -99,22 +99,22 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.VehicleMake))
             {
-                predicate = predicate.And(e => e.Vehicle.Make == filter.VehicleMake);
+                predicate = predicate.And(e => e.Vehicle.Make.Contains(filter.VehicleMake));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleModel))
             {
-                predicate = predicate.And(e => e.Vehicle.Model == filter.VehicleModel);
+                predicate = predicate.And(e => e.Vehicle.Model.Contains(filter.VehicleModel));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleRegistationNumber))
             {
-                predicate = predicate.And(e => e.Vehicle.RegistrationNumber == filter.VehicleRegistationNumber);
+                predicate = predicate.And(e => e.Vehicle.RegistrationNumber.Contains(filter.VehicleRegistationNumber));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleVINNumber))
             {
-                predicate = predicate.And(e => e.Vehicle.VINNumber == filter.VehicleVINNumber);
+                predicate = predicate.And(e => e.Vehicle.VINNumber.Contains(filter.VehicleVINNumber));
             }
 
             if (filter.DriverId.HasValue && filter.DriverId.Value != Guid.Empty)
@@ -124,7 +124,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.SupplierName))
             {
-                predicate = predicate.And(e => e.Supplier.CompanyName == filter.SupplierName || e.Supplier.TradingAs == filter.SupplierName);
+                predicate = predicate.And(e => e.Supplier.CompanyName.Contains(filter.SupplierName) || e.Supplier.TradingAs.Contains(filter.SupplierName));
             }
 
             if (!string.IsNullOrEmpty(filter.TryMatchSupplier))
@@ -134,12 +134,12 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.DriverFirstName))
             {
-                predicate = predicate.And(e => e.Driver.FirstName == filter.DriverFirstName);
+                predicate = predicate.And(e => e.Driver.FirstName.Contains(filter.DriverFirstName));
             }
 
             if (!string.IsNullOrEmpty(filter.DriverSurname))
             {
-                predicate = predicate.And(e => e.Driver.Surname == filter.DriverSurname);
+                predicate = predicate.And(e => e.Driver.Surname.Contains(filter.DriverSurname));
             }
 
             if (!string.IsNullOrEmpty(filter.TryMatchDriver))
