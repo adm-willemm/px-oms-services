@@ -33,26 +33,55 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
     {
         private readonly OMSWMSDbContext _context;
 
-        private readonly IRepositoryService<Vehicle> _repositoryService;
-        public ReportService(OMSWMSDbContext context, IRepositoryService<Vehicle> repositoryService)
+        private readonly IRepositoryService<vwFleetManagement> _repositoryService;
+        public ReportService(OMSWMSDbContext context, IRepositoryService<vwFleetManagement> repositoryService)
         {
             _context = context;
             _repositoryService = repositoryService;
         }
-        private static Expression<Func<Vehicle, bool>> BuildFilterParams(GetFleetManagementFilter filter)
+        private static Expression<Func<vwFleetManagement, bool>> BuildFilterParams(GetFleetManagementFilter filter)
         {
             if (filter == null || !filter.MustApplyFilter())
                 return null;
 
-            Expression<Func<Vehicle, bool>> predicate = e => true;
+            Expression<Func<vwFleetManagement, bool>> predicate = e => true;
+
+            if (filter.ProcessType.HasValue && filter.ProcessType >= 0)
+            {
+                predicate = predicate.And(e => e.Type == filter.ProcessType.Value);
+            }
+
+            if (!string.IsNullOrEmpty(filter.TryMatchVehicle))
+            {
+                predicate = predicate.And(e =>
+
+                    e.VehicleRegistrationNumber.Contains(filter.TryMatchVehicle) ||
+                    e.VehicleMake.Contains(filter.TryMatchVehicle) ||
+                    e.VehicleModel.Contains(filter.TryMatchVehicle));
+            }
+
+            if (filter.RegionId.HasValue && filter.RegionId.Value != Guid.Empty)
+            {
+                predicate = predicate.And(e => e.RegionId == filter.RegionId.Value);
+            }
+
+            if (!string.IsNullOrEmpty(filter.TryMatchDriver))
+            {
+                predicate = predicate.And(e => e.DriverFirstName.Contains(filter.TryMatchDriver) || e.DriverSurname.Contains(filter.TryMatchDriver));
+            }
+
+            if (filter.DateFrom != null && filter.DateTo != null)
+            {
+                predicate = predicate.And(e => e.CreatedAt >= filter.DateFrom & e.CreatedAt <= filter.DateTo);
+            }
 
             return predicate;
         }
-        public async Task<PageData<Vehicle>> GetFleetManagement(PaginationModel paginationModel, GetFleetManagementFilter filter)
+        public async Task<PageData<vwFleetManagement>> GetFleetManagement(PaginationModel paginationModel, GetFleetManagementFilter filter)
         {
-            Expression<Func<Vehicle, bool>> query_filter = BuildFilterParams(filter);
-            return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendVehicleIncludes(),
-                                                            ((paginationModel.SortBy != string.Empty) ? paginationModel.SortBy : "Created|desc"));
+            Expression<Func<vwFleetManagement, bool>> query_filter = BuildFilterParams(filter);
+            return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendFleetManagementIncludes(),
+                                                            ((paginationModel.SortBy != string.Empty) ? paginationModel.SortBy : "CreatedAt|desc"));
         }
     }
 }
