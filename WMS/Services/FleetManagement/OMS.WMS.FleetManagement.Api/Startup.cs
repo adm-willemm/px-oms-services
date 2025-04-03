@@ -68,6 +68,7 @@ namespace OMS.WMS.FleetManagement.Api
             services.AddTransient<IVehicleAllocationService, VehicleAllocationService>();
             services.AddTransient<IVehicleFuelService, VehicleFuelService>();
             services.AddTransient<IVehicleRepairService, VehicleRepairService>();
+            services.AddTransient<IReportService, ReportService>();
 
             services.AddScoped<ValidationFilter>();            
 
