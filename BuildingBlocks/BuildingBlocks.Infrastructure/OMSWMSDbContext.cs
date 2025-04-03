@@ -4653,6 +4653,27 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Description).HasMaxLength(100);
         });
 
+        modelBuilder.Entity<vwFleetManagement>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToView("vwFleetManagement");
+
+            entity.Property(e => e.CreatedBy).HasMaxLength(201);
+            entity.Property(e => e.Driver).HasMaxLength(201);
+            entity.Property(e => e.DriverFirstName).HasMaxLength(100);
+            entity.Property(e => e.DriverSurname).HasMaxLength(100);
+            entity.Property(e => e.FleetType).HasMaxLength(120);
+            entity.Property(e => e.FuelType).HasMaxLength(120);
+            entity.Property(e => e.PurchasePrice).HasColumnType("money");
+            entity.Property(e => e.Region).HasMaxLength(100);
+            entity.Property(e => e.RepairCost).HasColumnType("money");
+            entity.Property(e => e.Vehicle).HasMaxLength(422);
+            entity.Property(e => e.VehicleMake).HasMaxLength(200);
+            entity.Property(e => e.VehicleModel).HasMaxLength(200);
+            entity.Property(e => e.VehicleRegistrationNumber).HasMaxLength(20);
+        });
+
         modelBuilder.Entity<vw_IDS_Person>(entity =>
         {
             //*****Updated Key to IDS_USR_SUB****
