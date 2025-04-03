@@ -261,6 +261,8 @@ public class StockAuditService : IStockAuditService
                         .Include(c => c.AssignedTo)
                         .Include(c => c.CRMTeam)
                         .Include(c => c.Warehouse)
+                        .Include(c => c.StockAuditStatusChanges).ThenInclude( c=> c.AssignedTo)
+                        .Include(c => c.StockAuditStatusChanges).ThenInclude(c => c.StockAuditStatus)
                         .Include(c => c.StockAuditItems).ThenInclude(c => c.Product).Where(c => c.Id == id).FirstOrDefaultAsync();
     }
 
