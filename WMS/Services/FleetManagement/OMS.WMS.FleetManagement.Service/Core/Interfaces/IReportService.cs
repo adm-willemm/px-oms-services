@@ -13,5 +13,6 @@ namespace OMS.WMS.FleetManagement.Service.Core.Interfaces
     public interface IReportService
     {
         Task<PageData<vwFleetManagement>> GetFleetManagement(BuildingBlocks.Domain.Models.PaginationModel paginationModel, GetFleetManagementFilter filter);
+        Task<IEnumerable<vwFleetManagement>> GetPrintFleetManagement(GetFleetManagementFilter filter);
     }
 }
