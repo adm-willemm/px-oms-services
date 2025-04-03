@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.FleetManagement.Data;
 using OMS.WMS.FleetManagement.Data.Requests;
 using OMS.WMS.FleetManagement.Service.Commands;
+using OMS.WMS.FleetManagement.Service.Commands.VehicleRepair;
 using OMS.WMS.FleetManagement.Service.Commands.Vehicles;
 using OMS.WMS.FleetManagement.Service.Commands.VehiclesFuel;
 using OMS.WMS.FleetManagement.Service.Query.Vehicles;
@@ -57,6 +58,13 @@ namespace OMS.WMS.FleetManagement.Api.Controllers
         public async Task<IActionResult> UpdateVehicleFuel(VehicleFuelDto VehicleFuelDto)
         {
             var response = await _mediator.Send(new UpdateVehicleFuelCommand(VehicleFuelDto));
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpDelete, Route("SoftDeleteVehicleFuel/{vehicleFuelId}/modifiedById/{modifiedById}")]
+        public async Task<IActionResult> SoftDeleteVehicleFuel(Guid vehicleFuelId, Guid modifiedById)
+        {
+            var response = await _mediator.Send(new SoftDeleteVehicleFuelCommand(vehicleFuelId, modifiedById));
             return StatusCode(response.ResponseCode, response);
         }
     }

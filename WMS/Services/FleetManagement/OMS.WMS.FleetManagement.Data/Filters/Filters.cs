@@ -44,6 +44,7 @@ public class GetVehiclesFilter
 
 public class GetVehiclesFuelFilter
 {
+    public bool? IsActive { get; set; } = null;
     public string TryMatchVehicle { get; set; } = "";
 
     public Guid? VehicleId { get; set; }
@@ -74,6 +75,7 @@ public class GetVehiclesFuelFilter
             this.FuelTypeId.HasValue && (this.FuelTypeId.Value > 0) ||
             this.VehicleId.HasValue && (this.VehicleId.Value != null) ||
             this.PurchaseDate.HasValue ||
+            this.IsActive.HasValue ||
             this.SupplierId.HasValue && (this.SupplierId.Value != null) ||
             this.DriverId.HasValue && (this.DriverId.Value != null) ||
             !string.IsNullOrEmpty(this.TryMatchDriver) ||
@@ -133,6 +135,7 @@ public class GetVehiclesAllocationFilter
 }
 public class GetVehiclesRepairFilter
 {
+    public bool? IsActive { get; set; } = null;
     public string TryMatchVehicle { get; set; } = "";
     public Guid? VehicleId { get; set; }
     public DateTimeOffset? RepairDate { get; set; }
@@ -155,6 +158,7 @@ public class GetVehiclesRepairFilter
             this.RepairDate.HasValue ||
             this.Supplier.HasValue && (this.Supplier.Value != null) ||
             this.DriverId.HasValue && (this.DriverId.Value != null) ||
+            this.IsActive.HasValue ||
             !string.IsNullOrEmpty(this.TryMatchVehicle) ||
             !string.IsNullOrEmpty(this.TryMatchVehicle) ||
             !string.IsNullOrEmpty(this.TryMatchDriver) ||

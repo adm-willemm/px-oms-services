@@ -57,6 +57,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 try
                 {
                     vehicleAllocation.Id = Guid.NewGuid();
+                    vehicleAllocation.IsActive = true;
                     vehicleAllocation.Created = DateTimeOffset.Now;
                     await _context.VehicleAllocations.AddAsync(vehicleAllocation);
 
