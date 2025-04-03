@@ -45,6 +45,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 try
                 {
                     vehicleRepair.Id = Guid.NewGuid();
+                    vehicleRepair.IsActive = true;
                     vehicleRepair.Created = DateTimeOffset.Now;
                     await _context.VehicleRepairs.AddAsync(vehicleRepair);
 
@@ -188,6 +189,10 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             Expression<Func<VehicleRepair, bool>> predicate = e => true;
 
+            if (filter.IsActive.HasValue)
+            {
+                predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+            }
 
             if (!string.IsNullOrEmpty(filter.TryMatchVehicle))
             {
