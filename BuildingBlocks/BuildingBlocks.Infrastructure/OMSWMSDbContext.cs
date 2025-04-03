@@ -258,7 +258,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<KeyAccountOption> KeyAccountOptions { get; set; }
 
-    public virtual DbSet<Language> Languages { get; set; }
+    public virtual DbSet<Language> Languages { get; set; }    
 
     public virtual DbSet<Manufacturer> Manufacturers { get; set; }
 
@@ -416,7 +416,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<UserProfile> UserProfiles { get; set; }
 
-    public virtual DbSet<VATType> VATTypes { get; set; }
+    public virtual DbSet<VATType> VATTypes { get; set; }   
 
     public virtual DbSet<WHTClass> WHTClasses { get; set; }
 
@@ -2049,7 +2049,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
         });
-
+       
         modelBuilder.Entity<Gender>(entity =>
         {
             entity.ToTable("Gender", "crm");
@@ -2740,7 +2740,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
         });
-
+       
         modelBuilder.Entity<Manufacturer>(entity =>
         {
             entity.ToTable("Manufacturer", "crm");
@@ -2821,7 +2821,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.EmailAddress).HasMaxLength(150);
             entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
             entity.Property(e => e.FirstName).HasMaxLength(100);
-            entity.Property(e => e.IDNumber).HasMaxLength(50);
+            entity.Property(e => e.IDNumber).HasMaxLength(50);            
             entity.Property(e => e.OtherName).HasMaxLength(100);
             entity.Property(e => e.PassportExpiryDate).HasColumnType("date");
             entity.Property(e => e.PassportNumber).HasMaxLength(50);
@@ -2889,12 +2889,12 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.ToTable("PersonAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();            
             entity.Property(e => e.DOB).HasColumnType("datetime");
-            entity.Property(e => e.Department).HasMaxLength(50);
+            entity.Property(e => e.Department).HasMaxLength(50);            
             entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
             entity.Property(e => e.FirstName).HasMaxLength(100);
-            entity.Property(e => e.IDNumber).HasMaxLength(50);
+            entity.Property(e => e.IDNumber).HasMaxLength(50);            
             entity.Property(e => e.OtherName).HasMaxLength(100);
             entity.Property(e => e.PassportExpiryDate).HasColumnType("date");
             entity.Property(e => e.PassportNumber).HasMaxLength(50);
@@ -3674,6 +3674,11 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.AssignedToId)
                 .HasConstraintName("FK_StockAuditStatusChange_Person");
 
+            entity.HasOne(d => d.StockAudit).WithMany(p => p.StockAuditStatusChanges)
+                .HasForeignKey(d => d.StockAuditId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockAuditStatusChange_StockAudit");
+
             entity.HasOne(d => d.StockAuditStatus).WithMany(p => p.StockAuditStatusChanges)
                 .HasForeignKey(d => d.StockAuditStatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -4447,7 +4452,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });        
+        });
 
         modelBuilder.Entity<vw_IDS_Person>(entity =>
         {
