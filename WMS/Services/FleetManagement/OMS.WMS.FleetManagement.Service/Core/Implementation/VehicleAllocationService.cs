@@ -234,7 +234,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
         public async Task<bool> IsVehicleAlreadyAllocated(VehicleAllocation vehicleAllocation, bool IsUpdate = false)
         {
             bool isAllocated = false;
-            var savedVehicleAllocation = await _context.VehicleAllocations.Where(c => c.VehicleId == vehicleAllocation.VehicleId && c.IsActive == true &&
+            var savedVehicleAllocation = await _context.VehicleAllocations.AsNoTracking().Where(c => c.VehicleId == vehicleAllocation.VehicleId && c.IsActive == true &&
             (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
                                             & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).FirstOrDefaultAsync();
 
@@ -263,7 +263,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
         public async Task<bool> IsDriverAlreadyAllocated(VehicleAllocation vehicleAllocation, bool IsUpdate = false)
         {
             bool isAllocated = false;
-            var savedVehicleAllocation = await _context.VehicleAllocations.Where(c => c.DriverId == vehicleAllocation.DriverId && c.IsActive == true &&
+            var savedVehicleAllocation = await _context.VehicleAllocations.AsNoTracking().Where(c => c.DriverId == vehicleAllocation.DriverId && c.IsActive == true &&
             (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
                                             & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).FirstOrDefaultAsync();
 
