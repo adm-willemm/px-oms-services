@@ -164,3 +164,29 @@ public class GetVehiclesRepairFilter
             !string.IsNullOrEmpty(this.DriverSurname); ;
     }
 }
+
+public class GetFleetManagementFilter
+{
+    public string TryMatchVehicle { get; set; } = "";
+    public Guid? RegionId { get; set; }
+    public int? ProcessType { get; set; } = null;
+    public string TryMatchDriver { get; set; } = "";
+
+    public DateTime? DateFrom { get; set; }
+
+    public DateTime? DateTo { get; set; }
+
+    public bool MustApplyFilter()
+    {
+        return
+
+            this.ProcessType.HasValue && (this.ProcessType.Value > 0) ||
+            this.DateFrom.HasValue ||
+            this.DateTo.HasValue ||
+            this.RegionId.HasValue && (this.RegionId.Value != null) ||
+            !string.IsNullOrEmpty(this.TryMatchVehicle) ||
+            !string.IsNullOrEmpty(this.TryMatchDriver);
+    }
+
+
+}
