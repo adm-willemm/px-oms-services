@@ -27,6 +27,8 @@ public partial class VehicleFuel
 
     public string? Comments { get; set; }
 
+    public bool? IsActive { get; set; }
+
     public DateTimeOffset Created { get; set; }
 
     public Guid CreatedBy { get; set; }
