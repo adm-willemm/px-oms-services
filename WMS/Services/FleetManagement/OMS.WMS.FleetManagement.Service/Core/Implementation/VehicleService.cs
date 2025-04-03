@@ -110,22 +110,22 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.Make))
             {
-                predicate = predicate.And(e => e.Make == filter.Make);
+                predicate = predicate.And(e => e.Make.Contains(filter.Make));
             }
 
             if (!string.IsNullOrEmpty(filter.Model))
             {
-                predicate = predicate.And(e => e.Model == filter.Model);
+                predicate = predicate.And(e => e.Model.Contains(filter.Model));
             }
 
             if (!string.IsNullOrEmpty(filter.RegistrationNumber))
             {
-                predicate = predicate.And(e => e.RegistrationNumber == filter.RegistrationNumber);
+                predicate = predicate.And(e => e.RegistrationNumber.Contains(filter.RegistrationNumber));
             }
 
             if (!string.IsNullOrEmpty(filter.VINNumber))
             {
-                predicate = predicate.And(e => e.VINNumber == filter.VINNumber);
+                predicate = predicate.And(e => e.VINNumber.Contains(filter.VINNumber));
             }
 
             if (filter.FuelTypeId.HasValue && filter.FuelTypeId >= 0)

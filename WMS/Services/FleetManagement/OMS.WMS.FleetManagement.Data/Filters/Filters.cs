@@ -91,6 +91,7 @@ public class GetVehiclesFuelFilter
 
 public class GetVehiclesAllocationFilter
 {
+    public bool? IsActive { get; set; } = null;
     public string TryMatchVehicle { get; set; } = "";
 
     public Guid? VehicleId { get; set; }
@@ -116,6 +117,7 @@ public class GetVehiclesAllocationFilter
             this.AllocationDate.HasValue ||
             this.RegionId.HasValue && (this.RegionId.Value != null) ||
             this.DriverId.HasValue && (this.DriverId.Value != null) ||
+            this.IsActive.HasValue ||
             !string.IsNullOrEmpty(this.TryMatchVehicle) ||
             !string.IsNullOrEmpty(this.TryMatchDriver) ||
             !string.IsNullOrEmpty(this.VehicleMake) ||

@@ -224,12 +224,12 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.VehicleRegistationNumber))
             {
-                predicate = predicate.And(e => e.Vehicle.RegistrationNumber == filter.VehicleRegistationNumber);
+                predicate = predicate.And(e => e.Vehicle.RegistrationNumber.Contains(filter.VehicleRegistationNumber));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleVINNumber))
             {
-                predicate = predicate.And(e => e.Vehicle.VINNumber == filter.VehicleVINNumber);
+                predicate = predicate.And(e => e.Vehicle.VINNumber.Contains(filter.VehicleVINNumber));
             }
 
             if (filter.DriverId.HasValue && filter.DriverId.Value != Guid.Empty)
@@ -239,12 +239,12 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.DriverFirstName))
             {
-                predicate = predicate.And(e => e.Driver.FirstName == filter.DriverFirstName);
+                predicate = predicate.And(e => e.Driver.FirstName.Contains(filter.DriverFirstName));
             }
 
             if (!string.IsNullOrEmpty(filter.DriverSurname))
             {
-                predicate = predicate.And(e => e.Driver.Surname == filter.DriverSurname);
+                predicate = predicate.And(e => e.Driver.Surname.Contains(filter.DriverSurname));
             }
 
             return predicate;
