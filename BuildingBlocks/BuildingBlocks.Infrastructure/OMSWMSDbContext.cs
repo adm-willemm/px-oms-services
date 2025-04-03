@@ -458,6 +458,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<WorkflowType> WorkflowTypes { get; set; }
 
+    public virtual DbSet<vwFleetManagement> vwFleetManagements { get; set; }
+
     public virtual DbSet<vw_IDS_Person> vw_IDS_People { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -4651,7 +4653,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });
+        });       
 
         modelBuilder.Entity<vwFleetManagement>(entity =>
         {
