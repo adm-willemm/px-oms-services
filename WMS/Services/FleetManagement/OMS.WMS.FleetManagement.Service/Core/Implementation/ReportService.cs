@@ -83,5 +83,11 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             return await _repositoryService.GetPagedAsync(paginationModel, query_filter, query => query.ExtendFleetManagementIncludes(),
                                                             ((paginationModel.SortBy != string.Empty) ? paginationModel.SortBy : "CreatedAt|desc"));
         }
+
+        public async Task<IEnumerable<vwFleetManagement>> GetPrintFleetManagement(GetFleetManagementFilter filter)
+        {
+            Expression<Func<vwFleetManagement, bool>> query_filter = BuildFilterParams(filter);
+            return await _repositoryService.GetAsync(query_filter, query => query.ExtendFleetManagementIncludes(), orderBy: c=> c.CreatedAt);
+        }
     }
 }
