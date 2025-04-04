@@ -4,6 +4,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
 WORKDIR /app
 EXPOSE 80
 EXPOSE 443
+COPY ["WMS/Services/FleetManagement/OMS.WMS.FleetManagement.Api/wwwroot/Rotativa/wkhtmltox_0.12.6.1-2.bullseye_amd64.deb", "./wkhtmltox_0.12.6.1-2.bullseye_amd64.deb"]
 RUN apt  -y install ./wkhtmltox_0.12.6.1-2.bullseye_amd64.deb 
 RUN mkdir -p /app/wwwroot/Rotativa/
 RUN cp -r /usr/local/bin/wkhtmltoimage /app/wwwroot/Rotativa/wkhtmltoimage
