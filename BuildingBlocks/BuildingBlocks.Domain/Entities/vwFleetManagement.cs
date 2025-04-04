@@ -54,4 +54,6 @@ public partial class vwFleetManagement
     public int? FuelTypeId { get; set; }
 
     public bool IsActive { get; set; }
+
+    public string TypeDescription { get; set; } = null!;
 }
