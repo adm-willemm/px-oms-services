@@ -183,6 +183,8 @@ public class GetFleetManagementFilter
 
     public DateTime? DateTo { get; set; }
 
+    public string CountryCurrencyCode { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
@@ -192,6 +194,7 @@ public class GetFleetManagementFilter
             this.DateTo.HasValue ||
             this.IsActive.HasValue ||
             this.RegionId.HasValue && (this.RegionId.Value != null) ||
+            !string.IsNullOrEmpty(this.CountryCurrencyCode) ||
             !string.IsNullOrEmpty(this.TryMatchVehicle) ||
             !string.IsNullOrEmpty(this.TryMatchDriver);
     }
