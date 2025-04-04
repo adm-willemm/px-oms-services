@@ -173,6 +173,7 @@ public class GetVehiclesRepairFilter
 
 public class GetFleetManagementFilter
 {
+    public bool? IsActive { get; set; } = null;
     public string TryMatchVehicle { get; set; } = "";
     public Guid? RegionId { get; set; }
     public int? ProcessType { get; set; } = null;
@@ -189,6 +190,7 @@ public class GetFleetManagementFilter
             this.ProcessType.HasValue && (this.ProcessType.Value > 0) ||
             this.DateFrom.HasValue ||
             this.DateTo.HasValue ||
+            this.IsActive.HasValue ||
             this.RegionId.HasValue && (this.RegionId.Value != null) ||
             !string.IsNullOrEmpty(this.TryMatchVehicle) ||
             !string.IsNullOrEmpty(this.TryMatchDriver);
