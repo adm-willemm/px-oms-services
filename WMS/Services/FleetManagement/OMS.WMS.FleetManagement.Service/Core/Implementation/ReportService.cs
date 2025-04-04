@@ -46,6 +46,11 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             Expression<Func<vwFleetManagement, bool>> predicate = e => true;
 
+            if (filter.IsActive.HasValue)
+            {
+                predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+            }
+
             if (filter.ProcessType.HasValue && filter.ProcessType >= 0)
             {
                 predicate = predicate.And(e => e.Type == filter.ProcessType.Value);
