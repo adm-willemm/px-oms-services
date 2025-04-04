@@ -819,6 +819,7 @@ namespace BuildingBlocks.Infrastructure.Extensions
         {
             return query.Include(c => c.Driver)
                         .Include(c => c.Vehicle)
+                        .Include(c => c.Supplier)
                         .Include(c => c.Vehicle.FleetType);
         }
 

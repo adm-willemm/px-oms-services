@@ -72,19 +72,19 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
         public async Task<VehicleRepair> GetVehicleRepairById(Guid id)
         {
-            return await _context.VehicleRepairs.AsNoTracking().Include(c => c.Driver).Include(c => c.Vehicle).Include(c => c.Vehicle.FleetType).Where(c => c.Id == id).FirstOrDefaultAsync();
+            return await _context.VehicleRepairs.AsNoTracking().Include(c => c.Driver).Include(c => c.Vehicle).Include(c => c.Supplier).Include(c => c.Vehicle.FleetType).Where(c => c.Id == id).FirstOrDefaultAsync();
         }
 
         public async Task<bool> IsDriverAlreadyAllocatedToRepair(VehicleRepair vehicleRepair, bool IsUpdate = false)
         {
             bool isAllocated = false;
-            var savedVehicleAllocation = await _context.VehicleAllocations.Where(c => c.DriverId == vehicleRepair.DriverId && c.IsActive == true).FirstOrDefaultAsync();
+            var savedVehicleRepair = await _context.VehicleRepairs.AsNoTracking().Where(c => c.DriverId == vehicleRepair.DriverId && c.IsActive == true).FirstOrDefaultAsync();
 
-            if (savedVehicleAllocation != null)
+            if (savedVehicleRepair != null)
             {
                 if (IsUpdate)
                 {
-                    if (savedVehicleAllocation.Id == vehicleRepair.Id)
+                    if (savedVehicleRepair.Id == vehicleRepair.Id)
                     {
                         isAllocated = false;
                     }
@@ -105,7 +105,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
         public async Task<bool> IsVehicleAlreadyInForRepair(VehicleRepair vehicleRepair, bool IsUpdate = false)
         {
             bool isAllocated = false;
-            var savedVehicleRepair = await _context.VehicleRepairs.Where(c => c.VehicleId == vehicleRepair.VehicleId && c.IsActive == true).FirstOrDefaultAsync();
+            var savedVehicleRepair = await _context.VehicleRepairs.AsNoTracking().Where(c => c.VehicleId == vehicleRepair.VehicleId && c.IsActive == true).FirstOrDefaultAsync();
 
             if (savedVehicleRepair != null)
             {
@@ -250,6 +250,17 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             if (!string.IsNullOrEmpty(filter.DriverSurname))
             {
                 predicate = predicate.And(e => e.Driver.Surname.Contains(filter.DriverSurname));
+            }
+
+            if (filter.RepairDate != null)
+            {
+                predicate = predicate.And(e => e.RepairDate.Year == filter.RepairDate.Value.Year & e.RepairDate.Month == filter.RepairDate.Value.Month
+                                            & e.RepairDate.Day == filter.RepairDate.Value.Day);
+            }
+
+            if (filter.RepairCost != null)
+            {
+                predicate = predicate.And(e => e.RepairCost.ToString().Contains(filter.RepairCost.ToString()));
             }
 
             return predicate;
