@@ -52,4 +52,6 @@ public partial class vwFleetManagement
     public Guid? RegionId { get; set; }
 
     public int? FuelTypeId { get; set; }
+
+    public bool IsActive { get; set; }
 }
