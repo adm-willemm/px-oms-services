@@ -3182,7 +3182,7 @@ public class VehicleDto : BaseDtoType<VehicleDto, Entities.Vehicle>
     public virtual VehicleStatusDto? VehicleStatus { get; set; } = null!;
 
     [JsonIgnore]
-    public ICollection<VehicleFuelDto> VehicleFuels { get; set; }
+    public ICollection<VehicleFuelDto> VehicleFuels { get; } = new List<VehicleFuelDto>();
 }
 
 public class VehicleStatusDto : BaseDtoReferenceType<VehicleStatusDto, Entities.VehicleStatus>
