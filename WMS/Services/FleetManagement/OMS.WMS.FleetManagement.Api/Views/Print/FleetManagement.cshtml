@@ -128,6 +128,7 @@
             </table>
 
             <table style="width: 95%; border-collapse: collapse; text-align: center; margin:0 auto 30px auto;border: 1px 1px 1px 1px solid #ccc;table-layout: fixed;">
+                <thead>
                 <tr style="border-top:1px solid #ccc; border-left: 1px solid #ccc; border-right: 1px solid #ccc; border-bottom: 1px solid #ccc; background-color: #65488a;">
                     <!-- First Column: Button -->
                     <th style="padding: 16px; text-align: center; width: 100%;text-transform: uppercase; color: white;font-size: 12px;">
@@ -177,7 +178,7 @@
                     </th>
 
                  </tr>
-
+                </thead>
             @foreach (var fleet in @Model.Fleet.OrderByDescending(c => c.CreatedAt))
             {
                     <tr style="border-top:1px solid #ccc; border-left: 1px solid #ccc; border-right: 1px solid #ccc; border-bottom: 1px solid #ccc;">
