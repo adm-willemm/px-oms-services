@@ -694,7 +694,7 @@ public sealed class CRMCaseService : ICRMCaseService
 
     public async Task<SpResponse> AddCaseStatusChangeAsync(CRMCaseStatusChange statusChange) 
     {
-        //await _context.CRMCaseStatusChanges(statusChange);
+        await _context.CRMCaseStatusChanges.AddAsync(statusChange);
         var result = await _context.SaveChangesAsync();
         return result.GetSpCreateResponse<CRMCaseStatusChange>();
     }
