@@ -115,6 +115,8 @@ public partial class Company
 
     public int? KeyAccountOptionId { get; set; }
 
+    public string? TINNumber { get; set; }
+
     public virtual ICollection<Address> Addresses { get; } = new List<Address>();
 
     public virtual Company? BillToParentCompany { get; set; }
@@ -162,7 +164,7 @@ public partial class Company
     public virtual Supplier? Supplier { get; set; }
 
     public virtual VATType? VATType { get; set; }
-
+    
     public virtual WHTClass? WHTClass { get; set; }
 
     public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();
