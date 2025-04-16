@@ -178,6 +178,8 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 
     public int? KeyAccountOptionId { get; set; }
 
+    public string? TINNumber { get; set; }
+
     [JsonIgnore]
     public BusinessCategoryDto? BusinessCategory { get; set; }
     [JsonIgnore]
