@@ -464,7 +464,7 @@ public sealed class CRMCaseService : ICRMCaseService
             else
             {
                 predicate = predicate.And(e => e.RegionId == filter.RegionId.Value && e.IsCallCenterCRMCase == false);
-                predicate = predicate.Or(e => (e.IsCallCenterCRMCase == true && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "RES"));
+                predicate = predicate.Or(e => (e.IsCallCenterCRMCase == true && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "RES" && e.RegionId == filter.RegionId.Value));
             }
         }
 
