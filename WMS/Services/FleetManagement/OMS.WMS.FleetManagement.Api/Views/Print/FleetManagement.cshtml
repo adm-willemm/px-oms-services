@@ -104,6 +104,8 @@
             </div>
             <table style="width: 95%; border-collapse: collapse; text-align: center; margin: 30px auto 0 auto;">
                 <tr style="border-top: 1px solid #ccc; border-left: 1px solid #ccc; border-right: 1px solid #ccc; border-bottom: none;">
+                    @if (Model?.DateFrom != null)
+                    {
                     <td style="padding: 16px; text-align: left; ">
                         <!-- First Button -->
                         <button style="background-color: #65488a; color: white; border: none; padding: 8px 16px; margin-right: 8px; cursor: pointer;">
@@ -111,9 +113,13 @@
                         </button>
                         <!-- Second Button -->
                         <button style="background-color: #e5e5e5; color: black; border: none; padding: 8px 16px; cursor: pointer;">
-                        @Model?.DateFrom.ToString("yyyy/MM/dd")
+                        @Model?.DateFrom.Value.ToString("yyyy/MM/dd")
                         </button>
                     </td>
+                    }
+
+                    @if (Model?.DateTo != null)
+                    {
                     <td style="padding: 16px; text-align: left; ">
                         <!-- First Button -->
                         <button style="background-color: #65488a; color: white; border: none; padding: 8px 16px; margin-right: 8px; cursor: pointer;">
@@ -121,9 +127,10 @@
                         </button>
                         <!-- Second Button -->
                         <button style="background-color: #e5e5e5; color: black; border: none; padding: 8px 16px; cursor: pointer;">
-                            @Model?.DateTo.ToString("yyyy/MM/dd")
+                            @Model?.DateTo.Value.ToString("yyyy/MM/dd")
                         </button>
                     </td>
+                    }
                 </tr>
             </table>
 
