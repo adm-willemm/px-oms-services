@@ -4398,7 +4398,7 @@ public partial class OMSWMSDbContext : DbContext
                 .IsRequired()
                 .HasDefaultValueSql("((1))");
             entity.Property(e => e.PurchasePrice).HasColumnType("money");
-            entity.Property(e => e.PurchaseQuantity).HasColumnType("numeric(5, 2)");
+            entity.Property(e => e.PurchaseQuantity).HasColumnType("numeric(18, 2)");
 
             entity.HasOne(d => d.Driver).WithMany(p => p.VehicleFuels)
                 .HasForeignKey(d => d.DriverId)
