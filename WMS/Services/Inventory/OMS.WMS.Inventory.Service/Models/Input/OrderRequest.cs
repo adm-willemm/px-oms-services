@@ -9,7 +9,7 @@ namespace OMS.WMS.Inventory.Service.Models
         public int RetailerID { get; set; }       
         public int TellerID { get; set; }
         public int TerminalID { get; set; }
-        public string Comments { get; set; }        
+        public string Comments { get; set; } = string.Empty;
         public List<OrderItemInputModel> Items { get; set; }        
     }
 }
