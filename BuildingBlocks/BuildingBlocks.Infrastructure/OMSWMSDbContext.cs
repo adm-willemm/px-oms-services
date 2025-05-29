@@ -262,7 +262,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<KeyAccountOption> KeyAccountOptions { get; set; }
 
-    public virtual DbSet<Language> Languages { get; set; }    
+    public virtual DbSet<Language> Languages { get; set; }
 
     public virtual DbSet<LicenceStatus> LicenceStatuses { get; set; }
 
@@ -424,7 +424,7 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<UserProfile> UserProfiles { get; set; }
 
-    public virtual DbSet<VATType> VATTypes { get; set; }   
+    public virtual DbSet<VATType> VATTypes { get; set; }
 
     public virtual DbSet<Vehicle> Vehicles { get; set; }
 
@@ -2095,7 +2095,7 @@ public partial class OMSWMSDbContext : DbContext
                 .IsRequired()
                 .HasDefaultValueSql("((1))");
         });
-       
+
         modelBuilder.Entity<Gender>(entity =>
         {
             entity.ToTable("Gender", "crm");
@@ -2808,7 +2808,7 @@ public partial class OMSWMSDbContext : DbContext
                 .IsRequired()
                 .HasDefaultValueSql("((1))");
         });
-       
+
         modelBuilder.Entity<Manufacturer>(entity =>
         {
             entity.ToTable("Manufacturer", "crm");
@@ -2889,7 +2889,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.EmailAddress).HasMaxLength(150);
             entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
             entity.Property(e => e.FirstName).HasMaxLength(100);
-            entity.Property(e => e.IDNumber).HasMaxLength(50);            
+            entity.Property(e => e.IDNumber).HasMaxLength(50);
             entity.Property(e => e.LicenceCode).HasMaxLength(50);
             entity.Property(e => e.LicenceNo).HasMaxLength(50);
             entity.Property(e => e.OtherName).HasMaxLength(100);
@@ -2959,14 +2959,14 @@ public partial class OMSWMSDbContext : DbContext
 
             entity.ToTable("PersonAudit", "history");
 
-            entity.Property(e => e.HistoryId).ValueGeneratedNever();            
+            entity.Property(e => e.HistoryId).ValueGeneratedNever();
             entity.Property(e => e.ContactNumber).HasMaxLength(20);
             entity.Property(e => e.DOB).HasColumnType("datetime");
-            entity.Property(e => e.Department).HasMaxLength(50);            
+            entity.Property(e => e.Department).HasMaxLength(50);
             entity.Property(e => e.EmailAddress).HasMaxLength(150);
             entity.Property(e => e.EmployeeNumber).HasMaxLength(50);
             entity.Property(e => e.FirstName).HasMaxLength(100);
-            entity.Property(e => e.IDNumber).HasMaxLength(50);            
+            entity.Property(e => e.IDNumber).HasMaxLength(50);
             entity.Property(e => e.LicenceCode).HasMaxLength(50);
             entity.Property(e => e.LicenceNo).HasMaxLength(50);
             entity.Property(e => e.OtherName).HasMaxLength(100);
@@ -3747,7 +3747,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.AssignedTo).WithMany(p => p.StockAuditStatusChanges)
                 .HasForeignKey(d => d.AssignedToId)
                 .HasConstraintName("FK_StockAuditStatusChange_Person");
-            
+
             entity.HasOne(d => d.StockAudit).WithMany(p => p.StockAuditStatusChanges)
                 .HasForeignKey(d => d.StockAuditId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -4661,8 +4661,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });
-        
+        });        
+
         modelBuilder.Entity<vwFleetManagement>(entity =>
         {
             entity
@@ -4677,7 +4677,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.FuelType).HasMaxLength(120);
             entity.Property(e => e.PurchasePrice).HasColumnType("money");
             entity.Property(e => e.Region).HasMaxLength(100);
-            entity.Property(e => e.RepairCost).HasColumnType("money");
+            entity.Property(e => e.RepairCost).HasColumnType("money");           
             entity.Property(e => e.Vehicle).HasMaxLength(422);
             entity.Property(e => e.VehicleMake).HasMaxLength(200);
             entity.Property(e => e.VehicleModel).HasMaxLength(200);
