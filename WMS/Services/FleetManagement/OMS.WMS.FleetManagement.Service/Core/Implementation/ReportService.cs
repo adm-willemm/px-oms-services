@@ -65,6 +65,27 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     e.VehicleModel.Contains(filter.TryMatchVehicle));
             }
 
+            if (!string.IsNullOrEmpty(filter.VehicleRegistationNumber))
+            {
+                predicate = predicate.And(e =>
+
+                    e.VehicleRegistrationNumber.Contains(filter.VehicleRegistationNumber));
+            }
+
+            if (!string.IsNullOrEmpty(filter.VehicleMake))
+            {
+                predicate = predicate.And(e =>
+
+                    e.VehicleMake.Contains(filter.VehicleMake));
+            }
+
+            if (!string.IsNullOrEmpty(filter.VehicleModel))
+            {
+                predicate = predicate.And(e =>
+
+                    e.VehicleModel.Contains(filter.VehicleModel));
+            }
+
             if (filter.RegionId.HasValue && filter.RegionId.Value != Guid.Empty)
             {
                 predicate = predicate.And(e => e.RegionId == filter.RegionId.Value);
@@ -75,9 +96,19 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 predicate = predicate.And(e => e.DriverFirstName.Contains(filter.TryMatchDriver) || e.DriverSurname.Contains(filter.TryMatchDriver));
             }
 
+            if (!string.IsNullOrEmpty(filter.DriverFirstName))
+            {
+                predicate = predicate.And(e => e.DriverFirstName.Contains(filter.DriverFirstName));
+            }
+
+            if (!string.IsNullOrEmpty(filter.DriverSurname))
+            {
+                predicate = predicate.And(e => e.DriverSurname.Contains(filter.DriverSurname));
+            }
+
             if (filter.DateFrom != null && filter.DateTo != null)
             {
-                predicate = predicate.And(e => e.CreatedAt >= filter.DateFrom & e.CreatedAt <= filter.DateTo);
+                predicate = predicate.And(e => e.CreatedAt >= filter.DateFrom & e.CreatedAt <= filter.DateTo.Value.AddDays(1));
             }
 
             return predicate;
