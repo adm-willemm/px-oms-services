@@ -185,6 +185,12 @@ public class GetFleetManagementFilter
 
     public string CountryCurrencyCode { get; set; } = "";
 
+    public string VehicleRegistationNumber { get; set; } = "";
+    public string VehicleMake { get; set; } = "";
+    public string VehicleModel { get; set; } = "";
+    public string DriverFirstName { get; set; } = "";
+    public string DriverSurname { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
@@ -196,7 +202,12 @@ public class GetFleetManagementFilter
             this.RegionId.HasValue && (this.RegionId.Value != null) ||
             !string.IsNullOrEmpty(this.CountryCurrencyCode) ||
             !string.IsNullOrEmpty(this.TryMatchVehicle) ||
-            !string.IsNullOrEmpty(this.TryMatchDriver);
+            !string.IsNullOrEmpty(this.TryMatchDriver) ||
+            !string.IsNullOrEmpty(this.VehicleRegistationNumber) ||
+            !string.IsNullOrEmpty(this.VehicleMake) ||
+            !string.IsNullOrEmpty(this.VehicleModel) ||
+            !string.IsNullOrEmpty(this.DriverFirstName) ||
+            !string.IsNullOrEmpty(this.DriverSurname);
     }
 
 
