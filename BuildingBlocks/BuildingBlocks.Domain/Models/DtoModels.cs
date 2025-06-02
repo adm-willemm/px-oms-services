@@ -3165,6 +3165,8 @@ public class VehicleDto : BaseDtoType<VehicleDto, Entities.Vehicle>
 
     public Guid? ModifiedBy { get; set; }
 
+    public bool IsDeleted { get; set; }
+    
     [JsonIgnore]
     public virtual FleetTypeDto? FleetType { get; set; } = null!;
 
