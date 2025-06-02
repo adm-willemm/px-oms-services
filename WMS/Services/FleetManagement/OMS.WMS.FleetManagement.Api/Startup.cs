@@ -29,6 +29,7 @@ using BuildingBlocks.Domain.Constants;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.FleetManagement.Service.Core.Interfaces;
 using OMS.WMS.FleetManagement.Service.Core.Implementation;
+using Rotativa.AspNetCore;
 
 namespace OMS.WMS.FleetManagement.Api
 {
@@ -49,6 +50,14 @@ namespace OMS.WMS.FleetManagement.Api
             var emailConfig = _config.GetSection("EmailSettings");
 
             services.Configure<IdentityConfig>(config);
+
+
+            var appconfig = _config.GetSection("AppSettings");
+            AppSettings readappconfig = appconfig.Get<AppSettings>();
+
+            services.Configure<AppSettings>(appconfig);
+
+            services.AddControllersWithViews();
             services.AddHttpContextAccessor();
             services.AddHttpClient();
 
@@ -68,6 +77,7 @@ namespace OMS.WMS.FleetManagement.Api
             services.AddTransient<IVehicleAllocationService, VehicleAllocationService>();
             services.AddTransient<IVehicleFuelService, VehicleFuelService>();
             services.AddTransient<IVehicleRepairService, VehicleRepairService>();
+            services.AddTransient<IReportService, ReportService>();
 
             services.AddScoped<ValidationFilter>();            
 
@@ -166,7 +176,7 @@ namespace OMS.WMS.FleetManagement.Api
         {
 
             app.UseCookiePolicy();
-
+            RotativaConfiguration.Setup(env.WebRootPath, "Rotativa");
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();

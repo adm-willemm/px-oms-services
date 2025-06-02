@@ -320,7 +320,7 @@ public class PersonService : IPersonService
             //Validate ID Number is unique
             if (person.IDNumber != null)
             {
-                var driver = _context.People.Where(c => c.IDNumber == person.IDNumber).FirstOrDefault();
+                var driver = _context.People.AsNoTracking().Where(c => c.IDNumber == person.IDNumber && c.IsDriver == true).FirstOrDefault();
                 if (driver != null)
                 {
                     throw new Exception("Driver with ID number already exist");
@@ -330,7 +330,7 @@ public class PersonService : IPersonService
             //Validate Licence Number is unique
             if (person.LicenceNo != null)
             {
-                var driver = _context.People.Where(c => c.LicenceNo == person.LicenceNo).FirstOrDefault();
+                var driver = _context.People.AsNoTracking().Where(c => c.LicenceNo == person.LicenceNo && c.IsDriver == true).FirstOrDefault();
                 if (driver != null)
                 {
                     throw new Exception("Driver Licence Number already exist");
@@ -404,7 +404,7 @@ public class PersonService : IPersonService
             //Validate ID Number is unique
             if (person.IDNumber != null)
             {
-                var driver = _context.People.Where(c => c.IDNumber == person.IDNumber).FirstOrDefault();
+                var driver = _context.People.AsNoTracking().Where(c => c.IDNumber == person.IDNumber && c.IsDriver == true).FirstOrDefault();
                 if (driver != null)
                 {
                     if (driver.Id != person.Id)
@@ -418,7 +418,7 @@ public class PersonService : IPersonService
             //Validate Licence Number is unique
             if (person.LicenceNo != null)
             {
-                var driver = _context.People.Where(c => c.LicenceNo == person.LicenceNo).FirstOrDefault();
+                var driver = _context.People.AsNoTracking().Where(c => c.LicenceNo == person.LicenceNo && c.IsDriver == true).FirstOrDefault();
                 if (driver != null)
                 {
                     if (driver.Id != person.Id)

@@ -57,6 +57,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 try
                 {
                     vehicleAllocation.Id = Guid.NewGuid();
+                    vehicleAllocation.IsActive = true;
                     vehicleAllocation.Created = DateTimeOffset.Now;
                     await _context.VehicleAllocations.AddAsync(vehicleAllocation);
 
@@ -89,6 +90,11 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             Expression<Func<VehicleAllocation, bool>> predicate = e => true;
 
 
+            if (filter.IsActive.HasValue)
+            {
+                predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+            }
+
             if (!string.IsNullOrEmpty(filter.TryMatchVehicle))
             {
                 predicate = predicate.And(e =>
@@ -111,22 +117,22 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.VehicleMake))
             {
-                predicate = predicate.And(e => e.Vehicle.Make == filter.VehicleMake);
+                predicate = predicate.And(e => e.Vehicle.Make.Contains(filter.VehicleMake));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleModel))
             {
-                predicate = predicate.And(e => e.Vehicle.Model == filter.VehicleModel);
+                predicate = predicate.And(e => e.Vehicle.Model.Contains(filter.VehicleModel));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleRegistationNumber))
             {
-                predicate = predicate.And(e => e.Vehicle.RegistrationNumber == filter.VehicleRegistationNumber);
+                predicate = predicate.And(e => e.Vehicle.RegistrationNumber.Contains(filter.VehicleRegistationNumber));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleVINNumber))
             {
-                predicate = predicate.And(e => e.Vehicle.VINNumber == filter.VehicleVINNumber);
+                predicate = predicate.And(e => e.Vehicle.VINNumber.Contains(filter.VehicleVINNumber));
             }
 
             if (filter.DriverId.HasValue && filter.DriverId.Value != Guid.Empty)
@@ -136,17 +142,17 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.RegionName))
             {
-                predicate = predicate.And(e => e.Region.Description == filter.RegionName);
+                predicate = predicate.And(e => e.Region.Description.Contains(filter.RegionName));
             }
 
             if (!string.IsNullOrEmpty(filter.DriverFirstName))
             {
-                predicate = predicate.And(e => e.Driver.FirstName == filter.DriverFirstName);
+                predicate = predicate.And(e => e.Driver.FirstName.Contains(filter.DriverFirstName));
             }
 
             if (!string.IsNullOrEmpty(filter.DriverSurname))
             {
-                predicate = predicate.And(e => e.Driver.Surname == filter.DriverSurname);
+                predicate = predicate.And(e => e.Driver.Surname.Contains(filter.DriverSurname));
             }
 
             if (!string.IsNullOrEmpty(filter.TryMatchDriver))
@@ -234,7 +240,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
         public async Task<bool> IsVehicleAlreadyAllocated(VehicleAllocation vehicleAllocation, bool IsUpdate = false)
         {
             bool isAllocated = false;
-            var savedVehicleAllocation = await _context.VehicleAllocations.Where(c => c.VehicleId == vehicleAllocation.VehicleId && c.IsActive == true &&
+            var savedVehicleAllocation = await _context.VehicleAllocations.AsNoTracking().Where(c => c.VehicleId == vehicleAllocation.VehicleId && c.IsActive == true &&
             (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
                                             & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).FirstOrDefaultAsync();
 
@@ -263,7 +269,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
         public async Task<bool> IsDriverAlreadyAllocated(VehicleAllocation vehicleAllocation, bool IsUpdate = false)
         {
             bool isAllocated = false;
-            var savedVehicleAllocation = await _context.VehicleAllocations.Where(c => c.DriverId == vehicleAllocation.DriverId && c.IsActive == true &&
+            var savedVehicleAllocation = await _context.VehicleAllocations.AsNoTracking().Where(c => c.DriverId == vehicleAllocation.DriverId && c.IsActive == true &&
             (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
                                             & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).FirstOrDefaultAsync();
 

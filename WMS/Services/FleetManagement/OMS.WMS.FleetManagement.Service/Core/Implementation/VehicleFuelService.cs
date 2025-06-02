@@ -45,6 +45,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 try
                 {
                     vehicleFuel.Id = Guid.NewGuid();
+                    vehicleFuel.IsActive = true;
                     vehicleFuel.Created = DateTimeOffset.Now;
                     await _context.VehicleFuels.AddAsync(vehicleFuel);
 
@@ -76,6 +77,10 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             Expression<Func<VehicleFuel, bool>> predicate = e => true;
 
+            if (filter.IsActive.HasValue)
+            {
+                predicate = predicate.And(e => e.IsActive == filter.IsActive.Value);
+            }
 
             if (!string.IsNullOrEmpty(filter.TryMatchVehicle))
             {
@@ -99,22 +104,22 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.VehicleMake))
             {
-                predicate = predicate.And(e => e.Vehicle.Make == filter.VehicleMake);
+                predicate = predicate.And(e => e.Vehicle.Make.Contains(filter.VehicleMake));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleModel))
             {
-                predicate = predicate.And(e => e.Vehicle.Model == filter.VehicleModel);
+                predicate = predicate.And(e => e.Vehicle.Model.Contains(filter.VehicleModel));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleRegistationNumber))
             {
-                predicate = predicate.And(e => e.Vehicle.RegistrationNumber == filter.VehicleRegistationNumber);
+                predicate = predicate.And(e => e.Vehicle.RegistrationNumber.Contains(filter.VehicleRegistationNumber));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleVINNumber))
             {
-                predicate = predicate.And(e => e.Vehicle.VINNumber == filter.VehicleVINNumber);
+                predicate = predicate.And(e => e.Vehicle.VINNumber.Contains(filter.VehicleVINNumber));
             }
 
             if (filter.DriverId.HasValue && filter.DriverId.Value != Guid.Empty)
@@ -124,7 +129,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.SupplierName))
             {
-                predicate = predicate.And(e => e.Supplier.CompanyName == filter.SupplierName || e.Supplier.TradingAs == filter.SupplierName);
+                predicate = predicate.And(e => e.Supplier.CompanyName.Contains(filter.SupplierName) || e.Supplier.TradingAs.Contains(filter.SupplierName));
             }
 
             if (!string.IsNullOrEmpty(filter.TryMatchSupplier))
@@ -134,12 +139,12 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.DriverFirstName))
             {
-                predicate = predicate.And(e => e.Driver.FirstName == filter.DriverFirstName);
+                predicate = predicate.And(e => e.Driver.FirstName.Contains(filter.DriverFirstName));
             }
 
             if (!string.IsNullOrEmpty(filter.DriverSurname))
             {
-                predicate = predicate.And(e => e.Driver.Surname == filter.DriverSurname);
+                predicate = predicate.And(e => e.Driver.Surname.Contains(filter.DriverSurname));
             }
 
             if (!string.IsNullOrEmpty(filter.TryMatchDriver))
@@ -179,6 +184,36 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     _context.Entry(vehicleFuel).State = EntityState.Modified;
                     updated = await _context.SaveChangesAsync() > 0;
                     await trans.CommitAsync();
+                }
+                catch (Exception)
+                {
+                    // Rollback transaction in case of any error
+                    await trans.RollbackAsync();
+                    throw;
+                }
+            }
+            return updated;
+        }
+
+        public async Task<bool> SoftDeleteVehicleFuel(Guid vehicleFuelId, Guid modifiedById)
+        {
+            bool updated = false;
+
+            using (var trans = _context.Database.BeginTransaction())
+            {
+                try
+                {
+                    var vehicleFuel = await _context.VehicleFuels.Where(c => c.Id == vehicleFuelId).FirstOrDefaultAsync();
+
+                    if (vehicleFuel != null)
+                    {
+                        vehicleFuel.ModifiedBy = modifiedById;
+                        vehicleFuel.Modified = DateTimeOffset.Now;
+                        vehicleFuel.IsActive = false;
+                        _context.Entry(vehicleFuel).State = EntityState.Modified;
+                        updated = await _context.SaveChangesAsync() > 0;
+                        await trans.CommitAsync();
+                    }
                 }
                 catch (Exception)
                 {

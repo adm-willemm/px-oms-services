@@ -819,7 +819,13 @@ namespace BuildingBlocks.Infrastructure.Extensions
         {
             return query.Include(c => c.Driver)
                         .Include(c => c.Vehicle)
+                        .Include(c => c.Supplier)
                         .Include(c => c.Vehicle.FleetType);
+        }
+
+        public static IQueryable<vwFleetManagement> ExtendFleetManagementIncludes(this IQueryable<vwFleetManagement> query)
+        {
+            return query;
         }
     }
 }

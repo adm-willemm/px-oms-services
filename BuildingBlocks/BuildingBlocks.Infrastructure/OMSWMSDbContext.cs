@@ -3747,7 +3747,12 @@ public partial class OMSWMSDbContext : DbContext
             entity.HasOne(d => d.AssignedTo).WithMany(p => p.StockAuditStatusChanges)
                 .HasForeignKey(d => d.AssignedToId)
                 .HasConstraintName("FK_StockAuditStatusChange_Person");
-            
+
+            entity.HasOne(d => d.StockAudit).WithMany(p => p.StockAuditStatusChanges)
+                .HasForeignKey(d => d.StockAuditId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_StockAuditStatusChange_StockAudit");
+
             entity.HasOne(d => d.StockAuditStatus).WithMany(p => p.StockAuditStatusChanges)
                 .HasForeignKey(d => d.StockAuditStatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
@@ -4656,8 +4661,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });
-        
+        });        
+
         modelBuilder.Entity<vwFleetManagement>(entity =>
         {
             entity
@@ -4672,7 +4677,7 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.FuelType).HasMaxLength(120);
             entity.Property(e => e.PurchasePrice).HasColumnType("money");
             entity.Property(e => e.Region).HasMaxLength(100);
-            entity.Property(e => e.RepairCost).HasColumnType("money");
+            entity.Property(e => e.RepairCost).HasColumnType("money");           
             entity.Property(e => e.Vehicle).HasMaxLength(422);
             entity.Property(e => e.VehicleMake).HasMaxLength(200);
             entity.Property(e => e.VehicleModel).HasMaxLength(200);

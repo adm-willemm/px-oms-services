@@ -170,7 +170,7 @@ public partial class Company
     public virtual ICollection<VehicleRepair> VehicleRepairs { get; } = new List<VehicleRepair>();
 
     public virtual ICollection<Vehicle> Vehicles { get; } = new List<Vehicle>();
-
+    
     public virtual WHTClass? WHTClass { get; set; }
 
     public virtual ICollection<Warehouse> Warehouses { get; } = new List<Warehouse>();

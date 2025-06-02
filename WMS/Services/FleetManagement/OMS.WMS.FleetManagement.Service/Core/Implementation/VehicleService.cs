@@ -49,7 +49,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     //Validate Registration Number is unique
                     if (vehicle.RegistrationNumber != null)
                     {
-                        var existingVehicle = _context.Vehicles.Where(c => c.RegistrationNumber == vehicle.RegistrationNumber).FirstOrDefault();
+                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.RegistrationNumber == vehicle.RegistrationNumber).FirstOrDefault();
                         if (existingVehicle != null)
                         {
                             throw new Exception("Cannot add a vehicle with the same registration number");
@@ -59,7 +59,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     //Validate VIN Number is unique
                     if (vehicle.VINNumber != null)
                     {
-                        var existingVehicle = _context.Vehicles.Where(c => c.VINNumber == vehicle.VINNumber).FirstOrDefault();
+                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.VINNumber == vehicle.VINNumber).FirstOrDefault();
                         if (existingVehicle != null)
                         {
                             throw new Exception("Cannot add a vehicle with the same VIN number");
@@ -110,22 +110,22 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.Make))
             {
-                predicate = predicate.And(e => e.Make == filter.Make);
+                predicate = predicate.And(e => e.Make.Contains(filter.Make));
             }
 
             if (!string.IsNullOrEmpty(filter.Model))
             {
-                predicate = predicate.And(e => e.Model == filter.Model);
+                predicate = predicate.And(e => e.Model.Contains(filter.Model));
             }
 
             if (!string.IsNullOrEmpty(filter.RegistrationNumber))
             {
-                predicate = predicate.And(e => e.RegistrationNumber == filter.RegistrationNumber);
+                predicate = predicate.And(e => e.RegistrationNumber.Contains(filter.RegistrationNumber));
             }
 
             if (!string.IsNullOrEmpty(filter.VINNumber))
             {
-                predicate = predicate.And(e => e.VINNumber == filter.VINNumber);
+                predicate = predicate.And(e => e.VINNumber.Contains(filter.VINNumber));
             }
 
             if (filter.FuelTypeId.HasValue && filter.FuelTypeId >= 0)
@@ -174,7 +174,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     //Validate Registration Number is unique
                     if (vehicle.RegistrationNumber != null)
                     {
-                        var existingVehicle = _context.Vehicles.Where(c => c.RegistrationNumber == vehicle.RegistrationNumber).FirstOrDefault();
+                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.RegistrationNumber == vehicle.RegistrationNumber).FirstOrDefault();
                         if (existingVehicle != null)
                         {
                             if (existingVehicle.Id != vehicle.Id)
@@ -187,7 +187,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     //Validate VIN Number is unique
                     if (vehicle.VINNumber != null)
                     {
-                        var existingVehicle = _context.Vehicles.Where(c => c.VINNumber == vehicle.VINNumber).FirstOrDefault();
+                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.VINNumber == vehicle.VINNumber).FirstOrDefault();
                         if (existingVehicle != null)
                         {
                             if (existingVehicle.Id != vehicle.Id)

@@ -37,6 +37,8 @@ public partial class StockAudit
 
     public virtual StockAuditStatus StockAuditStatus { get; set; } = null!;
 
+    public virtual ICollection<StockAuditStatusChange> StockAuditStatusChanges { get; } = new List<StockAuditStatusChange>();
+
     public virtual StockAuditType StockAuditType { get; set; } = null!;
 
     public virtual Warehouse? Warehouse { get; set; }

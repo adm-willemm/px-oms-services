@@ -27,5 +27,7 @@ public partial class StockAuditStatusChange
 
     public virtual Person? AssignedTo { get; set; }
 
+    public virtual StockAudit StockAudit { get; set; } = null!;
+
     public virtual StockAuditStatus StockAuditStatus { get; set; } = null!;
 }

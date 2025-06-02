@@ -464,7 +464,7 @@ public sealed class CRMCaseService : ICRMCaseService
             else
             {
                 predicate = predicate.And(e => e.RegionId == filter.RegionId.Value && e.IsCallCenterCRMCase == false);
-                predicate = predicate.Or(e => (e.IsCallCenterCRMCase == true && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "RES"));
+                predicate = predicate.Or(e => (e.IsCallCenterCRMCase == true && e.CRMCaseStatus.Code != "NW" && e.CRMCaseStatus.Code != "RES" && e.RegionId == filter.RegionId.Value));
             }
         }
 
@@ -694,7 +694,7 @@ public sealed class CRMCaseService : ICRMCaseService
 
     public async Task<SpResponse> AddCaseStatusChangeAsync(CRMCaseStatusChange statusChange) 
     {
-        //await _context.CRMCaseStatusChanges(statusChange);
+        await _context.CRMCaseStatusChanges.AddAsync(statusChange);
         var result = await _context.SaveChangesAsync();
         return result.GetSpCreateResponse<CRMCaseStatusChange>();
     }
@@ -1200,6 +1200,7 @@ public sealed class CRMCaseService : ICRMCaseService
            AssignedCount = (_context.CRMCases.Where(c => (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS")).Count()),
            OverdueCount = (_context.CRMCases.Where(c => ((c.IsCallCenterCRMCase == false && c.CRMCaseStatus.Code != "CLSD" && c.CRMCaseStatus.Code != "RES" && c.CRMCaseStatus.Code != "CAN") || (c.IsCallCenterCRMCase == true && (c.CRMCaseStatus.Code == "ASS" || c.CRMCaseStatus.Code == "REAS"))) && (c.Created.AddHours(72) < DateTimeOffset.Now)).Count()),
            NewCount = (_context.CRMCases.Where(c => c.CRMCaseStatus.Code == "NW" && c.IsCallCenterCRMCase == false).Count()),
+           ClosedCount = (_context.CRMCases.Where(c => c.CRMCaseStatus.Code == "CLSD").Count()),
         };
         var result = await (from reg in _context.Regions.Where(c => c.IsPrimary && c.IsActive)
                             orderby reg.SortId
