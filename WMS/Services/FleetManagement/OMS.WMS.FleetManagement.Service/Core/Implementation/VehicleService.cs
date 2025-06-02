@@ -49,7 +49,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     //Validate Registration Number is unique
                     if (vehicle.RegistrationNumber != null)
                     {
-                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.RegistrationNumber == vehicle.RegistrationNumber).FirstOrDefault();
+                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.RegistrationNumber == vehicle.RegistrationNumber && c.IsDeleted == false).FirstOrDefault();
                         if (existingVehicle != null)
                         {
                             throw new Exception("Cannot add a vehicle with the same registration number");
@@ -59,7 +59,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     //Validate VIN Number is unique
                     if (vehicle.VINNumber != null)
                     {
-                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.VINNumber == vehicle.VINNumber).FirstOrDefault();
+                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.VINNumber == vehicle.VINNumber && c.IsDeleted == false).FirstOrDefault();
                         if (existingVehicle != null)
                         {
                             throw new Exception("Cannot add a vehicle with the same VIN number");
@@ -99,6 +99,11 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             //    return null;
 
             Expression<Func<Vehicle, bool>> predicate = e => true;
+
+            if (filter.IsDeleted.HasValue)
+            {
+                predicate = predicate.And(e => e.IsDeleted == filter.IsDeleted.Value);
+            }
 
             if (!string.IsNullOrEmpty(filter.TryMatch))
             {
@@ -174,7 +179,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     //Validate Registration Number is unique
                     if (vehicle.RegistrationNumber != null)
                     {
-                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.RegistrationNumber == vehicle.RegistrationNumber).FirstOrDefault();
+                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.RegistrationNumber == vehicle.RegistrationNumber && c.IsDeleted == false).FirstOrDefault();
                         if (existingVehicle != null)
                         {
                             if (existingVehicle.Id != vehicle.Id)
@@ -187,7 +192,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     //Validate VIN Number is unique
                     if (vehicle.VINNumber != null)
                     {
-                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.VINNumber == vehicle.VINNumber).FirstOrDefault();
+                        var existingVehicle = _context.Vehicles.AsNoTracking().Where(c => c.VINNumber == vehicle.VINNumber && c.IsDeleted == false).FirstOrDefault();
                         if (existingVehicle != null)
                         {
                             if (existingVehicle.Id != vehicle.Id)
@@ -211,10 +216,38 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             }
             return updated;
         }
-
         public async Task<IEnumerable<Vehicle>> GetAllActiveVehicles()
         {
-            return await _context.Vehicles.AsNoTracking().OrderBy(c => c.RegistrationNumber).Where(c => c.VehicleStatus.Code == "Active").ToListAsync();
+            return await _context.Vehicles.AsNoTracking().OrderBy(c => c.RegistrationNumber).Where(c => c.VehicleStatus.Code == "Active" && c.IsDeleted == false).ToListAsync();
+        }
+        public async Task<bool> SoftDeleteVehicle(Guid vehicleId, Guid modifiedById)
+        {
+            bool updated = false;
+
+            using (var trans = _context.Database.BeginTransaction())
+            {
+                try
+                {
+                    var vehicle = await _context.Vehicles.Where(c => c.Id == vehicleId).FirstOrDefaultAsync();
+
+                    if (vehicle != null)
+                    {
+                        vehicle.ModifiedBy = modifiedById;
+                        vehicle.Modified = DateTimeOffset.Now;
+                        vehicle.IsDeleted = true;
+                        _context.Entry(vehicle).State = EntityState.Modified;
+                        updated = await _context.SaveChangesAsync() > 0;
+                        await trans.CommitAsync();
+                    }
+                }
+                catch (Exception)
+                {
+                    // Rollback transaction in case of any error
+                    await trans.RollbackAsync();
+                    throw;
+                }
+            }
+            return updated;
         }
     }
 }

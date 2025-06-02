@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OMS.WMS.Person.Data.Requests;
+using OMS.WMS.Person.Service.Commands;
 using OMS.WMS.Person.Service.Query;
 
 namespace OMS.WMS.Person.Api.Controllers
@@ -177,6 +178,13 @@ namespace OMS.WMS.Person.Api.Controllers
         public async Task<IActionResult> GetAllActiveDrivers()
         {
             var response = await _mediator.Send(new GetAllActiveDriversQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpDelete, Route("SoftDeletePerson/{personId}/modifiedById/{modifiedById}")]
+        public async Task<IActionResult> SoftDeletePerson(Guid personId, Guid modifiedById)
+        {
+            var response = await _mediator.Send(new SoftDeletePersonCommand(personId, modifiedById));
             return StatusCode(response.ResponseCode, response);
         }
     }

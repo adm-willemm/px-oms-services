@@ -23,6 +23,7 @@ public class GetVehiclesFilter
     public int? VehicleStatusId { get; set; } = null;
 
     public DateTime? WarrantExpiryDate { get; set; }
+    public bool? IsDeleted { get; set; } = null;
 
     public bool MustApplyFilter()
     {
@@ -31,6 +32,7 @@ public class GetVehiclesFilter
              this.FleetTypeId.HasValue && (this.FleetTypeId.Value > 0) ||
               this.FuelTypeId.HasValue && (this.FuelTypeId.Value > 0) ||
             this.IsActive.HasValue ||
+            this.IsDeleted.HasValue ||
             this.PurchaseDate.HasValue ||
             this.VehicleStatusId.HasValue && (this.VehicleStatusId.Value > 0) ||
             this.WarrantExpiryDate.HasValue ||

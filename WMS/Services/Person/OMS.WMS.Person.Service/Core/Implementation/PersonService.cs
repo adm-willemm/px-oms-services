@@ -320,7 +320,7 @@ public class PersonService : IPersonService
             //Validate ID Number is unique
             if (person.IDNumber != null)
             {
-                var driver = _context.People.AsNoTracking().Where(c => c.IDNumber == person.IDNumber && c.IsDriver == true).FirstOrDefault();
+                var driver = _context.People.AsNoTracking().Where(c => c.IDNumber == person.IDNumber && c.IsDriver == true && c.IsDeleted == false && c.IsActive == true).FirstOrDefault();
                 if (driver != null)
                 {
                     throw new Exception("Driver with ID number already exist");
@@ -330,7 +330,7 @@ public class PersonService : IPersonService
             //Validate Licence Number is unique
             if (person.LicenceNo != null)
             {
-                var driver = _context.People.AsNoTracking().Where(c => c.LicenceNo == person.LicenceNo && c.IsDriver == true).FirstOrDefault();
+                var driver = _context.People.AsNoTracking().Where(c => c.LicenceNo == person.LicenceNo && c.IsDriver == true && c.IsDeleted == false && c.IsActive == true).FirstOrDefault();
                 if (driver != null)
                 {
                     throw new Exception("Driver Licence Number already exist");
@@ -404,7 +404,7 @@ public class PersonService : IPersonService
             //Validate ID Number is unique
             if (person.IDNumber != null)
             {
-                var driver = _context.People.AsNoTracking().Where(c => c.IDNumber == person.IDNumber && c.IsDriver == true).FirstOrDefault();
+                var driver = _context.People.AsNoTracking().Where(c => c.IDNumber == person.IDNumber && c.IsDriver == true && c.IsDeleted == false && c.IsActive == true).FirstOrDefault();
                 if (driver != null)
                 {
                     if (driver.Id != person.Id)
@@ -418,7 +418,7 @@ public class PersonService : IPersonService
             //Validate Licence Number is unique
             if (person.LicenceNo != null)
             {
-                var driver = _context.People.AsNoTracking().Where(c => c.LicenceNo == person.LicenceNo && c.IsDriver == true).FirstOrDefault();
+                var driver = _context.People.AsNoTracking().Where(c => c.LicenceNo == person.LicenceNo && c.IsDriver == true && c.IsDeleted == false && c.IsActive == true).FirstOrDefault();
                 if (driver != null)
                 {
                     if (driver.Id != person.Id)
@@ -590,5 +590,36 @@ public class PersonService : IPersonService
     public async Task<IEnumerable<Person>> GetAllActiveDrivers()
     {
         return await _context.People.AsNoTracking().OrderBy(c => c.FirstName).Where(c => c.IsDriver == true && c.LicenceStatus.Value == true).ToListAsync();
+    }
+
+    public async Task<bool> SoftDeletePerson(Guid personId, Guid modifiedById)
+    {
+        bool updated = false;
+
+        using (var trans = _context.Database.BeginTransaction())
+        {
+            try
+            {
+                var person = await _context.People.Where(c => c.Id == personId).FirstOrDefaultAsync();
+
+                if (person != null)
+                {
+                    person.ModifiedBy = modifiedById;
+                    person.Modified = DateTimeOffset.Now;
+                    person.IsDeleted = true;
+                    person.IsActive = false;
+                    _context.Entry(person).State = EntityState.Modified;
+                    updated = await _context.SaveChangesAsync() > 0;
+                    await trans.CommitAsync();
+                }
+            }
+            catch (Exception)
+            {
+                // Rollback transaction in case of any error
+                await trans.RollbackAsync();
+                throw;
+            }
+        }
+        return updated;
     }
 }

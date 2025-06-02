@@ -17,5 +17,6 @@ namespace OMS.WMS.FleetManagement.Service.Core.Interfaces
         Task<Vehicle> GetVehicleById(Guid id);
         Task<Vehicle> CreateVehicle(Vehicle vehicle);
         Task<IEnumerable<Vehicle>> GetAllActiveVehicles();
+        Task<bool> SoftDeleteVehicle(Guid vehicleId, Guid modifiedById);
     }
 }

@@ -7,6 +7,7 @@ using OMS.WMS.FleetManagement.Data;
 using OMS.WMS.FleetManagement.Data.Requests;
 using OMS.WMS.FleetManagement.Service.Commands;
 using OMS.WMS.FleetManagement.Service.Commands.Vehicles;
+using OMS.WMS.FleetManagement.Service.Commands.VehiclesFuel;
 using OMS.WMS.FleetManagement.Service.Query.Vehicles;
 using Swashbuckle.AspNetCore.Annotations;
 
@@ -65,6 +66,13 @@ namespace OMS.WMS.FleetManagement.Api.Controllers
         public async Task<IActionResult> GetAllActiveVehicle()
         {
             var response = await _mediator.Send(new GetAllActiveVehicleQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
+
+        [HttpDelete, Route("SoftDeleteVehicle/{vehicleId}/modifiedById/{modifiedById}")]
+        public async Task<IActionResult> SoftDeleteVehicle(Guid vehicleId, Guid modifiedById)
+        {
+            var response = await _mediator.Send(new SoftDeleteVehicleCommand(vehicleId, modifiedById));
             return StatusCode(response.ResponseCode, response);
         }
     }
