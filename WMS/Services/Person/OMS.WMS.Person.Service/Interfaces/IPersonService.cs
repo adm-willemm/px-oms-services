@@ -39,4 +39,6 @@ public interface IPersonService
     Task<IEnumerable<Person>> GetAllDrivers();
 
     Task<IEnumerable<Person>> GetAllActiveDrivers();
+
+    Task<bool> SoftDeletePerson(Guid personId, Guid modifiedById);
 }
