@@ -43,6 +43,8 @@ public partial class Vehicle
 
     public Guid? ModifiedBy { get; set; }
 
+    public bool IsDeleted { get; set; }
+
     public virtual FleetType FleetType { get; set; } = null!;
 
     public virtual FuelType FuelType { get; set; } = null!;
