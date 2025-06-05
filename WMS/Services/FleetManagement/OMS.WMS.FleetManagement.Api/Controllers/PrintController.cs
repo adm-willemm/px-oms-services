@@ -37,6 +37,7 @@ namespace OMS.WMS.FleetManagement.Api.Controllers
                 DateFrom = (filter.DateFrom != null)? filter.DateFrom.Value : null,
                 DateTo = (filter.DateTo != null) ? filter.DateTo.Value : null,
                 CountryCurrencyCode = filter.CountryCurrencyCode,
+                CountryCode = filter.CountryCode,
             };
 
             return new ViewAsPdf("FleetManagement", fleetOverview)

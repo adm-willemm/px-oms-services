@@ -15,6 +15,9 @@ public record FleetManagementOverview
     public string Region { get; set; } = string.Empty;
 
     public string CountryCurrencyCode { get; set; } = string.Empty;
+
+    public string CountryCode { get; set; } = string.Empty;
+
     public DateTimeOffset? DateFrom { get; set; }
 
     public DateTimeOffset? DateTo { get; set; }

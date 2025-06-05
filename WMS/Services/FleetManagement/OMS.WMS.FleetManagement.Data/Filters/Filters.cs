@@ -193,6 +193,8 @@ public class GetFleetManagementFilter
     public string DriverFirstName { get; set; } = "";
     public string DriverSurname { get; set; } = "";
 
+    public string CountryCode { get; set; } = "";
+
     public bool MustApplyFilter()
     {
         return
@@ -203,6 +205,7 @@ public class GetFleetManagementFilter
             this.IsActive.HasValue ||
             this.RegionId.HasValue && (this.RegionId.Value != null) ||
             !string.IsNullOrEmpty(this.CountryCurrencyCode) ||
+            !string.IsNullOrEmpty(this.CountryCode) ||
             !string.IsNullOrEmpty(this.TryMatchVehicle) ||
             !string.IsNullOrEmpty(this.TryMatchDriver) ||
             !string.IsNullOrEmpty(this.VehicleRegistationNumber) ||
