@@ -1650,4 +1650,67 @@ public class LookupController : ControllerBase
         var response = await _mediator.Send(new GetStockAuditStatusByDescriptionQuery(Description));
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpGet, Route("GetAllVehicleStatus")]
+    public async Task<IActionResult> GetAllVehicleStatus()
+    {
+        var response = await _mediator.Send(new GetAllVehicleStatusQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveVehicleStatus")]
+    public async Task<IActionResult> GetAllActiveVehicleStatus()
+    {
+        var response = await _mediator.Send(new GetAllActiveVehicleStatusQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetVehicleStatusById/{Id}")]
+    public async Task<IActionResult> GetVehicleStatusById(int Id)
+    {
+        var response = await _mediator.Send(new GetVehicleStatusByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllFuelType")]
+    public async Task<IActionResult> GetAllFuelType()
+    {
+        var response = await _mediator.Send(new GetAllFuelTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveFuelType")]
+    public async Task<IActionResult> GetAllActiveFuelType()
+    {
+        var response = await _mediator.Send(new GetAllActiveFuelTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetFuelTypeById/{Id}")]
+    public async Task<IActionResult> GetFuelTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetFuelTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllFleetType")]
+    public async Task<IActionResult> GetAllFleetType()
+    {
+        var response = await _mediator.Send(new GetAllFleetTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetAllActiveFleetType")]
+    public async Task<IActionResult> GetAllActiveFleetType()
+    {
+        var response = await _mediator.Send(new GetAllActiveFleetTypeQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
+
+    [HttpGet, Route("GetFleetTypeById/{Id}")]
+    public async Task<IActionResult> GetFleetTypeById(int Id)
+    {
+        var response = await _mediator.Send(new GetFleetTypeByIdQuery(Id));
+        return StatusCode(response.ResponseCode, response);
+    }
 }
