@@ -1003,4 +1003,10 @@ public class CompanyService : ICompanyService
             return person.Companies.ToList();
         }
     }
+
+    public async Task<IEnumerable<Company>> GetAllSuppliers()
+    {
+        return await _context.Companies.AsNoTracking().OrderBy(c => c.CompanyName).Where(c => c.ContextId == (int)CompanyContextIdFilter.Supplier ||
+        c.ContextId == (int)CompanyContextIdFilter.Company).ToListAsync();
+    }
 }

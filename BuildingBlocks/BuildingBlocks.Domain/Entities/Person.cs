@@ -65,6 +65,20 @@ public partial class Person
 
     public string? ContactNumber { get; set; }
 
+    public bool IsDriver { get; set; }
+
+    public string? LicenceNo { get; set; }
+
+    public DateTimeOffset? LicenceIssueDate { get; set; }
+
+    public DateTimeOffset? LicenceExpiryDate { get; set; }
+
+    public bool? LicenceStatus { get; set; }
+
+    public string? LicenceCode { get; set; }
+
+    public string? Comment { get; set; }
+
     public virtual ICollection<Address> Addresses { get; } = new List<Address>();
 
     public virtual ICollection<ApprovalPerson> ApprovalPeople { get; } = new List<ApprovalPerson>();
@@ -100,6 +114,12 @@ public partial class Person
     public virtual ICollection<StockTicketApprovalEvidence> StockTicketApprovalEvidences { get; } = new List<StockTicketApprovalEvidence>();
 
     public virtual Title Title { get; set; } = null!;
+
+    public virtual ICollection<VehicleAllocation> VehicleAllocations { get; } = new List<VehicleAllocation>();
+
+    public virtual ICollection<VehicleFuel> VehicleFuels { get; } = new List<VehicleFuel>();
+
+    public virtual ICollection<VehicleRepair> VehicleRepairs { get; } = new List<VehicleRepair>();
 
     public virtual Warehouse? Warehouse { get; set; }
 

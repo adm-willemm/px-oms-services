@@ -59,4 +59,6 @@ public interface ICompanyService
     Task<CompanyAudit> GetCompanyAuditByIdAndVersionId(Guid id, int versionId);
 
     Task<IEnumerable<Company>> GetPersonCompanysByPersonId(Guid personId);
+
+    Task<IEnumerable<Company>> GetAllSuppliers();
 }

@@ -51,6 +51,24 @@ public partial class PersonAudit
 
     public int? mig_pers_id { get; set; }
 
+    public string? EmailAddress { get; set; }
+
+    public string? ContactNumber { get; set; }
+
+    public bool? IsDriver { get; set; }
+
+    public string? LicenceNo { get; set; }
+
+    public DateTimeOffset? LicenceIssueDate { get; set; }
+
+    public DateTimeOffset? LicenceExpiryDate { get; set; }
+
+    public bool? LicenceStatus { get; set; }
+
+    public string? LicenceCode { get; set; }
+
+    public string? Comment { get; set; }
+
     public string? mig_pers_type { get; set; }
 
     public bool IsDeleted { get; set; }

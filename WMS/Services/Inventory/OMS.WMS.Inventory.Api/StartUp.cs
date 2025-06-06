@@ -57,6 +57,7 @@ public class StartUp
         services.AddHttpClient();
         services.AddSingleton(_config);
 
+        services.AddLogging();
         services.AddScoped<IAddonsService, AddonsService>();
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IInventoryService, InventoryService>();

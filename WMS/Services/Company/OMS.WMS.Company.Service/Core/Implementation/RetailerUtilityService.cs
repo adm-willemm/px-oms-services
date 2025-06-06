@@ -3638,4 +3638,49 @@ public class RetailerUtilityService : IRetailerUtilityService
     {
         return await _context.StockAuditStatuses.AsNoTracking().OrderBy(c => c.SortId).ToListAsync();
     }
+
+    public async Task<IEnumerable<VehicleStatus>> GetAllVehicleStatus(CancellationToken token = default)
+    {
+        return await _context.VehicleStatuses.AsNoTracking().ToListAsync();
+    }
+
+    public async Task<IEnumerable<VehicleStatus>> GetAllActiveVehicleStatus(CancellationToken token = default)
+    {
+        return await _context.VehicleStatuses.AsNoTracking().ToListAsync();
+    }
+
+    public async Task<VehicleStatus> GetVehicleStatusById(int Id, CancellationToken token = default)
+    {
+        return await _context.VehicleStatuses.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
+    }
+
+    public async Task<IEnumerable<FuelType>> GetAllFuelType(CancellationToken token = default)
+    {
+        return await _context.FuelTypes.AsNoTracking().ToListAsync();
+    }
+
+    public async Task<IEnumerable<FuelType>> GetAllActiveFuelType(CancellationToken token = default)
+    {
+        return await _context.FuelTypes.AsNoTracking().OrderBy(c => c.SortId).Where(c => c.IsActive.Value == true).ToListAsync();
+    }
+
+    public async Task<FuelType> GetFuelTypeById(int Id, CancellationToken token = default)
+    {
+        return await _context.FuelTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
+    }
+
+    public async Task<IEnumerable<FleetType>> GetAllFleetType(CancellationToken token = default)
+    {
+        return await _context.FleetTypes.AsNoTracking().ToListAsync();
+    }
+
+    public async Task<IEnumerable<FleetType>> GetAllActiveFleetType(CancellationToken token = default)
+    {
+        return await _context.FleetTypes.AsNoTracking().OrderBy(c => c.SortId).Where(c => c.IsActive.Value == true).ToListAsync();
+    }
+
+    public async Task<FleetType> GetFleetTypeById(int Id, CancellationToken token = default)
+    {
+        return await _context.FleetTypes.AsNoTracking().Where(c => c.Id == Id).FirstOrDefaultAsync();
+    }
 }

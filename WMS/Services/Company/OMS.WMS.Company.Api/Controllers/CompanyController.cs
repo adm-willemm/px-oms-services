@@ -168,4 +168,11 @@ public class CompanyController : ControllerBase
         var response = await _mediator.Send(new GetCompanyAuditByIdAndVersionIdQuery(id, versionId));
         return StatusCode(response.ResponseCode, response);
     }
+
+    [HttpGet, Route("GetAllSuppliers")]
+    public async Task<IActionResult> GetAllSuppliers()
+    {
+        var response = await _mediator.Send(new GetAllSuppliersQuery());
+        return StatusCode(response.ResponseCode, response);
+    }
 }

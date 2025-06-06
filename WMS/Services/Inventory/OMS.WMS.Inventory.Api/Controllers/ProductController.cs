@@ -15,6 +15,7 @@ using OMS.WMS.Inventory.Service.Models.Output;
 using System;
 using System.Security.Cryptography;
 using System.Text;
+using System.Text.Json;
 
 namespace OMS.WMS.Inventory.Api.Controllers
 {
@@ -24,10 +25,12 @@ namespace OMS.WMS.Inventory.Api.Controllers
     public class ProductController : ControllerBase
     {
         private readonly IMediator _mediator;
+        private ILogger<ProductController> logger;
 
-        public ProductController(IMediator mediator)
+        public ProductController(IMediator mediator, ILogger<ProductController> logger)
         {
             _mediator = mediator;
+            this.logger = logger;
         }
 
         [HttpPost("CreateProduct")]
@@ -169,15 +172,17 @@ namespace OMS.WMS.Inventory.Api.Controllers
         }
         
         [HttpPut("OrderConsumables")]
-        [ApiKey]
+        //[ApiKey]
         public async Task<IActionResult> OrderConsumables([FromBody] Service.Models.OrderRequest request)
         {
-            var data = await _mediator.Send(new PlaceProductOrderCommand(request));            
+            logger.Log(LogLevel.Information, "Request Data: " + JsonSerializer.Serialize(request));
+            var data = await _mediator.Send(new PlaceProductOrderCommand(request));
+            logger.Log(LogLevel.Information, "Reponse Data: " + JsonSerializer.Serialize(data.ResponseData));
             return StatusCode(StatusCodes.Status200OK, data.ResponseData);
         }
 
         [HttpGet("GetProductList")]
-        [ApiKey]
+        //[ApiKey]
         public async Task<IActionResult> GetProductList()
         {
             var data = await _mediator.Send(new GetProdutcListQuery());
