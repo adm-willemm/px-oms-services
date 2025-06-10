@@ -201,7 +201,7 @@ namespace OMS.WMS.Email.Service.Core.Implementation
                         }
                         else
                         {
-                            throw new Exception("Could Read Email Template: " + filePath);
+                            throw new Exception("Could Not Read Email Template: " + filePath);
                         }
                     }
                 }
@@ -229,7 +229,7 @@ namespace OMS.WMS.Email.Service.Core.Implementation
                         }
                         else
                         {
-                            throw new Exception("Could Read Email Template: " + filePath);
+                            throw new Exception("Could Not Read Email Template: " + filePath);
                         }
                     }
                 }
@@ -257,7 +257,7 @@ namespace OMS.WMS.Email.Service.Core.Implementation
                         }
                         else
                         {
-                            throw new Exception("Could Read Email Template: " + filePath);
+                            throw new Exception("Could Not Read Email Template: " + filePath);
                         }
                     }
                 }
