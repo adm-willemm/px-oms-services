@@ -130,28 +130,31 @@ public sealed class CRMCaseService : ICRMCaseService
             {
                 if (assignedteam.Email != null)
                 {
-                    var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                    if (_appSettingsConfig.SendNotification == true)
                     {
-                        ToRecipient = assignedteam.Email,
-                        Subject = "Case Assigned To Team" //,
-                                                          //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + crmCase.ReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> " + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + crmCase.Created.ToString()
-                                                          //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+                        var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                        {
+                            ToRecipient = assignedteam.Email,
+                            Subject = "Case Assigned To Team" //,
+                                                              //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + crmCase.ReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> " + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + crmCase.Created.ToString()
+                                                              //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
-                    }, new Email.Data.EmailDataModel()
-                    {
-                        CaseReferenceNo = crmCase.ReferenceNo,
-                        CaseId = crmCase.Id.ToString(),
-                        Description = crmCase.Description,
-                        ProblemDetail = crmCase.ProblemDetail,
-                        DateLogged = crmCase.Created.ToString(),
-                        AssignedTeam = assignedteam.Description,
-                        TemplateName = "CRMCaseAssignedToTeam",
-                        WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                        CaseLink = (crmCase.IsCallCenterCRMCase == false)? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details" :
+                        }, new Email.Data.EmailDataModel()
+                        {
+                            CaseReferenceNo = crmCase.ReferenceNo,
+                            CaseId = crmCase.Id.ToString(),
+                            Description = crmCase.Description,
+                            ProblemDetail = crmCase.ProblemDetail,
+                            DateLogged = crmCase.Created.ToString(),
+                            AssignedTeam = assignedteam.Description,
+                            TemplateName = "CRMCaseAssignedToTeam",
+                            WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                            CaseLink = (crmCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details" :
                                         _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + crmCase.Id.ToString() + "/details",
-                        TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
-                        LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
-                    });
+                            TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                            LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                        });
+                    }
                 }
             }
         }
@@ -904,27 +907,30 @@ public sealed class CRMCaseService : ICRMCaseService
                     {
                         if (assignedteam.Email != null)
                         {
-                            var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                            if (_appSettingsConfig.SendNotification == true)
                             {
-                                ToRecipient = assignedteam.Email,
-                                Subject = "Case Assigned To Team" //,
-                                                                  //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + crmCase.ReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> " + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + crmCase.Created.ToString()
-                                                                  //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+                                var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                {
+                                    ToRecipient = assignedteam.Email,
+                                    Subject = "Case Assigned To Team" //,
+                                                                      //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + crmCase.ReferenceNo + "</br> " + "Description: " + crmCase.Description + "</br> " + "Problem Detail: " + crmCase.ProblemDetail + "</br> " + "Date Created: " + crmCase.Created.ToString()
+                                                                      //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
-                            }, new Email.Data.EmailDataModel()
-                            {
-                                CaseReferenceNo = crmCase.ReferenceNo,
-                                CaseId = crmCase.Id.ToString(),
-                                Description = crmCase.Description,
-                                ProblemDetail = crmCase.ProblemDetail,
-                                DateLogged = crmCase.Created.ToString(),
-                                AssignedTeam = assignedteam.Description,
-                                TemplateName = "CRMCaseAssignedToTeam",
-                                WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                                CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details",
-                                TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
-                                LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
-                            });
+                                }, new Email.Data.EmailDataModel()
+                                {
+                                    CaseReferenceNo = crmCase.ReferenceNo,
+                                    CaseId = crmCase.Id.ToString(),
+                                    Description = crmCase.Description,
+                                    ProblemDetail = crmCase.ProblemDetail,
+                                    DateLogged = crmCase.Created.ToString(),
+                                    AssignedTeam = assignedteam.Description,
+                                    TemplateName = "CRMCaseAssignedToTeam",
+                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                    CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details",
+                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                });
+                            }
                         }
                     }
                 }
@@ -938,26 +944,29 @@ public sealed class CRMCaseService : ICRMCaseService
                         {
                             if (assignedPerson.EmailAddress != null)
                             {
-                                var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                if (_appSettingsConfig.SendNotification == true)
                                 {
-                                    ToRecipient = assignedPerson.EmailAddress,
-                                    Subject = "CRM Case Assigned To FA",
+                                    var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                    {
+                                        ToRecipient = assignedPerson.EmailAddress,
+                                        Subject = "CRM Case Assigned To FA",
 
-                                }, new Email.Data.EmailDataModel()
-                                {
-                                    ReferenceNo = crmCase.ReferenceNo,
-                                    CaseReferenceNo = crmCase.ReferenceNo,
-                                    CaseId = crmCase.Id.ToString(),
-                                    Description = crmCase.Description,
-                                    ProblemDetail = crmCase.ProblemDetail,
-                                    DateLogged = crmCase.Created.ToString(),
-                                    AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
-                                    TemplateName = "CRMCaseAssignedToFA",
-                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                                    CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details",
-                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
-                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
-                                });
+                                    }, new Email.Data.EmailDataModel()
+                                    {
+                                        ReferenceNo = crmCase.ReferenceNo,
+                                        CaseReferenceNo = crmCase.ReferenceNo,
+                                        CaseId = crmCase.Id.ToString(),
+                                        Description = crmCase.Description,
+                                        ProblemDetail = crmCase.ProblemDetail,
+                                        DateLogged = crmCase.Created.ToString(),
+                                        AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                                        TemplateName = "CRMCaseAssignedToFA",
+                                        WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                        CaseLink = _appSettingsConfig.WebsiteUrl + "/crm-cases/" + crmCase.Id.ToString() + "/details",
+                                        TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                        LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                    });
+                                }
                             }
                         }
                     }
@@ -1057,28 +1066,31 @@ public sealed class CRMCaseService : ICRMCaseService
                         {
                             if (assignedPerson.EmailAddress != null)
                             {
-                                var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                if (_appSettingsConfig.SendNotification == true)
                                 {
-                                    ToRecipient = assignedPerson.EmailAddress,
-                                    Subject = "Job Card Assigned To FA",
-                                   
+                                    var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                    {
+                                        ToRecipient = assignedPerson.EmailAddress,
+                                        Subject = "Job Card Assigned To FA",
 
-                                }, new Email.Data.EmailDataModel()
-                                {
-                                    ReferenceNo = crmCase.ReferenceNo,
-                                    CaseReferenceNo = crmCase.ReferenceNo,
-                                    CaseId = crmCase.Id.ToString(),
-                                    Description = crmCase.Description,
-                                    ProblemDetail = crmCase.ProblemDetail,
-                                    DateLogged = jobCard.Created.ToString(),
-                                    AssignedTeam = assignedPerson.FirstName + " " + assignedPerson.Surname,
-                                    JobCardId = jobCard.Id.ToString(),
-                                    TemplateName = "CRMCaseJobCardAssignedToFA",
-                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                                    JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + jobCard.Id.ToString() + "/details",
-                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
-                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
-                                });
+
+                                    }, new Email.Data.EmailDataModel()
+                                    {
+                                        ReferenceNo = crmCase.ReferenceNo,
+                                        CaseReferenceNo = crmCase.ReferenceNo,
+                                        CaseId = crmCase.Id.ToString(),
+                                        Description = crmCase.Description,
+                                        ProblemDetail = crmCase.ProblemDetail,
+                                        DateLogged = jobCard.Created.ToString(),
+                                        AssignedTeam = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                                        JobCardId = jobCard.Id.ToString(),
+                                        TemplateName = "CRMCaseJobCardAssignedToFA",
+                                        WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                        JobLink = _appSettingsConfig.WebsiteUrl + "/job-cards/" + jobCard.Id.ToString() + "/details",
+                                        TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                        LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                    });
+                                }
                             }
                         }
                     }

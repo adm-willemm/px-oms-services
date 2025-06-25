@@ -7,6 +7,8 @@
         public string? ImagesPath { get; set; }
 
         public string? DocumentAPIUrl { get; set; }
+
+        public bool SendNotification { get; set; } = true;
     }
 }
 

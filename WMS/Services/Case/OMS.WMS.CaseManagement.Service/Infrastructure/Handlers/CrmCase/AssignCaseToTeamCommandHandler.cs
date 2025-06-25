@@ -83,29 +83,32 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                     {
                         if (assignedteam.Email != null)
                         {
-                            var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                            if (_appSettingsConfig.SendNotification == true)
                             {
-                                ToRecipient = assignedteam.Email,
-                                Subject = "Case Reassigned To Team"//,
-                                                                   //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
-                                                                   // + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+                                var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                {
+                                    ToRecipient = assignedteam.Email,
+                                    Subject = "Case Reassigned To Team"//,
+                                                                       //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
+                                                                       // + "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
 
-                            }, new Email.Data.EmailDataModel()
-                            {
-                                CaseReferenceNo = castedCase.ReferenceNo,
-                                CaseId = castedCase.Id.ToString(),
-                                Description = castedCase.Description,
-                                ProblemDetail = castedCase.ProblemDetail,
-                                DateLogged = castedCase.Created.ToString(),
-                                AssignedTeam = assignedteam.Description,
-                                TemplateName = "CRMCaseAssignedToTeam",
-                                WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                                CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
-                                            _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + castedCase.Id.ToString() + "/details",
-                                TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
-                                LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
-                            });
+                                }, new Email.Data.EmailDataModel()
+                                {
+                                    CaseReferenceNo = castedCase.ReferenceNo,
+                                    CaseId = castedCase.Id.ToString(),
+                                    Description = castedCase.Description,
+                                    ProblemDetail = castedCase.ProblemDetail,
+                                    DateLogged = castedCase.Created.ToString(),
+                                    AssignedTeam = assignedteam.Description,
+                                    TemplateName = "CRMCaseAssignedToTeam",
+                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                    CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
+                                                _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + castedCase.Id.ToString() + "/details",
+                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                });
+                            }
                         }
                     }
 
@@ -124,28 +127,31 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                     {
                         if (assignedteam.Email != null)
                         {
-                            var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                            if (_appSettingsConfig.SendNotification == true)
                             {
-                                ToRecipient = assignedteam.Email,
-                                Subject = "Case Reassigned To Team",
-                                //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
-                                //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
+                                var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                {
+                                    ToRecipient = assignedteam.Email,
+                                    Subject = "Case Reassigned To Team",
+                                    //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()
+                                    //+ "</br> " + "Assigned Team: " + assignedteam.Description + "</br> "
 
-                            }, new Email.Data.EmailDataModel()
-                            {
-                                CaseReferenceNo = castedCase.ReferenceNo,
-                                CaseId = castedCase.Id.ToString(),
-                                Description = castedCase.Description,
-                                ProblemDetail = castedCase.ProblemDetail,
-                                DateLogged = castedCase.Created.ToString(),
-                                AssignedTeam = assignedteam.Description,
-                                TemplateName = "CRMCaseAssignedToTeam",
-                                WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                                CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
+                                }, new Email.Data.EmailDataModel()
+                                {
+                                    CaseReferenceNo = castedCase.ReferenceNo,
+                                    CaseId = castedCase.Id.ToString(),
+                                    Description = castedCase.Description,
+                                    ProblemDetail = castedCase.ProblemDetail,
+                                    DateLogged = castedCase.Created.ToString(),
+                                    AssignedTeam = assignedteam.Description,
+                                    TemplateName = "CRMCaseAssignedToTeam",
+                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                    CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
                                             _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + castedCase.Id.ToString() + "/details",
-                                TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
-                                LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
-                            });
+                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                });
+                            }
                         }
                     }
 
@@ -166,27 +172,30 @@ public class AssignCaseToTeamCommandHandler : IRequestHandler<AssignCaseToTeamCo
                 {
                     if (assignedteam.Email != null)
                     {
-                        var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                        if (_appSettingsConfig.SendNotification == true)
                         {
-                            ToRecipient = assignedteam.Email,
-                            Subject = "Case Assigned To Team",
-                            //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description  + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()+ "</br> " + "Assigned Team: " + assignedteam.Description
+                            var result = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                            {
+                                ToRecipient = assignedteam.Email,
+                                Subject = "Case Assigned To Team",
+                                //Body = "<b>OMS CRM Case:</b>" + "</br> " + "Case Reference No: " + castedCase.ReferenceNo + "</br> " + "Description: " + castedCase.Description  + "</br> " + "Problem Detail: " + castedCase.ProblemDetail + "</br> " + "Date Created: " + castedCase.Created.ToString()+ "</br> " + "Assigned Team: " + assignedteam.Description
 
-                        }, new Email.Data.EmailDataModel()
-                        {
-                            CaseReferenceNo = castedCase.ReferenceNo,
-                            CaseId = castedCase.Id.ToString(),
-                            Description = castedCase.Description,
-                            ProblemDetail = castedCase.ProblemDetail,
-                            DateLogged = castedCase.Created.ToString(),
-                            AssignedTeam = assignedteam.Description,
-                            TemplateName = "CRMCaseAssignedToTeam",
-                            WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                            CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
+                            }, new Email.Data.EmailDataModel()
+                            {
+                                CaseReferenceNo = castedCase.ReferenceNo,
+                                CaseId = castedCase.Id.ToString(),
+                                Description = castedCase.Description,
+                                ProblemDetail = castedCase.ProblemDetail,
+                                DateLogged = castedCase.Created.ToString(),
+                                AssignedTeam = assignedteam.Description,
+                                TemplateName = "CRMCaseAssignedToTeam",
+                                WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
                                         _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + castedCase.Id.ToString() + "/details",
-                            TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
-                            LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
-                        });
+                                TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                            });
+                        }
                     }
                 }
 
