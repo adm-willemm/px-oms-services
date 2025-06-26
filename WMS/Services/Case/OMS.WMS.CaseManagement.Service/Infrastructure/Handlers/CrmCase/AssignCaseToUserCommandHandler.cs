@@ -86,27 +86,30 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                         {
                             if (assignedPerson.EmailAddress != null)
                             {
-                                var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                if (_appSettingsConfig.SendNotification == true)
                                 {
-                                    ToRecipient = assignedPerson.EmailAddress,
-                                    Subject = "CRM Case Assigned To FA",
+                                    var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                    {
+                                        ToRecipient = assignedPerson.EmailAddress,
+                                        Subject = "CRM Case Assigned To FA",
 
-                                }, new Email.Data.EmailDataModel()
-                                {
-                                    ReferenceNo = castedCase.ReferenceNo,
-                                    CaseReferenceNo = castedCase.ReferenceNo,
-                                    CaseId = castedCase.Id.ToString(),
-                                    Description = castedCase.Description,
-                                    ProblemDetail = castedCase.ProblemDetail,
-                                    DateLogged = castedCase.Created.ToString(),
-                                    AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
-                                    TemplateName = "CRMCaseAssignedToFA",
-                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                                    CaseLink = (castedCase.IsCallCenterCRMCase == false)? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
+                                    }, new Email.Data.EmailDataModel()
+                                    {
+                                        ReferenceNo = castedCase.ReferenceNo,
+                                        CaseReferenceNo = castedCase.ReferenceNo,
+                                        CaseId = castedCase.Id.ToString(),
+                                        Description = castedCase.Description,
+                                        ProblemDetail = castedCase.ProblemDetail,
+                                        DateLogged = castedCase.Created.ToString(),
+                                        AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                                        TemplateName = "CRMCaseAssignedToFA",
+                                        WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                        CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
                                                     _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + castedCase.Id.ToString() + "/details",
-                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
-                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
-                                });
+                                        TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                        LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                    });
+                                }
                             }
                         }
                     }
@@ -154,27 +157,30 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                         {
                             if (assignedPerson.EmailAddress != null)
                             {
-                                var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                if (_appSettingsConfig.SendNotification == true)
                                 {
-                                    ToRecipient = assignedPerson.EmailAddress,
-                                    Subject = "CRM Case Assigned To FA",
+                                    var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                    {
+                                        ToRecipient = assignedPerson.EmailAddress,
+                                        Subject = "CRM Case Assigned To FA",
 
-                                }, new Email.Data.EmailDataModel()
-                                {
-                                    ReferenceNo = castedCase.ReferenceNo,
-                                    CaseReferenceNo = castedCase.ReferenceNo,
-                                    CaseId = castedCase.Id.ToString(),
-                                    Description = castedCase.Description,
-                                    ProblemDetail = castedCase.ProblemDetail,
-                                    DateLogged = castedCase.Created.ToString(),
-                                    AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
-                                    TemplateName = "CRMCaseAssignedToFA",
-                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                                    CaseLink = (castedCase.IsCallCenterCRMCase == false)? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
+                                    }, new Email.Data.EmailDataModel()
+                                    {
+                                        ReferenceNo = castedCase.ReferenceNo,
+                                        CaseReferenceNo = castedCase.ReferenceNo,
+                                        CaseId = castedCase.Id.ToString(),
+                                        Description = castedCase.Description,
+                                        ProblemDetail = castedCase.ProblemDetail,
+                                        DateLogged = castedCase.Created.ToString(),
+                                        AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                                        TemplateName = "CRMCaseAssignedToFA",
+                                        WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                        CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
                                                                _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + castedCase.Id.ToString() + "/details",
-                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
-                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
-                                });
+                                        TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                        LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                    });
+                                }
                             }
                         }
                     }
@@ -231,27 +237,30 @@ public class AssignCaseToUserCommandHandler : IRequestHandler<AssignCaseToUserCo
                     {
                         if (assignedPerson.EmailAddress != null)
                         {
-                            var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                            if (_appSettingsConfig.SendNotification == true)
                             {
-                                ToRecipient = assignedPerson.EmailAddress,
-                                Subject = "CRM Case Assigned To FA",
+                                var mailResult = await _emailService.SendEmail(new Email.Data.SingleEmailModel()
+                                {
+                                    ToRecipient = assignedPerson.EmailAddress,
+                                    Subject = "CRM Case Assigned To FA",
 
-                            }, new Email.Data.EmailDataModel()
-                            {
-                                ReferenceNo = castedCase.ReferenceNo,
-                                CaseReferenceNo = castedCase.ReferenceNo,
-                                CaseId = castedCase.Id.ToString(),
-                                Description = castedCase.Description,
-                                ProblemDetail = castedCase.ProblemDetail,
-                                DateLogged = castedCase.Created.ToString(),
-                                AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
-                                TemplateName = "CRMCaseAssignedToFA",
-                                WebsiteLink = _appSettingsConfig.WebsiteUrl,
-                                CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
+                                }, new Email.Data.EmailDataModel()
+                                {
+                                    ReferenceNo = castedCase.ReferenceNo,
+                                    CaseReferenceNo = castedCase.ReferenceNo,
+                                    CaseId = castedCase.Id.ToString(),
+                                    Description = castedCase.Description,
+                                    ProblemDetail = castedCase.ProblemDetail,
+                                    DateLogged = castedCase.Created.ToString(),
+                                    AssignedToFA = assignedPerson.FirstName + " " + assignedPerson.Surname,
+                                    TemplateName = "CRMCaseAssignedToFA",
+                                    WebsiteLink = _appSettingsConfig.WebsiteUrl,
+                                    CaseLink = (castedCase.IsCallCenterCRMCase == false) ? _appSettingsConfig.WebsiteUrl + "/crm-cases/" + castedCase.Id.ToString() + "/details" :
                                                                 _appSettingsConfig.WebsiteUrl + "/call-center-service-cases/" + castedCase.Id.ToString() + "/details",
-                                TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
-                                LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
-                            });
+                                    TemplatePath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.EmailNotificationTemplatesPath,
+                                    LogoPath = _appSettingsConfig.WebsiteUrl + _appSettingsConfig.ImagesPath
+                                });
+                            }
                         }
                     }
                 }
