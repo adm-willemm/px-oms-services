@@ -230,7 +230,7 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
     [JsonIgnore]
     public IList<PersonDto> PersonCompanyAccess { get; } = new List<PersonDto>();
     [JsonIgnore]
-    public IList<VehicleRepairDto> VehicleRepairs { get; set;}
+    public IList<VehicleRepairDto> VehicleRepairs { get; set;} = new List<VehicleRepairDto>();
     [JsonIgnore]
     public VATTypeDto? VATType { get; set; }
 
@@ -239,9 +239,12 @@ public class CompanyDto : BaseDtoType<CompanyDto, Entities.Company>
 
     [JsonIgnore]
     public KeyAccountOptionDto? KeyAccountOption { get; set; }
-    public virtual ICollection<VehicleFuelDto> VehicleFuels { get; } = new List<VehicleFuelDto>();
 
-    public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
+    [JsonIgnore]
+    public IList<VehicleFuelDto> VehicleFuels { get; set; } = new List<VehicleFuelDto>();
+
+    [JsonIgnore]
+    public IList<VehicleDto> Vehicles { get; set; } = new List<VehicleDto>();
 }
 public class CompanyApprovalEvidenceDto : BaseDtoType<CompanyApprovalEvidenceDto, Entities.CompanyApprovalEvidence>
 {
