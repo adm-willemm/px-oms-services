@@ -3258,6 +3258,7 @@ public class VehicleAllocationDto : BaseDtoType<VehicleAllocationDto, Entities.V
     public Guid RegionId { get; set; }
 
     public DateTimeOffset AllocationDate { get; set; }
+    public TimeSpan? AllocationTime { get; set; }
 
     public Guid DriverId { get; set; }
 
@@ -3286,6 +3287,9 @@ public class VehicleAllocationDto : BaseDtoType<VehicleAllocationDto, Entities.V
 
     [JsonIgnore]
     public virtual VehicleDto? Vehicle { get; set; } = null!;
+    
+    [JsonIgnore]
+    public virtual ICollection<VehicleReturnDto> VehicleReturns { get; } = new List<VehicleReturnDto>();
 }
 
 public class FleetTypeDto : BaseDtoReferenceType<FleetTypeDto, Entities.FleetType>
@@ -3309,4 +3313,26 @@ public class FleetTypeDto : BaseDtoReferenceType<FleetTypeDto, Entities.FleetTyp
 
     [JsonIgnore]
     public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
+}
+
+public class VehicleReturnDto : BaseDtoReferenceType<VehicleReturnDto, Entities.VehicleReturn>
+{
+    public Guid Id { get; set; }
+
+    public Guid AllocationId { get; set; }
+
+    public DateTimeOffset ReturnDate { get; set; }
+
+    public TimeSpan ReturnTime { get; set; }
+
+    public DateTimeOffset Created { get; set; }
+
+    public Guid CreatedBy { get; set; }
+
+    public DateTimeOffset? Modified { get; set; }
+
+    public Guid? ModifiedBy { get; set; }
+
+    [JsonIgnore]
+    public virtual VehicleAllocationDto Allocation { get; set; } = null!;
 }
