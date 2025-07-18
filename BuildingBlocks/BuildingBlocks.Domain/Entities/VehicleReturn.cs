@@ -13,6 +13,10 @@ public partial class VehicleReturn
 
     public TimeSpan ReturnTime { get; set; }
 
+    public int ODOReturnKm { get; set; }
+
+    public string? Comment { get; set; }
+
     public DateTimeOffset Created { get; set; }
 
     public Guid CreatedBy { get; set; }
