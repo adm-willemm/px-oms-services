@@ -434,6 +434,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<VehicleRepair> VehicleRepairs { get; set; }
 
+    public virtual DbSet<VehicleReturn> VehicleReturns { get; set; }
+
     public virtual DbSet<VehicleStatus> VehicleStatuses { get; set; }
 
     public virtual DbSet<WHTClass> WHTClasses { get; set; }
@@ -1175,7 +1177,7 @@ public partial class OMSWMSDbContext : DbContext
                 .HasForeignKey(d => d.CRMCaseStatusId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_CRMCaseStatusChange_CRMCaseStatus");
-
+            
             //*****Manual Added relationship to the IDS Users View****
             entity.HasOne(d => d.ActionedByPerson).WithMany()
                 .HasForeignKey(d => d.CreatedBy)
@@ -4452,6 +4454,18 @@ public partial class OMSWMSDbContext : DbContext
                 .HasConstraintName("FK_VehicleRepair_Vehicle");
         });
 
+        modelBuilder.Entity<VehicleReturn>(entity =>
+        {
+            entity.ToTable("VehicleReturn", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+
+            entity.HasOne(d => d.Allocation).WithMany(p => p.VehicleReturns)
+                .HasForeignKey(d => d.AllocationId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleReturn_VehicleAllocation");
+        });
+
         modelBuilder.Entity<VehicleStatus>(entity =>
         {
             entity.ToTable("VehicleStatus", "crm");
@@ -4661,8 +4675,8 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.Code).HasMaxLength(20);
             entity.Property(e => e.Created).HasDefaultValueSql("(getdate())");
             entity.Property(e => e.Description).HasMaxLength(100);
-        });        
-
+        });
+        
         modelBuilder.Entity<vwFleetManagement>(entity =>
         {
             entity
@@ -4677,7 +4691,10 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.FuelType).HasMaxLength(120);
             entity.Property(e => e.PurchasePrice).HasColumnType("money");
             entity.Property(e => e.Region).HasMaxLength(100);
-            entity.Property(e => e.RepairCost).HasColumnType("money");           
+            entity.Property(e => e.RepairCost).HasColumnType("money");
+            entity.Property(e => e.TypeDescription)
+                .HasMaxLength(10)
+                .IsUnicode(false);
             entity.Property(e => e.Vehicle).HasMaxLength(422);
             entity.Property(e => e.VehicleMake).HasMaxLength(200);
             entity.Property(e => e.VehicleModel).HasMaxLength(200);

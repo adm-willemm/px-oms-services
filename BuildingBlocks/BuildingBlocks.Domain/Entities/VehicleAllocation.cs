@@ -13,6 +13,8 @@ public partial class VehicleAllocation
 
     public DateTimeOffset AllocationDate { get; set; }
 
+    public TimeSpan? AllocationTime { get; set; }
+
     public Guid DriverId { get; set; }
 
     public int VehicleODOReading { get; set; }
@@ -38,4 +40,6 @@ public partial class VehicleAllocation
     public virtual Region Region { get; set; } = null!;
 
     public virtual Vehicle Vehicle { get; set; } = null!;
+
+    public virtual ICollection<VehicleReturn> VehicleReturns { get; } = new List<VehicleReturn>();
 }
