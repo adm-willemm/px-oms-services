@@ -75,5 +75,15 @@ namespace OMS.WMS.FleetManagement.Api.Controllers
             var response = await _mediator.Send(new SoftDeleteVehicleCommand(vehicleId, modifiedById));
             return StatusCode(response.ResponseCode, response);
         }
+
+        [Produces("application/json")]
+        [SwaggerResponse(200, type: typeof(OMSResponse))]
+        [SwaggerResponse(404, type: typeof(OMSResponse))]
+        [HttpGet, Route("GetAllAllocatedVehicle")]
+        public async Task<IActionResult> GetAllAllocatedVehicle()
+        {
+            var response = await _mediator.Send(new GetAllAllocatedVehicleQuery());
+            return StatusCode(response.ResponseCode, response);
+        }
     }
 }

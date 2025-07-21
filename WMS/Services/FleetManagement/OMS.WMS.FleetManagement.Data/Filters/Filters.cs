@@ -217,3 +217,48 @@ public class GetFleetManagementFilter
 
 
 }
+public class GetVehiclesReturnFilter
+{
+    public bool? IsActive { get; set; } = null;
+    public string TryMatchVehicle { get; set; } = "";
+
+    public Guid? VehicleId { get; set; }
+    public string VehicleMake { get; set; } = "";
+    public string VehicleModel { get; set; } = "";
+    public string VehicleRegistationNumber { get; set; } = "";
+    public string VehicleVINNumber { get; set; } = "";
+    public DateTime? AllocationDate { get; set; }
+    public Guid? RegionId { get; set; }
+    public string RegionName { get; set; } = "";
+    public Guid? DriverId { get; set; }
+    public string DriverFirstName { get; set; } = "";
+
+    public string DriverSurname { get; set; } = "";
+
+    public string TryMatchDriver { get; set; } = "";
+
+    public DateTime? ReturnDate { get; set; }
+
+    public bool MustApplyFilter()
+    {
+        return
+
+            this.VehicleId.HasValue && (this.VehicleId.Value != null) ||
+            this.AllocationDate.HasValue ||
+            this.RegionId.HasValue && (this.RegionId.Value != null) ||
+            this.DriverId.HasValue && (this.DriverId.Value != null) ||
+            this.IsActive.HasValue ||
+            this.ReturnDate.HasValue ||
+            !string.IsNullOrEmpty(this.TryMatchVehicle) ||
+            !string.IsNullOrEmpty(this.TryMatchDriver) ||
+            !string.IsNullOrEmpty(this.VehicleMake) ||
+            !string.IsNullOrEmpty(this.VehicleModel) ||
+            !string.IsNullOrEmpty(this.VehicleRegistationNumber) ||
+            !string.IsNullOrEmpty(this.VehicleVINNumber) ||
+            !string.IsNullOrEmpty(this.RegionName) ||
+            !string.IsNullOrEmpty(this.DriverFirstName) ||
+            !string.IsNullOrEmpty(this.DriverSurname);
+    }
+
+
+}

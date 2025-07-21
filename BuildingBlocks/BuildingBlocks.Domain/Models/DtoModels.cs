@@ -3315,7 +3315,7 @@ public class FleetTypeDto : BaseDtoReferenceType<FleetTypeDto, Entities.FleetTyp
     public virtual ICollection<VehicleDto> Vehicles { get; } = new List<VehicleDto>();
 }
 
-public class VehicleReturnDto : BaseDtoReferenceType<VehicleReturnDto, Entities.VehicleReturn>
+public class VehicleReturnDto : BaseDtoType<VehicleReturnDto, Entities.VehicleReturn>
 {
     public Guid Id { get; set; }
 
@@ -3338,5 +3338,5 @@ public class VehicleReturnDto : BaseDtoReferenceType<VehicleReturnDto, Entities.
     public Guid? ModifiedBy { get; set; }
 
     [JsonIgnore]
-    public virtual VehicleAllocationDto Allocation { get; set; } = null!;
+    public virtual VehicleAllocationDto? Allocation { get; set; } = null!;
 }
