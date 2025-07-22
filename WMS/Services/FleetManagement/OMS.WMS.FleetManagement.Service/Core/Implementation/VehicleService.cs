@@ -13,6 +13,7 @@ using MongoDB.Bson;
 using Newtonsoft.Json;
 using OMS.WMS.Data;
 using OMS.WMS.FleetManagement.Data.Filters;
+using OMS.WMS.FleetManagement.Data.Responses;
 using OMS.WMS.FleetManagement.Service.Core.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -248,6 +249,15 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 }
             }
             return updated;
+        }
+        public async Task<IEnumerable<AllocatedVehicleResponse>> GetAllAllocatedVehicles()
+        {
+            var results = await (from VA in _context.VehicleAllocations.Include(c=> c.Vehicle)
+                           join VR in _context.VehicleReturns on VA equals VR.Allocation into VAVR
+                           from c in VAVR.DefaultIfEmpty()
+                           where c == null
+                           select new AllocatedVehicleResponse { AllocationId = VA.Id, VehicleDescription = VA.Vehicle.Make + " " + VA.Vehicle.Model + " " + VA.Vehicle.RegistrationNumber }).ToListAsync();
+            return results;
         }
     }
 }

@@ -162,11 +162,11 @@ Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "OMS.WMS.PXIDSDB", "WMS\Data
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FleetManagement", "FleetManagement", "{35D3E3F7-E3FF-4601-A22D-F8076E707C38}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.FleetManagement.Api", "WMS\Services\FleetManagement\OMS.WMS.FleetManagement.Api\OMS.WMS.FleetManagement.Api.csproj", "{E8323943-82F7-47C6-9FC2-3102E8D800B1}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.FleetManagement.Api", "WMS\Services\FleetManagement\OMS.WMS.FleetManagement.Api\OMS.WMS.FleetManagement.Api.csproj", "{E8323943-82F7-47C6-9FC2-3102E8D800B1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.FleetManagement.Data", "WMS\Services\FleetManagement\OMS.WMS.FleetManagement.Data\OMS.WMS.FleetManagement.Data.csproj", "{FE92CB79-48FB-4B2F-9DE7-4A0FE46432C8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.FleetManagement.Data", "WMS\Services\FleetManagement\OMS.WMS.FleetManagement.Data\OMS.WMS.FleetManagement.Data.csproj", "{FE92CB79-48FB-4B2F-9DE7-4A0FE46432C8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OMS.WMS.FleetManagement.Service", "WMS\Services\FleetManagement\OMS.WMS.FleetManagement.Service\OMS.WMS.FleetManagement.Service.csproj", "{9586FCEB-C1FE-4E2D-A510-96CE9C5F1177}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OMS.WMS.FleetManagement.Service", "WMS\Services\FleetManagement\OMS.WMS.FleetManagement.Service\OMS.WMS.FleetManagement.Service.csproj", "{9586FCEB-C1FE-4E2D-A510-96CE9C5F1177}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

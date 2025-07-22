@@ -4458,7 +4458,10 @@ public partial class OMSWMSDbContext : DbContext
         {
             entity.ToTable("VehicleReturn", "crm");
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
+            entity.Property(e => e.Id).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.IsActive)
+                .IsRequired()
+                .HasDefaultValueSql("((1))");
 
             entity.HasOne(d => d.Allocation).WithMany(p => p.VehicleReturns)
                 .HasForeignKey(d => d.AllocationId)
