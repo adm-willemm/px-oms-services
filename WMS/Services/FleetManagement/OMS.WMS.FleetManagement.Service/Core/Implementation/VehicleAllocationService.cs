@@ -33,23 +33,60 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
     {
         private readonly OMSWMSDbContext _context;
         private readonly IRepositoryService<VehicleAllocation> _repositoryService;
-        public VehicleAllocationService(OMSWMSDbContext context, IRepositoryService<VehicleAllocation> repositoryService)
+        private readonly IVehicleService _vehicleService;
+        public VehicleAllocationService(OMSWMSDbContext context, IRepositoryService<VehicleAllocation> repositoryService, IVehicleService vehicleService)
         {
             _context = context;
             _repositoryService = repositoryService;
+            _vehicleService = vehicleService;
         }
 
         public async Task<VehicleAllocation> CreateVehicleAllocation(VehicleAllocation vehicleAllocation)
         {
+            var currentVehicleAllocations = await _vehicleService.GetAllAllocatedVehicleDetails();
+            if (await this.IsVehicleAlreadyAllocatedSameDay(vehicleAllocation))
+            {                
+                if (currentVehicleAllocations != null)
+                {
+                    var existingVehicleAllocations = currentVehicleAllocations.Where(c => c.VehicleId == vehicleAllocation.VehicleId).ToList();
+                    if (existingVehicleAllocations != null)
+                    {
+                        throw new Exception("The Vehicle needs to be first returned before it can be allocated");
+                    }
 
-            if (await this.IsVehicleAlreadyAllocated(vehicleAllocation))
+
+
+                    var vehicleAllocations = await _context.VehicleAllocations.Where(c => c.VehicleId == vehicleAllocation.VehicleId &&                    
+            (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
+                                            & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).ToListAsync();
+                    foreach (var allocation in vehicleAllocations)
+                    {
+                        if (vehicleAllocation.AllocationTime <= allocation.AllocationTime)
+                        {
+                            throw new Exception("The Vehicle Allocation Time cannot be less than an existing Allocation Time on the Same Day");
+                        }
+                    }
+                }
+
+            } else
             {
-                throw new Exception("A vehicle cannot be allocated to more than one driver on the same day");
+                if (currentVehicleAllocations != null)
+                {
+                    var vehicleAllocations = currentVehicleAllocations.Where(c => c.VehicleId == vehicleAllocation.VehicleId).ToList();
+                    if (vehicleAllocations != null)
+                    {
+                        throw new Exception("The Vehicle needs to be first returned before it can be allocated");
+                    }
+                }
             }
 
-            if (await this.IsDriverAlreadyAllocated(vehicleAllocation))
+            if (currentVehicleAllocations != null)
             {
-                throw new Exception("A driver cannot be allocated to more than one vehicle on the same day");
+                var existingVehicleAllocations = currentVehicleAllocations.Where(c => c.DriverId == vehicleAllocation.DriverId).ToList();
+                if (existingVehicleAllocations != null)
+                {
+                    throw new Exception("A driver cannot be allocated to more than one vehicle");
+                }
             }
 
             using (var trans = _context.Database.BeginTransaction())
@@ -261,6 +298,21 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 {
                     isAllocated = true;
                 }
+            }
+
+            return isAllocated;
+        }
+
+        public async Task<bool> IsVehicleAlreadyAllocatedSameDay(VehicleAllocation vehicleAllocation)
+        {
+            bool isAllocated = false;
+            var savedVehicleAllocations = await _context.VehicleAllocations.AsNoTracking().Where(c => c.VehicleId == vehicleAllocation.VehicleId && c.IsActive == true &&
+            (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
+                                            & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).ToListAsync();
+
+            if (savedVehicleAllocations != null)
+            {
+                isAllocated = true;
             }
 
             return isAllocated;

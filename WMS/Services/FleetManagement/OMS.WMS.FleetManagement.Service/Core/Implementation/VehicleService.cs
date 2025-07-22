@@ -259,5 +259,18 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                            select new AllocatedVehicleResponse { AllocationId = VA.Id, VehicleDescription = VA.Vehicle.Make + " " + VA.Vehicle.Model + " " + VA.Vehicle.RegistrationNumber }).ToListAsync();
             return results;
         }
+
+        public async Task<IEnumerable<AllocatedVehicleDetailResponse>> GetAllAllocatedVehicleDetails()
+        {
+            var results = await (from VA in _context.VehicleAllocations.Include(c => c.Vehicle)
+                                 join VR in _context.VehicleReturns on VA equals VR.Allocation into VAVR
+                                 from c in VAVR.DefaultIfEmpty()
+                                 where c == null
+                                 select new AllocatedVehicleDetailResponse { AllocationId = VA.Id, 
+                                     VehicleDescription = VA.Vehicle.Make + " " + VA.Vehicle.Model + " " + VA.Vehicle.RegistrationNumber,
+                                 VehicleId = VA.VehicleId, DriverId = VA.DriverId, AllocationTime = VA.AllocationTime,
+                                 AllocationDate = VA.AllocationDate}).ToListAsync();
+            return results;
+        }
     }
 }
