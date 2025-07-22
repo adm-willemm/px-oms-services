@@ -149,7 +149,7 @@
                 </tr>
             </table>
 
-            <table style="width: 95%; border-collapse: collapse; text-align: center; margin:0 auto 30px auto;border: 1px 1px 1px 1px solid #ccc;table-layout: fixed;">
+            <table style="width: 98%; border-collapse: collapse; text-align: center; margin:0 auto 30px auto;border: 1px 1px 1px 1px solid #ccc;table-layout: fixed;">
                 <thead>
                 <tr style="border-top:1px solid #ccc; border-left: 1px solid #ccc; border-right: 1px solid #ccc; border-bottom: 1px solid #ccc; background-color: #65488a;">
                     <!-- First Column: Button -->
@@ -193,6 +193,15 @@
                         ALLOCATION DATE
                     </th>
                     <th style="padding: 16px; text-align: center; width: 100%;text-transform: uppercase; color: white;font-size: 12px;">
+                            TIME
+                    </th>
+                    <th style="padding: 16px; text-align: center; width: 100%;text-transform: uppercase; color: white;font-size: 12px;">
+                        RETURN DATE
+                    </th>
+                    <th style="padding: 16px; text-align: center; width: 100%;text-transform: uppercase; color: white;font-size: 12px;">
+                           TIME
+                    </th>
+                    <th style="padding: 16px; text-align: center; width: 100%;text-transform: uppercase; color: white;font-size: 12px;">
                         CREATED AT
                     </th>
                     <th style="padding: 16px; text-align: center; width: 100%;text-transform: uppercase; color: white;font-size: 12px;">
@@ -220,6 +229,9 @@
                         <td style="padding: 8px;font-size: 10px; text-align: right;">@((fleet?.PurchasePrice != null) ? ((Model.CountryCurrencyCode != null) ? Model.CountryCurrencyCode + " " : string.Empty) + fleet?.PurchasePrice.Value.ToString("0.00") : string.Empty)</td>
                         <td style="padding: 8px;font-size: 10px; text-align: left;">@((fleet?.PurchaseDate != null) ? fleet?.PurchaseDate.Value.ToString("yyyy/MM/dd") : string.Empty)</td>
                         <td style="padding: 8px;font-size: 10px; text-align: left;">@((fleet?.AllocationDate != null) ? fleet?.AllocationDate.Value.ToString("yyyy/MM/dd") : string.Empty)</td>
+                        <td style="padding: 8px;font-size: 10px; text-align: left;">@((fleet?.AllocationTime != null) ? fleet?.AllocationTime.Value : string.Empty)</td>
+                        <td style="padding: 8px;font-size: 10px; text-align: left;">@((fleet?.ReturnDate != null) ? fleet?.ReturnDate.Value.ToString("yyyy/MM/dd") : string.Empty)</td>
+                        <td style="padding: 8px;font-size: 10px; text-align: left;">@((fleet?.ReturnTime != null) ? fleet?.ReturnTime.Value : string.Empty)</td>
 
                         <td style="padding: 8px;font-size: 10px; text-align: left;">@fleet?.CreatedAt.ToString("yyyy/MM/dd hh:mm tt")</td>
                         <td style="padding: 8px;font-size: 10px; text-align: left;">@fleet?.CreatedBy</td>
