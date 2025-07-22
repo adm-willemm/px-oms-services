@@ -20,6 +20,8 @@ namespace OMS.WMS.FleetManagement.Service.Core.Interfaces
 
         Task<bool> IsVehicleAlreadyAllocated(VehicleAllocation vehicleAllocation, bool IsUpdate = false);
 
+        Task<bool> IsVehicleAlreadyAllocatedSameDay(VehicleAllocation vehicleAllocation);
+
         Task<bool> IsDriverAlreadyAllocated(VehicleAllocation vehicleAllocation, bool IsUpdate = false);
     }
 }

@@ -33,23 +33,79 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
     {
         private readonly OMSWMSDbContext _context;
         private readonly IRepositoryService<VehicleAllocation> _repositoryService;
-        public VehicleAllocationService(OMSWMSDbContext context, IRepositoryService<VehicleAllocation> repositoryService)
+        private readonly IVehicleService _vehicleService;
+        public VehicleAllocationService(OMSWMSDbContext context, IRepositoryService<VehicleAllocation> repositoryService, IVehicleService vehicleService)
         {
             _context = context;
             _repositoryService = repositoryService;
+            _vehicleService = vehicleService;
         }
 
         public async Task<VehicleAllocation> CreateVehicleAllocation(VehicleAllocation vehicleAllocation)
         {
+            var currentVehicleAllocations = await _vehicleService.GetAllAllocatedVehicleDetails();
 
-            if (await this.IsVehicleAlreadyAllocated(vehicleAllocation))
+            if (currentVehicleAllocations != null)
             {
-                throw new Exception("A vehicle cannot be allocated to more than one driver on the same day");
+                if (currentVehicleAllocations.Count() > 0)
+                {
+                    var existingVehicleAllocations = currentVehicleAllocations.Where(c => c.VehicleId == vehicleAllocation.VehicleId).ToList();
+                    if (existingVehicleAllocations != null)
+                    {
+                        if (existingVehicleAllocations.Count() > 0)
+                        {
+                            throw new Exception("The Vehicle needs to be first returned before it can be allocated");
+                        }
+                    }
+
+                    var existingDriverAllocations = currentVehicleAllocations.Where(c => c.DriverId == vehicleAllocation.DriverId).ToList();
+                    if (existingDriverAllocations != null)
+                    {
+                        if (existingDriverAllocations.Count() > 0)
+                        {
+                            throw new Exception("A driver cannot be allocated to more than one vehicle");
+                        }
+                    }
+                }
             }
 
-            if (await this.IsDriverAlreadyAllocated(vehicleAllocation))
+            if (await this.IsVehicleAlreadyAllocatedSameDay(vehicleAllocation))
             {
-                throw new Exception("A driver cannot be allocated to more than one vehicle on the same day");
+                var vehicleAllocations = await _context.VehicleAllocations.Include(c=> c.VehicleReturns).Where(c => c.VehicleId == vehicleAllocation.VehicleId &&
+        (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
+                                        & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).ToListAsync();
+                foreach (var allocation in vehicleAllocations)
+                {
+                    if (allocation.VehicleReturns != null)
+                    {
+                        if (allocation.VehicleReturns.Count() > 0)
+                        {
+                            var returnTime = allocation.VehicleReturns.FirstOrDefault().ReturnTime;
+
+                            if (vehicleAllocation.AllocationTime <= returnTime)
+                            {
+                                throw new Exception("The Vehicle Allocation Time cannot be less than an existing Vehicle Return Time on the Same Day");
+                            }
+                        }
+                    }
+                }
+            }
+            else
+            {
+                if (currentVehicleAllocations != null)
+                {
+                    if (currentVehicleAllocations.Count() > 0)
+                    {
+                        var vehicleAllocations = currentVehicleAllocations.Where(c => c.VehicleId == vehicleAllocation.VehicleId).ToList();
+                        if (vehicleAllocations != null)
+                        {
+                            if (vehicleAllocations.Count() > 0)
+                            {
+                                throw new Exception("The Vehicle needs to be first returned before it can be allocated");
+                            }
+                        }
+                    }
+                }
             }
 
             using (var trans = _context.Database.BeginTransaction())
@@ -258,6 +314,24 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                     }
                 }
                 else
+                {
+                    isAllocated = true;
+                }
+            }
+
+            return isAllocated;
+        }
+
+        public async Task<bool> IsVehicleAlreadyAllocatedSameDay(VehicleAllocation vehicleAllocation)
+        {
+            bool isAllocated = false;
+            var savedVehicleAllocations = await _context.VehicleAllocations.AsNoTracking().Where(c => c.VehicleId == vehicleAllocation.VehicleId && c.IsActive == true &&
+            (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
+                                            & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).ToListAsync();
+
+            if (savedVehicleAllocations != null)
+            {
+                if (savedVehicleAllocations.Count > 0)
                 {
                     isAllocated = true;
                 }
