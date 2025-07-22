@@ -71,14 +71,22 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (await this.IsVehicleAlreadyAllocatedSameDay(vehicleAllocation))
             {
-                var vehicleAllocations = await _context.VehicleAllocations.Where(c => c.VehicleId == vehicleAllocation.VehicleId &&
+                var vehicleAllocations = await _context.VehicleAllocations.Include(c=> c.VehicleReturns).Where(c => c.VehicleId == vehicleAllocation.VehicleId &&
         (c.AllocationDate.Year == vehicleAllocation.AllocationDate.Year & c.AllocationDate.Month == vehicleAllocation.AllocationDate.Month
                                         & c.AllocationDate.Day == vehicleAllocation.AllocationDate.Day)).ToListAsync();
                 foreach (var allocation in vehicleAllocations)
                 {
-                    if (vehicleAllocation.AllocationTime <= allocation.AllocationTime)
+                    if (allocation.VehicleReturns != null)
                     {
-                        throw new Exception("The Vehicle Allocation Time cannot be less than an existing Allocation Time on the Same Day");
+                        if (allocation.VehicleReturns.Count() > 0)
+                        {
+                            var returnTime = allocation.VehicleReturns.FirstOrDefault().ReturnTime;
+
+                            if (vehicleAllocation.AllocationTime <= returnTime)
+                            {
+                                throw new Exception("The Vehicle Allocation Time cannot be less than an existing Vehicle Return Time on the Same Day");
+                            }
+                        }
                     }
                 }
             }
