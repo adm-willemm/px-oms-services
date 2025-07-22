@@ -79,7 +79,7 @@ namespace OMS.WMS.FleetManagement.Api.Controllers
         [Produces("application/json")]
         [SwaggerResponse(200, type: typeof(OMSResponse))]
         [SwaggerResponse(404, type: typeof(OMSResponse))]
-        [HttpGet, Route("GetAllAllocatedVehicle")]
+        [HttpGet, Route("GetAllAllocatedVehicles")]
         public async Task<IActionResult> GetAllAllocatedVehicle()
         {
             var response = await _mediator.Send(new GetAllAllocatedVehicleQuery());

@@ -254,7 +254,8 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
         {
             var results = await (from VA in _context.VehicleAllocations.Include(c=> c.Vehicle)
                            join VR in _context.VehicleReturns on VA equals VR.Allocation into VAVR
-                           from VR in VAVR.DefaultIfEmpty()
+                           from c in VAVR.DefaultIfEmpty()
+                           where c == null
                            select new AllocatedVehicleResponse { AllocationId = VA.Id, VehicleDescription = VA.Vehicle.Make + " " + VA.Vehicle.Model + " " + VA.Vehicle.RegistrationNumber }).ToListAsync();
             return results;
         }
