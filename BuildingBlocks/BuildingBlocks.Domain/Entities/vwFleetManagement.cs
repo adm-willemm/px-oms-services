@@ -62,4 +62,6 @@ public partial class vwFleetManagement
     public bool IsActive { get; set; }
 
     public string TypeDescription { get; set; } = null!;
+
+    public TimeSpan? Time { get; set; }
 }
