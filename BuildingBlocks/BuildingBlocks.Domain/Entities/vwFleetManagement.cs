@@ -39,6 +39,12 @@ public partial class vwFleetManagement
 
     public DateTimeOffset? AllocationDate { get; set; }
 
+    public TimeSpan? AllocationTime { get; set; }
+
+    public DateTimeOffset? ReturnDate { get; set; }
+
+    public TimeSpan? ReturnTime { get; set; }
+
     public DateTimeOffset CreatedAt { get; set; }
 
     public string CreatedBy { get; set; } = null!;
@@ -56,4 +62,6 @@ public partial class vwFleetManagement
     public bool IsActive { get; set; }
 
     public string TypeDescription { get; set; } = null!;
+
+    public TimeSpan? Time { get; set; }
 }

@@ -2,6 +2,7 @@
 using BuildingBlocks.Domain.Filters;
 using BuildingBlocks.Domain.Models.Response;
 using OMS.WMS.FleetManagement.Data.Filters;
+using OMS.WMS.FleetManagement.Data.Responses;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,5 +19,8 @@ namespace OMS.WMS.FleetManagement.Service.Core.Interfaces
         Task<Vehicle> CreateVehicle(Vehicle vehicle);
         Task<IEnumerable<Vehicle>> GetAllActiveVehicles();
         Task<bool> SoftDeleteVehicle(Guid vehicleId, Guid modifiedById);
+        Task<IEnumerable<AllocatedVehicleResponse>> GetAllAllocatedVehicles();
+
+        Task<IEnumerable<AllocatedVehicleDetailResponse>> GetAllAllocatedVehicleDetails();
     }
 }
