@@ -262,7 +262,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
         public async Task<IEnumerable<AllocatedVehicleDetailResponse>> GetAllAllocatedVehicleDetails()
         {
-            var results = await (from VA in _context.VehicleAllocations.Include(c => c.Vehicle)
+            var results = await (from VA in _context.VehicleAllocations.Include(c => c.Vehicle).Where(c => c.IsActive == true)
                                  join VR in _context.VehicleReturns on VA equals VR.Allocation into VAVR
                                  from c in VAVR.DefaultIfEmpty()
                                  where c == null
