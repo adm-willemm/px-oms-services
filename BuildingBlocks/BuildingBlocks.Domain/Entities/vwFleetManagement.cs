@@ -64,4 +64,6 @@ public partial class vwFleetManagement
     public string TypeDescription { get; set; } = null!;
 
     public TimeSpan? Time { get; set; }
+
+    public DateTimeOffset TransactionDate { get; set; }
 }
