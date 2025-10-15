@@ -3086,6 +3086,8 @@ public class VehicleFuelDto : BaseDtoType<VehicleFuelDto, Entities.VehicleFuel>
 
     public Guid SupplierId { get; set; }
 
+    public string? SupplierOtherName { get; set; }
+
     public Guid DriverId { get; set; }
 
     public int VehicleODOReading { get; set; }
@@ -3226,6 +3228,8 @@ public class VehicleRepairDto : BaseDtoType<VehicleRepairDto, Entities.VehicleRe
     public decimal RepairCost { get; set; }
 
     public Guid SupplierId { get; set; }
+
+    public string? SupplierOtherName { get; set; }
 
     public Guid DriverId { get; set; }
 

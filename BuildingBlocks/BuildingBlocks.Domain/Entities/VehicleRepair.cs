@@ -17,6 +17,8 @@ public partial class VehicleRepair
 
     public Guid SupplierId { get; set; }
 
+    public string? SupplierOtherName { get; set; }
+
     public Guid DriverId { get; set; }
 
     public int VehicleODOReading { get; set; }
