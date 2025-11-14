@@ -27,6 +27,8 @@ public partial class Vehicle
 
     public Guid SupplierId { get; set; }
 
+    public string? SupplierOtherName { get; set; }
+
     public int VehicleStatusId { get; set; }
 
     public DateTimeOffset WarrantyExpiryDate { get; set; }

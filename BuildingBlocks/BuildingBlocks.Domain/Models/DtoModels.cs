@@ -3154,6 +3154,8 @@ public class VehicleDto : BaseDtoType<VehicleDto, Entities.Vehicle>
 
     public Guid SupplierId { get; set; }
 
+    public string? SupplierOtherName { get; set; }
+
     public int VehicleStatusId { get; set; }
 
     public DateTimeOffset WarrantyExpiryDate { get; set; }
