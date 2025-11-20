@@ -111,6 +111,11 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
                 predicate = predicate.And(e => e.CreatedAt >= filter.DateFrom & e.CreatedAt <= filter.DateTo.Value.AddDays(1));
             }
 
+            if (filter.TransDateFrom != null && filter.TransDateTo != null)
+            {
+                predicate = predicate.And(e => e.TransactionDate >= filter.TransDateFrom & e.TransactionDate <= filter.TransDateTo.Value.AddDays(1));
+            }
+
             return predicate;
         }
         public async Task<PageData<vwFleetManagement>> GetFleetManagement(PaginationModel paginationModel, GetFleetManagementFilter filter)

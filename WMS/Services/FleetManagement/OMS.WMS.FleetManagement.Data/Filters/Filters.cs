@@ -185,6 +185,10 @@ public class GetFleetManagementFilter
 
     public DateTime? DateTo { get; set; }
 
+    public DateTime? TransDateFrom { get; set; }
+
+    public DateTime? TransDateTo { get; set; }
+
     public string CountryCurrencyCode { get; set; } = "";
 
     public string VehicleRegistationNumber { get; set; } = "";
@@ -202,6 +206,8 @@ public class GetFleetManagementFilter
             this.ProcessType.HasValue && (this.ProcessType.Value > 0) ||
             this.DateFrom.HasValue ||
             this.DateTo.HasValue ||
+            this.TransDateFrom.HasValue ||
+            this.TransDateTo.HasValue ||
             this.IsActive.HasValue ||
             this.RegionId.HasValue && (this.RegionId.Value != null) ||
             !string.IsNullOrEmpty(this.CountryCurrencyCode) ||
