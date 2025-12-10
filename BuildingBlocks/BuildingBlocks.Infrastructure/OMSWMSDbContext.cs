@@ -464,6 +464,8 @@ public partial class OMSWMSDbContext : DbContext
 
     public virtual DbSet<vw_IDS_Person> vw_IDS_People { get; set; }
 
+    public virtual DbSet<VehicleFuelSlipDocument> VehicleFuelSlipDocuments { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<AccountingPeriod>(entity =>
@@ -4729,6 +4731,24 @@ public partial class OMSWMSDbContext : DbContext
             entity.Property(e => e.PermitType).HasMaxLength(150);
             entity.Property(e => e.Surname).HasMaxLength(100);
             entity.Property(e => e.mig_pers_type).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<VehicleFuelSlipDocument>(entity =>
+        {
+            entity.ToTable("VehicleFuelSlipDocument", "crm");
+
+            entity.Property(e => e.Id).ValueGeneratedNever();
+
+            entity.HasOne(d => d.Document).WithMany(p => p.VehicleFuelSlipDocuments)
+                .HasForeignKey(d => d.DocumentId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleFuelSlipDocument_Document");
+
+            entity.HasOne(d => d.VehicleFuel).WithMany(p => p.VehicleFuelSlipDocuments)
+                .HasForeignKey(d => d.VehicleFuelId)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_VehicleFuelSlipDocument_VehicleFuel");
+
         });
 
         OnModelCreatingPartial(modelBuilder);

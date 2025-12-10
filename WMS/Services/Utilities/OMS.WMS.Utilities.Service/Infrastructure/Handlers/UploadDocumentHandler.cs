@@ -45,6 +45,11 @@ public class UploadDocumentHandler : IRequestHandler<UploadDocumentCommand, Mode
                             item.ReferenceId = crmJobCardActivityItemResponseDocument.DocumentId;
                             break;
 
+                        case DocumentUploadContextEnum.VehicleFuelSlip:
+                            var vehicleFuelSlipDocument = await _documentService.InsertVehicleFuelSlipDocument(command.request.ReferenceId, item);
+                            item.ReferenceId = vehicleFuelSlipDocument.DocumentId;
+                            break;
+
                         case DocumentUploadContextEnum.StockTicket:
                             var stockTicketDocument = await _documentService.InsertStockTicketDocument(command.request.ReferenceId, item);
                             item.ReferenceId = stockTicketDocument.DocumentId;

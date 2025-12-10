@@ -22,6 +22,7 @@ public interface IDocumentService
     Task<IEnumerable<Document>> GetDocumentsByRefNo(Guid reference);
     Task<Document> GetDocumentById(Guid documentId);
     Task<bool> UpdateCompanyDocumentReference(Guid companyId, Guid documentId, string documentReference, Guid createdBy);
+    Task<VehicleFuelSlipDocument> InsertVehicleFuelSlipDocument(Guid vehiclefuelcid, Models.DocumentStorageItem storedItem);
 }
 public class DocumentService : IDocumentService
 {
@@ -388,6 +389,85 @@ public class DocumentService : IDocumentService
         }
     }
 
+    public async Task<VehicleFuelSlipDocument> InsertVehicleFuelSlipDocument(Guid vehiclefuelcid, DocumentStorageItem storedItem)
+    {
+        /// insert new document record
+        /// create vehicle fuel slip -document mapping
+        if (storedItem == null)
+            throw new ArgumentNullException(nameof(storedItem));
+
+        using (var trans = _context.Database.BeginTransaction())
+        {
+            try
+            {
+                /// insert new document record
+                /// create vehicle fuel slip -document mapping
+
+                var newDocument = new Document
+                {
+                    Id = Guid.NewGuid(),
+                    DocumentCategoryId = storedItem.DocumentCategoryId,
+                    DocumentTypeId = storedItem.DocumentTypeId,
+                    Description = storedItem.Description,
+                    Comment = storedItem.Comment,
+                    FileName = storedItem.FileName,
+                    MimeType = storedItem.MimeType,
+                    HashSignature = storedItem.HashId,
+                    ReferenceNo = storedItem.ReferenceId.Value,
+                    StorageDate = DateTimeOffset.Now,
+                    StorageDirectory = storedItem.StorePath,
+                    UploadedBy = storedItem.UploadedBy,
+
+                    //EncryptionSalt = null,
+                    //StorageDirectory = "",
+                    SourcedFrom = storedItem.SourcedFrom,
+                    IsDeleted = false,
+                    IsActive = true,
+                    Created = DateTimeOffset.Now,
+                    CreatedBy = storedItem.UploadedBy,
+                    Modified = DateTimeOffset.Now,
+                    ModifiedBy = storedItem.UploadedBy
+                };
+
+                var document = await _context.Documents.AddAsync(newDocument);
+
+                var vehicleFuelSlipDocument = new VehicleFuelSlipDocument
+                {
+                    Id = Guid.NewGuid(),
+                    VehicleFuelId = vehiclefuelcid,
+                    DocumentId = newDocument.Id,
+                    ReferenceNo = storedItem.ReferenceId.Value,
+                    Created = DateTimeOffset.Now,
+                    CreatedBy = storedItem.UploadedBy,
+                    IsActive = true,
+                    IsDeleted = false
+                };
+
+                var result = await _context.VehicleFuelSlipDocuments.AddAsync(vehicleFuelSlipDocument);
+
+                //Add Initial Document Audit or History Record
+                var documentAudit = newDocument.Adapt<DocumentAudit>();
+                documentAudit.HistoryId = Guid.NewGuid();
+                documentAudit.VersionId = 1;
+
+                if (documentAudit.SourcedFrom == null)
+                    documentAudit.SourcedFrom = string.Empty;
+
+                _context.DocumentAudits.Add(documentAudit);
+                var countOfSavedEntities = await _context.SaveChangesAsync();
+
+                await trans.CommitAsync();
+
+                return result.Entity;
+            }
+            catch (Exception ex)
+            {
+                // Rollback transaction in case of any error
+                await trans.RollbackAsync();
+                throw;
+            }
+        }
+    }
     public async Task<Document> GetDocumentById(Guid documentId)
        => await _repositoryService.GetByKeyAsync(filter: e => e.Id == documentId);
 
