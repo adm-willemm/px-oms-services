@@ -62,4 +62,6 @@ public partial class Document
     public virtual ICollection<JobCardDocument> JobCardDocuments { get; } = new List<JobCardDocument>();
 
     public virtual ICollection<StockTicketDocument> StockTicketDocuments { get; } = new List<StockTicketDocument>();
+
+    public virtual ICollection<VehicleFuelSlipDocument> VehicleFuelSlipDocuments { get; } = new List<VehicleFuelSlipDocument>();
 }

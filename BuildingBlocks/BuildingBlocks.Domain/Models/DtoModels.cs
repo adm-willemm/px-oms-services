@@ -2441,6 +2441,18 @@ public class JobCardDocumentDto : BaseDtoType<JobCardDocumentDto, Entities.JobCa
     public DocumentDto Document { get; set; } = null!;
 }
 
+public class VehicleFuelSlipDocumentDto : BaseDtoType<VehicleFuelSlipDocumentDto, Entities.VehicleFuelSlipDocument>
+{
+    public Guid VehicleFuelId { get; set; }
+    public Guid DocumentId { get; set; }
+    public Guid ReferenceNo { get; set; }
+
+    [JsonIgnore]
+    public VehicleFuelDto VehicleFuel { get; set; } = null!;
+    [JsonIgnore]
+    public DocumentDto Document { get; set; } = null!;
+}
+
 public class SalesAreaDto : BaseDtoType<SalesAreaDto, Entities.SalesArea>
 {
     public int Id { get; set; }
