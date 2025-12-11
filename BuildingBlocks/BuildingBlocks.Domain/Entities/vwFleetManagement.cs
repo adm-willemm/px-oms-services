@@ -66,4 +66,6 @@ public partial class vwFleetManagement
     public TimeSpan? Time { get; set; }
 
     public DateTimeOffset TransactionDate { get; set; }
+
+    public Guid? VehicleFuelSlipDocumentId { get; set; }
 }
