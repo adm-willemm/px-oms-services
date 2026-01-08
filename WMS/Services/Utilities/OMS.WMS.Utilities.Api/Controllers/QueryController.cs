@@ -224,5 +224,12 @@ namespace OMS.WMS.Utilities.Api.Controllers
             var response = await _mediator.Send(new GetTellerSSTsQuery());
             return StatusCode(response.ResponseCode, response);
         }
+
+        [HttpGet, Route("GetDocumentById/{id}")]
+        public async Task<IActionResult> GetDocumentById(Guid id)
+        {
+            var response = await _mediator.Send(new GetDocumentByIdQuery(id));
+            return StatusCode(ApiStatusConstants.OK, response);
+        }
     }
 }

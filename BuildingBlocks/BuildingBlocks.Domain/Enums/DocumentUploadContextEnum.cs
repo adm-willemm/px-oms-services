@@ -9,5 +9,6 @@ public enum DocumentUploadContextEnum
     JobCard,
     JobCardActivityItemResponse,
     StockTicket,
-    Person
+    Person,
+    VehicleFuelSlip
 }

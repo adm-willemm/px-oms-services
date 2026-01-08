@@ -44,6 +44,6 @@ public partial class VehicleFuel
     public virtual FuelType FuelType { get; set; } = null!;
 
     public virtual Company Supplier { get; set; } = null!;
-
     public virtual Vehicle Vehicle { get; set; } = null!;
+    public virtual ICollection<VehicleFuelSlipDocument> VehicleFuelSlipDocuments { get; } = new List<VehicleFuelSlipDocument>();
 }
