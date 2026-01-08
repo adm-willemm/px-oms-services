@@ -60,9 +60,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             {
                 predicate = predicate.And(e =>
 
-                    e.VehicleRegistrationNumber.Contains(filter.TryMatchVehicle) ||
-                    e.VehicleMake.Contains(filter.TryMatchVehicle) ||
-                    e.VehicleModel.Contains(filter.TryMatchVehicle));
+                    e.Vehicle.Contains(filter.TryMatchVehicle));
             }
 
             if (!string.IsNullOrEmpty(filter.VehicleRegistationNumber))
@@ -93,7 +91,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.TryMatchDriver))
             {
-                predicate = predicate.And(e => e.DriverFirstName.Contains(filter.TryMatchDriver) || e.DriverSurname.Contains(filter.TryMatchDriver));
+                predicate = predicate.And(e => e.Driver.Contains(filter.TryMatchDriver));
             }
 
             if (!string.IsNullOrEmpty(filter.DriverFirstName))
