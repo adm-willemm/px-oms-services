@@ -22,6 +22,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Net;
 using System.Net.Mail;
+using System.Reflection.Metadata;
 using System.Runtime.CompilerServices;
 using System.Runtime.Intrinsics.Arm;
 using System.Text;
@@ -155,10 +156,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             {
                 predicate = predicate.And(e =>
 
-                    e.Vehicle.RegistrationNumber.Contains(filter.TryMatchVehicle) ||
-                    e.Vehicle.Make.Contains(filter.TryMatchVehicle) ||
-                    e.Vehicle.Model.Contains(filter.TryMatchVehicle) ||
-                    e.Vehicle.VINNumber.Contains(filter.TryMatchVehicle));
+                    ((e.Vehicle.Make ?? "") + " " + (e.Vehicle.Model ?? "") + " " + (e.Vehicle.RegistrationNumber ?? "")).Contains(filter.TryMatchVehicle));
             }
 
             if (filter.RegionId.HasValue && filter.RegionId.Value != Guid.Empty)
@@ -213,7 +211,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.TryMatchDriver))
             {
-                predicate = predicate.And(e => e.Driver.FirstName.Contains(filter.TryMatchDriver) || e.Driver.Surname.Contains(filter.TryMatchDriver));
+                predicate = predicate.And(e => ((e.Driver.FirstName ?? "")  + " " + (e.Driver.Surname ?? "")).Contains(filter.TryMatchDriver));
             }
 
             if (filter.AllocationDate != null)

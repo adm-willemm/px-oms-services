@@ -198,18 +198,14 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             {
                 predicate = predicate.And(e =>
 
-                    e.Vehicle.RegistrationNumber.Contains(filter.TryMatchVehicle) ||
-                    e.Vehicle.Make.Contains(filter.TryMatchVehicle) ||
-                    e.Vehicle.Model.Contains(filter.TryMatchVehicle) ||
-                    e.Vehicle.VINNumber.Contains(filter.TryMatchVehicle));
+                    ((e.Vehicle.Make ?? "") + " " + (e.Vehicle.Model ?? "") + " " + (e.Vehicle.RegistrationNumber ?? "")).Contains(filter.TryMatchVehicle));
             }
 
             if(!string.IsNullOrEmpty(filter.TryMatchDriver))
             {
                 predicate = predicate.And(e =>
 
-                    e.Driver.FirstName.Contains(filter.TryMatchDriver) ||
-                    e.Driver.Surname.Contains(filter.TryMatchDriver));                    
+                    ((e.Driver.FirstName ?? "") + " " + (e.Driver.Surname ?? "")).Contains(filter.TryMatchDriver));
             }
 
             if (!string.IsNullOrEmpty(filter.TryMatchSupplier))
