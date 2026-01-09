@@ -98,10 +98,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
             {
                 predicate = predicate.And(e =>
 
-                    e.Allocation.Vehicle.RegistrationNumber.Contains(filter.TryMatchVehicle) ||
-                    e.Allocation.Vehicle.Make.Contains(filter.TryMatchVehicle) ||
-                    e.Allocation.Vehicle.Model.Contains(filter.TryMatchVehicle) ||
-                    e.Allocation.Vehicle.VINNumber.Contains(filter.TryMatchVehicle));
+                ((e.Allocation.Vehicle.Make ?? "") + " " + (e.Allocation.Vehicle.Model ?? "") + " " + (e.Allocation.Vehicle.RegistrationNumber ?? "")).Contains(filter.TryMatchVehicle));
             }
 
             if (filter.IsActive.HasValue)
@@ -161,7 +158,7 @@ namespace OMS.WMS.FleetManagement.Service.Core.Implementation
 
             if (!string.IsNullOrEmpty(filter.TryMatchDriver))
             {
-                predicate = predicate.And(e => e.Allocation.Driver.FirstName.Contains(filter.TryMatchDriver) || e.Allocation.Driver.Surname.Contains(filter.TryMatchDriver));
+                predicate = predicate.And(e => ((e.Allocation.Driver.FirstName ?? "") + " " + (e.Allocation.Driver.Surname ?? "")).Contains(filter.TryMatchDriver));
             }
 
             if (filter.AllocationDate != null)
